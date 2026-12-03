@@ -1,0 +1,2046 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<script>(function(){try{var t=localStorage.getItem('f2math:theme');if(t==='light'||t==='dark'){document.querySelector('meta[name="color-scheme"]').content=t;}}catch(e){}})();</script>
+<title>Chapter 12 – Trigonometric Ratios | F2 Mathematics Interactive</title>
+<meta name="description" content="Secondary 2 Mathematics Chapter 12: Trigonometric Ratios (sine, cosine, tangent, properties and real-life applications) with interactive SVG explorations and quizzes.">
+<style>
+/* =====================================================================
+   F2 MATH INTERACTIVE — SHARED DESIGN SYSTEM v1
+   Keep this <style> block IDENTICAL in every chapter (copy verbatim).
+   Chapter-specific CSS goes in a SECOND <style> block below it.
+   ===================================================================== */
+:root{
+  color-scheme:light dark;
+  accent-color:var(--explore);
+  --bg:#f5f7fb;--bg:light-dark(#f5f7fb,#0b1120);
+  --card:#ffffff;--card:light-dark(#ffffff,#131c31);
+  --surface:#ffffff;--surface:light-dark(#ffffff,#1a243b);
+  --surface-2:#f8fafc;--surface-2:light-dark(#f8fafc,#162033);
+  --ink:#1e293b;--ink:light-dark(#1e293b,#e2e8f0);
+  --muted:#64748b;--muted:light-dark(#64748b,#94a3b8);
+  --line:#e2e8f0;--line:light-dark(#e2e8f0,#293548);
+  --border-strong:#cbd5e1;--border-strong:light-dark(#cbd5e1,#3b4a64);
+  --nav-bg:rgba(255,255,255,.96);--nav-bg:light-dark(rgba(255,255,255,.96),rgba(19,28,49,.94));
+  --brand:#2563eb;--brand:light-dark(#2563eb,#60a5fa);
+  --brand-ink:#1e40af;--brand-ink:light-dark(#1e40af,#93c5fd);
+  --tint:#eff6ff;--tint:light-dark(#eff6ff,#172554);
+  --ok:#15803d;--ok:light-dark(#15803d,#4ade80);
+  --ok-bg:#dcfce7;--ok-bg:light-dark(#dcfce7,#14532d);
+  --bad:#b91c1c;--bad:light-dark(#b91c1c,#f87171);
+  --bad-bg:#fee2e2;--bad-bg:light-dark(#fee2e2,#450a0a);
+  --warn:#b45309;--warn:light-dark(#b45309,#fbbf24);
+  --warn-bg:#fef3c7;--warn-bg:light-dark(#fef3c7,#451a03);
+  --explore:#7c3aed;--explore:light-dark(#7c3aed,#a78bfa);
+  --explore-bg:#f5f3ff;--explore-bg:light-dark(#f5f3ff,#1e1635);
+  --explore-border:#ddd6fe;--explore-border:light-dark(#ddd6fe,#4c1d95);
+  --think-border:#e9d5ff;--think-border:light-dark(#e9d5ff,#5b21b6);
+  --ggb:#0f766e;--ggb:light-dark(#0f766e,#2dd4bf);
+  --ggb-bg:#f0fdfa;--ggb-bg:light-dark(#f0fdfa,#0d2b2a);
+  --ggb-border:#99f6e4;--ggb-border:light-dark(#99f6e4,#115e59);
+  --lv1-bg:#e0f2fe;--lv1-bg:light-dark(#e0f2fe,#0c4a6e);
+  --lv1-ink:#075985;--lv1-ink:light-dark(#075985,#bae6fd);
+  --lv2-bg:#fae8ff;--lv2-bg:light-dark(#fae8ff,#581c87);
+  --lv2-ink:#86198f;--lv2-ink:light-dark(#86198f,#f5d0fe);
+  --c1:#2563eb;--c2:#dc2626;--c3:#16a34a;--c4:#d97706;--c5:#7c3aed;--c6:#0891b2;
+  --ch:#2563eb;--ch2:#7c3aed;
+  --radius:14px;
+  --shadow:0 1px 2px rgba(15,23,42,.06),0 6px 20px rgba(15,23,42,.06);
+  --shadow:light-dark(0 1px 2px rgba(15,23,42,.06),0 6px 20px rgba(15,23,42,.06),0 1px 3px rgba(0,0,0,.45),0 8px 24px rgba(0,0,0,.4));
+}
+:root:has(> head > meta[name="color-scheme"][content="dark"]){color-scheme:dark}
+:root:has(> head > meta[name="color-scheme"][content="light"]){color-scheme:light}
+*{box-sizing:border-box}
+html{scroll-padding-top:70px;font-size:100%}
+@media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+body{margin:0;font-family:"Segoe UI",system-ui,-apple-system,"Noto Sans TC","Microsoft JhengHei",sans-serif;background:var(--bg);color:var(--ink);line-height:1.65}
+a{color:var(--brand)}
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible,[tabindex]:focus-visible{outline:2.5px solid var(--brand);outline-offset:2px}
+.skip-link{position:fixed;left:-9999px;top:8px;z-index:100;background:var(--brand);color:#fff;padding:8px 14px;border-radius:10px;text-decoration:none;font-weight:600}
+.skip-link:focus-visible{left:12px}
+.wrap{max-width:1080px;margin:0 auto;padding:0 18px}
+h1,h2,h3,h4{line-height:1.3;margin:0 0 .5em}
+h1,h2,h3{text-wrap:balance}
+p{margin:.5em 0}
+.hero .lead,.obj,.concept p,.explore .task,.think{text-wrap:pretty}
+/* ---------- top bar & hero ---------- */
+.top{background:#0f172a;color:#e2e8f0;font-size:.85rem}
+.top-in{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:44px;flex-wrap:wrap;padding:6px 0}
+.top a{color:#e2e8f0;text-decoration:none}
+.top a:hover{text-decoration:underline}
+.tools{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.prog-pill{background:rgba(255,255,255,.12);border-radius:999px;padding:2px 10px;white-space:nowrap}
+.hero{background:linear-gradient(135deg,var(--ch),var(--ch2));color:#fff;padding:34px 0 30px}
+.hero .kicker{opacity:.85;font-size:.85rem;letter-spacing:.04em;text-transform:uppercase;margin:0}
+.hero h1{font-size:2rem;margin:.2em 0 .3em}
+.hero .zh{font-weight:500;opacity:.85;font-size:.75em;margin-left:.4em}
+.hero .lead{max-width:760px;opacity:.95}
+.objectives{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.25);border-radius:var(--radius);padding:12px 18px;margin-top:16px}
+.objectives h3{font-size:1rem;margin:0 0 .3em}
+.objectives ul{margin:0;padding-left:1.2em}
+/* ---------- section nav ---------- */
+.secnav{position:sticky;top:0;z-index:20;background:var(--nav-bg);backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
+.secnav .wrap{display:flex;gap:6px;overflow-x:auto;padding-top:8px;padding-bottom:8px;scrollbar-width:thin}
+#secnav-in{scroll-target-group:auto}
+.secnav a{flex:0 0 auto;text-decoration:none;color:var(--muted);font-size:.85rem;padding:5px 12px;border-radius:999px;border:1px solid var(--line);background:var(--surface);white-space:nowrap}
+.secnav a:hover{color:var(--ink);border-color:var(--border-strong)}
+.secnav a:is(:target-current,.on){background:var(--ch);border-color:var(--ch);color:#fff}
+/* ---------- sections ---------- */
+main{padding:22px 0 40px}
+.sec{background:var(--card);border-radius:var(--radius);box-shadow:var(--shadow);padding:24px 26px;margin:0 0 26px}
+main>.sec:not(:first-child){content-visibility:auto;contain-intrinsic-size:auto 48rem}
+.sec-head{display:flex;align-items:center;gap:12px;border-bottom:2px solid var(--line);padding-bottom:10px;margin-bottom:12px}
+.sec-no{background:var(--ch);color:#fff;font-weight:700;border-radius:10px;padding:4px 10px;font-size:1.05rem}
+.sec-head h2{margin:0;font-size:1.45rem}
+.obj{color:var(--muted);font-size:.92rem;margin-top:0}
+.sub{margin-top:22px}
+.sub>h3{font-size:1.15rem;display:flex;align-items:center;gap:8px}
+.tag{display:inline-grid;place-items:center;width:1.7em;height:1.7em;border-radius:8px;background:var(--tint);color:var(--brand-ink);font-size:.85em}
+/* ---------- content boxes ---------- */
+.concept{background:var(--tint);border-left:5px solid var(--brand);border-radius:10px;padding:12px 16px;margin:12px 0}
+.concept h4{color:var(--brand-ink);margin:0 0 .3em;font-size:1rem}
+.concept h4::before{content:"\1F4A1  "}
+.note{background:var(--warn-bg);border-left:5px solid var(--warn);border-radius:10px;padding:10px 16px;margin:12px 0;font-size:.95rem}
+.example{border:1px dashed var(--border-strong);border-radius:10px;padding:12px 16px;margin:12px 0}
+.example h4{margin:0 0 .3em;font-size:1rem}
+.explore{container-type:inline-size;background:var(--explore-bg);border:1px solid var(--explore-border);border-radius:var(--radius);padding:16px 18px;margin:16px 0}
+.explore>h4{color:var(--explore);margin:0 0 .3em;font-size:1.05rem}
+.explore>h4::before{content:"\1F50D  "}
+.explore .task{margin-top:0}
+.think{background:var(--surface);border-radius:10px;padding:8px 12px;border:1px solid var(--think-border);font-size:.95rem}
+.think::before{content:"\1F914  Think: ";font-weight:600;color:var(--explore)}
+.stage{margin:12px 0;display:flex;flex-wrap:wrap;gap:14px;align-items:flex-start}
+.stage svg,.stage canvas{width:100%;max-width:640px;height:auto;background:#ffffff;color:#1e293b;border:1px solid var(--line);border-radius:10px;touch-action:none;user-select:none;-webkit-user-select:none}
+.stage .side{flex:1 1 220px;min-width:200px}
+@container (max-width:560px){.stage{flex-direction:column}.stage .side{width:100%}}
+.controls{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;margin:10px 0}
+.slider{display:flex;align-items:center;gap:8px;font-size:.95rem}
+.slider input[type=range]{width:170px;accent-color:var(--explore)}
+.sl-val{min-width:3.2em;font-weight:600;font-variant-numeric:tabular-nums}
+.readout{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:10px 14px;font-variant-numeric:tabular-nums;margin:8px 0}
+.readout table{border-collapse:collapse}
+.readout td,.readout th{padding:3px 10px;border-bottom:1px solid var(--line);text-align:left}
+.btn{font:inherit;font-size:.9rem;cursor:pointer;border:1px solid var(--brand);background:var(--brand);color:#fff;border-radius:9px;padding:6px 14px;text-decoration:none;display:inline-flex;align-items:center;gap:6px}
+.btn:hover{filter:brightness(1.08)}
+.btn.ghost{background:var(--surface);color:var(--brand)}
+.btn.sm{padding:2px 9px;font-size:.8rem}
+.top .btn.ghost{background:transparent;color:#e2e8f0;border-color:#475569}
+input[type=number],input[type=text],select{font:inherit;padding:5px 8px;border:1px solid var(--border-strong);border-radius:8px;background:var(--surface);color:var(--ink)}
+input[type=number]{width:7em}
+.ok-text{color:var(--ok);font-weight:600}.bad-text{color:var(--bad);font-weight:600}
+.pill{display:inline-block;padding:1px 9px;border-radius:999px;background:var(--tint);color:var(--brand-ink);font-size:.82rem}
+details.hint{margin:8px 0;background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:6px 12px}
+details.hint summary{cursor:pointer;font-weight:600;color:var(--brand-ink)}
+@media (prefers-reduced-motion:no-preference){
+  details.hint::details-content{interpolate-size:allow-keywords;block-size:0;overflow:clip;transition:block-size .22s ease,content-visibility .22s allow-discrete}
+  details.hint[open]::details-content{block-size:auto}
+}
+table.data{border-collapse:collapse;margin:8px 0;background:var(--surface)}
+table.data th,table.data td{border:1px solid var(--border-strong);padding:4px 10px;text-align:center}
+table.data th{background:var(--surface-2)}
+/* ---------- SVG drawing conventions ---------- */
+.handle{fill:var(--brand);stroke:#fff;stroke-width:2.5;cursor:grab;filter:drop-shadow(0 1px 2px rgba(0,0,0,.35))}
+.handle:hover{fill:var(--brand-ink)}
+.handle.dragging{cursor:grabbing}
+.lbl{font:600 15px "Times New Roman",serif;font-style:italic;fill:#1e293b;pointer-events:none}
+.lbl-s{font:13px "Segoe UI",sans-serif;fill:#64748b;pointer-events:none}
+.gridline{stroke:#eef2f7;stroke-width:1}
+.axis{stroke:#94a3b8;stroke-width:1.3}
+/* ---------- PURE HTML MATH TYPOGRAPHY ---------- */
+.math{font-family:"Cambria Math","Cambria","Times New Roman",serif;font-size:1.06em;white-space:nowrap}
+.math i,i.v{font-family:"Times New Roman",serif;font-style:italic}
+.eq{display:block;text-align:center;margin:.7em 0;font-family:"Cambria Math","Cambria","Times New Roman",serif;font-size:1.12em;line-height:2}
+.frac{display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;margin:0 .12em;line-height:1.2;font-size:.95em}
+.frac>span{display:block;padding:0 .25em;text-align:center}
+.frac>span:first-child{border-bottom:1.5px solid currentColor}
+.sqrt{white-space:nowrap}
+.sqrt>span{border-top:1.5px solid currentColor;padding:0 .12em;margin-left:.05em}
+.box{display:inline-block;min-width:1.6em;border:1.5px dashed var(--border-strong);border-radius:4px;text-align:center;padding:0 .2em}
+.hl1{color:var(--c1);font-weight:600}.hl2{color:var(--c2);font-weight:600}.hl3{color:var(--c3);font-weight:600}.hl4{color:var(--c4);font-weight:600}
+/* ---------- GeoGebra cards ---------- */
+.ggb-card{background:var(--ggb-bg);border:1px solid var(--ggb-border);border-radius:var(--radius);padding:14px 16px;margin:16px 0}
+.ggb-head{display:flex;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:4px}
+.ggb-badge{background:var(--ggb);color:#fff;font-size:.72rem;font-weight:700;letter-spacing:.04em;border-radius:6px;padding:2px 7px;text-transform:uppercase}
+.ggb-by{color:var(--muted);font-size:.85rem}
+.ggb-task{font-size:.95rem}
+.ggb-actions{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:8px}
+.ggb-card .btn{background:var(--ggb);border-color:var(--ggb);color:#fff}
+.ggb-card .btn.ghost{background:var(--surface);color:var(--ggb)}
+.ggb-note{color:var(--muted);font-size:.8rem}
+.ggb-frame{margin-top:12px;overflow:auto;background:#ffffff;border-radius:10px}
+.ggb-frame iframe{display:block;border:0;max-width:100%}
+/* ---------- Quick-check quiz ---------- */
+.quiz{border:1px solid var(--line);border-radius:var(--radius);padding:14px 16px;margin:18px 0;background:var(--surface-2)}
+.quiz-head{font-weight:700;color:var(--ok);margin-bottom:6px}
+.q-item{border-top:1px solid var(--line);padding:12px 0}
+.q-item:first-of-type{border-top:0}
+.q-top{display:flex;gap:8px;align-items:center;margin-bottom:4px}
+.q-no{font-weight:700;color:var(--muted)}
+.lv{font-size:.72rem;font-weight:700;border-radius:6px;padding:1px 7px}
+.lv1{background:var(--lv1-bg);color:var(--lv1-ink)}.lv2{background:var(--lv2-bg);color:var(--lv2-ink)}
+.q-item.done .q-no::after{content:" \2714";color:var(--ok)}
+.q-opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:8px;margin-top:8px}
+.q-opt{font:inherit;text-align:left;display:flex;gap:8px;align-items:center;background:var(--surface);border:1.5px solid var(--border-strong);border-radius:10px;padding:8px 12px;cursor:pointer;color:var(--ink)}
+.q-opt:hover:not(:disabled){border-color:var(--brand)}
+.q-opt:disabled{cursor:default}
+.q-letter{font-weight:700;color:var(--muted)}
+.q-opt.right{border-color:var(--ok);background:var(--ok-bg)}
+.q-opt.wrong{border-color:var(--bad);background:var(--bad-bg);opacity:.8}
+.q-input{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:8px}
+.q-fb{margin-top:8px;font-weight:600}
+.q-fb.ok{color:var(--ok)}.q-fb.bad{color:var(--bad)}
+.q-sol{margin-top:8px;background:var(--surface);border-left:4px solid var(--ok);border-radius:8px;padding:8px 12px;font-size:.95rem}
+.q-show{margin-left:4px}
+/* ---------- footer ---------- */
+.foot{border-top:1px solid var(--line);background:var(--card);padding:18px 0;font-size:.9rem}
+.foot .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
+#mx-errors{position:fixed;bottom:10px;left:10px;right:10px;background:var(--bad);color:#fff;padding:8px 12px;border-radius:8px;font:13px monospace;z-index:99}
+@media (max-width:640px){.sec{padding:18px 14px}.hero h1{font-size:1.55rem}.slider input[type=range]{width:130px}}
+@media print{.secnav,.top,.ggb-actions,.foot,.skip-link{display:none}.sec{box-shadow:none;border:1px solid #ccc;break-inside:avoid-page;content-visibility:visible}.hero{color:#000;background:none}}
+</style>
+<style>
+/* ---- Chapter-specific CSS ---- */
+.opp-tag{color:var(--c2);font-weight:700}
+.adj-tag{color:var(--c3);font-weight:700}
+.hyp-tag{color:var(--c5);font-weight:700}
+.tab-row{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 12px}
+.tab-btn{font:inherit;font-size:.88rem;cursor:pointer;border:1px solid var(--border-strong);background:var(--surface);color:var(--ink);border-radius:9px;padding:5px 12px}
+.tab-btn:hover{border-color:var(--explore)}
+.tab-btn.on{background:var(--explore);border-color:var(--explore);color:#fff;font-weight:600}
+.calc-box{background:var(--surface);border:1px solid var(--border-strong);border-radius:12px;padding:12px 16px;margin:12px 0;display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px 18px}
+.calc-col h4{margin:0 0 6px;font-size:.95rem;color:var(--brand-ink)}
+.calc-row{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.calc-out{margin-top:6px;font-weight:600;font-variant-numeric:tabular-nums}
+.fig-inline{display:block;margin:10px auto;max-width:300px;width:100%;height:auto;background:#ffffff;color:#1e293b;border:1px solid var(--line);border-radius:10px}
+.ex-grid{display:grid;grid-template-columns:1fr auto;gap:14px;align-items:center}
+@media (max-width:640px){.ex-grid{grid-template-columns:1fr}}
+.soh-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px;margin:10px 0}
+.soh-card{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:10px 12px;text-align:center}
+.soh-big{font-size:1.15rem;font-weight:700;letter-spacing:.04em;color:var(--brand-ink)}
+</style>
+</head>
+<body data-chapter="s2-ch12-trigonometric-ratios" style="--ch:#a855f7;--ch2:#7e22ce">
+<a class="skip-link" href="#main-content">Skip to main content</a>
+
+<header class="top">
+  <div class="wrap top-in">
+    <a href="../../index.html">&larr; F2 Math Hub 總目錄</a>
+    <div class="tools">
+      <span class="prog-pill" id="mx-prog">Quick checks: 0/0</span>
+      <button class="btn ghost sm" type="button" data-fs="-1" title="Smaller text" aria-label="Decrease text size">A&minus;</button>
+      <button class="btn ghost sm" type="button" data-fs="1" title="Larger text (projector)" aria-label="Increase text size">A+</button>
+      <button class="btn ghost sm" type="button" id="mx-theme" title="Switch theme (Auto / Light / Dark)" aria-label="Switch color theme">Theme: Auto</button>
+    </div>
+  </div>
+</header>
+
+<div class="hero">
+  <div class="wrap">
+    <p class="kicker">Secondary 2 &middot; Book 2B &middot; Chapter 12</p>
+    <h1>Trigonometric Ratios <span class="zh">三角比</span></h1>
+    <p class="lead">Explore the sine, cosine and tangent ratios in right-angled triangles, discover their fundamental properties, and apply them to plane geometry and real-life navigation and height problems.</p>
+    <div class="objectives">
+      <h3>Learning objectives</h3>
+      <ul>
+        <li>Identify the hypotenuse, opposite side and adjacent side relative to an acute angle in a right-angled triangle.</li>
+        <li>Define and evaluate <span class="math">sin &theta;</span>, <span class="math">cos &theta;</span> and <span class="math">tan &theta;</span>, and use a calculator to find ratios and acute angles.</li>
+        <li>Solve right-angled triangles and use trigonometric properties (<span class="math">sin<sup>2</sup> &theta; + cos<sup>2</sup> &theta; = 1</span>, <span class="math">tan &theta; = sin &theta; / cos &theta;</span>, complementary angles).</li>
+        <li>Solve problems involving plane figures, angles of elevation and depression, gradients and bearings.</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<nav class="secnav" aria-label="Chapter sections"><div class="wrap" id="secnav-in"></div></nav>
+
+<main class="wrap" id="main-content" tabindex="-1">
+
+  <!-- ==================== 12.1 ==================== -->
+  <section class="sec" id="s12-1" data-nav="12.1 Intro to Trig Ratios">
+    <div class="sec-head"><span class="sec-no">12.1</span><h2>Introduction to Trigonometric Ratios</h2></div>
+    <p class="obj">Objective: Name the three sides of a right-angled triangle relative to a chosen acute angle and see why side ratios stay constant across similar right-angled triangles.</p>
+
+    <div class="concept">
+      <h4>Naming the sides relative to an acute angle <span class="math">&theta;</span></h4>
+      <p>In a right-angled triangle, the <b>hypotenuse</b> (<span class="hyp-tag">hyp</span>) is always the longest side, opposite the right angle (90&deg;). The other two sides depend on which acute angle <span class="math">&theta;</span> you choose:</p>
+      <ul>
+        <li><span class="opp-tag">Opposite side (opp)</span>: the side directly across from <span class="math">&theta;</span>.</li>
+        <li><span class="adj-tag">Adjacent side (adj)</span>: the non-hypotenuse side next to <span class="math">&theta;</span>.</li>
+      </ul>
+      <p><b>Why do trigonometric ratios work?</b> If two right-angled triangles share the same acute angle <span class="math">&theta;</span>, they have the same three angles and are <b>similar</b> (<i>AAA</i>). Therefore, the ratios of any two sides remain <b>constant</b> no matter how large or small the triangle is!</p>
+    </div>
+
+    <div class="explore">
+      <h4>Exploration 12.1 &nbsp;Side Labeller &amp; Similar Triangles</h4>
+      <p class="task">Switch the chosen acute angle between <b>&ang;<i>A</i></b> and <b>&ang;<i>B</i></b>, adjust angle <span class="math">&theta;</span>, and drag the <b>Scale factor <i>k</i></b> slider to enlarge or shrink the triangle.</p>
+      <div class="stage">
+        <svg id="ex121" viewBox="0 0 600 350" aria-label="Right-angled triangle side labeller and scale explorer"></svg>
+        <div class="side">
+          <div class="controls" id="ex121-ctl"></div>
+          <div class="readout" id="ex121-out"></div>
+        </div>
+      </div>
+      <p class="think">When you switch between &ang;<i>A</i> and &ang;<i>B</i>, which side never changes its name, and why? Now drag the scale factor <i>k</i> from 0.5 to 2.0: what happens to the side lengths, and what happens to the three ratios?</p>
+    </div>
+
+    <div class="example">
+      <h4>Worked Example 12.1</h4>
+      <div class="ex-grid">
+        <div>
+          <p>In △<i>ABC</i>, &ang;<i>B</i> = 90&deg;, <i>AB</i> = 8 cm, <i>BC</i> = 15 cm and <i>AC</i> = 17 cm.</p>
+          <p>(a) Relative to <b>&ang;<i>A</i></b>: <span class="hyp-tag">hyp</span> = <i>AC</i> = 17 cm, <span class="opp-tag">opp</span> = <i>BC</i> = 15 cm, <span class="adj-tag">adj</span> = <i>AB</i> = 8 cm.</p>
+          <p>(b) Relative to <b>&ang;<i>C</i></b>: <span class="hyp-tag">hyp</span> = <i>AC</i> = 17 cm, <span class="opp-tag">opp</span> = <i>AB</i> = 8 cm, <span class="adj-tag">adj</span> = <i>BC</i> = 15 cm.</p>
+          <p>Notice that the opposite and adjacent sides swap roles when we switch from &ang;<i>A</i> to &ang;<i>C</i>, while the hypotenuse <i>AC</i> stays the same.</p>
+        </div>
+        <svg class="fig-inline" viewBox="0 0 260 180" aria-label="Right triangle ABC with sides 8, 15, 17">
+          <polygon points="40,150 210,150 40,30" fill="#f5f3ff" stroke="#1e293b" stroke-width="2"/>
+          <polyline points="40,136 54,136 54,150" fill="none" stroke="#1e293b" stroke-width="1.6"/>
+          <text x="26" y="160" class="lbl">B</text>
+          <text x="214" y="160" class="lbl">C</text>
+          <text x="32" y="22" class="lbl">A</text>
+          <text x="12" y="95" class="lbl-s">8 cm</text>
+          <text x="112" y="168" class="lbl-s">15 cm</text>
+          <text x="132" y="82" class="lbl-s">17 cm</text>
+        </svg>
+      </div>
+    </div>
+
+    <div class="ggb-card" data-ggb="ekr86zpj" data-title="Opposite, Adjacent, Hypotenuse in a Right Triangle" data-author="Tim Brzezinski" data-h="500">
+      <p>Switch between the two acute angles in the right-angled triangle and practise identifying the Opposite, Adjacent and Hypotenuse sides.</p>
+    </div>
+
+    <div class="ggb-card" data-ggb="wQyWpWbs" data-title="Trig Ratios of Similar Right Triangles" data-author="GeoGebra" data-h="500">
+      <p>Resize the right-angled triangle while keeping the acute angle fixed. Observe how the side ratios remain unchanged across similar triangles.</p>
+    </div>
+
+    <div data-quiz="q12-1"></div>
+  </section>
+
+  <!-- ==================== 12.2 ==================== -->
+  <section class="sec" id="s12-2" data-nav="12.2 Sine Ratio">
+    <div class="sec-head"><span class="sec-no">12.2</span><h2>Sine Ratio</h2></div>
+    <p class="obj">Objective: Understand the sine ratio, evaluate sine and inverse sine with a calculator, and solve for unknown sides and angles.</p>
+
+    <div class="sub" id="s12-2a">
+      <h3><span class="tag">A</span> Concept of Sine Ratio</h3>
+      <div class="concept">
+        <h4>Definition of Sine (SOH)</h4>
+        <p>In a right-angled triangle, for an acute angle <span class="math">&theta;</span>:</p>
+        <p class="eq">sin &theta; = <span class="frac"><span><span class="opp-tag">opposite side</span></span><span><span class="hyp-tag">hypotenuse</span></span></span></p>
+        <p>Since the hypotenuse is always longer than the opposite side in a right-angled triangle, <span class="math">0 &lt; sin &theta; &lt; 1</span> for any acute angle <span class="math">0&deg; &lt; &theta; &lt; 90&deg;</span>.</p>
+      </div>
+
+      <div class="explore">
+        <h4>Exploration 12.2 &nbsp;Sine Ratio Explorer</h4>
+        <p class="task">Drag the blue point <i>B</i> along the arc (or use the sliders) to vary <span class="math">&theta;</span> and the hypotenuse length. Watch how the <span class="opp-tag">opposite side</span> changes.</p>
+        <div class="stage">
+          <svg id="ex122" viewBox="0 0 600 350" aria-label="Sine ratio unit-arc explorer"></svg>
+          <div class="side">
+            <div class="controls" id="ex122-ctl"></div>
+            <div class="readout" id="ex122-out"></div>
+          </div>
+        </div>
+        <p class="think">Set &theta; = 30&deg; and change the hypotenuse from 4 to 12. Does sin 30&deg; change? What happens to sin &theta; as &theta; increases from 10&deg; towards 80&deg;?</p>
+      </div>
+
+      <div class="example">
+        <h4>Worked Example 12.2A</h4>
+        <p>In △<i>PQR</i>, &ang;<i>Q</i> = 90&deg;, <i>PQ</i> = 5 cm, <i>QR</i> = 12 cm and <i>PR</i> = 13 cm. Find <span class="math">sin <i>P</i></span> and <span class="math">sin <i>R</i></span>.</p>
+        <p><b>Solution:</b> Hypotenuse = <i>PR</i> = 13 cm.</p>
+        <p class="eq">sin <i>P</i> = <span class="frac"><span><i>QR</i></span><span><i>PR</i></span></span> = <span class="frac"><span>12</span><span>13</span></span> &nbsp;&nbsp;&nbsp;&nbsp; sin <i>R</i> = <span class="frac"><span><i>PQ</i></span><span><i>PR</i></span></span> = <span class="frac"><span>5</span><span>13</span></span></p>
+      </div>
+
+      <div class="ggb-card" data-ggb="vfrn24qk" data-title="Sine Ratio" data-author="John Sweeney" data-h="500">
+        <p>Adjust the angle and triangle size to explore how the sine ratio compares the opposite side to the hypotenuse.</p>
+      </div>
+    </div>
+
+    <div class="sub" id="s12-2b">
+      <h3><span class="tag">B</span> Finding Sine Ratio &amp; Angle Using Calculators</h3>
+      <div class="concept">
+        <h4>Calculator Mode: Always use DEG</h4>
+        <p>Before pressing trigonometric keys, check that your calculator displays <b>D</b> or <b>DEG</b> (degrees), not RAD or GRAD.</p>
+        <ul>
+          <li>To find a sine ratio from an angle: press <span class="pill">sin</span> then the angle, e.g. <span class="math">sin 38&deg; &approx; 0.616</span>.</li>
+          <li>To find an acute angle from a sine ratio: press <span class="pill">SHIFT</span> <span class="pill">sin</span> (<span class="math">sin<sup>&minus;1</sup></span>), e.g. if <span class="math">sin &theta; = 0.725</span>, then <span class="math">&theta; = sin<sup>&minus;1</sup>(0.725) &approx; 46.5&deg;</span>.</li>
+        </ul>
+      </div>
+
+      <div class="calc-box" aria-label="Interactive sine calculator check">
+        <div class="calc-col">
+          <h4>Forward: Angle &rarr; sin &theta;</h4>
+          <div class="calc-row">
+            <label for="calc-sin-deg">&theta; =</label>
+            <input id="calc-sin-deg" type="number" min="0.1" max="89.9" step="0.5" value="38">
+            <span>&deg;</span>
+          </div>
+          <div class="calc-out" id="calc-sin-out"></div>
+        </div>
+        <div class="calc-col">
+          <h4>Inverse: sin &theta; &rarr; Angle</h4>
+          <div class="calc-row">
+            <label for="calc-asin-val">sin &theta; =</label>
+            <input id="calc-asin-val" type="number" min="0.001" max="0.999" step="0.01" value="0.725">
+          </div>
+          <div class="calc-out" id="calc-asin-out"></div>
+        </div>
+      </div>
+
+      <div class="example">
+        <h4>Worked Example 12.2B</h4>
+        <p>(a) Find <span class="math">sin 38&deg;</span>, correct to 3 significant figures. &rarr; <span class="math">sin 38&deg; &approx; 0.616</span>.</p>
+        <p>(b) Given that <span class="math">sin &theta; = 0.725</span> where &theta; is acute, find &theta;, correct to 1 decimal place. &rarr; <span class="math">&theta; = sin<sup>&minus;1</sup>(0.725) &approx; 46.5&deg;</span>.</p>
+      </div>
+
+      <div class="ggb-card" data-ggb="P4T3FQvH" data-title="Sine and Cosine Ratio Explorer" data-author="Dan Dale and Tim Brzezinski" data-h="500">
+        <p>Compare the sine and cosine ratios dynamically as you vary the acute angle.</p>
+      </div>
+    </div>
+
+    <div class="sub" id="s12-2c">
+      <h3><span class="tag">C</span> Using Sine Ratio to Find Unknowns in Right-angled Triangles</h3>
+      <div class="concept">
+        <h4>Three standard cases with Sine</h4>
+        <ul>
+          <li><b>Find opposite side:</b> <span class="math">opp = hyp &times; sin &theta;</span></li>
+          <li><b>Find hypotenuse:</b> <span class="math">hyp = <span class="frac"><span>opp</span><span>sin &theta;</span></span></span></li>
+          <li><b>Find acute angle:</b> <span class="math">&theta; = sin<sup>&minus;1</sup>(<span class="frac"><span>opp</span><span>hyp</span></span>)</span></li>
+        </ul>
+      </div>
+
+      <div class="example">
+        <h4>Worked Example 12.2C</h4>
+        <p>In each △<i>ABC</i> below, &ang;<i>C</i> = 90&deg;:</p>
+        <p>(a) Given <i>AB</i> = 12 cm and &ang;<i>A</i> = 35&deg;, find <i>BC</i> (corr. to 3 sig. fig.).<br>
+          <span class="math">sin 35&deg; = <span class="frac"><span><i>BC</i></span><span>12</span></span> &rArr; <i>BC</i> = 12 sin 35&deg; &approx; 6.88 cm</span>.</p>
+        <p>(b) Given <i>BC</i> = 9 cm and &ang;<i>A</i> = 42&deg;, find <i>AB</i> (corr. to 3 sig. fig.).<br>
+          <span class="math">sin 42&deg; = <span class="frac"><span>9</span><span><i>AB</i></span></span> &rArr; <i>AB</i> = <span class="frac"><span>9</span><span>sin 42&deg;</span></span> &approx; 13.5 cm</span>.</p>
+        <p>(c) Given <i>BC</i> = 7 cm and <i>AB</i> = 11 cm, find &ang;<i>A</i> (corr. to 1 d.p.).<br>
+          <span class="math">sin <i>A</i> = <span class="frac"><span>7</span><span>11</span></span> &rArr; &ang;<i>A</i> = sin<sup>&minus;1</sup>(<span class="frac"><span>7</span><span>11</span></span>) &approx; 39.5&deg;</span>.</p>
+      </div>
+
+      <div class="ggb-card" data-ggb="pacr4rhh" data-title="Using Inverse Trig Functions to Find Acute Angles of Right Triangles" data-author="Tim Brzezinski" data-h="500">
+        <p>Practise finding acute angles of right-angled triangles using inverse trigonometric functions.</p>
+      </div>
+
+      <div data-quiz="q12-2"></div>
+    </div>
+  </section>
+
+  <!-- ==================== 12.3 ==================== -->
+  <section class="sec" id="s12-3" data-nav="12.3 Cosine Ratio">
+    <div class="sec-head"><span class="sec-no">12.3</span><h2>Cosine Ratio</h2></div>
+    <p class="obj">Objective: Understand the cosine ratio, evaluate cosine and inverse cosine with a calculator, and solve for unknown sides and angles.</p>
+
+    <div class="sub" id="s12-3a">
+      <h3><span class="tag">A</span> Concept of Cosine Ratio</h3>
+      <div class="concept">
+        <h4>Definition of Cosine (CAH)</h4>
+        <p>In a right-angled triangle, for an acute angle <span class="math">&theta;</span>:</p>
+        <p class="eq">cos &theta; = <span class="frac"><span><span class="adj-tag">adjacent side</span></span><span><span class="hyp-tag">hypotenuse</span></span></span></p>
+        <p>Because the adjacent side is shorter than the hypotenuse, <span class="math">0 &lt; cos &theta; &lt; 1</span> for <span class="math">0&deg; &lt; &theta; &lt; 90&deg;</span>. As &theta; increases from 0&deg; towards 90&deg;, the adjacent &ldquo;shadow&rdquo; shrinks, so <span class="math">cos &theta;</span> <b>decreases</b> from 1 towards 0.</p>
+      </div>
+
+      <div class="explore">
+        <h4>Exploration 12.3 &nbsp;Cosine Ratio &amp; Shadow Explorer</h4>
+        <p class="task">Drag point <i>B</i> along the arc (or adjust the sliders) and watch how the horizontal <span class="adj-tag">adjacent side</span> behaves like the shadow of the hypotenuse.</p>
+        <div class="stage">
+          <svg id="ex123" viewBox="0 0 600 350" aria-label="Cosine ratio and adjacent shadow explorer"></svg>
+          <div class="side">
+            <div class="controls" id="ex123-ctl"></div>
+            <div class="readout" id="ex123-out"></div>
+          </div>
+        </div>
+        <p class="think">As &theta; increases from 10&deg; to 80&deg;, why does cos &theta; decrease while sin &theta; increases? At what acute angle are sin &theta; and cos &theta; equal?</p>
+      </div>
+
+      <div class="example">
+        <h4>Worked Example 12.3A</h4>
+        <p>In △<i>XYZ</i>, &ang;<i>Y</i> = 90&deg;, <i>XY</i> = 24 cm, <i>YZ</i> = 7 cm and <i>XZ</i> = 25 cm. Find <span class="math">cos <i>X</i></span> and <span class="math">cos <i>Z</i></span>.</p>
+        <p class="eq">cos <i>X</i> = <span class="frac"><span><i>XY</i></span><span><i>XZ</i></span></span> = <span class="frac"><span>24</span><span>25</span></span> &nbsp;&nbsp;&nbsp;&nbsp; cos <i>Z</i> = <span class="frac"><span><i>YZ</i></span><span><i>XZ</i></span></span> = <span class="frac"><span>7</span><span>25</span></span></p>
+      </div>
+
+      <div class="ggb-card" data-ggb="d8qczrqn" data-title="Cosine Ratio" data-author="John Sweeney" data-h="500">
+        <p>Vary the acute angle and observe how the cosine ratio compares the adjacent side to the hypotenuse.</p>
+      </div>
+    </div>
+
+    <div class="sub" id="s12-3b">
+      <h3><span class="tag">B</span> Finding Cosine Ratio &amp; Angle Using Calculators</h3>
+      <div class="calc-box" aria-label="Interactive cosine calculator check">
+        <div class="calc-col">
+          <h4>Forward: Angle &rarr; cos &theta;</h4>
+          <div class="calc-row">
+            <label for="calc-cos-deg">&theta; =</label>
+            <input id="calc-cos-deg" type="number" min="0.1" max="89.9" step="0.5" value="52">
+            <span>&deg;</span>
+          </div>
+          <div class="calc-out" id="calc-cos-out"></div>
+        </div>
+        <div class="calc-col">
+          <h4>Inverse: cos &theta; &rarr; Angle</h4>
+          <div class="calc-row">
+            <label for="calc-acos-val">cos &theta; =</label>
+            <input id="calc-acos-val" type="number" min="0.001" max="0.999" step="0.01" value="0.42">
+          </div>
+          <div class="calc-out" id="calc-acos-out"></div>
+        </div>
+      </div>
+
+      <div class="example">
+        <h4>Worked Example 12.3B</h4>
+        <p>(a) Find <span class="math">cos 52&deg;</span>, correct to 3 significant figures. &rarr; <span class="math">cos 52&deg; &approx; 0.616</span>.</p>
+        <p>(b) Given <span class="math">cos &theta; = 0.42</span> (&theta; acute), find &theta;, correct to 1 decimal place. &rarr; <span class="math">&theta; = cos<sup>&minus;1</sup>(0.42) &approx; 65.2&deg;</span>.</p>
+      </div>
+
+      <div class="ggb-card" data-ggb="aNumDynt" data-title="Trigonometric Ratios of Acute Angles" data-author="Ms. VW and suranteran" data-h="500">
+        <p>Explore sine, cosine and tangent values for acute angles and compare them against calculator values.</p>
+      </div>
+    </div>
+
+    <div class="sub" id="s12-3c">
+      <h3><span class="tag">C</span> Using Cosine Ratio to Find Unknowns in Right-angled Triangles</h3>
+      <div class="concept">
+        <h4>Three standard cases with Cosine</h4>
+        <ul>
+          <li><b>Find adjacent side:</b> <span class="math">adj = hyp &times; cos &theta;</span></li>
+          <li><b>Find hypotenuse:</b> <span class="math">hyp = <span class="frac"><span>adj</span><span>cos &theta;</span></span></span></li>
+          <li><b>Find acute angle:</b> <span class="math">&theta; = cos<sup>&minus;1</sup>(<span class="frac"><span>adj</span><span>hyp</span></span>)</span></li>
+        </ul>
+      </div>
+
+      <div class="example">
+        <h4>Worked Example 12.3C</h4>
+        <p>In △<i>ABC</i>, &ang;<i>C</i> = 90&deg;:</p>
+        <p>(a) Given <i>AB</i> = 15 cm and &ang;<i>A</i> = 28&deg;, find <i>AC</i> (corr. to 3 sig. fig.).<br>
+          <span class="math">cos 28&deg; = <span class="frac"><span><i>AC</i></span><span>15</span></span> &rArr; <i>AC</i> = 15 cos 28&deg; &approx; 13.2 cm</span>.</p>
+        <p>(b) Given <i>AC</i> = 10 cm and <i>AB</i> = 14 cm, find &ang;<i>A</i> (corr. to 1 d.p.).<br>
+          <span class="math">cos <i>A</i> = <span class="frac"><span>10</span><span>14</span></span> = <span class="frac"><span>5</span><span>7</span></span> &rArr; &ang;<i>A</i> = cos<sup>&minus;1</sup>(<span class="frac"><span>5</span><span>7</span></span>) &approx; 44.4&deg;</span>.</p>
+      </div>
+
+      <div data-quiz="q12-3"></div>
+    </div>
+  </section>
+
+  <!-- ==================== 12.4 ==================== -->
+  <section class="sec" id="s12-4" data-nav="12.4 Tangent Ratio">
+    <div class="sec-head"><span class="sec-no">12.4</span><h2>Tangent Ratio</h2></div>
+    <p class="obj">Objective: Understand the tangent ratio, evaluate tangent and inverse tangent with a calculator, and choose between SOH, CAH and TOA to solve triangles.</p>
+
+    <div class="sub" id="s12-4a">
+      <h3><span class="tag">A</span> Concept of Tangent Ratio</h3>
+      <div class="concept">
+        <h4>Definition of Tangent (TOA)</h4>
+        <p>In a right-angled triangle, for an acute angle <span class="math">&theta;</span>:</p>
+        <p class="eq">tan &theta; = <span class="frac"><span><span class="opp-tag">opposite side</span></span><span><span class="adj-tag">adjacent side</span></span></span></p>
+        <p>Unlike sine and cosine, the tangent ratio compares the two perpendicular legs, so <span class="math">tan &theta;</span> can be <b>less than 1</b> (when &theta; &lt; 45&deg;), <b>equal to 1</b> (at &theta; = 45&deg;), or <b>greater than 1</b> (when &theta; &gt; 45&deg;).</p>
+      </div>
+
+      <div class="explore">
+        <h4>Exploration 12.4 &nbsp;Tangent Ratio &amp; Slope Explorer</h4>
+        <p class="task">Drag vertex <i>B</i> on the grid (or use the sliders) to adjust the <span class="adj-tag">adjacent</span> (run) and <span class="opp-tag">opposite</span> (rise) sides.</p>
+        <div class="stage">
+          <svg id="ex124" viewBox="0 0 600 350" aria-label="Tangent ratio rise-over-run explorer"></svg>
+          <div class="side">
+            <div class="controls" id="ex124-ctl"></div>
+            <div class="readout" id="ex124-out"></div>
+          </div>
+        </div>
+        <p class="think">Adjust the triangle so that Opp = Adj. What is &theta;, and what is tan &theta;? Unlike sin &theta; and cos &theta;, why can tan &theta; become much larger than 1?</p>
+      </div>
+
+      <div class="example">
+        <h4>Worked Example 12.4A</h4>
+        <p>In △<i>DEF</i>, &ang;<i>E</i> = 90&deg;, <i>DE</i> = 9 cm, <i>EF</i> = 12 cm and <i>DF</i> = 15 cm. Find <span class="math">tan <i>D</i></span> and <span class="math">tan <i>F</i></span>.</p>
+        <p class="eq">tan <i>D</i> = <span class="frac"><span><i>EF</i></span><span><i>DE</i></span></span> = <span class="frac"><span>12</span><span>9</span></span> = <span class="frac"><span>4</span><span>3</span></span> &nbsp;&nbsp;&nbsp;&nbsp; tan <i>F</i> = <span class="frac"><span><i>DE</i></span><span><i>EF</i></span></span> = <span class="frac"><span>9</span><span>12</span></span> = <span class="frac"><span>3</span><span>4</span></span></p>
+      </div>
+
+      <div class="ggb-card" data-ggb="p6febcsw" data-title="Tangent Ratio" data-author="GeoGebra" data-h="500">
+        <p>Investigate the tangent ratio as the opposite and adjacent sides change.</p>
+      </div>
+
+      <div class="ggb-card" data-ggb="PzUwx72A" data-title="Tangent Ratio Exploration" data-author="GeoGebra" data-h="500">
+        <p>Explore why the tangent ratio equals the slope of the hypotenuse and how it grows rapidly near 90&deg;.</p>
+      </div>
+    </div>
+
+    <div class="sub" id="s12-4b">
+      <h3><span class="tag">B</span> Finding Tangent Ratio &amp; Angle Using Calculators</h3>
+      <div class="calc-box" aria-label="Interactive tangent calculator check">
+        <div class="calc-col">
+          <h4>Forward: Angle &rarr; tan &theta;</h4>
+          <div class="calc-row">
+            <label for="calc-tan-deg">&theta; =</label>
+            <input id="calc-tan-deg" type="number" min="0.1" max="89.5" step="0.5" value="64">
+            <span>&deg;</span>
+          </div>
+          <div class="calc-out" id="calc-tan-out"></div>
+        </div>
+        <div class="calc-col">
+          <h4>Inverse: tan &theta; &rarr; Angle</h4>
+          <div class="calc-row">
+            <label for="calc-atan-val">tan &theta; =</label>
+            <input id="calc-atan-val" type="number" min="0.01" max="50" step="0.05" value="1.65">
+          </div>
+          <div class="calc-out" id="calc-atan-out"></div>
+        </div>
+      </div>
+
+      <div class="example">
+        <h4>Worked Example 12.4B</h4>
+        <p>(a) Find <span class="math">tan 64&deg;</span>, correct to 3 significant figures. &rarr; <span class="math">tan 64&deg; &approx; 2.05</span>.</p>
+        <p>(b) Given <span class="math">tan &theta; = 1.65</span> (&theta; acute), find &theta;, correct to 1 decimal place. &rarr; <span class="math">&theta; = tan<sup>&minus;1</sup>(1.65) &approx; 58.8&deg;</span>.</p>
+      </div>
+    </div>
+
+    <div class="sub" id="s12-4c">
+      <h3><span class="tag">C</span> Using Tangent Ratio to Find Unknowns in Right-angled Triangles</h3>
+      <div class="concept">
+        <h4>SOH &ndash; CAH &ndash; TOA Summary</h4>
+        <div class="soh-grid">
+          <div class="soh-card">
+            <div class="soh-big">SOH</div>
+            <div><span class="math">sin &theta; = <span class="frac"><span>opp</span><span>hyp</span></span></span></div>
+          </div>
+          <div class="soh-card">
+            <div class="soh-big">CAH</div>
+            <div><span class="math">cos &theta; = <span class="frac"><span>adj</span><span>hyp</span></span></span></div>
+          </div>
+          <div class="soh-card">
+            <div class="soh-big">TOA</div>
+            <div><span class="math">tan &theta; = <span class="frac"><span>opp</span><span>adj</span></span></span></div>
+          </div>
+        </div>
+        <p>When solving a right-angled triangle: (1) mark the given angle &theta;, (2) label the two relevant sides (known and unknown) as <b>opp</b>, <b>adj</b>, or <b>hyp</b>, and (3) choose SOH, CAH, or TOA.</p>
+      </div>
+
+      <div class="example">
+        <h4>Worked Example 12.4C</h4>
+        <p>In △<i>ABC</i>, &ang;<i>C</i> = 90&deg;:</p>
+        <p>(a) Given <i>AC</i> = 14 cm and &ang;<i>A</i> = 37&deg;, find <i>BC</i> (corr. to 3 sig. fig.).<br>
+          <span class="math">tan 37&deg; = <span class="frac"><span><i>BC</i></span><span>14</span></span> &rArr; <i>BC</i> = 14 tan 37&deg; &approx; 10.5 cm</span>.</p>
+        <p>(b) Given <i>BC</i> = 18 cm and &ang;<i>A</i> = 54&deg;, find <i>AC</i> (corr. to 3 sig. fig.).<br>
+          <span class="math">tan 54&deg; = <span class="frac"><span>18</span><span><i>AC</i></span></span> &rArr; <i>AC</i> = <span class="frac"><span>18</span><span>tan 54&deg;</span></span> &approx; 13.1 cm</span>.</p>
+      </div>
+
+      <div class="ggb-card" data-ggb="jXFyk9Wr" data-title="Finding Unknown Sides Practice" data-author="Tim Brzezinski" data-h="520">
+        <p>Practise choosing between sine, cosine and tangent to solve for unknown sides in right-angled triangles.</p>
+      </div>
+
+      <div data-quiz="q12-4"></div>
+    </div>
+  </section>
+
+  <!-- ==================== 12.5 ==================== -->
+  <section class="sec" id="s12-5" data-nav="12.5 Properties & Applications">
+    <div class="sec-head"><span class="sec-no">12.5</span><h2>Properties and Applications of Trigonometric Ratios</h2></div>
+    <p class="obj">Objective: Apply fundamental trigonometric identities, split plane figures into right-angled triangles, and solve real-life problems involving elevation, depression, gradient and bearings.</p>
+
+    <div class="sub" id="s12-5a">
+      <h3><span class="tag">A</span> Properties of Trigonometric Ratios</h3>
+      <div class="concept">
+        <h4>Fundamental Identities (for <span class="math">0&deg; &lt; &theta; &lt; 90&deg;</span>)</h4>
+        <ul>
+          <li><b>Bounds:</b> <span class="math">0 &lt; sin &theta; &lt; 1</span>, &nbsp; <span class="math">0 &lt; cos &theta; &lt; 1</span>, &nbsp; <span class="math">tan &theta; &gt; 0</span>.</li>
+          <li><b>Pythagorean identity:</b> <span class="math">sin<sup>2</sup> &theta; + cos<sup>2</sup> &theta; = 1</span> &nbsp;(note: <span class="math">sin<sup>2</sup> &theta;</span> means <span class="math">(sin &theta;)<sup>2</sup></span>).</li>
+          <li><b>Quotient identity:</b> <span class="math">tan &theta; = <span class="frac"><span>sin &theta;</span><span>cos &theta;</span></span></span>.</li>
+          <li><b>Complementary angles:</b> <span class="math">sin(90&deg; &minus; &theta;) = cos &theta;</span>, &nbsp; <span class="math">cos(90&deg; &minus; &theta;) = sin &theta;</span>, &nbsp; <span class="math">tan(90&deg; &minus; &theta;) = <span class="frac"><span>1</span><span>tan &theta;</span></span></span>.</li>
+        </ul>
+      </div>
+
+      <div class="explore">
+        <h4>Exploration 12.5A &nbsp;Trigonometric Identities on a Unit-Hypotenuse Triangle</h4>
+        <p class="task">When the hypotenuse is <b>1</b>, the opposite side has length <span class="math">sin &theta;</span> and the adjacent side has length <span class="math">cos &theta;</span>. Slide <span class="math">&theta;</span> to test all four properties simultaneously.</p>
+        <div class="stage">
+          <svg id="ex125a" viewBox="0 0 600 350" aria-label="Unit hypotenuse trigonometric identities explorer"></svg>
+          <div class="side">
+            <div class="controls" id="ex125a-ctl"></div>
+            <div class="readout" id="ex125a-out"></div>
+          </div>
+        </div>
+        <p class="think">Why must <span class="math">sin<sup>2</sup> &theta; + cos<sup>2</sup> &theta;</span> always equal 1 (hint: apply Pythagoras&rsquo; theorem to the triangle)? Why does the opposite side of <span class="math">&theta;</span> equal the adjacent side of <span class="math">(90&deg; &minus; &theta;)</span>?</p>
+      </div>
+
+      <div class="example">
+        <h4>Worked Example 12.5A</h4>
+        <p>(a) Given that <span class="math">sin &theta; = <span class="frac"><span>3</span><span>5</span></span></span> where &theta; is acute, find <span class="math">cos &theta;</span> and <span class="math">tan &theta;</span> without finding &theta;.<br>
+          Using <span class="math">sin<sup>2</sup> &theta; + cos<sup>2</sup> &theta; = 1</span>:<br>
+          <span class="math">cos<sup>2</sup> &theta; = 1 &minus; (<span class="frac"><span>3</span><span>5</span></span>)<sup>2</sup> = 1 &minus; <span class="frac"><span>9</span><span>25</span></span> = <span class="frac"><span>16</span><span>25</span></span> &rArr; cos &theta; = <span class="frac"><span>4</span><span>5</span></span></span> &nbsp;(since <span class="math">cos &theta; &gt; 0</span>).<br>
+          <span class="math">tan &theta; = <span class="frac"><span>sin &theta;</span><span>cos &theta;</span></span> = <span class="frac"><span>3/5</span><span>4/5</span></span> = <span class="frac"><span>3</span><span>4</span></span></span>.</p>
+        <p>(b) Simplify <span class="math"><span class="frac"><span>sin 25&deg;</span><span>cos 65&deg;</span></span> + sin<sup>2</sup> 40&deg; + cos<sup>2</sup> 40&deg;</span>.<br>
+          Since <span class="math">sin 25&deg; = cos(90&deg; &minus; 25&deg;) = cos 65&deg;</span> and <span class="math">sin<sup>2</sup> 40&deg; + cos<sup>2</sup> 40&deg; = 1</span>, the expression equals <span class="math">1 + 1 = 2</span>.</p>
+      </div>
+
+      <div class="ggb-card" data-ggb="PadktXVn" data-title="Visualizing the Pythagorean Trigonometric Identity" data-author="GeoGebra" data-h="500">
+        <p>Observe visually why <span class="math">sin<sup>2</sup> &theta; + cos<sup>2</sup> &theta; = 1</span> holds for every acute angle &theta;.</p>
+      </div>
+
+      <div class="ggb-card" data-ggb="jhj2Xnnd" data-title="Sine and Cosine of Complementary Angles" data-author="Math Cubed" data-h="500">
+        <p>Compare the sine of an angle with the cosine of its complement <span class="math">(90&deg; &minus; &theta;)</span>.</p>
+      </div>
+
+      <div data-quiz="q12-5a"></div>
+    </div>
+
+    <div class="sub" id="s12-5b">
+      <h3><span class="tag">B</span> Solving Problems Involving Plane Figures</h3>
+      <div class="concept">
+        <h4>Splitting Plane Figures into Right-angled Triangles</h4>
+        <p>Many plane figures do not contain right angles at first glance. Add a helpful auxiliary line:</p>
+        <ul>
+          <li><b>Isosceles triangle:</b> drop the perpendicular from the apex to the base &mdash; it bisects both the base and the apex angle.</li>
+          <li><b>Rectangle:</b> draw a diagonal to form two congruent right-angled triangles.</li>
+          <li><b>Trapezium:</b> drop perpendicular(s) from the top vertices to the longer parallel base to split it into a rectangle and right-angled triangle(s).</li>
+        </ul>
+      </div>
+
+      <div class="explore">
+        <h4>Exploration 12.5B &nbsp;Splitting Plane Figures</h4>
+        <p class="task">Choose a plane figure, adjust its dimensions, and see how a dashed auxiliary line creates a right-angled triangle that we can solve with trigonometry.</p>
+        <div class="stage">
+          <svg id="ex125b" viewBox="0 0 600 350" aria-label="Splitting plane figures into right-angled triangles"></svg>
+          <div class="side">
+            <div class="controls" id="ex125b-ctl"></div>
+            <div class="readout" id="ex125b-out"></div>
+          </div>
+        </div>
+        <p class="think">In an isosceles triangle, why does the perpendicular from the apex bisect the base? In a trapezium with two non-parallel slanted sides, what extra piece of information do we know once we subtract the shorter parallel side from the longer one?</p>
+      </div>
+
+      <div class="example">
+        <h4>Worked Example 12.5B</h4>
+        <p>(a) <b>Isosceles triangle:</b> In △<i>ABC</i>, <i>AB</i> = <i>AC</i> = 10 cm and &ang;<i>B</i> = &ang;<i>C</i> = 65&deg;. Find the base <i>BC</i> (corr. to 3 sig. fig.).<br>
+          Draw <i>AD</i> &perp; <i>BC</i>. Then <i>BD</i> = <i>DC</i> and &ang;<i>ADB</i> = 90&deg;.<br>
+          <span class="math"><i>BD</i> = 10 cos 65&deg; &approx; 4.226 cm &rArr; <i>BC</i> = 2 &times; 4.226 &approx; 8.45 cm</span>.</p>
+        <p>(b) <b>Right trapezium:</b> In trapezium <i>ABCD</i>, <i>AD</i> &parallel; <i>BC</i>, &ang;<i>A</i> = &ang;<i>B</i> = 90&deg;, <i>AD</i> = 8 cm, <i>BC</i> = 14 cm and <i>AB</i> = 5 cm. Find &ang;<i>C</i> (corr. to 1 d.p.).<br>
+          Drop <i>DE</i> &perp; <i>BC</i>. Then <i>ABED</i> is a rectangle, so <i>DE</i> = 5 cm and <i>EC</i> = 14 &minus; 8 = 6 cm.<br>
+          <span class="math">tan <i>C</i> = <span class="frac"><span>5</span><span>6</span></span> &rArr; &ang;<i>C</i> &approx; 39.8&deg;</span>.</p>
+      </div>
+
+      <div data-quiz="q12-5b"></div>
+    </div>
+
+    <div class="sub" id="s12-5c">
+      <h3><span class="tag">C</span> Solving Real-life Problems</h3>
+      <div class="concept">
+        <h4>Angles of Elevation &amp; Depression, Gradient and Bearings</h4>
+        <ul>
+          <li><b>Angle of elevation / depression:</b> always measured between the <b>horizontal line</b> and the line of sight. By alternate angles (<span class="math">alt. &ang;s, &parallel; lines</span>), the angle of elevation of <i>B</i> from <i>A</i> equals the angle of depression of <i>A</i> from <i>B</i>.</li>
+          <li><b>Gradient (slope):</b> <span class="math">gradient = <span class="frac"><span>vertical distance</span><span>horizontal distance</span></span> = tan &theta;</span>. A gradient of <span class="math">1 : <i>n</i></span> means <span class="math">tan &theta; = <span class="frac"><span>1</span><span><i>n</i></span></span></span>.</li>
+          <li><b>Compass bearing:</b> measured from North (N) or South (S) towards East (E) or West (W) by an acute angle, e.g. <span class="math">N37&deg;E</span> or <span class="math">S50&deg;W</span>.</li>
+          <li><b>True bearing:</b> 3-digit angle measured <b>clockwise from North</b> (000&deg; to 360&deg;), e.g. <span class="math">037&deg;</span> or <span class="math">230&deg;</span>.</li>
+        </ul>
+      </div>
+
+      <div class="explore">
+        <h4>Exploration 12.5C &nbsp;Real-Life Trigonometry Simulator</h4>
+        <p class="task">Switch between <b>Elevation &amp; Depression</b>, <b>Gradient (1 : <i>n</i>)</b> and <b>Compass &amp; True Bearings</b> to explore each real-life model.</p>
+        <div class="stage">
+          <svg id="ex125c" viewBox="0 0 600 350" aria-label="Real-life trigonometry simulator"></svg>
+          <div class="side">
+            <div class="controls" id="ex125c-ctl"></div>
+            <div class="readout" id="ex125c-out"></div>
+          </div>
+        </div>
+        <p class="think">Why is the angle of elevation from a boat to a cliff top always equal to the angle of depression from the cliff top to the boat? And if the true bearing of <i>P</i> from <i>O</i> is 053&deg;, what is the true bearing of <i>O</i> from <i>P</i>?</p>
+      </div>
+
+      <div class="example">
+        <h4>Worked Example 12.5C</h4>
+        <p>(a) <b>Angle of depression:</b> From the top of a 50 m cliff, the angle of depression of a boat is 32&deg;. Find the horizontal distance from the boat to the foot of the cliff (corr. to 3 sig. fig.).<br>
+          The angle of elevation from the boat is also 32&deg;. Horizontal distance <span class="math">= <span class="frac"><span>50</span><span>tan 32&deg;</span></span> &approx; 80.0 m</span>.</p>
+        <p>(b) <b>Gradient:</b> A ramp has a gradient of 1 : 5. Find its angle of inclination &theta; (corr. to 1 d.p.).<br>
+          <span class="math">tan &theta; = <span class="frac"><span>1</span><span>5</span></span> = 0.2 &rArr; &theta; &approx; 11.3&deg;</span>.</p>
+        <p>(c) <b>Bearings:</b> A ship sails 12 km due East from port <i>O</i> to <i>A</i>, then 16 km due North to <i>B</i>. Find the distance <i>OB</i> and the true bearing of <i>B</i> from <i>O</i> (corr. to 1 d.p.).<br>
+          By Pythagoras&rsquo; theorem, <span class="math"><i>OB</i> = <span class="sqrt">&radic;<span>12<sup>2</sup> + 16<sup>2</sup></span></span> = 20 km</span>.<br>
+          In △<i>OAB</i> (&ang;<i>A</i> = 90&deg;), <span class="math">tan &ang;<i>NOB</i> = <span class="frac"><span>12</span><span>16</span></span> = 0.75 &rArr; &ang;<i>NOB</i> &approx; 36.9&deg;</span>.<br>
+          So the compass bearing is <span class="math">N36.9&deg;E</span> and the true bearing is <span class="math">036.9&deg;</span>.</p>
+      </div>
+
+      <div class="ggb-card" data-ggb="wwrwfnka" data-title="Angles of Elevation and Depression" data-author="Patrick Chung" data-h="500">
+        <p>Move the observer and target to compare the horizontal lines, line of sight, angle of elevation and angle of depression.</p>
+      </div>
+
+      <div class="ggb-card" data-ggb="m5kUz6qh" data-title="Bearings in Navigation" data-author="Tim Brzezinski" data-h="500">
+        <p>Explore how bearings are measured clockwise from North and practise converting between directions and bearings.</p>
+      </div>
+
+      <div data-quiz="q12-5c"></div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <span>&larr; <a href="../s2-ch11-areas-volumes-2/index.html">Chapter 11: Areas and Volumes (II)</a></span>
+    <span><a href="../../index.html">Back to Hub</a> &rarr;</span>
+  </div>
+</footer>
+<div id="mx-errors" role="alert" hidden></div>
+
+<script>
+/* =====================================================================
+   F2 MATH INTERACTIVE — SHARED TOOLKIT "MX" v1
+   Keep this <script> block IDENTICAL in every chapter (copy verbatim).
+   RULES: no template literals, no literal dollar sign anywhere.
+   ===================================================================== */
+(function(){
+'use strict';
+var MX = window.MX = {};
+MX.errors = [];
+function showErr(msg){
+  MX.errors.push(msg);
+  var b = document.getElementById('mx-errors');
+  if (b){ b.hidden = false; b.textContent = 'Script error: ' + MX.errors.join(' | '); }
+}
+MX.reportError = showErr;
+window.addEventListener('error', function(e){ showErr(String(e.message || e)); });
+
+/* ---- DOM helpers ---- */
+MX.q = function(s, r){ return (r || document).querySelector(s); };
+MX.qa = function(s, r){ return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
+MX.el = function(tag, attrs, html){
+  var e = document.createElement(tag);
+  if (attrs){ for (var k in attrs){ if (k === 'class') e.className = attrs[k]; else e.setAttribute(k, attrs[k]); } }
+  if (html != null) e.innerHTML = html;
+  return e;
+};
+MX.NS = 'http://www.w3.org/2000/svg';
+MX.svg = function(tag, attrs, parent){
+  var e = document.createElementNS(MX.NS, tag);
+  if (attrs){ for (var k in attrs) e.setAttribute(k, attrs[k]); }
+  if (parent) parent.appendChild(e);
+  return e;
+};
+MX.attr = function(e, attrs){ for (var k in attrs) e.setAttribute(k, attrs[k]); return e; };
+MX.clear = function(e){ while (e.firstChild) e.removeChild(e.firstChild); return e; };
+
+/* ---- number helpers (output HTML strings) ---- */
+MX.clamp = function(x, a, b){ return Math.max(a, Math.min(b, x)); };
+MX.round = function(x, dp){ var p = Math.pow(10, dp || 0); return Math.round(x * p) / p; };
+MX.gcd = function(a, b){ a = Math.abs(a); b = Math.abs(b); while (b){ var t = b; b = a % b; a = t; } return a; };
+MX.lcm = function(a, b){ return Math.abs(a * b) / MX.gcd(a, b); };
+/* MX.num(x, dp): rounds to dp (default 2), drops trailing zeros, uses &minus; */
+MX.num = function(x, dp){
+  if (dp == null) dp = 2;
+  var r = MX.round(x, dp);
+  if (r === 0) return '0';
+  var s = String(Math.abs(r));
+  return (r < 0 ? '&minus;' : '') + s;
+};
+/* MX.fixed(x, dp): fixed decimals, uses &minus; */
+MX.fixed = function(x, dp){
+  var s = Math.abs(x).toFixed(dp);
+  return (x < 0 && Number(s) !== 0 ? '&minus;' : '') + s;
+};
+MX.frac = function(n, d){ return '<span class="frac"><span>' + n + '</span><span>' + d + '</span></span>'; };
+MX.sqrt = function(x){ return '<span class="sqrt">&radic;<span>' + x + '</span></span>'; };
+MX.v = function(name){ return '<i>' + name + '</i>'; };
+/* signed term for building expressions: MX.signed(-3) -> " &minus; 3", MX.signed(3) -> " + 3" */
+MX.signed = function(x, dp){ return (x < 0 ? ' &minus; ' : ' + ') + MX.num(Math.abs(x), dp); };
+
+/* ---- geometry helpers ---- */
+MX.rad = function(d){ return d * Math.PI / 180; };
+MX.deg = function(r){ return r * 180 / Math.PI; };
+MX.dist = function(a, b){ return Math.hypot(a.x - b.x, a.y - b.y); };
+MX.mid = function(a, b){ return { x: (a.x + b.x) / 2, y: (a.y + b.y) / 2 }; };
+/* angle ABC (at vertex B) in degrees, 0..180 */
+MX.angle = function(A, B, C){
+  var v1x = A.x - B.x, v1y = A.y - B.y, v2x = C.x - B.x, v2y = C.y - B.y;
+  var c = (v1x * v2x + v1y * v2y) / (Math.hypot(v1x, v1y) * Math.hypot(v2x, v2y) || 1);
+  return MX.deg(Math.acos(MX.clamp(c, -1, 1)));
+};
+/* SVG path for an angle arc at B between rays BA and BC, radius r */
+MX.arcPath = function(A, B, C, r){
+  var a1 = Math.atan2(A.y - B.y, A.x - B.x), a2 = Math.atan2(C.y - B.y, C.x - B.x);
+  var d = a2 - a1; while (d <= -Math.PI) d += 2 * Math.PI; while (d > Math.PI) d -= 2 * Math.PI;
+  var p1 = { x: B.x + r * Math.cos(a1), y: B.y + r * Math.sin(a1) };
+  var p2 = { x: B.x + r * Math.cos(a1 + d), y: B.y + r * Math.sin(a1 + d) };
+  return 'M' + B.x + ' ' + B.y + ' L' + p1.x + ' ' + p1.y + ' A' + r + ' ' + r + ' 0 0 ' + (d > 0 ? 1 : 0) + ' ' + p2.x + ' ' + p2.y + ' Z';
+};
+/* point on the angle bisector at B, distance r (for placing angle labels) */
+MX.bisectorPoint = function(A, B, C, r){
+  var a1 = Math.atan2(A.y - B.y, A.x - B.x), a2 = Math.atan2(C.y - B.y, C.x - B.x);
+  var d = a2 - a1; while (d <= -Math.PI) d += 2 * Math.PI; while (d > Math.PI) d -= 2 * Math.PI;
+  var m = a1 + d / 2;
+  return { x: B.x + r * Math.cos(m), y: B.y + r * Math.sin(m) };
+};
+
+/* ---- pointer / dragging ---- */
+MX.pointer = function(svg, evt){
+  var pt = svg.createSVGPoint(); pt.x = evt.clientX; pt.y = evt.clientY;
+  var m = svg.getScreenCTM(); if (!m) return { x: 0, y: 0 };
+  var p = pt.matrixTransform(m.inverse());
+  return { x: p.x, y: p.y };
+};
+/* MX.draggable(svg, element, { onMove: function(x,y){}, constrain: function(x,y){ return {x:..,y:..}; }, onEnd: fn }) */
+MX.draggable = function(svg, el, opts){
+  var active = false;
+  el.classList.add('drag'); el.style.touchAction = 'none';
+  el.addEventListener('pointerdown', function(e){ active = true; el.classList.add('dragging'); try { el.setPointerCapture(e.pointerId); } catch (err) {} e.preventDefault(); });
+  el.addEventListener('pointermove', function(e){
+    if (!active) return;
+    var p = MX.pointer(svg, e);
+    if (opts.constrain){ var c = opts.constrain(p.x, p.y); if (c) p = c; }
+    opts.onMove(p.x, p.y);
+  });
+  function end(){ if (active){ active = false; el.classList.remove('dragging'); if (opts.onEnd) opts.onEnd(); } }
+  el.addEventListener('pointerup', end); el.addEventListener('pointercancel', end);
+};
+
+/* ---- sliders ----
+   MX.slider(parentOrSelector, {label, min, max, step, value, format: fn(v)->html, onInput: fn(v)})
+   Calls onInput once immediately (unless silent:true). Returns the <input>. */
+MX.slider = function(parent, o){
+  var p = typeof parent === 'string' ? MX.q(parent) : parent;
+  var wrap = MX.el('label', { 'class': 'slider' });
+  wrap.appendChild(MX.el('span', { 'class': 'sl-lab' }, o.label || ''));
+  var inp = MX.el('input', { type: 'range', min: o.min, max: o.max, step: o.step || 1, value: o.value });
+  var out = MX.el('output', { 'class': 'sl-val' });
+  wrap.appendChild(inp); wrap.appendChild(out); p.appendChild(wrap);
+  function upd(){ var v = parseFloat(inp.value); out.innerHTML = o.format ? o.format(v) : String(v); if (o.onInput) o.onInput(v); }
+  inp.addEventListener('input', upd);
+  inp.refresh = upd;
+  if (!o.silent) upd();
+  return inp;
+};
+
+/* ---- storage & progress ---- */
+var store = (function(){ try { var k = '__mx'; localStorage.setItem(k, k); localStorage.removeItem(k); return localStorage; } catch (e) { return null; } })();
+MX.store = store;
+MX.chapter = document.body.getAttribute('data-chapter') || 'unknown';
+var KEY = 'f2math:' + MX.chapter;
+var prog = { done: {} };
+try { if (store){ var saved = JSON.parse(store.getItem(KEY) || 'null'); if (saved && saved.done) prog.done = saved.done; } } catch (e) {}
+function updateProgress(){
+  var items = MX.qa('.q-item');
+  var n = 0;
+  items.forEach(function(it){ if (prog.done[it.getAttribute('data-qid')]){ n++; it.classList.add('done'); } });
+  var pill = document.getElementById('mx-prog');
+  if (pill) pill.textContent = 'Quick checks: ' + n + '/' + items.length;
+  if (store){ try { store.setItem(KEY, JSON.stringify({ done: prog.done, count: n, total: items.length, updated: Date.now() })); } catch (e) {} }
+}
+MX.markDone = function(qid){ prog.done[qid] = 1; updateProgress(); };
+
+/* ---- quick-check quiz ----
+   MX.quiz('q1-2a', [ item, ... ])  renders into <div data-quiz="q1-2a"></div>
+   item (multiple choice): { level:1|2, question_html, options:[html,...], answer: index, solution_html }
+   item (numeric):         { level, question_html, answer: number | [numbers], tol: 0.01, unit_html, solution_html }
+   item (short text):      { level, question_html, accept: ['3:4', ...], solution_html }   (compared ignoring spaces/case)
+   Numeric answers accept decimals, negatives and fractions such as 3/4 or -5/2. */
+function parseNum(s){
+  s = String(s).replace(/\s+/g, '').replace(/\u2212/g, '-');
+  if (s === '') return NaN;
+  if (s.indexOf('/') > 0){ var p = s.split('/'); if (p.length === 2) return parseFloat(p[0]) / parseFloat(p[1]); return NaN; }
+  return Number(s);
+}
+MX.parseNum = parseNum;
+function norm(s){ return String(s).toLowerCase().replace(/\s+/g, '').replace(/\u2212/g, '-'); }
+MX.quiz = function(id, items){
+  var box = MX.q('[data-quiz="' + id + '"]');
+  if (!box){ showErr('Quiz container missing: ' + id); return; }
+  box.classList.add('quiz');
+  box.appendChild(MX.el('div', { 'class': 'quiz-head' }, '&#10003; Quick Check'));
+  items.forEach(function(it, i){
+    var qid = id + '-' + (i + 1);
+    var card = MX.el('div', { 'class': 'q-item', 'data-qid': qid });
+    var lv = it.level ? '<span class="lv lv' + it.level + '">Level ' + it.level + '</span>' : '';
+    card.innerHTML = '<div class="q-top"><span class="q-no">Q' + (i + 1) + '</span>' + lv + '</div><div class="q-text">' + it.question_html + '</div>';
+    var fb = MX.el('div', { 'class': 'q-fb', 'aria-live': 'polite' }); fb.hidden = true;
+    var sol = MX.el('div', { 'class': 'q-sol' }, '<b>Solution</b><div>' + (it.solution_html || '') + '</div>'); sol.hidden = true;
+    var showBtn = MX.el('button', { 'class': 'btn ghost sm q-show', type: 'button' }, 'Show solution'); showBtn.hidden = true;
+    showBtn.addEventListener('click', function(){ sol.hidden = false; showBtn.hidden = true; });
+    function win(){ card.classList.add('answered'); fb.hidden = false; fb.className = 'q-fb ok'; fb.innerHTML = '&#10004; Correct!'; sol.hidden = false; showBtn.hidden = true; MX.markDone(qid); }
+    function lose(msg){ fb.hidden = false; fb.className = 'q-fb bad'; fb.innerHTML = msg || '&#10008; Not quite &mdash; try again.'; if (sol.hidden) showBtn.hidden = false; }
+    if (it.options){
+      var opts = MX.el('div', { 'class': 'q-opts' });
+      it.options.forEach(function(o, j){
+        var b = MX.el('button', { 'class': 'q-opt', type: 'button' }, '<span class="q-letter">' + String.fromCharCode(65 + j) + '</span><span>' + o + '</span>');
+        b.addEventListener('click', function(){
+          if (card.classList.contains('answered')) return;
+          if (j === it.answer){ b.classList.add('right'); MX.qa('.q-opt', opts).forEach(function(x){ x.disabled = true; }); win(); }
+          else { b.classList.add('wrong'); b.disabled = true; lose(); }
+        });
+        opts.appendChild(b);
+      });
+      card.appendChild(opts);
+    } else {
+      var row = MX.el('div', { 'class': 'q-input' });
+      var inp = MX.el('input', { type: 'text', inputmode: it.accept ? 'text' : 'decimal', placeholder: 'Your answer', 'aria-label': 'Answer' });
+      var chk = MX.el('button', { 'class': 'btn sm', type: 'button' }, 'Check');
+      row.appendChild(inp);
+      if (it.unit_html) row.appendChild(MX.el('span', null, it.unit_html));
+      row.appendChild(chk);
+      card.appendChild(row);
+      var check = function(){
+        if (card.classList.contains('answered')) return;
+        var ok = false;
+        if (it.accept){ var u = norm(inp.value); ok = it.accept.some(function(a){ return norm(a) === u; }); }
+        else {
+          var v = parseNum(inp.value);
+          if (isNaN(v)){ lose('Please enter a number (decimals or fractions like 3/4).'); return; }
+          var tol = it.tol != null ? it.tol : 1e-6;
+          var ans = [].concat(it.answer);
+          ok = ans.some(function(a){ return Math.abs(v - a) <= tol; });
+        }
+        if (ok){ inp.disabled = true; chk.disabled = true; win(); } else lose();
+      };
+      chk.addEventListener('click', check);
+      inp.addEventListener('keydown', function(e){ if (e.key === 'Enter' && !e.isComposing && e.keyCode !== 229){ e.preventDefault(); check(); } });
+    }
+    card.appendChild(fb); card.appendChild(showBtn); card.appendChild(sol);
+    box.appendChild(card);
+  });
+};
+
+/* ---- GeoGebra sample cards (lazy-loaded; page works fully offline without them) ----
+   <div class="ggb-card" data-ggb="MATERIAL_ID" data-title="..." data-author="..." data-h="520"><p>Task...</p></div> */
+MX.ggbInit = function(){
+  MX.qa('.ggb-card[data-ggb]').forEach(function(c){
+    if (c.getAttribute('data-ready')) return;
+    c.setAttribute('data-ready', '1');
+    var id = c.getAttribute('data-ggb');
+    var title = c.getAttribute('data-title') || 'GeoGebra applet';
+    var author = c.getAttribute('data-author');
+    var h = parseInt(c.getAttribute('data-h') || '520', 10);
+    var url = 'https://www.geogebra.org/m/' + id;
+    var task = c.innerHTML;
+    c.innerHTML = '<div class="ggb-head"><span class="ggb-badge">GeoGebra</span><b></b>' + (author ? '<span class="ggb-by"></span>' : '') + '</div>' +
+      '<div class="ggb-task">' + task + '</div>' +
+      '<div class="ggb-actions"><button class="btn ggb-load" type="button">&#9654; Load applet here</button>' +
+      '<a class="btn ghost" target="_blank" rel="noopener">Open on geogebra.org &#8599;</a><span class="ggb-note">Requires internet</span></div>' +
+      '<div class="ggb-frame" hidden></div>';
+    c.querySelector('.ggb-head b').textContent = title;
+    if (author) c.querySelector('.ggb-by').textContent = 'by ' + author;
+    c.querySelector('a.btn').setAttribute('href', url);
+    c.querySelector('.ggb-load').addEventListener('click', function(){
+      var f = c.querySelector('.ggb-frame');
+      f.hidden = false;
+      var w = Math.max(300, Math.min(1000, Math.round(c.clientWidth - 34)));
+      var src = 'https://www.geogebra.org/material/iframe/id/' + id + '/width/' + w + '/height/' + h +
+        '/border/888888/sfsb/true/smb/false/stb/false/stbh/false/ai/false/asb/false/sri/false/rc/false/ld/false/sdz/false/ctl/false';
+      MX.clear(f);
+      var fr = MX.el('iframe', { src: src, width: w, height: h, allowfullscreen: '', title: title, loading: 'lazy' });
+      f.appendChild(fr);
+      this.innerHTML = '&#8635; Reload applet';
+    });
+  });
+};
+
+/* ---- section nav with scroll-spy (native CSS scroll-target-group + IO fallback) ---- */
+MX.navInit = function(){
+  var nav = document.getElementById('secnav-in'); if (!nav) return;
+  var secs = MX.qa('main section.sec[id]');
+  var links = {};
+  secs.forEach(function(s){ var a = MX.el('a', { href: '#' + s.id }); a.textContent = s.getAttribute('data-nav') || s.id; nav.appendChild(a); links[s.id] = a; });
+  if (window.CSS && CSS.supports && CSS.supports('scroll-target-group: auto')) return;
+  if (!('IntersectionObserver' in window)) return;
+  var io = new IntersectionObserver(function(ents){
+    ents.forEach(function(en){
+      if (en.isIntersecting){
+        MX.qa('a', nav).forEach(function(a){ a.classList.remove('on'); });
+        var a = links[en.target.id]; if (a){ a.classList.add('on'); if (a.scrollIntoView && nav.scrollWidth > nav.clientWidth) nav.scrollLeft = a.offsetLeft - 40; }
+      }
+    });
+  }, { rootMargin: '-30% 0px -60% 0px' });
+  secs.forEach(function(s){ io.observe(s); });
+};
+
+/* ---- font size (projector mode, respects OS root font scale via %) ---- */
+function fontInit(){
+  var pct = 100;
+  try { if (store && store.getItem('f2math:fsPct')) pct = parseFloat(store.getItem('f2math:fsPct')) || 100; } catch (e) {}
+  function apply(){ document.documentElement.style.fontSize = pct + '%'; }
+  apply();
+  MX.qa('[data-fs]').forEach(function(b){
+    b.addEventListener('click', function(){
+      pct = MX.clamp(pct + 12.5 * parseInt(b.getAttribute('data-fs'), 10), 75, 175); apply();
+      try { if (store) store.setItem('f2math:fsPct', String(pct)); } catch (e) {}
+    });
+  });
+}
+
+/* ---- theme toggle (syncs meta[name="color-scheme"] and localStorage) ---- */
+function themeInit(){
+  var btn = document.getElementById('mx-theme');
+  var meta = MX.q('meta[name="color-scheme"]');
+  if (!btn || !meta) return;
+  var modes = ['light dark', 'light', 'dark'];
+  var labels = { 'light dark': 'Theme: Auto', 'light': 'Theme: Light', 'dark': 'Theme: Dark' };
+  var cur = meta.getAttribute('content') || 'light dark';
+  if (modes.indexOf(cur) < 0) cur = 'light dark';
+  function apply(){
+    meta.setAttribute('content', cur);
+    btn.textContent = labels[cur];
+  }
+  apply();
+  btn.addEventListener('click', function(){
+    cur = modes[(modes.indexOf(cur) + 1) % modes.length];
+    apply();
+    try { if (store){ if (cur === 'light dark') store.removeItem('f2math:theme'); else store.setItem('f2math:theme', cur); } } catch (e) {}
+  });
+}
+
+MX.navInit();
+fontInit();
+themeInit();
+document.addEventListener('DOMContentLoaded', function(){
+  MX.ggbInit();
+  updateProgress();
+  document.body.setAttribute('data-mx-ready', '1');
+});
+})();
+</script>
+
+<script>
+/* =====================================================================
+   CHAPTER SCRIPT — activities and quizzes for Chapter 12.
+   ===================================================================== */
+(function(){
+'use strict';
+
+/* ---- shared SVG drawing helpers ---- */
+function rightAngleMark(svg, V, P1, P2, s){
+  var d1 = MX.dist(V, P1) || 1, d2 = MX.dist(V, P2) || 1;
+  var u1 = { x: (P1.x - V.x) / d1 * s, y: (P1.y - V.y) / d1 * s };
+  var u2 = { x: (P2.x - V.x) / d2 * s, y: (P2.y - V.y) / d2 * s };
+  var q1 = (V.x + u1.x) + ',' + (V.y + u1.y);
+  var q2 = (V.x + u1.x + u2.x) + ',' + (V.y + u1.y + u2.y);
+  var q3 = (V.x + u2.x) + ',' + (V.y + u2.y);
+  return MX.svg('polyline', { points: q1 + ' ' + q2 + ' ' + q3, fill: 'none', stroke: '#475569', 'stroke-width': 1.6 }, svg);
+}
+
+function txt(svg, x, y, str, attrs){
+  var a = { x: x, y: y, 'text-anchor': 'middle', 'dominant-baseline': 'central' };
+  if (attrs){ for (var k in attrs) a[k] = attrs[k]; }
+  var el = MX.svg('text', a, svg);
+  el.textContent = str;
+  return el;
+}
+
+/* ---------- Exploration 12.1: Side Labeller & Similar Triangles ---------- */
+function ex121(){
+  var svg = document.getElementById('ex121');
+  var ctl = document.getElementById('ex121-ctl');
+  var out = document.getElementById('ex121-out');
+  var theta = 35, scale = 1.0, focus = 'A';
+  var C = { x: 115, y: 300 }, baseHyp = 130;
+
+  var ghostPoly = MX.svg('polygon', { fill: 'none', stroke: '#cbd5e1', 'stroke-width': 1.5, 'stroke-dasharray': '5 4' }, svg);
+  var triFill = MX.svg('polygon', { fill: '#f5f3ff', 'fill-opacity': 0.75, stroke: 'none' }, svg);
+  var arcEl = MX.svg('path', { fill: '#a855f7', 'fill-opacity': 0.22, stroke: '#7e22ce', 'stroke-width': 1.8 }, svg);
+  var sideOpp = MX.svg('line', { stroke: '#dc2626', 'stroke-width': 4, 'stroke-linecap': 'round' }, svg);
+  var sideAdj = MX.svg('line', { stroke: '#16a34a', 'stroke-width': 4, 'stroke-linecap': 'round' }, svg);
+  var sideHyp = MX.svg('line', { stroke: '#7c3aed', 'stroke-width': 4, 'stroke-linecap': 'round' }, svg);
+  var raBox = MX.svg('polyline', { fill: 'none', stroke: '#475569', 'stroke-width': 1.8 }, svg);
+
+  var lblA = txt(svg, 0, 0, 'A', { 'class': 'lbl' });
+  var lblB = txt(svg, 0, 0, 'B', { 'class': 'lbl' });
+  var lblC = txt(svg, C.x - 16, C.y + 14, 'C', { 'class': 'lbl' });
+  var lblTheta = txt(svg, 0, 0, '', { fill: '#6b21a8', 'font-size': 13, 'font-weight': 'bold' });
+  var lblOpp = txt(svg, 0, 0, '', { fill: '#dc2626', 'font-size': 13, 'font-weight': 'bold' });
+  var lblAdj = txt(svg, 0, 0, '', { fill: '#16a34a', 'font-size': 13, 'font-weight': 'bold' });
+  var lblHyp = txt(svg, 0, 0, '', { fill: '#7c3aed', 'font-size': 13, 'font-weight': 'bold' });
+  var ghostNote = txt(svg, 470, 32, 'Dashed = original (k = 1.0)', { 'class': 'lbl-s', fill: '#94a3b8' });
+
+  var btnA = MX.el('button', { 'class': 'tab-btn on', type: 'button' }, 'Focus: &ang;A');
+  var btnB = MX.el('button', { 'class': 'tab-btn', type: 'button' }, 'Focus: &ang;B');
+  var btnRow = MX.el('div', { 'class': 'tab-row' });
+  btnRow.appendChild(btnA); btnRow.appendChild(btnB);
+  ctl.appendChild(btnRow);
+
+  btnA.addEventListener('click', function(){ focus = 'A'; btnA.classList.add('on'); btnB.classList.remove('on'); draw(); });
+  btnB.addEventListener('click', function(){ focus = 'B'; btnB.classList.add('on'); btnA.classList.remove('on'); draw(); });
+
+  function draw(){
+    var rad = MX.rad(theta);
+    var gA = { x: C.x + baseHyp * Math.cos(rad), y: C.y };
+    var gB = { x: C.x, y: C.y - baseHyp * Math.sin(rad) };
+    ghostPoly.setAttribute('points', C.x + ',' + C.y + ' ' + gA.x + ',' + gA.y + ' ' + gB.x + ',' + gB.y);
+    ghostNote.style.display = (Math.abs(scale - 1) < 0.01) ? 'none' : '';
+
+    var Hpx = baseHyp * scale;
+    var A = { x: C.x + Hpx * Math.cos(rad), y: C.y };
+    var B = { x: C.x, y: C.y - Hpx * Math.sin(rad) };
+    triFill.setAttribute('points', C.x + ',' + C.y + ' ' + A.x + ',' + A.y + ' ' + B.x + ',' + B.y);
+    raBox.setAttribute('points', C.x + ',' + (C.y - 14) + ' ' + (C.x + 14) + ',' + (C.y - 14) + ' ' + (C.x + 14) + ',' + C.y);
+
+    MX.attr(lblA, { x: A.x + 14, y: A.y + 12 });
+    MX.attr(lblB, { x: B.x - 14, y: B.y - 12 });
+
+    var hypLen = 10 * scale;
+    var bcLen = hypLen * Math.sin(rad);
+    var acLen = hypLen * Math.cos(rad);
+
+    MX.attr(sideHyp, { x1: A.x, y1: A.y, x2: B.x, y2: B.y });
+    var hypMid = MX.mid(A, B);
+    MX.attr(lblHyp, { x: hypMid.x + 36, y: hypMid.y - 12 });
+    lblHyp.textContent = 'hyp = ' + hypLen.toFixed(1);
+
+    var oppLen, adjLen, activeAngle;
+    if (focus === 'A'){
+      oppLen = bcLen; adjLen = acLen; activeAngle = theta;
+      MX.attr(sideOpp, { x1: B.x, y1: B.y, x2: C.x, y2: C.y });
+      MX.attr(sideAdj, { x1: A.x, y1: A.y, x2: C.x, y2: C.y });
+      arcEl.setAttribute('d', MX.arcPath(C, A, B, 28));
+      var bpA = MX.bisectorPoint(C, A, B, 44);
+      MX.attr(lblTheta, { x: bpA.x, y: bpA.y });
+      lblTheta.textContent = theta + '\u00b0';
+      MX.attr(lblOpp, { x: C.x - 44, y: (B.y + C.y) / 2 });
+      lblOpp.textContent = 'opp = ' + oppLen.toFixed(2);
+      MX.attr(lblAdj, { x: (A.x + C.x) / 2, y: C.y + 22 });
+      lblAdj.textContent = 'adj = ' + adjLen.toFixed(2);
+    } else {
+      oppLen = acLen; adjLen = bcLen; activeAngle = 90 - theta;
+      MX.attr(sideOpp, { x1: A.x, y1: A.y, x2: C.x, y2: C.y });
+      MX.attr(sideAdj, { x1: B.x, y1: B.y, x2: C.x, y2: C.y });
+      arcEl.setAttribute('d', MX.arcPath(A, B, C, 28));
+      var bpB = MX.bisectorPoint(A, B, C, 44);
+      MX.attr(lblTheta, { x: bpB.x, y: bpB.y });
+      lblTheta.textContent = activeAngle + '\u00b0';
+      MX.attr(lblOpp, { x: (A.x + C.x) / 2, y: C.y + 22 });
+      lblOpp.textContent = 'opp = ' + oppLen.toFixed(2);
+      MX.attr(lblAdj, { x: C.x - 44, y: (B.y + C.y) / 2 });
+      lblAdj.textContent = 'adj = ' + adjLen.toFixed(2);
+    }
+
+    out.innerHTML = '<table>' +
+      '<tr><th>Chosen angle</th><td>&ang;' + focus + ' = ' + activeAngle + '&deg;</td></tr>' +
+      '<tr><td class="opp-tag">Opposite</td><td>' + oppLen.toFixed(2) + '</td></tr>' +
+      '<tr><td class="adj-tag">Adjacent</td><td>' + adjLen.toFixed(2) + '</td></tr>' +
+      '<tr><td class="hyp-tag">Hypotenuse</td><td>' + hypLen.toFixed(2) + '</td></tr>' +
+      '<tr><th>opp / hyp</th><td><b>' + (oppLen / hypLen).toFixed(4) + '</b></td></tr>' +
+      '<tr><th>adj / hyp</th><td><b>' + (adjLen / hypLen).toFixed(4) + '</b></td></tr>' +
+      '<tr><th>opp / adj</th><td><b>' + (oppLen / adjLen).toFixed(4) + '</b></td></tr>' +
+      '</table>';
+  }
+
+  MX.slider(ctl, { label: 'Angle &ang;<i>A</i>', min: 15, max: 75, step: 1, value: 35,
+    format: function(v){ return v + '&deg;'; }, onInput: function(v){ theta = v; draw(); } });
+  MX.slider(ctl, { label: 'Scale <i>k</i>', min: 0.5, max: 2.0, step: 0.1, value: 1.0,
+    format: function(v){ return v.toFixed(1) + '&times;'; }, onInput: function(v){ scale = v; draw(); } });
+  draw();
+}
+
+/* ---------- Exploration 12.2: Sine Ratio Explorer ---------- */
+function ex122(){
+  var svg = document.getElementById('ex122');
+  var ctl = document.getElementById('ex122-ctl');
+  var out = document.getElementById('ex122-out');
+  var A = { x: 90, y: 300 }, pxPerUnit = 21, theta = 30, hyp = 10;
+
+  var qArc = MX.svg('path', { fill: 'none', stroke: '#cbd5e1', 'stroke-width': 1.8, 'stroke-dasharray': '5 4' }, svg);
+  var tri = MX.svg('polygon', { fill: '#fef2f2', 'fill-opacity': 0.55, stroke: 'none' }, svg);
+  var angArc = MX.svg('path', { fill: '#a855f7', 'fill-opacity': 0.2, stroke: '#7e22ce', 'stroke-width': 1.8 }, svg);
+  var lnAdj = MX.svg('line', { stroke: '#64748b', 'stroke-width': 2.5 }, svg);
+  var lnHyp = MX.svg('line', { stroke: '#7c3aed', 'stroke-width': 3.5 }, svg);
+  var lnOpp = MX.svg('line', { stroke: '#dc2626', 'stroke-width': 4.5, 'stroke-linecap': 'round' }, svg);
+  var ra = MX.svg('polyline', { fill: 'none', stroke: '#475569', 'stroke-width': 1.6 }, svg);
+
+  /* vertical sin gauge on the right */
+  var gx = 480, gyTop = 70, gyBot = 300;
+  MX.svg('line', { x1: gx, y1: gyTop, x2: gx, y2: gyBot, stroke: '#cbd5e1', 'stroke-width': 8, 'stroke-linecap': 'round' }, svg);
+  var gaugeFill = MX.svg('line', { x1: gx, y1: gyBot, x2: gx, y2: gyBot, stroke: '#dc2626', 'stroke-width': 8, 'stroke-linecap': 'round' }, svg);
+  txt(svg, gx, gyTop - 22, 'sin \u03b8', { fill: '#dc2626', 'font-size': 14, 'font-weight': 'bold' });
+  txt(svg, gx - 22, gyTop, '1.0', { 'class': 'lbl-s' });
+  txt(svg, gx - 22, (gyTop + gyBot) / 2, '0.5', { 'class': 'lbl-s' });
+  txt(svg, gx - 22, gyBot, '0.0', { 'class': 'lbl-s' });
+  var gaugeVal = txt(svg, gx + 38, gyBot, '', { fill: '#dc2626', 'font-size': 13, 'font-weight': 'bold' });
+
+  var lblA = txt(svg, A.x - 14, A.y + 14, 'A', { 'class': 'lbl' });
+  var lblC = txt(svg, 0, A.y + 16, 'C', { 'class': 'lbl' });
+  var lblB = txt(svg, 0, 0, 'B', { 'class': 'lbl' });
+  var lblTh = txt(svg, 0, 0, '', { fill: '#6b21a8', 'font-size': 13, 'font-weight': 'bold' });
+  var lblOpp = txt(svg, 0, 0, '', { fill: '#dc2626', 'font-size': 13, 'font-weight': 'bold' });
+  var lblHyp = txt(svg, 0, 0, '', { fill: '#7c3aed', 'font-size': 13, 'font-weight': 'bold' });
+  var handleB = MX.svg('circle', { r: 10, 'class': 'handle' }, svg);
+
+  var slTheta = MX.slider(ctl, { label: 'Angle &theta;', min: 10, max: 80, step: 1, value: 30,
+    format: function(v){ return v + '&deg;'; }, onInput: function(v){ theta = v; draw(); } });
+  MX.slider(ctl, { label: 'Hypotenuse', min: 4, max: 12, step: 1, value: 10,
+    format: function(v){ return v + ' cm'; }, onInput: function(v){ hyp = v; draw(); } });
+
+  MX.draggable(svg, handleB, {
+    onMove: function(x, y){
+      var ang = Math.round(MX.deg(Math.atan2(A.y - y, x - A.x)));
+      theta = MX.clamp(ang, 10, 80);
+      slTheta.value = theta;
+      slTheta.refresh();
+    }
+  });
+
+  function draw(){
+    var R = hyp * pxPerUnit;
+    var rad = MX.rad(theta);
+    var B = { x: A.x + R * Math.cos(rad), y: A.y - R * Math.sin(rad) };
+    var C = { x: B.x, y: A.y };
+
+    qArc.setAttribute('d', 'M' + (A.x + R) + ' ' + A.y + ' A' + R + ' ' + R + ' 0 0 0 ' + A.x + ' ' + (A.y - R));
+    tri.setAttribute('points', A.x + ',' + A.y + ' ' + C.x + ',' + C.y + ' ' + B.x + ',' + B.y);
+    angArc.setAttribute('d', MX.arcPath(C, A, B, 26));
+    MX.attr(lnAdj, { x1: A.x, y1: A.y, x2: C.x, y2: C.y });
+    MX.attr(lnHyp, { x1: A.x, y1: A.y, x2: B.x, y2: B.y });
+    MX.attr(lnOpp, { x1: C.x, y1: C.y, x2: B.x, y2: B.y });
+    ra.setAttribute('points', (C.x - 12) + ',' + C.y + ' ' + (C.x - 12) + ',' + (C.y - 12) + ' ' + C.x + ',' + (C.y - 12));
+    MX.attr(handleB, { cx: B.x, cy: B.y });
+
+    MX.attr(lblC, { x: C.x });
+    MX.attr(lblB, { x: B.x + 14, y: B.y - 14 });
+    var bp = MX.bisectorPoint(C, A, B, 44);
+    MX.attr(lblTh, { x: bp.x, y: bp.y }); lblTh.textContent = theta + '\u00b0';
+
+    var opp = hyp * Math.sin(rad);
+    var s = Math.sin(rad);
+    MX.attr(lblOpp, { x: C.x + 42, y: (B.y + C.y) / 2 }); lblOpp.textContent = 'opp = ' + opp.toFixed(2);
+    var hm = MX.mid(A, B);
+    MX.attr(lblHyp, { x: hm.x - 32, y: hm.y - 14 }); lblHyp.textContent = 'hyp = ' + hyp;
+
+    var gy = gyBot - s * (gyBot - gyTop);
+    MX.attr(gaugeFill, { y2: gy });
+    MX.attr(gaugeVal, { y: gy }); gaugeVal.textContent = s.toFixed(4);
+
+    out.innerHTML = '<table>' +
+      '<tr><th>&theta;</th><td>' + theta + '&deg;</td></tr>' +
+      '<tr><td class="opp-tag">Opposite (<i>BC</i>)</td><td>' + opp.toFixed(2) + ' cm</td></tr>' +
+      '<tr><td class="hyp-tag">Hypotenuse (<i>AB</i>)</td><td>' + hyp + ' cm</td></tr>' +
+      '<tr><th>sin &theta; = opp / hyp</th><td><b>' + s.toFixed(4) + '</b></td></tr>' +
+      '</table>';
+  }
+  draw();
+}
+
+/* ---------- Exploration 12.3: Cosine Ratio & Shadow Explorer ---------- */
+function ex123(){
+  var svg = document.getElementById('ex123');
+  var ctl = document.getElementById('ex123-ctl');
+  var out = document.getElementById('ex123-out');
+  var A = { x: 90, y: 270 }, pxPerUnit = 20, theta = 40, hyp = 10;
+
+  var qArc = MX.svg('path', { fill: 'none', stroke: '#cbd5e1', 'stroke-width': 1.8, 'stroke-dasharray': '5 4' }, svg);
+  var tri = MX.svg('polygon', { fill: '#f0fdf4', 'fill-opacity': 0.7, stroke: 'none' }, svg);
+  var angArc = MX.svg('path', { fill: '#a855f7', 'fill-opacity': 0.2, stroke: '#7e22ce', 'stroke-width': 1.8 }, svg);
+  var lnOpp = MX.svg('line', { stroke: '#94a3b8', 'stroke-width': 2, 'stroke-dasharray': '4 3' }, svg);
+  var lnHyp = MX.svg('line', { stroke: '#7c3aed', 'stroke-width': 3.5 }, svg);
+  var lnAdj = MX.svg('line', { stroke: '#16a34a', 'stroke-width': 5, 'stroke-linecap': 'round' }, svg);
+  var ra = MX.svg('polyline', { fill: 'none', stroke: '#475569', 'stroke-width': 1.6 }, svg);
+
+  /* horizontal cos bar at bottom */
+  var bx1 = 90, bx2 = 330, by = 320;
+  MX.svg('line', { x1: bx1, y1: by, x2: bx2, y2: by, stroke: '#cbd5e1', 'stroke-width': 8, 'stroke-linecap': 'round' }, svg);
+  var barFill = MX.svg('line', { x1: bx1, y1: by, x2: bx2, y2: by, stroke: '#16a34a', 'stroke-width': 8, 'stroke-linecap': 'round' }, svg);
+  txt(svg, bx1, by + 18, '0.0', { 'class': 'lbl-s' });
+  txt(svg, (bx1 + bx2) / 2, by + 18, '0.5', { 'class': 'lbl-s' });
+  txt(svg, bx2, by + 18, '1.0', { 'class': 'lbl-s' });
+  var barLbl = txt(svg, bx2 + 52, by, '', { fill: '#16a34a', 'font-size': 13, 'font-weight': 'bold' });
+
+  txt(svg, A.x - 14, A.y + 12, 'A', { 'class': 'lbl' });
+  var lblC = txt(svg, 0, A.y + 16, 'C', { 'class': 'lbl' });
+  var lblB = txt(svg, 0, 0, 'B', { 'class': 'lbl' });
+  var lblTh = txt(svg, 0, 0, '', { fill: '#6b21a8', 'font-size': 13, 'font-weight': 'bold' });
+  var lblAdj = txt(svg, 0, A.y + 22, '', { fill: '#16a34a', 'font-size': 13, 'font-weight': 'bold' });
+  var lblHyp = txt(svg, 0, 0, '', { fill: '#7c3aed', 'font-size': 13, 'font-weight': 'bold' });
+  var handleB = MX.svg('circle', { r: 10, 'class': 'handle' }, svg);
+
+  var slTheta = MX.slider(ctl, { label: 'Angle &theta;', min: 10, max: 80, step: 1, value: 40,
+    format: function(v){ return v + '&deg;'; }, onInput: function(v){ theta = v; draw(); } });
+  MX.slider(ctl, { label: 'Hypotenuse', min: 4, max: 12, step: 1, value: 10,
+    format: function(v){ return v + ' cm'; }, onInput: function(v){ hyp = v; draw(); } });
+
+  MX.draggable(svg, handleB, {
+    onMove: function(x, y){
+      var ang = Math.round(MX.deg(Math.atan2(A.y - y, x - A.x)));
+      theta = MX.clamp(ang, 10, 80);
+      slTheta.value = theta;
+      slTheta.refresh();
+    }
+  });
+
+  function draw(){
+    var R = hyp * pxPerUnit;
+    var rad = MX.rad(theta);
+    var B = { x: A.x + R * Math.cos(rad), y: A.y - R * Math.sin(rad) };
+    var C = { x: B.x, y: A.y };
+
+    qArc.setAttribute('d', 'M' + (A.x + R) + ' ' + A.y + ' A' + R + ' ' + R + ' 0 0 0 ' + A.x + ' ' + (A.y - R));
+    tri.setAttribute('points', A.x + ',' + A.y + ' ' + C.x + ',' + C.y + ' ' + B.x + ',' + B.y);
+    angArc.setAttribute('d', MX.arcPath(C, A, B, 26));
+    MX.attr(lnOpp, { x1: C.x, y1: C.y, x2: B.x, y2: B.y });
+    MX.attr(lnHyp, { x1: A.x, y1: A.y, x2: B.x, y2: B.y });
+    MX.attr(lnAdj, { x1: A.x, y1: A.y, x2: C.x, y2: C.y });
+    ra.setAttribute('points', (C.x - 12) + ',' + C.y + ' ' + (C.x - 12) + ',' + (C.y - 12) + ' ' + C.x + ',' + (C.y - 12));
+    MX.attr(handleB, { cx: B.x, cy: B.y });
+
+    MX.attr(lblC, { x: C.x });
+    MX.attr(lblB, { x: B.x + 14, y: B.y - 14 });
+    var bp = MX.bisectorPoint(C, A, B, 44);
+    MX.attr(lblTh, { x: bp.x, y: bp.y }); lblTh.textContent = theta + '\u00b0';
+
+    var c = Math.cos(rad), s = Math.sin(rad), adj = hyp * c;
+    MX.attr(lblAdj, { x: (A.x + C.x) / 2 }); lblAdj.textContent = 'adj = ' + adj.toFixed(2);
+    var hm = MX.mid(A, B);
+    MX.attr(lblHyp, { x: hm.x - 32, y: hm.y - 14 }); lblHyp.textContent = 'hyp = ' + hyp;
+
+    MX.attr(barFill, { x2: bx1 + c * (bx2 - bx1) });
+    barLbl.textContent = 'cos \u03b8 = ' + c.toFixed(4);
+
+    out.innerHTML = '<table>' +
+      '<tr><th>&theta;</th><td>' + theta + '&deg;</td></tr>' +
+      '<tr><td class="adj-tag">Adjacent (<i>AC</i>)</td><td>' + adj.toFixed(2) + ' cm</td></tr>' +
+      '<tr><td class="hyp-tag">Hypotenuse (<i>AB</i>)</td><td>' + hyp + ' cm</td></tr>' +
+      '<tr><th>cos &theta; = adj / hyp</th><td><b>' + c.toFixed(4) + '</b></td></tr>' +
+      '<tr><th>Compare sin &theta;</th><td>' + s.toFixed(4) + '</td></tr>' +
+      '</table>';
+  }
+  draw();
+}
+
+/* ---------- Exploration 12.4: Tangent Ratio & Slope Explorer ---------- */
+function ex124(){
+  var svg = document.getElementById('ex124');
+  var ctl = document.getElementById('ex124-ctl');
+  var out = document.getElementById('ex124-out');
+  var A = { x: 80, y: 300 }, step = 22, adj = 4, opp = 3;
+
+  /* subtle grid */
+  var i;
+  for (i = 0; i <= 13; i++){
+    MX.svg('line', { x1: A.x + i * step, y1: A.y - 11 * step, x2: A.x + i * step, y2: A.y, 'class': 'gridline' }, svg);
+  }
+  for (i = 0; i <= 11; i++){
+    MX.svg('line', { x1: A.x, y1: A.y - i * step, x2: A.x + 13 * step, y2: A.y - i * step, 'class': 'gridline' }, svg);
+  }
+
+  var tri = MX.svg('polygon', { fill: '#f5f3ff', 'fill-opacity': 0.6, stroke: 'none' }, svg);
+  var angArc = MX.svg('path', { fill: '#a855f7', 'fill-opacity': 0.22, stroke: '#7e22ce', 'stroke-width': 1.8 }, svg);
+  var lnHyp = MX.svg('line', { stroke: '#475569', 'stroke-width': 2.5 }, svg);
+  var lnAdj = MX.svg('line', { stroke: '#16a34a', 'stroke-width': 4 }, svg);
+  var lnOpp = MX.svg('line', { stroke: '#dc2626', 'stroke-width': 4 }, svg);
+  var ra = MX.svg('polyline', { fill: 'none', stroke: '#475569', 'stroke-width': 1.6 }, svg);
+
+  /* tan gauge on right (0..3+) */
+  var gx = 500, gyBot = 300, gyTop = 60;
+  MX.svg('line', { x1: gx, y1: gyTop, x2: gx, y2: gyBot, stroke: '#cbd5e1', 'stroke-width': 8, 'stroke-linecap': 'round' }, svg);
+  var yOne = gyBot - (1 / 3) * (gyBot - gyTop);
+  MX.svg('line', { x1: gx - 12, y1: yOne, x2: gx + 12, y2: yOne, stroke: '#7e22ce', 'stroke-width': 2 }, svg);
+  txt(svg, gx - 48, yOne, 'tan 45\u00b0 = 1', { fill: '#7e22ce', 'font-size': 11, 'font-weight': 'bold' });
+  txt(svg, gx - 22, gyBot, '0', { 'class': 'lbl-s' });
+  txt(svg, gx - 22, gyTop, '3+', { 'class': 'lbl-s' });
+  var gFill = MX.svg('line', { x1: gx, y1: gyBot, x2: gx, y2: gyBot, stroke: '#a855f7', 'stroke-width': 8, 'stroke-linecap': 'round' }, svg);
+  var gVal = txt(svg, gx + 44, gyBot, '', { fill: '#7e22ce', 'font-size': 13, 'font-weight': 'bold' });
+  txt(svg, gx, gyTop - 22, 'tan \u03b8', { fill: '#7e22ce', 'font-size': 14, 'font-weight': 'bold' });
+
+  txt(svg, A.x - 14, A.y + 12, 'A', { 'class': 'lbl' });
+  var lblC = txt(svg, 0, A.y + 14, 'C', { 'class': 'lbl' });
+  var lblB = txt(svg, 0, 0, 'B', { 'class': 'lbl' });
+  var lblTh = txt(svg, 0, 0, '', { fill: '#6b21a8', 'font-size': 12, 'font-weight': 'bold' });
+  var lblAdj = txt(svg, 0, A.y + 22, '', { fill: '#16a34a', 'font-size': 13, 'font-weight': 'bold' });
+  var lblOpp = txt(svg, 0, 0, '', { fill: '#dc2626', 'font-size': 13, 'font-weight': 'bold' });
+  var handleB = MX.svg('circle', { r: 10, 'class': 'handle' }, svg);
+
+  var slAdj = MX.slider(ctl, { label: 'Adjacent', min: 2, max: 12, step: 0.5, value: 4,
+    format: function(v){ return v.toFixed(1); }, onInput: function(v){ adj = v; draw(); } });
+  var slOpp = MX.slider(ctl, { label: 'Opposite', min: 1, max: 11, step: 0.5, value: 3,
+    format: function(v){ return v.toFixed(1); }, onInput: function(v){ opp = v; draw(); } });
+
+  MX.draggable(svg, handleB, {
+    onMove: function(x, y){
+      adj = MX.clamp(Math.round((x - A.x) / step * 2) / 2, 2, 12);
+      opp = MX.clamp(Math.round((A.y - y) / step * 2) / 2, 1, 11);
+      slAdj.value = adj; slAdj.refresh();
+      slOpp.value = opp; slOpp.refresh();
+    }
+  });
+
+  function draw(){
+    var C = { x: A.x + adj * step, y: A.y };
+    var B = { x: C.x, y: A.y - opp * step };
+    tri.setAttribute('points', A.x + ',' + A.y + ' ' + C.x + ',' + C.y + ' ' + B.x + ',' + B.y);
+    angArc.setAttribute('d', MX.arcPath(C, A, B, 26));
+    MX.attr(lnHyp, { x1: A.x, y1: A.y, x2: B.x, y2: B.y });
+    MX.attr(lnAdj, { x1: A.x, y1: A.y, x2: C.x, y2: C.y });
+    MX.attr(lnOpp, { x1: C.x, y1: C.y, x2: B.x, y2: B.y });
+    ra.setAttribute('points', (C.x - 11) + ',' + C.y + ' ' + (C.x - 11) + ',' + (C.y - 11) + ' ' + C.x + ',' + (C.y - 11));
+    MX.attr(handleB, { cx: B.x, cy: B.y });
+
+    MX.attr(lblC, { x: C.x + 12 });
+    MX.attr(lblB, { x: B.x + 12, y: B.y - 12 });
+    var t = opp / adj;
+    var ang = MX.deg(Math.atan(t));
+    var bp = MX.bisectorPoint(C, A, B, 44);
+    MX.attr(lblTh, { x: bp.x, y: bp.y }); lblTh.textContent = ang.toFixed(1) + '\u00b0';
+    MX.attr(lblAdj, { x: (A.x + C.x) / 2 }); lblAdj.textContent = 'adj = ' + adj.toFixed(1);
+    MX.attr(lblOpp, { x: C.x + 40, y: (B.y + C.y) / 2 }); lblOpp.textContent = 'opp = ' + opp.toFixed(1);
+
+    var clamped = Math.min(t, 3);
+    var gy = gyBot - (clamped / 3) * (gyBot - gyTop);
+    MX.attr(gFill, { y2: gy });
+    MX.attr(gVal, { y: gy }); gVal.textContent = t.toFixed(3);
+
+    out.innerHTML = '<table>' +
+      '<tr><td class="opp-tag">Opposite</td><td>' + opp.toFixed(1) + '</td></tr>' +
+      '<tr><td class="adj-tag">Adjacent</td><td>' + adj.toFixed(1) + '</td></tr>' +
+      '<tr><th>tan &theta; = opp / adj</th><td><b>' + t.toFixed(4) + '</b></td></tr>' +
+      '<tr><th>&theta; = tan<sup>&minus;1</sup>(opp / adj)</th><td><b>' + ang.toFixed(1) + '&deg;</b></td></tr>' +
+      '</table>';
+  }
+  draw();
+}
+
+/* ---------- Calculator widgets (12.2B, 12.3B, 12.4B) ---------- */
+function calcTools(){
+  function bindTrig(inDeg, outRatio, inRatio, outDeg, fn, invFn, name){
+    var e1 = document.getElementById(inDeg), o1 = document.getElementById(outRatio);
+    var e2 = document.getElementById(inRatio), o2 = document.getElementById(outDeg);
+    function u1(){
+      var v = parseFloat(e1.value);
+      if (isNaN(v) || v <= 0 || v >= 90){ o1.textContent = 'Enter an acute angle (0\u00b0 < \u03b8 < 90\u00b0).'; return; }
+      var r = fn(MX.rad(v));
+      o1.innerHTML = name + ' ' + v + '&deg; = <b>' + r.toFixed(6) + '</b> &approx; <b>' + r.toPrecision(3) + '</b> (3 sig. fig.)';
+    }
+    function u2(){
+      var v = parseFloat(e2.value);
+      var maxOk = (name === 'tan') ? (v > 0) : (v > 0 && v < 1);
+      if (isNaN(v) || !maxOk){
+        o2.textContent = (name === 'tan') ? 'Enter a positive ratio (> 0).' : 'Enter a ratio between 0 and 1.';
+        return;
+      }
+      var deg = MX.deg(invFn(v));
+      o2.innerHTML = '&theta; = ' + name + '<sup>&minus;1</sup>(' + v + ') = <b>' + deg.toFixed(3) + '&deg;</b> &approx; <b>' + deg.toFixed(1) + '&deg;</b> (1 d.p.)';
+    }
+    e1.addEventListener('input', u1); e2.addEventListener('input', u2);
+    u1(); u2();
+  }
+  bindTrig('calc-sin-deg', 'calc-sin-out', 'calc-asin-val', 'calc-asin-out', Math.sin, Math.asin, 'sin');
+  bindTrig('calc-cos-deg', 'calc-cos-out', 'calc-acos-val', 'calc-acos-out', Math.cos, Math.acos, 'cos');
+  bindTrig('calc-tan-deg', 'calc-tan-out', 'calc-atan-val', 'calc-atan-out', Math.tan, Math.atan, 'tan');
+}
+
+/* ---------- Exploration 12.5A: Unit-Hypotenuse Trig Identities ---------- */
+function ex125a(){
+  var svg = document.getElementById('ex125a');
+  var ctl = document.getElementById('ex125a-ctl');
+  var out = document.getElementById('ex125a-out');
+  var A = { x: 110, y: 295 }, R = 220, theta = 35;
+
+  MX.svg('path', { d: 'M' + (A.x + R) + ' ' + A.y + ' A' + R + ' ' + R + ' 0 0 0 ' + A.x + ' ' + (A.y - R), fill: 'none', stroke: '#cbd5e1', 'stroke-width': 1.8, 'stroke-dasharray': '5 4' }, svg);
+  var tri = MX.svg('polygon', { fill: '#f5f3ff', 'fill-opacity': 0.65, stroke: 'none' }, svg);
+  var arcA = MX.svg('path', { fill: '#a855f7', 'fill-opacity': 0.25, stroke: '#7e22ce', 'stroke-width': 1.6 }, svg);
+  var arcB = MX.svg('path', { fill: '#0891b2', 'fill-opacity': 0.22, stroke: '#0891b2', 'stroke-width': 1.6 }, svg);
+  var lnHyp = MX.svg('line', { stroke: '#7c3aed', 'stroke-width': 3.5 }, svg);
+  var lnAdj = MX.svg('line', { stroke: '#16a34a', 'stroke-width': 4 }, svg);
+  var lnOpp = MX.svg('line', { stroke: '#dc2626', 'stroke-width': 4 }, svg);
+  var ra = MX.svg('polyline', { fill: 'none', stroke: '#475569', 'stroke-width': 1.6 }, svg);
+
+  txt(svg, A.x - 14, A.y + 12, 'A', { 'class': 'lbl' });
+  var lblC = txt(svg, 0, A.y + 14, 'C', { 'class': 'lbl' });
+  var lblB = txt(svg, 0, 0, 'B', { 'class': 'lbl' });
+  var lblTh = txt(svg, 0, 0, '', { fill: '#7e22ce', 'font-size': 13, 'font-weight': 'bold' });
+  var lblComp = txt(svg, 0, 0, '', { fill: '#0891b2', 'font-size': 12, 'font-weight': 'bold' });
+  var lblHyp = txt(svg, 0, 0, 'hyp = 1', { fill: '#7c3aed', 'font-size': 13, 'font-weight': 'bold' });
+  var lblAdj = txt(svg, 0, A.y + 24, '', { fill: '#16a34a', 'font-size': 13, 'font-weight': 'bold' });
+  var lblOpp = txt(svg, 0, 0, '', { fill: '#dc2626', 'font-size': 13, 'font-weight': 'bold' });
+
+  var presets = MX.el('div', { 'class': 'tab-row' });
+  var sl = null;
+  [30, 45, 60].forEach(function(ang){
+    var b = MX.el('button', { 'class': 'tab-btn', type: 'button' }, ang + '&deg;');
+    b.addEventListener('click', function(){ theta = ang; sl.value = ang; sl.refresh(); });
+    presets.appendChild(b);
+  });
+  ctl.appendChild(presets);
+  sl = MX.slider(ctl, { label: 'Angle &theta;', min: 5, max: 85, step: 1, value: 35,
+    format: function(v){ return v + '&deg;'; }, onInput: function(v){ theta = v; draw(); } });
+
+  function draw(){
+    var rad = MX.rad(theta);
+    var s = Math.sin(rad), c = Math.cos(rad), t = Math.tan(rad);
+    var B = { x: A.x + R * c, y: A.y - R * s };
+    var C = { x: B.x, y: A.y };
+
+    tri.setAttribute('points', A.x + ',' + A.y + ' ' + C.x + ',' + C.y + ' ' + B.x + ',' + B.y);
+    arcA.setAttribute('d', MX.arcPath(C, A, B, 28));
+    arcB.setAttribute('d', MX.arcPath(A, B, C, 28));
+    MX.attr(lnHyp, { x1: A.x, y1: A.y, x2: B.x, y2: B.y });
+    MX.attr(lnAdj, { x1: A.x, y1: A.y, x2: C.x, y2: C.y });
+    MX.attr(lnOpp, { x1: C.x, y1: C.y, x2: B.x, y2: B.y });
+    ra.setAttribute('points', (C.x - 11) + ',' + C.y + ' ' + (C.x - 11) + ',' + (C.y - 11) + ' ' + C.x + ',' + (C.y - 11));
+
+    MX.attr(lblC, { x: C.x + 12 });
+    MX.attr(lblB, { x: B.x + 12, y: B.y - 12 });
+    var bpA = MX.bisectorPoint(C, A, B, 46);
+    MX.attr(lblTh, { x: bpA.x, y: bpA.y }); lblTh.textContent = theta + '\u00b0';
+    var bpB = MX.bisectorPoint(A, B, C, 46);
+    MX.attr(lblComp, { x: bpB.x, y: bpB.y }); lblComp.textContent = (90 - theta) + '\u00b0';
+
+    var hm = MX.mid(A, B);
+    MX.attr(lblHyp, { x: hm.x - 36, y: hm.y - 14 });
+    MX.attr(lblAdj, { x: (A.x + C.x) / 2 }); lblAdj.textContent = 'cos \u03b8 = ' + c.toFixed(3);
+    MX.attr(lblOpp, { x: C.x + 56, y: (B.y + C.y) / 2 }); lblOpp.textContent = 'sin \u03b8 = ' + s.toFixed(3);
+
+    out.innerHTML = '<table>' +
+      '<tr><th>sin<sup>2</sup>&theta; + cos<sup>2</sup>&theta;</th><td>' + (s*s).toFixed(4) + ' + ' + (c*c).toFixed(4) + ' = <b>' + (s*s + c*c).toFixed(4) + '</b></td></tr>' +
+      '<tr><th>sin &theta; / cos &theta;</th><td><b>' + (s / c).toFixed(4) + '</b> (tan &theta; = ' + t.toFixed(4) + ')</td></tr>' +
+      '<tr><th>sin(90&deg; &minus; &theta;)</th><td>sin ' + (90 - theta) + '&deg; = <b>' + c.toFixed(4) + '</b> = cos ' + theta + '&deg;</td></tr>' +
+      '<tr><th>cos(90&deg; &minus; &theta;)</th><td>cos ' + (90 - theta) + '&deg; = <b>' + s.toFixed(4) + '</b> = sin ' + theta + '&deg;</td></tr>' +
+      '</table>';
+  }
+  draw();
+}
+
+/* ---------- Exploration 12.5B: Splitting Plane Figures ---------- */
+function ex125b(){
+  var svg = document.getElementById('ex125b');
+  var ctl = document.getElementById('ex125b-ctl');
+  var out = document.getElementById('ex125b-out');
+  var mode = 'isos';
+
+  var tabRow = MX.el('div', { 'class': 'tab-row' });
+  var slBox = MX.el('div');
+  ctl.appendChild(tabRow);
+  ctl.appendChild(slBox);
+
+  var modes = [
+    { id: 'isos', label: 'Isosceles \u25b3' },
+    { id: 'rect', label: 'Rectangle' },
+    { id: 'trap', label: 'Trapezium' }
+  ];
+  var btns = {};
+  modes.forEach(function(m){
+    var b = MX.el('button', { 'class': 'tab-btn' + (m.id === mode ? ' on' : ''), type: 'button' }, m.label);
+    b.addEventListener('click', function(){
+      mode = m.id;
+      for (var k in btns) btns[k].classList.toggle('on', k === mode);
+      setupMode();
+    });
+    btns[m.id] = b;
+    tabRow.appendChild(b);
+  });
+
+  function setupMode(){
+    MX.clear(slBox);
+    if (mode === 'isos'){
+      var side = 10, ang = 65;
+      MX.slider(slBox, { label: 'Equal side <i>AB</i>', min: 6, max: 16, step: 1, value: 10,
+        format: function(v){ return v + ' cm'; }, onInput: function(v){ side = v; drawIsos(side, ang); } });
+      MX.slider(slBox, { label: 'Base angle &ang;<i>B</i>', min: 30, max: 75, step: 1, value: 65,
+        format: function(v){ return v + '&deg;'; }, onInput: function(v){ ang = v; drawIsos(side, ang); } });
+    } else if (mode === 'rect'){
+      var w = 12, h = 5;
+      MX.slider(slBox, { label: 'Width <i>BC</i>', min: 6, max: 16, step: 1, value: 12,
+        format: function(v){ return v + ' cm'; }, onInput: function(v){ w = v; drawRect(w, h); } });
+      MX.slider(slBox, { label: 'Height <i>AB</i>', min: 4, max: 12, step: 1, value: 5,
+        format: function(v){ return v + ' cm'; }, onInput: function(v){ h = v; drawRect(w, h); } });
+    } else {
+      var a = 8, b = 14, ht = 5;
+      MX.slider(slBox, { label: 'Top <i>AD</i>', min: 4, max: 10, step: 1, value: 8,
+        format: function(v){ return v + ' cm'; }, onInput: function(v){ a = v; drawTrap(a, b, ht); } });
+      MX.slider(slBox, { label: 'Base <i>BC</i>', min: 11, max: 18, step: 1, value: 14,
+        format: function(v){ return v + ' cm'; }, onInput: function(v){ b = v; drawTrap(a, b, ht); } });
+      MX.slider(slBox, { label: 'Height <i>AB</i>', min: 4, max: 10, step: 1, value: 5,
+        format: function(v){ return v + ' cm'; }, onInput: function(v){ ht = v; drawTrap(a, b, ht); } });
+    }
+  }
+
+  function drawIsos(side, ang){
+    MX.clear(svg);
+    var rad = MX.rad(ang), sc = 16;
+    var halfB = side * Math.cos(rad), h = side * Math.sin(rad);
+    var D = { x: 300, y: 295 };
+    var B = { x: D.x - halfB * sc, y: D.y };
+    var C = { x: D.x + halfB * sc, y: D.y };
+    var A = { x: D.x, y: D.y - h * sc };
+
+    MX.svg('polygon', { points: B.x + ',' + B.y + ' ' + C.x + ',' + C.y + ' ' + A.x + ',' + A.y, fill: '#f8fafc', stroke: '#1e293b', 'stroke-width': 2 }, svg);
+    MX.svg('polygon', { points: B.x + ',' + B.y + ' ' + D.x + ',' + D.y + ' ' + A.x + ',' + A.y, fill: '#f5f3ff', 'fill-opacity': 0.85, stroke: '#7c3aed', 'stroke-width': 1.5 }, svg);
+    MX.svg('line', { x1: A.x, y1: A.y, x2: D.x, y2: D.y, stroke: '#7e22ce', 'stroke-width': 2.5, 'stroke-dasharray': '6 4' }, svg);
+    rightAngleMark(svg, D, A, B, 12);
+    MX.svg('path', { d: MX.arcPath(D, B, A, 24), fill: '#a855f7', 'fill-opacity': 0.25, stroke: '#7e22ce', 'stroke-width': 1.5 }, svg);
+    txt(svg, A.x, A.y - 16, 'A', { 'class': 'lbl' });
+    txt(svg, B.x - 16, B.y + 12, 'B', { 'class': 'lbl' });
+    txt(svg, C.x + 16, C.y + 12, 'C', { 'class': 'lbl' });
+    txt(svg, D.x, D.y + 16, 'D', { 'class': 'lbl' });
+    txt(svg, (A.x + B.x) / 2 - 28, (A.y + B.y) / 2, side + ' cm', { 'class': 'lbl-s' });
+    txt(svg, (A.x + C.x) / 2 + 28, (A.y + C.y) / 2, side + ' cm', { 'class': 'lbl-s' });
+    txt(svg, B.x + 38, B.y - 14, ang + '\u00b0', { fill: '#7e22ce', 'font-size': 12, 'font-weight': 'bold' });
+
+    out.innerHTML = '<table>' +
+      '<tr><th>Drop <i>AD</i> &perp; <i>BC</i></th><td>△<i>ABD</i> is right-angled</td></tr>' +
+      '<tr><th><i>BD</i> = <i>AB</i> cos ' + ang + '&deg;</th><td>' + halfB.toFixed(2) + ' cm</td></tr>' +
+      '<tr><th>Base <i>BC</i> = 2<i>BD</i></th><td><b>' + (2 * halfB).toFixed(2) + ' cm</b></td></tr>' +
+      '<tr><th>Height <i>AD</i> = <i>AB</i> sin ' + ang + '&deg;</th><td><b>' + h.toFixed(2) + ' cm</b></td></tr>' +
+      '</table>';
+  }
+
+  function drawRect(w, h){
+    MX.clear(svg);
+    var sc = 22;
+    var x0 = 130, y0 = 290, x1 = x0 + w * sc, y1 = y0 - h * sc;
+    var A = { x: x0, y: y1 }, B = { x: x0, y: y0 }, C = { x: x1, y: y0 }, D = { x: x1, y: y1 };
+    MX.svg('polygon', { points: A.x + ',' + A.y + ' ' + B.x + ',' + B.y + ' ' + C.x + ',' + C.y + ' ' + D.x + ',' + D.y, fill: '#f8fafc', stroke: '#1e293b', 'stroke-width': 2 }, svg);
+    MX.svg('polygon', { points: A.x + ',' + A.y + ' ' + B.x + ',' + B.y + ' ' + C.x + ',' + C.y, fill: '#f5f3ff', 'fill-opacity': 0.85, stroke: '#7c3aed', 'stroke-width': 1.5 }, svg);
+    MX.svg('line', { x1: A.x, y1: A.y, x2: C.x, y2: C.y, stroke: '#7e22ce', 'stroke-width': 2.5, 'stroke-dasharray': '6 4' }, svg);
+    rightAngleMark(svg, B, A, C, 12);
+    MX.svg('path', { d: MX.arcPath(B, C, A, 28), fill: '#a855f7', 'fill-opacity': 0.25, stroke: '#7e22ce', 'stroke-width': 1.5 }, svg);
+    txt(svg, A.x - 14, A.y - 12, 'A', { 'class': 'lbl' });
+    txt(svg, B.x - 14, B.y + 12, 'B', { 'class': 'lbl' });
+    txt(svg, C.x + 14, C.y + 12, 'C', { 'class': 'lbl' });
+    txt(svg, D.x + 14, D.y - 12, 'D', { 'class': 'lbl' });
+    txt(svg, (B.x + C.x) / 2, B.y + 20, w + ' cm', { 'class': 'lbl-s' });
+    txt(svg, B.x - 28, (A.y + B.y) / 2, h + ' cm', { 'class': 'lbl-s' });
+    var ang = MX.deg(Math.atan(h / w)), diag = Math.hypot(w, h);
+    txt(svg, C.x - 48, C.y - 12, ang.toFixed(1) + '\u00b0', { fill: '#7e22ce', 'font-size': 12, 'font-weight': 'bold' });
+
+    out.innerHTML = '<table>' +
+      '<tr><th>Diagonal <i>AC</i></th><td>Splits into right △<i>ABC</i></td></tr>' +
+      '<tr><th>tan &ang;<i>ACB</i> = <i>AB</i> / <i>BC</i></th><td>' + h + ' / ' + w + ' = ' + (h / w).toFixed(4) + '</td></tr>' +
+      '<tr><th>&ang;<i>ACB</i></th><td><b>' + ang.toFixed(1) + '&deg;</b></td></tr>' +
+      '<tr><th>Length <i>AC</i></th><td><b>' + diag.toFixed(2) + ' cm</b></td></tr>' +
+      '</table>';
+  }
+
+  function drawTrap(a, b, h){
+    MX.clear(svg);
+    var sc = 22;
+    var B = { x: 110, y: 290 }, C = { x: 110 + b * sc, y: 290 };
+    var A = { x: 110, y: 290 - h * sc }, D = { x: 110 + a * sc, y: 290 - h * sc };
+    var E = { x: D.x, y: 290 };
+    MX.svg('polygon', { points: A.x + ',' + A.y + ' ' + B.x + ',' + B.y + ' ' + C.x + ',' + C.y + ' ' + D.x + ',' + D.y, fill: '#f8fafc', stroke: '#1e293b', 'stroke-width': 2 }, svg);
+    MX.svg('polygon', { points: D.x + ',' + D.y + ' ' + E.x + ',' + E.y + ' ' + C.x + ',' + C.y, fill: '#f5f3ff', 'fill-opacity': 0.85, stroke: '#7c3aed', 'stroke-width': 1.5 }, svg);
+    MX.svg('line', { x1: D.x, y1: D.y, x2: E.x, y2: E.y, stroke: '#7e22ce', 'stroke-width': 2.5, 'stroke-dasharray': '6 4' }, svg);
+    rightAngleMark(svg, B, A, C, 12);
+    rightAngleMark(svg, E, D, C, 12);
+    MX.svg('path', { d: MX.arcPath(E, C, D, 24), fill: '#a855f7', 'fill-opacity': 0.25, stroke: '#7e22ce', 'stroke-width': 1.5 }, svg);
+    txt(svg, A.x - 14, A.y - 12, 'A', { 'class': 'lbl' });
+    txt(svg, B.x - 14, B.y + 12, 'B', { 'class': 'lbl' });
+    txt(svg, C.x + 14, C.y + 12, 'C', { 'class': 'lbl' });
+    txt(svg, D.x + 10, D.y - 14, 'D', { 'class': 'lbl' });
+    txt(svg, E.x, E.y + 16, 'E', { 'class': 'lbl' });
+    txt(svg, (A.x + D.x) / 2, A.y - 16, a + ' cm', { 'class': 'lbl-s' });
+    txt(svg, B.x - 28, (A.y + B.y) / 2, h + ' cm', { 'class': 'lbl-s' });
+    txt(svg, (E.x + C.x) / 2, E.y + 22, 'EC = ' + (b - a) + ' cm', { fill: '#16a34a', 'font-size': 12, 'font-weight': 'bold' });
+
+    var ec = b - a, angC = MX.deg(Math.atan(h / ec)), cd = Math.hypot(h, ec);
+    out.innerHTML = '<table>' +
+      '<tr><th>Drop <i>DE</i> &perp; <i>BC</i></th><td><i>ABED</i> is a rectangle</td></tr>' +
+      '<tr><th><i>EC</i> = <i>BC</i> &minus; <i>AD</i></th><td>' + b + ' &minus; ' + a + ' = <b>' + ec + ' cm</b></td></tr>' +
+      '<tr><th>tan <i>C</i> = <i>DE</i> / <i>EC</i></th><td>' + h + ' / ' + ec + ' = ' + (h / ec).toFixed(4) + '</td></tr>' +
+      '<tr><th>&ang;<i>C</i></th><td><b>' + angC.toFixed(1) + '&deg;</b> (<i>CD</i> = ' + cd.toFixed(2) + ' cm)</td></tr>' +
+      '</table>';
+  }
+  setupMode();
+}
+
+/* ---------- Exploration 12.5C: Real-life Trigonometry Simulator ---------- */
+function ex125c(){
+  var svg = document.getElementById('ex125c');
+  var ctl = document.getElementById('ex125c-ctl');
+  var out = document.getElementById('ex125c-out');
+  var mode = 'elev';
+
+  var tabRow = MX.el('div', { 'class': 'tab-row' });
+  var slBox = MX.el('div');
+  ctl.appendChild(tabRow);
+  ctl.appendChild(slBox);
+
+  var modes = [
+    { id: 'elev', label: 'Elevation & Depression' },
+    { id: 'grad', label: 'Gradient (1 : n)' },
+    { id: 'bear', label: 'Bearings' }
+  ];
+  var btns = {};
+  modes.forEach(function(m){
+    var b = MX.el('button', { 'class': 'tab-btn' + (m.id === mode ? ' on' : ''), type: 'button' }, m.label);
+    b.addEventListener('click', function(){
+      mode = m.id;
+      for (var k in btns) btns[k].classList.toggle('on', k === mode);
+      setup();
+    });
+    btns[m.id] = b;
+    tabRow.appendChild(b);
+  });
+
+  function setup(){
+    MX.clear(slBox);
+    if (mode === 'elev'){
+      var h = 50, d = 80;
+      MX.slider(slBox, { label: 'Cliff height <i>h</i>', min: 20, max: 100, step: 5, value: 50,
+        format: function(v){ return v + ' m'; }, onInput: function(v){ h = v; drawElev(h, d); } });
+      MX.slider(slBox, { label: 'Horizontal dist <i>d</i>', min: 30, max: 140, step: 5, value: 80,
+        format: function(v){ return v + ' m'; }, onInput: function(v){ d = v; drawElev(h, d); } });
+    } else if (mode === 'grad'){
+      var n = 5;
+      MX.slider(slBox, { label: 'Run <i>n</i> (1 : <i>n</i>)', min: 1, max: 12, step: 0.5, value: 5,
+        format: function(v){ return '1 : ' + v; }, onInput: function(v){ n = v; drawGrad(n); } });
+    } else {
+      var tb = 53;
+      var slB = MX.slider(slBox, { label: 'True bearing', min: 0, max: 359, step: 1, value: 53,
+        format: function(v){ return ('000' + v).slice(-3) + '&deg;'; }, onInput: function(v){ tb = v; drawBear(tb, slB); } });
+    }
+  }
+
+  function drawElev(h, d){
+    MX.clear(svg);
+    var P0 = { x: 120, y: 290 };
+    var A = { x: 120, y: 290 - h * 2.1 };
+    var B = { x: 120 + d * 2.7, y: 290 };
+    var Htop = { x: B.x, y: A.y };
+
+    /* cliff & sea */
+    MX.svg('rect', { x: 40, y: A.y, width: 80, height: 290 - A.y, fill: '#e2e8f0', stroke: '#64748b', 'stroke-width': 1.5 }, svg);
+    MX.svg('line', { x1: 40, y1: 290, x2: 560, y2: 290, stroke: '#0284c7', 'stroke-width': 2.5 }, svg);
+    MX.svg('polygon', { points: (B.x - 18) + ',282 ' + (B.x + 18) + ',282 ' + (B.x + 12) + ',292 ' + (B.x - 12) + ',292', fill: '#d97706' }, svg);
+
+    /* horizontal sightline & line of sight */
+    MX.svg('line', { x1: A.x, y1: A.y, x2: Htop.x + 20, y2: A.y, stroke: '#7e22ce', 'stroke-width': 1.8, 'stroke-dasharray': '6 4' }, svg);
+    MX.svg('line', { x1: A.x, y1: A.y, x2: B.x, y2: B.y, stroke: '#dc2626', 'stroke-width': 2.5 }, svg);
+    rightAngleMark(svg, P0, A, B, 12);
+
+    MX.svg('path', { d: MX.arcPath(Htop, A, B, 32), fill: '#f59e0b', 'fill-opacity': 0.28, stroke: '#d97706', 'stroke-width': 1.6 }, svg);
+    MX.svg('path', { d: MX.arcPath(P0, B, A, 32), fill: '#a855f7', 'fill-opacity': 0.25, stroke: '#7e22ce', 'stroke-width': 1.6 }, svg);
+
+    var ang = MX.deg(Math.atan(h / d)), los = Math.hypot(h, d);
+    txt(svg, A.x - 14, A.y - 12, 'A', { 'class': 'lbl' });
+    txt(svg, B.x + 18, B.y - 8, 'B', { 'class': 'lbl' });
+    txt(svg, 80, (A.y + 290) / 2, h + ' m', { fill: '#1e293b', 'font-size': 13, 'font-weight': 'bold' });
+    txt(svg, (120 + B.x) / 2, 314, 'd = ' + d + ' m', { fill: '#0284c7', 'font-size': 13, 'font-weight': 'bold' });
+    txt(svg, A.x + 76, A.y + 18, 'dep = ' + ang.toFixed(1) + '\u00b0', { fill: '#b45309', 'font-size': 12, 'font-weight': 'bold' });
+    txt(svg, B.x - 74, B.y - 16, 'elev = ' + ang.toFixed(1) + '\u00b0', { fill: '#7e22ce', 'font-size': 12, 'font-weight': 'bold' });
+    txt(svg, Htop.x - 20, A.y - 14, 'horizontal', { 'class': 'lbl-s' });
+
+    out.innerHTML = '<table>' +
+      '<tr><th>Angle of elevation</th><td><b>' + ang.toFixed(1) + '&deg;</b></td></tr>' +
+      '<tr><th>Angle of depression</th><td><b>' + ang.toFixed(1) + '&deg;</b> (alt. &ang;s, // lines)</td></tr>' +
+      '<tr><th>tan &theta; = <i>h</i> / <i>d</i></th><td>' + h + ' / ' + d + ' = ' + (h / d).toFixed(4) + '</td></tr>' +
+      '<tr><th>Line of sight <i>AB</i></th><td>' + los.toFixed(1) + ' m</td></tr>' +
+      '</table>';
+  }
+
+  function drawGrad(n){
+    MX.clear(svg);
+    var C = { x: 500, y: 290 }, runPx = 360, risePx = Math.min(220, runPx / n);
+    var A = { x: C.x - runPx, y: C.y }, B = { x: C.x, y: C.y - risePx };
+    MX.svg('polygon', { points: A.x + ',' + A.y + ' ' + C.x + ',' + C.y + ' ' + B.x + ',' + B.y, fill: '#f5f3ff', stroke: '#1e293b', 'stroke-width': 2 }, svg);
+    MX.svg('line', { x1: A.x, y1: A.y, x2: B.x, y2: B.y, stroke: '#7e22ce', 'stroke-width': 4 }, svg);
+    rightAngleMark(svg, C, A, B, 12);
+    MX.svg('path', { d: MX.arcPath(C, A, B, 42), fill: '#a855f7', 'fill-opacity': 0.25, stroke: '#7e22ce', 'stroke-width': 1.6 }, svg);
+
+    var ang = MX.deg(Math.atan(1 / n)), pct = 100 / n;
+    txt(svg, (A.x + C.x) / 2, C.y + 22, 'Horizontal run = ' + n, { fill: '#16a34a', 'font-size': 13, 'font-weight': 'bold' });
+    txt(svg, C.x + 36, (B.y + C.y) / 2, 'Rise = 1', { fill: '#dc2626', 'font-size': 13, 'font-weight': 'bold' });
+    txt(svg, A.x + 74, C.y - 16, ang.toFixed(1) + '\u00b0', { fill: '#7e22ce', 'font-size': 13, 'font-weight': 'bold' });
+
+    out.innerHTML = '<table>' +
+      '<tr><th>Gradient ratio</th><td>1 : ' + n + ' = 1 / ' + n + '</td></tr>' +
+      '<tr><th>Decimal / %</th><td>' + (1 / n).toFixed(4) + ' (' + pct.toFixed(1) + '%)</td></tr>' +
+      '<tr><th>Inclination &theta;</th><td>tan<sup>&minus;1</sup>(1 / ' + n + ') = <b>' + ang.toFixed(1) + '&deg;</b></td></tr>' +
+      '</table>';
+  }
+
+  function drawBear(tb, slB){
+    MX.clear(svg);
+    var O = { x: 240, y: 175 }, R = 120;
+    MX.svg('circle', { cx: O.x, cy: O.y, r: R, fill: '#f8fafc', stroke: '#cbd5e1', 'stroke-width': 1.8 }, svg);
+    MX.svg('line', { x1: O.x, y1: O.y - R - 18, x2: O.x, y2: O.y + R + 12, 'class': 'axis', 'stroke-dasharray': '4 3' }, svg);
+    MX.svg('line', { x1: O.x - R - 12, y1: O.y, x2: O.x + R + 12, y2: O.y, 'class': 'axis', 'stroke-dasharray': '4 3' }, svg);
+    txt(svg, O.x, O.y - R - 28, 'N (000\u00b0)', { fill: '#1e293b', 'font-size': 13, 'font-weight': 'bold' });
+    txt(svg, O.x + R + 28, O.y, 'E (090\u00b0)', { 'class': 'lbl-s' });
+    txt(svg, O.x, O.y + R + 24, 'S (180\u00b0)', { 'class': 'lbl-s' });
+    txt(svg, O.x - R - 30, O.y, 'W (270\u00b0)', { 'class': 'lbl-s' });
+
+    /* clockwise from North: screen angle = tb - 90 deg */
+    var scrRad = MX.rad(tb - 90);
+    var P = { x: O.x + R * Math.cos(scrRad), y: O.y + R * Math.sin(scrRad) };
+    if (tb > 0){
+      var ar = 36, large = tb > 180 ? 1 : 0;
+      var ax1 = O.x, ay1 = O.y - ar;
+      var ax2 = O.x + ar * Math.cos(scrRad), ay2 = O.y + ar * Math.sin(scrRad);
+      MX.svg('path', { d: 'M' + O.x + ' ' + O.y + ' L' + ax1 + ' ' + ay1 + ' A' + ar + ' ' + ar + ' 0 ' + large + ' 1 ' + ax2 + ' ' + ay2 + ' Z',
+        fill: '#a855f7', 'fill-opacity': 0.25, stroke: '#7e22ce', 'stroke-width': 1.6 }, svg);
+    }
+    MX.svg('line', { x1: O.x, y1: O.y, x2: P.x, y2: P.y, stroke: '#7e22ce', 'stroke-width': 3 }, svg);
+    txt(svg, O.x - 14, O.y + 14, 'O', { 'class': 'lbl' });
+    txt(svg, P.x + 16 * Math.cos(scrRad), P.y + 16 * Math.sin(scrRad), 'P', { 'class': 'lbl' });
+    var handleP = MX.svg('circle', { cx: P.x, cy: P.y, r: 10, 'class': 'handle' }, svg);
+
+    MX.draggable(svg, handleP, {
+      onMove: function(x, y){
+        var ang = Math.round(MX.deg(Math.atan2(x - O.x, O.y - y)));
+        if (ang < 0) ang += 360;
+        ang = MX.clamp(ang, 0, 359);
+        slB.value = ang; slB.refresh();
+      }
+    });
+
+    var tbStr = ('000' + tb).slice(-3) + '&deg;';
+    var comp = '';
+    if (tb === 0) comp = 'Due North';
+    else if (tb === 90) comp = 'Due East';
+    else if (tb === 180) comp = 'Due South';
+    else if (tb === 270) comp = 'Due West';
+    else if (tb < 90) comp = 'N' + tb + '&deg;E';
+    else if (tb < 180) comp = 'S' + (180 - tb) + '&deg;E';
+    else if (tb < 270) comp = 'S' + (tb - 180) + '&deg;W';
+    else comp = 'N' + (360 - tb) + '&deg;W';
+
+    var rev = (tb + 180) % 360;
+    var revStr = ('000' + rev).slice(-3) + '&deg;';
+
+    out.innerHTML = '<table>' +
+      '<tr><th>True bearing of <i>P</i> from <i>O</i></th><td><b>' + tbStr + '</b></td></tr>' +
+      '<tr><th>Compass bearing</th><td><b>' + comp + '</b></td></tr>' +
+      '<tr><th>True bearing of <i>O</i> from <i>P</i></th><td><b>' + revStr + '</b></td></tr>' +
+      '</table>';
+  }
+
+  setup();
+}
+
+/* ---------- Quick checks ---------- */
+function quizzes(){
+  MX.quiz('q12-1', [
+    { level: 1,
+      question_html: 'In △<i>ABC</i> with &ang;<i>C</i> = 90&deg;, which side is the <b>opposite side</b> relative to &ang;<i>A</i>?',
+      options: ['<i>AB</i>', '<i>AC</i>', '<i>BC</i>', 'Cannot be determined'],
+      answer: 2,
+      solution_html: 'Relative to &ang;<i>A</i>, the side directly across from &ang;<i>A</i> is <i>BC</i>. (<i>AB</i> is the hypotenuse, and <i>AC</i> is the adjacent side.)' },
+    { level: 1,
+      question_html: 'In △<i>PQR</i>, &ang;<i>Q</i> = 90&deg;, <i>PQ</i> = 6 cm, <i>QR</i> = 8 cm and <i>PR</i> = 10 cm. Which side is <b>adjacent</b> to &ang;<i>R</i>?',
+      options: ['<i>PQ</i> (6 cm)', '<i>QR</i> (8 cm)', '<i>PR</i> (10 cm)', 'Both <i>PQ</i> and <i>QR</i>'],
+      answer: 1,
+      solution_html: '<i>PR</i> is the hypotenuse (opposite 90&deg;). The non-hypotenuse side next to &ang;<i>R</i> is <i>QR</i> = 8 cm.' },
+    { level: 2,
+      question_html: 'Right-angled triangle △<i>DEF</i> is enlarged by a scale factor of 3 to form △<i>D&prime;E&prime;F&prime;</i>. How does the ratio <span class="frac"><span>opp</span><span>hyp</span></span> for &ang;<i>D&prime;</i> compare with that for &ang;<i>D</i>?',
+      options: ['It becomes 3 times as large.', 'It becomes <span class="frac"><span>1</span><span>3</span></span> as large.', 'It stays exactly the same.', 'It increases by 3.'],
+      answer: 2,
+      solution_html: 'Enlarging produces a similar triangle (△<i>D&prime;E&prime;F&prime;</i> ~ △<i>DEF</i>). Both opp and hyp are multiplied by 3, so their ratio stays unchanged.' },
+    { level: 2,
+      question_html: 'In △<i>XYZ</i> (&ang;<i>Y</i> = 90&deg;), when you switch the reference angle from &ang;<i>X</i> to &ang;<i>Z</i>, which side keeps the exact same label?',
+      options: ['Opposite side', 'Adjacent side', 'Hypotenuse <i>XZ</i>', 'None of them'],
+      answer: 2,
+      solution_html: 'Opposite and adjacent swap when switching between the two acute angles, whereas the hypotenuse <i>XZ</i> (opposite the 90&deg; angle) never changes.' }
+  ]);
+
+  MX.quiz('q12-2', [
+    { level: 1,
+      question_html: 'In △<i>ABC</i>, &ang;<i>C</i> = 90&deg;, <i>BC</i> = 5 cm and <i>AB</i> = 13 cm. Find <span class="math">sin <i>A</i></span> (enter a fraction such as 5/13).',
+      answer: 5 / 13, tol: 0.002,
+      solution_html: '<span class="math">sin <i>A</i> = <span class="frac"><span>opp</span><span>hyp</span></span> = <span class="frac"><span><i>BC</i></span><span><i>AB</i></span></span> = <span class="frac"><span>5</span><span>13</span></span></span>.' },
+    { level: 1,
+      question_html: 'In △<i>ABC</i>, &ang;<i>C</i> = 90&deg;, <i>AB</i> = 18 cm and &ang;<i>A</i> = 40&deg;. Find <i>BC</i>, correct to 3 significant figures.',
+      answer: 11.6, tol: 0.05, unit_html: 'cm',
+      solution_html: '<span class="math">sin 40&deg; = <span class="frac"><span><i>BC</i></span><span>18</span></span> &rArr; <i>BC</i> = 18 sin 40&deg; &approx; 11.57 cm &approx; 11.6 cm</span>.' },
+    { level: 2,
+      question_html: 'In △<i>PQR</i>, &ang;<i>Q</i> = 90&deg;, <i>QR</i> = 24 cm and &ang;<i>P</i> = 50&deg;. Find the hypotenuse <i>PR</i>, correct to 3 significant figures.',
+      answer: 31.3, tol: 0.05, unit_html: 'cm',
+      solution_html: '<span class="math">sin 50&deg; = <span class="frac"><span>24</span><span><i>PR</i></span></span> &rArr; <i>PR</i> = <span class="frac"><span>24</span><span>sin 50&deg;</span></span> &approx; 31.33 cm &approx; 31.3 cm</span>.' },
+    { level: 2,
+      question_html: 'A ladder of length 8 m leans against a vertical wall, reaching a height of 6 m above the ground. Find the angle that the ladder makes with the ground, correct to 1 decimal place.',
+      answer: 48.6, tol: 0.05, unit_html: '&deg;',
+      solution_html: '<span class="math">sin &theta; = <span class="frac"><span>6</span><span>8</span></span> = 0.75 &rArr; &theta; = sin<sup>&minus;1</sup>(0.75) &approx; 48.6&deg;</span>.' }
+  ]);
+
+  MX.quiz('q12-3', [
+    { level: 1,
+      question_html: 'In △<i>ABC</i>, &ang;<i>C</i> = 90&deg;, <i>AC</i> = 12 cm and <i>AB</i> = 15 cm. Find <span class="math">cos <i>A</i></span>.',
+      answer: 0.8, tol: 0.001,
+      solution_html: '<span class="math">cos <i>A</i> = <span class="frac"><span>adj</span><span>hyp</span></span> = <span class="frac"><span>12</span><span>15</span></span> = <span class="frac"><span>4</span><span>5</span></span> = 0.8</span>.' },
+    { level: 1,
+      question_html: 'In △<i>ABC</i>, &ang;<i>C</i> = 90&deg;, <i>AB</i> = 20 cm and &ang;<i>A</i> = 65&deg;. Find <i>AC</i>, correct to 3 significant figures.',
+      answer: 8.45, tol: 0.05, unit_html: 'cm',
+      solution_html: '<span class="math">cos 65&deg; = <span class="frac"><span><i>AC</i></span><span>20</span></span> &rArr; <i>AC</i> = 20 cos 65&deg; &approx; 8.452 cm &approx; 8.45 cm</span>.' },
+    { level: 2,
+      question_html: 'In △<i>DEF</i>, &ang;<i>E</i> = 90&deg;, <i>DE</i> = 16 cm and &ang;<i>D</i> = 35&deg;. Find <i>DF</i>, correct to 3 significant figures.',
+      answer: 19.5, tol: 0.05, unit_html: 'cm',
+      solution_html: '<span class="math">cos 35&deg; = <span class="frac"><span>16</span><span><i>DF</i></span></span> &rArr; <i>DF</i> = <span class="frac"><span>16</span><span>cos 35&deg;</span></span> &approx; 19.53 cm &approx; 19.5 cm</span>.' },
+    { level: 2,
+      question_html: 'In △<i>XYZ</i>, &ang;<i>Y</i> = 90&deg;, <i>XY</i> = 7 cm and <i>XZ</i> = 11 cm. Find &ang;<i>X</i>, correct to 1 decimal place.',
+      answer: 50.5, tol: 0.05, unit_html: '&deg;',
+      solution_html: '<span class="math">cos <i>X</i> = <span class="frac"><span>7</span><span>11</span></span> &rArr; &ang;<i>X</i> = cos<sup>&minus;1</sup>(<span class="frac"><span>7</span><span>11</span></span>) &approx; 50.5&deg;</span>.' }
+  ]);
+
+  MX.quiz('q12-4', [
+    { level: 1,
+      question_html: 'In △<i>ABC</i>, &ang;<i>C</i> = 90&deg;, <i>BC</i> = 9 cm and <i>AC</i> = 12 cm. Find <span class="math">tan <i>A</i></span>.',
+      answer: 0.75, tol: 0.001,
+      solution_html: '<span class="math">tan <i>A</i> = <span class="frac"><span>opp</span><span>adj</span></span> = <span class="frac"><span>9</span><span>12</span></span> = <span class="frac"><span>3</span><span>4</span></span> = 0.75</span>.' },
+    { level: 1,
+      question_html: 'In △<i>ABC</i>, &ang;<i>C</i> = 90&deg;, <i>AC</i> = 12 cm and &ang;<i>A</i> = 52&deg;. Find <i>BC</i>, correct to 3 significant figures.',
+      answer: 15.4, tol: 0.05, unit_html: 'cm',
+      solution_html: '<span class="math">tan 52&deg; = <span class="frac"><span><i>BC</i></span><span>12</span></span> &rArr; <i>BC</i> = 12 tan 52&deg; &approx; 15.36 cm &approx; 15.4 cm</span>.' },
+    { level: 2,
+      question_html: 'In △<i>PQR</i>, &ang;<i>Q</i> = 90&deg;, <i>QR</i> = 30 cm and &ang;<i>P</i> = 35&deg;. Find <i>PQ</i>, correct to 3 significant figures.',
+      answer: 42.8, tol: 0.05, unit_html: 'cm',
+      solution_html: '<span class="math">tan 35&deg; = <span class="frac"><span>30</span><span><i>PQ</i></span></span> &rArr; <i>PQ</i> = <span class="frac"><span>30</span><span>tan 35&deg;</span></span> &approx; 42.84 cm &approx; 42.8 cm</span>.' },
+    { level: 2,
+      question_html: 'In △<i>ABC</i>, &ang;<i>C</i> = 90&deg;, <i>BC</i> = 9 cm and <i>AC</i> = 12 cm. Find &ang;<i>A</i>, correct to 1 decimal place.',
+      answer: 36.9, tol: 0.05, unit_html: '&deg;',
+      solution_html: '<span class="math">tan <i>A</i> = <span class="frac"><span>9</span><span>12</span></span> = 0.75 &rArr; &ang;<i>A</i> = tan<sup>&minus;1</sup>(0.75) &approx; 36.9&deg;</span>.' }
+  ]);
+
+  MX.quiz('q12-5a', [
+    { level: 1,
+      question_html: 'Evaluate <span class="math">sin<sup>2</sup> 37&deg; + cos<sup>2</sup> 37&deg;</span>.',
+      answer: 1, tol: 1e-6,
+      solution_html: 'By the Pythagorean identity <span class="math">sin<sup>2</sup> &theta; + cos<sup>2</sup> &theta; = 1</span>, the value is <b>1</b>.' },
+    { level: 1,
+      question_html: 'If <span class="math">cos 62&deg; = <i>k</i></span>, which expression equals <span class="math">sin 28&deg;</span>?',
+      options: ['<i>k</i>', '1 &minus; <i>k</i>', '<span class="frac"><span>1</span><span><i>k</i></span></span>', '<i>k</i><sup>2</sup>'],
+      answer: 0,
+      solution_html: 'Since 28&deg; + 62&deg; = 90&deg;, <span class="math">sin 28&deg; = cos(90&deg; &minus; 28&deg;) = cos 62&deg; = <i>k</i></span>.' },
+    { level: 2,
+      question_html: 'Given that <span class="math">cos &theta; = <span class="frac"><span>5</span><span>13</span></span></span> for an acute angle &theta;, find <span class="math">tan &theta;</span> (give a fraction or decimal).',
+      answer: 2.4, tol: 0.001,
+      solution_html: '<span class="math">sin<sup>2</sup> &theta; = 1 &minus; (<span class="frac"><span>5</span><span>13</span></span>)<sup>2</sup> = <span class="frac"><span>144</span><span>169</span></span> &rArr; sin &theta; = <span class="frac"><span>12</span><span>13</span></span></span>. Thus <span class="math">tan &theta; = <span class="frac"><span>12/13</span><span>5/13</span></span> = <span class="frac"><span>12</span><span>5</span></span> = 2.4</span>.' },
+    { level: 2,
+      question_html: 'Simplify <span class="math"><span class="frac"><span>sin 20&deg;</span><span>cos 70&deg;</span></span> + 3(sin<sup>2</sup> 55&deg; + cos<sup>2</sup> 55&deg;)</span>.',
+      answer: 4, tol: 1e-6,
+      solution_html: '<span class="math">sin 20&deg; = cos 70&deg;</span>, so the fraction equals 1. Also <span class="math">sin<sup>2</sup> 55&deg; + cos<sup>2</sup> 55&deg; = 1</span>. Total = 1 + 3(1) = <b>4</b>.' }
+  ]);
+
+  MX.quiz('q12-5b', [
+    { level: 1,
+      question_html: 'In isosceles △<i>ABC</i>, <i>AB</i> = <i>AC</i> = 10 cm and &ang;<i>B</i> = &ang;<i>C</i> = 65&deg;. Find the height <i>AD</i> perpendicular to <i>BC</i>, correct to 3 significant figures.',
+      answer: 9.06, tol: 0.05, unit_html: 'cm',
+      solution_html: 'In right △<i>ABD</i>, <span class="math">sin 65&deg; = <span class="frac"><span><i>AD</i></span><span>10</span></span> &rArr; <i>AD</i> = 10 sin 65&deg; &approx; 9.06 cm</span>.' },
+    { level: 2,
+      question_html: 'A rectangle <i>PQRS</i> has <i>PQ</i> = 12 cm and <i>QR</i> = 5 cm. Find &ang;<i>PRQ</i>, correct to 1 decimal place.',
+      answer: 67.4, tol: 0.05, unit_html: '&deg;',
+      solution_html: 'In right △<i>PQR</i> (&ang;<i>Q</i> = 90&deg;), <span class="math">tan &ang;<i>PRQ</i> = <span class="frac"><span>12</span><span>5</span></span> = 2.4 &rArr; &ang;<i>PRQ</i> &approx; 67.4&deg;</span>.' },
+    { level: 2,
+      question_html: 'In right trapezium <i>ABCD</i> (<i>AD</i> &parallel; <i>BC</i>, &ang;<i>A</i> = &ang;<i>B</i> = 90&deg;), <i>AD</i> = 7 cm, <i>BC</i> = 15 cm and <i>AB</i> = 6 cm. Find &ang;<i>C</i>, correct to 1 decimal place.',
+      answer: 36.9, tol: 0.05, unit_html: '&deg;',
+      solution_html: 'Drop <i>DE</i> &perp; <i>BC</i>. Then <i>DE</i> = 6 cm and <i>EC</i> = 15 &minus; 7 = 8 cm. <span class="math">tan <i>C</i> = <span class="frac"><span>6</span><span>8</span></span> = 0.75 &rArr; &ang;<i>C</i> &approx; 36.9&deg;</span>.' }
+  ]);
+
+  MX.quiz('q12-5c', [
+    { level: 1,
+      question_html: 'From a point on level ground 40 m from the foot of a flagpole, the angle of elevation of the top is 28&deg;. Find the height of the flagpole, correct to 3 significant figures.',
+      answer: 21.3, tol: 0.05, unit_html: 'm',
+      solution_html: '<span class="math">Height = 40 tan 28&deg; &approx; 21.27 m &approx; 21.3 m</span>.' },
+    { level: 1,
+      question_html: 'An inclined road has a gradient of 1 : 4. Find its angle of inclination, correct to 1 decimal place.',
+      answer: 14.0, tol: 0.05, unit_html: '&deg;',
+      solution_html: '<span class="math">tan &theta; = <span class="frac"><span>1</span><span>4</span></span> = 0.25 &rArr; &theta; &approx; 14.0&deg;</span>.' },
+    { level: 2,
+      question_html: 'A lighthouse <i>L</i> has a compass bearing of <span class="math">S35&deg;W</span> from a port <i>P</i>. What is the <b>true bearing</b> of <i>L</i> from <i>P</i>?',
+      accept: ['215', '215°', '215deg'], unit_html: '&deg;',
+      solution_html: 'South is 180&deg;. Turning 35&deg; towards West gives <span class="math">180&deg; + 35&deg; = 215&deg;</span>.' },
+    { level: 2,
+      question_html: 'The true bearing of island <i>B</i> from pier <i>A</i> is 065&deg;. What is the true bearing of pier <i>A</i> from island <i>B</i>?',
+      options: ['115&deg;', '245&deg;', '295&deg;', '335&deg;'],
+      answer: 1,
+      solution_html: 'Reversing direction adds 180&deg;: <span class="math">065&deg; + 180&deg; = 245&deg;</span> (alt. &ang;s between parallel North lines).' }
+  ]);
+}
+
+[ex121, ex122, ex123, ex124, calcTools, ex125a, ex125b, ex125c, quizzes].forEach(function(f){
+  try { f(); } catch (e) { MX.reportError(f.name + ': ' + e.message); }
+});
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,2368 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<script>(function(){try{var t=localStorage.getItem('f2math:theme');if(t==='light'||t==='dark'){document.querySelector('meta[name="color-scheme"]').content=t;}}catch(e){}})();</script>
+<title>Chapter 10 – Pythagoras' Theorem and Irrational Numbers | F2 Mathematics Interactive</title>
+<meta name="description" content="Interactive Secondary 2 Chapter 10: Square &amp; nth roots, Pythagoras' Theorem and proofs, Converse, Applications, Rational &amp; Irrational numbers, and Quadratic Surds (NF).">
+<style>
+/* =====================================================================
+   F2 MATH INTERACTIVE — SHARED DESIGN SYSTEM v1
+   Keep this <style> block IDENTICAL in every chapter (copy verbatim).
+   Chapter-specific CSS goes in a SECOND <style> block below it.
+   ===================================================================== */
+:root{
+  color-scheme:light dark;
+  accent-color:var(--explore);
+  --bg:#f5f7fb;--bg:light-dark(#f5f7fb,#0b1120);
+  --card:#ffffff;--card:light-dark(#ffffff,#131c31);
+  --surface:#ffffff;--surface:light-dark(#ffffff,#1a243b);
+  --surface-2:#f8fafc;--surface-2:light-dark(#f8fafc,#162033);
+  --ink:#1e293b;--ink:light-dark(#1e293b,#e2e8f0);
+  --muted:#64748b;--muted:light-dark(#64748b,#94a3b8);
+  --line:#e2e8f0;--line:light-dark(#e2e8f0,#293548);
+  --border-strong:#cbd5e1;--border-strong:light-dark(#cbd5e1,#3b4a64);
+  --nav-bg:rgba(255,255,255,.96);--nav-bg:light-dark(rgba(255,255,255,.96),rgba(19,28,49,.94));
+  --brand:#2563eb;--brand:light-dark(#2563eb,#60a5fa);
+  --brand-ink:#1e40af;--brand-ink:light-dark(#1e40af,#93c5fd);
+  --tint:#eff6ff;--tint:light-dark(#eff6ff,#172554);
+  --ok:#15803d;--ok:light-dark(#15803d,#4ade80);
+  --ok-bg:#dcfce7;--ok-bg:light-dark(#dcfce7,#14532d);
+  --bad:#b91c1c;--bad:light-dark(#b91c1c,#f87171);
+  --bad-bg:#fee2e2;--bad-bg:light-dark(#fee2e2,#450a0a);
+  --warn:#b45309;--warn:light-dark(#b45309,#fbbf24);
+  --warn-bg:#fef3c7;--warn-bg:light-dark(#fef3c7,#451a03);
+  --explore:#7c3aed;--explore:light-dark(#7c3aed,#a78bfa);
+  --explore-bg:#f5f3ff;--explore-bg:light-dark(#f5f3ff,#1e1635);
+  --explore-border:#ddd6fe;--explore-border:light-dark(#ddd6fe,#4c1d95);
+  --think-border:#e9d5ff;--think-border:light-dark(#e9d5ff,#5b21b6);
+  --ggb:#0f766e;--ggb:light-dark(#0f766e,#2dd4bf);
+  --ggb-bg:#f0fdfa;--ggb-bg:light-dark(#f0fdfa,#0d2b2a);
+  --ggb-border:#99f6e4;--ggb-border:light-dark(#99f6e4,#115e59);
+  --lv1-bg:#e0f2fe;--lv1-bg:light-dark(#e0f2fe,#0c4a6e);
+  --lv1-ink:#075985;--lv1-ink:light-dark(#075985,#bae6fd);
+  --lv2-bg:#fae8ff;--lv2-bg:light-dark(#fae8ff,#581c87);
+  --lv2-ink:#86198f;--lv2-ink:light-dark(#86198f,#f5d0fe);
+  --c1:#2563eb;--c2:#dc2626;--c3:#16a34a;--c4:#d97706;--c5:#7c3aed;--c6:#0891b2;
+  --ch:#2563eb;--ch2:#7c3aed;
+  --radius:14px;
+  --shadow:0 1px 2px rgba(15,23,42,.06),0 6px 20px rgba(15,23,42,.06);
+  --shadow:light-dark(0 1px 2px rgba(15,23,42,.06),0 6px 20px rgba(15,23,42,.06),0 1px 3px rgba(0,0,0,.45),0 8px 24px rgba(0,0,0,.4));
+}
+:root:has(> head > meta[name="color-scheme"][content="dark"]){color-scheme:dark}
+:root:has(> head > meta[name="color-scheme"][content="light"]){color-scheme:light}
+*{box-sizing:border-box}
+html{scroll-padding-top:70px;font-size:100%}
+@media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+body{margin:0;font-family:"Segoe UI",system-ui,-apple-system,"Noto Sans TC","Microsoft JhengHei",sans-serif;background:var(--bg);color:var(--ink);line-height:1.65}
+a{color:var(--brand)}
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible,[tabindex]:focus-visible{outline:2.5px solid var(--brand);outline-offset:2px}
+.skip-link{position:fixed;left:-9999px;top:8px;z-index:100;background:var(--brand);color:#fff;padding:8px 14px;border-radius:10px;text-decoration:none;font-weight:600}
+.skip-link:focus-visible{left:12px}
+.wrap{max-width:1080px;margin:0 auto;padding:0 18px}
+h1,h2,h3,h4{line-height:1.3;margin:0 0 .5em}
+h1,h2,h3{text-wrap:balance}
+p{margin:.5em 0}
+.hero .lead,.obj,.concept p,.explore .task,.think{text-wrap:pretty}
+/* ---------- top bar & hero ---------- */
+.top{background:#0f172a;color:#e2e8f0;font-size:.85rem}
+.top-in{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:44px;flex-wrap:wrap;padding:6px 0}
+.top a{color:#e2e8f0;text-decoration:none}
+.top a:hover{text-decoration:underline}
+.tools{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.prog-pill{background:rgba(255,255,255,.12);border-radius:999px;padding:2px 10px;white-space:nowrap}
+.hero{background:linear-gradient(135deg,var(--ch),var(--ch2));color:#fff;padding:34px 0 30px}
+.hero .kicker{opacity:.85;font-size:.85rem;letter-spacing:.04em;text-transform:uppercase;margin:0}
+.hero h1{font-size:2rem;margin:.2em 0 .3em}
+.hero .zh{font-weight:500;opacity:.85;font-size:.75em;margin-left:.4em}
+.hero .lead{max-width:760px;opacity:.95}
+.objectives{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.25);border-radius:var(--radius);padding:12px 18px;margin-top:16px}
+.objectives h3{font-size:1rem;margin:0 0 .3em}
+.objectives ul{margin:0;padding-left:1.2em}
+/* ---------- section nav ---------- */
+.secnav{position:sticky;top:0;z-index:20;background:var(--nav-bg);backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
+.secnav .wrap{display:flex;gap:6px;overflow-x:auto;padding-top:8px;padding-bottom:8px;scrollbar-width:thin}
+#secnav-in{scroll-target-group:auto}
+.secnav a{flex:0 0 auto;text-decoration:none;color:var(--muted);font-size:.85rem;padding:5px 12px;border-radius:999px;border:1px solid var(--line);background:var(--surface);white-space:nowrap}
+.secnav a:hover{color:var(--ink);border-color:var(--border-strong)}
+.secnav a:is(:target-current,.on){background:var(--ch);border-color:var(--ch);color:#fff}
+/* ---------- sections ---------- */
+main{padding:22px 0 40px}
+.sec{background:var(--card);border-radius:var(--radius);box-shadow:var(--shadow);padding:24px 26px;margin:0 0 26px}
+main>.sec:not(:first-child){content-visibility:auto;contain-intrinsic-size:auto 48rem}
+.sec-head{display:flex;align-items:center;gap:12px;border-bottom:2px solid var(--line);padding-bottom:10px;margin-bottom:12px}
+.sec-no{background:var(--ch);color:#fff;font-weight:700;border-radius:10px;padding:4px 10px;font-size:1.05rem}
+.sec-head h2{margin:0;font-size:1.45rem}
+.obj{color:var(--muted);font-size:.92rem;margin-top:0}
+.sub{margin-top:22px}
+.sub>h3{font-size:1.15rem;display:flex;align-items:center;gap:8px}
+.tag{display:inline-grid;place-items:center;width:1.7em;height:1.7em;border-radius:8px;background:var(--tint);color:var(--brand-ink);font-size:.85em}
+/* ---------- content boxes ---------- */
+.concept{background:var(--tint);border-left:5px solid var(--brand);border-radius:10px;padding:12px 16px;margin:12px 0}
+.concept h4{color:var(--brand-ink);margin:0 0 .3em;font-size:1rem}
+.concept h4::before{content:"\1F4A1  "}
+.note{background:var(--warn-bg);border-left:5px solid var(--warn);border-radius:10px;padding:10px 16px;margin:12px 0;font-size:.95rem}
+.example{border:1px dashed var(--border-strong);border-radius:10px;padding:12px 16px;margin:12px 0}
+.example h4{margin:0 0 .3em;font-size:1rem}
+.explore{container-type:inline-size;background:var(--explore-bg);border:1px solid var(--explore-border);border-radius:var(--radius);padding:16px 18px;margin:16px 0}
+.explore>h4{color:var(--explore);margin:0 0 .3em;font-size:1.05rem}
+.explore>h4::before{content:"\1F50D  "}
+.explore .task{margin-top:0}
+.think{background:var(--surface);border-radius:10px;padding:8px 12px;border:1px solid var(--think-border);font-size:.95rem}
+.think::before{content:"\1F914  Think: ";font-weight:600;color:var(--explore)}
+.stage{margin:12px 0;display:flex;flex-wrap:wrap;gap:14px;align-items:flex-start}
+.stage svg,.stage canvas{width:100%;max-width:640px;height:auto;background:#ffffff;color:#1e293b;border:1px solid var(--line);border-radius:10px;touch-action:none;user-select:none;-webkit-user-select:none}
+.stage .side{flex:1 1 220px;min-width:200px}
+@container (max-width:560px){.stage{flex-direction:column}.stage .side{width:100%}}
+.controls{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;margin:10px 0}
+.slider{display:flex;align-items:center;gap:8px;font-size:.95rem}
+.slider input[type=range]{width:170px;accent-color:var(--explore)}
+.sl-val{min-width:3.2em;font-weight:600;font-variant-numeric:tabular-nums}
+.readout{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:10px 14px;font-variant-numeric:tabular-nums;margin:8px 0}
+.readout table{border-collapse:collapse}
+.readout td,.readout th{padding:3px 10px;border-bottom:1px solid var(--line);text-align:left}
+.btn{font:inherit;font-size:.9rem;cursor:pointer;border:1px solid var(--brand);background:var(--brand);color:#fff;border-radius:9px;padding:6px 14px;text-decoration:none;display:inline-flex;align-items:center;gap:6px}
+.btn:hover{filter:brightness(1.08)}
+.btn.ghost{background:var(--surface);color:var(--brand)}
+.btn.sm{padding:2px 9px;font-size:.8rem}
+.top .btn.ghost{background:transparent;color:#e2e8f0;border-color:#475569}
+input[type=number],input[type=text],select{font:inherit;padding:5px 8px;border:1px solid var(--border-strong);border-radius:8px;background:var(--surface);color:var(--ink)}
+input[type=number]{width:7em}
+.ok-text{color:var(--ok);font-weight:600}.bad-text{color:var(--bad);font-weight:600}
+.pill{display:inline-block;padding:1px 9px;border-radius:999px;background:var(--tint);color:var(--brand-ink);font-size:.82rem}
+details.hint{margin:8px 0;background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:6px 12px}
+details.hint summary{cursor:pointer;font-weight:600;color:var(--brand-ink)}
+@media (prefers-reduced-motion:no-preference){
+  details.hint::details-content{interpolate-size:allow-keywords;block-size:0;overflow:clip;transition:block-size .22s ease,content-visibility .22s allow-discrete}
+  details.hint[open]::details-content{block-size:auto}
+}
+table.data{border-collapse:collapse;margin:8px 0;background:var(--surface)}
+table.data th,table.data td{border:1px solid var(--border-strong);padding:4px 10px;text-align:center}
+table.data th{background:var(--surface-2)}
+/* ---------- SVG drawing conventions ---------- */
+.handle{fill:var(--brand);stroke:#fff;stroke-width:2.5;cursor:grab;filter:drop-shadow(0 1px 2px rgba(0,0,0,.35))}
+.handle:hover{fill:var(--brand-ink)}
+.handle.dragging{cursor:grabbing}
+.lbl{font:600 15px "Times New Roman",serif;font-style:italic;fill:#1e293b;pointer-events:none}
+.lbl-s{font:13px "Segoe UI",sans-serif;fill:#64748b;pointer-events:none}
+.gridline{stroke:#eef2f7;stroke-width:1}
+.axis{stroke:#94a3b8;stroke-width:1.3}
+/* ---------- PURE HTML MATH TYPOGRAPHY ---------- */
+.math{font-family:"Cambria Math","Cambria","Times New Roman",serif;font-size:1.06em;white-space:nowrap}
+.math i,i.v{font-family:"Times New Roman",serif;font-style:italic}
+.eq{display:block;text-align:center;margin:.7em 0;font-family:"Cambria Math","Cambria","Times New Roman",serif;font-size:1.12em;line-height:2}
+.frac{display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;margin:0 .12em;line-height:1.2;font-size:.95em}
+.frac>span{display:block;padding:0 .25em;text-align:center}
+.frac>span:first-child{border-bottom:1.5px solid currentColor}
+.sqrt{white-space:nowrap}
+.sqrt>span{border-top:1.5px solid currentColor;padding:0 .12em;margin-left:.05em}
+.box{display:inline-block;min-width:1.6em;border:1.5px dashed var(--border-strong);border-radius:4px;text-align:center;padding:0 .2em}
+.hl1{color:var(--c1);font-weight:600}.hl2{color:var(--c2);font-weight:600}.hl3{color:var(--c3);font-weight:600}.hl4{color:var(--c4);font-weight:600}
+/* ---------- GeoGebra cards ---------- */
+.ggb-card{background:var(--ggb-bg);border:1px solid var(--ggb-border);border-radius:var(--radius);padding:14px 16px;margin:16px 0}
+.ggb-head{display:flex;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:4px}
+.ggb-badge{background:var(--ggb);color:#fff;font-size:.72rem;font-weight:700;letter-spacing:.04em;border-radius:6px;padding:2px 7px;text-transform:uppercase}
+.ggb-by{color:var(--muted);font-size:.85rem}
+.ggb-task{font-size:.95rem}
+.ggb-actions{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:8px}
+.ggb-card .btn{background:var(--ggb);border-color:var(--ggb);color:#fff}
+.ggb-card .btn.ghost{background:var(--surface);color:var(--ggb)}
+.ggb-note{color:var(--muted);font-size:.8rem}
+.ggb-frame{margin-top:12px;overflow:auto;background:#ffffff;border-radius:10px}
+.ggb-frame iframe{display:block;border:0;max-width:100%}
+/* ---------- Quick-check quiz ---------- */
+.quiz{border:1px solid var(--line);border-radius:var(--radius);padding:14px 16px;margin:18px 0;background:var(--surface-2)}
+.quiz-head{font-weight:700;color:var(--ok);margin-bottom:6px}
+.q-item{border-top:1px solid var(--line);padding:12px 0}
+.q-item:first-of-type{border-top:0}
+.q-top{display:flex;gap:8px;align-items:center;margin-bottom:4px}
+.q-no{font-weight:700;color:var(--muted)}
+.lv{font-size:.72rem;font-weight:700;border-radius:6px;padding:1px 7px}
+.lv1{background:var(--lv1-bg);color:var(--lv1-ink)}.lv2{background:var(--lv2-bg);color:var(--lv2-ink)}
+.q-item.done .q-no::after{content:" \2714";color:var(--ok)}
+.q-opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:8px;margin-top:8px}
+.q-opt{font:inherit;text-align:left;display:flex;gap:8px;align-items:center;background:var(--surface);border:1.5px solid var(--border-strong);border-radius:10px;padding:8px 12px;cursor:pointer;color:var(--ink)}
+.q-opt:hover:not(:disabled){border-color:var(--brand)}
+.q-opt:disabled{cursor:default}
+.q-letter{font-weight:700;color:var(--muted)}
+.q-opt.right{border-color:var(--ok);background:var(--ok-bg)}
+.q-opt.wrong{border-color:var(--bad);background:var(--bad-bg);opacity:.8}
+.q-input{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:8px}
+.q-fb{margin-top:8px;font-weight:600}
+.q-fb.ok{color:var(--ok)}.q-fb.bad{color:var(--bad)}
+.q-sol{margin-top:8px;background:var(--surface);border-left:4px solid var(--ok);border-radius:8px;padding:8px 12px;font-size:.95rem}
+.q-show{margin-left:4px}
+/* ---------- footer ---------- */
+.foot{border-top:1px solid var(--line);background:var(--card);padding:18px 0;font-size:.9rem}
+.foot .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
+#mx-errors{position:fixed;bottom:10px;left:10px;right:10px;background:var(--bad);color:#fff;padding:8px 12px;border-radius:8px;font:13px monospace;z-index:99}
+@media (max-width:640px){.sec{padding:18px 14px}.hero h1{font-size:1.55rem}.slider input[type=range]{width:130px}}
+@media print{.secnav,.top,.ggb-actions,.foot,.skip-link{display:none}.sec{box-shadow:none;border:1px solid #ccc;break-inside:avoid-page;content-visibility:visible}.hero{color:#000;background:none}}
+</style>
+<style>
+/* ---- Chapter-specific CSS (optional) ---- */
+.preset-row{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
+.btn.active{background:var(--explore);border-color:var(--explore);color:#fff}
+.proof-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px;margin:12px 0}
+.proof-card{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:12px 14px}
+.proof-card h4{margin:0 0 6px;font-size:.98rem;color:var(--brand-ink)}
+.steps{margin:8px 0;padding-left:1.3em}
+.steps li{margin:4px 0}
+.overline{text-decoration:overline}
+.proof-svg{width:100%;max-width:300px;height:auto;display:block;margin:8px auto;background:#ffffff;border:1px solid var(--line);border-radius:8px}
+</style>
+</head>
+<body data-chapter="s2-ch10-pythagoras-irrational-numbers" style="--ch:#ef4444;--ch2:#b91c1c">
+<a class="skip-link" href="#main-content">Skip to main content</a>
+
+<header class="top">
+  <div class="wrap top-in">
+    <a href="../../index.html">&larr; F2 Math Hub 總目錄</a>
+    <div class="tools">
+      <span class="prog-pill" id="mx-prog">Quick checks: 0/0</span>
+      <button class="btn ghost sm" type="button" data-fs="-1" title="Smaller text" aria-label="Decrease text size">A&minus;</button>
+      <button class="btn ghost sm" type="button" data-fs="1" title="Larger text (projector)" aria-label="Increase text size">A+</button>
+      <button class="btn ghost sm" type="button" id="mx-theme" title="Switch theme (Auto / Light / Dark)" aria-label="Switch color theme">Theme: Auto</button>
+    </div>
+  </div>
+</header>
+
+<div class="hero">
+  <div class="wrap">
+    <p class="kicker">Secondary 2 &middot; Book 2B &middot; Chapter 10</p>
+    <h1>Pythagoras&rsquo; Theorem and Irrational Numbers <span class="zh">畢氏定理與無理數</span></h1>
+    <p class="lead">Discover how square roots and <i>n</i>th roots unlock the geometry of right-angled triangles, explore classical dissection proofs and real-world applications, trace the birth of irrational numbers on the number line, and master manipulations of quadratic surds.</p>
+    <div class="objectives">
+      <h3>Learning objectives</h3>
+      <ul>
+        <li>Find and estimate square roots and <i>n</i>th roots, distinguishing odd and even root indices.</li>
+        <li>Understand and prove Pythagoras&rsquo; theorem, and apply it together with its converse to solve problems.</li>
+        <li>Distinguish rational numbers from irrational numbers and locate square roots on a number line.</li>
+        <li><b>(NF)</b> Simplify quadratic surds, rationalize denominators and perform four arithmetic operations on surds.</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<nav class="secnav" aria-label="Chapter sections"><div class="wrap" id="secnav-in"></div></nav>
+
+<main class="wrap" id="main-content" tabindex="-1">
+
+  <!-- ==================== SECTION 10.1 ==================== -->
+  <section class="sec" id="s10-1" data-nav="10.1 Square &amp; nth Roots">
+    <div class="sec-head"><span class="sec-no">10.1</span><h2>Square Roots and <i>n</i>th Roots</h2></div>
+    <p class="obj">Objective: Understand square roots, principal square roots, cube roots and general <i>n</i>th roots, and estimate square roots between consecutive integers.</p>
+
+    <div class="sub" id="s10-1a">
+      <h3><span class="tag">A</span> Square Roots</h3>
+
+      <div class="concept">
+        <h4>Square Roots and Principal Square Root</h4>
+        <p>If <span class="math"><i>x</i><sup>2</sup> = <i>a</i></span> (where <span class="math"><i>a</i> &ge; 0</span>), then <i>x</i> is called a <b>square root</b> of <i>a</i>.</p>
+        <ul>
+          <li>If <span class="math"><i>a</i> &gt; 0</span>, <i>a</i> has <b>two</b> square roots: <span class="math"><span class="sqrt">&radic;<span><i>a</i></span></span></span> (the positive or <b>principal square root</b>) and <span class="math">&minus;<span class="sqrt">&radic;<span><i>a</i></span></span></span> (the negative square root), written together as <span class="math">&plusmn;<span class="sqrt">&radic;<span><i>a</i></span></span></span>.</li>
+          <li>If <span class="math"><i>a</i> = 0</span>, the only square root is <span class="math"><span class="sqrt">&radic;<span>0</span></span> = 0</span>.</li>
+          <li>If <span class="math"><i>a</i> &lt; 0</span>, <i>a</i> has <b>no real square root</b>, because the square of any real number is non-negative (<span class="math"><i>x</i><sup>2</sup> &ge; 0</span>).</li>
+        </ul>
+        <p class="eq">For example, 9<sup>2</sup> = 81 and (&minus;9)<sup>2</sup> = 81 &nbsp;&rArr;&nbsp; square roots of 81 are &plusmn;9, while <span class="sqrt">&radic;<span>81</span></span> = 9.</p>
+      </div>
+
+      <div class="note">
+        <b>Watch out:</b> The radical sign <span class="math"><span class="sqrt">&radic;<span>&nbsp;&nbsp;</span></span></span> alone always represents the <b>non-negative</b> (principal) square root! So <span class="math"><span class="sqrt">&radic;<span>25</span></span> = 5</span> (never &minus;5). When you want both roots, write <span class="math">&plusmn;<span class="sqrt">&radic;<span>25</span></span> = &plusmn;5</span>.
+      </div>
+
+      <div class="explore">
+        <h4>Exploration 10.1A &nbsp;Square-Area Root Estimator</h4>
+        <p class="task">Adjust the area <i>A</i> of the square. Watch how the square with side <span class="math"><i>s</i> = <span class="sqrt">&radic;<span><i>A</i></span></span></span> is sandwiched between two integer squares <span class="math"><i>k</i><sup>2</sup></span> and <span class="math">(<i>k</i> + 1)<sup>2</sup></span>.</p>
+        <div class="stage">
+          <svg id="ex101a" viewBox="0 0 600 330" aria-label="Square area root estimator"></svg>
+          <div class="side">
+            <div class="readout" id="ex101a-out"></div>
+            <div class="controls" id="ex101a-ctl"></div>
+          </div>
+        </div>
+        <p class="think">When <i>A</i> increases from 20 to 25, does <span class="math"><span class="sqrt">&radic;<span><i>A</i></span></span></span> increase quickly or slowly compared to when <i>A</i> increases from 1 to 6? Which square roots are exact integers?</p>
+      </div>
+
+      <div class="example">
+        <h4>Worked Example 10.1A &nbsp;Finding and estimating square roots</h4>
+        <p><b>(a)</b> Find the square roots of <span class="math"><span class="frac"><span>49</span><span>64</span></span></span>. &nbsp; <b>(b)</b> Estimate <span class="math"><span class="sqrt">&radic;<span>54</span></span></span> between two consecutive integers.</p>
+        <ol class="steps">
+          <li><b>(a)</b> Since <span class="math">(<span class="frac"><span>7</span><span>8</span></span>)<sup>2</sup> = <span class="frac"><span>49</span><span>64</span></span></span> and <span class="math">(&minus;<span class="frac"><span>7</span><span>8</span></span>)<sup>2</sup> = <span class="frac"><span>49</span><span>64</span></span></span>, the square roots of <span class="math"><span class="frac"><span>49</span><span>64</span></span></span> are <span class="math">&plusmn;<span class="frac"><span>7</span><span>8</span></span></span>.</li>
+          <li><b>(b)</b> Compare 54 with nearby perfect squares: <span class="math">7<sup>2</sup> = 49</span> and <span class="math">8<sup>2</sup> = 64</span>.</li>
+          <li>Since <span class="math">49 &lt; 54 &lt; 64</span>, we have <span class="math"><span class="sqrt">&radic;<span>49</span></span> &lt; <span class="sqrt">&radic;<span>54</span></span> &lt; <span class="sqrt">&radic;<span>64</span></span></span>, so <span class="math">7 &lt; <span class="sqrt">&radic;<span>54</span></span> &lt; 8</span>.</li>
+        </ol>
+      </div>
+
+      <div class="ggb-card" data-ggb="mc5dghrn" data-title="Estimating Square Roots with Area Models" data-author="GeoGebra Content Team" data-h="500">
+        <p>Build squares with given areas on the grid and estimate their side lengths between consecutive integers.</p>
+      </div>
+
+      <div class="ggb-card" data-ggb="MrgS4a38" data-title="Square root - one or two answers?" data-author="Ben Sparks" data-h="480">
+        <p>Compare solving <span class="math"><i>x</i><sup>2</sup> = <i>a</i></span> with taking the principal root <span class="math"><span class="sqrt">&radic;<span><i>a</i></span></span></span>.</p>
+      </div>
+    </div>
+
+    <div class="sub" id="s10-1b">
+      <h3><span class="tag">B</span> <i>n</i>th Roots</h3>
+
+      <div class="concept">
+        <h4>Cube Roots and General <i>n</i>th Roots</h4>
+        <p>For a positive integer <span class="math"><i>n</i> &ge; 2</span>, if <span class="math"><i>x</i><sup><i>n</i></sup> = <i>a</i></span>, then <i>x</i> is an <b><i>n</i>th root</b> of <i>a</i>.</p>
+        <table class="data">
+          <thead>
+            <tr><th>Index <i>n</i></th><th>Radicand <i>a</i></th><th>Number of real <i>n</i>th roots</th><th>Notation / Example</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><b>Even</b> (2, 4, 6, &hellip;)</td><td><span class="math"><i>a</i> &gt; 0</span></td><td><b>2</b> (opposite signs)</td><td><span class="math">&plusmn;<sup>4</sup><span class="sqrt">&radic;<span>16</span></span> = &plusmn;2</span></td></tr>
+            <tr><td><b>Even</b> (2, 4, 6, &hellip;)</td><td><span class="math"><i>a</i> = 0</span></td><td><b>1</b></td><td><span class="math"><sup>4</sup><span class="sqrt">&radic;<span>0</span></span> = 0</span></td></tr>
+            <tr><td><b>Even</b> (2, 4, 6, &hellip;)</td><td><span class="math"><i>a</i> &lt; 0</span></td><td><b>0</b> (no real root)</td><td><span class="math"><sup>4</sup><span class="sqrt">&radic;<span>&minus;16</span></span></span> is not real</td></tr>
+            <tr><td><b>Odd</b> (3, 5, 7, &hellip;)</td><td>Any real <i>a</i></td><td><b>1</b> (same sign as <i>a</i>)</td><td><span class="math"><sup>3</sup><span class="sqrt">&radic;<span>&minus;27</span></span> = &minus;3</span></td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="explore">
+        <h4>Exploration 10.1B &nbsp;<i>n</i>th-Root Explorer</h4>
+        <p class="task">Choose the root index <i>n</i> and slide the target value <i>a</i>. Count how many times the horizontal line <span class="math"><i>y</i> = <i>a</i></span> intersects the curve <span class="math"><i>y</i> = <i>x</i><sup><i>n</i></sup></span>.</p>
+        <div class="stage">
+          <svg id="ex101b" viewBox="0 0 600 330" aria-label="nth root graph explorer"></svg>
+          <div class="side">
+            <div class="readout" id="ex101b-out"></div>
+            <div class="controls" id="ex101b-ctl"></div>
+          </div>
+        </div>
+        <p class="think">Why does <span class="math"><i>y</i> = <i>x</i><sup>3</sup></span> cross <span class="math"><i>y</i> = &minus;27</span> once, whereas <span class="math"><i>y</i> = <i>x</i><sup>4</sup></span> never touches <span class="math"><i>y</i> = &minus;16</span>?</p>
+      </div>
+
+      <div class="example">
+        <h4>Worked Example 10.1B &nbsp;Evaluating <i>n</i>th roots</h4>
+        <p>Evaluate <b>(a)</b> <span class="math"><sup>3</sup><span class="sqrt">&radic;<span>&minus;125</span></span></span> &nbsp; <b>(b)</b> <span class="math"><sup>4</sup><span class="sqrt">&radic;<span>81</span></span></span> &nbsp; <b>(c)</b> Solve <span class="math"><i>x</i><sup>5</sup> = &minus;32</span>.</p>
+        <ol class="steps">
+          <li><b>(a)</b> Since <span class="math">(&minus;5)<sup>3</sup> = &minus;125</span>, <span class="math"><sup>3</sup><span class="sqrt">&radic;<span>&minus;125</span></span> = &minus;5</span>.</li>
+          <li><b>(b)</b> The symbol <span class="math"><sup>4</sup><span class="sqrt">&radic;<span>81</span></span></span> denotes the positive 4th root of 81. Since <span class="math">3<sup>4</sup> = 81</span>, <span class="math"><sup>4</sup><span class="sqrt">&radic;<span>81</span></span> = 3</span>.</li>
+          <li><b>(c)</b> Since 5 is odd and <span class="math">(&minus;2)<sup>5</sup> = &minus;32</span>, the unique real solution is <span class="math"><i>x</i> = &minus;2</span>.</li>
+        </ol>
+      </div>
+
+      <div class="ggb-card" data-ggb="byudb9an" data-title="Cube Roots: IM 8.8.13" data-author="Illustrative Mathematics" data-h="480">
+        <p>Connect cube volumes with cube roots on a number line, including negative values.</p>
+      </div>
+
+      <div data-quiz="q10-1"></div>
+    </div>
+  </section>
+
+  <!-- ==================== SECTION 10.2 ==================== -->
+  <section class="sec" id="s10-2" data-nav="10.2 Pythagoras' Theorem">
+    <div class="sec-head"><span class="sec-no">10.2</span><h2>Pythagoras&rsquo; Theorem and its Proofs</h2></div>
+    <p class="obj">Objective: State and apply Pythagoras&rsquo; theorem to find an unknown side of a right-angled triangle, and understand classical geometric proofs.</p>
+
+    <div class="sub" id="s10-2a">
+      <h3><span class="tag">A</span> Pythagoras&rsquo; Theorem</h3>
+
+      <div class="concept">
+        <h4>Pythagoras&rsquo; Theorem <span class="pill">(Pyth. theorem)</span></h4>
+        <p>In any right-angled triangle <span class="math">△<i>ABC</i></span> where <span class="math">&ang;<i>C</i> = 90&deg;</span>, the side <i>AB</i> (length <i>c</i>) opposite the right angle is the <b>hypotenuse</b> (the longest side), and the other two sides (lengths <i>a</i> and <i>b</i>) are the legs. Then:</p>
+        <p class="eq"><span class="hl1"><i>a</i><sup>2</sup></span> + <span class="hl2"><i>b</i><sup>2</sup></span> = <span class="hl3"><i>c</i><sup>2</sup></span> &nbsp;&nbsp; (reason: Pyth. theorem)</p>
+        <p>Common integer triples (<b>Pythagorean triples</b>): <span class="math">(3, 4, 5)</span>, <span class="math">(5, 12, 13)</span>, <span class="math">(8, 15, 17)</span>, <span class="math">(7, 24, 25)</span>, and their multiples such as <span class="math">(6, 8, 10)</span>.</p>
+      </div>
+
+      <div class="explore">
+        <h4>Exploration 10.2A &nbsp;Live Area Squares on a Draggable Right Triangle</h4>
+        <p class="task">Drag the blue handles <i>A</i> and <i>B</i> to resize the two legs of right-angled <span class="math">△<i>ABC</i></span> (<span class="math">&ang;<i>C</i> = 90&deg;</span>). Compare the areas of the squares built on the three sides.</p>
+        <div class="stage">
+          <svg id="ex102a" viewBox="0 0 600 420" aria-label="Right triangle with squares on sides"></svg>
+          <div class="side">
+            <div class="readout" id="ex102a-out"></div>
+            <div class="controls" id="ex102a-ctl"></div>
+          </div>
+        </div>
+        <p class="think">Does the sum of the areas of the two smaller squares always equal the area of the square on the hypotenuse, even when <i>a</i> and <i>b</i> are not whole numbers?</p>
+      </div>
+
+      <div class="example">
+        <h4>Worked Example 10.2A &nbsp;Finding the hypotenuse or a leg</h4>
+        <p>In <span class="math">△<i>PQR</i></span>, <span class="math">&ang;<i>Q</i> = 90&deg;</span>, <span class="math"><i>PQ</i> = 9 cm</span> and <span class="math"><i>PR</i> = 15 cm</span>. Find <i>QR</i>.</p>
+        <ol class="steps">
+          <li>Identify the hypotenuse: since <span class="math">&ang;<i>Q</i> = 90&deg;</span>, the hypotenuse is <i>PR</i> = 15 cm.</li>
+          <li><span class="math"><i>PQ</i><sup>2</sup> + <i>QR</i><sup>2</sup> = <i>PR</i><sup>2</sup></span> &nbsp;(Pyth. theorem)</li>
+          <li><span class="math">9<sup>2</sup> + <i>QR</i><sup>2</sup> = 15<sup>2</sup></span> &nbsp;&rArr;&nbsp; <span class="math"><i>QR</i><sup>2</sup> = 225 &minus; 81 = 144</span></li>
+          <li>Since <span class="math"><i>QR</i> &gt; 0</span>, <span class="math"><i>QR</i> = <span class="sqrt">&radic;<span>144</span></span> = 12 cm</span>.</li>
+        </ol>
+      </div>
+
+      <div class="ggb-card" data-ggb="pf6qqf8j" data-title="Pythagorean Animation" data-author="GeoGebra Content Team" data-h="500">
+        <p>Watch the water/area animation demonstrate how <span class="math"><i>a</i><sup>2</sup> + <i>b</i><sup>2</sup></span> fills <span class="math"><i>c</i><sup>2</sup></span>.</p>
+      </div>
+    </div>
+
+    <div class="sub" id="s10-2b">
+      <h3><span class="tag">B</span> Proofs of Pythagoras&rsquo; Theorem</h3>
+
+      <div class="concept">
+        <h4>How Do We Prove <span class="math"><i>a</i><sup>2</sup> + <i>b</i><sup>2</sup> = <i>c</i><sup>2</sup></span> for Every Right Triangle?</h4>
+        <p>Measuring a few triangles is not a proof. Mathematicians have discovered hundreds of deductive proofs! Two famous ones use <b>area dissection</b> (comparing the same total area computed in two ways):</p>
+        <div class="proof-grid">
+          <div class="proof-card">
+            <h4>1. Zhao Shuang (趙爽) / Bhaskara Dissection</h4>
+            <p>Arrange 4 congruent right triangles (legs <i>a</i>, <i>b</i>; hypotenuse <i>c</i>) inside a square of side <i>c</i> (leaving a central square of side <span class="math"><i>b</i> &minus; <i>a</i></span>):</p>
+            <p class="eq"><i>c</i><sup>2</sup> = 4 &times; <span class="frac"><span>1</span><span>2</span></span><i>ab</i> + (<i>b</i> &minus; <i>a</i>)<sup>2</sup> = 2<i>ab</i> + <i>b</i><sup>2</sup> &minus; 2<i>ab</i> + <i>a</i><sup>2</sup> = <i>a</i><sup>2</sup> + <i>b</i><sup>2</sup></p>
+            <p>Or place them inside a square of side <span class="math">(<i>a</i> + <i>b</i>)</span> (shown interactively below!).</p>
+          </div>
+          <div class="proof-card">
+            <h4>2. James Garfield&rsquo;s Trapezium Proof (1876)</h4>
+            <p>Place two congruent right triangles end-to-end along a straight line to form a trapezium of parallel sides <i>a</i>, <i>b</i> and height <span class="math">(<i>a</i> + <i>b</i>)</span>, with a central right triangle of legs <i>c</i>, <i>c</i>:</p>
+            <p class="eq"><span class="frac"><span>1</span><span>2</span></span>(<i>a</i> + <i>b</i>)(<i>a</i> + <i>b</i>) = 2 &times; <span class="frac"><span>1</span><span>2</span></span><i>ab</i> + <span class="frac"><span>1</span><span>2</span></span><i>c</i><sup>2</sup></p>
+            <p>Multiplying both sides by 2 gives <span class="math"><i>a</i><sup>2</sup> + 2<i>ab</i> + <i>b</i><sup>2</sup> = 2<i>ab</i> + <i>c</i><sup>2</sup></span>, hence <span class="math"><i>a</i><sup>2</sup> + <i>b</i><sup>2</sup> = <i>c</i><sup>2</sup></span>.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="explore">
+        <h4>Exploration 10.2B &nbsp;Animated Dissection Proof Explorer</h4>
+        <p class="task">Both large squares have side length <span class="math"><i>a</i> + <i>b</i></span> and contain the exact same 4 congruent right triangles. Drag the <b>Rearrange</b> slider to slide two triangles in the right square and watch <span class="math"><i>c</i><sup>2</sup></span> transform into <span class="math"><i>a</i><sup>2</sup> + <i>b</i><sup>2</sup></span>!</p>
+        <div class="stage">
+          <svg id="ex102b" viewBox="0 0 600 310" aria-label="Animated dissection proof of Pythagoras theorem"></svg>
+          <div class="side">
+            <div class="readout" id="ex102b-out"></div>
+            <div class="controls" id="ex102b-ctl"></div>
+          </div>
+        </div>
+        <p class="think">Why is the central uncovered region in the left figure guaranteed to be a <i>square</i> (all angles 90&deg;), not just a rhombus? Adjust the ratio of <i>a</i> and <i>b</i> &mdash; does the proof still hold?</p>
+      </div>
+
+      <div class="ggb-card" data-ggb="gx5sckah" data-title="Behold! Bhaskara's Proof" data-author="GeoGebra Materials Team" data-h="500">
+        <p>Drag the dissection pieces in Bhaskara&rsquo;s proof to verify that the four triangles plus the small square cover <span class="math"><i>c</i><sup>2</sup></span>.</p>
+      </div>
+
+      <div class="ggb-card" data-ggb="fs8mpmrj" data-title="Garfield's Trapezium Proof of Pythagoras' Theorem" data-author="Andrew Zartmann" data-h="500">
+        <p>Adjust the legs <i>a</i> and <i>b</i> of Garfield&rsquo;s trapezium and verify that the central angle is 90&deg;.</p>
+      </div>
+
+      <div data-quiz="q10-2"></div>
+    </div>
+  </section>
+
+  <!-- ==================== SECTION 10.3 ==================== -->
+  <section class="sec" id="s10-3" data-nav="10.3 Converse">
+    <div class="sec-head"><span class="sec-no">10.3</span><h2>Converse of Pythagoras&rsquo; Theorem</h2></div>
+    <p class="obj">Objective: Use the converse of Pythagoras&rsquo; theorem to test whether a triangle is right-angled, acute-angled or obtuse-angled from its three side lengths.</p>
+
+    <div class="concept">
+      <h4>Converse of Pythagoras&rsquo; Theorem <span class="pill">(converse of Pyth. theorem)</span></h4>
+      <p>In <span class="math">△<i>ABC</i></span>, let <i>c</i> be the longest side and <i>a</i>, <i>b</i> be the other two sides (satisfying the triangle inequality <span class="math"><i>a</i> + <i>b</i> &gt; <i>c</i></span>):</p>
+      <ul>
+        <li>If <span class="math"><i>a</i><sup>2</sup> + <i>b</i><sup>2</sup> = <i>c</i><sup>2</sup></span>, then <span class="math">&ang;<i>C</i> = 90&deg;</span>, so <span class="math">△<i>ABC</i></span> is a <b>right-angled triangle</b> &nbsp;(converse of Pyth. theorem).</li>
+        <li>If <span class="math"><i>a</i><sup>2</sup> + <i>b</i><sup>2</sup> &gt; <i>c</i><sup>2</sup></span>, then <span class="math">&ang;<i>C</i> &lt; 90&deg;</span>, so <span class="math">△<i>ABC</i></span> is an <b>acute-angled triangle</b>.</li>
+        <li>If <span class="math"><i>a</i><sup>2</sup> + <i>b</i><sup>2</sup> &lt; <i>c</i><sup>2</sup></span>, then <span class="math">&ang;<i>C</i> &gt; 90&deg;</span>, so <span class="math">△<i>ABC</i></span> is an <b>obtuse-angled triangle</b>.</li>
+      </ul>
+    </div>
+
+    <div class="note">
+      <b>Presentation tip:</b> When proving a triangle is right-angled in homework or exams, compute <span class="math"><i>a</i><sup>2</sup> + <i>b</i><sup>2</sup></span> and <span class="math"><i>c</i><sup>2</sup></span> <b>separately</b> first (do not write <span class="math"><i>a</i><sup>2</sup> + <i>b</i><sup>2</sup> = <i>c</i><sup>2</sup></span> before checking!). Compare the two results, then state your conclusion with <code>(converse of Pyth. theorem)</code>.
+    </div>
+
+    <div class="explore">
+      <h4>Exploration 10.3 &nbsp;3-Side-Slider Triangle Classifier</h4>
+      <p class="task">Adjust the three side lengths <i>a</i>, <i>b</i> and <i>c</i>. Watch how the angle opposite the longest side changes and classify the triangle.</p>
+      <div class="stage">
+        <svg id="ex103" viewBox="0 0 600 320" aria-label="Triangle classifier by side lengths"></svg>
+        <div class="side">
+          <div class="readout" id="ex103-out"></div>
+          <div class="controls" id="ex103-ctl"></div>
+        </div>
+      </div>
+      <p class="think">What happens when <span class="math"><i>a</i> + <i>b</i> &le; <i>c</i></span>? Why must we check the <i>longest</i> side as <i>c</i> before testing <span class="math"><i>a</i><sup>2</sup> + <i>b</i><sup>2</sup></span> against <span class="math"><i>c</i><sup>2</sup></span>?</p>
+    </div>
+
+    <div class="example">
+      <h4>Worked Example 10.3 &nbsp;Proving a right angle using the converse</h4>
+      <p>In <span class="math">△<i>XYZ</i></span>, <span class="math"><i>XY</i> = 1.6 cm</span>, <span class="math"><i>YZ</i> = 3.0 cm</span> and <span class="math"><i>XZ</i> = 3.4 cm</span>. Prove that <span class="math">△<i>XYZ</i></span> is a right-angled triangle and name the right angle.</p>
+      <ol class="steps">
+        <li>Identify the longest side: <i>XZ</i> = 3.4 cm.</li>
+        <li><span class="math"><i>XY</i><sup>2</sup> + <i>YZ</i><sup>2</sup> = 1.6<sup>2</sup> + 3.0<sup>2</sup> = 2.56 + 9.00 = 11.56</span></li>
+        <li><span class="math"><i>XZ</i><sup>2</sup> = 3.4<sup>2</sup> = 11.56</span></li>
+        <li>Since <span class="math"><i>XY</i><sup>2</sup> + <i>YZ</i><sup>2</sup> = <i>XZ</i><sup>2</sup></span>, <span class="math">&ang;<i>Y</i> = 90&deg;</span> &nbsp;(converse of Pyth. theorem). Hence <span class="math">△<i>XYZ</i></span> is a right-angled triangle with right angle <span class="math">&ang;<i>Y</i></span>.</li>
+      </ol>
+    </div>
+
+    <div class="ggb-card" data-ggb="thcnDyW5" data-title="Converse of Pythagoras' Theorem: Acute, Right, Obtuse" data-author="Matt James &amp; Jerel L. Welker" data-h="500">
+      <p>Move the vertices or side sliders to compare <span class="math"><i>a</i><sup>2</sup> + <i>b</i><sup>2</sup></span> and <span class="math"><i>c</i><sup>2</sup></span> across acute, right and obtuse triangles.</p>
+    </div>
+
+    <div class="ggb-card" data-ggb="ajCnkcF8" data-title="Pythagorean Triples" data-author="StudyForge Interactives" data-h="480">
+      <p>Generate integer Pythagorean triples and check how scaling a triple preserves the right angle.</p>
+    </div>
+
+    <div data-quiz="q10-3"></div>
+  </section>
+
+  <!-- ==================== SECTION 10.4 ==================== -->
+  <section class="sec" id="s10-4" data-nav="10.4 Applications">
+    <div class="sec-head"><span class="sec-no">10.4</span><h2>Applications of Pythagoras&rsquo; Theorem and its Converse</h2></div>
+    <p class="obj">Objective: Apply Pythagoras&rsquo; theorem and its converse to real-life problems (ladders, screen diagonals, shortest paths on nets) and distances on the coordinate plane.</p>
+
+    <div class="concept">
+      <h4>Common Problem-Solving Strategies</h4>
+      <ul>
+        <li><b>Auxiliary lines:</b> Drop a perpendicular or draw a diagonal to create a right-angled triangle inside a trapezium, rhombus, isosceles triangle or 3-D net.</li>
+        <li><b>Coordinate plane distance:</b> Between <span class="math"><i>P</i>(<i>x</i><sub>1</sub>, <i>y</i><sub>1</sub>)</span> and <span class="math"><i>Q</i>(<i>x</i><sub>2</sub>, <i>y</i><sub>2</sub>)</span>, construct a horizontal leg <span class="math">|<i>x</i><sub>2</sub> &minus; <i>x</i><sub>1</sub>|</span> and vertical leg <span class="math">|<i>y</i><sub>2</sub> &minus; <i>y</i><sub>1</sub>|</span> so <span class="math"><i>PQ</i> = <span class="sqrt">&radic;<span>(<i>x</i><sub>2</sub> &minus; <i>x</i><sub>1</sub>)<sup>2</sup> + (<i>y</i><sub>2</sub> &minus; <i>y</i><sub>1</sub>)<sup>2</sup></span></span></span>.</li>
+        <li><b>Shortest path on a 3-D surface:</b> Unfold two adjacent faces of a cuboid or cylinder into a flat 2-D net; the shortest path becomes a straight hypotenuse!</li>
+      </ul>
+    </div>
+
+    <div class="explore">
+      <h4>Exploration 10.4A &nbsp;Sliding Ladder Against a Wall</h4>
+      <p class="task">Drag the foot of the ladder horizontally along the floor and adjust the ladder length <i>L</i>. Watch how the height <i>h</i> on the wall changes.</p>
+      <div class="stage">
+        <svg id="ex104a" viewBox="0 0 600 320" aria-label="Ladder leaning against a wall"></svg>
+        <div class="side">
+          <div class="readout" id="ex104a-out"></div>
+          <div class="controls" id="ex104a-ctl"></div>
+        </div>
+      </div>
+      <p class="think">Set <i>L</i> = 5 m and start with the foot at <i>d</i> = 1.4 m. If the foot slips outward by 1 m (to <i>d</i> = 2.4 m), does the top slide down by 1 m? Compare that with sliding from <i>d</i> = 3.0 m to <i>d</i> = 4.0 m!</p>
+    </div>
+
+    <div class="explore">
+      <h4>Exploration 10.4B &nbsp;Coordinate Distance Explorer</h4>
+      <p class="task">Drag points <i>P</i> and <i>Q</i> on the coordinate plane. Observe how the right-angled auxiliary triangle <span class="math">△<i>PRQ</i></span> gives the exact distance <i>PQ</i>.</p>
+      <div class="stage">
+        <svg id="ex104b" viewBox="0 0 600 340" aria-label="Distance between two points on coordinate plane"></svg>
+        <div class="side">
+          <div class="readout" id="ex104b-out"></div>
+          <div class="controls" id="ex104b-ctl"></div>
+        </div>
+      </div>
+      <p class="think">Move <i>P</i> to (&minus;3, &minus;2) and <i>Q</i> to (5, 4). What is the horizontal change &Delta;<i>x</i>, the vertical change &Delta;<i>y</i>, and the exact distance <i>PQ</i>?</p>
+    </div>
+
+    <div class="example">
+      <h4>Worked Example 10.4 &nbsp;Multi-step geometry &amp; converse check</h4>
+      <p>In a quadrilateral <i>ABCD</i>, <span class="math">&ang;<i>B</i> = 90&deg;</span>, <span class="math"><i>AB</i> = 6 cm</span>, <span class="math"><i>BC</i> = 8 cm</span>, <span class="math"><i>CD</i> = 24 cm</span> and <span class="math"><i>AD</i> = 26 cm</span>. Prove that <span class="math">&ang;<i>ACD</i> = 90&deg;</span> and find the area of <i>ABCD</i>.</p>
+      <ol class="steps">
+        <li>In <span class="math">△<i>ABC</i></span>, <span class="math"><i>AC</i> = <span class="sqrt">&radic;<span>6<sup>2</sup> + 8<sup>2</sup></span></span> = <span class="sqrt">&radic;<span>100</span></span> = 10 cm</span> &nbsp;(Pyth. theorem).</li>
+        <li>In <span class="math">△<i>ACD</i></span>, <span class="math"><i>AC</i><sup>2</sup> + <i>CD</i><sup>2</sup> = 10<sup>2</sup> + 24<sup>2</sup> = 100 + 576 = 676</span>, and <span class="math"><i>AD</i><sup>2</sup> = 26<sup>2</sup> = 676</span>.</li>
+        <li>Since <span class="math"><i>AC</i><sup>2</sup> + <i>CD</i><sup>2</sup> = <i>AD</i><sup>2</sup></span>, <span class="math">&ang;<i>ACD</i> = 90&deg;</span> &nbsp;(converse of Pyth. theorem).</li>
+        <li>Area of <span class="math"><i>ABCD</i> = <span class="frac"><span>1</span><span>2</span></span>(6)(8) + <span class="frac"><span>1</span><span>2</span></span>(10)(24) = 24 + 120 = 144 cm<sup>2</sup></span>.</li>
+      </ol>
+    </div>
+
+    <div class="ggb-card" data-ggb="VfUDPUZ5" data-title="Ladder against the wall" data-author="GeoGebra Materials Team" data-h="500">
+      <p>Slide the ladder along the wall and floor and compare the vertical drop with the horizontal slip.</p>
+    </div>
+
+    <div class="ggb-card" data-ggb="cnttdck4" data-title="Distance Between Two Points (Pythagorean Theorem)" data-author="Tamara Willis" data-h="500">
+      <p>Drag two points on the coordinate plane and check how the right triangle produces the distance formula.</p>
+    </div>
+
+    <div data-quiz="q10-4"></div>
+  </section>
+
+  <!-- ==================== SECTION 10.5 ==================== -->
+  <section class="sec" id="s10-5" data-nav="10.5 Rational &amp; Irrational">
+    <div class="sec-head"><span class="sec-no">10.5</span><h2>Rational Numbers and Irrational Numbers</h2></div>
+    <p class="obj">Objective: Distinguish rational numbers from irrational numbers, recognize surds, and represent square roots geometrically on a number line.</p>
+
+    <div class="sub" id="s10-5a">
+      <h3><span class="tag">A</span> Rational Numbers</h3>
+
+      <div class="concept">
+        <h4>What Is a Rational Number?</h4>
+        <p>A <b>rational number</b> is any number that can be written as a fraction <span class="math"><span class="frac"><span><i>p</i></span><span><i>q</i></span></span></span>, where <i>p</i> and <i>q</i> are integers and <span class="math"><i>q</i> &ne; 0</span>.</p>
+        <ul>
+          <li>All <b>integers</b> (e.g. <span class="math">5 = <span class="frac"><span>5</span><span>1</span></span></span>, <span class="math">&minus;3 = <span class="frac"><span>&minus;3</span><span>1</span></span></span>) are rational.</li>
+          <li>All <b>terminating decimals</b> (e.g. <span class="math">0.375 = <span class="frac"><span>3</span><span>8</span></span></span>) are rational.</li>
+          <li>All <b>recurring decimals</b> (e.g. <span class="math">0.<span class="overline">3</span> = <span class="frac"><span>1</span><span>3</span></span></span>, <span class="math">0.<span class="overline">27</span> = <span class="frac"><span>3</span><span>11</span></span></span>) are rational.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="sub" id="s10-5b">
+      <h3><span class="tag">B</span> Irrational Numbers</h3>
+
+      <div class="concept">
+        <h4>Irrational Numbers and Quadratic Surds</h4>
+        <p>An <b>irrational number</b> is a real number that <b>cannot</b> be written in the form <span class="math"><span class="frac"><span><i>p</i></span><span><i>q</i></span></span></span> (with integers <i>p</i>, <i>q</i>, <span class="math"><i>q</i> &ne; 0</span>). In decimal form, it is <b>non-terminating and non-recurring</b>.</p>
+        <ul>
+          <li>A <b>surd</b> is an irrational root of a positive rational number, such as <span class="math"><span class="sqrt">&radic;<span>2</span></span></span>, <span class="math"><span class="sqrt">&radic;<span>3</span></span></span>, <span class="math"><sup>3</sup><span class="sqrt">&radic;<span>5</span></span></span>.</li>
+          <li>A <b>quadratic surd</b> has index 2, e.g. <span class="math"><span class="sqrt">&radic;<span>2</span></span></span>, <span class="math"><span class="sqrt">&radic;<span>7</span></span></span>, <span class="math">3<span class="sqrt">&radic;<span>5</span></span></span>. (Note: <span class="math"><span class="sqrt">&radic;<span>9</span></span> = 3</span> is <b>not</b> a surd because it is rational!)</li>
+          <li>Other famous irrational numbers include <span class="math">&pi; &approx; 3.14159265&hellip;</span> (Note: <span class="math"><span class="frac"><span>22</span><span>7</span></span></span> and 3.14 are only rational approximations of &pi;.)</li>
+        </ul>
+      </div>
+
+      <div class="note">
+        <b>History &mdash; The First Mathematical Crisis:</b> Around 500 BCE, the Pythagorean school believed every length could be expressed as a ratio of whole numbers. When <b>Hippasus of Metapontum</b> applied Pythagoras&rsquo; theorem to a unit square and found its diagonal <span class="math"><span class="sqrt">&radic;<span>2</span></span></span>, he proved that if <span class="math"><span class="sqrt">&radic;<span>2</span></span> = <span class="frac"><span><i>p</i></span><span><i>q</i></span></span></span> in lowest terms, then <span class="math"><i>p</i><sup>2</sup> = 2<i>q</i><sup>2</sup></span>, forcing both <i>p</i> and <i>q</i> to be even &mdash; a contradiction! This discovery shattered the old worldview and launched the study of irrational numbers.
+      </div>
+
+      <div class="explore">
+        <h4>Exploration 10.5A &nbsp;Rational vs Irrational Number Inspector</h4>
+        <p class="task">Click a preset number or vary <i>n</i> in <span class="math"><span class="sqrt">&radic;<span><i>n</i></span></span></span>. Inspect its decimal expansion, exact classification and magnified position on the number line.</p>
+        <div class="stage">
+          <svg id="ex105a" viewBox="0 0 600 220" aria-label="Number line inspector for rational and irrational numbers"></svg>
+          <div class="side">
+            <div class="readout" id="ex105a-out"></div>
+            <div class="controls" id="ex105a-ctl"></div>
+          </div>
+        </div>
+        <p class="think">Look at the decimals of <span class="math"><span class="frac"><span>2</span><span>3</span></span></span> and <span class="math">&minus;<span class="frac"><span>5</span><span>7</span></span></span> versus <span class="math"><span class="sqrt">&radic;<span>2</span></span></span> and <span class="math">&pi;</span>. How can a decimal go on forever and still be rational?</p>
+      </div>
+
+      <div class="ggb-card" data-ggb="UipIJcvQ" data-title="Patterns in decimals (rational / recurring / irrational)" data-author="Michael Borcherds" data-h="480">
+        <p>Inspect long decimal expansions of fractions and surds to see repeating blocks versus non-repeating digits.</p>
+      </div>
+    </div>
+
+    <div class="sub" id="s10-5c">
+      <h3><span class="tag">C</span> Representation of Numbers on a Number Line</h3>
+
+      <div class="concept">
+        <h4>Constructing <span class="math"><span class="sqrt">&radic;<span><i>n</i></span></span></span> with a Right Triangle and Compasses</h4>
+        <p>Even though the decimal expansion of <span class="math"><span class="sqrt">&radic;<span>2</span></span></span> never ends, its <b>exact position</b> on the number line can be constructed geometrically using Pythagoras&rsquo; theorem:</p>
+        <ul>
+          <li>Draw a right-angled triangle with legs 1 and 1 along the number line from 0; its hypotenuse has length <span class="math"><span class="sqrt">&radic;<span>1<sup>2</sup> + 1<sup>2</sup></span></span> = <span class="sqrt">&radic;<span>2</span></span></span>.</li>
+          <li>Swing a circular arc centred at 0 with radius equal to the hypotenuse to cut the number line at <span class="math"><span class="sqrt">&radic;<span>2</span></span></span>.</li>
+          <li>Repeating perpendicular unit steps forms the <b>Spiral of Theodorus</b>, generating <span class="math"><span class="sqrt">&radic;<span>2</span></span>, <span class="sqrt">&radic;<span>3</span></span>, <span class="sqrt">&radic;<span>4</span></span>, <span class="sqrt">&radic;<span>5</span></span>, &hellip;</span></li>
+        </ul>
+      </div>
+
+      <div class="explore">
+        <h4>Exploration 10.5B &nbsp;Spiral of Theodorus &amp; Number-Line Dropper</h4>
+        <p class="task">Slide the step number <i>n</i> from 1 to 16. Watch the Spiral of Theodorus grow on the left, while the <i>n</i>th right triangle drops <span class="math"><span class="sqrt">&radic;<span><i>n</i> + 1</span></span></span> onto the number line on the right.</p>
+        <div class="stage">
+          <svg id="ex105b" viewBox="0 0 600 340" aria-label="Spiral of Theodorus and number line construction"></svg>
+          <div class="side">
+            <div class="readout" id="ex105b-out"></div>
+            <div class="controls" id="ex105b-ctl"></div>
+          </div>
+        </div>
+        <p class="think">At which steps <i>n</i> does the compass arc land on an exact integer on the number line? Can we jump straight to <span class="math"><span class="sqrt">&radic;<span>13</span></span></span> in a single triangle using integer legs?</p>
+      </div>
+
+      <div class="example">
+        <h4>Worked Example 10.5 &nbsp;Classifying numbers and converting recurring decimals</h4>
+        <p><b>(a)</b> Classify each number as rational or irrational: <span class="math"><span class="sqrt">&radic;<span>16</span></span></span>, <span class="math"><span class="sqrt">&radic;<span>12</span></span></span>, <span class="math">0.<span class="overline">18</span></span>, <span class="math">2&pi;</span>.<br>
+        <b>(b)</b> Express <span class="math">0.<span class="overline">27</span></span> as a fraction in its simplest form.</p>
+        <ol class="steps">
+          <li><b>(a)</b> <span class="math"><span class="sqrt">&radic;<span>16</span></span> = 4</span> (rational); <span class="math">0.<span class="overline">18</span></span> is a recurring decimal (rational); <span class="math"><span class="sqrt">&radic;<span>12</span></span></span> and <span class="math">2&pi;</span> are irrational.</li>
+          <li><b>(b)</b> Let <span class="math"><i>x</i> = 0.272727&hellip;</span> &nbsp;Then <span class="math">100<i>x</i> = 27.272727&hellip;</span></li>
+          <li>Subtracting: <span class="math">99<i>x</i> = 27</span> &nbsp;&rArr;&nbsp; <span class="math"><i>x</i> = <span class="frac"><span>27</span><span>99</span></span> = <span class="frac"><span>3</span><span>11</span></span></span>.</li>
+        </ol>
+      </div>
+
+      <div class="ggb-card" data-ggb="tfzxkmfa" data-title="Spiral of Theodorus" data-author="Zawierucha &amp; Mike Londino" data-h="500">
+        <p>Step through the Spiral of Theodorus and observe how each hypotenuse becomes the leg of the next triangle.</p>
+      </div>
+
+      <div class="ggb-card" data-ggb="du2t9m6p" data-title="root 2 on the number line" data-author="anjali tulsiani" data-h="460">
+        <p>Use the compass arc on the unit square to locate <span class="math"><span class="sqrt">&radic;<span>2</span></span></span> accurately on the number line.</p>
+      </div>
+
+      <div data-quiz="q10-5"></div>
+    </div>
+  </section>
+
+  <!-- ==================== SECTION 10.6 (NF) ==================== -->
+  <section class="sec" id="s10-6" data-nav="10.6 Quadratic Surds (NF)">
+    <div class="sec-head"><span class="sec-no">10.6</span><h2>Manipulations of Quadratic Surds</h2><span class="pill">NF</span></div>
+    <p class="obj">Objective (Non-Foundation): Apply the product and quotient properties of square roots to simplify quadratic surds, rationalize denominators and perform four arithmetic operations.</p>
+
+    <div class="sub" id="s10-6a">
+      <h3><span class="tag">A</span> Properties of Square Roots of Numbers</h3>
+      <div class="concept">
+        <h4>Product and Quotient Laws of Square Roots</h4>
+        <p>For any numbers <span class="math"><i>a</i> &ge; 0</span> and <span class="math"><i>b</i> &ge; 0</span>:</p>
+        <p class="eq"><span class="sqrt">&radic;<span><i>a</i><i>b</i></span></span> = <span class="sqrt">&radic;<span><i>a</i></span></span> &times; <span class="sqrt">&radic;<span><i>b</i></span></span> &nbsp;&nbsp;&nbsp;&nbsp; and &nbsp;&nbsp;&nbsp;&nbsp; <span class="sqrt">&radic;<span><span class="frac"><span><i>a</i></span><span><i>b</i></span></span></span></span> = <span class="frac"><span><span class="sqrt">&radic;<span><i>a</i></span></span></span><span><span class="sqrt">&radic;<span><i>b</i></span></span></span></span> &nbsp; (for <span class="math"><i>b</i> &gt; 0</span>)</p>
+      </div>
+      <div class="note">
+        <b>Common mistake to avoid:</b> Square roots do <b>NOT</b> split over addition or subtraction! For example, <span class="math"><span class="sqrt">&radic;<span>9 + 16</span></span> = <span class="sqrt">&radic;<span>25</span></span> = 5</span>, whereas <span class="math"><span class="sqrt">&radic;<span>9</span></span> + <span class="sqrt">&radic;<span>16</span></span> = 3 + 4 = 7</span>. In general, <span class="math"><span class="sqrt">&radic;<span><i>a</i> + <i>b</i></span></span> &ne; <span class="sqrt">&radic;<span><i>a</i></span></span> + <span class="sqrt">&radic;<span><i>b</i></span></span></span>.
+      </div>
+    </div>
+
+    <div class="sub" id="s10-6b">
+      <h3><span class="tag">B</span> Rationalization of Denominators</h3>
+      <div class="concept">
+        <h4>Removing Surds from the Denominator</h4>
+        <p>To <b>rationalize the denominator</b> of <span class="math"><span class="frac"><span><i>a</i></span><span><span class="sqrt">&radic;<span><i>b</i></span></span></span></span></span> (<span class="math"><i>b</i> &gt; 0</span>), multiply both numerator and denominator by <span class="math"><span class="sqrt">&radic;<span><i>b</i></span></span></span> (which equals multiplying by 1):</p>
+        <p class="eq"><span class="frac"><span><i>a</i></span><span><span class="sqrt">&radic;<span><i>b</i></span></span></span></span> = <span class="frac"><span><i>a</i> &times; <span class="sqrt">&radic;<span><i>b</i></span></span></span><span><span class="sqrt">&radic;<span><i>b</i></span></span> &times; <span class="sqrt">&radic;<span><i>b</i></span></span></span></span> = <span class="frac"><span><i>a</i><span class="sqrt">&radic;<span><i>b</i></span></span></span><span><i>b</i></span></span></p>
+      </div>
+    </div>
+
+    <div class="sub" id="s10-6c">
+      <h3><span class="tag">C</span> Quadratic Surd in its Simplest Form</h3>
+      <div class="concept">
+        <h4>Three Conditions for Simplest Form</h4>
+        <p>A quadratic surd is in its <b>simplest form</b> when all three conditions hold:</p>
+        <ol class="steps">
+          <li>The radicand inside <span class="math"><span class="sqrt">&radic;<span>&nbsp;</span></span></span> contains <b>no square factor</b> other than 1 (e.g. write <span class="math"><span class="sqrt">&radic;<span>18</span></span> = 3<span class="sqrt">&radic;<span>2</span></span></span>).</li>
+          <li>There is <b>no fraction</b> inside the radical sign (e.g. write <span class="math"><span class="sqrt">&radic;<span><span class="frac"><span>3</span><span>4</span></span></span></span> = <span class="frac"><span><span class="sqrt">&radic;<span>3</span></span></span><span>2</span></span></span>).</li>
+          <li>There is <b>no surd in the denominator</b> (e.g. write <span class="math"><span class="frac"><span>6</span><span><span class="sqrt">&radic;<span>3</span></span></span></span> = 2<span class="sqrt">&radic;<span>3</span></span></span>).</li>
+        </ol>
+        <p>Surds that have the <b>same radicand</b> once written in simplest form are called <b>like surds</b> (e.g. <span class="math"><span class="sqrt">&radic;<span>12</span></span> = 2<span class="sqrt">&radic;<span>3</span></span></span> and <span class="math"><span class="sqrt">&radic;<span>27</span></span> = 3<span class="sqrt">&radic;<span>3</span></span></span>).</p>
+      </div>
+    </div>
+
+    <div class="sub" id="s10-6d">
+      <h3><span class="tag">D</span> Addition, Subtraction, Multiplication and Division of Quadratic Surds</h3>
+      <div class="concept">
+        <h4>Four Operations with Surds</h4>
+        <ul>
+          <li><b>Addition &amp; Subtraction:</b> Simplify each surd first, then combine <b>like surds</b> using the distributive law: <span class="math"><i>m</i><span class="sqrt">&radic;<span><i>a</i></span></span> &plusmn; <i>n</i><span class="sqrt">&radic;<span><i>a</i></span></span> = (<i>m</i> &plusmn; <i>n</i>)<span class="sqrt">&radic;<span><i>a</i></span></span></span>. Unlike surds (such as <span class="math"><span class="sqrt">&radic;<span>2</span></span> + <span class="sqrt">&radic;<span>3</span></span></span>) cannot be combined into a single surd.</li>
+          <li><b>Multiplication:</b> <span class="math">(<i>p</i><span class="sqrt">&radic;<span><i>a</i></span></span>)(<i>q</i><span class="sqrt">&radic;<span><i>b</i></span></span>) = <i>pq</i><span class="sqrt">&radic;<span><i>ab</i></span></span></span>, then simplify. Also use <span class="math">(<i>a</i> + <i>b</i>)(<i>a</i> &minus; <i>b</i>) = <i>a</i><sup>2</sup> &minus; <i>b</i><sup>2</sup></span> when expanding brackets.</li>
+          <li><b>Division:</b> Write as a fraction, apply <span class="math"><span class="frac"><span><span class="sqrt">&radic;<span><i>a</i></span></span></span><span><span class="sqrt">&radic;<span><i>b</i></span></span></span></span> = <span class="sqrt">&radic;<span><span class="frac"><span><i>a</i></span><span><i>b</i></span></span></span></span></span> if helpful, rationalize the denominator and simplify.</li>
+        </ul>
+      </div>
+
+      <div class="explore">
+        <h4>Exploration 10.6 &nbsp;Surd Simplifier, Rationalizer &amp; Like-Surd Combiner</h4>
+        <p class="task">Switch between the three modes to inspect step-by-step how surds simplify into <span class="math"><i>k</i><span class="sqrt">&radic;<span><i>m</i></span></span></span>, how denominators rationalize, and why only like surds combine.</p>
+        <div class="stage">
+          <svg id="ex106" viewBox="0 0 600 220" aria-label="Visual surd simplifier and combiner"></svg>
+          <div class="side">
+            <div class="readout" id="ex106-out"></div>
+            <div class="controls" id="ex106-ctl"></div>
+          </div>
+        </div>
+        <p class="think">Why does <span class="math"><span class="sqrt">&radic;<span>72</span></span></span> simplify to <span class="math">6<span class="sqrt">&radic;<span>2</span></span></span> instead of stopping at <span class="math">3<span class="sqrt">&radic;<span>8</span></span></span>? And why can <span class="math">2<span class="sqrt">&radic;<span>12</span></span> + 3<span class="sqrt">&radic;<span>27</span></span></span> combine while <span class="math"><span class="sqrt">&radic;<span>12</span></span> + <span class="sqrt">&radic;<span>18</span></span></span> cannot?</p>
+      </div>
+
+      <div class="example">
+        <h4>Worked Example 10.6 &nbsp;Simplifying and operating on quadratic surds</h4>
+        <p>Simplify the following expressions (leave answers in simplest surd form):</p>
+        <ol class="steps">
+          <li><b>(a)</b> <span class="math">3<span class="sqrt">&radic;<span>20</span></span> &minus; <span class="sqrt">&radic;<span>45</span></span> + <span class="frac"><span>10</span><span><span class="sqrt">&radic;<span>5</span></span></span></span></span><br>
+          = <span class="math">3(2<span class="sqrt">&radic;<span>5</span></span>) &minus; 3<span class="sqrt">&radic;<span>5</span></span> + <span class="frac"><span>10<span class="sqrt">&radic;<span>5</span></span></span><span>5</span></span></span> = <span class="math">6<span class="sqrt">&radic;<span>5</span></span> &minus; 3<span class="sqrt">&radic;<span>5</span></span> + 2<span class="sqrt">&radic;<span>5</span></span> = 5<span class="sqrt">&radic;<span>5</span></span></span>.</li>
+          <li><b>(b)</b> <span class="math">2<span class="sqrt">&radic;<span>6</span></span> &times; <span class="sqrt">&radic;<span>15</span></span> &divide; <span class="sqrt">&radic;<span>10</span></span></span><br>
+          = <span class="math">2<span class="sqrt">&radic;<span><span class="frac"><span>6 &times; 15</span><span>10</span></span></span></span></span> = <span class="math">2<span class="sqrt">&radic;<span>9</span></span> = 2 &times; 3 = 6</span>.</li>
+          <li><b>(c)</b> <span class="math">(<span class="sqrt">&radic;<span>7</span></span> + 2)(<span class="sqrt">&radic;<span>7</span></span> &minus; 2)</span><br>
+          = <span class="math">(<span class="sqrt">&radic;<span>7</span></span>)<sup>2</sup> &minus; 2<sup>2</sup> = 7 &minus; 4 = 3</span>.</li>
+        </ol>
+      </div>
+
+      <div class="ggb-card" data-ggb="wwHUJqgg" data-title="Test Yourself: Simplifying Surds" data-author="GeoGebra" data-h="480">
+        <p>Practise extracting the largest square factor to write surds in simplest form.</p>
+      </div>
+
+      <div class="ggb-card" data-ggb="xczrbqcy" data-title="rationalising denominator" data-author="GeoGebra" data-h="480">
+        <p>Work through denominator rationalization problems with step-by-step checks.</p>
+      </div>
+
+      <div class="ggb-card" data-ggb="yj4h6fxd" data-title="Simplifying Surds" data-author="Mr Hui" data-h="480">
+        <p>Explore addition, subtraction and multiplication of quadratic surds interactively.</p>
+      </div>
+
+      <div data-quiz="q10-6"></div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <span>&larr; <a href="../s2-ch09-linear-equations-two-unknowns/index.html">Chapter 9: Linear Equations in Two Unknowns</a></span>
+    <span><a href="../s2-ch11-areas-volumes-2/index.html">Chapter 11: Areas and Volumes (II)</a> &rarr;</span>
+  </div>
+</footer>
+<div id="mx-errors" role="alert" hidden></div>
+
+<script>
+/* =====================================================================
+   F2 MATH INTERACTIVE — SHARED TOOLKIT "MX" v1
+   Keep this <script> block IDENTICAL in every chapter (copy verbatim).
+   RULES: no template literals, no literal dollar sign anywhere.
+   ===================================================================== */
+(function(){
+'use strict';
+var MX = window.MX = {};
+MX.errors = [];
+function showErr(msg){
+  MX.errors.push(msg);
+  var b = document.getElementById('mx-errors');
+  if (b){ b.hidden = false; b.textContent = 'Script error: ' + MX.errors.join(' | '); }
+}
+MX.reportError = showErr;
+window.addEventListener('error', function(e){ showErr(String(e.message || e)); });
+
+/* ---- DOM helpers ---- */
+MX.q = function(s, r){ return (r || document).querySelector(s); };
+MX.qa = function(s, r){ return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
+MX.el = function(tag, attrs, html){
+  var e = document.createElement(tag);
+  if (attrs){ for (var k in attrs){ if (k === 'class') e.className = attrs[k]; else e.setAttribute(k, attrs[k]); } }
+  if (html != null) e.innerHTML = html;
+  return e;
+};
+MX.NS = 'http://www.w3.org/2000/svg';
+MX.svg = function(tag, attrs, parent){
+  var e = document.createElementNS(MX.NS, tag);
+  if (attrs){ for (var k in attrs) e.setAttribute(k, attrs[k]); }
+  if (parent) parent.appendChild(e);
+  return e;
+};
+MX.attr = function(e, attrs){ for (var k in attrs) e.setAttribute(k, attrs[k]); return e; };
+MX.clear = function(e){ while (e.firstChild) e.removeChild(e.firstChild); return e; };
+
+/* ---- number helpers (output HTML strings) ---- */
+MX.clamp = function(x, a, b){ return Math.max(a, Math.min(b, x)); };
+MX.round = function(x, dp){ var p = Math.pow(10, dp || 0); return Math.round(x * p) / p; };
+MX.gcd = function(a, b){ a = Math.abs(a); b = Math.abs(b); while (b){ var t = b; b = a % b; a = t; } return a; };
+MX.lcm = function(a, b){ return Math.abs(a * b) / MX.gcd(a, b); };
+/* MX.num(x, dp): rounds to dp (default 2), drops trailing zeros, uses &minus; */
+MX.num = function(x, dp){
+  if (dp == null) dp = 2;
+  var r = MX.round(x, dp);
+  if (r === 0) return '0';
+  var s = String(Math.abs(r));
+  return (r < 0 ? '&minus;' : '') + s;
+};
+/* MX.fixed(x, dp): fixed decimals, uses &minus; */
+MX.fixed = function(x, dp){
+  var s = Math.abs(x).toFixed(dp);
+  return (x < 0 && Number(s) !== 0 ? '&minus;' : '') + s;
+};
+MX.frac = function(n, d){ return '<span class="frac"><span>' + n + '</span><span>' + d + '</span></span>'; };
+MX.sqrt = function(x){ return '<span class="sqrt">&radic;<span>' + x + '</span></span>'; };
+MX.v = function(name){ return '<i>' + name + '</i>'; };
+/* signed term for building expressions: MX.signed(-3) -> " &minus; 3", MX.signed(3) -> " + 3" */
+MX.signed = function(x, dp){ return (x < 0 ? ' &minus; ' : ' + ') + MX.num(Math.abs(x), dp); };
+
+/* ---- geometry helpers ---- */
+MX.rad = function(d){ return d * Math.PI / 180; };
+MX.deg = function(r){ return r * 180 / Math.PI; };
+MX.dist = function(a, b){ return Math.hypot(a.x - b.x, a.y - b.y); };
+MX.mid = function(a, b){ return { x: (a.x + b.x) / 2, y: (a.y + b.y) / 2 }; };
+/* angle ABC (at vertex B) in degrees, 0..180 */
+MX.angle = function(A, B, C){
+  var v1x = A.x - B.x, v1y = A.y - B.y, v2x = C.x - B.x, v2y = C.y - B.y;
+  var c = (v1x * v2x + v1y * v2y) / (Math.hypot(v1x, v1y) * Math.hypot(v2x, v2y) || 1);
+  return MX.deg(Math.acos(MX.clamp(c, -1, 1)));
+};
+/* SVG path for an angle arc at B between rays BA and BC, radius r */
+MX.arcPath = function(A, B, C, r){
+  var a1 = Math.atan2(A.y - B.y, A.x - B.x), a2 = Math.atan2(C.y - B.y, C.x - B.x);
+  var d = a2 - a1; while (d <= -Math.PI) d += 2 * Math.PI; while (d > Math.PI) d -= 2 * Math.PI;
+  var p1 = { x: B.x + r * Math.cos(a1), y: B.y + r * Math.sin(a1) };
+  var p2 = { x: B.x + r * Math.cos(a1 + d), y: B.y + r * Math.sin(a1 + d) };
+  return 'M' + B.x + ' ' + B.y + ' L' + p1.x + ' ' + p1.y + ' A' + r + ' ' + r + ' 0 0 ' + (d > 0 ? 1 : 0) + ' ' + p2.x + ' ' + p2.y + ' Z';
+};
+/* point on the angle bisector at B, distance r (for placing angle labels) */
+MX.bisectorPoint = function(A, B, C, r){
+  var a1 = Math.atan2(A.y - B.y, A.x - B.x), a2 = Math.atan2(C.y - B.y, C.x - B.x);
+  var d = a2 - a1; while (d <= -Math.PI) d += 2 * Math.PI; while (d > Math.PI) d -= 2 * Math.PI;
+  var m = a1 + d / 2;
+  return { x: B.x + r * Math.cos(m), y: B.y + r * Math.sin(m) };
+};
+
+/* ---- pointer / dragging ---- */
+MX.pointer = function(svg, evt){
+  var pt = svg.createSVGPoint(); pt.x = evt.clientX; pt.y = evt.clientY;
+  var m = svg.getScreenCTM(); if (!m) return { x: 0, y: 0 };
+  var p = pt.matrixTransform(m.inverse());
+  return { x: p.x, y: p.y };
+};
+/* MX.draggable(svg, element, { onMove: function(x,y){}, constrain: function(x,y){ return {x:..,y:..}; }, onEnd: fn }) */
+MX.draggable = function(svg, el, opts){
+  var active = false;
+  el.classList.add('drag'); el.style.touchAction = 'none';
+  el.addEventListener('pointerdown', function(e){ active = true; el.classList.add('dragging'); try { el.setPointerCapture(e.pointerId); } catch (err) {} e.preventDefault(); });
+  el.addEventListener('pointermove', function(e){
+    if (!active) return;
+    var p = MX.pointer(svg, e);
+    if (opts.constrain){ var c = opts.constrain(p.x, p.y); if (c) p = c; }
+    opts.onMove(p.x, p.y);
+  });
+  function end(){ if (active){ active = false; el.classList.remove('dragging'); if (opts.onEnd) opts.onEnd(); } }
+  el.addEventListener('pointerup', end); el.addEventListener('pointercancel', end);
+};
+
+/* ---- sliders ----
+   MX.slider(parentOrSelector, {label, min, max, step, value, format: fn(v)->html, onInput: fn(v)})
+   Calls onInput once immediately (unless silent:true). Returns the <input>. */
+MX.slider = function(parent, o){
+  var p = typeof parent === 'string' ? MX.q(parent) : parent;
+  var wrap = MX.el('label', { 'class': 'slider' });
+  wrap.appendChild(MX.el('span', { 'class': 'sl-lab' }, o.label || ''));
+  var inp = MX.el('input', { type: 'range', min: o.min, max: o.max, step: o.step || 1, value: o.value });
+  var out = MX.el('output', { 'class': 'sl-val' });
+  wrap.appendChild(inp); wrap.appendChild(out); p.appendChild(wrap);
+  function upd(){ var v = parseFloat(inp.value); out.innerHTML = o.format ? o.format(v) : String(v); if (o.onInput) o.onInput(v); }
+  inp.addEventListener('input', upd);
+  inp.refresh = upd;
+  if (!o.silent) upd();
+  return inp;
+};
+
+/* ---- storage & progress ---- */
+var store = (function(){ try { var k = '__mx'; localStorage.setItem(k, k); localStorage.removeItem(k); return localStorage; } catch (e) { return null; } })();
+MX.store = store;
+MX.chapter = document.body.getAttribute('data-chapter') || 'unknown';
+var KEY = 'f2math:' + MX.chapter;
+var prog = { done: {} };
+try { if (store){ var saved = JSON.parse(store.getItem(KEY) || 'null'); if (saved && saved.done) prog.done = saved.done; } } catch (e) {}
+function updateProgress(){
+  var items = MX.qa('.q-item');
+  var n = 0;
+  items.forEach(function(it){ if (prog.done[it.getAttribute('data-qid')]){ n++; it.classList.add('done'); } });
+  var pill = document.getElementById('mx-prog');
+  if (pill) pill.textContent = 'Quick checks: ' + n + '/' + items.length;
+  if (store){ try { store.setItem(KEY, JSON.stringify({ done: prog.done, count: n, total: items.length, updated: Date.now() })); } catch (e) {} }
+}
+MX.markDone = function(qid){ prog.done[qid] = 1; updateProgress(); };
+
+/* ---- quick-check quiz ----
+   MX.quiz('q1-2a', [ item, ... ])  renders into <div data-quiz="q1-2a"></div>
+   item (multiple choice): { level:1|2, question_html, options:[html,...], answer: index, solution_html }
+   item (numeric):         { level, question_html, answer: number | [numbers], tol: 0.01, unit_html, solution_html }
+   item (short text):      { level, question_html, accept: ['3:4', ...], solution_html }   (compared ignoring spaces/case)
+   Numeric answers accept decimals, negatives and fractions such as 3/4 or -5/2. */
+function parseNum(s){
+  s = String(s).replace(/\s+/g, '').replace(/\u2212/g, '-');
+  if (s === '') return NaN;
+  if (s.indexOf('/') > 0){ var p = s.split('/'); if (p.length === 2) return parseFloat(p[0]) / parseFloat(p[1]); return NaN; }
+  return Number(s);
+}
+MX.parseNum = parseNum;
+function norm(s){ return String(s).toLowerCase().replace(/\s+/g, '').replace(/\u2212/g, '-'); }
+MX.quiz = function(id, items){
+  var box = MX.q('[data-quiz="' + id + '"]');
+  if (!box){ showErr('Quiz container missing: ' + id); return; }
+  box.classList.add('quiz');
+  box.appendChild(MX.el('div', { 'class': 'quiz-head' }, '&#10003; Quick Check'));
+  items.forEach(function(it, i){
+    var qid = id + '-' + (i + 1);
+    var card = MX.el('div', { 'class': 'q-item', 'data-qid': qid });
+    var lv = it.level ? '<span class="lv lv' + it.level + '">Level ' + it.level + '</span>' : '';
+    card.innerHTML = '<div class="q-top"><span class="q-no">Q' + (i + 1) + '</span>' + lv + '</div><div class="q-text">' + it.question_html + '</div>';
+    var fb = MX.el('div', { 'class': 'q-fb', 'aria-live': 'polite' }); fb.hidden = true;
+    var sol = MX.el('div', { 'class': 'q-sol' }, '<b>Solution</b><div>' + (it.solution_html || '') + '</div>'); sol.hidden = true;
+    var showBtn = MX.el('button', { 'class': 'btn ghost sm q-show', type: 'button' }, 'Show solution'); showBtn.hidden = true;
+    showBtn.addEventListener('click', function(){ sol.hidden = false; showBtn.hidden = true; });
+    function win(){ card.classList.add('answered'); fb.hidden = false; fb.className = 'q-fb ok'; fb.innerHTML = '&#10004; Correct!'; sol.hidden = false; showBtn.hidden = true; MX.markDone(qid); }
+    function lose(msg){ fb.hidden = false; fb.className = 'q-fb bad'; fb.innerHTML = msg || '&#10008; Not quite &mdash; try again.'; if (sol.hidden) showBtn.hidden = false; }
+    if (it.options){
+      var opts = MX.el('div', { 'class': 'q-opts' });
+      it.options.forEach(function(o, j){
+        var b = MX.el('button', { 'class': 'q-opt', type: 'button' }, '<span class="q-letter">' + String.fromCharCode(65 + j) + '</span><span>' + o + '</span>');
+        b.addEventListener('click', function(){
+          if (card.classList.contains('answered')) return;
+          if (j === it.answer){ b.classList.add('right'); MX.qa('.q-opt', opts).forEach(function(x){ x.disabled = true; }); win(); }
+          else { b.classList.add('wrong'); b.disabled = true; lose(); }
+        });
+        opts.appendChild(b);
+      });
+      card.appendChild(opts);
+    } else {
+      var row = MX.el('div', { 'class': 'q-input' });
+      var inp = MX.el('input', { type: 'text', inputmode: it.accept ? 'text' : 'decimal', placeholder: 'Your answer', 'aria-label': 'Answer' });
+      var chk = MX.el('button', { 'class': 'btn sm', type: 'button' }, 'Check');
+      row.appendChild(inp);
+      if (it.unit_html) row.appendChild(MX.el('span', null, it.unit_html));
+      row.appendChild(chk);
+      card.appendChild(row);
+      var check = function(){
+        if (card.classList.contains('answered')) return;
+        var ok = false;
+        if (it.accept){ var u = norm(inp.value); ok = it.accept.some(function(a){ return norm(a) === u; }); }
+        else {
+          var v = parseNum(inp.value);
+          if (isNaN(v)){ lose('Please enter a number (decimals or fractions like 3/4).'); return; }
+          var tol = it.tol != null ? it.tol : 1e-6;
+          var ans = [].concat(it.answer);
+          ok = ans.some(function(a){ return Math.abs(v - a) <= tol; });
+        }
+        if (ok){ inp.disabled = true; chk.disabled = true; win(); } else lose();
+      };
+      chk.addEventListener('click', check);
+      inp.addEventListener('keydown', function(e){ if (e.key === 'Enter' && !e.isComposing && e.keyCode !== 229){ e.preventDefault(); check(); } });
+    }
+    card.appendChild(fb); card.appendChild(showBtn); card.appendChild(sol);
+    box.appendChild(card);
+  });
+};
+
+/* ---- GeoGebra sample cards (lazy-loaded; page works fully offline without them) ----
+   <div class="ggb-card" data-ggb="MATERIAL_ID" data-title="..." data-author="..." data-h="520"><p>Task...</p></div> */
+MX.ggbInit = function(){
+  MX.qa('.ggb-card[data-ggb]').forEach(function(c){
+    if (c.getAttribute('data-ready')) return;
+    c.setAttribute('data-ready', '1');
+    var id = c.getAttribute('data-ggb');
+    var title = c.getAttribute('data-title') || 'GeoGebra applet';
+    var author = c.getAttribute('data-author');
+    var h = parseInt(c.getAttribute('data-h') || '520', 10);
+    var url = 'https://www.geogebra.org/m/' + id;
+    var task = c.innerHTML;
+    c.innerHTML = '<div class="ggb-head"><span class="ggb-badge">GeoGebra</span><b></b>' + (author ? '<span class="ggb-by"></span>' : '') + '</div>' +
+      '<div class="ggb-task">' + task + '</div>' +
+      '<div class="ggb-actions"><button class="btn ggb-load" type="button">&#9654; Load applet here</button>' +
+      '<a class="btn ghost" target="_blank" rel="noopener">Open on geogebra.org &#8599;</a><span class="ggb-note">Requires internet</span></div>' +
+      '<div class="ggb-frame" hidden></div>';
+    c.querySelector('.ggb-head b').textContent = title;
+    if (author) c.querySelector('.ggb-by').textContent = 'by ' + author;
+    c.querySelector('a.btn').setAttribute('href', url);
+    c.querySelector('.ggb-load').addEventListener('click', function(){
+      var f = c.querySelector('.ggb-frame');
+      f.hidden = false;
+      var w = Math.max(300, Math.min(1000, Math.round(c.clientWidth - 34)));
+      var src = 'https://www.geogebra.org/material/iframe/id/' + id + '/width/' + w + '/height/' + h +
+        '/border/888888/sfsb/true/smb/false/stb/false/stbh/false/ai/false/asb/false/sri/false/rc/false/ld/false/sdz/false/ctl/false';
+      MX.clear(f);
+      var fr = MX.el('iframe', { src: src, width: w, height: h, allowfullscreen: '', title: title, loading: 'lazy' });
+      f.appendChild(fr);
+      this.innerHTML = '&#8635; Reload applet';
+    });
+  });
+};
+
+/* ---- section nav with scroll-spy (native CSS scroll-target-group + IO fallback) ---- */
+MX.navInit = function(){
+  var nav = document.getElementById('secnav-in'); if (!nav) return;
+  var secs = MX.qa('main section.sec[id]');
+  var links = {};
+  secs.forEach(function(s){ var a = MX.el('a', { href: '#' + s.id }); a.textContent = s.getAttribute('data-nav') || s.id; nav.appendChild(a); links[s.id] = a; });
+  if (window.CSS && CSS.supports && CSS.supports('scroll-target-group: auto')) return;
+  if (!('IntersectionObserver' in window)) return;
+  var io = new IntersectionObserver(function(ents){
+    ents.forEach(function(en){
+      if (en.isIntersecting){
+        MX.qa('a', nav).forEach(function(a){ a.classList.remove('on'); });
+        var a = links[en.target.id]; if (a){ a.classList.add('on'); if (a.scrollIntoView && nav.scrollWidth > nav.clientWidth) nav.scrollLeft = a.offsetLeft - 40; }
+      }
+    });
+  }, { rootMargin: '-30% 0px -60% 0px' });
+  secs.forEach(function(s){ io.observe(s); });
+};
+
+/* ---- font size (projector mode, respects OS root font scale via %) ---- */
+function fontInit(){
+  var pct = 100;
+  try { if (store && store.getItem('f2math:fsPct')) pct = parseFloat(store.getItem('f2math:fsPct')) || 100; } catch (e) {}
+  function apply(){ document.documentElement.style.fontSize = pct + '%'; }
+  apply();
+  MX.qa('[data-fs]').forEach(function(b){
+    b.addEventListener('click', function(){
+      pct = MX.clamp(pct + 12.5 * parseInt(b.getAttribute('data-fs'), 10), 75, 175); apply();
+      try { if (store) store.setItem('f2math:fsPct', String(pct)); } catch (e) {}
+    });
+  });
+}
+
+/* ---- theme toggle (syncs meta[name="color-scheme"] and localStorage) ---- */
+function themeInit(){
+  var btn = document.getElementById('mx-theme');
+  var meta = MX.q('meta[name="color-scheme"]');
+  if (!btn || !meta) return;
+  var modes = ['light dark', 'light', 'dark'];
+  var labels = { 'light dark': 'Theme: Auto', 'light': 'Theme: Light', 'dark': 'Theme: Dark' };
+  var cur = meta.getAttribute('content') || 'light dark';
+  if (modes.indexOf(cur) < 0) cur = 'light dark';
+  function apply(){
+    meta.setAttribute('content', cur);
+    btn.textContent = labels[cur];
+  }
+  apply();
+  btn.addEventListener('click', function(){
+    cur = modes[(modes.indexOf(cur) + 1) % modes.length];
+    apply();
+    try { if (store){ if (cur === 'light dark') store.removeItem('f2math:theme'); else store.setItem('f2math:theme', cur); } } catch (e) {}
+  });
+}
+
+MX.navInit();
+fontInit();
+themeInit();
+document.addEventListener('DOMContentLoaded', function(){
+  MX.ggbInit();
+  updateProgress();
+  document.body.setAttribute('data-mx-ready', '1');
+});
+})();
+</script>
+
+<script>
+/* =====================================================================
+   CHAPTER SCRIPT — activities and quizzes for Chapter 10.
+   Wrap each activity in its own function so one failure does not break the rest.
+   ES5 only, NO template literals, NO literal dollar sign anywhere.
+   ===================================================================== */
+(function(){
+'use strict';
+
+/* ---------- Shared Chapter Helper: simplify sqrt(n) -> { k, m } ---------- */
+function simpSqrt(n){
+  n = Math.round(n);
+  if (n <= 0) return { k: 0, m: 0 };
+  var k = 1, m = n;
+  for (var i = Math.floor(Math.sqrt(n)); i >= 2; i--){
+    if (n % (i * i) === 0){ k = i; m = n / (i * i); break; }
+  }
+  return { k: k, m: m };
+}
+function fmtSurd(k, m){
+  if (m === 0 || k === 0) return '0';
+  if (m === 1) return MX.num(k, 0);
+  if (k === 1) return MX.sqrt(m);
+  if (k === -1) return '&minus;' + MX.sqrt(m);
+  return MX.num(k, 0) + MX.sqrt(m);
+}
+function fmtExactSqrt(n){
+  var s = simpSqrt(n);
+  return fmtSurd(s.k, s.m);
+}
+
+/* ---------- Exploration 10.1A: Square-Area Root Estimator ---------- */
+function ex101a(){
+  var svg = document.getElementById('ex101a');
+  var out = document.getElementById('ex101a-out');
+  var ctl = document.getElementById('ex101a-ctl');
+  var A = 20;
+
+  var sl = MX.slider(ctl, {
+    label: 'Area <i>A</i>', min: 1, max: 100, step: 1, value: A,
+    format: function(v){ return String(v); },
+    onInput: function(v){ A = v; draw(); }
+  });
+  var pRow = MX.el('div', { 'class': 'preset-row' });
+  [2, 10, 20, 36, 50, 72].forEach(function(val){
+    var b = MX.el('button', { 'class': 'btn ghost sm', type: 'button' }, '<i>A</i> = ' + val);
+    b.addEventListener('click', function(){ sl.value = val; sl.refresh(); });
+    pRow.appendChild(b);
+  });
+  ctl.appendChild(pRow);
+
+  function draw(){
+    MX.clear(svg);
+    var ox = 32, oy = 290, u = 26;
+    var s = Math.sqrt(A);
+    var k = Math.floor(s);
+    var exact = (k * k === A);
+
+    /* 10x10 background grid */
+    for (var i = 0; i <= 10; i++){
+      MX.svg('line', { x1: ox, y1: oy - i * u, x2: ox + 10 * u, y2: oy - i * u, 'class': 'gridline' }, svg);
+      MX.svg('line', { x1: ox + i * u, y1: oy - 10 * u, x2: ox + i * u, y2: oy, 'class': 'gridline' }, svg);
+    }
+    MX.svg('rect', { x: ox, y: oy - 10 * u, width: 10 * u, height: 10 * u, fill: 'none', stroke: '#cbd5e1', 'stroke-width': 1.2 }, svg);
+
+    /* Outer square (k+1)^2 if not exact */
+    if (!exact && k < 10){
+      var k1 = k + 1;
+      MX.svg('rect', {
+        x: ox, y: oy - k1 * u, width: k1 * u, height: k1 * u,
+        fill: '#fef3c7', 'fill-opacity': 0.35, stroke: '#d97706', 'stroke-width': 1.6, 'stroke-dasharray': '5 4'
+      }, svg);
+    }
+
+    /* Exact square of area A (side s) */
+    MX.svg('rect', {
+      x: ox, y: oy - s * u, width: s * u, height: s * u,
+      fill: '#ede9fe', 'fill-opacity': 0.72, stroke: '#7c3aed', 'stroke-width': 2.2
+    }, svg);
+
+    /* Inner square k^2 */
+    MX.svg('rect', {
+      x: ox, y: oy - k * u, width: k * u, height: k * u,
+      fill: '#dbeafe', 'fill-opacity': 0.55, stroke: '#2563eb', 'stroke-width': 1.5
+    }, svg);
+
+    /* Side labels */
+    var lblS = MX.svg('text', { x: ox + s * u / 2, y: oy + 18, 'text-anchor': 'middle', fill: '#7c3aed', style: 'font:600 13px "Segoe UI",sans-serif' }, svg);
+    lblS.textContent = 's = \u221A' + A + ' \u2248 ' + s.toFixed(2);
+    if (!exact && k < 10){
+      var lblK = MX.svg('text', { x: ox + k * u, y: oy + 32, 'text-anchor': 'middle', fill: '#2563eb', style: 'font:12px "Segoe UI",sans-serif' }, svg);
+      lblK.textContent = String(k);
+      var lblK1 = MX.svg('text', { x: ox + (k + 1) * u, y: oy + 32, 'text-anchor': 'middle', fill: '#b45309', style: 'font:12px "Segoe UI",sans-serif' }, svg);
+      lblK1.textContent = String(k + 1);
+    }
+
+    /* Right panel: Zoomed integer interval on number line */
+    var rx1 = 335, rx2 = 570, ry = 185;
+    var titleT = MX.svg('text', { x: 452, y: 78, 'text-anchor': 'middle', fill: '#1e293b', style: 'font:700 18px "Segoe UI",sans-serif' }, svg);
+    titleT.textContent = '\u221A' + A + (exact ? ' = ' + k : ' \u2248 ' + s.toFixed(4));
+    var subT = MX.svg('text', { x: 452, y: 106, 'text-anchor': 'middle', fill: '#64748b', style: 'font:13px "Segoe UI",sans-serif' }, svg);
+    subT.textContent = exact ? 'Perfect square (' + k + '\u00B2 = ' + A + ')' : k + '\u00B2 = ' + (k * k) + '  <  ' + A + '  <  ' + ((k + 1) * (k + 1)) + ' = ' + (k + 1) + '\u00B2';
+
+    var lo = exact ? Math.max(0, k - 1) : k;
+    var hi = exact ? Math.min(10, k + 1) : k + 1;
+    if (lo === hi) hi = lo + 1;
+    MX.svg('line', { x1: rx1, y1: ry, x2: rx2, y2: ry, stroke: '#475569', 'stroke-width': 2 }, svg);
+    for (var m = 0; m <= 10; m++){
+      var tx = rx1 + (rx2 - rx1) * m / 10;
+      var big = (m === 0 || m === 10 || (exact && hi - lo === 2 && m === 5));
+      MX.svg('line', { x1: tx, y1: ry - (big ? 9 : 4), x2: tx, y2: ry + (big ? 9 : 4), stroke: '#64748b', 'stroke-width': big ? 1.8 : 1 }, svg);
+    }
+    var lblLo = MX.svg('text', { x: rx1, y: ry + 26, 'text-anchor': 'middle', fill: '#2563eb', style: 'font:600 13px "Segoe UI",sans-serif' }, svg);
+    lblLo.textContent = lo + ' (\u221A' + (lo * lo) + ')';
+    var lblHi = MX.svg('text', { x: rx2, y: ry + 26, 'text-anchor': 'middle', fill: '#b45309', style: 'font:600 13px "Segoe UI",sans-serif' }, svg);
+    lblHi.textContent = hi + ' (\u221A' + (hi * hi) + ')';
+
+    var px = rx1 + (rx2 - rx1) * ((s - lo) / (hi - lo));
+    MX.svg('circle', { cx: px, cy: ry, r: 7, fill: '#ef4444', stroke: '#fff', 'stroke-width': 2 }, svg);
+    var pLbl = MX.svg('text', { x: px, y: ry - 16, 'text-anchor': 'middle', fill: '#b91c1c', style: 'font:700 13px "Segoe UI",sans-serif' }, svg);
+    pLbl.textContent = '\u221A' + A;
+
+    /* Readout */
+    var boundsHtml = exact
+      ? '<span class="ok-text">Exact integer: ' + k + '</span>'
+      : k + ' &lt; ' + MX.sqrt(A) + ' &lt; ' + (k + 1);
+    out.innerHTML = '<table>' +
+      '<tr><td>Area <i>A</i></td><td><b>' + A + '</b></td></tr>' +
+      '<tr><td>Principal root</td><td>' + MX.sqrt(A) + (exact ? ' = <b>' + k + '</b>' : ' &approx; <b>' + s.toFixed(4) + '</b>') + '</td></tr>' +
+      '<tr><td>Both roots</td><td>&plusmn;' + MX.sqrt(A) + (exact ? ' = &plusmn;' + k : ' &approx; &plusmn;' + s.toFixed(4)) + '</td></tr>' +
+      '<tr><td>Integer bounds</td><td>' + boundsHtml + '</td></tr>' +
+      '<tr><td>Nearest integer</td><td><b>' + Math.round(s) + '</b></td></tr>' +
+      '</table>';
+  }
+  draw();
+}
+
+/* ---------- Exploration 10.1B: nth-Root Explorer ---------- */
+function ex101b(){
+  var svg = document.getElementById('ex101b');
+  var out = document.getElementById('ex101b-out');
+  var ctl = document.getElementById('ex101b-ctl');
+  var n = 3, a = 27;
+
+  var nRow = MX.el('div', { 'class': 'preset-row' });
+  var nBtns = [];
+  [2, 3, 4, 5].forEach(function(deg){
+    var b = MX.el('button', { 'class': 'btn ghost sm' + (deg === n ? ' active' : ''), type: 'button' }, '<i>n</i> = ' + deg);
+    b.addEventListener('click', function(){
+      n = deg;
+      nBtns.forEach(function(x){ x.classList.remove('active'); });
+      b.classList.add('active');
+      draw();
+    });
+    nBtns.push(b);
+    nRow.appendChild(b);
+  });
+  ctl.appendChild(nRow);
+
+  var sl = MX.slider(ctl, {
+    label: 'Value <i>a</i>', min: -64, max: 64, step: 1, value: a,
+    format: function(v){ return MX.num(v, 0); },
+    onInput: function(v){ a = v; draw(); }
+  });
+  var pRow = MX.el('div', { 'class': 'preset-row' });
+  [-27, -16, -8, 0, 16, 27, 64].forEach(function(val){
+    var b = MX.el('button', { 'class': 'btn ghost sm', type: 'button' }, MX.num(val, 0));
+    b.addEventListener('click', function(){ sl.value = val; sl.refresh(); });
+    pRow.appendChild(b);
+  });
+  ctl.appendChild(pRow);
+
+  function draw(){
+    MX.clear(svg);
+    var cx = 300, cy = 165, sx = 78, sy = 1.95;
+    function X(x){ return cx + x * sx; }
+    function Y(y){ return cy - y * sy; }
+
+    /* Grid */
+    [-3, -2, -1, 1, 2, 3].forEach(function(gx){
+      MX.svg('line', { x1: X(gx), y1: 20, x2: X(gx), y2: 310, 'class': 'gridline' }, svg);
+      var t = MX.svg('text', { x: X(gx), y: cy + 16, 'text-anchor': 'middle', 'class': 'lbl-s' }, svg);
+      t.textContent = gx < 0 ? '\u2212' + Math.abs(gx) : String(gx);
+    });
+    [-60, -40, -20, 20, 40, 60].forEach(function(gy){
+      MX.svg('line', { x1: 35, y1: Y(gy), x2: 565, y2: Y(gy), 'class': 'gridline' }, svg);
+      var t = MX.svg('text', { x: cx - 8, y: Y(gy) + 4, 'text-anchor': 'end', 'class': 'lbl-s' }, svg);
+      t.textContent = gy < 0 ? '\u2212' + Math.abs(gy) : String(gy);
+    });
+    MX.svg('line', { x1: 35, y1: cy, x2: 565, y2: cy, 'class': 'axis' }, svg);
+    MX.svg('line', { x1: cx, y1: 20, x2: cx, y2: 310, 'class': 'axis' }, svg);
+
+    /* Curve y = x^n bounded to |y| <= 72 */
+    var xm = Math.min(3.3, Math.pow(72, 1 / n));
+    var pts = [];
+    for (var i = 0; i <= 120; i++){
+      var vx = -xm + (2 * xm) * i / 120;
+      var vy = Math.pow(vx, n);
+      pts.push(X(vx).toFixed(1) + ',' + Y(vy).toFixed(1));
+    }
+    MX.svg('polyline', { points: pts.join(' '), fill: 'none', stroke: '#2563eb', 'stroke-width': 2.5 }, svg);
+    var cLbl = MX.svg('text', { x: X(xm) + 6, y: Y(Math.pow(xm, n)) + 14, fill: '#2563eb', style: 'font:600 13px "Times New Roman",serif;font-style:italic' }, svg);
+    cLbl.textContent = 'y = x^' + n;
+
+    /* Line y = a */
+    MX.svg('line', { x1: 35, y1: Y(a), x2: 565, y2: Y(a), stroke: '#ef4444', 'stroke-width': 2, 'stroke-dasharray': '6 4' }, svg);
+    var aLbl = MX.svg('text', { x: 42, y: Y(a) - 6, fill: '#b91c1c', style: 'font:600 12px "Segoe UI",sans-serif' }, svg);
+    aLbl.textContent = 'y = ' + (a < 0 ? '\u2212' + Math.abs(a) : a);
+
+    /* Real roots */
+    var roots = [];
+    if (n % 2 === 1){
+      roots.push(a < 0 ? -Math.pow(-a, 1 / n) : Math.pow(a, 1 / n));
+    } else {
+      if (a > 0){
+        var r = Math.pow(a, 1 / n);
+        roots.push(-r, r);
+      } else if (a === 0){
+        roots.push(0);
+      }
+    }
+
+    roots.forEach(function(rv){
+      MX.svg('line', { x1: X(rv), y1: Y(a), x2: X(rv), y2: cy, stroke: '#16a34a', 'stroke-width': 1.6, 'stroke-dasharray': '4 3' }, svg);
+      MX.svg('circle', { cx: X(rv), cy: Y(a), r: 6, fill: '#16a34a', stroke: '#fff', 'stroke-width': 2 }, svg);
+    });
+
+    if (roots.length === 0){
+      var noT = MX.svg('text', { x: 455, y: 55, 'text-anchor': 'middle', fill: '#b91c1c', style: 'font:700 13px "Segoe UI",sans-serif' }, svg);
+      noT.textContent = 'No intersection \u21D2 No real root';
+    }
+
+    var rootSym = n === 2 ? MX.sqrt(MX.num(a, 0)) : '<sup>' + n + '</sup>' + MX.sqrt(MX.num(a, 0));
+    var ansHtml = '';
+    if (roots.length === 0){
+      ansHtml = '<span class="bad-text">None (no real root)</span>';
+    } else if (roots.length === 1){
+      var v1 = MX.round(roots[0], 4);
+      ansHtml = rootSym + ' = <b>' + MX.num(v1, 4) + '</b>';
+    } else {
+      var v2 = MX.round(roots[1], 4);
+      ansHtml = '&plusmn;' + rootSym + ' = <b>&plusmn;' + MX.num(v2, 4) + '</b>';
+    }
+    out.innerHTML = '<table>' +
+      '<tr><td>Equation</td><td><i>x</i><sup>' + n + '</sup> = ' + MX.num(a, 0) + '</td></tr>' +
+      '<tr><td>Index <i>n</i></td><td>' + n + ' (' + (n % 2 === 0 ? 'even' : 'odd') + ')</td></tr>' +
+      '<tr><td>Real roots</td><td><b>' + roots.length + '</b></td></tr>' +
+      '<tr><td>Value(s)</td><td>' + ansHtml + '</td></tr>' +
+      '</table>';
+  }
+  draw();
+}
+
+/* ---------- Exploration 10.2A: Live Area Squares on a Right Triangle ---------- */
+function ex102a(){
+  var svg = document.getElementById('ex102a');
+  var out = document.getElementById('ex102a-out');
+  var ctl = document.getElementById('ex102a-ctl');
+  var C = { x: 220, y: 260 }, u = 16;
+  var a = 3, b = 4, snap = true;
+
+  var sqA = MX.svg('rect', { fill: '#dbeafe', 'fill-opacity': 0.7, stroke: '#2563eb', 'stroke-width': 2 }, svg);
+  var sqB = MX.svg('rect', { fill: '#dcfce7', 'fill-opacity': 0.7, stroke: '#16a34a', 'stroke-width': 2 }, svg);
+  var sqC = MX.svg('polygon', { fill: '#fee2e2', 'fill-opacity': 0.7, stroke: '#dc2626', 'stroke-width': 2 }, svg);
+  var tri = MX.svg('polygon', { fill: '#f8fafc', stroke: '#1e293b', 'stroke-width': 2.5 }, svg);
+  var rMark = MX.svg('polyline', { fill: 'none', stroke: '#1e293b', 'stroke-width': 1.6 }, svg);
+
+  var tAreaA = MX.svg('text', { 'text-anchor': 'middle', fill: '#1e40af', style: 'font:700 13px "Segoe UI",sans-serif;pointer-events:none' }, svg);
+  var tAreaB = MX.svg('text', { 'text-anchor': 'middle', fill: '#15803d', style: 'font:700 13px "Segoe UI",sans-serif;pointer-events:none' }, svg);
+  var tAreaC = MX.svg('text', { 'text-anchor': 'middle', fill: '#b91c1c', style: 'font:700 13px "Segoe UI",sans-serif;pointer-events:none' }, svg);
+  var lblA = MX.svg('text', { 'class': 'lbl' }, svg); lblA.textContent = 'A';
+  var lblB = MX.svg('text', { 'class': 'lbl' }, svg); lblB.textContent = 'B';
+  var lblC = MX.svg('text', { 'class': 'lbl' }, svg); lblC.textContent = 'C';
+  MX.attr(lblC, { x: C.x - 16, y: C.y + 16 });
+
+  var hA = MX.svg('circle', { r: 10, 'class': 'handle' }, svg);
+  var hB = MX.svg('circle', { r: 10, 'class': 'handle' }, svg);
+
+  MX.draggable(svg, hA, {
+    constrain: function(x, y){
+      var v = MX.clamp((C.y - y) / u, 1.5, 7);
+      if (snap) v = Math.round(v);
+      return { x: C.x, y: C.y - v * u };
+    },
+    onMove: function(x, y){ a = (C.y - y) / u; draw(); }
+  });
+  MX.draggable(svg, hB, {
+    constrain: function(x, y){
+      var v = MX.clamp((x - C.x) / u, 1.5, 8);
+      if (snap) v = Math.round(v);
+      return { x: C.x + v * u, y: C.y };
+    },
+    onMove: function(x, y){ b = (x - C.x) / u; draw(); }
+  });
+
+  var snapBtn = MX.el('button', { 'class': 'btn ghost sm active', type: 'button' }, 'Snap to integers: ON');
+  snapBtn.addEventListener('click', function(){
+    snap = !snap;
+    snapBtn.textContent = 'Snap to integers: ' + (snap ? 'ON' : 'OFF');
+    snapBtn.classList.toggle('active', snap);
+    if (snap){ a = Math.round(a); b = Math.round(b); draw(); }
+  });
+  ctl.appendChild(snapBtn);
+
+  var pRow = MX.el('div', { 'class': 'preset-row' });
+  [[3, 4], [6, 8], [5, 5], [4, 7]].forEach(function(pr){
+    var btn = MX.el('button', { 'class': 'btn ghost sm', type: 'button' }, '<i>a</i>=' + pr[0] + ', <i>b</i>=' + pr[1]);
+    btn.addEventListener('click', function(){ a = pr[0]; b = pr[1]; draw(); });
+    pRow.appendChild(btn);
+  });
+  ctl.appendChild(pRow);
+
+  function draw(){
+    var A = { x: C.x, y: C.y - a * u };
+    var B = { x: C.x + b * u, y: C.y };
+    var dx = B.x - A.x, dy = B.y - A.y;
+    var nx = dy, ny = -dx;
+
+    MX.attr(sqA, { x: C.x - a * u, y: A.y, width: a * u, height: a * u });
+    MX.attr(sqB, { x: C.x, y: C.y, width: b * u, height: b * u });
+    sqC.setAttribute('points', A.x + ',' + A.y + ' ' + B.x + ',' + B.y + ' ' + (B.x + nx) + ',' + (B.y + ny) + ' ' + (A.x + nx) + ',' + (A.y + ny));
+    tri.setAttribute('points', A.x + ',' + A.y + ' ' + B.x + ',' + B.y + ' ' + C.x + ',' + C.y);
+    rMark.setAttribute('points', C.x + ',' + (C.y - 12) + ' ' + (C.x + 12) + ',' + (C.y - 12) + ' ' + (C.x + 12) + ',' + C.y);
+
+    MX.attr(hA, { cx: A.x, cy: A.y });
+    MX.attr(hB, { cx: B.x, cy: B.y });
+    MX.attr(lblA, { x: A.x - 18, y: A.y + 4 });
+    MX.attr(lblB, { x: B.x + 10, y: B.y + 18 });
+
+    var a2 = a * a, b2 = b * b, c2 = a2 + b2, c = Math.sqrt(c2);
+    MX.attr(tAreaA, { x: C.x - a * u / 2, y: A.y + a * u / 2 + 5 });
+    tAreaA.textContent = 'a\u00B2=' + MX.round(a2, 2);
+    MX.attr(tAreaB, { x: C.x + b * u / 2, y: C.y + b * u / 2 + 5 });
+    tAreaB.textContent = 'b\u00B2=' + MX.round(b2, 2);
+    MX.attr(tAreaC, { x: (A.x + B.x) / 2 + nx / 2, y: (A.y + B.y) / 2 + ny / 2 + 5 });
+    tAreaC.textContent = 'c\u00B2=' + MX.round(c2, 2);
+
+    out.innerHTML = '<table>' +
+      '<tr><td class="hl1"><i>a</i> (<i>AC</i>)</td><td>' + MX.num(a, 2) + '</td><td class="hl1"><i>a</i><sup>2</sup> = ' + MX.num(a2, 2) + '</td></tr>' +
+      '<tr><td class="hl2"><i>b</i> (<i>BC</i>)</td><td>' + MX.num(b, 2) + '</td><td class="hl2"><i>b</i><sup>2</sup> = ' + MX.num(b2, 2) + '</td></tr>' +
+      '<tr><td class="hl3"><i>c</i> (<i>AB</i>)</td><td>' + MX.num(c, 3) + '</td><td class="hl3"><i>c</i><sup>2</sup> = ' + MX.num(c2, 2) + '</td></tr>' +
+      '<tr><th colspan="2"><i>a</i><sup>2</sup> + <i>b</i><sup>2</sup></th><th>' + MX.num(a2 + b2, 2) + ' = <i>c</i><sup>2</sup></th></tr>' +
+      '</table>';
+  }
+  draw();
+}
+
+/* ---------- Exploration 10.2B: Animated Dissection Proof Explorer ---------- */
+function ex102b(){
+  var svg = document.getElementById('ex102b');
+  var out = document.getElementById('ex102b-out');
+  var ctl = document.getElementById('ex102b-ctl');
+  var t = 0, ratio = 0.36;
+
+  var slT = MX.slider(ctl, {
+    label: 'Rearrange', min: 0, max: 100, step: 1, value: 0,
+    format: function(v){ return v + '%'; },
+    onInput: function(v){ t = v / 100; draw(); }
+  });
+  MX.slider(ctl, {
+    label: 'Leg <i>a</i> share', min: 25, max: 48, step: 1, value: 36,
+    format: function(v){ return v + '%'; },
+    onInput: function(v){ ratio = v / 100; draw(); }
+  });
+
+  var playBtn = MX.el('button', { 'class': 'btn sm', type: 'button' }, '&#9654; Animate');
+  var animId = null;
+  playBtn.addEventListener('click', function(){
+    if (animId){ cancelAnimationFrame(animId); animId = null; playBtn.innerHTML = '&#9654; Animate'; return; }
+    var target = t < 0.5 ? 100 : 0;
+    var start = t * 100;
+    var t0 = performance.now();
+    playBtn.innerHTML = 'Pause';
+    function step(now){
+      var p = Math.min(1, (now - t0) / 1100);
+      var eased = p < 0.5 ? 2 * p * p : 1 - Math.pow(-2 * p + 2, 2) / 2;
+      slT.value = Math.round(start + (target - start) * eased);
+      slT.refresh();
+      if (p < 1){ animId = requestAnimationFrame(step); }
+      else { animId = null; playBtn.innerHTML = '&#9654; Animate'; }
+    }
+    animId = requestAnimationFrame(step);
+  });
+  ctl.appendChild(playBtn);
+
+  function ptsStr(ox, oy, arr){
+    return arr.map(function(p){ return (ox + p[0]).toFixed(1) + ',' + (oy + p[1]).toFixed(1); }).join(' ');
+  }
+
+  function draw(){
+    MX.clear(svg);
+    var S = 200, a = S * ratio, b = S - a;
+    var ox1 = 35, oy1 = 55, ox2 = 365, oy2 = 55;
+
+    /* Titles */
+    var tl = MX.svg('text', { x: ox1 + S / 2, y: 34, 'text-anchor': 'middle', fill: '#1e293b', style: 'font:600 14px "Segoe UI",sans-serif' }, svg);
+    tl.textContent = 'Left: 4 triangles + c\u00B2';
+    var tr = MX.svg('text', { x: ox2 + S / 2, y: 34, 'text-anchor': 'middle', fill: '#1e293b', style: 'font:600 14px "Segoe UI",sans-serif' }, svg);
+    tr.textContent = t > 0.85 ? 'Right: 4 triangles + a\u00B2 + b\u00B2' : 'Right: Rearranging...';
+
+    /* Left square (static reference) */
+    MX.svg('rect', { x: ox1, y: oy1, width: S, height: S, fill: '#ede9fe', stroke: '#1e293b', 'stroke-width': 2 }, svg);
+    var trisL = [
+      [[0, 0], [a, 0], [0, b]],
+      [[S, 0], [S, a], [a, 0]],
+      [[S, S], [b, S], [S, a]],
+      [[0, S], [0, b], [b, S]]
+    ];
+    trisL.forEach(function(trPts){
+      MX.svg('polygon', { points: ptsStr(ox1, oy1, trPts), fill: '#bfdbfe', stroke: '#2563eb', 'stroke-width': 1.5 }, svg);
+    });
+    var lc = MX.svg('text', { x: ox1 + S / 2, y: oy1 + S / 2 + 6, 'text-anchor': 'middle', fill: '#6d28d9', style: 'font:700 18px "Times New Roman",serif;font-style:italic' }, svg);
+    lc.textContent = 'c\u00B2';
+
+    /* Equals sign */
+    var eq = MX.svg('text', { x: 300, y: oy1 + S / 2 + 8, 'text-anchor': 'middle', fill: '#475569', style: 'font:700 26px "Segoe UI",sans-serif' }, svg);
+    eq.textContent = '=';
+
+    /* Right square (animated) */
+    MX.svg('rect', { x: ox2, y: oy2, width: S, height: S, fill: '#f8fafc', stroke: '#1e293b', 'stroke-width': 2 }, svg);
+    /* Fading c^2 background */
+    if (1 - t > 0.05){
+      MX.svg('polygon', {
+        points: ptsStr(ox2, oy2, [[a, 0], [S, a], [b, S], [0, b]]),
+        fill: '#ede9fe', 'fill-opacity': (1 - t).toFixed(2)
+      }, svg);
+    }
+    /* Appearing a^2 and b^2 backgrounds */
+    if (t > 0.05){
+      MX.svg('rect', { x: ox2, y: oy2 + b, width: a, height: a, fill: '#fef3c7', 'fill-opacity': t.toFixed(2), stroke: '#d97706', 'stroke-opacity': t.toFixed(2), 'stroke-width': 1.5 }, svg);
+      MX.svg('rect', { x: ox2 + a, y: oy2 + a, width: b, height: b, fill: '#dcfce7', 'fill-opacity': t.toFixed(2), stroke: '#16a34a', 'stroke-opacity': t.toFixed(2), 'stroke-width': 1.5 }, svg);
+    }
+
+    var triR1 = [[0, 0], [a, 0], [0, b]];
+    var triR2 = [[S, 0], [S, a], [a, 0]];
+    var triR3 = [[S - t * b, S - t * a], [b - t * b, S - t * a], [S - t * b, a - t * a]];
+    var triR4 = [[t * a, S - t * b], [t * a, b - t * b], [b + t * a, S - t * b]];
+
+    [triR1, triR2, triR3, triR4].forEach(function(trPts, idx){
+      MX.svg('polygon', {
+        points: ptsStr(ox2, oy2, trPts),
+        fill: idx < 2 ? '#bfdbfe' : '#93c5fd',
+        'fill-opacity': 0.92,
+        stroke: '#2563eb', 'stroke-width': 1.5
+      }, svg);
+    });
+
+    if (t < 0.25){
+      var rc = MX.svg('text', { x: ox2 + S / 2, y: oy2 + S / 2 + 6, 'text-anchor': 'middle', fill: '#6d28d9', style: 'font:700 18px "Times New Roman",serif;font-style:italic' }, svg);
+      rc.textContent = 'c\u00B2';
+    }
+    if (t > 0.85){
+      var la = MX.svg('text', { x: ox2 + a / 2, y: oy2 + b + a / 2 + 5, 'text-anchor': 'middle', fill: '#b45309', style: 'font:700 16px "Times New Roman",serif;font-style:italic' }, svg);
+      la.textContent = 'a\u00B2';
+      var lb = MX.svg('text', { x: ox2 + a + b / 2, y: oy2 + a + b / 2 + 5, 'text-anchor': 'middle', fill: '#15803d', style: 'font:700 16px "Times New Roman",serif;font-style:italic' }, svg);
+      lb.textContent = 'b\u00B2';
+    }
+
+    /* Side dimension tags */
+    var da = MX.svg('text', { x: ox1 + a / 2, y: oy1 + S + 18, 'text-anchor': 'middle', fill: '#1e293b', style: 'font:12px "Segoe UI",sans-serif' }, svg);
+    da.textContent = 'a + b = 10';
+    var db = MX.svg('text', { x: ox2 + S / 2, y: oy2 + S + 18, 'text-anchor': 'middle', fill: '#1e293b', style: 'font:12px "Segoe UI",sans-serif' }, svg);
+    db.textContent = 'a = ' + (10 * ratio).toFixed(1) + ', b = ' + (10 * (1 - ratio)).toFixed(1);
+
+    out.innerHTML = '<div><b>Total area</b> = (<i>a</i> + <i>b</i>)<sup>2</sup></div>' +
+      '<div>Left = 4 &times; <span class="frac"><span>1</span><span>2</span></span><i>ab</i> + <span class="hl3"><i>c</i><sup>2</sup></span></div>' +
+      '<div>Right = 4 &times; <span class="frac"><span>1</span><span>2</span></span><i>ab</i> + <span class="hl4"><i>a</i><sup>2</sup></span> + <span class="hl2"><i>b</i><sup>2</sup></span></div>' +
+      '<div style="margin-top:6px"><b>Cancel 2<i>ab</i>:</b> <span class="hl3"><i>c</i><sup>2</sup></span> = <span class="hl4"><i>a</i><sup>2</sup></span> + <span class="hl2"><i>b</i><sup>2</sup></span></div>';
+  }
+  draw();
+}
+
+/* ---------- Exploration 10.3: 3-Side-Slider Triangle Classifier ---------- */
+function ex103(){
+  var svg = document.getElementById('ex103');
+  var out = document.getElementById('ex103-out');
+  var ctl = document.getElementById('ex103-ctl');
+  var sides = { a: 3, b: 4, c: 5 };
+  var sls = {};
+
+  ['a', 'b', 'c'].forEach(function(k){
+    sls[k] = MX.slider(ctl, {
+      label: 'Side <i>' + k + '</i>', min: 2, max: 15, step: 0.5, value: sides[k],
+      format: function(v){ return MX.num(v, 1); },
+      onInput: function(v){ sides[k] = v; draw(); }
+    });
+  });
+
+  var pRow = MX.el('div', { 'class': 'preset-row' });
+  [[3, 4, 5], [5, 6, 7], [4, 5, 8], [5, 12, 13], [3, 4, 9]].forEach(function(t){
+    var b = MX.el('button', { 'class': 'btn ghost sm', type: 'button' }, t.join('-'));
+    b.addEventListener('click', function(){
+      sls.a.value = t[0]; sls.b.value = t[1]; sls.c.value = t[2];
+      sls.a.refresh(); sls.b.refresh(); sls.c.refresh();
+    });
+    pRow.appendChild(b);
+  });
+  ctl.appendChild(pRow);
+
+  function draw(){
+    MX.clear(svg);
+    var arr = [
+      { name: 'a', val: sides.a },
+      { name: 'b', val: sides.b },
+      { name: 'c', val: sides.c }
+    ].sort(function(x, y){ return x.val - y.val; });
+    var s1 = arr[0].val, s2 = arr[1].val, s3 = arr[2].val;
+    var valid = (s1 + s2 > s3 + 1e-9);
+
+    if (!valid){
+      var sc = Math.min(420 / s3, 35);
+      var ax = 300 - s3 * sc / 2, bx = 300 + s3 * sc / 2, by = 240;
+      MX.svg('line', { x1: ax, y1: by, x2: bx, y2: by, stroke: '#1e293b', 'stroke-width': 3 }, svg);
+      MX.svg('circle', { cx: ax, cy: by, r: s1 * sc, fill: 'none', stroke: '#cbd5e1', 'stroke-dasharray': '4 4' }, svg);
+      MX.svg('circle', { cx: bx, cy: by, r: s2 * sc, fill: 'none', stroke: '#cbd5e1', 'stroke-dasharray': '4 4' }, svg);
+      MX.svg('line', { x1: ax, y1: by, x2: ax + s1 * sc * Math.cos(0.4), y2: by - s1 * sc * Math.sin(0.4), stroke: '#2563eb', 'stroke-width': 3 }, svg);
+      MX.svg('line', { x1: bx, y1: by, x2: bx - s2 * sc * Math.cos(0.4), y2: by - s2 * sc * Math.sin(0.4), stroke: '#d97706', 'stroke-width': 3 }, svg);
+      var msg = MX.svg('text', { x: 300, y: 70, 'text-anchor': 'middle', fill: '#b91c1c', style: 'font:700 17px "Segoe UI",sans-serif' }, svg);
+      msg.textContent = 'Cannot form a triangle! (' + MX.round(s1, 1) + ' + ' + MX.round(s2, 1) + ' \u2264 ' + MX.round(s3, 1) + ')';
+      out.innerHTML = '<div class="bad-text">Triangle inequality fails</div><div><i>s</i><sub>1</sub> + <i>s</i><sub>2</sub> = ' + MX.num(s1 + s2, 2) + ' &le; ' + MX.num(s3, 2) + '</div>';
+      return;
+    }
+
+    var cosA = MX.clamp((s1 * s1 + s3 * s3 - s2 * s2) / (2 * s1 * s3), -1, 1);
+    var sinA = Math.sqrt(Math.max(0, 1 - cosA * cosA));
+    var hNorm = s1 * sinA;
+    var sc2 = Math.min(400 / s3, 195 / Math.max(hNorm, 0.5));
+    var baseY = 268;
+    var A = { x: 300 - s3 * sc2 / 2, y: baseY };
+    var B = { x: 300 + s3 * sc2 / 2, y: baseY };
+    var C = { x: A.x + s1 * sc2 * cosA, y: A.y - s1 * sc2 * sinA };
+
+    var sumSq = s1 * s1 + s2 * s2, maxSq = s3 * s3;
+    var diff = sumSq - maxSq;
+    var kind = Math.abs(diff) < 1e-6 ? 'right' : (diff > 0 ? 'acute' : 'obtuse');
+    var col = kind === 'right' ? '#16a34a' : (kind === 'acute' ? '#2563eb' : '#dc2626');
+    var fill = kind === 'right' ? '#dcfce7' : (kind === 'acute' ? '#dbeafe' : '#fee2e2');
+
+    MX.svg('polygon', { points: A.x + ',' + A.y + ' ' + B.x + ',' + B.y + ' ' + C.x + ',' + C.y, fill: fill, stroke: '#1e293b', 'stroke-width': 2.2 }, svg);
+    MX.svg('line', { x1: A.x, y1: A.y, x2: B.x, y2: B.y, stroke: col, 'stroke-width': 3.5 }, svg);
+
+    /* Angle arc at C (opposite longest side) */
+    MX.svg('path', { d: MX.arcPath(A, C, B, 26), fill: col, 'fill-opacity': 0.28, stroke: col, 'stroke-width': 1.8 }, svg);
+    var angOpp = MX.angle(A, C, B);
+
+    /* Side labels */
+    var m1 = MX.mid(A, C), m2 = MX.mid(B, C), m3 = MX.mid(A, B);
+    var t1 = MX.svg('text', { x: m1.x - 14, y: m1.y - 6, 'text-anchor': 'end', fill: '#1e293b', style: 'font:600 13px "Segoe UI",sans-serif' }, svg);
+    t1.textContent = arr[0].name + '=' + MX.round(s1, 1);
+    var t2 = MX.svg('text', { x: m2.x + 14, y: m2.y - 6, 'text-anchor': 'start', fill: '#1e293b', style: 'font:600 13px "Segoe UI",sans-serif' }, svg);
+    t2.textContent = arr[1].name + '=' + MX.round(s2, 1);
+    var t3 = MX.svg('text', { x: m3.x, y: m3.y + 22, 'text-anchor': 'middle', fill: col, style: 'font:700 14px "Segoe UI",sans-serif' }, svg);
+    t3.textContent = 'longest ' + arr[2].name + ' = ' + MX.round(s3, 1);
+    var ta = MX.svg('text', { x: C.x, y: C.y - 14, 'text-anchor': 'middle', fill: col, style: 'font:700 14px "Segoe UI",sans-serif' }, svg);
+    ta.textContent = angOpp.toFixed(1) + '\u00B0';
+
+    var cmp = kind === 'right' ? '=' : (diff > 0 ? '&gt;' : '&lt;');
+    var label = kind === 'right' ? '<span class="ok-text">Right-angled triangle (90&deg;)</span>' : (kind === 'acute' ? '<span class="hl1">Acute-angled triangle</span>' : '<span class="bad-text">Obtuse-angled triangle</span>');
+    out.innerHTML = '<table>' +
+      '<tr><td>Longest side</td><td><i>' + arr[2].name + '</i> = ' + MX.num(s3, 1) + '</td></tr>' +
+      '<tr><td><i>' + arr[0].name + '</i><sup>2</sup> + <i>' + arr[1].name + '</i><sup>2</sup></td><td>' + MX.num(sumSq, 2) + '</td></tr>' +
+      '<tr><td><i>' + arr[2].name + '</i><sup>2</sup></td><td>' + MX.num(maxSq, 2) + '</td></tr>' +
+      '<tr><td>Compare</td><td>' + MX.num(sumSq, 2) + ' <b>' + cmp + '</b> ' + MX.num(maxSq, 2) + '</td></tr>' +
+      '<tr><td>Angle opp. longest</td><td><b>' + angOpp.toFixed(1) + '&deg;</b></td></tr>' +
+      '<tr><td>Type</td><td>' + label + '</td></tr>' +
+      '</table>';
+  }
+  draw();
+}
+
+/* ---------- Exploration 10.4A: Sliding Ladder Against a Wall ---------- */
+function ex104a(){
+  var svg = document.getElementById('ex104a');
+  var out = document.getElementById('ex104a-out');
+  var ctl = document.getElementById('ex104a-ctl');
+  var wx = 110, fy = 275, u = 22;
+  var L = 5, d = 3, ref = { L: 5, d: 3, h: 4 };
+
+  /* Static wall & floor */
+  MX.svg('rect', { x: 75, y: 30, width: 35, height: 265, fill: '#e2e8f0', stroke: '#94a3b8' }, svg);
+  MX.svg('rect', { x: 75, y: fy, width: 470, height: 20, fill: '#f1f5f9', stroke: '#94a3b8' }, svg);
+  for (var m = 1; m <= 10; m++){
+    MX.svg('line', { x1: wx - 5, y1: fy - m * u, x2: wx, y2: fy - m * u, stroke: '#64748b' }, svg);
+    MX.svg('line', { x1: wx + m * u, y1: fy, x2: wx + m * u, y2: fy + 5, stroke: '#64748b' }, svg);
+    if (m % 2 === 0){
+      var tw = MX.svg('text', { x: wx - 10, y: fy - m * u + 4, 'text-anchor': 'end', 'class': 'lbl-s' }, svg); tw.textContent = m + 'm';
+      var tf = MX.svg('text', { x: wx + m * u, y: fy + 18, 'text-anchor': 'middle', 'class': 'lbl-s' }, svg); tf.textContent = m + 'm';
+    }
+  }
+
+  var ghost = MX.svg('line', { stroke: '#94a3b8', 'stroke-width': 3, 'stroke-dasharray': '5 4' }, svg);
+  var lad = MX.svg('line', { stroke: '#b45309', 'stroke-width': 7, 'stroke-linecap': 'round' }, svg);
+  var rMark = MX.svg('polyline', { points: wx + ',' + (fy - 12) + ' ' + (wx + 12) + ',' + (fy - 12) + ' ' + (wx + 12) + ',' + fy, fill: 'none', stroke: '#1e293b', 'stroke-width': 1.5 }, svg);
+  var arc = MX.svg('path', { fill: '#3b82f6', 'fill-opacity': 0.25, stroke: '#2563eb', 'stroke-width': 1.5 }, svg);
+  var tH = MX.svg('text', { x: wx + 10, fill: '#2563eb', style: 'font:600 13px "Segoe UI",sans-serif' }, svg);
+  var tD = MX.svg('text', { y: fy - 10, fill: '#16a34a', style: 'font:600 13px "Segoe UI",sans-serif' }, svg);
+  var tL = MX.svg('text', { fill: '#92400e', style: 'font:700 13px "Segoe UI",sans-serif' }, svg);
+  var hFoot = MX.svg('circle', { cy: fy, r: 10, 'class': 'handle' }, svg);
+
+  MX.draggable(svg, hFoot, {
+    constrain: function(x){
+      var nd = MX.clamp((x - wx) / u, 0.5, L - 0.2);
+      nd = Math.round(nd * 10) / 10;
+      return { x: wx + nd * u, y: fy };
+    },
+    onMove: function(x){ d = (x - wx) / u; draw(); }
+  });
+
+  var slL = MX.slider(ctl, {
+    label: 'Ladder <i>L</i>', min: 3, max: 10, step: 0.5, value: L,
+    format: function(v){ return MX.num(v, 1) + ' m'; },
+    onInput: function(v){ L = v; if (d > L - 0.2) d = Math.max(0.5, L - 0.5); draw(); }
+  });
+
+  var markBtn = MX.el('button', { 'class': 'btn ghost sm', type: 'button' }, 'Mark current as start');
+  markBtn.addEventListener('click', function(){
+    ref = { L: L, d: d, h: Math.sqrt(L * L - d * d) };
+    draw();
+  });
+  ctl.appendChild(markBtn);
+
+  function draw(){
+    var h = Math.sqrt(Math.max(0, L * L - d * d));
+    var fx = wx + d * u, ty = fy - h * u;
+    MX.attr(lad, { x1: wx, y1: ty, x2: fx, y2: fy });
+    MX.attr(hFoot, { cx: fx, cy: fy });
+
+    if (ref && ref.L === L){
+      ghost.style.display = '';
+      MX.attr(ghost, { x1: wx, y1: fy - ref.h * u, x2: wx + ref.d * u, y2: fy });
+    } else {
+      ghost.style.display = 'none';
+    }
+
+    var Wpt = { x: wx, y: fy }, Tpt = { x: wx, y: ty }, Fpt = { x: fx, y: fy };
+    arc.setAttribute('d', MX.arcPath(Tpt, Fpt, Wpt, Math.min(28, d * u * 0.6)));
+    var ang = MX.deg(Math.atan2(h, d));
+
+    MX.attr(tH, { y: (fy + ty) / 2 });
+    tH.textContent = 'h = ' + h.toFixed(2) + ' m';
+    MX.attr(tD, { x: (wx + fx) / 2, 'text-anchor': 'middle' });
+    tD.textContent = 'd = ' + d.toFixed(1) + ' m';
+    MX.attr(tL, { x: (wx + fx) / 2 + 12, y: (ty + fy) / 2 - 8 });
+    tL.textContent = 'L = ' + L.toFixed(1) + ' m';
+
+    var refHtml = '';
+    if (ref && ref.L === L){
+      var dd = d - ref.d, dh = h - ref.h;
+      refHtml = '<tr><td>Change from start</td><td>&Delta;<i>d</i> = ' + MX.signed(dd, 2) + ' m, &nbsp;&Delta;<i>h</i> = ' + MX.signed(dh, 2) + ' m</td></tr>';
+    }
+    out.innerHTML = '<table>' +
+      '<tr><td>Ladder <i>L</i></td><td><b>' + MX.num(L, 1) + ' m</b></td></tr>' +
+      '<tr><td>Floor distance <i>d</i></td><td><b>' + d.toFixed(1) + ' m</b></td></tr>' +
+      '<tr><td>Wall height <i>h</i></td><td><span class="sqrt">&radic;<span>' + MX.num(L, 1) + '<sup>2</sup> &minus; ' + d.toFixed(1) + '<sup>2</sup></span></span> = <b>' + h.toFixed(2) + ' m</b></td></tr>' +
+      '<tr><td>Angle with floor</td><td>' + ang.toFixed(1) + '&deg;</td></tr>' +
+      refHtml +
+      '</table>';
+  }
+  draw();
+}
+
+/* ---------- Exploration 10.4B: Coordinate Distance Explorer ---------- */
+function ex104b(){
+  var svg = document.getElementById('ex104b');
+  var out = document.getElementById('ex104b-out');
+  var ctl = document.getElementById('ex104b-ctl');
+  var cx = 300, cy = 170, u = 40;
+  var P = { x: -3, y: -1 }, Q = { x: 1, y: 2 }, snap = true;
+
+  function sx(x){ return cx + x * u; }
+  function sy(y){ return cy - y * u; }
+
+  /* Grid & axes */
+  for (var gx = -7; gx <= 7; gx++){
+    MX.svg('line', { x1: sx(gx), y1: 10, x2: sx(gx), y2: 330, 'class': gx === 0 ? 'axis' : 'gridline' }, svg);
+    if (gx !== 0 && gx >= -6 && gx <= 6){
+      var tx = MX.svg('text', { x: sx(gx), y: cy + 14, 'text-anchor': 'middle', 'class': 'lbl-s' }, svg);
+      tx.textContent = gx < 0 ? '\u2212' + Math.abs(gx) : String(gx);
+    }
+  }
+  for (var gy = -4; gy <= 4; gy++){
+    MX.svg('line', { x1: 20, y1: sy(gy), x2: 580, y2: sy(gy), 'class': gy === 0 ? 'axis' : 'gridline' }, svg);
+    if (gy !== 0 && gy >= -3 && gy <= 3){
+      var ty = MX.svg('text', { x: cx - 8, y: sy(gy) + 4, 'text-anchor': 'end', 'class': 'lbl-s' }, svg);
+      ty.textContent = gy < 0 ? '\u2212' + Math.abs(gy) : String(gy);
+    }
+  }
+
+  var tri = MX.svg('polygon', { fill: '#ede9fe', 'fill-opacity': 0.55 }, svg);
+  var legX = MX.svg('line', { stroke: '#2563eb', 'stroke-width': 2.2, 'stroke-dasharray': '5 4' }, svg);
+  var legY = MX.svg('line', { stroke: '#16a34a', 'stroke-width': 2.2, 'stroke-dasharray': '5 4' }, svg);
+  var hyp = MX.svg('line', { stroke: '#dc2626', 'stroke-width': 3 }, svg);
+  var rMark = MX.svg('polyline', { fill: 'none', stroke: '#475569', 'stroke-width': 1.5 }, svg);
+
+  var tDx = MX.svg('text', { 'text-anchor': 'middle', fill: '#2563eb', style: 'font:600 13px "Segoe UI",sans-serif' }, svg);
+  var tDy = MX.svg('text', { fill: '#16a34a', style: 'font:600 13px "Segoe UI",sans-serif' }, svg);
+  var tPQ = MX.svg('text', { 'text-anchor': 'middle', fill: '#b91c1c', style: 'font:700 14px "Segoe UI",sans-serif' }, svg);
+  var lblP = MX.svg('text', { 'class': 'lbl' }, svg);
+  var lblQ = MX.svg('text', { 'class': 'lbl' }, svg);
+
+  var hP = MX.svg('circle', { r: 9, 'class': 'handle' }, svg);
+  var hQ = MX.svg('circle', { r: 9, 'class': 'handle' }, svg);
+
+  function bindPoint(pt, handle){
+    MX.draggable(svg, handle, {
+      constrain: function(x, y){
+        var vx = MX.clamp((x - cx) / u, -6.5, 6.5);
+        var vy = MX.clamp((cy - y) / u, -3.5, 3.5);
+        if (snap){ vx = Math.round(vx); vy = Math.round(vy); }
+        else { vx = Math.round(vx * 2) / 2; vy = Math.round(vy * 2) / 2; }
+        return { x: sx(vx), y: sy(vy) };
+      },
+      onMove: function(x, y){
+        pt.x = MX.round((x - cx) / u, 2);
+        pt.y = MX.round((cy - y) / u, 2);
+        draw();
+      }
+    });
+  }
+  bindPoint(P, hP);
+  bindPoint(Q, hQ);
+
+  var snapBtn = MX.el('button', { 'class': 'btn ghost sm active', type: 'button' }, 'Snap to integers: ON');
+  snapBtn.addEventListener('click', function(){
+    snap = !snap;
+    snapBtn.textContent = 'Snap to integers: ' + (snap ? 'ON' : 'OFF');
+    snapBtn.classList.toggle('active', snap);
+    if (snap){ P.x = Math.round(P.x); P.y = Math.round(P.y); Q.x = Math.round(Q.x); Q.y = Math.round(Q.y); draw(); }
+  });
+  ctl.appendChild(snapBtn);
+
+  function draw(){
+    var px = sx(P.x), py = sy(P.y), qx = sx(Q.x), qy = sy(Q.y);
+    var rx = qx, ry = py;
+    tri.setAttribute('points', px + ',' + py + ' ' + rx + ',' + ry + ' ' + qx + ',' + qy);
+    MX.attr(legX, { x1: px, y1: py, x2: rx, y2: ry });
+    MX.attr(legY, { x1: rx, y1: ry, x2: qx, y2: qy });
+    MX.attr(hyp, { x1: px, y1: py, x2: qx, y2: qy });
+    MX.attr(hP, { cx: px, cy: py });
+    MX.attr(hQ, { cx: qx, cy: qy });
+
+    var dx = Math.abs(Q.x - P.x), dy = Math.abs(Q.y - P.y);
+    if (dx > 0.2 && dy > 0.2){
+      var sxDir = Q.x >= P.x ? -1 : 1, syDir = Q.y >= P.y ? -1 : 1;
+      rMark.style.display = '';
+      rMark.setAttribute('points', (rx + sxDir * 10) + ',' + ry + ' ' + (rx + sxDir * 10) + ',' + (ry + syDir * 10) + ' ' + rx + ',' + (ry + syDir * 10));
+    } else {
+      rMark.style.display = 'none';
+    }
+
+    MX.attr(lblP, { x: px - 12, y: py + 18, 'text-anchor': 'end' });
+    lblP.textContent = 'P(' + (P.x < 0 ? '\u2212' + Math.abs(P.x) : P.x) + ', ' + (P.y < 0 ? '\u2212' + Math.abs(P.y) : P.y) + ')';
+    MX.attr(lblQ, { x: qx + 12, y: qy - 10, 'text-anchor': 'start' });
+    lblQ.textContent = 'Q(' + (Q.x < 0 ? '\u2212' + Math.abs(Q.x) : Q.x) + ', ' + (Q.y < 0 ? '\u2212' + Math.abs(Q.y) : Q.y) + ')';
+
+    MX.attr(tDx, { x: (px + rx) / 2, y: py + (Q.y >= P.y ? 16 : -8) });
+    tDx.textContent = dx > 0 ? '\u0394x=' + MX.round(dx, 1) : '';
+    MX.attr(tDy, { x: rx + (Q.x >= P.x ? 8 : -8), y: (ry + qy) / 2 + 4, 'text-anchor': Q.x >= P.x ? 'start' : 'end' });
+    tDy.textContent = dy > 0 ? '\u0394y=' + MX.round(dy, 1) : '';
+    MX.attr(tPQ, { x: (px + qx) / 2, y: (py + qy) / 2 - 10 });
+    var d2 = dx * dx + dy * dy, d = Math.sqrt(d2);
+    tPQ.textContent = 'PQ = ' + d.toFixed(2);
+
+    var exactHtml = (Math.abs(d2 - Math.round(d2)) < 1e-9)
+      ? fmtExactSqrt(Math.round(d2)) + (Math.round(Math.sqrt(d2)) * Math.round(Math.sqrt(d2)) === Math.round(d2) ? '' : ' &approx; ' + d.toFixed(3))
+      : MX.sqrt(MX.num(d2, 2)) + ' &approx; ' + d.toFixed(3);
+
+    out.innerHTML = '<table>' +
+      '<tr><td><i>P</i>, <i>Q</i></td><td>(' + MX.num(P.x, 1) + ', ' + MX.num(P.y, 1) + '), (' + MX.num(Q.x, 1) + ', ' + MX.num(Q.y, 1) + ')</td></tr>' +
+      '<tr><td class="hl1">&Delta;<i>x</i> = |<i>x</i><sub>2</sub> &minus; <i>x</i><sub>1</sub>|</td><td>' + MX.num(dx, 1) + '</td></tr>' +
+      '<tr><td class="hl2">&Delta;<i>y</i> = |<i>y</i><sub>2</sub> &minus; <i>y</i><sub>1</sub>|</td><td>' + MX.num(dy, 1) + '</td></tr>' +
+      '<tr><td><i>PQ</i><sup>2</sup> = &Delta;<i>x</i><sup>2</sup> + &Delta;<i>y</i><sup>2</sup></td><td>' + MX.num(d2, 2) + '</td></tr>' +
+      '<tr><td class="hl3"><i>PQ</i></td><td><b>' + exactHtml + '</b></td></tr>' +
+      '</table>';
+  }
+  draw();
+}
+
+/* ---------- Exploration 10.5A: Rational vs Irrational Number Inspector ---------- */
+function ex105a(){
+  var svg = document.getElementById('ex105a');
+  var out = document.getElementById('ex105a-out');
+  var ctl = document.getElementById('ex105a-ctl');
+
+  var presets = [
+    { label: '3/4', val: 0.75, exact: MX.frac(3, 4), dec: '0.75 (terminating)', cls: 'Rational (terminating decimal)', pq: MX.frac(3, 4), rat: true },
+    { label: '2/3', val: 2 / 3, exact: MX.frac(2, 3), dec: '0.666666666666&hellip; (0.<span class="overline">6</span>)', cls: 'Rational (recurring decimal)', pq: MX.frac(2, 3), rat: true },
+    { label: '&minus;5/7', val: -5 / 7, exact: '&minus;' + MX.frac(5, 7), dec: '&minus;0.714285714285&hellip; (&minus;0.<span class="overline">714285</span>)', cls: 'Rational (recurring decimal)', pq: MX.frac('&minus;5', 7), rat: true },
+    { label: '&radic;2', val: Math.SQRT2, exact: MX.sqrt(2), dec: '1.414213562373&hellip; (never repeats)', cls: 'Irrational (quadratic surd)', pq: 'Cannot be written as <i>p</i>/<i>q</i>', rat: false },
+    { label: '&radic;4', val: 2, exact: MX.sqrt(4), dec: '2 (exact integer)', cls: 'Rational (integer = 2)', pq: MX.frac(2, 1), rat: true },
+    { label: '&radic;5', val: Math.sqrt(5), exact: MX.sqrt(5), dec: '2.236067977499&hellip; (never repeats)', cls: 'Irrational (quadratic surd)', pq: 'Cannot be written as <i>p</i>/<i>q</i>', rat: false },
+    { label: '&pi;', val: Math.PI, exact: '&pi;', dec: '3.141592653589&hellip; (never repeats)', cls: 'Irrational (non-surd)', pq: 'Cannot be written as <i>p</i>/<i>q</i>', rat: false }
+  ];
+  var cur = presets[3]; /* default sqrt(2) */
+
+  var pRow = MX.el('div', { 'class': 'preset-row' });
+  presets.forEach(function(p){
+    var b = MX.el('button', { 'class': 'btn ghost sm', type: 'button' }, p.label);
+    b.addEventListener('click', function(){ cur = p; draw(); });
+    pRow.appendChild(b);
+  });
+  ctl.appendChild(pRow);
+
+  MX.slider(ctl, {
+    label: 'Custom ' + MX.sqrt('<i>n</i>'), min: 1, max: 25, step: 1, value: 2,
+    format: function(v){ return MX.sqrt(v); },
+    onInput: function(v){
+      var s = Math.sqrt(v), k = Math.round(s);
+      var isInt = (k * k === v);
+      cur = {
+        label: '\u221A' + v,
+        val: s,
+        exact: MX.sqrt(v),
+        dec: isInt ? String(k) + ' (exact integer)' : s.toFixed(12) + '&hellip; (never repeats)',
+        cls: isInt ? 'Rational (integer = ' + k + ')' : 'Irrational (quadratic surd)',
+        pq: isInt ? MX.frac(k, 1) : 'Cannot be written as <i>p</i>/<i>q</i>',
+        rat: isInt
+      };
+      draw();
+    }
+  });
+
+  function draw(){
+    MX.clear(svg);
+    var v = cur.val;
+    var x1 = 45, x2 = 555, yTop = 58, yBot = 160;
+    var minV = -2, maxV = 6;
+    function mapTop(t){ return x1 + (x2 - x1) * ((t - minV) / (maxV - minV)); }
+
+    /* Top number line */
+    MX.svg('line', { x1: x1, y1: yTop, x2: x2, y2: yTop, stroke: '#334155', 'stroke-width': 2 }, svg);
+    for (var i = minV; i <= maxV; i++){
+      var tx = mapTop(i);
+      MX.svg('line', { x1: tx, y1: yTop - 8, x2: tx, y2: yTop + 8, stroke: '#334155', 'stroke-width': 1.8 }, svg);
+      var t = MX.svg('text', { x: tx, y: yTop - 14, 'text-anchor': 'middle', 'class': 'lbl-s' }, svg);
+      t.textContent = i < 0 ? '\u2212' + Math.abs(i) : String(i);
+    }
+
+    var center = Math.round(v * 10) / 10;
+    var zMin = center - 0.5, zMax = center + 0.5;
+    function mapBot(t){ return x1 + (x2 - x1) * ((t - zMin) / (zMax - zMin)); }
+
+    /* Zoom cone */
+    MX.svg('polygon', {
+      points: mapTop(zMin) + ',' + yTop + ' ' + mapTop(zMax) + ',' + yTop + ' ' + x2 + ',' + yBot + ' ' + x1 + ',' + yBot,
+      fill: cur.rat ? '#dbeafe' : '#fee2e2', 'fill-opacity': 0.35
+    }, svg);
+
+    /* Top marker */
+    var col = cur.rat ? '#2563eb' : '#dc2626';
+    MX.svg('circle', { cx: mapTop(v), cy: yTop, r: 6, fill: col, stroke: '#fff', 'stroke-width': 2 }, svg);
+
+    /* Bottom zoomed number line */
+    MX.svg('line', { x1: x1, y1: yBot, x2: x2, y2: yBot, stroke: '#334155', 'stroke-width': 2 }, svg);
+    for (var j = 0; j <= 10; j++){
+      var zv = zMin + j * 0.1;
+      var bx = mapBot(zv);
+      var isMaj = (j % 5 === 0);
+      MX.svg('line', { x1: bx, y1: yBot - (isMaj ? 9 : 5), x2: bx, y2: yBot + (isMaj ? 9 : 5), stroke: '#475569', 'stroke-width': isMaj ? 1.8 : 1.1 }, svg);
+      if (j % 2 === 0){
+        var zt = MX.svg('text', { x: bx, y: yBot + 24, 'text-anchor': 'middle', 'class': 'lbl-s' }, svg);
+        zt.textContent = zv < -1e-9 ? '\u2212' + Math.abs(zv).toFixed(1) : Math.abs(zv).toFixed(1);
+      }
+    }
+    var pxBot = mapBot(v);
+    MX.svg('circle', { cx: pxBot, cy: yBot, r: 7, fill: col, stroke: '#fff', 'stroke-width': 2 }, svg);
+    var pLbl = MX.svg('text', { x: pxBot, y: yBot - 14, 'text-anchor': 'middle', fill: col, style: 'font:700 13px "Segoe UI",sans-serif' }, svg);
+    pLbl.textContent = v.toFixed(4);
+
+    out.innerHTML = '<table>' +
+      '<tr><td>Number</td><td><b>' + cur.exact + '</b></td></tr>' +
+      '<tr><td>Decimal</td><td>' + cur.dec + '</td></tr>' +
+      '<tr><td>Classification</td><td><span class="' + (cur.rat ? 'hl1' : 'bad-text') + '">' + cur.cls + '</span></td></tr>' +
+      '<tr><td><i>p</i>/<i>q</i> form</td><td>' + cur.pq + '</td></tr>' +
+      '</table>';
+  }
+  draw();
+}
+
+/* ---------- Exploration 10.5B: Spiral of Theodorus & Number-Line Dropper ---------- */
+function ex105b(){
+  var svg = document.getElementById('ex105b');
+  var out = document.getElementById('ex105b-out');
+  var ctl = document.getElementById('ex105b-ctl');
+  var n = 5;
+
+  MX.slider(ctl, {
+    label: 'Step <i>n</i>', min: 1, max: 16, step: 1, value: n,
+    format: function(v){ return String(v); },
+    onInput: function(v){ n = v; draw(); }
+  });
+
+  function draw(){
+    MX.clear(svg);
+    var cx = 172, cy = 172, u = 31;
+
+    /* Divider */
+    MX.svg('line', { x1: 345, y1: 15, x2: 345, y2: 325, stroke: '#e2e8f0', 'stroke-width': 1.5 }, svg);
+
+    /* Compute Spiral vertices v[0..n+1] */
+    var V = [{ x: 0, y: 0 }, { x: 1, y: 0 }];
+    for (var k = 1; k <= n; k++){
+      var prev = V[k];
+      var len = Math.hypot(prev.x, prev.y);
+      /* Counter-clockwise in math coords -> y is inverted in SVG */
+      var px = -prev.y / len, py = prev.x / len;
+      V.push({ x: prev.x + px, y: prev.y + py });
+    }
+
+    for (var i = 1; i <= n; i++){
+      var p1 = V[i], p2 = V[i + 1];
+      var isLast = (i === n);
+      MX.svg('polygon', {
+        points: cx + ',' + cy + ' ' + (cx + p1.x * u) + ',' + (cy - p1.y * u) + ' ' + (cx + p2.x * u) + ',' + (cy - p2.y * u),
+        fill: isLast ? '#fee2e2' : '#eff6ff',
+        'fill-opacity': isLast ? 0.9 : 0.75,
+        stroke: isLast ? '#dc2626' : '#2563eb',
+        'stroke-width': isLast ? 2 : 1.2
+      }, svg);
+    }
+
+    /* Label initial 1 and final sqrt(n+1) */
+    var t0 = MX.svg('text', { x: cx + u / 2, y: cy + 16, 'text-anchor': 'middle', fill: '#1e293b', style: 'font:600 12px "Segoe UI",sans-serif' }, svg);
+    t0.textContent = '1';
+    var last = V[n + 1];
+    var tl = MX.svg('text', { x: cx + last.x * u * 0.55, y: cy - last.y * u * 0.55, 'text-anchor': 'middle', fill: '#b91c1c', style: 'font:700 13px "Segoe UI",sans-serif' }, svg);
+    tl.textContent = '\u221A' + (n + 1);
+    var spCap = MX.svg('text', { x: cx, y: 26, 'text-anchor': 'middle', fill: '#1e293b', style: 'font:600 13px "Segoe UI",sans-serif' }, svg);
+    spCap.textContent = 'Spiral of Theodorus (steps 1 to ' + n + ')';
+
+    /* Right side: Number-line compass drop for step n */
+    var ox = 372, oy = 240, u2 = 42;
+    var nlCap = MX.svg('text', { x: 472, y: 26, 'text-anchor': 'middle', fill: '#1e293b', style: 'font:600 13px "Segoe UI",sans-serif' }, svg);
+    nlCap.textContent = 'Step ' + n + ' on Number Line';
+
+    MX.svg('line', { x1: ox - 10, y1: oy, x2: ox + 4.7 * u2, y2: oy, stroke: '#334155', 'stroke-width': 2 }, svg);
+    for (var m = 0; m <= 4; m++){
+      var tx = ox + m * u2;
+      MX.svg('line', { x1: tx, y1: oy - 6, x2: tx, y2: oy + 6, stroke: '#334155', 'stroke-width': 1.6 }, svg);
+      var mt = MX.svg('text', { x: tx, y: oy + 22, 'text-anchor': 'middle', 'class': 'lbl-s' }, svg);
+      mt.textContent = String(m);
+    }
+
+    var base = Math.sqrt(n), hyp = Math.sqrt(n + 1);
+    var bx = ox + base * u2, ty = oy - u2;
+    MX.svg('polygon', {
+      points: ox + ',' + oy + ' ' + bx + ',' + oy + ' ' + bx + ',' + ty,
+      fill: '#ede9fe', 'fill-opacity': 0.75, stroke: '#7c3aed', 'stroke-width': 2
+    }, svg);
+    MX.svg('polyline', {
+      points: (bx - 9) + ',' + oy + ' ' + (bx - 9) + ',' + (oy - 9) + ' ' + bx + ',' + (oy - 9),
+      fill: 'none', stroke: '#475569', 'stroke-width': 1.3
+    }, svg);
+
+    /* Compass arc from (bx, ty) down to (ox + hyp*u2, oy) */
+    var rArc = hyp * u2;
+    var dropX = ox + hyp * u2;
+    MX.svg('path', {
+      d: 'M' + bx.toFixed(1) + ' ' + ty.toFixed(1) + ' A' + rArc.toFixed(1) + ' ' + rArc.toFixed(1) + ' 0 0 1 ' + dropX.toFixed(1) + ' ' + oy,
+      fill: 'none', stroke: '#ef4444', 'stroke-width': 2, 'stroke-dasharray': '5 4'
+    }, svg);
+
+    var isInt = (Math.round(hyp) * Math.round(hyp) === n + 1);
+    MX.svg('circle', { cx: dropX, cy: oy, r: 6, fill: isInt ? '#16a34a' : '#ef4444', stroke: '#fff', 'stroke-width': 2 }, svg);
+
+    var lBase = MX.svg('text', { x: (ox + bx) / 2, y: oy + 36, 'text-anchor': 'middle', fill: '#6d28d9', style: 'font:600 12px "Segoe UI",sans-serif' }, svg);
+    lBase.textContent = 'base = \u221A' + n;
+    var lLeg = MX.svg('text', { x: bx + 8, y: (oy + ty) / 2 + 4, fill: '#6d28d9', style: 'font:600 12px "Segoe UI",sans-serif' }, svg);
+    lLeg.textContent = '1';
+    var lDrop = MX.svg('text', { x: dropX, y: oy - 14, 'text-anchor': 'middle', fill: isInt ? '#15803d' : '#b91c1c', style: 'font:700 13px "Segoe UI",sans-serif' }, svg);
+    lDrop.textContent = '\u221A' + (n + 1) + (isInt ? ' = ' + Math.round(hyp) : '');
+
+    out.innerHTML = '<table>' +
+      '<tr><td>Right triangle #' + n + '</td><td>legs ' + MX.sqrt(n) + ' and 1</td></tr>' +
+      '<tr><td>Hypotenuse</td><td>' + MX.sqrt(n + 1) + (isInt ? ' = <b>' + Math.round(hyp) + '</b> (rational!)' : ' &approx; ' + hyp.toFixed(4) + ' (irrational)') + '</td></tr>' +
+      '<tr><td>Check Pyth.</td><td>(' + MX.sqrt(n) + ')<sup>2</sup> + 1<sup>2</sup> = ' + n + ' + 1 = ' + (n + 1) + '</td></tr>' +
+      '</table>';
+  }
+  draw();
+}
+
+/* ---------- Exploration 10.6: Surd Simplifier, Rationalizer & Combiner ---------- */
+function ex106(){
+  var svg = document.getElementById('ex106');
+  var out = document.getElementById('ex106-out');
+  var ctl = document.getElementById('ex106-ctl');
+
+  var mode = 'simp';
+  var simpN = 72;
+  var ratA = 6, ratB = 3;
+  var opsPresets = [
+    { label: '2&radic;12 + 3&radic;27', c1: 2, n1: 12, op: 1, c2: 3, n2: 27 },
+    { label: '5&radic;8 &minus; &radic;18', c1: 5, n1: 8, op: -1, c2: 1, n2: 18 },
+    { label: '&radic;20 + &radic;45', c1: 1, n1: 20, op: 1, c2: 1, n2: 45 },
+    { label: '&radic;12 + &radic;18', c1: 1, n1: 12, op: 1, c2: 1, n2: 18 },
+    { label: '4&radic;50 &minus; 3&radic;32', c1: 4, n1: 50, op: -1, c2: 3, n2: 32 }
+  ];
+  var curOp = opsPresets[0];
+
+  var modeRow = MX.el('div', { 'class': 'preset-row' });
+  var subCtl = MX.el('div');
+  var modeBtns = {};
+  [['simp', 'Simplify &radic;n'], ['rat', 'Rationalize'], ['ops', 'Add / Subtract']].forEach(function(m){
+    var b = MX.el('button', { 'class': 'btn ghost sm' + (m[0] === mode ? ' active' : ''), type: 'button' }, m[1]);
+    b.addEventListener('click', function(){
+      mode = m[0];
+      Object.keys(modeBtns).forEach(function(k){ modeBtns[k].classList.toggle('active', k === mode); });
+      buildSubControls();
+      draw();
+    });
+    modeBtns[m[0]] = b;
+    modeRow.appendChild(b);
+  });
+  ctl.appendChild(modeRow);
+  ctl.appendChild(subCtl);
+
+  function buildSubControls(){
+    MX.clear(subCtl);
+    if (mode === 'simp'){
+      var sl = MX.slider(subCtl, {
+        label: 'Radicand <i>n</i>', min: 2, max: 120, step: 1, value: simpN,
+        format: function(v){ return String(v); },
+        onInput: function(v){ simpN = v; draw(); }
+      });
+      var pr = MX.el('div', { 'class': 'preset-row' });
+      [12, 18, 24, 48, 50, 72, 98].forEach(function(v){
+        var b = MX.el('button', { 'class': 'btn ghost sm', type: 'button' }, MX.sqrt(v));
+        b.addEventListener('click', function(){ sl.value = v; sl.refresh(); });
+        pr.appendChild(b);
+      });
+      subCtl.appendChild(pr);
+    } else if (mode === 'rat'){
+      MX.slider(subCtl, {
+        label: 'Numerator <i>a</i>', min: 1, max: 12, step: 1, value: ratA,
+        format: function(v){ return String(v); },
+        onInput: function(v){ ratA = v; draw(); }
+      });
+      MX.slider(subCtl, {
+        label: 'Denom. ' + MX.sqrt('<i>b</i>'), min: 2, max: 20, step: 1, value: ratB,
+        format: function(v){ return MX.sqrt(v); },
+        onInput: function(v){ ratB = v; draw(); }
+      });
+    } else {
+      var pr2 = MX.el('div', { 'class': 'preset-row' });
+      opsPresets.forEach(function(p){
+        var b = MX.el('button', { 'class': 'btn ghost sm', type: 'button' }, p.label);
+        b.addEventListener('click', function(){ curOp = p; draw(); });
+        pr2.appendChild(b);
+      });
+      subCtl.appendChild(pr2);
+    }
+  }
+
+  function drawNumberBar(maxVal, bars){
+    var x1 = 45, x2 = 555, yAxis = 185;
+    function mapX(v){ return x1 + (x2 - x1) * (v / maxVal); }
+    MX.svg('line', { x1: x1, y1: yAxis, x2: x2, y2: yAxis, stroke: '#334155', 'stroke-width': 2 }, svg);
+    var step = maxVal <= 6 ? 1 : (maxVal <= 15 ? 2 : 5);
+    for (var i = 0; i <= maxVal; i += step){
+      var tx = mapX(i);
+      MX.svg('line', { x1: tx, y1: yAxis - 5, x2: tx, y2: yAxis + 5, stroke: '#475569' }, svg);
+      var lbl = MX.svg('text', { x: tx, y: yAxis + 20, 'text-anchor': 'middle', 'class': 'lbl-s' }, svg);
+      lbl.textContent = String(i);
+    }
+    bars.forEach(function(b){
+      var bx = mapX(b.from), bw = Math.max(2, mapX(b.to) - bx);
+      MX.svg('rect', { x: bx, y: b.y, width: bw, height: 22, rx: 5, fill: b.fill, stroke: b.stroke, 'stroke-width': 1.5 }, svg);
+      if (bw > 30){
+        var t = MX.svg('text', { x: bx + bw / 2, y: b.y + 15, 'text-anchor': 'middle', fill: b.ink, style: 'font:600 12px "Segoe UI",sans-serif' }, svg);
+        t.textContent = b.text;
+      }
+    });
+  }
+
+  function draw(){
+    MX.clear(svg);
+    if (mode === 'simp'){
+      var s = simpSqrt(simpN);
+      var val = Math.sqrt(simpN);
+      var maxV = Math.max(4, Math.ceil(val) + 1);
+      var bars = [{ from: 0, to: val, y: 55, fill: '#ede9fe', stroke: '#7c3aed', ink: '#5b21b6', text: '\u221A' + simpN + ' \u2248 ' + val.toFixed(2) }];
+      var unitM = Math.sqrt(s.m);
+      for (var i = 0; i < s.k; i++){
+        bars.push({
+          from: i * unitM, to: (i + 1) * unitM, y: 105,
+          fill: i % 2 === 0 ? '#dbeafe' : '#bfdbfe', stroke: '#2563eb', ink: '#1e40af',
+          text: s.m === 1 ? '1' : '\u221A' + s.m
+        });
+      }
+      drawNumberBar(maxV, bars);
+
+      var stepHtml = s.k === 1
+        ? 'No square factor &gt; 1 divides ' + simpN + '; already in simplest form.'
+        : MX.sqrt(simpN) + ' = ' + MX.sqrt(s.k + '<sup>2</sup> &times; ' + s.m) + ' = ' + s.k + (s.m === 1 ? '' : MX.sqrt(s.m));
+      out.innerHTML = '<div><b>Input:</b> ' + MX.sqrt(simpN) + '</div>' +
+        '<div><b>Largest square factor:</b> ' + (s.k * s.k) + ' (= ' + s.k + '<sup>2</sup>)</div>' +
+        '<div><b>Steps:</b> ' + stepHtml + '</div>' +
+        '<div><b>Simplest form:</b> <span class="hl1">' + fmtSurd(s.k, s.m) + '</span></div>';
+    } else if (mode === 'rat'){
+      var valR = ratA / Math.sqrt(ratB);
+      var maxVR = Math.max(4, Math.ceil(valR) + 1);
+      drawNumberBar(maxVR, [
+        { from: 0, to: valR, y: 75, fill: '#dcfce7', stroke: '#16a34a', ink: '#15803d', text: ratA + '/\u221A' + ratB + ' \u2248 ' + valR.toFixed(3) }
+      ]);
+      var sb = simpSqrt(ratB);
+      /* (ratA / sqrt(ratB)) = (ratA * sb.k * sqrt(sb.m)) / ratB */
+      var numCoeff = ratA * sb.k;
+      var g = MX.gcd(numCoeff, ratB);
+      var fn = numCoeff / g, fd = ratB / g;
+      var finalExpr = sb.m === 1
+        ? (fd === 1 ? String(fn) : MX.frac(fn, fd))
+        : (fd === 1 ? fmtSurd(fn, sb.m) : MX.frac(fmtSurd(fn, sb.m), fd));
+      out.innerHTML = '<div><b>Input:</b> ' + MX.frac(ratA, MX.sqrt(ratB)) + '</div>' +
+        '<div><b>Multiply top &amp; bottom by ' + MX.sqrt(ratB) + ':</b> ' + MX.frac(ratA + MX.sqrt(ratB), ratB) + '</div>' +
+        '<div><b>Simplest form:</b> <span class="hl3">' + finalExpr + '</span> &approx; ' + valR.toFixed(3) + '</div>';
+    } else {
+      var s1 = simpSqrt(curOp.n1), s2 = simpSqrt(curOp.n2);
+      var k1 = curOp.c1 * s1.k, k2 = curOp.c2 * s2.k;
+      var v1 = curOp.c1 * Math.sqrt(curOp.n1);
+      var v2 = curOp.c2 * Math.sqrt(curOp.n2);
+      var resV = curOp.op > 0 ? v1 + v2 : v1 - v2;
+      var maxVO = Math.max(8, Math.ceil(Math.max(v1 + v2, resV)) + 2);
+      var barsO = [
+        { from: 0, to: v1, y: 48, fill: '#dbeafe', stroke: '#2563eb', ink: '#1e40af', text: fmtSurd(k1, s1.m) },
+        { from: curOp.op > 0 ? v1 : resV, to: curOp.op > 0 ? v1 + v2 : v1, y: 82, fill: '#fef3c7', stroke: '#d97706', ink: '#b45309', text: (curOp.op > 0 ? '+' : '\u2212') + fmtSurd(k2, s2.m) },
+        { from: 0, to: resV, y: 120, fill: '#dcfce7', stroke: '#16a34a', ink: '#15803d', text: 'Result \u2248 ' + resV.toFixed(2) }
+      ];
+      drawNumberBar(maxVO, barsO);
+
+      var same = (s1.m === s2.m);
+      var opSym = curOp.op > 0 ? ' + ' : ' &minus; ';
+      var t1Html = fmtSurd(k1, s1.m), t2Html = fmtSurd(k2, s2.m);
+      var ansO = same
+        ? '<span class="hl3">' + fmtSurd(curOp.op > 0 ? k1 + k2 : k1 - k2, s1.m) + '</span>'
+        : '<span class="bad-text">Unlike surds (' + MX.sqrt(s1.m) + ' &ne; ' + MX.sqrt(s2.m) + ') &mdash; leave as ' + t1Html + opSym + t2Html + '</span>';
+      out.innerHTML = '<div><b>Expression:</b> ' + curOp.label + '</div>' +
+        '<div><b>Simplify each term:</b> ' + t1Html + opSym + t2Html + '</div>' +
+        '<div><b>Combined:</b> ' + ansO + '</div>';
+    }
+  }
+  buildSubControls();
+  draw();
+}
+
+/* ---------- Quick checks (6 sections x 4 items = 24 items) ---------- */
+function quizzes(){
+  MX.quiz('q10-1', [
+    { level: 1,
+      question_html: 'Find the principal square root <span class="math"><span class="sqrt">&radic;<span>169</span></span></span>.',
+      answer: 13,
+      solution_html: 'Since 13<sup>2</sup> = 169 and 13 &gt; 0, <span class="sqrt">&radic;<span>169</span></span> = 13.' },
+    { level: 1,
+      question_html: 'What are the square roots of <span class="math">49</span>?',
+      options: ['7 only', '&minus;7 only', '&plusmn;7', '&plusmn;49'],
+      answer: 2,
+      solution_html: 'Both 7<sup>2</sup> = 49 and (&minus;7)<sup>2</sup> = 49, so 49 has two square roots: &plusmn;7.' },
+    { level: 2,
+      question_html: 'Between which two consecutive integers does <span class="math"><span class="sqrt">&radic;<span>75</span></span></span> lie?',
+      options: ['7 and 8', '8 and 9', '9 and 10', '37 and 38'],
+      answer: 1,
+      solution_html: '8<sup>2</sup> = 64 and 9<sup>2</sup> = 81. Since 64 &lt; 75 &lt; 81, we have 8 &lt; <span class="sqrt">&radic;<span>75</span></span> &lt; 9.' },
+    { level: 2,
+      question_html: 'Evaluate <span class="math"><sup>3</sup><span class="sqrt">&radic;<span>&minus;64</span></span> + <sup>4</sup><span class="sqrt">&radic;<span>16</span></span></span>.',
+      answer: -2,
+      solution_html: 'Since (&minus;4)<sup>3</sup> = &minus;64, <sup>3</sup><span class="sqrt">&radic;<span>&minus;64</span></span> = &minus;4. Since 2<sup>4</sup> = 16 and 2 &gt; 0, <sup>4</sup><span class="sqrt">&radic;<span>16</span></span> = 2. Thus &minus;4 + 2 = &minus;2.' }
+  ]);
+
+  MX.quiz('q10-2', [
+    { level: 1,
+      question_html: 'In <span class="math">△<i>ABC</i></span>, <span class="math">&ang;<i>C</i> = 90&deg;</span>, <span class="math"><i>AC</i> = 6 cm</span> and <span class="math"><i>BC</i> = 8 cm</span>. Find <i>AB</i>.',
+      answer: 10, unit_html: 'cm',
+      solution_html: '<i>AB</i><sup>2</sup> = <i>AC</i><sup>2</sup> + <i>BC</i><sup>2</sup> = 6<sup>2</sup> + 8<sup>2</sup> = 36 + 64 = 100 &nbsp;(Pyth. theorem)<br><i>AB</i> = <span class="sqrt">&radic;<span>100</span></span> = 10 cm.' },
+    { level: 1,
+      question_html: 'In <span class="math">△<i>PQR</i></span>, <span class="math">&ang;<i>Q</i> = 90&deg;</span>, <span class="math"><i>PR</i> = 13 cm</span> and <span class="math"><i>PQ</i> = 5 cm</span>. Find <i>QR</i>.',
+      answer: 12, unit_html: 'cm',
+      solution_html: '<i>PQ</i><sup>2</sup> + <i>QR</i><sup>2</sup> = <i>PR</i><sup>2</sup> &nbsp;(Pyth. theorem)<br><i>QR</i> = <span class="sqrt">&radic;<span>13<sup>2</sup> &minus; 5<sup>2</sup></span></span> = <span class="sqrt">&radic;<span>169 &minus; 25</span></span> = <span class="sqrt">&radic;<span>144</span></span> = 12 cm.' },
+    { level: 2,
+      question_html: 'In Garfield&rsquo;s trapezium proof, a trapezium with parallel sides <i>a</i>, <i>b</i> and height (<i>a</i> + <i>b</i>) is split into two congruent right triangles (legs <i>a</i>, <i>b</i>) and one right-angled isosceles triangle (legs <i>c</i>). Equating the two area expressions gives:',
+      options: [
+        '<i>ab</i> + <i>c</i><sup>2</sup> = (<i>a</i> + <i>b</i>)<sup>2</sup>',
+        '<span class="frac"><span>1</span><span>2</span></span>(<i>a</i> + <i>b</i>)<sup>2</sup> = <i>ab</i> + <span class="frac"><span>1</span><span>2</span></span><i>c</i><sup>2</sup>',
+        '2<i>ab</i> + <i>c</i><sup>2</sup> = <i>a</i><sup>2</sup> + <i>b</i><sup>2</sup>',
+        '<span class="frac"><span>1</span><span>2</span></span>(<i>a</i> + <i>b</i>)<sup>2</sup> = <span class="frac"><span>1</span><span>2</span></span><i>ab</i> + <i>c</i><sup>2</sup>'
+      ],
+      answer: 1,
+      solution_html: 'Area of trapezium = <span class="frac"><span>1</span><span>2</span></span>(<i>a</i> + <i>b</i>)(<i>a</i> + <i>b</i>). Sum of the three triangles = 2 &times; <span class="frac"><span>1</span><span>2</span></span><i>ab</i> + <span class="frac"><span>1</span><span>2</span></span><i>c</i><sup>2</sup> = <i>ab</i> + <span class="frac"><span>1</span><span>2</span></span><i>c</i><sup>2</sup>. Multiplying by 2 gives <i>a</i><sup>2</sup> + 2<i>ab</i> + <i>b</i><sup>2</sup> = 2<i>ab</i> + <i>c</i><sup>2</sup>, so <i>a</i><sup>2</sup> + <i>b</i><sup>2</sup> = <i>c</i><sup>2</sup>.' },
+    { level: 2,
+      question_html: 'A rhombus has diagonals of lengths 16 cm and 30 cm. Find the length of each side of the rhombus.',
+      answer: 17, unit_html: 'cm',
+      solution_html: 'The diagonals of a rhombus bisect each other at 90&deg;, forming four right triangles with legs 8 cm and 15 cm. Side = <span class="sqrt">&radic;<span>8<sup>2</sup> + 15<sup>2</sup></span></span> = <span class="sqrt">&radic;<span>289</span></span> = 17 cm &nbsp;(Pyth. theorem).' }
+  ]);
+
+  MX.quiz('q10-3', [
+    { level: 1,
+      question_html: 'Which of the following sets of side lengths forms a right-angled triangle?',
+      options: ['4 cm, 5 cm, 6 cm', '8 cm, 15 cm, 17 cm', '7 cm, 12 cm, 14 cm', '9 cm, 12 cm, 16 cm'],
+      answer: 1,
+      solution_html: '8<sup>2</sup> + 15<sup>2</sup> = 64 + 225 = 289 = 17<sup>2</sup>. By the converse of Pyth. theorem, (8, 15, 17) forms a right-angled triangle.' },
+    { level: 1,
+      question_html: 'In <span class="math">△<i>DEF</i></span>, <span class="math"><i>DE</i> = 5 cm</span>, <span class="math"><i>EF</i> = 6 cm</span> and <span class="math"><i>DF</i> = 8 cm</span>. What type of triangle is <span class="math">△<i>DEF</i></span>?',
+      options: ['Acute-angled triangle', 'Right-angled triangle', 'Obtuse-angled triangle', 'Cannot form a triangle'],
+      answer: 2,
+      solution_html: 'The longest side is <i>DF</i> = 8 cm. Since <i>DE</i><sup>2</sup> + <i>EF</i><sup>2</sup> = 5<sup>2</sup> + 6<sup>2</sup> = 61 &lt; 64 = <i>DF</i><sup>2</sup>, &ang;<i>E</i> &gt; 90&deg;, so △<i>DEF</i> is obtuse-angled.' },
+    { level: 2,
+      question_html: 'In <span class="math">△<i>ABC</i></span>, <span class="math"><i>AB</i> = 7 cm</span>, <span class="math"><i>BC</i> = 24 cm</span> and <span class="math"><i>AC</i> = 25 cm</span>. Find <span class="math">&ang;<i>ABC</i></span>.',
+      answer: 90, unit_html: '&deg;',
+      solution_html: '<i>AB</i><sup>2</sup> + <i>BC</i><sup>2</sup> = 7<sup>2</sup> + 24<sup>2</sup> = 49 + 576 = 625, and <i>AC</i><sup>2</sup> = 25<sup>2</sup> = 625. Since <i>AB</i><sup>2</sup> + <i>BC</i><sup>2</sup> = <i>AC</i><sup>2</sup>, &ang;<i>ABC</i> = 90&deg; &nbsp;(converse of Pyth. theorem).' },
+    { level: 2,
+      question_html: 'A right-angled triangle has side lengths 9 cm, <i>x</i> cm and 15 cm, where 15 cm is the longest side. Find <i>x</i>.',
+      answer: 12, unit_html: 'cm',
+      solution_html: 'Since 15 cm is the longest side, it must be the hypotenuse. <i>x</i><sup>2</sup> + 9<sup>2</sup> = 15<sup>2</sup> &rArr; <i>x</i> = <span class="sqrt">&radic;<span>225 &minus; 81</span></span> = <span class="sqrt">&radic;<span>144</span></span> = 12.' }
+  ]);
+
+  MX.quiz('q10-4', [
+    { level: 1,
+      question_html: 'A 5 m ladder leans against a vertical wall with its foot 3 m from the wall. If the foot slips 1 m further away from the wall, by how many metres does the top of the ladder slide down?',
+      answer: 1, unit_html: 'm',
+      solution_html: 'Initial height = <span class="sqrt">&radic;<span>5<sup>2</sup> &minus; 3<sup>2</sup></span></span> = 4 m. New distance = 3 + 1 = 4 m, so new height = <span class="sqrt">&radic;<span>5<sup>2</sup> &minus; 4<sup>2</sup></span></span> = 3 m. Drop = 4 &minus; 3 = 1 m.' },
+    { level: 1,
+      question_html: 'Find the distance between <span class="math"><i>A</i>(&minus;2, 1)</span> and <span class="math"><i>B</i>(4, 9)</span> on a rectangular coordinate plane.',
+      answer: 10, unit_html: 'units',
+      solution_html: '&Delta;<i>x</i> = 4 &minus; (&minus;2) = 6, &Delta;<i>y</i> = 9 &minus; 1 = 8.<br><i>AB</i> = <span class="sqrt">&radic;<span>6<sup>2</sup> + 8<sup>2</sup></span></span> = <span class="sqrt">&radic;<span>100</span></span> = 10 units &nbsp;(Pyth. theorem).' },
+    { level: 2,
+      question_html: 'A rectangular box has length 8 cm, width 4 cm and height 9 cm. An ant crawls along the outside surface from one bottom corner to the opposite top corner. What is the shortest possible path length?',
+      answer: 15, unit_html: 'cm',
+      solution_html: 'Unfolding two adjacent faces into a flat rectangle makes the shortest path a straight hypotenuse. The three possible unfoldings give:<br>(1) <span class="sqrt">&radic;<span>(8 + 4)<sup>2</sup> + 9<sup>2</sup></span></span> = <span class="sqrt">&radic;<span>12<sup>2</sup> + 9<sup>2</sup></span></span> = 15 cm<br>(2) <span class="sqrt">&radic;<span>(4 + 9)<sup>2</sup> + 8<sup>2</sup></span></span> = <span class="sqrt">&radic;<span>233</span></span> &approx; 15.26 cm<br>(3) <span class="sqrt">&radic;<span>(8 + 9)<sup>2</sup> + 4<sup>2</sup></span></span> = <span class="sqrt">&radic;<span>305</span></span> &approx; 17.46 cm<br>The shortest path is 15 cm.' },
+    { level: 2,
+      question_html: 'A carpenter builds a rectangular door frame with width 80 cm and height 150 cm. What diagonal length confirms that the corners are right angles (90&deg;)?',
+      answer: 170, unit_html: 'cm',
+      solution_html: 'By Pythagoras&rsquo; theorem and its converse, the corner is 90&deg; when diagonal = <span class="sqrt">&radic;<span>80<sup>2</sup> + 150<sup>2</sup></span></span> = <span class="sqrt">&radic;<span>28900</span></span> = 170 cm.' }
+  ]);
+
+  MX.quiz('q10-5', [
+    { level: 1,
+      question_html: 'Which of the following numbers is an <b>irrational</b> number?',
+      options: ['<span class="sqrt">&radic;<span>25</span></span>', '0.<span class="overline">36</span>', '<span class="frac"><span>22</span><span>7</span></span>', '<span class="sqrt">&radic;<span>18</span></span>'],
+      answer: 3,
+      solution_html: '<span class="sqrt">&radic;<span>25</span></span> = 5 (integer), 0.<span class="overline">36</span> is a recurring decimal (= <span class="frac"><span>4</span><span>11</span></span>), and <span class="frac"><span>22</span><span>7</span></span> is a fraction. Only <span class="sqrt">&radic;<span>18</span></span> cannot be written as <span class="frac"><span><i>p</i></span><span><i>q</i></span></span>, so it is irrational.' },
+    { level: 1,
+      question_html: 'Convert the recurring decimal <span class="math">0.<span class="overline">45</span></span> to a fraction in its simplest form.',
+      options: ['<span class="frac"><span>9</span><span>20</span></span>', '<span class="frac"><span>5</span><span>11</span></span>', '<span class="frac"><span>45</span><span>100</span></span>', '<span class="frac"><span>4</span><span>9</span></span>'],
+      answer: 1,
+      solution_html: 'Let <i>x</i> = 0.4545&hellip; Then 100<i>x</i> = 45.4545&hellip; Subtracting gives 99<i>x</i> = 45, so <i>x</i> = <span class="frac"><span>45</span><span>99</span></span> = <span class="frac"><span>5</span><span>11</span></span>.' },
+    { level: 2,
+      question_html: 'To locate <span class="math"><span class="sqrt">&radic;<span>13</span></span></span> on a number line starting from 0, which two perpendicular leg lengths form the right-angled triangle?',
+      options: ['1 unit and 12 units', '2 units and 3 units', '3 units and 4 units', '4 units and 9 units'],
+      answer: 1,
+      solution_html: '2<sup>2</sup> + 3<sup>2</sup> = 4 + 9 = 13, so a right-angled triangle with legs 2 and 3 has hypotenuse <span class="sqrt">&radic;<span>13</span></span> &nbsp;(Pyth. theorem).' },
+    { level: 2,
+      question_html: 'In the Spiral of Theodorus, the 1st triangle has hypotenuse <span class="math"><span class="sqrt">&radic;<span>2</span></span></span>, the 2nd has hypotenuse <span class="math"><span class="sqrt">&radic;<span>3</span></span></span>, and so on. Which triangle number gives a hypotenuse of exact integer length 4?',
+      answer: 15,
+      solution_html: 'The <i>n</i>th triangle has hypotenuse <span class="sqrt">&radic;<span><i>n</i> + 1</span></span>. Setting <span class="sqrt">&radic;<span><i>n</i> + 1</span></span> = 4 gives <i>n</i> + 1 = 16, so <i>n</i> = 15.' }
+  ]);
+
+  MX.quiz('q10-6', [
+    { level: 1,
+      question_html: 'Express <span class="math"><span class="sqrt">&radic;<span>72</span></span></span> in its simplest form.',
+      options: ['3<span class="sqrt">&radic;<span>8</span></span>', '6<span class="sqrt">&radic;<span>2</span></span>', '2<span class="sqrt">&radic;<span>18</span></span>', '36<span class="sqrt">&radic;<span>2</span></span>'],
+      answer: 1,
+      solution_html: '<span class="sqrt">&radic;<span>72</span></span> = <span class="sqrt">&radic;<span>36 &times; 2</span></span> = <span class="sqrt">&radic;<span>36</span></span> &times; <span class="sqrt">&radic;<span>2</span></span> = 6<span class="sqrt">&radic;<span>2</span></span>.' },
+    { level: 1,
+      question_html: 'Rationalize the denominator of <span class="math"><span class="frac"><span>12</span><span><span class="sqrt">&radic;<span>3</span></span></span></span></span>.',
+      options: ['4<span class="sqrt">&radic;<span>3</span></span>', '12<span class="sqrt">&radic;<span>3</span></span>', '<span class="frac"><span>4</span><span><span class="sqrt">&radic;<span>3</span></span></span></span>', '3<span class="sqrt">&radic;<span>4</span></span>'],
+      answer: 0,
+      solution_html: '<span class="frac"><span>12</span><span><span class="sqrt">&radic;<span>3</span></span></span></span> = <span class="frac"><span>12 &times; <span class="sqrt">&radic;<span>3</span></span></span><span><span class="sqrt">&radic;<span>3</span></span> &times; <span class="sqrt">&radic;<span>3</span></span></span></span> = <span class="frac"><span>12<span class="sqrt">&radic;<span>3</span></span></span><span>3</span></span> = 4<span class="sqrt">&radic;<span>3</span></span>.' },
+    { level: 2,
+      question_html: 'Simplify <span class="math">2<span class="sqrt">&radic;<span>27</span></span> &minus; <span class="sqrt">&radic;<span>12</span></span> + <span class="sqrt">&radic;<span>48</span></span></span>.',
+      options: ['6<span class="sqrt">&radic;<span>3</span></span>', '8<span class="sqrt">&radic;<span>3</span></span>', '10<span class="sqrt">&radic;<span>3</span></span>', '2<span class="sqrt">&radic;<span>63</span></span>'],
+      answer: 1,
+      solution_html: '2<span class="sqrt">&radic;<span>27</span></span> = 2(3<span class="sqrt">&radic;<span>3</span></span>) = 6<span class="sqrt">&radic;<span>3</span></span>, &nbsp;<span class="sqrt">&radic;<span>12</span></span> = 2<span class="sqrt">&radic;<span>3</span></span>, &nbsp;<span class="sqrt">&radic;<span>48</span></span> = 4<span class="sqrt">&radic;<span>3</span></span>.<br>Result = (6 &minus; 2 + 4)<span class="sqrt">&radic;<span>3</span></span> = 8<span class="sqrt">&radic;<span>3</span></span>.' },
+    { level: 2,
+      question_html: 'Simplify <span class="math">(<span class="sqrt">&radic;<span>5</span></span> + <span class="sqrt">&radic;<span>2</span></span>)(<span class="sqrt">&radic;<span>5</span></span> &minus; <span class="sqrt">&radic;<span>2</span></span>)</span>.',
+      answer: 3,
+      solution_html: 'Using (<i>a</i> + <i>b</i>)(<i>a</i> &minus; <i>b</i>) = <i>a</i><sup>2</sup> &minus; <i>b</i><sup>2</sup>:<br>(<span class="sqrt">&radic;<span>5</span></span>)<sup>2</sup> &minus; (<span class="sqrt">&radic;<span>2</span></span>)<sup>2</sup> = 5 &minus; 2 = 3.' }
+  ]);
+}
+
+[ex101a, ex101b, ex102a, ex102b, ex103, ex104a, ex104b, ex105a, ex105b, ex106, quizzes].forEach(function(f){
+  try { f(); } catch (e) { MX.reportError(f.name + ': ' + e.message); }
+});
+})();
+</script>
+</body>
+</html>

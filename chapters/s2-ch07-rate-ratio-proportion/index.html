@@ -1,0 +1,1873 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<script>(function(){try{var t=localStorage.getItem('f2math:theme');if(t==='light'||t==='dark'){document.querySelector('meta[name="color-scheme"]').content=t;}}catch(e){}})();</script>
+<title>Chapter 7 – Rate, Ratio and Proportion | F2 Mathematics Interactive</title>
+<meta name="description" content="Secondary 2 Mathematics Chapter 7: Rate, Ratio and Proportion — interactive explorations, GeoGebra applets, worked examples and quick checks.">
+<style>
+/* =====================================================================
+   F2 MATH INTERACTIVE — SHARED DESIGN SYSTEM v1
+   Keep this <style> block IDENTICAL in every chapter (copy verbatim).
+   Chapter-specific CSS goes in a SECOND <style> block below it.
+   ===================================================================== */
+:root{
+  color-scheme:light dark;
+  accent-color:var(--explore);
+  --bg:#f5f7fb;--bg:light-dark(#f5f7fb,#0b1120);
+  --card:#ffffff;--card:light-dark(#ffffff,#131c31);
+  --surface:#ffffff;--surface:light-dark(#ffffff,#1a243b);
+  --surface-2:#f8fafc;--surface-2:light-dark(#f8fafc,#162033);
+  --ink:#1e293b;--ink:light-dark(#1e293b,#e2e8f0);
+  --muted:#64748b;--muted:light-dark(#64748b,#94a3b8);
+  --line:#e2e8f0;--line:light-dark(#e2e8f0,#293548);
+  --border-strong:#cbd5e1;--border-strong:light-dark(#cbd5e1,#3b4a64);
+  --nav-bg:rgba(255,255,255,.96);--nav-bg:light-dark(rgba(255,255,255,.96),rgba(19,28,49,.94));
+  --brand:#2563eb;--brand:light-dark(#2563eb,#60a5fa);
+  --brand-ink:#1e40af;--brand-ink:light-dark(#1e40af,#93c5fd);
+  --tint:#eff6ff;--tint:light-dark(#eff6ff,#172554);
+  --ok:#15803d;--ok:light-dark(#15803d,#4ade80);
+  --ok-bg:#dcfce7;--ok-bg:light-dark(#dcfce7,#14532d);
+  --bad:#b91c1c;--bad:light-dark(#b91c1c,#f87171);
+  --bad-bg:#fee2e2;--bad-bg:light-dark(#fee2e2,#450a0a);
+  --warn:#b45309;--warn:light-dark(#b45309,#fbbf24);
+  --warn-bg:#fef3c7;--warn-bg:light-dark(#fef3c7,#451a03);
+  --explore:#7c3aed;--explore:light-dark(#7c3aed,#a78bfa);
+  --explore-bg:#f5f3ff;--explore-bg:light-dark(#f5f3ff,#1e1635);
+  --explore-border:#ddd6fe;--explore-border:light-dark(#ddd6fe,#4c1d95);
+  --think-border:#e9d5ff;--think-border:light-dark(#e9d5ff,#5b21b6);
+  --ggb:#0f766e;--ggb:light-dark(#0f766e,#2dd4bf);
+  --ggb-bg:#f0fdfa;--ggb-bg:light-dark(#f0fdfa,#0d2b2a);
+  --ggb-border:#99f6e4;--ggb-border:light-dark(#99f6e4,#115e59);
+  --lv1-bg:#e0f2fe;--lv1-bg:light-dark(#e0f2fe,#0c4a6e);
+  --lv1-ink:#075985;--lv1-ink:light-dark(#075985,#bae6fd);
+  --lv2-bg:#fae8ff;--lv2-bg:light-dark(#fae8ff,#581c87);
+  --lv2-ink:#86198f;--lv2-ink:light-dark(#86198f,#f5d0fe);
+  --c1:#2563eb;--c2:#dc2626;--c3:#16a34a;--c4:#d97706;--c5:#7c3aed;--c6:#0891b2;
+  --ch:#2563eb;--ch2:#7c3aed;
+  --radius:14px;
+  --shadow:0 1px 2px rgba(15,23,42,.06),0 6px 20px rgba(15,23,42,.06);
+  --shadow:light-dark(0 1px 2px rgba(15,23,42,.06),0 6px 20px rgba(15,23,42,.06),0 1px 3px rgba(0,0,0,.45),0 8px 24px rgba(0,0,0,.4));
+}
+:root:has(> head > meta[name="color-scheme"][content="dark"]){color-scheme:dark}
+:root:has(> head > meta[name="color-scheme"][content="light"]){color-scheme:light}
+*{box-sizing:border-box}
+html{scroll-padding-top:70px;font-size:100%}
+@media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+body{margin:0;font-family:"Segoe UI",system-ui,-apple-system,"Noto Sans TC","Microsoft JhengHei",sans-serif;background:var(--bg);color:var(--ink);line-height:1.65}
+a{color:var(--brand)}
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible,[tabindex]:focus-visible{outline:2.5px solid var(--brand);outline-offset:2px}
+.skip-link{position:fixed;left:-9999px;top:8px;z-index:100;background:var(--brand);color:#fff;padding:8px 14px;border-radius:10px;text-decoration:none;font-weight:600}
+.skip-link:focus-visible{left:12px}
+.wrap{max-width:1080px;margin:0 auto;padding:0 18px}
+h1,h2,h3,h4{line-height:1.3;margin:0 0 .5em}
+h1,h2,h3{text-wrap:balance}
+p{margin:.5em 0}
+.hero .lead,.obj,.concept p,.explore .task,.think{text-wrap:pretty}
+/* ---------- top bar & hero ---------- */
+.top{background:#0f172a;color:#e2e8f0;font-size:.85rem}
+.top-in{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:44px;flex-wrap:wrap;padding:6px 0}
+.top a{color:#e2e8f0;text-decoration:none}
+.top a:hover{text-decoration:underline}
+.tools{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.prog-pill{background:rgba(255,255,255,.12);border-radius:999px;padding:2px 10px;white-space:nowrap}
+.hero{background:linear-gradient(135deg,var(--ch),var(--ch2));color:#fff;padding:34px 0 30px}
+.hero .kicker{opacity:.85;font-size:.85rem;letter-spacing:.04em;text-transform:uppercase;margin:0}
+.hero h1{font-size:2rem;margin:.2em 0 .3em}
+.hero .zh{font-weight:500;opacity:.85;font-size:.75em;margin-left:.4em}
+.hero .lead{max-width:760px;opacity:.95}
+.objectives{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.25);border-radius:var(--radius);padding:12px 18px;margin-top:16px}
+.objectives h3{font-size:1rem;margin:0 0 .3em}
+.objectives ul{margin:0;padding-left:1.2em}
+/* ---------- section nav ---------- */
+.secnav{position:sticky;top:0;z-index:20;background:var(--nav-bg);backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
+.secnav .wrap{display:flex;gap:6px;overflow-x:auto;padding-top:8px;padding-bottom:8px;scrollbar-width:thin}
+#secnav-in{scroll-target-group:auto}
+.secnav a{flex:0 0 auto;text-decoration:none;color:var(--muted);font-size:.85rem;padding:5px 12px;border-radius:999px;border:1px solid var(--line);background:var(--surface);white-space:nowrap}
+.secnav a:hover{color:var(--ink);border-color:var(--border-strong)}
+.secnav a:is(:target-current,.on){background:var(--ch);border-color:var(--ch);color:#fff}
+/* ---------- sections ---------- */
+main{padding:22px 0 40px}
+.sec{background:var(--card);border-radius:var(--radius);box-shadow:var(--shadow);padding:24px 26px;margin:0 0 26px}
+main>.sec:not(:first-child){content-visibility:auto;contain-intrinsic-size:auto 48rem}
+.sec-head{display:flex;align-items:center;gap:12px;border-bottom:2px solid var(--line);padding-bottom:10px;margin-bottom:12px}
+.sec-no{background:var(--ch);color:#fff;font-weight:700;border-radius:10px;padding:4px 10px;font-size:1.05rem}
+.sec-head h2{margin:0;font-size:1.45rem}
+.obj{color:var(--muted);font-size:.92rem;margin-top:0}
+.sub{margin-top:22px}
+.sub>h3{font-size:1.15rem;display:flex;align-items:center;gap:8px}
+.tag{display:inline-grid;place-items:center;width:1.7em;height:1.7em;border-radius:8px;background:var(--tint);color:var(--brand-ink);font-size:.85em}
+/* ---------- content boxes ---------- */
+.concept{background:var(--tint);border-left:5px solid var(--brand);border-radius:10px;padding:12px 16px;margin:12px 0}
+.concept h4{color:var(--brand-ink);margin:0 0 .3em;font-size:1rem}
+.concept h4::before{content:"\1F4A1  "}
+.note{background:var(--warn-bg);border-left:5px solid var(--warn);border-radius:10px;padding:10px 16px;margin:12px 0;font-size:.95rem}
+.example{border:1px dashed var(--border-strong);border-radius:10px;padding:12px 16px;margin:12px 0}
+.example h4{margin:0 0 .3em;font-size:1rem}
+.explore{container-type:inline-size;background:var(--explore-bg);border:1px solid var(--explore-border);border-radius:var(--radius);padding:16px 18px;margin:16px 0}
+.explore>h4{color:var(--explore);margin:0 0 .3em;font-size:1.05rem}
+.explore>h4::before{content:"\1F50D  "}
+.explore .task{margin-top:0}
+.think{background:var(--surface);border-radius:10px;padding:8px 12px;border:1px solid var(--think-border);font-size:.95rem}
+.think::before{content:"\1F914  Think: ";font-weight:600;color:var(--explore)}
+.stage{margin:12px 0;display:flex;flex-wrap:wrap;gap:14px;align-items:flex-start}
+.stage svg,.stage canvas{width:100%;max-width:640px;height:auto;background:#ffffff;color:#1e293b;border:1px solid var(--line);border-radius:10px;touch-action:none;user-select:none;-webkit-user-select:none}
+.stage .side{flex:1 1 220px;min-width:200px}
+@container (max-width:560px){.stage{flex-direction:column}.stage .side{width:100%}}
+.controls{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;margin:10px 0}
+.slider{display:flex;align-items:center;gap:8px;font-size:.95rem}
+.slider input[type=range]{width:170px;accent-color:var(--explore)}
+.sl-val{min-width:3.2em;font-weight:600;font-variant-numeric:tabular-nums}
+.readout{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:10px 14px;font-variant-numeric:tabular-nums;margin:8px 0}
+.readout table{border-collapse:collapse}
+.readout td,.readout th{padding:3px 10px;border-bottom:1px solid var(--line);text-align:left}
+.btn{font:inherit;font-size:.9rem;cursor:pointer;border:1px solid var(--brand);background:var(--brand);color:#fff;border-radius:9px;padding:6px 14px;text-decoration:none;display:inline-flex;align-items:center;gap:6px}
+.btn:hover{filter:brightness(1.08)}
+.btn.ghost{background:var(--surface);color:var(--brand)}
+.btn.sm{padding:2px 9px;font-size:.8rem}
+.top .btn.ghost{background:transparent;color:#e2e8f0;border-color:#475569}
+input[type=number],input[type=text],select{font:inherit;padding:5px 8px;border:1px solid var(--border-strong);border-radius:8px;background:var(--surface);color:var(--ink)}
+input[type=number]{width:7em}
+.ok-text{color:var(--ok);font-weight:600}.bad-text{color:var(--bad);font-weight:600}
+.pill{display:inline-block;padding:1px 9px;border-radius:999px;background:var(--tint);color:var(--brand-ink);font-size:.82rem}
+details.hint{margin:8px 0;background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:6px 12px}
+details.hint summary{cursor:pointer;font-weight:600;color:var(--brand-ink)}
+@media (prefers-reduced-motion:no-preference){
+  details.hint::details-content{interpolate-size:allow-keywords;block-size:0;overflow:clip;transition:block-size .22s ease,content-visibility .22s allow-discrete}
+  details.hint[open]::details-content{block-size:auto}
+}
+table.data{border-collapse:collapse;margin:8px 0;background:var(--surface)}
+table.data th,table.data td{border:1px solid var(--border-strong);padding:4px 10px;text-align:center}
+table.data th{background:var(--surface-2)}
+/* ---------- SVG drawing conventions ---------- */
+.handle{fill:var(--brand);stroke:#fff;stroke-width:2.5;cursor:grab;filter:drop-shadow(0 1px 2px rgba(0,0,0,.35))}
+.handle:hover{fill:var(--brand-ink)}
+.handle.dragging{cursor:grabbing}
+.lbl{font:600 15px "Times New Roman",serif;font-style:italic;fill:#1e293b;pointer-events:none}
+.lbl-s{font:13px "Segoe UI",sans-serif;fill:#64748b;pointer-events:none}
+.gridline{stroke:#eef2f7;stroke-width:1}
+.axis{stroke:#94a3b8;stroke-width:1.3}
+/* ---------- PURE HTML MATH TYPOGRAPHY ---------- */
+.math{font-family:"Cambria Math","Cambria","Times New Roman",serif;font-size:1.06em;white-space:nowrap}
+.math i,i.v{font-family:"Times New Roman",serif;font-style:italic}
+.eq{display:block;text-align:center;margin:.7em 0;font-family:"Cambria Math","Cambria","Times New Roman",serif;font-size:1.12em;line-height:2}
+.frac{display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;margin:0 .12em;line-height:1.2;font-size:.95em}
+.frac>span{display:block;padding:0 .25em;text-align:center}
+.frac>span:first-child{border-bottom:1.5px solid currentColor}
+.sqrt{white-space:nowrap}
+.sqrt>span{border-top:1.5px solid currentColor;padding:0 .12em;margin-left:.05em}
+.box{display:inline-block;min-width:1.6em;border:1.5px dashed var(--border-strong);border-radius:4px;text-align:center;padding:0 .2em}
+.hl1{color:var(--c1);font-weight:600}.hl2{color:var(--c2);font-weight:600}.hl3{color:var(--c3);font-weight:600}.hl4{color:var(--c4);font-weight:600}
+/* ---------- GeoGebra cards ---------- */
+.ggb-card{background:var(--ggb-bg);border:1px solid var(--ggb-border);border-radius:var(--radius);padding:14px 16px;margin:16px 0}
+.ggb-head{display:flex;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:4px}
+.ggb-badge{background:var(--ggb);color:#fff;font-size:.72rem;font-weight:700;letter-spacing:.04em;border-radius:6px;padding:2px 7px;text-transform:uppercase}
+.ggb-by{color:var(--muted);font-size:.85rem}
+.ggb-task{font-size:.95rem}
+.ggb-actions{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:8px}
+.ggb-card .btn{background:var(--ggb);border-color:var(--ggb);color:#fff}
+.ggb-card .btn.ghost{background:var(--surface);color:var(--ggb)}
+.ggb-note{color:var(--muted);font-size:.8rem}
+.ggb-frame{margin-top:12px;overflow:auto;background:#ffffff;border-radius:10px}
+.ggb-frame iframe{display:block;border:0;max-width:100%}
+/* ---------- Quick-check quiz ---------- */
+.quiz{border:1px solid var(--line);border-radius:var(--radius);padding:14px 16px;margin:18px 0;background:var(--surface-2)}
+.quiz-head{font-weight:700;color:var(--ok);margin-bottom:6px}
+.q-item{border-top:1px solid var(--line);padding:12px 0}
+.q-item:first-of-type{border-top:0}
+.q-top{display:flex;gap:8px;align-items:center;margin-bottom:4px}
+.q-no{font-weight:700;color:var(--muted)}
+.lv{font-size:.72rem;font-weight:700;border-radius:6px;padding:1px 7px}
+.lv1{background:var(--lv1-bg);color:var(--lv1-ink)}.lv2{background:var(--lv2-bg);color:var(--lv2-ink)}
+.q-item.done .q-no::after{content:" \2714";color:var(--ok)}
+.q-opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:8px;margin-top:8px}
+.q-opt{font:inherit;text-align:left;display:flex;gap:8px;align-items:center;background:var(--surface);border:1.5px solid var(--border-strong);border-radius:10px;padding:8px 12px;cursor:pointer;color:var(--ink)}
+.q-opt:hover:not(:disabled){border-color:var(--brand)}
+.q-opt:disabled{cursor:default}
+.q-letter{font-weight:700;color:var(--muted)}
+.q-opt.right{border-color:var(--ok);background:var(--ok-bg)}
+.q-opt.wrong{border-color:var(--bad);background:var(--bad-bg);opacity:.8}
+.q-input{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:8px}
+.q-fb{margin-top:8px;font-weight:600}
+.q-fb.ok{color:var(--ok)}.q-fb.bad{color:var(--bad)}
+.q-sol{margin-top:8px;background:var(--surface);border-left:4px solid var(--ok);border-radius:8px;padding:8px 12px;font-size:.95rem}
+.q-show{margin-left:4px}
+/* ---------- footer ---------- */
+.foot{border-top:1px solid var(--line);background:var(--card);padding:18px 0;font-size:.9rem}
+.foot .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
+#mx-errors{position:fixed;bottom:10px;left:10px;right:10px;background:var(--bad);color:#fff;padding:8px 12px;border-radius:8px;font:13px monospace;z-index:99}
+@media (max-width:640px){.sec{padding:18px 14px}.hero h1{font-size:1.55rem}.slider input[type=range]{width:130px}}
+@media print{.secnav,.top,.ggb-actions,.foot,.skip-link{display:none}.sec{box-shadow:none;border:1px solid #ccc;break-inside:avoid-page;content-visibility:visible}.hero{color:#000;background:none}}
+</style>
+<style>
+/* ---- Chapter-specific CSS ---- */
+.preset-row{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
+.preset-btn{font:inherit;font-size:.82rem;cursor:pointer;border:1px solid var(--border-strong);background:var(--surface);color:var(--ink);border-radius:999px;padding:4px 11px}
+.preset-btn:hover{border-color:var(--explore)}
+.preset-btn.on{background:var(--explore);border-color:var(--explore);color:#fff}
+.step-box{background:var(--surface-2);border:1px solid var(--line);border-radius:10px;padding:10px 12px;margin:8px 0;font-size:.92rem;line-height:1.7}
+.badge-status{display:inline-block;padding:2px 10px;border-radius:999px;font-size:.82rem;font-weight:700}
+.badge-ok{background:var(--ok-bg);color:var(--ok)}
+.badge-bad{background:var(--bad-bg);color:var(--bad)}
+.badge-warn{background:var(--warn-bg);color:var(--warn)}
+.inp-sm{width:5.5em}
+</style>
+</head>
+<body data-chapter="s2-ch07-rate-ratio-proportion" style="--ch:#eab308;--ch2:#b45309">
+<a class="skip-link" href="#main-content">Skip to main content</a>
+
+<header class="top">
+  <div class="wrap top-in">
+    <a href="../../index.html">&larr; F2 Math Hub 總目錄</a>
+    <div class="tools">
+      <span class="prog-pill" id="mx-prog">Quick checks: 0/0</span>
+      <button class="btn ghost sm" type="button" data-fs="-1" title="Smaller text" aria-label="Decrease text size">A&minus;</button>
+      <button class="btn ghost sm" type="button" data-fs="1" title="Larger text (projector)" aria-label="Increase text size">A+</button>
+      <button class="btn ghost sm" type="button" id="mx-theme" title="Switch theme (Auto / Light / Dark)" aria-label="Switch color theme">Theme: Auto</button>
+    </div>
+  </div>
+</header>
+
+<div class="hero">
+  <div class="wrap">
+    <p class="kicker">Secondary 2 &middot; Book 2B &middot; Chapter 7</p>
+    <h1>Rate, Ratio and Proportion <span class="zh">率、比及比例</span></h1>
+    <p class="lead">Compare quantities of different kinds using rates, simplify and combine ratios of two or three quantities, solve proportions and scale-drawing problems, and distinguish between direct and inverse proportions.</p>
+    <div class="objectives">
+      <h3>Learning objectives</h3>
+      <ul>
+        <li>Understand rates with units, convert speeds between km/h and m/s, and determine the best buy using unit prices.</li>
+        <li>Write and simplify ratios (integers, decimals, fractions, and matched units) and combine continued ratios <span class="math"><i>a</i> : <i>b</i> : <i>c</i></span>.</li>
+        <li>Apply cross-multiplication in proportions and solve map-scale problems involving both lengths and areas.</li>
+        <li>Identify, tabulate, and graph direct proportions (<span class="math"><i>y</i> = <i>kx</i></span>) and inverse proportions (<span class="math"><i>xy</i> = <i>k</i></span>).</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<nav class="secnav" aria-label="Chapter sections"><div class="wrap" id="secnav-in"></div></nav>
+
+<main class="wrap" id="main-content" tabindex="-1">
+
+  <!-- ==================== SECTION 7.1 ==================== -->
+  <section class="sec" id="s7-1" data-nav="7.1 Rates">
+    <div class="sec-head"><span class="sec-no">7.1</span><h2>Rates</h2></div>
+    <p class="obj">Objective: Compare two quantities of different kinds using rates, convert between units such as km/h and m/s, and compare prices to find the best buy.</p>
+
+    <div class="concept">
+      <h4>Key idea: Rates &amp; Unit Conversion</h4>
+      <p>A <b>rate</b> compares two quantities of <b>different kinds</b> by division. Unlike a ratio, a rate usually carries <b>compound units</b> (for example, km/h, m/s, words/min, or HK&#36;/kg).</p>
+      <p class="eq">Rate = <span class="frac"><span>Quantity 1</span><span>Quantity 2</span></span> &nbsp;&nbsp;&nbsp;&nbsp; 1 km/h = <span class="frac"><span>1000 m</span><span>3600 s</span></span> = <span class="frac"><span>5</span><span>18</span></span> m/s, &nbsp;&nbsp; 1 m/s = 3.6 km/h</p>
+      <p>To compare <b>best buys</b>, calculate the <b>unit price</b> (price per unit mass, volume, or item). The option with the <b>lowest unit price</b> is the best buy.</p>
+    </div>
+
+    <div class="explore">
+      <h4>Exploration 7.1A &nbsp;Speed &amp; Unit Conversion Race Track</h4>
+      <p class="task">Adjust Car A&rsquo;s speed in km/h and Cyclist B&rsquo;s speed in m/s, then scrub the time slider or press Play to see who pulls ahead on the 400 m track.</p>
+      <div class="stage">
+        <svg id="ex71a" viewBox="0 0 600 220" aria-label="400 m race track comparing km/h and m/s"></svg>
+        <div class="side">
+          <div class="controls" id="ex71a-ctl"></div>
+          <div class="readout" id="ex71a-out"></div>
+        </div>
+      </div>
+      <p class="think">Set Car A to 72 km/h and Cyclist B to 20 m/s. Why do they finish in a tie? Explain why dividing km/h by 3.6 gives m/s.</p>
+    </div>
+
+    <div class="explore">
+      <h4>Exploration 7.1B &nbsp;Best-Buy Unit Price Comparator</h4>
+      <p class="task">Adjust the price and volume of Pack A and Pack B to compare their unit prices per 100 mL and spot the better buy.</p>
+      <div class="stage">
+        <svg id="ex71b" viewBox="0 0 600 250" aria-label="Unit price comparison of two juice packs"></svg>
+        <div class="side">
+          <div class="controls" id="ex71b-ctl"></div>
+          <div class="readout" id="ex71b-out"></div>
+        </div>
+      </div>
+      <p class="think">Pack A costs less overall (HK&#36;24 vs HK&#36;36). Why is Pack B still the better buy at the default settings?</p>
+    </div>
+
+    <div class="example">
+      <h4>Worked Example 7.1</h4>
+      <p>(a) Convert 90 km/h into m/s. &nbsp;&nbsp; (b) Brand X sells 350 g of nuts for HK&#36;28, while Brand Y sells 500 g for HK&#36;38. Which brand is the better buy?</p>
+      <details class="hint">
+        <summary>Show step-by-step solution</summary>
+        <p>(a) 90 km/h = <span class="frac"><span>90 &times; 1000 m</span><span>3600 s</span></span> = 25 m/s.</p>
+        <p>(b) Unit price of Brand X = <span class="frac"><span>HK&#36;28</span><span>350 g</span></span> = HK&#36;0.08/g &nbsp;(HK&#36;8.00 per 100 g).<br>
+        Unit price of Brand Y = <span class="frac"><span>HK&#36;38</span><span>500 g</span></span> = HK&#36;0.076/g &nbsp;(HK&#36;7.60 per 100 g).<br>
+        Since HK&#36;0.076/g &lt; HK&#36;0.08/g, <b>Brand Y</b> is the better buy.</p>
+      </details>
+    </div>
+
+    <div class="ggb-card" data-ggb="N9cWPaX6" data-title="Speed, Distance & Time in Motion (RACE CAR)" data-author="Lew WS" data-h="500">
+      <p>Adjust the car&rsquo;s speed and watch how distance and time relate as a constant rate of motion.</p>
+    </div>
+
+    <div class="ggb-card" data-ggb="ywvac3zy" data-title="Comparing Speeds and Prices: IM 6.3.5" data-author="Illustrative Mathematics" data-h="500">
+      <p>Use double number lines and unit rates to compare speeds and prices across different quantities.</p>
+    </div>
+
+    <div data-quiz="q7-1"></div>
+  </section>
+
+  <!-- ==================== SECTION 7.2 ==================== -->
+  <section class="sec" id="s7-2" data-nav="7.2 Ratios">
+    <div class="sec-head"><span class="sec-no">7.2</span><h2>Ratios</h2></div>
+    <p class="obj">Objective: Understand ratios of quantities of the same kind, simplify ratios involving integers, decimals, fractions and units, and solve problems with three-term continued ratios.</p>
+
+    <div class="sub" id="s7-2a">
+      <h3><span class="tag">A</span> Basic Concept of Ratios</h3>
+
+      <div class="concept">
+        <h4>Key idea: Meaning &amp; Properties of Ratios</h4>
+        <p>A <b>ratio</b> compares two quantities of the <b>same kind</b> (measured in the same unit) by division. For two positive quantities <i>a</i> and <i>b</i>, their ratio is written <span class="math"><i>a</i> : <i>b</i></span> (read &ldquo;<i>a</i> to <i>b</i>&rdquo;) and has <b>no units</b>.</p>
+        <p class="eq"><i>a</i> : <i>b</i> = <span class="frac"><span><i>a</i></span><span><i>b</i></span></span> &nbsp;&nbsp;&nbsp;&nbsp; and &nbsp;&nbsp;&nbsp;&nbsp; <i>a</i> : <i>b</i> = <i>ka</i> : <i>kb</i> = <span class="frac"><span><i>a</i></span><span><i>k</i></span></span> : <span class="frac"><span><i>b</i></span><span><i>k</i></span></span> &nbsp;(<i>k</i> &ne; 0)</p>
+      </div>
+
+      <div class="explore">
+        <h4>Exploration 7.2A &nbsp;Interactive Ratio Bar &amp; Equivalence</h4>
+        <p class="task">Change <i>a</i>, <i>b</i> and the multiplier <i>k</i>. Observe how the two bars compare as a ratio, as a fraction, and as parts of the whole.</p>
+        <div class="stage">
+          <svg id="ex72a" viewBox="0 0 600 230" aria-label="Equivalent ratio bar model"></svg>
+          <div class="side">
+            <div class="controls" id="ex72a-ctl"></div>
+            <div class="readout" id="ex72a-out"></div>
+          </div>
+        </div>
+        <p class="think">When <i>k</i> changes from 1 to 3, both bar lengths triple, yet the fraction <span class="math"><i>a</i> / <i>b</i></span> stays identical. Why?</p>
+      </div>
+
+      <div class="example">
+        <h4>Worked Example 7.2A</h4>
+        <p>There are 36 students in S2A, of whom 16 are boys. Find the ratio of (a) the number of boys to the number of girls, and (b) the number of girls to the total number of students.</p>
+        <details class="hint">
+          <summary>Show step-by-step solution</summary>
+          <p>Number of girls = 36 &minus; 16 = 20.<br>
+          (a) Boys : Girls = 16 : 20 = <b>4 : 5</b>.<br>
+          (b) Girls : Total = 20 : 36 = <b>5 : 9</b>.</p>
+        </details>
+      </div>
+
+      <div class="ggb-card" data-ggb="zCJc2LQE" data-title="Concept of Ratios 比的概念" data-author="Alex CHIK" data-h="500">
+        <p>Explore the visual meaning of a ratio comparing two quantities of the same kind.</p>
+      </div>
+
+      <div data-quiz="q7-2a"></div>
+    </div>
+
+    <div class="sub" id="s7-2b">
+      <h3><span class="tag">B</span> Simplification of Ratios</h3>
+
+      <div class="concept">
+        <h4>Key idea: Simplifying to Whole-Number Form</h4>
+        <p>A ratio is in its <b>simplest form</b> when both terms are positive integers whose highest common factor (H.C.F.) is 1.</p>
+        <ol>
+          <li><b>Match units first:</b> Convert both quantities to the same unit and drop the units.</li>
+          <li><b>Clear decimals or fractions:</b> Multiply both terms by a power of 10 (for decimals) or by the L.C.M. of denominators (for fractions).</li>
+          <li><b>Divide by H.C.F.:</b> Divide both integers by their H.C.F.</li>
+        </ol>
+      </div>
+
+      <div class="explore">
+        <h4>Exploration 7.2B &nbsp;Step-by-Step Ratio Simplifier</h4>
+        <p class="task">Pick a ratio type below or adjust the custom values to watch every simplification step and compare the original and simplified bars.</p>
+        <div class="preset-row" id="ex72b-modes"></div>
+        <div class="stage">
+          <svg id="ex72b" viewBox="0 0 600 220" aria-label="Step by step ratio simplification visual"></svg>
+          <div class="side">
+            <div class="controls" id="ex72b-ctl"></div>
+            <div class="readout" id="ex72b-out"></div>
+          </div>
+        </div>
+        <p class="think">Why must we convert 45 cm : 1.5 m to the same unit <i>before</i> dividing by the H.C.F.?</p>
+      </div>
+
+      <div class="example">
+        <h4>Worked Example 7.2B</h4>
+        <p>Simplify each ratio: &nbsp;(a) 1.8 : 2.4 &nbsp;&nbsp; (b) <span class="frac"><span>3</span><span>4</span></span> : <span class="frac"><span>5</span><span>6</span></span> &nbsp;&nbsp; (c) 450 m : 1.2 km</p>
+        <details class="hint">
+          <summary>Show step-by-step solution</summary>
+          <p>(a) Multiply by 10: 18 : 24. Divide by H.C.F. 6 &rarr; <b>3 : 4</b>.</p>
+          <p>(b) L.C.M.(4, 6) = 12. Multiply both by 12: (<span class="frac"><span>3</span><span>4</span></span> &times; 12) : (<span class="frac"><span>5</span><span>6</span></span> &times; 12) = <b>9 : 10</b>.</p>
+          <p>(c) 1.2 km = 1200 m. Ratio = 450 : 1200. Divide by 150 &rarr; <b>3 : 8</b>.</p>
+        </details>
+      </div>
+
+      <div class="ggb-card" data-ggb="xnv46k6j" data-title="Quiz on Simplifying Ratios 比的化簡：測驗" data-author="Alex CHIK" data-h="500">
+        <p>Practise simplifying integer, decimal, fraction and unit-conversion ratios with instant feedback.</p>
+      </div>
+
+      <div data-quiz="q7-2b"></div>
+    </div>
+
+    <div class="sub" id="s7-2c">
+      <h3><span class="tag">C</span> Ratios of Three Quantities</h3>
+
+      <div class="concept">
+        <h4>Key idea: Continued Ratios &amp; Proportional Sharing</h4>
+        <p>To combine <span class="math"><i>a</i> : <i>b</i></span> and <span class="math"><i>b</i> : <i>c</i></span> into a <b>continued ratio</b> <span class="math"><i>a</i> : <i>b</i> : <i>c</i></span>, scale both ratios so that the common term <i>b</i> becomes the <b>L.C.M.</b> of the two values of <i>b</i>.</p>
+        <p><b>The <i>k</i>-method:</b> If <span class="math"><i>a</i> : <i>b</i> : <i>c</i> = <i>p</i> : <i>q</i> : <i>r</i></span>, let <span class="math"><i>a</i> = <i>pk</i>, <i>b</i> = <i>qk</i>, <i>c</i> = <i>rk</i></span> (where <span class="math"><i>k</i> &ne; 0</span>). When sharing a total <i>T</i> in the ratio <span class="math"><i>p</i> : <i>q</i> : <i>r</i></span>:</p>
+        <p class="eq"><i>A</i>&rsquo;s share = <i>T</i> &times; <span class="frac"><span><i>p</i></span><span><i>p</i> + <i>q</i> + <i>r</i></span></span>, &nbsp;&nbsp; <i>B</i>&rsquo;s share = <i>T</i> &times; <span class="frac"><span><i>q</i></span><span><i>p</i> + <i>q</i> + <i>r</i></span></span>, &nbsp;&nbsp; <i>C</i>&rsquo;s share = <i>T</i> &times; <span class="frac"><span><i>r</i></span><span><i>p</i> + <i>q</i> + <i>r</i></span></span></p>
+      </div>
+
+      <div class="explore">
+        <h4>Exploration 7.2C &nbsp;Continued Ratio Combiner &amp; Bar Splitter</h4>
+        <p class="task">Adjust <span class="math"><i>a</i> : <i>b</i></span>, <span class="math"><i>b</i> : <i>c</i></span>, and the total amount <i>T</i>. Watch how the L.C.M. aligns the middle term <i>b</i> and splits the total bar into three shares.</p>
+        <div class="stage">
+          <svg id="ex72c" viewBox="0 0 600 250" aria-label="Continued ratio L.C.M. combiner and proportional sharing bar"></svg>
+          <div class="side">
+            <div class="controls" id="ex72c-ctl"></div>
+            <div class="readout" id="ex72c-out"></div>
+          </div>
+        </div>
+        <p class="think">Why can we not just write <span class="math"><i>a</i> : <i>b</i><sub>1</sub> : <i>c</i></span> without matching the middle term <i>b</i> first? What happens to <i>A</i>&rsquo;s share if <i>c</i> increases while <i>T</i> stays constant?</p>
+      </div>
+
+      <div class="example">
+        <h4>Worked Example 7.2C</h4>
+        <p>(a) Given <span class="math"><i>a</i> : <i>b</i> = 2 : 3</span> and <span class="math"><i>b</i> : <i>c</i> = 4 : 5</span>, find <span class="math"><i>a</i> : <i>b</i> : <i>c</i></span>.<br>
+        (b) HK&#36;700 is shared among Amy, Ben and Chloe in the ratio <span class="math">8 : 12 : 15</span>. Find Ben&rsquo;s share.</p>
+        <details class="hint">
+          <summary>Show step-by-step solution</summary>
+          <p>(a) L.C.M.(3, 4) = 12.<br>
+          <span class="math"><i>a</i> : <i>b</i> = (2 &times; 4) : (3 &times; 4) = 8 : 12</span>.<br>
+          <span class="math"><i>b</i> : <i>c</i> = (4 &times; 3) : (5 &times; 3) = 12 : 15</span>.<br>
+          Hence <span class="math"><i>a</i> : <i>b</i> : <i>c</i> = <b>8 : 12 : 15</b></span>.</p>
+          <p>(b) Let the shares be 8<i>k</i>, 12<i>k</i> and 15<i>k</i>.<br>
+          Total = 8<i>k</i> + 12<i>k</i> + 15<i>k</i> = 35<i>k</i> = 700 &rArr; <i>k</i> = 20.<br>
+          Ben&rsquo;s share = 12 &times; 20 = <b>HK&#36;240</b>.</p>
+        </details>
+      </div>
+
+      <div class="ggb-card" data-ggb="hvc5q282" data-title="Continued Ratio a:b:c Explorer" data-author="Alex CHIK" data-h="500">
+        <p>Experiment with combining two-term ratios into a continued ratio <span class="math"><i>a</i> : <i>b</i> : <i>c</i></span>.</p>
+      </div>
+
+      <div class="ggb-card" data-ggb="XhqRtAFa" data-title="Ratio Problems. Sharing an amount" data-author="GeoGebra" data-h="500">
+        <p>Use bar models to solve proportional sharing problems with two or three parts.</p>
+      </div>
+
+      <div data-quiz="q7-2c"></div>
+    </div>
+  </section>
+
+  <!-- ==================== SECTION 7.3 ==================== -->
+  <section class="sec" id="s7-3" data-nav="7.3 Proportions">
+    <div class="sec-head"><span class="sec-no">7.3</span><h2>Proportions</h2></div>
+    <p class="obj">Objective: Understand proportions and the cross-multiplication property, and apply scale drawings to compute actual distances and areas.</p>
+
+    <div class="sub" id="s7-3a">
+      <h3><span class="tag">A</span> Concept of Proportions</h3>
+
+      <div class="concept">
+        <h4>Key idea: Equality of Two Ratios</h4>
+        <p>A <b>proportion</b> states that two ratios are equal: <span class="math"><i>a</i> : <i>b</i> = <i>c</i> : <i>d</i></span>, or <span class="frac"><span><i>a</i></span><span><i>b</i></span></span> = <span class="frac"><span><i>c</i></span><span><i>d</i></span></span> (<span class="math"><i>b</i>, <i>d</i> &ne; 0</span>).</p>
+        <p class="eq"><i>a</i> : <i>b</i> = <i>c</i> : <i>d</i> &nbsp;&hArr;&nbsp; <i>ad</i> = <i>bc</i> &nbsp;&nbsp;(Cross-multiplication)</p>
+      </div>
+
+      <div class="explore">
+        <h4>Exploration 7.3A &nbsp;Proportion &amp; Cross-Multiplication Balance</h4>
+        <p class="task">Adjust <i>a</i>, <i>b</i>, <i>c</i> and <i>d</i>, or click <b>Snap <i>d</i> to balance</b>. Watch the two rectangles of areas <i>ad</i> and <i>bc</i> on the balance scale.</p>
+        <div class="stage">
+          <svg id="ex73a" viewBox="0 0 600 240" aria-label="Cross multiplication area balance"></svg>
+          <div class="side">
+            <div class="controls" id="ex73a-ctl"></div>
+            <div class="readout" id="ex73a-out"></div>
+          </div>
+        </div>
+        <p class="think">When the scale is balanced, how do the two simplified fractions <span class="math"><i>a</i> / <i>b</i></span> and <span class="math"><i>c</i> / <i>d</i></span> compare? If <i>a</i> doubles while <i>b</i> and <i>c</i> stay fixed, what must happen to <i>d</i>?</p>
+      </div>
+
+      <div class="example">
+        <h4>Worked Example 7.3A</h4>
+        <p>Solve the proportion <span class="math">(<i>x</i> + 1) : 6 = 5 : 3</span>.</p>
+        <details class="hint">
+          <summary>Show step-by-step solution</summary>
+          <p>By cross-multiplication: 3(<i>x</i> + 1) = 6 &times; 5 = 30<br>
+          <i>x</i> + 1 = 10 &rArr; <b><i>x</i> = 9</b>.</p>
+        </details>
+      </div>
+
+      <div class="ggb-card" data-ggb="fhVc2cUT" data-title="Proportions and Cross Multiplication" data-author="Lam Yat Chun" data-h="500">
+        <p>Explore how equal ratios satisfy the cross-multiplication property <span class="math"><i>ad</i> = <i>bc</i></span>.</p>
+      </div>
+
+      <div data-quiz="q7-3a"></div>
+    </div>
+
+    <div class="sub" id="s7-3b">
+      <h3><span class="tag">B</span> Scale Drawings</h3>
+
+      <div class="concept">
+        <h4>Key idea: Linear Scale vs Area Ratio</h4>
+        <p>The <b>scale</b> of a map or floor plan is written as <span class="math">1 : <i>n</i></span>, meaning 1 unit on the drawing represents <i>n</i> identical units in real life:</p>
+        <p class="eq">Scale = <span class="frac"><span>Length on drawing</span><span>Actual length</span></span> = <span class="frac"><span>1</span><span><i>n</i></span></span></p>
+        <p><b>Area scaling rule:</b> If every length is enlarged by a scale factor <i>k</i> (or actual : map length = <i>n</i> : 1), then the <b>area</b> is multiplied by <span class="math"><i>k</i><sup>2</sup></span> (or <span class="math"><i>n</i><sup>2</sup></span>):</p>
+        <p class="eq"><span class="frac"><span>Area on drawing</span><span>Actual area</span></span> = <span class="frac"><span>1</span><span><i>n</i><sup>2</sup></span></span></p>
+      </div>
+
+      <div class="explore">
+        <h4>Exploration 7.3B &nbsp;Interactive Map Scale &amp; Area-Scaling Grid</h4>
+        <p class="task">Resize the drawing rectangle (<i>w</i> cm &times; <i>h</i> cm), change the linear scale factor <i>k</i>, and pick a map scale <span class="math">1 : <i>n</i></span> to compare length ratios and area ratios.</p>
+        <div class="preset-row" id="ex73b-scales"></div>
+        <div class="stage">
+          <svg id="ex73b" viewBox="0 0 600 250" aria-label="Scale factor and area scaling grid"></svg>
+          <div class="side">
+            <div class="controls" id="ex73b-ctl"></div>
+            <div class="readout" id="ex73b-out"></div>
+          </div>
+        </div>
+        <p class="think">Count the unit squares when <i>k</i> = 3. Why does tripling both width and height multiply the area by 9 instead of 3?</p>
+      </div>
+
+      <div class="example">
+        <h4>Worked Example 7.3B</h4>
+        <p>On a map with scale 1 : 25 000:<br>
+        (a) Two stations are 6 cm apart on the map. Find the actual distance in km.<br>
+        (b) A park has an area of 4 cm<sup>2</sup> on the map. Find its actual area in km<sup>2</sup>.</p>
+        <details class="hint">
+          <summary>Show step-by-step solution</summary>
+          <p>(a) Actual distance = 6 &times; 25 000 cm = 150 000 cm = 1500 m = <b>1.5 km</b>.</p>
+          <p>(b) 1 cm on the map represents 25 000 cm = 0.25 km.<br>
+          So 1 cm<sup>2</sup> on the map represents (0.25 km)<sup>2</sup> = 0.0625 km<sup>2</sup>.<br>
+          Actual area = 4 &times; 0.0625 = <b>0.25 km<sup>2</sup></b>.</p>
+        </details>
+      </div>
+
+      <div class="ggb-card" data-ggb="b8autnma" data-title="Map Scale" data-author="Bret Mulvey" data-h="500">
+        <p>Measure map distances and convert them into actual distances using a map scale.</p>
+      </div>
+
+      <div class="ggb-card" data-ggb="ck2tmvQt" data-title="Scale Factor and Area Ratio" data-author="gklwong" data-h="500">
+        <p>Observe how changing the linear scale factor <i>k</i> changes the area by <span class="math"><i>k</i><sup>2</sup></span>.</p>
+      </div>
+
+      <div data-quiz="q7-3b"></div>
+    </div>
+  </section>
+
+  <!-- ==================== SECTION 7.4 ==================== -->
+  <section class="sec" id="s7-4" data-nav="7.4 Direct &amp; Inverse">
+    <div class="sec-head"><span class="sec-no">7.4</span><h2>Direct and Inverse Proportions</h2></div>
+    <p class="obj">Objective: Distinguish between direct and inverse proportions algebraically, numerically in tables, and graphically on the coordinate plane.</p>
+
+    <div class="sub" id="s7-4a">
+      <h3><span class="tag">A</span> Direct Proportion</h3>
+
+      <div class="concept">
+        <h4>Key idea: Constant Ratio (<span class="math"><i>y</i> / <i>x</i> = <i>k</i></span>)</h4>
+        <p>Two quantities <i>x</i> and <i>y</i> are in <b>direct proportion</b> if their ratio is a non-zero constant <i>k</i>:</p>
+        <p class="eq"><i>y</i> = <i>kx</i> &nbsp;&nbsp;&hArr;&nbsp;&nbsp; <span class="frac"><span><i>y</i></span><span><i>x</i></span></span> = <i>k</i> &nbsp;&nbsp;(<i>k</i> &ne; 0)</p>
+        <p>When <i>x</i> is multiplied by a factor <i>c</i>, <i>y</i> is multiplied by the same factor <i>c</i>. For <span class="math"><i>x</i> &ge; 0</span> and <span class="math"><i>k</i> &gt; 0</span>, the graph of <i>y</i> against <i>x</i> is a <b>straight line passing through the origin (0, 0)</b>.</p>
+      </div>
+
+      <div class="explore">
+        <h4>Exploration 7.4A &nbsp;Direct Proportion Graph &amp; Table Plotter</h4>
+        <p class="task">Adjust the constant <i>k</i> with the slider and drag point <i>P</i> along the line <span class="math"><i>y</i> = <i>kx</i></span>. Check the ratio <span class="math"><i>y</i> / <i>x</i></span> in the table.</p>
+        <div class="stage">
+          <svg id="ex74a" viewBox="0 0 600 320" aria-label="Direct proportion graph y = kx"></svg>
+          <div class="side">
+            <div class="controls" id="ex74a-ctl"></div>
+            <div class="readout" id="ex74a-out"></div>
+          </div>
+        </div>
+        <p class="think">Why must the graph of any direct proportion pass through (0, 0)? How does increasing <i>k</i> change the steepness of the line?</p>
+      </div>
+
+      <div class="example">
+        <h4>Worked Example 7.4A</h4>
+        <p><i>y</i> is directly proportional to <i>x</i>. When <i>x</i> = 4, <i>y</i> = 18. &nbsp;(a) Express <i>y</i> in terms of <i>x</i>. &nbsp;(b) Find <i>y</i> when <i>x</i> = 10.</p>
+        <details class="hint">
+          <summary>Show step-by-step solution</summary>
+          <p>(a) Let <i>y</i> = <i>kx</i>. Substitute <i>x</i> = 4, <i>y</i> = 18: 18 = 4<i>k</i> &rArr; <i>k</i> = 4.5. Thus <b><i>y</i> = 4.5<i>x</i></b>.</p>
+          <p>(b) When <i>x</i> = 10, <i>y</i> = 4.5 &times; 10 = <b>45</b>.</p>
+        </details>
+      </div>
+
+      <div class="ggb-card" data-ggb="d6hrGtQj" data-title="Describing Variation Graphs Station 1: The Graph of y = kx" data-author="GeoGebra" data-h="500">
+        <p>Vary <i>k</i> and describe how the straight line through the origin responds.</p>
+      </div>
+
+      <div data-quiz="q7-4a"></div>
+    </div>
+
+    <div class="sub" id="s7-4b">
+      <h3><span class="tag">B</span> Inverse Proportion</h3>
+
+      <div class="concept">
+        <h4>Key idea: Constant Product (<span class="math"><i>xy</i> = <i>k</i></span>)</h4>
+        <p>Two quantities <i>x</i> and <i>y</i> are in <b>inverse proportion</b> if their product is a non-zero constant <i>k</i>:</p>
+        <p class="eq"><i>y</i> = <span class="frac"><span><i>k</i></span><span><i>x</i></span></span> &nbsp;&nbsp;&hArr;&nbsp;&nbsp; <i>xy</i> = <i>k</i> &nbsp;&nbsp;(<i>k</i> &ne; 0)</p>
+        <p>When <i>x</i> is multiplied by a factor <i>c</i>, <i>y</i> is <b>divided</b> by <i>c</i>. For <span class="math"><i>x</i> &gt; 0, <i>k</i> &gt; 0</span>, the graph is a smooth <b>hyperbola curve</b> that approaches both axes without touching them.</p>
+      </div>
+
+      <div class="explore">
+        <h4>Exploration 7.4B &nbsp;Inverse Proportion Hyperbola &amp; Direct Comparison</h4>
+        <p class="task">Change the constant <i>k</i> and drag point <i>P</i> along the curve <span class="math"><i>y</i> = <i>k</i> / <i>x</i></span>. Toggle the direct-proportion line to compare the two shapes side by side.</p>
+        <div class="stage">
+          <svg id="ex74b" viewBox="0 0 600 320" aria-label="Inverse proportion hyperbola y = k/x"></svg>
+          <div class="side">
+            <div class="controls" id="ex74b-ctl"></div>
+            <div class="readout" id="ex74b-out"></div>
+          </div>
+        </div>
+        <p class="think">Look at the shaded rectangle under <i>P</i>(<i>x</i>, <i>y</i>). Why does its area stay equal to <i>k</i> everywhere on the curve, and why can the curve never touch either axis?</p>
+      </div>
+
+      <div class="example">
+        <h4>Worked Example 7.4B</h4>
+        <p>6 workers can paint a school hall in 10 days. Assuming all workers work at the same rate, how many days will 15 workers take to paint the same hall?</p>
+        <details class="hint">
+          <summary>Show step-by-step solution</summary>
+          <p>The number of days <i>d</i> is inversely proportional to the number of workers <i>w</i>.<br>
+          Let <i>w</i> &times; <i>d</i> = <i>k</i>. When <i>w</i> = 6, <i>d</i> = 10 &rArr; <i>k</i> = 6 &times; 10 = 60.<br>
+          When <i>w</i> = 15, 15<i>d</i> = 60 &rArr; <b><i>d</i> = 4 days</b>.</p>
+        </details>
+      </div>
+
+      <div class="ggb-card" data-ggb="jmugghzr" data-title="Inverse Proportion Exploration" data-author="Carmel Schettino" data-h="500">
+        <p>Investigate how <span class="math"><i>xy</i> = <i>k</i></span> shapes the inverse proportion curve as <i>k</i> varies.</p>
+      </div>
+
+      <div class="ggb-card" data-ggb="qpbc6ngr" data-title="Direct and Inverse proportion" data-author="Mr Richards" data-h="500">
+        <p>Compare graphs, equations and tables for both direct and inverse proportion.</p>
+      </div>
+
+      <div data-quiz="q7-4b"></div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <span>&larr; <a href="../s2-ch06-statistical-charts/index.html">Chapter 6: More about Statistical Charts</a></span>
+    <span><a href="../s2-ch08-similarity/index.html">Chapter 8: Similarity</a> &rarr;</span>
+  </div>
+</footer>
+<div id="mx-errors" role="alert" hidden></div>
+
+<script>
+/* =====================================================================
+   F2 MATH INTERACTIVE — SHARED TOOLKIT "MX" v1
+   Keep this <script> block IDENTICAL in every chapter (copy verbatim).
+   RULES: no template literals, no literal dollar sign anywhere.
+   ===================================================================== */
+(function(){
+'use strict';
+var MX = window.MX = {};
+MX.errors = [];
+function showErr(msg){
+  MX.errors.push(msg);
+  var b = document.getElementById('mx-errors');
+  if (b){ b.hidden = false; b.textContent = 'Script error: ' + MX.errors.join(' | '); }
+}
+MX.reportError = showErr;
+window.addEventListener('error', function(e){ showErr(String(e.message || e)); });
+
+/* ---- DOM helpers ---- */
+MX.q = function(s, r){ return (r || document).querySelector(s); };
+MX.qa = function(s, r){ return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
+MX.el = function(tag, attrs, html){
+  var e = document.createElement(tag);
+  if (attrs){ for (var k in attrs){ if (k === 'class') e.className = attrs[k]; else e.setAttribute(k, attrs[k]); } }
+  if (html != null) e.innerHTML = html;
+  return e;
+};
+MX.NS = 'http://www.w3.org/2000/svg';
+MX.svg = function(tag, attrs, parent){
+  var e = document.createElementNS(MX.NS, tag);
+  if (attrs){ for (var k in attrs) e.setAttribute(k, attrs[k]); }
+  if (parent) parent.appendChild(e);
+  return e;
+};
+MX.attr = function(e, attrs){ for (var k in attrs) e.setAttribute(k, attrs[k]); return e; };
+MX.clear = function(e){ while (e.firstChild) e.removeChild(e.firstChild); return e; };
+
+/* ---- number helpers (output HTML strings) ---- */
+MX.clamp = function(x, a, b){ return Math.max(a, Math.min(b, x)); };
+MX.round = function(x, dp){ var p = Math.pow(10, dp || 0); return Math.round(x * p) / p; };
+MX.gcd = function(a, b){ a = Math.abs(a); b = Math.abs(b); while (b){ var t = b; b = a % b; a = t; } return a; };
+MX.lcm = function(a, b){ return Math.abs(a * b) / MX.gcd(a, b); };
+/* MX.num(x, dp): rounds to dp (default 2), drops trailing zeros, uses &minus; */
+MX.num = function(x, dp){
+  if (dp == null) dp = 2;
+  var r = MX.round(x, dp);
+  if (r === 0) return '0';
+  var s = String(Math.abs(r));
+  return (r < 0 ? '&minus;' : '') + s;
+};
+/* MX.fixed(x, dp): fixed decimals, uses &minus; */
+MX.fixed = function(x, dp){
+  var s = Math.abs(x).toFixed(dp);
+  return (x < 0 && Number(s) !== 0 ? '&minus;' : '') + s;
+};
+MX.frac = function(n, d){ return '<span class="frac"><span>' + n + '</span><span>' + d + '</span></span>'; };
+MX.sqrt = function(x){ return '<span class="sqrt">&radic;<span>' + x + '</span></span>'; };
+MX.v = function(name){ return '<i>' + name + '</i>'; };
+/* signed term for building expressions: MX.signed(-3) -> " &minus; 3", MX.signed(3) -> " + 3" */
+MX.signed = function(x, dp){ return (x < 0 ? ' &minus; ' : ' + ') + MX.num(Math.abs(x), dp); };
+
+/* ---- geometry helpers ---- */
+MX.rad = function(d){ return d * Math.PI / 180; };
+MX.deg = function(r){ return r * 180 / Math.PI; };
+MX.dist = function(a, b){ return Math.hypot(a.x - b.x, a.y - b.y); };
+MX.mid = function(a, b){ return { x: (a.x + b.x) / 2, y: (a.y + b.y) / 2 }; };
+/* angle ABC (at vertex B) in degrees, 0..180 */
+MX.angle = function(A, B, C){
+  var v1x = A.x - B.x, v1y = A.y - B.y, v2x = C.x - B.x, v2y = C.y - B.y;
+  var c = (v1x * v2x + v1y * v2y) / (Math.hypot(v1x, v1y) * Math.hypot(v2x, v2y) || 1);
+  return MX.deg(Math.acos(MX.clamp(c, -1, 1)));
+};
+/* SVG path for an angle arc at B between rays BA and BC, radius r */
+MX.arcPath = function(A, B, C, r){
+  var a1 = Math.atan2(A.y - B.y, A.x - B.x), a2 = Math.atan2(C.y - B.y, C.x - B.x);
+  var d = a2 - a1; while (d <= -Math.PI) d += 2 * Math.PI; while (d > Math.PI) d -= 2 * Math.PI;
+  var p1 = { x: B.x + r * Math.cos(a1), y: B.y + r * Math.sin(a1) };
+  var p2 = { x: B.x + r * Math.cos(a1 + d), y: B.y + r * Math.sin(a1 + d) };
+  return 'M' + B.x + ' ' + B.y + ' L' + p1.x + ' ' + p1.y + ' A' + r + ' ' + r + ' 0 0 ' + (d > 0 ? 1 : 0) + ' ' + p2.x + ' ' + p2.y + ' Z';
+};
+/* point on the angle bisector at B, distance r (for placing angle labels) */
+MX.bisectorPoint = function(A, B, C, r){
+  var a1 = Math.atan2(A.y - B.y, A.x - B.x), a2 = Math.atan2(C.y - B.y, C.x - B.x);
+  var d = a2 - a1; while (d <= -Math.PI) d += 2 * Math.PI; while (d > Math.PI) d -= 2 * Math.PI;
+  var m = a1 + d / 2;
+  return { x: B.x + r * Math.cos(m), y: B.y + r * Math.sin(m) };
+};
+
+/* ---- pointer / dragging ---- */
+MX.pointer = function(svg, evt){
+  var pt = svg.createSVGPoint(); pt.x = evt.clientX; pt.y = evt.clientY;
+  var m = svg.getScreenCTM(); if (!m) return { x: 0, y: 0 };
+  var p = pt.matrixTransform(m.inverse());
+  return { x: p.x, y: p.y };
+};
+/* MX.draggable(svg, element, { onMove: function(x,y){}, constrain: function(x,y){ return {x:..,y:..}; }, onEnd: fn }) */
+MX.draggable = function(svg, el, opts){
+  var active = false;
+  el.classList.add('drag'); el.style.touchAction = 'none';
+  el.addEventListener('pointerdown', function(e){ active = true; el.classList.add('dragging'); try { el.setPointerCapture(e.pointerId); } catch (err) {} e.preventDefault(); });
+  el.addEventListener('pointermove', function(e){
+    if (!active) return;
+    var p = MX.pointer(svg, e);
+    if (opts.constrain){ var c = opts.constrain(p.x, p.y); if (c) p = c; }
+    opts.onMove(p.x, p.y);
+  });
+  function end(){ if (active){ active = false; el.classList.remove('dragging'); if (opts.onEnd) opts.onEnd(); } }
+  el.addEventListener('pointerup', end); el.addEventListener('pointercancel', end);
+};
+
+/* ---- sliders ----
+   MX.slider(parentOrSelector, {label, min, max, step, value, format: fn(v)->html, onInput: fn(v)})
+   Calls onInput once immediately (unless silent:true). Returns the <input>. */
+MX.slider = function(parent, o){
+  var p = typeof parent === 'string' ? MX.q(parent) : parent;
+  var wrap = MX.el('label', { 'class': 'slider' });
+  wrap.appendChild(MX.el('span', { 'class': 'sl-lab' }, o.label || ''));
+  var inp = MX.el('input', { type: 'range', min: o.min, max: o.max, step: o.step || 1, value: o.value });
+  var out = MX.el('output', { 'class': 'sl-val' });
+  wrap.appendChild(inp); wrap.appendChild(out); p.appendChild(wrap);
+  function upd(){ var v = parseFloat(inp.value); out.innerHTML = o.format ? o.format(v) : String(v); if (o.onInput) o.onInput(v); }
+  inp.addEventListener('input', upd);
+  inp.refresh = upd;
+  if (!o.silent) upd();
+  return inp;
+};
+
+/* ---- storage & progress ---- */
+var store = (function(){ try { var k = '__mx'; localStorage.setItem(k, k); localStorage.removeItem(k); return localStorage; } catch (e) { return null; } })();
+MX.store = store;
+MX.chapter = document.body.getAttribute('data-chapter') || 'unknown';
+var KEY = 'f2math:' + MX.chapter;
+var prog = { done: {} };
+try { if (store){ var saved = JSON.parse(store.getItem(KEY) || 'null'); if (saved && saved.done) prog.done = saved.done; } } catch (e) {}
+function updateProgress(){
+  var items = MX.qa('.q-item');
+  var n = 0;
+  items.forEach(function(it){ if (prog.done[it.getAttribute('data-qid')]){ n++; it.classList.add('done'); } });
+  var pill = document.getElementById('mx-prog');
+  if (pill) pill.textContent = 'Quick checks: ' + n + '/' + items.length;
+  if (store){ try { store.setItem(KEY, JSON.stringify({ done: prog.done, count: n, total: items.length, updated: Date.now() })); } catch (e) {} }
+}
+MX.markDone = function(qid){ prog.done[qid] = 1; updateProgress(); };
+
+/* ---- quick-check quiz ----
+   MX.quiz('q1-2a', [ item, ... ])  renders into <div data-quiz="q1-2a"></div>
+   item (multiple choice): { level:1|2, question_html, options:[html,...], answer: index, solution_html }
+   item (numeric):         { level, question_html, answer: number | [numbers], tol: 0.01, unit_html, solution_html }
+   item (short text):      { level, question_html, accept: ['3:4', ...], solution_html }   (compared ignoring spaces/case)
+   Numeric answers accept decimals, negatives and fractions such as 3/4 or -5/2. */
+function parseNum(s){
+  s = String(s).replace(/\s+/g, '').replace(/\u2212/g, '-');
+  if (s === '') return NaN;
+  if (s.indexOf('/') > 0){ var p = s.split('/'); if (p.length === 2) return parseFloat(p[0]) / parseFloat(p[1]); return NaN; }
+  return Number(s);
+}
+MX.parseNum = parseNum;
+function norm(s){ return String(s).toLowerCase().replace(/\s+/g, '').replace(/\u2212/g, '-'); }
+MX.quiz = function(id, items){
+  var box = MX.q('[data-quiz="' + id + '"]');
+  if (!box){ showErr('Quiz container missing: ' + id); return; }
+  box.classList.add('quiz');
+  box.appendChild(MX.el('div', { 'class': 'quiz-head' }, '&#10003; Quick Check'));
+  items.forEach(function(it, i){
+    var qid = id + '-' + (i + 1);
+    var card = MX.el('div', { 'class': 'q-item', 'data-qid': qid });
+    var lv = it.level ? '<span class="lv lv' + it.level + '">Level ' + it.level + '</span>' : '';
+    card.innerHTML = '<div class="q-top"><span class="q-no">Q' + (i + 1) + '</span>' + lv + '</div><div class="q-text">' + it.question_html + '</div>';
+    var fb = MX.el('div', { 'class': 'q-fb', 'aria-live': 'polite' }); fb.hidden = true;
+    var sol = MX.el('div', { 'class': 'q-sol' }, '<b>Solution</b><div>' + (it.solution_html || '') + '</div>'); sol.hidden = true;
+    var showBtn = MX.el('button', { 'class': 'btn ghost sm q-show', type: 'button' }, 'Show solution'); showBtn.hidden = true;
+    showBtn.addEventListener('click', function(){ sol.hidden = false; showBtn.hidden = true; });
+    function win(){ card.classList.add('answered'); fb.hidden = false; fb.className = 'q-fb ok'; fb.innerHTML = '&#10004; Correct!'; sol.hidden = false; showBtn.hidden = true; MX.markDone(qid); }
+    function lose(msg){ fb.hidden = false; fb.className = 'q-fb bad'; fb.innerHTML = msg || '&#10008; Not quite &mdash; try again.'; if (sol.hidden) showBtn.hidden = false; }
+    if (it.options){
+      var opts = MX.el('div', { 'class': 'q-opts' });
+      it.options.forEach(function(o, j){
+        var b = MX.el('button', { 'class': 'q-opt', type: 'button' }, '<span class="q-letter">' + String.fromCharCode(65 + j) + '</span><span>' + o + '</span>');
+        b.addEventListener('click', function(){
+          if (card.classList.contains('answered')) return;
+          if (j === it.answer){ b.classList.add('right'); MX.qa('.q-opt', opts).forEach(function(x){ x.disabled = true; }); win(); }
+          else { b.classList.add('wrong'); b.disabled = true; lose(); }
+        });
+        opts.appendChild(b);
+      });
+      card.appendChild(opts);
+    } else {
+      var row = MX.el('div', { 'class': 'q-input' });
+      var inp = MX.el('input', { type: 'text', inputmode: it.accept ? 'text' : 'decimal', placeholder: 'Your answer', 'aria-label': 'Answer' });
+      var chk = MX.el('button', { 'class': 'btn sm', type: 'button' }, 'Check');
+      row.appendChild(inp);
+      if (it.unit_html) row.appendChild(MX.el('span', null, it.unit_html));
+      row.appendChild(chk);
+      card.appendChild(row);
+      var check = function(){
+        if (card.classList.contains('answered')) return;
+        var ok = false;
+        if (it.accept){ var u = norm(inp.value); ok = it.accept.some(function(a){ return norm(a) === u; }); }
+        else {
+          var v = parseNum(inp.value);
+          if (isNaN(v)){ lose('Please enter a number (decimals or fractions like 3/4).'); return; }
+          var tol = it.tol != null ? it.tol : 1e-6;
+          var ans = [].concat(it.answer);
+          ok = ans.some(function(a){ return Math.abs(v - a) <= tol; });
+        }
+        if (ok){ inp.disabled = true; chk.disabled = true; win(); } else lose();
+      };
+      chk.addEventListener('click', check);
+      inp.addEventListener('keydown', function(e){ if (e.key === 'Enter' && !e.isComposing && e.keyCode !== 229){ e.preventDefault(); check(); } });
+    }
+    card.appendChild(fb); card.appendChild(showBtn); card.appendChild(sol);
+    box.appendChild(card);
+  });
+};
+
+/* ---- GeoGebra sample cards (lazy-loaded; page works fully offline without them) ----
+   <div class="ggb-card" data-ggb="MATERIAL_ID" data-title="..." data-author="..." data-h="520"><p>Task...</p></div> */
+MX.ggbInit = function(){
+  MX.qa('.ggb-card[data-ggb]').forEach(function(c){
+    if (c.getAttribute('data-ready')) return;
+    c.setAttribute('data-ready', '1');
+    var id = c.getAttribute('data-ggb');
+    var title = c.getAttribute('data-title') || 'GeoGebra applet';
+    var author = c.getAttribute('data-author');
+    var h = parseInt(c.getAttribute('data-h') || '520', 10);
+    var url = 'https://www.geogebra.org/m/' + id;
+    var task = c.innerHTML;
+    c.innerHTML = '<div class="ggb-head"><span class="ggb-badge">GeoGebra</span><b></b>' + (author ? '<span class="ggb-by"></span>' : '') + '</div>' +
+      '<div class="ggb-task">' + task + '</div>' +
+      '<div class="ggb-actions"><button class="btn ggb-load" type="button">&#9654; Load applet here</button>' +
+      '<a class="btn ghost" target="_blank" rel="noopener">Open on geogebra.org &#8599;</a><span class="ggb-note">Requires internet</span></div>' +
+      '<div class="ggb-frame" hidden></div>';
+    c.querySelector('.ggb-head b').textContent = title;
+    if (author) c.querySelector('.ggb-by').textContent = 'by ' + author;
+    c.querySelector('a.btn').setAttribute('href', url);
+    c.querySelector('.ggb-load').addEventListener('click', function(){
+      var f = c.querySelector('.ggb-frame');
+      f.hidden = false;
+      var w = Math.max(300, Math.min(1000, Math.round(c.clientWidth - 34)));
+      var src = 'https://www.geogebra.org/material/iframe/id/' + id + '/width/' + w + '/height/' + h +
+        '/border/888888/sfsb/true/smb/false/stb/false/stbh/false/ai/false/asb/false/sri/false/rc/false/ld/false/sdz/false/ctl/false';
+      MX.clear(f);
+      var fr = MX.el('iframe', { src: src, width: w, height: h, allowfullscreen: '', title: title, loading: 'lazy' });
+      f.appendChild(fr);
+      this.innerHTML = '&#8635; Reload applet';
+    });
+  });
+};
+
+/* ---- section nav with scroll-spy (native CSS scroll-target-group + IO fallback) ---- */
+MX.navInit = function(){
+  var nav = document.getElementById('secnav-in'); if (!nav) return;
+  var secs = MX.qa('main section.sec[id]');
+  var links = {};
+  secs.forEach(function(s){ var a = MX.el('a', { href: '#' + s.id }); a.textContent = s.getAttribute('data-nav') || s.id; nav.appendChild(a); links[s.id] = a; });
+  if (window.CSS && CSS.supports && CSS.supports('scroll-target-group: auto')) return;
+  if (!('IntersectionObserver' in window)) return;
+  var io = new IntersectionObserver(function(ents){
+    ents.forEach(function(en){
+      if (en.isIntersecting){
+        MX.qa('a', nav).forEach(function(a){ a.classList.remove('on'); });
+        var a = links[en.target.id]; if (a){ a.classList.add('on'); if (a.scrollIntoView && nav.scrollWidth > nav.clientWidth) nav.scrollLeft = a.offsetLeft - 40; }
+      }
+    });
+  }, { rootMargin: '-30% 0px -60% 0px' });
+  secs.forEach(function(s){ io.observe(s); });
+};
+
+/* ---- font size (projector mode, respects OS root font scale via %) ---- */
+function fontInit(){
+  var pct = 100;
+  try { if (store && store.getItem('f2math:fsPct')) pct = parseFloat(store.getItem('f2math:fsPct')) || 100; } catch (e) {}
+  function apply(){ document.documentElement.style.fontSize = pct + '%'; }
+  apply();
+  MX.qa('[data-fs]').forEach(function(b){
+    b.addEventListener('click', function(){
+      pct = MX.clamp(pct + 12.5 * parseInt(b.getAttribute('data-fs'), 10), 75, 175); apply();
+      try { if (store) store.setItem('f2math:fsPct', String(pct)); } catch (e) {}
+    });
+  });
+}
+
+/* ---- theme toggle (syncs meta[name="color-scheme"] and localStorage) ---- */
+function themeInit(){
+  var btn = document.getElementById('mx-theme');
+  var meta = MX.q('meta[name="color-scheme"]');
+  if (!btn || !meta) return;
+  var modes = ['light dark', 'light', 'dark'];
+  var labels = { 'light dark': 'Theme: Auto', 'light': 'Theme: Light', 'dark': 'Theme: Dark' };
+  var cur = meta.getAttribute('content') || 'light dark';
+  if (modes.indexOf(cur) < 0) cur = 'light dark';
+  function apply(){
+    meta.setAttribute('content', cur);
+    btn.textContent = labels[cur];
+  }
+  apply();
+  btn.addEventListener('click', function(){
+    cur = modes[(modes.indexOf(cur) + 1) % modes.length];
+    apply();
+    try { if (store){ if (cur === 'light dark') store.removeItem('f2math:theme'); else store.setItem('f2math:theme', cur); } } catch (e) {}
+  });
+}
+
+MX.navInit();
+fontInit();
+themeInit();
+document.addEventListener('DOMContentLoaded', function(){
+  MX.ggbInit();
+  updateProgress();
+  document.body.setAttribute('data-mx-ready', '1');
+});
+})();
+</script>
+
+<script>
+/* =====================================================================
+   CHAPTER SCRIPT — activities and quizzes for this chapter.
+   Wrap each activity in its own function so one failure does not break the rest.
+   ===================================================================== */
+(function(){
+'use strict';
+
+/* ---------- Exploration 7.1A: Speed & Unit Conversion Race Track ---------- */
+function ex71a(){
+  var svg = document.getElementById('ex71a');
+  var ctl = document.getElementById('ex71a-ctl');
+  var out = document.getElementById('ex71a-out');
+  var state = { vA: 72, vB: 15, t: 5, playing: false, raf: 0, last: 0 };
+
+  var bg = MX.svg('rect', { x: 0, y: 0, width: 600, height: 220, fill: '#f8fafc' }, svg);
+  bg.setAttribute('rx', '6');
+  MX.svg('rect', { x: 60, y: 36, width: 480, height: 64, rx: 6, fill: '#eff6ff', stroke: '#bfdbfe' }, svg);
+  MX.svg('rect', { x: 60, y: 118, width: 480, height: 64, rx: 6, fill: '#fef2f2', stroke: '#fecaca' }, svg);
+
+  for (var m = 0; m <= 400; m += 100){
+    var gx = 60 + m * 1.2;
+    MX.svg('line', { x1: gx, y1: 30, x2: gx, y2: 190, stroke: m === 400 ? '#1e293b' : '#cbd5e1', 'stroke-width': m === 400 ? 2 : 1, 'stroke-dasharray': m === 400 ? '' : '4,4' }, svg);
+    var tl = MX.svg('text', { x: gx, y: 208, 'text-anchor': 'middle', 'font-size': 12, fill: '#475569' }, svg);
+    tl.textContent = m + ' m';
+  }
+  var lblA = MX.svg('text', { x: 12, y: 72, 'font-size': 13, 'font-weight': 700, fill: '#2563eb' }, svg); lblA.textContent = 'Car A';
+  var lblB = MX.svg('text', { x: 12, y: 154, 'font-size': 13, 'font-weight': 700, fill: '#dc2626' }, svg); lblB.textContent = 'Bike B';
+
+  var trailA = MX.svg('rect', { x: 60, y: 63, height: 10, rx: 5, fill: '#93c5fd' }, svg);
+  var trailB = MX.svg('rect', { x: 60, y: 145, height: 10, rx: 5, fill: '#fca5a5' }, svg);
+  var carA = MX.svg('rect', { y: 54, width: 28, height: 28, rx: 6, fill: '#2563eb', stroke: '#fff', 'stroke-width': 2 }, svg);
+  var carB = MX.svg('circle', { cy: 150, r: 14, fill: '#dc2626', stroke: '#fff', 'stroke-width': 2 }, svg);
+  var tagA = MX.svg('text', { y: 48, 'font-size': 12, 'font-weight': 600, fill: '#1e40af' }, svg);
+  var tagB = MX.svg('text', { y: 132, 'font-size': 12, 'font-weight': 600, fill: '#991b1b' }, svg);
+
+  function draw(){
+    var mpsA = state.vA / 3.6;
+    var kmhB = state.vB * 3.6;
+    var dA = Math.min(400, mpsA * state.t);
+    var dB = Math.min(400, state.vB * state.t);
+    var xA = 60 + dA * 1.2;
+    var xB = 60 + dB * 1.2;
+
+    MX.attr(trailA, { width: Math.max(0, dA * 1.2) });
+    MX.attr(trailB, { width: Math.max(0, dB * 1.2) });
+    MX.attr(carA, { x: xA - 14 });
+    MX.attr(carB, { cx: xB });
+    MX.attr(tagA, { x: Math.min(490, xA - 12) });
+    tagA.textContent = MX.round(dA, 1) + ' m';
+    MX.attr(tagB, { x: Math.min(490, xB - 12) });
+    tagB.textContent = MX.round(dB, 1) + ' m';
+
+    var diff = mpsA - state.vB;
+    var verdict = Math.abs(diff) < 1e-6
+      ? '<span class="badge-status badge-warn">Tie! Same speed (' + MX.num(mpsA, 2) + ' m/s)</span>'
+      : (diff > 0
+        ? '<span class="badge-status badge-ok">Car A is faster by ' + MX.num(diff, 2) + ' m/s</span>'
+        : '<span class="badge-status badge-ok">Bike B is faster by ' + MX.num(-diff, 2) + ' m/s</span>');
+
+    out.innerHTML =
+      '<table>' +
+      '<tr><th>Vehicle</th><th>km/h</th><th>m/s</th><th>Distance at ' + MX.num(state.t, 1) + ' s</th></tr>' +
+      '<tr><td class="hl1">Car A</td><td>' + MX.num(state.vA, 0) + '</td><td>' + MX.num(mpsA, 2) + '</td><td>' + MX.num(dA, 1) + ' m</td></tr>' +
+      '<tr><td class="hl2">Bike B</td><td>' + MX.num(kmhB, 1) + '</td><td>' + MX.num(state.vB, 0) + '</td><td>' + MX.num(dB, 1) + ' m</td></tr>' +
+      '</table>' +
+      '<div style="margin-top:6px">' + verdict + '</div>';
+  }
+
+  MX.slider(ctl, { label: 'Car A (km/h)', min: 18, max: 144, step: 1, value: state.vA, onInput: function(v){ state.vA = v; draw(); } });
+  MX.slider(ctl, { label: 'Bike B (m/s)', min: 5, max: 40, step: 1, value: state.vB, onInput: function(v){ state.vB = v; draw(); } });
+  var tSlider = MX.slider(ctl, { label: 'Time <i>t</i> (s)', min: 0, max: 10, step: 0.2, value: state.t, format: function(v){ return MX.fixed(v, 1) + ' s'; }, onInput: function(v){ state.t = v; draw(); } });
+
+  var playBtn = MX.el('button', { 'class': 'btn sm', type: 'button' }, '&#9654; Play');
+  var rstBtn = MX.el('button', { 'class': 'btn ghost sm', type: 'button' }, 'Reset');
+  function stop(){ state.playing = false; if (state.raf) cancelAnimationFrame(state.raf); playBtn.innerHTML = '&#9654; Play'; }
+  function step(ts){
+    if (!state.playing) return;
+    if (!state.last) state.last = ts;
+    var dt = (ts - state.last) / 1000;
+    state.last = ts;
+    state.t = Math.min(10, state.t + dt);
+    tSlider.value = String(MX.round(state.t, 1));
+    tSlider.refresh();
+    if (state.t >= 10){ stop(); return; }
+    state.raf = requestAnimationFrame(step);
+  }
+  playBtn.addEventListener('click', function(){
+    if (state.playing){ stop(); return; }
+    if (state.t >= 10) state.t = 0;
+    state.playing = true; state.last = 0; playBtn.textContent = 'Pause';
+    state.raf = requestAnimationFrame(step);
+  });
+  rstBtn.addEventListener('click', function(){ stop(); state.t = 0; tSlider.value = '0'; tSlider.refresh(); });
+  ctl.appendChild(playBtn); ctl.appendChild(rstBtn);
+  draw();
+}
+
+/* ---------- Exploration 7.1B: Best-Buy Unit Price Comparator ---------- */
+function ex71b(){
+  var svg = document.getElementById('ex71b');
+  var ctl = document.getElementById('ex71b-ctl');
+  var out = document.getElementById('ex71b-out');
+  var s = { pA: 24, vA: 500, pB: 36, vB: 800 };
+
+  var title1 = MX.svg('text', { x: 145, y: 24, 'text-anchor': 'middle', 'font-size': 13, 'font-weight': 700, fill: '#1e293b' }, svg);
+  title1.textContent = 'Pack Size & Price';
+  var title2 = MX.svg('text', { x: 435, y: 24, 'text-anchor': 'middle', 'font-size': 13, 'font-weight': 700, fill: '#1e293b' }, svg);
+  title2.textContent = 'Unit Price (HK' + String.fromCharCode(36) + ' per 100 mL)';
+  MX.svg('line', { x1: 275, y1: 18, x2: 275, y2: 235, stroke: '#cbd5e1', 'stroke-dasharray': '4,4' }, svg);
+
+  var boxA = MX.svg('rect', { x: 65, width: 64, rx: 8, fill: '#dbeafe', stroke: '#2563eb', 'stroke-width': 2 }, svg);
+  var boxB = MX.svg('rect', { x: 165, width: 64, rx: 8, fill: '#fee2e2', stroke: '#dc2626', 'stroke-width': 2 }, svg);
+  var txtA = MX.svg('text', { x: 97, y: 222, 'text-anchor': 'middle', 'font-size': 12, 'font-weight': 700, fill: '#1e40af' }, svg);
+  var txtB = MX.svg('text', { x: 197, y: 222, 'text-anchor': 'middle', 'font-size': 12, 'font-weight': 700, fill: '#991b1b' }, svg);
+  var pTxtA = MX.svg('text', { x: 97, 'text-anchor': 'middle', 'font-size': 12, 'font-weight': 700, fill: '#1e293b' }, svg);
+  var pTxtB = MX.svg('text', { x: 197, 'text-anchor': 'middle', 'font-size': 12, 'font-weight': 700, fill: '#1e293b' }, svg);
+
+  var barA = MX.svg('rect', { x: 300, y: 68, height: 34, rx: 6, fill: '#2563eb' }, svg);
+  var barB = MX.svg('rect', { x: 300, y: 138, height: 34, rx: 6, fill: '#dc2626' }, svg);
+  var labBarA = MX.svg('text', { x: 300, y: 60, 'font-size': 13, 'font-weight': 700, fill: '#1e40af' }, svg);
+  var labBarB = MX.svg('text', { x: 300, y: 130, 'font-size': 13, 'font-weight': 700, fill: '#991b1b' }, svg);
+  var valBarA = MX.svg('text', { y: 90, 'font-size': 13, 'font-weight': 700, fill: '#1e293b' }, svg);
+  var valBarB = MX.svg('text', { y: 160, 'font-size': 13, 'font-weight': 700, fill: '#1e293b' }, svg);
+  var bestBanner = MX.svg('text', { x: 435, y: 215, 'text-anchor': 'middle', 'font-size': 14, 'font-weight': 700 }, svg);
+
+  function draw(){
+    var hA = 45 + (s.vA / 1200) * 120;
+    var hB = 45 + (s.vB / 1200) * 120;
+    MX.attr(boxA, { y: 202 - hA, height: hA });
+    MX.attr(boxB, { y: 202 - hB, height: hB });
+    txtA.textContent = 'A: ' + s.vA + ' mL';
+    txtB.textContent = 'B: ' + s.vB + ' mL';
+    MX.attr(pTxtA, { y: 196 - hA }); pTxtA.textContent = 'HK' + String.fromCharCode(36) + s.pA;
+    MX.attr(pTxtB, { y: 196 - hB }); pTxtB.textContent = 'HK' + String.fromCharCode(36) + s.pB;
+
+    var uA = (s.pA / s.vA) * 100;
+    var uB = (s.pB / s.vB) * 100;
+    var maxU = Math.max(uA, uB, 1);
+    var wA = Math.max(12, (uA / maxU) * 195);
+    var wB = Math.max(12, (uB / maxU) * 195);
+
+    var aBetter = uA < uB - 1e-6;
+    var bBetter = uB < uA - 1e-6;
+    MX.attr(barA, { width: wA, fill: aBetter ? '#16a34a' : '#2563eb' });
+    MX.attr(barB, { width: wB, fill: bBetter ? '#16a34a' : '#dc2626' });
+    labBarA.textContent = 'Pack A' + (aBetter ? ' (Best Buy)' : '');
+    labBarB.textContent = 'Pack B' + (bBetter ? ' (Best Buy)' : '');
+    MX.attr(valBarA, { x: 308 + wA }); valBarA.textContent = 'HK' + String.fromCharCode(36) + MX.fixed(uA, 2);
+    MX.attr(valBarB, { x: 308 + wB }); valBarB.textContent = 'HK' + String.fromCharCode(36) + MX.fixed(uB, 2);
+
+    if (aBetter){
+      MX.attr(bestBanner, { fill: '#15803d' }); bestBanner.textContent = 'Pack A is cheaper per 100 mL!';
+    } else if (bBetter){
+      MX.attr(bestBanner, { fill: '#15803d' }); bestBanner.textContent = 'Pack B is cheaper per 100 mL!';
+    } else {
+      MX.attr(bestBanner, { fill: '#b45309' }); bestBanner.textContent = 'Same unit price!';
+    }
+
+    out.innerHTML =
+      '<table>' +
+      '<tr><th>Pack</th><th>Price</th><th>Volume</th><th>Per 100 mL</th></tr>' +
+      '<tr><td class="hl1">A</td><td>HK&#36;' + s.pA + '</td><td>' + s.vA + ' mL</td><td>HK&#36;' + MX.fixed(uA, 2) + '</td></tr>' +
+      '<tr><td class="hl2">B</td><td>HK&#36;' + s.pB + '</td><td>' + s.vB + ' mL</td><td>HK&#36;' + MX.fixed(uB, 2) + '</td></tr>' +
+      '</table>';
+  }
+
+  MX.slider(ctl, { label: 'Pack A Price', min: 10, max: 80, step: 2, value: s.pA, format: function(v){ return 'HK&#36;' + v; }, onInput: function(v){ s.pA = v; draw(); } });
+  MX.slider(ctl, { label: 'Pack A Vol', min: 200, max: 1200, step: 50, value: s.vA, format: function(v){ return v + ' mL'; }, onInput: function(v){ s.vA = v; draw(); } });
+  MX.slider(ctl, { label: 'Pack B Price', min: 10, max: 80, step: 2, value: s.pB, format: function(v){ return 'HK&#36;' + v; }, onInput: function(v){ s.pB = v; draw(); } });
+  MX.slider(ctl, { label: 'Pack B Vol', min: 200, max: 1200, step: 50, value: s.vB, format: function(v){ return v + ' mL'; }, onInput: function(v){ s.vB = v; draw(); } });
+  draw();
+}
+
+/* ---------- Exploration 7.2A: Interactive Ratio Bar & Equivalence ---------- */
+function ex72a(){
+  var svg = document.getElementById('ex72a');
+  var ctl = document.getElementById('ex72a-ctl');
+  var out = document.getElementById('ex72a-out');
+  var s = { a: 3, b: 5, k: 2 };
+
+  function draw(){
+    MX.clear(svg);
+    var g = MX.gcd(s.a, s.b);
+    var sa = s.a / g, sb = s.b / g;
+    var ka = s.a * s.k, kb = s.b * s.k;
+
+    function drawBar(y, n1, n2, title){
+      var t = MX.svg('text', { x: 24, y: y - 8, 'font-size': 13, 'font-weight': 700, fill: '#1e293b' }, svg);
+      t.textContent = title;
+      var total = n1 + n2;
+      var maxW = 540;
+      var unitW = Math.min(34, maxW / total);
+      for (var i = 0; i < total; i++){
+        MX.svg('rect', {
+          x: 24 + i * unitW, y: y, width: Math.max(2, unitW - 2), height: 32, rx: 3,
+          fill: i < n1 ? '#2563eb' : '#dc2626', 'fill-opacity': 0.85
+        }, svg);
+      }
+      var lbl = MX.svg('text', { x: 24, y: y + 50, 'font-size': 12, fill: '#475569' }, svg);
+      lbl.textContent = n1 + ' blue : ' + n2 + ' red  (total ' + total + ' parts)';
+    }
+
+    drawBar(38, s.a, s.b, 'Original ratio  a : b = ' + s.a + ' : ' + s.b);
+    drawBar(132, ka, kb, 'Scaled by k = ' + s.k + '   ->   ' + ka + ' : ' + kb);
+
+    var fracVal = s.a / s.b;
+    out.innerHTML =
+      '<div><b>Simplest ratio:</b> <span class="math">' + sa + ' : ' + sb + '</span></div>' +
+      '<div><b>Equivalent:</b> <span class="math">' + s.a + ' : ' + s.b + ' = ' + ka + ' : ' + kb + '</span></div>' +
+      '<div><b>Value as fraction:</b> ' + MX.frac(sa, sb) + ' &approx; ' + MX.num(fracVal, 3) + '</div>' +
+      '<div><b>Part of whole:</b> <span class="hl1"><i>a</i> = ' + MX.frac(sa, sa + sb) + '</span>, <span class="hl2"><i>b</i> = ' + MX.frac(sb, sa + sb) + '</span></div>';
+  }
+
+  MX.slider(ctl, { label: '<i>a</i>', min: 1, max: 10, step: 1, value: s.a, onInput: function(v){ s.a = v; draw(); } });
+  MX.slider(ctl, { label: '<i>b</i>', min: 1, max: 10, step: 1, value: s.b, onInput: function(v){ s.b = v; draw(); } });
+  MX.slider(ctl, { label: 'Multiplier <i>k</i>', min: 1, max: 4, step: 1, value: s.k, onInput: function(v){ s.k = v; draw(); } });
+  draw();
+}
+
+/* ---------- Exploration 7.2B: Step-by-Step Ratio Simplifier ---------- */
+function ex72b(){
+  var svg = document.getElementById('ex72b');
+  var modesEl = document.getElementById('ex72b-modes');
+  var ctl = document.getElementById('ex72b-ctl');
+  var out = document.getElementById('ex72b-out');
+
+  var mode = 'int';
+  var vals = {
+    intA: 24, intB: 36,
+    decA: 1.2, decB: 0.8,
+    n1: 2, d1: 3, n2: 4, d2: 5,
+    uPair: 0, uA: 45, uB: 1.5
+  };
+  var unitPairs = [
+    { label: 'cm : m', u1: 'cm', u2: 'm', factor: 100, step1: 5, min1: 10, max1: 150, step2: 0.5, min2: 0.5, max2: 3, def1: 45, def2: 1.5 },
+    { label: 'min : h', u1: 'min', u2: 'h', factor: 60, step1: 5, min1: 10, max1: 90, step2: 0.5, min2: 0.5, max2: 3, def1: 25, def2: 1.5 },
+    { label: 'g : kg', u1: 'g', u2: 'kg', factor: 1000, step1: 100, min1: 200, max1: 1600, step2: 0.4, min2: 0.4, max2: 3.2, def1: 600, def2: 2.4 }
+  ];
+
+  var modeList = [
+    { id: 'int', label: 'Integers' },
+    { id: 'dec', label: 'Decimals' },
+    { id: 'frac', label: 'Fractions' },
+    { id: 'unit', label: 'Different Units' }
+  ];
+  var btns = {};
+  modeList.forEach(function(m){
+    var b = MX.el('button', { 'class': 'preset-btn' + (m.id === mode ? ' on' : ''), type: 'button' }, m.label);
+    b.addEventListener('click', function(){
+      mode = m.id;
+      modeList.forEach(function(x){ btns[x.id].className = 'preset-btn' + (x.id === mode ? ' on' : ''); });
+      buildControls();
+      draw();
+    });
+    btns[m.id] = b;
+    modesEl.appendChild(b);
+  });
+
+  function buildControls(){
+    MX.clear(ctl);
+    if (mode === 'int'){
+      MX.slider(ctl, { label: 'First term', min: 4, max: 48, step: 2, value: vals.intA, onInput: function(v){ vals.intA = v; draw(); } });
+      MX.slider(ctl, { label: 'Second term', min: 4, max: 48, step: 2, value: vals.intB, onInput: function(v){ vals.intB = v; draw(); } });
+    } else if (mode === 'dec'){
+      MX.slider(ctl, { label: 'First term', min: 0.2, max: 3.6, step: 0.2, value: vals.decA, format: function(v){ return MX.fixed(v, 1); }, onInput: function(v){ vals.decA = v; draw(); } });
+      MX.slider(ctl, { label: 'Second term', min: 0.2, max: 3.6, step: 0.2, value: vals.decB, format: function(v){ return MX.fixed(v, 1); }, onInput: function(v){ vals.decB = v; draw(); } });
+    } else if (mode === 'frac'){
+      MX.slider(ctl, { label: '<i>n</i><sub>1</sub>', min: 1, max: 5, step: 1, value: vals.n1, onInput: function(v){ vals.n1 = v; draw(); } });
+      MX.slider(ctl, { label: '<i>d</i><sub>1</sub>', min: 2, max: 6, step: 1, value: vals.d1, onInput: function(v){ vals.d1 = v; draw(); } });
+      MX.slider(ctl, { label: '<i>n</i><sub>2</sub>', min: 1, max: 5, step: 1, value: vals.n2, onInput: function(v){ vals.n2 = v; draw(); } });
+      MX.slider(ctl, { label: '<i>d</i><sub>2</sub>', min: 2, max: 6, step: 1, value: vals.d2, onInput: function(v){ vals.d2 = v; draw(); } });
+    } else {
+      var sel = MX.el('select', { 'aria-label': 'Unit pair' });
+      unitPairs.forEach(function(up, idx){
+        var opt = MX.el('option', { value: idx }, up.label);
+        if (idx === vals.uPair) opt.selected = true;
+        sel.appendChild(opt);
+      });
+      sel.addEventListener('change', function(){
+        vals.uPair = parseInt(sel.value, 10);
+        var up = unitPairs[vals.uPair];
+        vals.uA = up.def1; vals.uB = up.def2;
+        buildControls();
+        draw();
+      });
+      ctl.appendChild(sel);
+      var up = unitPairs[vals.uPair];
+      MX.slider(ctl, { label: up.u1, min: up.min1, max: up.max1, step: up.step1, value: vals.uA, format: function(v){ return MX.num(v, 0) + ' ' + up.u1; }, onInput: function(v){ vals.uA = v; draw(); } });
+      MX.slider(ctl, { label: up.u2, min: up.min2, max: up.max2, step: up.step2, value: vals.uB, format: function(v){ return MX.num(v, 1) + ' ' + up.u2; }, onInput: function(v){ vals.uB = v; draw(); } });
+    }
+  }
+
+  function draw(){
+    MX.clear(svg);
+    var p = 1, q = 1, rawLabel = '', step1Text = '', stepHtml = '';
+    if (mode === 'int'){
+      p = Math.round(vals.intA); q = Math.round(vals.intB);
+      rawLabel = p + ' : ' + q;
+      step1Text = 'Already integers: ' + p + ' : ' + q;
+    } else if (mode === 'dec'){
+      var dA = MX.round(vals.decA, 1), dB = MX.round(vals.decB, 1);
+      p = Math.round(dA * 10); q = Math.round(dB * 10);
+      rawLabel = MX.fixed(dA, 1) + ' : ' + MX.fixed(dB, 1);
+      step1Text = 'Multiply both by 10  ->  ' + p + ' : ' + q;
+    } else if (mode === 'frac'){
+      var L = MX.lcm(vals.d1, vals.d2);
+      p = vals.n1 * (L / vals.d1);
+      q = vals.n2 * (L / vals.d2);
+      rawLabel = vals.n1 + '/' + vals.d1 + ' : ' + vals.n2 + '/' + vals.d2;
+      step1Text = 'Multiply by L.C.M.(' + vals.d1 + ', ' + vals.d2 + ') = ' + L + '  ->  ' + p + ' : ' + q;
+    } else {
+      var up = unitPairs[vals.uPair];
+      p = Math.round(vals.uA);
+      q = Math.round(vals.uB * up.factor);
+      rawLabel = vals.uA + ' ' + up.u1 + ' : ' + MX.num(vals.uB, 1) + ' ' + up.u2;
+      step1Text = 'Convert to ' + up.u1 + '  ->  ' + p + ' : ' + q;
+    }
+
+    var hcf = MX.gcd(p, q) || 1;
+    var sp = p / hcf, sq = q / hcf;
+
+    var tTop = MX.svg('text', { x: 24, y: 28, 'font-size': 13, 'font-weight': 700, fill: '#1e293b' }, svg);
+    tTop.textContent = '1. Given:  ' + rawLabel;
+    var tMid = MX.svg('text', { x: 24, y: 52, 'font-size': 13, fill: '#475569' }, svg);
+    tMid.textContent = '2. ' + step1Text;
+
+    var maxPQ = Math.max(p + q, 1);
+    var w1 = Math.max(8, (p / maxPQ) * 520);
+    var w2 = Math.max(8, (q / maxPQ) * 520);
+    MX.svg('rect', { x: 24, y: 68, width: w1, height: 32, rx: 4, fill: '#2563eb', 'fill-opacity': 0.85 }, svg);
+    MX.svg('rect', { x: 26 + w1, y: 68, width: w2, height: 32, rx: 4, fill: '#dc2626', 'fill-opacity': 0.85 }, svg);
+    var intLbl = MX.svg('text', { x: 24, y: 116, 'font-size': 12, fill: '#475569' }, svg);
+    intLbl.textContent = 'Integer form: ' + p + ' : ' + q + '   (H.C.F. = ' + hcf + ')';
+
+    var tSimp = MX.svg('text', { x: 24, y: 146, 'font-size': 14, 'font-weight': 700, fill: '#15803d' }, svg);
+    tSimp.textContent = '3. Divide by H.C.F. (' + hcf + ')  ->  Simplest form: ' + sp + ' : ' + sq;
+
+    var unitW = Math.min(46, 520 / (sp + sq));
+    for (var i = 0; i < sp + sq; i++){
+      MX.svg('rect', {
+        x: 24 + i * unitW, y: 160, width: Math.max(3, unitW - 2), height: 34, rx: 4,
+        fill: i < sp ? '#2563eb' : '#dc2626'
+      }, svg);
+    }
+
+    if (mode === 'frac'){
+      stepHtml = MX.frac(vals.n1, vals.d1) + ' : ' + MX.frac(vals.n2, vals.d2) +
+        ' = ' + p + ' : ' + q + ' = <b>' + sp + ' : ' + sq + '</b>';
+    } else {
+      stepHtml = rawLabel + ' = ' + p + ' : ' + q + ' = <b>' + sp + ' : ' + sq + '</b>';
+    }
+    out.innerHTML = '<div class="step-box">' + stepHtml + '<br>H.C.F.(' + p + ', ' + q + ') = ' + hcf + '</div>';
+  }
+
+  buildControls();
+  draw();
+}
+
+/* ---------- Exploration 7.2C: Continued Ratio Combiner & Bar Splitter ---------- */
+function ex72c(){
+  var svg = document.getElementById('ex72c');
+  var ctl = document.getElementById('ex72c-ctl');
+  var out = document.getElementById('ex72c-out');
+  var s = { a1: 2, b1: 3, b2: 4, c2: 5, T: 350 };
+
+  function draw(){
+    MX.clear(svg);
+    var L = MX.lcm(s.b1, s.b2);
+    var m1 = L / s.b1, m2 = L / s.b2;
+    var A0 = s.a1 * m1, B0 = L, C0 = s.c2 * m2;
+    var g = MX.gcd(MX.gcd(A0, B0), C0) || 1;
+    var A = A0 / g, B = B0 / g, C = C0 / g;
+    var sum = A + B + C;
+    var shA = s.T * A / sum, shB = s.T * B / sum, shC = s.T * C / sum;
+
+    var hdr = MX.svg('text', { x: 24, y: 26, 'font-size': 13, 'font-weight': 700, fill: '#1e293b' }, svg);
+    hdr.textContent = 'Match common term b:   L.C.M.(' + s.b1 + ', ' + s.b2 + ') = ' + L;
+
+    var row1 = MX.svg('text', { x: 24, y: 54, 'font-size': 13, fill: '#1e293b' }, svg);
+    row1.textContent = 'a : b = ' + s.a1 + ' : ' + s.b1 + '   (x ' + m1 + ')   ->   ' + A0 + ' : ' + B0;
+    var row2 = MX.svg('text', { x: 24, y: 78, 'font-size': 13, fill: '#1e293b' }, svg);
+    row2.textContent = 'b : c = ' + s.b2 + ' : ' + s.c2 + '   (x ' + m2 + ')   ->   ' + B0 + ' : ' + C0;
+
+    var res = MX.svg('text', { x: 24, y: 112, 'font-size': 15, 'font-weight': 700, fill: '#7c3aed' }, svg);
+    res.textContent = 'Combined ratio  a : b : c = ' + A + ' : ' + B + ' : ' + C + '   (Total = ' + sum + ' parts)';
+
+    var barW = 540;
+    var wA = barW * (A / sum), wB = barW * (B / sum), wC = barW * (C / sum);
+    MX.svg('rect', { x: 24, y: 136, width: wA, height: 46, fill: '#2563eb' }, svg);
+    MX.svg('rect', { x: 24 + wA, y: 136, width: wB, height: 46, fill: '#7c3aed' }, svg);
+    MX.svg('rect', { x: 24 + wA + wB, y: 136, width: wC, height: 46, fill: '#16a34a' }, svg);
+
+    function barTxt(x, w, label, share){
+      if (w < 38) return;
+      var t1 = MX.svg('text', { x: x + w / 2, y: 156, 'text-anchor': 'middle', 'font-size': 12, 'font-weight': 700, fill: '#ffffff' }, svg);
+      t1.textContent = label;
+      var t2 = MX.svg('text', { x: x + w / 2, y: 173, 'text-anchor': 'middle', 'font-size': 11, fill: '#ffffff' }, svg);
+      t2.textContent = 'HK' + String.fromCharCode(36) + MX.num(share, 1);
+    }
+    barTxt(24, wA, 'A (' + A + ')', shA);
+    barTxt(24 + wA, wB, 'B (' + B + ')', shB);
+    barTxt(24 + wA + wB, wC, 'C (' + C + ')', shC);
+
+    var totLbl = MX.svg('text', { x: 294, y: 208, 'text-anchor': 'middle', 'font-size': 13, 'font-weight': 600, fill: '#475569' }, svg);
+    totLbl.textContent = 'Total amount T = HK' + String.fromCharCode(36) + s.T + '   (1 part k = HK' + String.fromCharCode(36) + MX.num(s.T / sum, 2) + ')';
+
+    out.innerHTML =
+      '<table>' +
+      '<tr><th>Part</th><th>Parts</th><th>Share</th></tr>' +
+      '<tr><td class="hl1"><i>A</i></td><td>' + A + '</td><td>HK&#36;' + MX.num(shA, 2) + '</td></tr>' +
+      '<tr><td style="color:var(--c5);font-weight:600"><i>B</i></td><td>' + B + '</td><td>HK&#36;' + MX.num(shB, 2) + '</td></tr>' +
+      '<tr><td class="hl3"><i>C</i></td><td>' + C + '</td><td>HK&#36;' + MX.num(shC, 2) + '</td></tr>' +
+      '</table>';
+  }
+
+  MX.slider(ctl, { label: '<i>a</i><sub>1</sub>', min: 1, max: 6, step: 1, value: s.a1, onInput: function(v){ s.a1 = v; draw(); } });
+  MX.slider(ctl, { label: '<i>b</i><sub>1</sub>', min: 1, max: 6, step: 1, value: s.b1, onInput: function(v){ s.b1 = v; draw(); } });
+  MX.slider(ctl, { label: '<i>b</i><sub>2</sub>', min: 1, max: 6, step: 1, value: s.b2, onInput: function(v){ s.b2 = v; draw(); } });
+  MX.slider(ctl, { label: '<i>c</i><sub>2</sub>', min: 1, max: 6, step: 1, value: s.c2, onInput: function(v){ s.c2 = v; draw(); } });
+  MX.slider(ctl, { label: 'Total <i>T</i>', min: 100, max: 1000, step: 50, value: s.T, format: function(v){ return 'HK&#36;' + v; }, onInput: function(v){ s.T = v; draw(); } });
+  draw();
+}
+
+/* ---------- Exploration 7.3A: Proportion & Cross-Multiplication Balance ---------- */
+function ex73a(){
+  var svg = document.getElementById('ex73a');
+  var ctl = document.getElementById('ex73a-ctl');
+  var out = document.getElementById('ex73a-out');
+  var s = { a: 3, b: 4, c: 6, d: 8 };
+  var sliders = {};
+
+  function draw(){
+    MX.clear(svg);
+    var ad = s.a * s.d, bc = s.b * s.c;
+    var ok = ad === bc;
+    var tilt = MX.clamp((bc - ad) * 0.3, -12, 12);
+
+    MX.svg('polygon', { points: '284,218 316,218 300,176', fill: '#64748b' }, svg);
+    var beamG = MX.svg('g', { transform: 'rotate(' + tilt + ' 300 176)' }, svg);
+    MX.svg('rect', { x: 90, y: 171, width: 420, height: 10, rx: 5, fill: ok ? '#16a34a' : '#475569' }, beamG);
+
+    var scalePx = 9;
+    var wL = s.a * scalePx, hL = s.d * scalePx;
+    var wR = s.b * scalePx, hR = s.c * scalePx;
+    MX.svg('rect', { x: 165 - wL / 2, y: 171 - hL, width: wL, height: hL, fill: '#2563eb', 'fill-opacity': 0.8, stroke: '#1e40af', 'stroke-width': 2 }, beamG);
+    MX.svg('rect', { x: 435 - wR / 2, y: 171 - hR, width: wR, height: hR, fill: '#d97706', 'fill-opacity': 0.8, stroke: '#b45309', 'stroke-width': 2 }, beamG);
+
+    var txtL = MX.svg('text', { x: 165, y: 162 - hL, 'text-anchor': 'middle', 'font-size': 13, 'font-weight': 700, fill: '#1e40af' }, beamG);
+    txtL.textContent = 'a x d = ' + s.a + ' x ' + s.d + ' = ' + ad;
+    var txtR = MX.svg('text', { x: 435, y: 162 - hR, 'text-anchor': 'middle', 'font-size': 13, 'font-weight': 700, fill: '#b45309' }, beamG);
+    txtR.textContent = 'b x c = ' + s.b + ' x ' + s.c + ' = ' + bc;
+
+    var status = MX.svg('text', { x: 300, y: 28, 'text-anchor': 'middle', 'font-size': 15, 'font-weight': 700, fill: ok ? '#15803d' : '#b91c1c' }, svg);
+    status.textContent = ok
+      ? s.a + ' : ' + s.b + ' = ' + s.c + ' : ' + s.d + '   (Proportion holds! ad = bc = ' + ad + ')'
+      : s.a + ' : ' + s.b + ' != ' + s.c + ' : ' + s.d + '   (ad = ' + ad + ', bc = ' + bc + ')';
+
+    var g1 = MX.gcd(s.a, s.b), g2 = MX.gcd(s.c, s.d);
+    out.innerHTML =
+      '<div>' + MX.frac(s.a, s.b) + ' = ' + MX.frac(s.a / g1, s.b / g1) + ' &nbsp;&nbsp; vs &nbsp;&nbsp; ' + MX.frac(s.c, s.d) + ' = ' + MX.frac(s.c / g2, s.d / g2) + '</div>' +
+      '<div style="margin-top:6px"><span class="badge-status ' + (ok ? 'badge-ok' : 'badge-bad') + '">' + (ok ? 'Balanced: ad = bc = ' + ad : 'Not equal: ' + ad + ' &ne; ' + bc) + '</span></div>';
+  }
+
+  sliders.a = MX.slider(ctl, { label: '<i>a</i>', min: 1, max: 12, step: 1, value: s.a, onInput: function(v){ s.a = v; draw(); } });
+  sliders.b = MX.slider(ctl, { label: '<i>b</i>', min: 1, max: 12, step: 1, value: s.b, onInput: function(v){ s.b = v; draw(); } });
+  sliders.c = MX.slider(ctl, { label: '<i>c</i>', min: 1, max: 12, step: 1, value: s.c, onInput: function(v){ s.c = v; draw(); } });
+  sliders.d = MX.slider(ctl, { label: '<i>d</i>', min: 1, max: 12, step: 1, value: s.d, onInput: function(v){ s.d = v; draw(); } });
+
+  var snapBtn = MX.el('button', { 'class': 'btn sm', type: 'button' }, 'Snap <i>d</i> to balance');
+  snapBtn.addEventListener('click', function(){
+    if ((s.b * s.c) % s.a === 0 && (s.b * s.c) / s.a <= 12){
+      s.d = (s.b * s.c) / s.a;
+    } else {
+      var k = (s.a <= 6 && s.b <= 6) ? 2 : 1;
+      s.c = s.a * k; s.d = s.b * k;
+      sliders.c.value = String(s.c); sliders.c.refresh();
+    }
+    sliders.d.value = String(s.d); sliders.d.refresh();
+  });
+  ctl.appendChild(snapBtn);
+  draw();
+}
+
+/* ---------- Exploration 7.3B: Interactive Map Scale & Area-Scaling Grid ---------- */
+function ex73b(){
+  var svg = document.getElementById('ex73b');
+  var scalesEl = document.getElementById('ex73b-scales');
+  var ctl = document.getElementById('ex73b-ctl');
+  var out = document.getElementById('ex73b-out');
+
+  var s = { w: 3, h: 2, k: 2, n: 10000 };
+  var scaleOpts = [100, 500, 10000, 50000];
+  var sBtns = {};
+
+  scaleOpts.forEach(function(n){
+    var b = MX.el('button', { 'class': 'preset-btn' + (n === s.n ? ' on' : ''), type: 'button' }, 'Scale 1 : ' + n.toLocaleString());
+    b.addEventListener('click', function(){
+      s.n = n;
+      scaleOpts.forEach(function(m){ sBtns[m].className = 'preset-btn' + (m === s.n ? ' on' : ''); });
+      draw();
+    });
+    sBtns[n] = b;
+    scalesEl.appendChild(b);
+  });
+
+  function draw(){
+    MX.clear(svg);
+    var cell = 14;
+    var ox1 = 36, oy1 = 54;
+    var ox2 = 230, oy2 = 54;
+
+    var t1 = MX.svg('text', { x: ox1, y: 34, 'font-size': 13, 'font-weight': 700, fill: '#1e293b' }, svg);
+    t1.textContent = 'Original (' + s.w + ' x ' + s.h + ' = ' + (s.w * s.h) + ' sq)';
+    for (var r = 0; r < s.h; r++){
+      for (var c = 0; c < s.w; c++){
+        MX.svg('rect', { x: ox1 + c * cell, y: oy1 + r * cell, width: cell, height: cell, fill: '#93c5fd', stroke: '#1e40af', 'stroke-width': 1.2 }, svg);
+      }
+    }
+
+    var kw = s.w * s.k, kh = s.h * s.k;
+    var t2 = MX.svg('text', { x: ox2, y: 34, 'font-size': 13, 'font-weight': 700, fill: '#7c3aed' }, svg);
+    t2.textContent = 'Scaled x' + s.k + ' (' + kw + ' x ' + kh + ' = ' + (kw * kh) + ' sq, area x' + (s.k * s.k) + ')';
+
+    for (var r2 = 0; r2 < kh; r2++){
+      for (var c2 = 0; c2 < kw; c2++){
+        var blockAlt = ((Math.floor(r2 / s.k) + Math.floor(c2 / s.k)) % 2) === 0;
+        MX.svg('rect', {
+          x: ox2 + c2 * cell, y: oy2 + r2 * cell, width: cell, height: cell,
+          fill: blockAlt ? '#ddd6fe' : '#c4b5fd', stroke: '#6d28d9', 'stroke-width': 0.8
+        }, svg);
+      }
+    }
+    for (var rb = 0; rb <= s.h; rb++){
+      MX.svg('line', { x1: ox2, y1: oy2 + rb * s.k * cell, x2: ox2 + kw * cell, y2: oy2 + rb * s.k * cell, stroke: '#4c1d95', 'stroke-width': 1.8 }, svg);
+    }
+    for (var cb = 0; cb <= s.w; cb++){
+      MX.svg('line', { x1: ox2 + cb * s.k * cell, y1: oy2, x2: ox2 + cb * s.k * cell, y2: oy2 + kh * cell, stroke: '#4c1d95', 'stroke-width': 1.8 }, svg);
+    }
+
+    var cmPerMap = s.n;
+    var lenUnit = s.n >= 10000 ? 'km' : 'm';
+    var lenDiv = s.n >= 10000 ? 100000 : 100;
+    var actW = (s.w * cmPerMap) / lenDiv;
+    var actH = (s.h * cmPerMap) / lenDiv;
+    var actArea = actW * actH;
+
+    out.innerHTML =
+      '<table>' +
+      '<tr><th>Property</th><th>Ratio</th><th>Example (<i>w</i>=' + s.w + ' cm, <i>h</i>=' + s.h + ' cm)</th></tr>' +
+      '<tr><td>Scale factor <i>k</i></td><td>1 : ' + s.k + '</td><td>' + s.w + ' &rarr; ' + kw + ' cm</td></tr>' +
+      '<tr><td>Area ratio <i>k</i><sup>2</sup></td><td>1 : ' + (s.k * s.k) + '</td><td>' + (s.w * s.h) + ' &rarr; ' + (kw * kh) + ' cm<sup>2</sup></td></tr>' +
+      '</table>' +
+      '<div style="margin-top:6px"><b>At map scale 1 : ' + s.n.toLocaleString() + ':</b><br>' +
+      'Actual size = ' + MX.num(actW, 3) + ' ' + lenUnit + ' &times; ' + MX.num(actH, 3) + ' ' + lenUnit +
+      ' = <b>' + MX.num(actArea, 4) + ' ' + lenUnit + '<sup>2</sup></b></div>';
+  }
+
+  MX.slider(ctl, { label: 'Width <i>w</i>', min: 1, max: 4, step: 1, value: s.w, format: function(v){ return v + ' cm'; }, onInput: function(v){ s.w = v; draw(); } });
+  MX.slider(ctl, { label: 'Height <i>h</i>', min: 1, max: 3, step: 1, value: s.h, format: function(v){ return v + ' cm'; }, onInput: function(v){ s.h = v; draw(); } });
+  MX.slider(ctl, { label: 'Scale factor <i>k</i>', min: 1, max: 4, step: 1, value: s.k, onInput: function(v){ s.k = v; draw(); } });
+  draw();
+}
+
+/* ---------- Exploration 7.4A: Direct Proportion Graph & Table ---------- */
+function ex74a(){
+  var svg = document.getElementById('ex74a');
+  var ctl = document.getElementById('ex74a-ctl');
+  var out = document.getElementById('ex74a-out');
+  var s = { k: 1.5, x: 4 };
+
+  var ox = 60, oy = 280, sx = 80, sy = 13;
+  function toPx(x, y){ return { x: ox + x * sx, y: oy - y * sy }; }
+
+  for (var gx = 0; gx <= 6; gx++){
+    var px = ox + gx * sx;
+    MX.svg('line', { x1: px, y1: 30, x2: px, y2: oy, 'class': gx === 0 ? 'axis' : 'gridline' }, svg);
+    var lx = MX.svg('text', { x: px, y: oy + 18, 'text-anchor': 'middle', 'font-size': 12, fill: '#475569' }, svg);
+    lx.textContent = String(gx);
+  }
+  for (var gy = 0; gy <= 18; gy += 3){
+    var py = oy - gy * sy;
+    MX.svg('line', { x1: ox, y1: py, x2: 550, y2: py, 'class': gy === 0 ? 'axis' : 'gridline' }, svg);
+    var ly = MX.svg('text', { x: ox - 10, y: py + 4, 'text-anchor': 'end', 'font-size': 12, fill: '#475569' }, svg);
+    ly.textContent = String(gy);
+  }
+  var axX = MX.svg('text', { x: 562, y: oy + 5, 'class': 'lbl' }, svg); axX.textContent = 'x';
+  var axY = MX.svg('text', { x: ox - 6, y: 20, 'class': 'lbl' }, svg); axY.textContent = 'y';
+
+  var lineEl = MX.svg('line', { stroke: '#2563eb', 'stroke-width': 3 }, svg);
+  var guideX = MX.svg('line', { stroke: '#94a3b8', 'stroke-dasharray': '4,4' }, svg);
+  var guideY = MX.svg('line', { stroke: '#94a3b8', 'stroke-dasharray': '4,4' }, svg);
+  var eqTxt = MX.svg('text', { x: 85, y: 42, 'font-size': 15, 'font-weight': 700, fill: '#1e40af' }, svg);
+  var pTxt = MX.svg('text', { 'font-size': 13, 'font-weight': 700, fill: '#1e293b' }, svg);
+  var dots = [];
+  for (var i = 0; i <= 6; i++){
+    dots.push(MX.svg('circle', { r: 4, fill: '#60a5fa', stroke: '#1e40af', 'stroke-width': 1.2 }, svg));
+  }
+  var handle = MX.svg('circle', { r: 10, 'class': 'handle' }, svg);
+
+  function draw(){
+    var maxX = Math.min(6, 18 / s.k);
+    s.x = MX.clamp(s.x, 0.5, maxX);
+    var p0 = toPx(0, 0), p1 = toPx(maxX, s.k * maxX);
+    MX.attr(lineEl, { x1: p0.x, y1: p0.y, x2: p1.x, y2: p1.y });
+
+    for (var i = 0; i <= 6; i++){
+      if (i <= maxX + 1e-9){
+        var dp = toPx(i, s.k * i);
+        dots[i].style.display = '';
+        MX.attr(dots[i], { cx: dp.x, cy: dp.y });
+      } else {
+        dots[i].style.display = 'none';
+      }
+    }
+
+    var y = s.k * s.x;
+    var P = toPx(s.x, y);
+    MX.attr(handle, { cx: P.x, cy: P.y });
+    MX.attr(guideX, { x1: P.x, y1: P.y, x2: P.x, y2: oy });
+    MX.attr(guideY, { x1: ox, y1: P.y, x2: P.x, y2: P.y });
+    MX.attr(pTxt, { x: Math.min(470, P.x + 12), y: Math.max(40, P.y - 10) });
+    pTxt.textContent = 'P(' + MX.num(s.x, 2) + ', ' + MX.num(y, 2) + ')';
+    eqTxt.textContent = 'y = ' + MX.num(s.k, 1) + 'x   (passes through (0, 0))';
+
+    var rows = '<tr><th><i>x</i></th><th><i>y</i></th><th><i>y</i> / <i>x</i></th></tr>';
+    for (var r = 1; r <= 5; r++){
+      var ry = s.k * r;
+      rows += '<tr><td>' + r + '</td><td>' + MX.num(ry, 2) + '</td><td>' + MX.num(ry / r, 2) + '</td></tr>';
+    }
+    out.innerHTML =
+      '<div><b>Dragged <i>P</i>:</b> <i>y</i> / <i>x</i> = ' + MX.num(y, 2) + ' / ' + MX.num(s.x, 2) + ' = <b>' + MX.num(s.k, 2) + '</b></div>' +
+      '<table style="margin-top:6px">' + rows + '</table>';
+  }
+
+  MX.draggable(svg, handle, {
+    constrain: function(px){
+      var maxX = Math.min(6, 18 / s.k);
+      var x = MX.clamp((px - ox) / sx, 0.5, maxX);
+      var p = toPx(x, s.k * x);
+      return p;
+    },
+    onMove: function(px){
+      var maxX = Math.min(6, 18 / s.k);
+      s.x = MX.clamp((px - ox) / sx, 0.5, maxX);
+      draw();
+    }
+  });
+  MX.slider(ctl, { label: 'Constant <i>k</i>', min: 0.5, max: 3, step: 0.5, value: s.k, format: function(v){ return MX.num(v, 1); }, onInput: function(v){ s.k = v; draw(); } });
+  draw();
+}
+
+/* ---------- Exploration 7.4B: Inverse Proportion Hyperbola & Direct Comparison ---------- */
+function ex74b(){
+  var svg = document.getElementById('ex74b');
+  var ctl = document.getElementById('ex74b-ctl');
+  var out = document.getElementById('ex74b-out');
+  var s = { k: 24, x: 4, showDirect: false };
+
+  var ox = 60, oy = 280, sx = 40, sy = 17;
+  function toPx(x, y){ return { x: ox + x * sx, y: oy - y * sy }; }
+
+  for (var gx = 0; gx <= 12; gx += 2){
+    var px = ox + gx * sx;
+    MX.svg('line', { x1: px, y1: 28, x2: px, y2: oy, 'class': gx === 0 ? 'axis' : 'gridline' }, svg);
+    var lx = MX.svg('text', { x: px, y: oy + 18, 'text-anchor': 'middle', 'font-size': 12, fill: '#475569' }, svg);
+    lx.textContent = String(gx);
+  }
+  for (var gy = 0; gy <= 14; gy += 2){
+    var py = oy - gy * sy;
+    MX.svg('line', { x1: ox, y1: py, x2: 550, y2: py, 'class': gy === 0 ? 'axis' : 'gridline' }, svg);
+    var ly = MX.svg('text', { x: ox - 10, y: py + 4, 'text-anchor': 'end', 'font-size': 12, fill: '#475569' }, svg);
+    ly.textContent = String(gy);
+  }
+  var axX = MX.svg('text', { x: 562, y: oy + 5, 'class': 'lbl' }, svg); axX.textContent = 'x';
+  var axY = MX.svg('text', { x: ox - 6, y: 20, 'class': 'lbl' }, svg); axY.textContent = 'y';
+
+  var areaRect = MX.svg('rect', { fill: '#ede9fe', stroke: '#8b5cf6', 'stroke-width': 1.5, 'stroke-dasharray': '4,3' }, svg);
+  var dirLine = MX.svg('line', { stroke: '#2563eb', 'stroke-width': 2.2, 'stroke-dasharray': '6,4' }, svg);
+  var dirTxt = MX.svg('text', { x: 370, y: 58, 'font-size': 12, 'font-weight': 600, fill: '#2563eb' }, svg);
+  var curve = MX.svg('path', { fill: 'none', stroke: '#dc2626', 'stroke-width': 3 }, svg);
+  var areaLbl = MX.svg('text', { 'text-anchor': 'middle', 'font-size': 12, 'font-weight': 700, fill: '#6d28d9' }, svg);
+  var eqTxt = MX.svg('text', { x: 165, y: 38, 'font-size': 14, 'font-weight': 700, fill: '#b91c1c' }, svg);
+  var pTxt = MX.svg('text', { 'font-size': 13, 'font-weight': 700, fill: '#1e293b' }, svg);
+  var handle = MX.svg('circle', { r: 10, 'class': 'handle' }, svg);
+
+  function draw(){
+    var xStart = Math.max(0.8, s.k / 14);
+    s.x = MX.clamp(s.x, xStart, 12);
+
+    var d = '';
+    for (var i = 0; i <= 80; i++){
+      var xi = xStart + (12 - xStart) * (i / 80);
+      var yi = s.k / xi;
+      var pt = toPx(xi, yi);
+      d += (i === 0 ? 'M' : 'L') + MX.round(pt.x, 1) + ' ' + MX.round(pt.y, 1) + ' ';
+    }
+    curve.setAttribute('d', d);
+
+    var y = s.k / s.x;
+    var P = toPx(s.x, y);
+    MX.attr(areaRect, { x: ox, y: P.y, width: P.x - ox, height: oy - P.y });
+    MX.attr(areaLbl, { x: (ox + P.x) / 2, y: (oy + P.y) / 2 + 4 });
+    areaLbl.textContent = 'xy = ' + s.k;
+    MX.attr(handle, { cx: P.x, cy: P.y });
+    MX.attr(pTxt, { x: Math.min(460, P.x + 12), y: Math.max(42, P.y - 10) });
+    pTxt.textContent = 'P(' + MX.num(s.x, 2) + ', ' + MX.num(y, 2) + ')';
+    eqTxt.textContent = 'Inverse: y = ' + s.k + ' / x  (xy = ' + s.k + ')';
+
+    if (s.showDirect){
+      var slope = s.k / 24;
+      var p0 = toPx(0, 0), p1 = toPx(12, slope * 12);
+      MX.attr(dirLine, { x1: p0.x, y1: p0.y, x2: p1.x, y2: p1.y });
+      dirLine.style.display = ''; dirTxt.style.display = '';
+      dirTxt.textContent = 'Direct comparison: y = ' + MX.num(slope, 2) + 'x';
+    } else {
+      dirLine.style.display = 'none'; dirTxt.style.display = 'none';
+    }
+
+    var xs = [2, 3, 4, 6, 8, 12];
+    var rows = '<tr><th><i>x</i></th><th><i>y</i> = ' + s.k + '/<i>x</i></th><th><i>xy</i></th></tr>';
+    xs.forEach(function(vx){
+      rows += '<tr><td>' + vx + '</td><td>' + MX.num(s.k / vx, 2) + '</td><td>' + s.k + '</td></tr>';
+    });
+    out.innerHTML =
+      '<div><b>Dragged <i>P</i>:</b> <i>x</i> &times; <i>y</i> = ' + MX.num(s.x, 2) + ' &times; ' + MX.num(y, 2) + ' = <b>' + s.k + '</b></div>' +
+      '<table style="margin-top:6px">' + rows + '</table>';
+  }
+
+  MX.draggable(svg, handle, {
+    constrain: function(px){
+      var xStart = Math.max(0.8, s.k / 14);
+      var x = MX.clamp((px - ox) / sx, xStart, 12);
+      return toPx(x, s.k / x);
+    },
+    onMove: function(px){
+      var xStart = Math.max(0.8, s.k / 14);
+      s.x = MX.clamp((px - ox) / sx, xStart, 12);
+      draw();
+    }
+  });
+  MX.slider(ctl, { label: 'Constant <i>k</i>', min: 12, max: 36, step: 6, value: s.k, onInput: function(v){ s.k = v; draw(); } });
+  var cmpBtn = MX.el('button', { 'class': 'btn ghost sm', type: 'button' }, 'Show direct line comparison');
+  cmpBtn.addEventListener('click', function(){
+    s.showDirect = !s.showDirect;
+    cmpBtn.textContent = s.showDirect ? 'Hide direct line comparison' : 'Show direct line comparison';
+    draw();
+  });
+  ctl.appendChild(cmpBtn);
+  draw();
+}
+
+/* ---------- Quick checks ---------- */
+function quizzes(){
+  MX.quiz('q7-1', [
+    { level: 1,
+      question_html: 'A printer outputs 270 pages in 6 minutes. Find its printing rate in pages/min.',
+      answer: 45, unit_html: 'pages/min',
+      solution_html: 'Printing rate = <span class="frac"><span>270</span><span>6</span></span> = 45 pages/min.' },
+    { level: 1,
+      question_html: 'Convert 54 km/h into m/s.',
+      answer: 15, unit_html: 'm/s',
+      solution_html: '54 km/h = <span class="frac"><span>54 &times; 1000 m</span><span>3600 s</span></span> = 15 m/s.' },
+    { level: 2,
+      question_html: 'Car P travels at 22 m/s and Car Q travels at 75.6 km/h. Which car is faster, and by how much?',
+      options: ['Car P is faster by 1 m/s', 'Car Q is faster by 1 m/s', 'Car P is faster by 3.6 m/s', 'They have the same speed'],
+      answer: 0,
+      solution_html: 'Car Q: 75.6 &divide; 3.6 = 21 m/s. Since 22 &minus; 21 = 1 m/s, Car P is faster by 1 m/s.' },
+    { level: 2,
+      question_html: 'Honey is sold in three bottles: A (400 mL for HK&#36;52), B (650 mL for HK&#36;78), and C (250 mL for HK&#36;35). Which bottle is the best buy?',
+      options: ['Bottle A', 'Bottle B', 'Bottle C', 'A and B cost the same per mL'],
+      answer: 1,
+      solution_html: 'Unit prices per 100 mL: A = 52 &divide; 4 = HK&#36;13.00; B = 78 &divide; 6.5 = HK&#36;12.00; C = 35 &divide; 2.5 = HK&#36;14.00. Bottle B is the lowest.' }
+  ]);
+
+  MX.quiz('q7-2a', [
+    { level: 1,
+      question_html: 'A pencil case contains 12 blue pens and 20 red pens. Write the ratio of blue pens to red pens in its simplest form (e.g. 2:3).',
+      accept: ['3:5'],
+      solution_html: '12 : 20 = (12 &divide; 4) : (20 &divide; 4) = 3 : 5.' },
+    { level: 1,
+      question_html: 'Given <span class="math"><i>a</i> : <i>b</i> = 4 : 7</span>. If <span class="math"><i>b</i> = 35</span>, find <span class="math"><i>a</i></span>.',
+      answer: 20,
+      solution_html: '<span class="frac"><span><i>a</i></span><span>35</span></span> = <span class="frac"><span>4</span><span>7</span></span> &rArr; <i>a</i> = 4 &times; 5 = 20.' },
+    { level: 2,
+      question_html: 'If <span class="math">3<i>x</i> = 5<i>y</i></span> (where <span class="math"><i>x</i>, <i>y</i> &ne; 0</span>), find <span class="math"><i>x</i> : <i>y</i></span>.',
+      accept: ['5:3'],
+      solution_html: 'Dividing both sides by 3<i>y</i> gives <span class="frac"><span><i>x</i></span><span><i>y</i></span></span> = <span class="frac"><span>5</span><span>3</span></span>, so <i>x</i> : <i>y</i> = 5 : 3.' }
+  ]);
+
+  MX.quiz('q7-2b', [
+    { level: 1,
+      question_html: 'Simplify <span class="math">28 : 49</span>.',
+      accept: ['4:7'],
+      solution_html: 'H.C.F.(28, 49) = 7. Dividing both terms by 7 gives 4 : 7.' },
+    { level: 1,
+      question_html: 'Simplify <span class="math">3.5 : 1.4</span>.',
+      accept: ['5:2'],
+      solution_html: 'Multiply by 10: 35 : 14. Divide by H.C.F. 7 &rArr; 5 : 2.' },
+    { level: 2,
+      question_html: 'Simplify <span class="frac"><span>3</span><span>5</span></span> : <span class="frac"><span>2</span><span>3</span></span>.',
+      accept: ['9:10'],
+      solution_html: 'Multiply both fractions by L.C.M.(5, 3) = 15: (<span class="frac"><span>3</span><span>5</span></span> &times; 15) : (<span class="frac"><span>2</span><span>3</span></span> &times; 15) = 9 : 10.' },
+    { level: 2,
+      question_html: 'Simplify <span class="math">36 cm : 1.2 m</span>.',
+      accept: ['3:10'],
+      solution_html: 'Convert to cm: 1.2 m = 120 cm. Then 36 : 120 = 3 : 10 (divide by 12).' }
+  ]);
+
+  MX.quiz('q7-2c', [
+    { level: 1,
+      question_html: 'Given <span class="math"><i>x</i> : <i>y</i> = 3 : 5</span> and <span class="math"><i>y</i> : <i>z</i> = 2 : 3</span>, find <span class="math"><i>x</i> : <i>y</i> : <i>z</i></span>.',
+      accept: ['6:10:15'],
+      solution_html: 'L.C.M.(5, 2) = 10. <i>x</i> : <i>y</i> = 6 : 10 and <i>y</i> : <i>z</i> = 10 : 15, so <i>x</i> : <i>y</i> : <i>z</i> = 6 : 10 : 15.' },
+    { level: 1,
+      question_html: 'HK&#36;480 is shared in the ratio <span class="math">2 : 3 : 7</span>. Find the largest share.',
+      answer: 280, unit_html: 'HK&#36;',
+      solution_html: 'Total parts = 2 + 3 + 7 = 12. Largest share = 480 &times; <span class="frac"><span>7</span><span>12</span></span> = HK&#36;280.' },
+    { level: 2,
+      question_html: 'Given <span class="math"><i>a</i> : <i>b</i> = 2 : 3</span> and <span class="math"><i>a</i> : <i>c</i> = 4 : 5</span>, find <span class="math"><i>a</i> : <i>b</i> : <i>c</i></span>.',
+      accept: ['4:6:5'],
+      solution_html: 'Match the common term <i>a</i>: <i>a</i> : <i>b</i> = 4 : 6 and <i>a</i> : <i>c</i> = 4 : 5, hence <i>a</i> : <i>b</i> : <i>c</i> = 4 : 6 : 5.' },
+    { level: 2,
+      question_html: 'Three numbers <span class="math"><i>p</i>, <i>q</i>, <i>r</i></span> satisfy <span class="math"><i>p</i> : <i>q</i> : <i>r</i> = 3 : 5 : 8</span>. If <span class="math"><i>r</i> &minus; <i>p</i> = 45</span>, find <span class="math"><i>q</i></span>.',
+      answer: 45,
+      solution_html: 'Let <i>p</i> = 3<i>k</i>, <i>q</i> = 5<i>k</i>, <i>r</i> = 8<i>k</i>. Then 8<i>k</i> &minus; 3<i>k</i> = 5<i>k</i> = 45 &rArr; <i>k</i> = 9, so <i>q</i> = 5(9) = 45.' }
+  ]);
+
+  MX.quiz('q7-3a', [
+    { level: 1,
+      question_html: 'Solve <span class="math"><i>x</i> : 18 = 5 : 6</span>.',
+      answer: 15,
+      solution_html: 'Cross-multiplying gives 6<i>x</i> = 18 &times; 5 = 90, so <i>x</i> = 15.' },
+    { level: 1,
+      question_html: 'Which pair of ratios forms a proportion?',
+      options: ['4 : 6 and 10 : 15', '3 : 5 and 9 : 12', '2 : 7 and 6 : 14', '5 : 8 and 15 : 20'],
+      answer: 0,
+      solution_html: '4 &times; 15 = 60 and 6 &times; 10 = 60 (both simplify to 2 : 3).' },
+    { level: 2,
+      question_html: 'Solve <span class="math">(2<i>x</i> &minus; 1) : 5 = 9 : 3</span>.',
+      answer: 8,
+      solution_html: '3(2<i>x</i> &minus; 1) = 45 &rArr; 2<i>x</i> &minus; 1 = 15 &rArr; 2<i>x</i> = 16 &rArr; <i>x</i> = 8.' }
+  ]);
+
+  MX.quiz('q7-3b', [
+    { level: 1,
+      question_html: 'On a map of scale 1 : 50 000, two stations are 4 cm apart. Find the actual distance in km.',
+      answer: 2, unit_html: 'km',
+      solution_html: 'Actual distance = 4 &times; 50 000 cm = 200 000 cm = 2 km.' },
+    { level: 1,
+      question_html: 'An actual road of length 1.6 km is represented by 8 cm on a map. Express the scale in the form <span class="math">1 : <i>n</i></span> (no spaces).',
+      accept: ['1:20000'],
+      solution_html: '1.6 km = 160 000 cm. Scale = 8 : 160 000 = 1 : 20000.' },
+    { level: 2,
+      question_html: 'A garden has an area of 9 cm<sup>2</sup> on a plan with scale 1 : 200. Find its actual area in m<sup>2</sup>.',
+      answer: 36, unit_html: 'm<sup>2</sup>',
+      solution_html: '1 cm represents 200 cm = 2 m, so 1 cm<sup>2</sup> represents 2<sup>2</sup> = 4 m<sup>2</sup>. Actual area = 9 &times; 4 = 36 m<sup>2</sup>.' },
+    { level: 2,
+      question_html: 'On a map of scale 1 : 40 000, a reservoir has an actual area of 0.8 km<sup>2</sup>. Find its area on the map in cm<sup>2</sup>.',
+      answer: 5, unit_html: 'cm<sup>2</sup>',
+      solution_html: '1 cm represents 0.4 km, so 1 cm<sup>2</sup> represents 0.4<sup>2</sup> = 0.16 km<sup>2</sup>. Map area = 0.8 &divide; 0.16 = 5 cm<sup>2</sup>.' }
+  ]);
+
+  MX.quiz('q7-4a', [
+    { level: 1,
+      question_html: '<i>y</i> is directly proportional to <i>x</i>. When <i>x</i> = 5, <i>y</i> = 35. Find <i>y</i> when <i>x</i> = 8.',
+      answer: 56,
+      solution_html: 'Let <i>y</i> = <i>kx</i>. Since 35 = 5<i>k</i>, <i>k</i> = 7. When <i>x</i> = 8, <i>y</i> = 7 &times; 8 = 56.' },
+    { level: 1,
+      question_html: 'Which graph shows that <i>y</i> is directly proportional to <i>x</i> (for <i>x</i> &ge; 0)?',
+      options: ['A straight line passing through (0, 0)', 'A straight line with <i>y</i>-intercept 4', 'A curve approaching both axes', 'A horizontal line <i>y</i> = 5'],
+      answer: 0,
+      solution_html: 'For direct proportion <i>y</i> = <i>kx</i>, when <i>x</i> = 0 we have <i>y</i> = 0, so the straight line must pass through the origin.' },
+    { level: 2,
+      question_html: 'The mass <i>M</i> g of a uniform wire is directly proportional to its length <i>L</i> cm. A 24 cm wire has mass 60 g. Find the length of a wire with mass 85 g.',
+      answer: 34, unit_html: 'cm',
+      solution_html: '<span class="frac"><span><i>M</i></span><span><i>L</i></span></span> = <span class="frac"><span>60</span><span>24</span></span> = 2.5 g/cm. When <i>M</i> = 85, <i>L</i> = 85 &divide; 2.5 = 34 cm.' }
+  ]);
+
+  MX.quiz('q7-4b', [
+    { level: 1,
+      question_html: '<i>y</i> is inversely proportional to <i>x</i>. When <i>x</i> = 3, <i>y</i> = 16. Find <i>y</i> when <i>x</i> = 8.',
+      answer: 6,
+      solution_html: '<i>xy</i> = <i>k</i> = 3 &times; 16 = 48. When <i>x</i> = 8, <i>y</i> = 48 &divide; 8 = 6.' },
+    { level: 1,
+      question_html: '8 identical taps can fill a pool in 9 hours. How many hours will 12 such taps take to fill the pool?',
+      answer: 6, unit_html: 'hours',
+      solution_html: 'Number of taps &times; time = 8 &times; 9 = 72 tap-hours. With 12 taps, time = 72 &divide; 12 = 6 hours.' },
+    { level: 2,
+      question_html: 'For a fixed 120 km journey, which equation relates the average speed <i>v</i> km/h and the time taken <i>t</i> h?',
+      options: ['<i>vt</i> = 120', '<i>v</i> = 120<i>t</i>', '<i>v</i> + <i>t</i> = 120', '<i>t</i> = 120<i>v</i>'],
+      answer: 0,
+      solution_html: 'Speed &times; time = distance, so <i>vt</i> = 120 (inverse proportion).' },
+    { level: 2,
+      question_html: 'Look at the data pairs (<i>x</i>, <i>y</i>): (2, 18), (3, 12), (4, 9), (6, 6). Which statement is true?',
+      options: ['<i>y</i> is inversely proportional to <i>x</i> with <i>xy</i> = 36', '<i>y</i> is directly proportional to <i>x</i> with <i>y</i> = 9<i>x</i>', '<i>y</i> is directly proportional to <i>x</i> with <i>y</i> = 6<i>x</i>', '<i>x</i> and <i>y</i> are neither directly nor inversely proportional'],
+      answer: 0,
+      solution_html: 'Every pair satisfies <i>xy</i> = 2 &times; 18 = 3 &times; 12 = 4 &times; 9 = 6 &times; 6 = 36, so <i>y</i> is inversely proportional to <i>x</i>.' }
+  ]);
+}
+
+[ex71a, ex71b, ex72a, ex72b, ex72c, ex73a, ex73b, ex74a, ex74b, quizzes].forEach(function(f){
+  try { f(); } catch (e) { MX.reportError(f.name + ': ' + e.message); }
+});
+})();
+</script>
+</body>
+</html>

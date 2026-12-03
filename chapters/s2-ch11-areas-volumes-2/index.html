@@ -1,0 +1,1940 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<script>(function(){try{var t=localStorage.getItem('f2math:theme');if(t==='light'||t==='dark'){document.querySelector('meta[name="color-scheme"]').content=t;}}catch(e){}})();</script>
+<title>Chapter 11 – Areas and Volumes (II) | F2 Mathematics Interactive</title>
+<meta name="description" content="Interactive Hong Kong Secondary 2 Mathematics chapter on circumferences, lengths of arcs, areas of circles and sectors, and volumes and surface areas of circular cylinders.">
+<style>
+/* =====================================================================
+   F2 MATH INTERACTIVE — SHARED DESIGN SYSTEM v1
+   Keep this <style> block IDENTICAL in every chapter (copy verbatim).
+   Chapter-specific CSS goes in a SECOND <style> block below it.
+   ===================================================================== */
+:root{
+  color-scheme:light dark;
+  accent-color:var(--explore);
+  --bg:#f5f7fb;--bg:light-dark(#f5f7fb,#0b1120);
+  --card:#ffffff;--card:light-dark(#ffffff,#131c31);
+  --surface:#ffffff;--surface:light-dark(#ffffff,#1a243b);
+  --surface-2:#f8fafc;--surface-2:light-dark(#f8fafc,#162033);
+  --ink:#1e293b;--ink:light-dark(#1e293b,#e2e8f0);
+  --muted:#64748b;--muted:light-dark(#64748b,#94a3b8);
+  --line:#e2e8f0;--line:light-dark(#e2e8f0,#293548);
+  --border-strong:#cbd5e1;--border-strong:light-dark(#cbd5e1,#3b4a64);
+  --nav-bg:rgba(255,255,255,.96);--nav-bg:light-dark(rgba(255,255,255,.96),rgba(19,28,49,.94));
+  --brand:#2563eb;--brand:light-dark(#2563eb,#60a5fa);
+  --brand-ink:#1e40af;--brand-ink:light-dark(#1e40af,#93c5fd);
+  --tint:#eff6ff;--tint:light-dark(#eff6ff,#172554);
+  --ok:#15803d;--ok:light-dark(#15803d,#4ade80);
+  --ok-bg:#dcfce7;--ok-bg:light-dark(#dcfce7,#14532d);
+  --bad:#b91c1c;--bad:light-dark(#b91c1c,#f87171);
+  --bad-bg:#fee2e2;--bad-bg:light-dark(#fee2e2,#450a0a);
+  --warn:#b45309;--warn:light-dark(#b45309,#fbbf24);
+  --warn-bg:#fef3c7;--warn-bg:light-dark(#fef3c7,#451a03);
+  --explore:#7c3aed;--explore:light-dark(#7c3aed,#a78bfa);
+  --explore-bg:#f5f3ff;--explore-bg:light-dark(#f5f3ff,#1e1635);
+  --explore-border:#ddd6fe;--explore-border:light-dark(#ddd6fe,#4c1d95);
+  --think-border:#e9d5ff;--think-border:light-dark(#e9d5ff,#5b21b6);
+  --ggb:#0f766e;--ggb:light-dark(#0f766e,#2dd4bf);
+  --ggb-bg:#f0fdfa;--ggb-bg:light-dark(#f0fdfa,#0d2b2a);
+  --ggb-border:#99f6e4;--ggb-border:light-dark(#99f6e4,#115e59);
+  --lv1-bg:#e0f2fe;--lv1-bg:light-dark(#e0f2fe,#0c4a6e);
+  --lv1-ink:#075985;--lv1-ink:light-dark(#075985,#bae6fd);
+  --lv2-bg:#fae8ff;--lv2-bg:light-dark(#fae8ff,#581c87);
+  --lv2-ink:#86198f;--lv2-ink:light-dark(#86198f,#f5d0fe);
+  --c1:#2563eb;--c2:#dc2626;--c3:#16a34a;--c4:#d97706;--c5:#7c3aed;--c6:#0891b2;
+  --ch:#2563eb;--ch2:#7c3aed;
+  --radius:14px;
+  --shadow:0 1px 2px rgba(15,23,42,.06),0 6px 20px rgba(15,23,42,.06);
+  --shadow:light-dark(0 1px 2px rgba(15,23,42,.06),0 6px 20px rgba(15,23,42,.06),0 1px 3px rgba(0,0,0,.45),0 8px 24px rgba(0,0,0,.4));
+}
+:root:has(> head > meta[name="color-scheme"][content="dark"]){color-scheme:dark}
+:root:has(> head > meta[name="color-scheme"][content="light"]){color-scheme:light}
+*{box-sizing:border-box}
+html{scroll-padding-top:70px;font-size:100%}
+@media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+body{margin:0;font-family:"Segoe UI",system-ui,-apple-system,"Noto Sans TC","Microsoft JhengHei",sans-serif;background:var(--bg);color:var(--ink);line-height:1.65}
+a{color:var(--brand)}
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible,[tabindex]:focus-visible{outline:2.5px solid var(--brand);outline-offset:2px}
+.skip-link{position:fixed;left:-9999px;top:8px;z-index:100;background:var(--brand);color:#fff;padding:8px 14px;border-radius:10px;text-decoration:none;font-weight:600}
+.skip-link:focus-visible{left:12px}
+.wrap{max-width:1080px;margin:0 auto;padding:0 18px}
+h1,h2,h3,h4{line-height:1.3;margin:0 0 .5em}
+h1,h2,h3{text-wrap:balance}
+p{margin:.5em 0}
+.hero .lead,.obj,.concept p,.explore .task,.think{text-wrap:pretty}
+/* ---------- top bar & hero ---------- */
+.top{background:#0f172a;color:#e2e8f0;font-size:.85rem}
+.top-in{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:44px;flex-wrap:wrap;padding:6px 0}
+.top a{color:#e2e8f0;text-decoration:none}
+.top a:hover{text-decoration:underline}
+.tools{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.prog-pill{background:rgba(255,255,255,.12);border-radius:999px;padding:2px 10px;white-space:nowrap}
+.hero{background:linear-gradient(135deg,var(--ch),var(--ch2));color:#fff;padding:34px 0 30px}
+.hero .kicker{opacity:.85;font-size:.85rem;letter-spacing:.04em;text-transform:uppercase;margin:0}
+.hero h1{font-size:2rem;margin:.2em 0 .3em}
+.hero .zh{font-weight:500;opacity:.85;font-size:.75em;margin-left:.4em}
+.hero .lead{max-width:760px;opacity:.95}
+.objectives{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.25);border-radius:var(--radius);padding:12px 18px;margin-top:16px}
+.objectives h3{font-size:1rem;margin:0 0 .3em}
+.objectives ul{margin:0;padding-left:1.2em}
+/* ---------- section nav ---------- */
+.secnav{position:sticky;top:0;z-index:20;background:var(--nav-bg);backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
+.secnav .wrap{display:flex;gap:6px;overflow-x:auto;padding-top:8px;padding-bottom:8px;scrollbar-width:thin}
+#secnav-in{scroll-target-group:auto}
+.secnav a{flex:0 0 auto;text-decoration:none;color:var(--muted);font-size:.85rem;padding:5px 12px;border-radius:999px;border:1px solid var(--line);background:var(--surface);white-space:nowrap}
+.secnav a:hover{color:var(--ink);border-color:var(--border-strong)}
+.secnav a:is(:target-current,.on){background:var(--ch);border-color:var(--ch);color:#fff}
+/* ---------- sections ---------- */
+main{padding:22px 0 40px}
+.sec{background:var(--card);border-radius:var(--radius);box-shadow:var(--shadow);padding:24px 26px;margin:0 0 26px}
+main>.sec:not(:first-child){content-visibility:auto;contain-intrinsic-size:auto 48rem}
+.sec-head{display:flex;align-items:center;gap:12px;border-bottom:2px solid var(--line);padding-bottom:10px;margin-bottom:12px}
+.sec-no{background:var(--ch);color:#fff;font-weight:700;border-radius:10px;padding:4px 10px;font-size:1.05rem}
+.sec-head h2{margin:0;font-size:1.45rem}
+.obj{color:var(--muted);font-size:.92rem;margin-top:0}
+.sub{margin-top:22px}
+.sub>h3{font-size:1.15rem;display:flex;align-items:center;gap:8px}
+.tag{display:inline-grid;place-items:center;width:1.7em;height:1.7em;border-radius:8px;background:var(--tint);color:var(--brand-ink);font-size:.85em}
+/* ---------- content boxes ---------- */
+.concept{background:var(--tint);border-left:5px solid var(--brand);border-radius:10px;padding:12px 16px;margin:12px 0}
+.concept h4{color:var(--brand-ink);margin:0 0 .3em;font-size:1rem}
+.concept h4::before{content:"\1F4A1  "}
+.note{background:var(--warn-bg);border-left:5px solid var(--warn);border-radius:10px;padding:10px 16px;margin:12px 0;font-size:.95rem}
+.example{border:1px dashed var(--border-strong);border-radius:10px;padding:12px 16px;margin:12px 0}
+.example h4{margin:0 0 .3em;font-size:1rem}
+.explore{container-type:inline-size;background:var(--explore-bg);border:1px solid var(--explore-border);border-radius:var(--radius);padding:16px 18px;margin:16px 0}
+.explore>h4{color:var(--explore);margin:0 0 .3em;font-size:1.05rem}
+.explore>h4::before{content:"\1F50D  "}
+.explore .task{margin-top:0}
+.think{background:var(--surface);border-radius:10px;padding:8px 12px;border:1px solid var(--think-border);font-size:.95rem}
+.think::before{content:"\1F914  Think: ";font-weight:600;color:var(--explore)}
+.stage{margin:12px 0;display:flex;flex-wrap:wrap;gap:14px;align-items:flex-start}
+.stage svg,.stage canvas{width:100%;max-width:640px;height:auto;background:#ffffff;color:#1e293b;border:1px solid var(--line);border-radius:10px;touch-action:none;user-select:none;-webkit-user-select:none}
+.stage .side{flex:1 1 220px;min-width:200px}
+@container (max-width:560px){.stage{flex-direction:column}.stage .side{width:100%}}
+.controls{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;margin:10px 0}
+.slider{display:flex;align-items:center;gap:8px;font-size:.95rem}
+.slider input[type=range]{width:170px;accent-color:var(--explore)}
+.sl-val{min-width:3.2em;font-weight:600;font-variant-numeric:tabular-nums}
+.readout{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:10px 14px;font-variant-numeric:tabular-nums;margin:8px 0}
+.readout table{border-collapse:collapse}
+.readout td,.readout th{padding:3px 10px;border-bottom:1px solid var(--line);text-align:left}
+.btn{font:inherit;font-size:.9rem;cursor:pointer;border:1px solid var(--brand);background:var(--brand);color:#fff;border-radius:9px;padding:6px 14px;text-decoration:none;display:inline-flex;align-items:center;gap:6px}
+.btn:hover{filter:brightness(1.08)}
+.btn.ghost{background:var(--surface);color:var(--brand)}
+.btn.sm{padding:2px 9px;font-size:.8rem}
+.top .btn.ghost{background:transparent;color:#e2e8f0;border-color:#475569}
+input[type=number],input[type=text],select{font:inherit;padding:5px 8px;border:1px solid var(--border-strong);border-radius:8px;background:var(--surface);color:var(--ink)}
+input[type=number]{width:7em}
+.ok-text{color:var(--ok);font-weight:600}.bad-text{color:var(--bad);font-weight:600}
+.pill{display:inline-block;padding:1px 9px;border-radius:999px;background:var(--tint);color:var(--brand-ink);font-size:.82rem}
+details.hint{margin:8px 0;background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:6px 12px}
+details.hint summary{cursor:pointer;font-weight:600;color:var(--brand-ink)}
+@media (prefers-reduced-motion:no-preference){
+  details.hint::details-content{interpolate-size:allow-keywords;block-size:0;overflow:clip;transition:block-size .22s ease,content-visibility .22s allow-discrete}
+  details.hint[open]::details-content{block-size:auto}
+}
+table.data{border-collapse:collapse;margin:8px 0;background:var(--surface)}
+table.data th,table.data td{border:1px solid var(--border-strong);padding:4px 10px;text-align:center}
+table.data th{background:var(--surface-2)}
+/* ---------- SVG drawing conventions ---------- */
+.handle{fill:var(--brand);stroke:#fff;stroke-width:2.5;cursor:grab;filter:drop-shadow(0 1px 2px rgba(0,0,0,.35))}
+.handle:hover{fill:var(--brand-ink)}
+.handle.dragging{cursor:grabbing}
+.lbl{font:600 15px "Times New Roman",serif;font-style:italic;fill:#1e293b;pointer-events:none}
+.lbl-s{font:13px "Segoe UI",sans-serif;fill:#64748b;pointer-events:none}
+.gridline{stroke:#eef2f7;stroke-width:1}
+.axis{stroke:#94a3b8;stroke-width:1.3}
+/* ---------- PURE HTML MATH TYPOGRAPHY ---------- */
+.math{font-family:"Cambria Math","Cambria","Times New Roman",serif;font-size:1.06em;white-space:nowrap}
+.math i,i.v{font-family:"Times New Roman",serif;font-style:italic}
+.eq{display:block;text-align:center;margin:.7em 0;font-family:"Cambria Math","Cambria","Times New Roman",serif;font-size:1.12em;line-height:2}
+.frac{display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;margin:0 .12em;line-height:1.2;font-size:.95em}
+.frac>span{display:block;padding:0 .25em;text-align:center}
+.frac>span:first-child{border-bottom:1.5px solid currentColor}
+.sqrt{white-space:nowrap}
+.sqrt>span{border-top:1.5px solid currentColor;padding:0 .12em;margin-left:.05em}
+.box{display:inline-block;min-width:1.6em;border:1.5px dashed var(--border-strong);border-radius:4px;text-align:center;padding:0 .2em}
+.hl1{color:var(--c1);font-weight:600}.hl2{color:var(--c2);font-weight:600}.hl3{color:var(--c3);font-weight:600}.hl4{color:var(--c4);font-weight:600}
+/* ---------- GeoGebra cards ---------- */
+.ggb-card{background:var(--ggb-bg);border:1px solid var(--ggb-border);border-radius:var(--radius);padding:14px 16px;margin:16px 0}
+.ggb-head{display:flex;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:4px}
+.ggb-badge{background:var(--ggb);color:#fff;font-size:.72rem;font-weight:700;letter-spacing:.04em;border-radius:6px;padding:2px 7px;text-transform:uppercase}
+.ggb-by{color:var(--muted);font-size:.85rem}
+.ggb-task{font-size:.95rem}
+.ggb-actions{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:8px}
+.ggb-card .btn{background:var(--ggb);border-color:var(--ggb);color:#fff}
+.ggb-card .btn.ghost{background:var(--surface);color:var(--ggb)}
+.ggb-note{color:var(--muted);font-size:.8rem}
+.ggb-frame{margin-top:12px;overflow:auto;background:#ffffff;border-radius:10px}
+.ggb-frame iframe{display:block;border:0;max-width:100%}
+/* ---------- Quick-check quiz ---------- */
+.quiz{border:1px solid var(--line);border-radius:var(--radius);padding:14px 16px;margin:18px 0;background:var(--surface-2)}
+.quiz-head{font-weight:700;color:var(--ok);margin-bottom:6px}
+.q-item{border-top:1px solid var(--line);padding:12px 0}
+.q-item:first-of-type{border-top:0}
+.q-top{display:flex;gap:8px;align-items:center;margin-bottom:4px}
+.q-no{font-weight:700;color:var(--muted)}
+.lv{font-size:.72rem;font-weight:700;border-radius:6px;padding:1px 7px}
+.lv1{background:var(--lv1-bg);color:var(--lv1-ink)}.lv2{background:var(--lv2-bg);color:var(--lv2-ink)}
+.q-item.done .q-no::after{content:" \2714";color:var(--ok)}
+.q-opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:8px;margin-top:8px}
+.q-opt{font:inherit;text-align:left;display:flex;gap:8px;align-items:center;background:var(--surface);border:1.5px solid var(--border-strong);border-radius:10px;padding:8px 12px;cursor:pointer;color:var(--ink)}
+.q-opt:hover:not(:disabled){border-color:var(--brand)}
+.q-opt:disabled{cursor:default}
+.q-letter{font-weight:700;color:var(--muted)}
+.q-opt.right{border-color:var(--ok);background:var(--ok-bg)}
+.q-opt.wrong{border-color:var(--bad);background:var(--bad-bg);opacity:.8}
+.q-input{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:8px}
+.q-fb{margin-top:8px;font-weight:600}
+.q-fb.ok{color:var(--ok)}.q-fb.bad{color:var(--bad)}
+.q-sol{margin-top:8px;background:var(--surface);border-left:4px solid var(--ok);border-radius:8px;padding:8px 12px;font-size:.95rem}
+.q-show{margin-left:4px}
+/* ---------- footer ---------- */
+.foot{border-top:1px solid var(--line);background:var(--card);padding:18px 0;font-size:.9rem}
+.foot .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
+#mx-errors{position:fixed;bottom:10px;left:10px;right:10px;background:var(--bad);color:#fff;padding:8px 12px;border-radius:8px;font:13px monospace;z-index:99}
+@media (max-width:640px){.sec{padding:18px 14px}.hero h1{font-size:1.55rem}.slider input[type=range]{width:130px}}
+@media print{.secnav,.top,.ggb-actions,.foot,.skip-link{display:none}.sec{box-shadow:none;border:1px solid #ccc;break-inside:avoid-page;content-visibility:visible}.hero{color:#000;background:none}}
+</style>
+<style>
+/* ---- Chapter 11 specific CSS ---- */
+.ex-grid{display:grid;grid-template-columns:1fr auto;gap:16px;align-items:center}
+@media (max-width:680px){.ex-grid{grid-template-columns:1fr}}
+.ex-fig{display:block;max-width:300px;width:100%;height:auto;background:#ffffff;color:#1e293b;border:1px solid var(--line);border-radius:10px;margin:8px auto}
+.steps{margin:.4em 0;padding-left:1.35em}
+.steps li{margin:.28em 0}
+.mode-bar{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0}
+.mode-btn.active{background:var(--explore);border-color:var(--explore);color:#fff}
+.formula-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px;margin:10px 0}
+.f-box{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:10px 14px;text-align:center}
+.f-box .f-lbl{font-size:.82rem;color:var(--muted);margin-bottom:2px}
+.svg-note{font:12.5px "Segoe UI",sans-serif;fill:#475569;pointer-events:none}
+.svg-val{font:600 13.5px "Segoe UI",sans-serif;fill:#0e7490;pointer-events:none}
+</style>
+</head>
+<body data-chapter="s2-ch11-areas-volumes-2" style="--ch:#06b6d4;--ch2:#0e7490">
+<a class="skip-link" href="#main-content">Skip to main content</a>
+
+<header class="top">
+  <div class="wrap top-in">
+    <a href="../../index.html">&larr; F2 Math Hub 總目錄</a>
+    <div class="tools">
+      <span class="prog-pill" id="mx-prog">Quick checks: 0/0</span>
+      <button class="btn ghost sm" type="button" data-fs="-1" title="Smaller text" aria-label="Decrease text size">A&minus;</button>
+      <button class="btn ghost sm" type="button" data-fs="1" title="Larger text (projector)" aria-label="Increase text size">A+</button>
+      <button class="btn ghost sm" type="button" id="mx-theme" title="Switch theme (Auto / Light / Dark)" aria-label="Switch color theme">Theme: Auto</button>
+    </div>
+  </div>
+</header>
+
+<div class="hero">
+  <div class="wrap">
+    <p class="kicker">Secondary 2 &middot; Book 2B &middot; Chapter 11</p>
+    <h1>Areas and Volumes (II) <span class="zh">面積與體積（二）</span></h1>
+    <p class="lead">Unroll circumferences, measure arc lengths and perimeters of sectors, dissect circles into parallelograms to discover sector areas, and unfold 3-D circular cylinders into 2-D nets to master volumes and surface areas.</p>
+    <div class="objectives">
+      <h3>Learning objectives</h3>
+      <ul>
+        <li>Revise circumferences and areas of circles, and express answers in exact terms of <span class="math">&pi;</span> or as decimal approximations.</li>
+        <li>Calculate lengths of arcs, perimeters of sectors, and areas of sectors using <span class="math">&theta; / 360&deg;</span> and <span class="math"><span class="frac"><span>1</span><span>2</span></span><i>rl</i></span>, and solve for unknown radii or central angles.</li>
+        <li>Find volumes of both right and oblique circular cylinders using <span class="math"><i>V</i> = &pi;<i>r</i><sup>2</sup><i>h</i></span>.</li>
+        <li>Find curved surface areas and total surface areas of right circular cylinders, including open-top containers and pipes.</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<nav class="secnav" aria-label="Chapter sections"><div class="wrap" id="secnav-in"></div></nav>
+
+<main class="wrap" id="main-content" tabindex="-1">
+
+  <!-- ==================== SECTION 11.1 ==================== -->
+  <section class="sec" id="s11-1" data-nav="11.1 Lengths of Arcs">
+    <div class="sec-head"><span class="sec-no">11.1</span><h2>Lengths of Arcs</h2></div>
+    <p class="obj">Objective: Revise circumferences of circles and understand how the length of an arc is proportional to its central angle.</p>
+
+    <div class="sub" id="s11-1a">
+      <h3><span class="tag">A</span> Revision on Circumferences of Circles</h3>
+
+      <div class="concept">
+        <h4>Circumference of a Circle</h4>
+        <p>For any circle with radius <span class="math"><i>r</i></span> and diameter <span class="math"><i>d</i> = 2<i>r</i></span>, the ratio of its circumference <span class="math"><i>C</i></span> to its diameter <span class="math"><i>d</i></span> is always the constant <span class="math">&pi;</span> (<span class="math">&pi; &approx; 3.14159...</span>).</p>
+        <p class="eq"><span class="math"><i>C</i> = 2&pi;<i>r</i> = &pi;<i>d</i></span></p>
+        <p>When solving problems, leave answers in <b>terms of <span class="math">&pi;</span></b> for exact values (e.g. <span class="math">12&pi; cm</span>), or substitute <span class="math">&pi; &approx; 3.14</span>, <span class="math"><span class="frac"><span>22</span><span>7</span></span></span>, or the calculator <span class="math">&pi;</span> key as instructed.</p>
+      </div>
+
+      <div class="note">
+        <b>Watch out for semicircles!</b> The <b>perimeter of a semicircle</b> is <em>not</em> just half the circumference. It includes the straight diameter: <span class="math">Perimeter = <span class="frac"><span>1</span><span>2</span></span>(2&pi;<i>r</i>) + 2<i>r</i> = &pi;<i>r</i> + 2<i>r</i></span>.
+      </div>
+
+      <div class="explore">
+        <h4>Exploration 11.1A &nbsp;Unrolling a Wheel&rsquo;s Circumference</h4>
+        <p class="task">Adjust the diameter <span class="math"><i>d</i></span> and drag the <b>Roll progress</b> slider (or press <b>Roll</b>) to unroll the circle&rsquo;s rim along the ruler. Watch how far one full revolution reaches in multiples of <span class="math"><i>d</i></span>.</p>
+        <div class="stage">
+          <svg id="ex11-1a" viewBox="0 0 600 300" aria-label="Rolling circle circumference unroller"></svg>
+          <div class="side">
+            <div class="readout" id="ex11-1a-out"></div>
+            <div class="controls" id="ex11-1a-ctl"></div>
+          </div>
+        </div>
+        <p class="think">No matter whether <span class="math"><i>d</i> = 2 cm</span> or <span class="math"><i>d</i> = 6 cm</span>, where on the <span class="math"><i>d</i></span>-scale does one full revolution always land? Why does <span class="math"><i>C</i> &divide; <i>d</i></span> never change?</p>
+      </div>
+
+      <div class="example">
+        <h4>Example 11.1A(1) &nbsp;Finding circumference and radius</h4>
+        <p>(a) A circular bicycle wheel has radius <span class="math">35 cm</span>. Find its circumference (i) in terms of <span class="math">&pi;</span>, and (ii) taking <span class="math">&pi; = <span class="frac"><span>22</span><span>7</span></span></span>. How far does the bicycle travel in 10 revolutions?</p>
+        <ol class="steps">
+          <li>(i) <span class="math"><i>C</i> = 2&pi;<i>r</i> = 2&pi;(35) = <b>70&pi; cm</b></span></li>
+          <li>(ii) <span class="math"><i>C</i> &approx; 2 &times; <span class="frac"><span>22</span><span>7</span></span> &times; 35 = <b>220 cm</b></span></li>
+          <li>Distance in 10 revolutions <span class="math">&approx; 10 &times; 220 = 2200 cm = <b>22 m</b></span></li>
+        </ol>
+        <p>(b) A circular pond has a circumference of <span class="math">40&pi; m</span>. Find its diameter and radius.</p>
+        <ol class="steps">
+          <li><span class="math">&pi;<i>d</i> = 40&pi; &rArr; <b><i>d</i> = 40 m</b></span>, and <span class="math"><i>r</i> = <span class="frac"><span>40</span><span>2</span></span> = <b>20 m</b></span>.</li>
+        </ol>
+      </div>
+
+      <div class="example">
+        <h4>Example 11.1A(2) &nbsp;Perimeter of a composite semicircle figure</h4>
+        <div class="ex-grid">
+          <div>
+            <p>The figure shows a semicircle of diameter <span class="math">14 cm</span>. Taking <span class="math">&pi; = <span class="frac"><span>22</span><span>7</span></span></span>, find its perimeter.</p>
+            <ol class="steps">
+              <li>Curved arc length <span class="math">= <span class="frac"><span>1</span><span>2</span></span> &times; &pi;<i>d</i> &approx; <span class="frac"><span>1</span><span>2</span></span> &times; <span class="frac"><span>22</span><span>7</span></span> &times; 14 = 22 cm</span></li>
+              <li>Perimeter <span class="math">= curved arc + diameter = 22 + 14 = <b>36 cm</b></span></li>
+            </ol>
+          </div>
+          <svg class="ex-fig" viewBox="0 0 260 150" aria-label="Semicircle of diameter 14 cm">
+            <path d="M 40 110 A 90 90 0 0 1 220 110 Z" fill="#ecfeff" stroke="#0e7490" stroke-width="2.5"/>
+            <line x1="40" y1="110" x2="220" y2="110" stroke="#1e293b" stroke-width="2.5"/>
+            <circle cx="130" cy="110" r="3" fill="#1e293b"/>
+            <text x="108" y="132" class="svg-val">d = 14 cm</text>
+            <text x="86" y="54" class="svg-note">curved arc = &#189;(&pi;d)</text>
+          </svg>
+        </div>
+      </div>
+
+      <div class="ggb-card" data-ggb="cXR3MHsK" data-title="Circumference of Circles" data-author="Anthony OR" data-h="500">
+        <p>Drag the slider to roll out the circle and compare its circumference against its diameter.</p>
+      </div>
+
+      <div class="ggb-card" data-ggb="ptsphpf8" data-title="Circumference String Unwrap" data-author="Irina Boyadzhiev" data-h="500">
+        <p>Unwrap the string wrapped around the circle and check how many diameters long the string is.</p>
+      </div>
+
+      <div data-quiz="q11-1a"></div>
+    </div>
+
+    <div class="sub" id="s11-1b">
+      <h3><span class="tag">B</span> Lengths of Arcs</h3>
+
+      <div class="concept">
+        <h4>Arc Length Formula</h4>
+        <p>An <b>arc</b> is a part of the circumference of a circle. A full circle has central angle <span class="math">360&deg;</span>, so an arc subtending a central angle <span class="math">&theta;</span> at the centre <span class="math"><i>O</i></span> takes up the fraction <span class="math"><span class="frac"><span>&theta;</span><span>360&deg;</span></span></span> of the whole circumference:</p>
+        <p class="eq"><span class="math">Arc length <i>l</i> = <span class="frac"><span>&theta;</span><span>360&deg;</span></span> &times; 2&pi;<i>r</i></span></p>
+        <div class="formula-grid">
+          <div class="f-box">
+            <div class="f-lbl">Perimeter of a sector</div>
+            <span class="math"><i>P</i> = <i>l</i> + 2<i>r</i></span>
+          </div>
+          <div class="f-box">
+            <div class="f-lbl">Finding central angle <span class="math">&theta;</span></div>
+            <span class="math">&theta; = <span class="frac"><span><i>l</i></span><span>2&pi;<i>r</i></span></span> &times; 360&deg;</span>
+          </div>
+          <div class="f-box">
+            <div class="f-lbl">Finding radius <span class="math"><i>r</i></span></div>
+            <span class="math"><i>r</i> = <span class="frac"><span><i>l</i> &times; 360&deg;</span><span>2&pi;&theta;</span></span></span>
+          </div>
+        </div>
+      </div>
+
+      <div class="explore">
+        <h4>Exploration 11.1B &nbsp;Arc Length &amp; Sector Perimeter Explorer</h4>
+        <p class="task">Drag the blue point <i>B</i> around the circle (or use the sliders and preset buttons) to change the central angle <span class="math">&theta;</span> and radius <span class="math"><i>r</i></span>. Compare the arc length <span class="math"><i>l</i></span> with the full sector perimeter <span class="math"><i>l</i> + 2<i>r</i></span>.</p>
+        <div class="stage">
+          <svg id="ex11-1b" viewBox="0 0 600 340" aria-label="Draggable arc length explorer"></svg>
+          <div class="side">
+            <div class="readout" id="ex11-1b-out"></div>
+            <div class="controls" id="ex11-1b-ctl"></div>
+          </div>
+        </div>
+        <p class="think">If you double the central angle <span class="math">&theta;</span> while keeping <span class="math"><i>r</i></span> unchanged, the arc length <span class="math"><i>l</i></span> doubles. Does the sector&rsquo;s perimeter <span class="math"><i>l</i> + 2<i>r</i></span> also double? Why or why not?</p>
+      </div>
+
+      <div class="example">
+        <h4>Example 11.1B(1) &nbsp;Finding arc length and perimeter of a sector</h4>
+        <div class="ex-grid">
+          <div>
+            <p>In the figure, sector <span class="math"><i>OAB</i></span> has radius <span class="math">9 cm</span> and central angle <span class="math">120&deg;</span>. Find, in terms of <span class="math">&pi;</span> and correct to 3 significant figures:</p>
+            <p>(a) the length of arc <span class="math"><i>AB</i></span>, &nbsp;&nbsp;(b) the perimeter of sector <span class="math"><i>OAB</i></span>.</p>
+            <ol class="steps">
+              <li>(a) <span class="math">Arc length <i>l</i> = <span class="frac"><span>120&deg;</span><span>360&deg;</span></span> &times; 2&pi;(9) = <span class="frac"><span>1</span><span>3</span></span> &times; 18&pi; = <b>6&pi; cm</b> &approx; <b>18.8 cm</b></span></li>
+              <li>(b) <span class="math">Perimeter = <i>l</i> + 2<i>r</i> = <b>(6&pi; + 18) cm</b> &approx; 18.85 + 18 &approx; <b>36.8 cm</b></span></li>
+            </ol>
+          </div>
+          <svg class="ex-fig" viewBox="0 0 260 190" aria-label="Sector OAB with radius 9 cm and angle 120 degrees">
+            <path d="M 135 135 L 220 135 A 85 85 0 0 0 92.5 61.4 Z" fill="#ecfeff" stroke="#1e293b" stroke-width="2"/>
+            <path d="M 220 135 A 85 85 0 0 0 92.5 61.4" fill="none" stroke="#06b6d4" stroke-width="4"/>
+            <path d="M 157 135 A 22 22 0 0 0 124 116" fill="none" stroke="#dc2626" stroke-width="1.8"/>
+            <text x="128" y="153" class="lbl">O</text>
+            <text x="224" y="140" class="lbl">A</text>
+            <text x="80" y="54" class="lbl">B</text>
+            <text x="135" y="106" class="svg-val" fill="#dc2626">120&deg;</text>
+            <text x="166" y="152" class="svg-note">9 cm</text>
+          </svg>
+        </div>
+      </div>
+
+      <div class="example">
+        <h4>Example 11.1B(2) &nbsp;Finding an unknown central angle or radius</h4>
+        <p>The length of arc <span class="math"><i>PQ</i></span> in a circle of radius <span class="math">15 cm</span> is <span class="math">10&pi; cm</span>. Find <span class="math">&ang;<i>POQ</i></span>.</p>
+        <ol class="steps">
+          <li>Let <span class="math">&ang;<i>POQ</i> = &theta;</span>. By the arc length formula:</li>
+          <li><span class="math"><span class="frac"><span>&theta;</span><span>360&deg;</span></span> &times; 2&pi;(15) = 10&pi;</span></li>
+          <li><span class="math"><span class="frac"><span>&theta;</span><span>360&deg;</span></span> &times; 30&pi; = 10&pi; &rArr; <span class="frac"><span>&theta;</span><span>360&deg;</span></span> = <span class="frac"><span>10&pi;</span><span>30&pi;</span></span> = <span class="frac"><span>1</span><span>3</span></span></span></li>
+          <li><span class="math">&theta; = <span class="frac"><span>1</span><span>3</span></span> &times; 360&deg; = <b>120&deg;</b></span></li>
+        </ol>
+      </div>
+
+      <div class="ggb-card" data-ggb="T2rvFuTY" data-title="Arc Length Exploration" data-author="Ben Graber" data-h="500">
+        <p>Vary the radius and central angle in the applet and check how the arc length changes proportionally.</p>
+      </div>
+
+      <div class="ggb-card" data-ggb="EyaJsH4g" data-title="Arc Lengths (Degrees)" data-author="Toh Wee Teck" data-h="500">
+        <p>Practise calculating arc lengths in degrees and compare exact values with decimal approximations.</p>
+      </div>
+
+      <div data-quiz="q11-1b"></div>
+    </div>
+  </section>
+
+  <!-- ==================== SECTION 11.2 ==================== -->
+  <section class="sec" id="s11-2" data-nav="11.2 Areas of Sectors">
+    <div class="sec-head"><span class="sec-no">11.2</span><h2>Areas of Sectors</h2></div>
+    <p class="obj">Objective: Revise areas of circles through sector dissection and master both formulas for the area of a sector.</p>
+
+    <div class="sub" id="s11-2a">
+      <h3><span class="tag">A</span> Revision on Areas of Circles</h3>
+
+      <div class="concept">
+        <h4>Area of a Circle</h4>
+        <p>Cut a circle of radius <span class="math"><i>r</i></span> into <span class="math"><i>n</i></span> equal sectors and rearrange them alternately pointing up and down. The pieces interlock into a shape resembling a parallelogram of <b>base <span class="math">&pi;<i>r</i></span></b> (half the circumference) and <b>height <span class="math"><i>r</i></span></b>. As <span class="math"><i>n</i></span> becomes very large, the shape becomes a rectangle of area <span class="math">&pi;<i>r</i> &times; <i>r</i></span>:</p>
+        <p class="eq"><span class="math"><i>A</i> = &pi;<i>r</i><sup>2</sup></span></p>
+        <p>Remember: if given the diameter <span class="math"><i>d</i></span>, first find the radius <span class="math"><i>r</i> = <span class="frac"><span><i>d</i></span><span>2</span></span></span> before squaring!</p>
+      </div>
+
+      <div class="explore">
+        <h4>Exploration 11.2A &nbsp;Dissecting a Circle into a Parallelogram</h4>
+        <p class="task">Increase the number of sectors <span class="math"><i>n</i></span> and slide <b>Rearrange</b> from 0% to 100% (or click <b>Animate</b>). Observe how the curved arcs form the top and bottom edges of length <span class="math">&pi;<i>r</i></span>.</p>
+        <div class="stage">
+          <svg id="ex11-2a" viewBox="0 0 600 300" aria-label="Circle sector rearrangement into parallelogram"></svg>
+          <div class="side">
+            <div class="readout" id="ex11-2a-out"></div>
+            <div class="controls" id="ex11-2a-ctl"></div>
+          </div>
+        </div>
+        <p class="think">Why is the base of the rearranged figure <span class="math">&pi;<i>r</i></span> instead of the full circumference <span class="math">2&pi;<i>r</i></span>? What happens to the wavy top and bottom edges as <span class="math"><i>n</i></span> increases?</p>
+      </div>
+
+      <div class="example">
+        <h4>Example 11.2A(1) &nbsp;Area of a circle and a circular ring (annulus)</h4>
+        <div class="ex-grid">
+          <div>
+            <p>A circular garden of radius <span class="math">6 m</span> is surrounded by a paved path so that the outer radius is <span class="math">10 m</span>. Find the area of the paved path (a) in terms of <span class="math">&pi;</span>, and (b) correct to 3 significant figures.</p>
+            <ol class="steps">
+              <li>Area of outer circle <span class="math">= &pi;(10<sup>2</sup>) = 100&pi; m<sup>2</sup></span></li>
+              <li>Area of garden <span class="math">= &pi;(6<sup>2</sup>) = 36&pi; m<sup>2</sup></span></li>
+              <li>(a) Area of path <span class="math">= 100&pi; &minus; 36&pi; = <b>64&pi; m<sup>2</sup></b></span></li>
+              <li>(b) <span class="math">64&pi; &approx; <b>201 m<sup>2</sup></b></span> (corr. to 3 sig. fig.)</li>
+            </ol>
+          </div>
+          <svg class="ex-fig" viewBox="0 0 220 200" aria-label="Concentric circles with radii 6 m and 10 m">
+            <circle cx="110" cy="100" r="80" fill="#cffafe" stroke="#0e7490" stroke-width="2"/>
+            <circle cx="110" cy="100" r="48" fill="#ffffff" stroke="#1e293b" stroke-width="2"/>
+            <circle cx="110" cy="100" r="3" fill="#1e293b"/>
+            <line x1="110" y1="100" x2="158" y2="100" stroke="#2563eb" stroke-width="2"/>
+            <line x1="110" y1="100" x2="110" y2="20" stroke="#dc2626" stroke-width="2"/>
+            <text x="122" y="94" class="svg-val" fill="#2563eb">6 m</text>
+            <text x="115" y="58" class="svg-val" fill="#dc2626">10 m</text>
+          </svg>
+        </div>
+      </div>
+
+      <div class="example">
+        <h4>Example 11.2A(2) &nbsp;Finding the radius from the area</h4>
+        <p>The area of a circular disc is <span class="math">154 cm<sup>2</sup></span>. Taking <span class="math">&pi; = <span class="frac"><span>22</span><span>7</span></span></span>, find its radius and diameter.</p>
+        <ol class="steps">
+          <li><span class="math">&pi;<i>r</i><sup>2</sup> = 154 &rArr; <span class="frac"><span>22</span><span>7</span></span><i>r</i><sup>2</sup> = 154</span></li>
+          <li><span class="math"><i>r</i><sup>2</sup> = 154 &times; <span class="frac"><span>7</span><span>22</span></span> = 49</span></li>
+          <li><span class="math"><b><i>r</i> = 7 cm</b></span> (since <span class="math"><i>r</i> &gt; 0</span>), so diameter <span class="math"><i>d</i> = 2 &times; 7 = <b>14 cm</b></span>.</li>
+        </ol>
+      </div>
+
+      <div class="ggb-card" data-ggb="fyqAUV22" data-title="Area of Circles" data-author="Anthony Or" data-h="500">
+        <p>Cut the circle into sectors and rearrange them to justify the formula <span class="math"><i>A</i> = &pi;<i>r</i><sup>2</sup></span>.</p>
+      </div>
+
+      <div class="ggb-card" data-ggb="peuwuxja" data-title="Circle Area by Rearranging Sectors" data-author="GeoGebra Content Team" data-h="500">
+        <p>Increase the number of slices and watch the curved boundary straighten into a rectangle.</p>
+      </div>
+
+      <div data-quiz="q11-2a"></div>
+    </div>
+
+    <div class="sub" id="s11-2b">
+      <h3><span class="tag">B</span> Areas of Sectors</h3>
+
+      <div class="concept">
+        <h4>Two Formulas for the Area of a Sector</h4>
+        <p>Just like arc length, the area of a sector is proportional to its central angle <span class="math">&theta;</span>:</p>
+        <p class="eq"><span class="math">Area of sector <i>A</i> = <span class="frac"><span>&theta;</span><span>360&deg;</span></span> &times; &pi;<i>r</i><sup>2</sup></span></p>
+        <p>Notice that <span class="math"><span class="frac"><span>&theta;</span><span>360&deg;</span></span> &times; &pi;<i>r</i><sup>2</sup> = <span class="frac"><span>1</span><span>2</span></span><i>r</i> &times; (<span class="frac"><span>&theta;</span><span>360&deg;</span></span> &times; 2&pi;<i>r</i>) = <span class="frac"><span>1</span><span>2</span></span><i>r</i><i>l</i></span>, where <span class="math"><i>l</i></span> is the arc length! Think of a sector as a curved triangle of base <span class="math"><i>l</i></span> and height <span class="math"><i>r</i></span>:</p>
+        <p class="eq"><span class="math">Area of sector <i>A</i> = <span class="frac"><span>1</span><span>2</span></span><i>r</i><i>l</i></span></p>
+      </div>
+
+      <div class="explore">
+        <h4>Exploration 11.2B &nbsp;Comparing <span class="math"><span class="frac"><span>&theta;</span><span>360&deg;</span></span>&pi;<i>r</i><sup>2</sup></span> and <span class="math"><span class="frac"><span>1</span><span>2</span></span><i>rl</i></span></h4>
+        <p class="task">Drag point <i>B</i> on the circle to change <span class="math">&theta;</span>, adjust radius <span class="math"><i>r</i></span>, and toggle <b>Dissect into mini-triangles</b> to see why a sector has the exact same area as a triangle of base <span class="math"><i>l</i></span> and height <span class="math"><i>r</i></span>.</p>
+        <div class="stage">
+          <svg id="ex11-2b" viewBox="0 0 600 310" aria-label="Sector area versus half r l explorer"></svg>
+          <div class="side">
+            <div class="readout" id="ex11-2b-out"></div>
+            <div class="controls" id="ex11-2b-ctl"></div>
+          </div>
+        </div>
+        <p class="think">When you know the radius <span class="math"><i>r</i></span> and arc length <span class="math"><i>l</i></span>, why is <span class="math"><i>A</i> = <span class="frac"><span>1</span><span>2</span></span><i>rl</i></span> quicker than finding <span class="math">&theta;</span> first?</p>
+      </div>
+
+      <div class="example">
+        <h4>Example 11.2B(1) &nbsp;Using both sector area formulas</h4>
+        <p>(a) Find the area of a sector of radius <span class="math">12 cm</span> and central angle <span class="math">150&deg;</span> in terms of <span class="math">&pi;</span>.</p>
+        <ol class="steps">
+          <li><span class="math"><i>A</i> = <span class="frac"><span>150&deg;</span><span>360&deg;</span></span> &times; &pi; &times; 12<sup>2</sup> = <span class="frac"><span>5</span><span>12</span></span> &times; 144&pi; = <b>60&pi; cm<sup>2</sup></b></span></li>
+        </ol>
+        <p>(b) A sector has radius <span class="math">10 cm</span> and arc length <span class="math">14 cm</span>. Find its area.</p>
+        <ol class="steps">
+          <li>Using <span class="math"><i>A</i> = <span class="frac"><span>1</span><span>2</span></span><i>r</i><i>l</i></span>: <span class="math"><i>A</i> = <span class="frac"><span>1</span><span>2</span></span> &times; 10 &times; 14 = <b>70 cm<sup>2</sup></b></span>.</li>
+        </ol>
+      </div>
+
+      <div class="example">
+        <h4>Example 11.2B(2) &nbsp;Solving for an unknown radius or central angle</h4>
+        <p>(a) The area of a sector with central angle <span class="math">135&deg;</span> is <span class="math">24&pi; cm<sup>2</sup></span>. Find its radius <span class="math"><i>r</i></span>.</p>
+        <ol class="steps">
+          <li><span class="math"><span class="frac"><span>135&deg;</span><span>360&deg;</span></span> &times; &pi;<i>r</i><sup>2</sup> = 24&pi; &rArr; <span class="frac"><span>3</span><span>8</span></span><i>r</i><sup>2</sup> = 24</span></li>
+          <li><span class="math"><i>r</i><sup>2</sup> = 24 &times; <span class="frac"><span>8</span><span>3</span></span> = 64 &rArr; <b><i>r</i> = 8 cm</b></span></li>
+        </ol>
+        <p>(b) A sector of radius <span class="math">6 cm</span> has area <span class="math">15&pi; cm<sup>2</sup></span>. Find its central angle <span class="math">&theta;</span>.</p>
+        <ol class="steps">
+          <li><span class="math"><span class="frac"><span>&theta;</span><span>360&deg;</span></span> &times; &pi;(6<sup>2</sup>) = 15&pi; &rArr; <span class="frac"><span>&theta;</span><span>360&deg;</span></span> = <span class="frac"><span>15</span><span>36</span></span> = <span class="frac"><span>5</span><span>12</span></span> &rArr; <b>&theta; = 150&deg;</b></span></li>
+        </ol>
+      </div>
+
+      <div class="ggb-card" data-ggb="AwWPUG2q" data-title="Length of an Arc and Area of a Sector" data-author="B Hanson" data-h="500">
+        <p>Adjust the angle and radius to inspect arc length and sector area side by side.</p>
+      </div>
+
+      <div class="ggb-card" data-ggb="nTUe4Nba" data-title="Area of a Sector Exploration" data-author="Tim Brzezinski" data-h="500">
+        <p>Explore how the shaded sector area relates to the full circle as a percentage and as a fraction.</p>
+      </div>
+
+      <div data-quiz="q11-2b"></div>
+    </div>
+  </section>
+
+  <!-- ==================== SECTION 11.3 ==================== -->
+  <section class="sec" id="s11-3" data-nav="11.3 Circular Cylinders">
+    <div class="sec-head"><span class="sec-no">11.3</span><h2>Circular Cylinders</h2></div>
+    <p class="obj">Objective: Calculate volumes of right and oblique circular cylinders, and find curved and total surface areas of right circular cylinders by unwrapping them into 2-D nets.</p>
+
+    <div class="sub" id="s11-3a">
+      <h3><span class="tag">A</span> Volumes of Circular Cylinders</h3>
+
+      <div class="concept">
+        <h4>Volume of a Circular Cylinder (Right &amp; Oblique)</h4>
+        <p>Like a prism, a circular cylinder has a uniform circular cross-section of area <span class="math">&pi;<i>r</i><sup>2</sup></span>. Its volume depends only on its <b>base area</b> and its <b>perpendicular height <span class="math"><i>h</i></span></b>:</p>
+        <p class="eq"><span class="math">Volume <i>V</i> = base area &times; height = &pi;<i>r</i><sup>2</sup><i>h</i></span></p>
+        <p>By <b>Cavalieri&rsquo;s Principle</b> (think of sliding a neat stack of coins sideways), an <b>oblique circular cylinder</b> with the same base radius <span class="math"><i>r</i></span> and the same perpendicular height <span class="math"><i>h</i></span> has the <b>exact same volume</b> as a right cylinder.</p>
+      </div>
+
+      <div class="explore">
+        <h4>Exploration 11.3A &nbsp;Right vs Oblique Cylinder (Coin-Stacking Explorer)</h4>
+        <p class="task">Vary the radius <span class="math"><i>r</i></span>, perpendicular height <span class="math"><i>h</i></span>, and <b>Slant angle</b>, and toggle <b>Coin slices</b>. Watch what happens to the perpendicular height, the slanted side, and the volume.</p>
+        <div class="stage">
+          <svg id="ex11-3a" viewBox="0 0 600 320" aria-label="Interactive right and oblique cylinder volume explorer"></svg>
+          <div class="side">
+            <div class="readout" id="ex11-3a-out"></div>
+            <div class="controls" id="ex11-3a-ctl"></div>
+          </div>
+        </div>
+        <p class="think">When you tilt the stack of coins so it becomes oblique, the slanted edge gets longer. Why does the volume stay <span class="math">&pi;<i>r</i><sup>2</sup><i>h</i></span> and <em>not</em> increase?</p>
+      </div>
+
+      <div class="example">
+        <h4>Example 11.3A(1) &nbsp;Finding volume, capacity, and unknown height</h4>
+        <p>(a) A right circular cylindrical water tank has base radius <span class="math">20 cm</span> and height <span class="math">50 cm</span>. Find its volume in terms of <span class="math">&pi;</span> and its capacity in litres (<span class="math">1 L = 1000 cm<sup>3</sup></span>, correct to 3 sig. fig.).</p>
+        <ol class="steps">
+          <li><span class="math"><i>V</i> = &pi;<i>r</i><sup>2</sup><i>h</i> = &pi;(20<sup>2</sup>)(50) = <b>20 000&pi; cm<sup>3</sup></b></span></li>
+          <li>Capacity <span class="math">&approx; <span class="frac"><span>20 000 &times; 3.14159...</span><span>1000</span></span> &approx; <b>62.8 L</b></span></li>
+        </ol>
+        <p>(b) An oblique circular cylinder has base radius <span class="math">5 cm</span> and volume <span class="math">250&pi; cm<sup>3</sup></span>. Find its perpendicular height <span class="math"><i>h</i></span>.</p>
+        <ol class="steps">
+          <li><span class="math">&pi;(5<sup>2</sup>)<i>h</i> = 250&pi; &rArr; 25<i>h</i> = 250 &rArr; <b><i>h</i> = 10 cm</b></span></li>
+        </ol>
+      </div>
+
+      <div class="example">
+        <h4>Example 11.3A(2) &nbsp;Hollow cylindrical pipe &amp; water-pouring problem</h4>
+        <div class="ex-grid">
+          <div>
+            <p>A metal pipe of length <span class="math">30 cm</span> has an outer radius of <span class="math">5 cm</span> and an inner radius of <span class="math">3 cm</span>. Find the volume of metal in the pipe in terms of <span class="math">&pi;</span>.</p>
+            <ol class="steps">
+              <li>Cross-sectional area (annulus) <span class="math">= &pi;(5<sup>2</sup> &minus; 3<sup>2</sup>) = 16&pi; cm<sup>2</sup></span></li>
+              <li>Volume of metal <span class="math">= 16&pi; &times; 30 = <b>480&pi; cm<sup>3</sup></b></span></li>
+            </ol>
+          </div>
+          <svg class="ex-fig" viewBox="0 0 240 190" aria-label="Hollow cylindrical pipe">
+            <path d="M 45 55 L 45 145 A 75 24 0 0 0 195 145 L 195 55 Z" fill="#cffafe" stroke="#0e7490" stroke-width="2"/>
+            <ellipse cx="120" cy="55" rx="75" ry="24" fill="#a5f3fc" stroke="#0e7490" stroke-width="2"/>
+            <ellipse cx="120" cy="55" rx="45" ry="14.4" fill="#ffffff" stroke="#1e293b" stroke-width="1.8"/>
+            <line x1="120" y1="55" x2="165" y2="55" stroke="#2563eb" stroke-width="1.8"/>
+            <line x1="120" y1="55" x2="120" y2="31" stroke="#dc2626" stroke-width="1.8"/>
+            <text x="132" y="51" class="svg-note">3 cm</text>
+            <text x="125" y="45" class="svg-note">5 cm</text>
+            <text x="200" y="105" class="svg-val">30 cm</text>
+          </svg>
+        </div>
+      </div>
+
+      <div class="ggb-card" data-ggb="vuh6sjug" data-title="Volume of cylinder" data-author="Joseph Marutollo &amp; Duane Habecker" data-h="500">
+        <p>Adjust the cylinder&rsquo;s radius and height to see how unit layers build up its volume.</p>
+      </div>
+
+      <div class="ggb-card" data-ggb="eBy7aXnK" data-title="Oblique and Right Cylinders Volume" data-author="karen.handy" data-h="500">
+        <p>Tilt the cylinder and verify that an oblique cylinder shares the same volume as a right cylinder of equal base and perpendicular height.</p>
+      </div>
+
+      <div data-quiz="q11-3a"></div>
+    </div>
+
+    <div class="sub" id="s11-3b">
+      <h3><span class="tag">B</span> Total Surface Areas of Right Circular Cylinders</h3>
+
+      <div class="concept">
+        <h4>Curved Surface Area &amp; Total Surface Area</h4>
+        <p>Cutting a closed right circular cylinder vertically and unwrapping it produces a <b>rectangle</b> of width <span class="math">2&pi;<i>r</i></span> (the base circumference) and height <span class="math"><i>h</i></span>, together with <b>two congruent circles</b> of radius <span class="math"><i>r</i></span>:</p>
+        <p class="eq"><span class="math">Curved surface area = 2&pi;<i>rh</i></span></p>
+        <p class="eq"><span class="math">Total surface area (closed) = 2&pi;<i>rh</i> + 2&pi;<i>r</i><sup>2</sup> = 2&pi;<i>r</i>(<i>h</i> + <i>r</i>)</span></p>
+        <p>Always check how many circular ends exist in context: an <b>open-top cup</b> has area <span class="math">2&pi;<i>rh</i> + &pi;<i>r</i><sup>2</sup></span> (1 base), while an <b>open-ended tube or soup-can label</b> has area <span class="math">2&pi;<i>rh</i></span> (0 bases).</p>
+      </div>
+
+      <div class="explore">
+        <h4>Exploration 11.3B &nbsp;Unwrapping a Cylinder into its 2-D Net</h4>
+        <p class="task">Slide <b>Unwrap</b> from 0% to 100% (or press <b>Animate</b>) to flatten the 3-D cylinder into its 2-D net. Switch between <b>Closed</b>, <b>Open top</b>, and <b>Tube</b> modes to see which circular bases count toward total surface area.</p>
+        <div class="stage">
+          <svg id="ex11-3b" viewBox="0 0 600 340" aria-label="Cylinder to 2D net unwrapping explorer"></svg>
+          <div class="side">
+            <div class="readout" id="ex11-3b-out"></div>
+            <div class="controls" id="ex11-3b-ctl"></div>
+          </div>
+        </div>
+        <p class="think">Why must the width of the unwrapped rectangle equal <span class="math">2&pi;<i>r</i></span>? If you double the height <span class="math"><i>h</i></span> while keeping <span class="math"><i>r</i></span> fixed, which part of the total surface area doubles and which part stays the same?</p>
+      </div>
+
+      <div class="example">
+        <h4>Example 11.3B(1) &nbsp;Curved and total surface area of a closed cylinder</h4>
+        <p>A closed right circular cylinder has base radius <span class="math">7 cm</span> and height <span class="math">12 cm</span>. Taking <span class="math">&pi; = <span class="frac"><span>22</span><span>7</span></span></span>, find:</p>
+        <p>(a) its curved surface area, &nbsp;&nbsp;(b) its total surface area.</p>
+        <ol class="steps">
+          <li>(a) <span class="math">Curved surface area = 2&pi;<i>rh</i> &approx; 2 &times; <span class="frac"><span>22</span><span>7</span></span> &times; 7 &times; 12 = <b>528 cm<sup>2</sup></b></span></li>
+          <li>(b) <span class="math">Area of two bases = 2&pi;<i>r</i><sup>2</sup> &approx; 2 &times; <span class="frac"><span>22</span><span>7</span></span> &times; 7<sup>2</sup> = 308 cm<sup>2</sup></span></li>
+          <li><span class="math">Total surface area = 528 + 308 = <b>836 cm<sup>2</sup></b></span></li>
+        </ol>
+      </div>
+
+      <div class="example">
+        <h4>Example 11.3B(2) &nbsp;Open-top cylindrical container &amp; painting cost</h4>
+        <p>An open-top cylindrical bucket has base radius <span class="math">10 cm</span> and height <span class="math">25 cm</span>. Its outer surface (curved wall and bottom base) is painted at a cost of <span class="math">HK&#36;0.20</span> per <span class="math">cm<sup>2</sup></span>. Taking <span class="math">&pi; = 3.14</span>, find the total painting cost.</p>
+        <ol class="steps">
+          <li><span class="math">Painted area = 2&pi;<i>rh</i> + &pi;<i>r</i><sup>2</sup></span> (curved surface + <b>1</b> base only)</li>
+          <li><span class="math">&approx; 2(3.14)(10)(25) + 3.14(10<sup>2</sup>) = 1570 + 314 = 1884 cm<sup>2</sup></span></li>
+          <li><span class="math">Total cost = 1884 &times; HK&#36;0.20 = <b>HK&#36;376.80</b></span></li>
+        </ol>
+      </div>
+
+      <div class="ggb-card" data-ggb="pmsjjkps" data-title="Unfolding Cylinders" data-author="GeoGebra Content Team" data-h="500">
+        <p>Drag the unfold slider to open the cylinder into its net and compare the rectangle&rsquo;s dimensions with the circular bases.</p>
+      </div>
+
+      <div class="ggb-card" data-ggb="bynyqwhb" data-title="Unwrapping a Cylinder (surface area)" data-author="Steve Phelps &amp; Tim Brzezinski" data-h="500">
+        <p>Unwrap the curved surface and verify how <span class="math">2&pi;<i>rh</i> + 2&pi;<i>r</i><sup>2</sup></span> gives the total surface area.</p>
+      </div>
+
+      <div data-quiz="q11-3b"></div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <span><a href="../s2-ch10-pythagoras-irrational-numbers/index.html">&larr; Chapter 10: Pythagoras&rsquo; Theorem and Irrational Numbers</a></span>
+    <span><a href="../s2-ch12-trigonometric-ratios/index.html">Chapter 12: Trigonometric Ratios &rarr;</a></span>
+  </div>
+</footer>
+<div id="mx-errors" role="alert" hidden></div>
+
+<script>
+/* =====================================================================
+   F2 MATH INTERACTIVE — SHARED TOOLKIT "MX" v1
+   Keep this <script> block IDENTICAL in every chapter (copy verbatim).
+   RULES: no template literals, no literal dollar sign anywhere.
+   ===================================================================== */
+(function(){
+'use strict';
+var MX = window.MX = {};
+MX.errors = [];
+function showErr(msg){
+  MX.errors.push(msg);
+  var b = document.getElementById('mx-errors');
+  if (b){ b.hidden = false; b.textContent = 'Script error: ' + MX.errors.join(' | '); }
+}
+MX.reportError = showErr;
+window.addEventListener('error', function(e){ showErr(String(e.message || e)); });
+
+/* ---- DOM helpers ---- */
+MX.q = function(s, r){ return (r || document).querySelector(s); };
+MX.qa = function(s, r){ return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
+MX.el = function(tag, attrs, html){
+  var e = document.createElement(tag);
+  if (attrs){ for (var k in attrs){ if (k === 'class') e.className = attrs[k]; else e.setAttribute(k, attrs[k]); } }
+  if (html != null) e.innerHTML = html;
+  return e;
+};
+MX.NS = 'http://www.w3.org/2000/svg';
+MX.svg = function(tag, attrs, parent){
+  var e = document.createElementNS(MX.NS, tag);
+  if (attrs){ for (var k in attrs) e.setAttribute(k, attrs[k]); }
+  if (parent) parent.appendChild(e);
+  return e;
+};
+MX.attr = function(e, attrs){ for (var k in attrs) e.setAttribute(k, attrs[k]); return e; };
+MX.clear = function(e){ while (e.firstChild) e.removeChild(e.firstChild); return e; };
+
+/* ---- number helpers (output HTML strings) ---- */
+MX.clamp = function(x, a, b){ return Math.max(a, Math.min(b, x)); };
+MX.round = function(x, dp){ var p = Math.pow(10, dp || 0); return Math.round(x * p) / p; };
+MX.gcd = function(a, b){ a = Math.abs(a); b = Math.abs(b); while (b){ var t = b; b = a % b; a = t; } return a; };
+MX.lcm = function(a, b){ return Math.abs(a * b) / MX.gcd(a, b); };
+/* MX.num(x, dp): rounds to dp (default 2), drops trailing zeros, uses &minus; */
+MX.num = function(x, dp){
+  if (dp == null) dp = 2;
+  var r = MX.round(x, dp);
+  if (r === 0) return '0';
+  var s = String(Math.abs(r));
+  return (r < 0 ? '&minus;' : '') + s;
+};
+/* MX.fixed(x, dp): fixed decimals, uses &minus; */
+MX.fixed = function(x, dp){
+  var s = Math.abs(x).toFixed(dp);
+  return (x < 0 && Number(s) !== 0 ? '&minus;' : '') + s;
+};
+MX.frac = function(n, d){ return '<span class="frac"><span>' + n + '</span><span>' + d + '</span></span>'; };
+MX.sqrt = function(x){ return '<span class="sqrt">&radic;<span>' + x + '</span></span>'; };
+MX.v = function(name){ return '<i>' + name + '</i>'; };
+/* signed term for building expressions: MX.signed(-3) -> " &minus; 3", MX.signed(3) -> " + 3" */
+MX.signed = function(x, dp){ return (x < 0 ? ' &minus; ' : ' + ') + MX.num(Math.abs(x), dp); };
+
+/* ---- geometry helpers ---- */
+MX.rad = function(d){ return d * Math.PI / 180; };
+MX.deg = function(r){ return r * 180 / Math.PI; };
+MX.dist = function(a, b){ return Math.hypot(a.x - b.x, a.y - b.y); };
+MX.mid = function(a, b){ return { x: (a.x + b.x) / 2, y: (a.y + b.y) / 2 }; };
+/* angle ABC (at vertex B) in degrees, 0..180 */
+MX.angle = function(A, B, C){
+  var v1x = A.x - B.x, v1y = A.y - B.y, v2x = C.x - B.x, v2y = C.y - B.y;
+  var c = (v1x * v2x + v1y * v2y) / (Math.hypot(v1x, v1y) * Math.hypot(v2x, v2y) || 1);
+  return MX.deg(Math.acos(MX.clamp(c, -1, 1)));
+};
+/* SVG path for an angle arc at B between rays BA and BC, radius r */
+MX.arcPath = function(A, B, C, r){
+  var a1 = Math.atan2(A.y - B.y, A.x - B.x), a2 = Math.atan2(C.y - B.y, C.x - B.x);
+  var d = a2 - a1; while (d <= -Math.PI) d += 2 * Math.PI; while (d > Math.PI) d -= 2 * Math.PI;
+  var p1 = { x: B.x + r * Math.cos(a1), y: B.y + r * Math.sin(a1) };
+  var p2 = { x: B.x + r * Math.cos(a1 + d), y: B.y + r * Math.sin(a1 + d) };
+  return 'M' + B.x + ' ' + B.y + ' L' + p1.x + ' ' + p1.y + ' A' + r + ' ' + r + ' 0 0 ' + (d > 0 ? 1 : 0) + ' ' + p2.x + ' ' + p2.y + ' Z';
+};
+/* point on the angle bisector at B, distance r (for placing angle labels) */
+MX.bisectorPoint = function(A, B, C, r){
+  var a1 = Math.atan2(A.y - B.y, A.x - B.x), a2 = Math.atan2(C.y - B.y, C.x - B.x);
+  var d = a2 - a1; while (d <= -Math.PI) d += 2 * Math.PI; while (d > Math.PI) d -= 2 * Math.PI;
+  var m = a1 + d / 2;
+  return { x: B.x + r * Math.cos(m), y: B.y + r * Math.sin(m) };
+};
+
+/* ---- pointer / dragging ---- */
+MX.pointer = function(svg, evt){
+  var pt = svg.createSVGPoint(); pt.x = evt.clientX; pt.y = evt.clientY;
+  var m = svg.getScreenCTM(); if (!m) return { x: 0, y: 0 };
+  var p = pt.matrixTransform(m.inverse());
+  return { x: p.x, y: p.y };
+};
+/* MX.draggable(svg, element, { onMove: function(x,y){}, constrain: function(x,y){ return {x:..,y:..}; }, onEnd: fn }) */
+MX.draggable = function(svg, el, opts){
+  var active = false;
+  el.classList.add('drag'); el.style.touchAction = 'none';
+  el.addEventListener('pointerdown', function(e){ active = true; el.classList.add('dragging'); try { el.setPointerCapture(e.pointerId); } catch (err) {} e.preventDefault(); });
+  el.addEventListener('pointermove', function(e){
+    if (!active) return;
+    var p = MX.pointer(svg, e);
+    if (opts.constrain){ var c = opts.constrain(p.x, p.y); if (c) p = c; }
+    opts.onMove(p.x, p.y);
+  });
+  function end(){ if (active){ active = false; el.classList.remove('dragging'); if (opts.onEnd) opts.onEnd(); } }
+  el.addEventListener('pointerup', end); el.addEventListener('pointercancel', end);
+};
+
+/* ---- sliders ----
+   MX.slider(parentOrSelector, {label, min, max, step, value, format: fn(v)->html, onInput: fn(v)})
+   Calls onInput once immediately (unless silent:true). Returns the <input>. */
+MX.slider = function(parent, o){
+  var p = typeof parent === 'string' ? MX.q(parent) : parent;
+  var wrap = MX.el('label', { 'class': 'slider' });
+  wrap.appendChild(MX.el('span', { 'class': 'sl-lab' }, o.label || ''));
+  var inp = MX.el('input', { type: 'range', min: o.min, max: o.max, step: o.step || 1, value: o.value });
+  var out = MX.el('output', { 'class': 'sl-val' });
+  wrap.appendChild(inp); wrap.appendChild(out); p.appendChild(wrap);
+  function upd(){ var v = parseFloat(inp.value); out.innerHTML = o.format ? o.format(v) : String(v); if (o.onInput) o.onInput(v); }
+  inp.addEventListener('input', upd);
+  inp.refresh = upd;
+  if (!o.silent) upd();
+  return inp;
+};
+
+/* ---- storage & progress ---- */
+var store = (function(){ try { var k = '__mx'; localStorage.setItem(k, k); localStorage.removeItem(k); return localStorage; } catch (e) { return null; } })();
+MX.store = store;
+MX.chapter = document.body.getAttribute('data-chapter') || 'unknown';
+var KEY = 'f2math:' + MX.chapter;
+var prog = { done: {} };
+try { if (store){ var saved = JSON.parse(store.getItem(KEY) || 'null'); if (saved && saved.done) prog.done = saved.done; } } catch (e) {}
+function updateProgress(){
+  var items = MX.qa('.q-item');
+  var n = 0;
+  items.forEach(function(it){ if (prog.done[it.getAttribute('data-qid')]){ n++; it.classList.add('done'); } });
+  var pill = document.getElementById('mx-prog');
+  if (pill) pill.textContent = 'Quick checks: ' + n + '/' + items.length;
+  if (store){ try { store.setItem(KEY, JSON.stringify({ done: prog.done, count: n, total: items.length, updated: Date.now() })); } catch (e) {} }
+}
+MX.markDone = function(qid){ prog.done[qid] = 1; updateProgress(); };
+
+/* ---- quick-check quiz ----
+   MX.quiz('q1-2a', [ item, ... ])  renders into <div data-quiz="q1-2a"></div>
+   item (multiple choice): { level:1|2, question_html, options:[html,...], answer: index, solution_html }
+   item (numeric):         { level, question_html, answer: number | [numbers], tol: 0.01, unit_html, solution_html }
+   item (short text):      { level, question_html, accept: ['3:4', ...], solution_html }   (compared ignoring spaces/case)
+   Numeric answers accept decimals, negatives and fractions such as 3/4 or -5/2. */
+function parseNum(s){
+  s = String(s).replace(/\s+/g, '').replace(/\u2212/g, '-');
+  if (s === '') return NaN;
+  if (s.indexOf('/') > 0){ var p = s.split('/'); if (p.length === 2) return parseFloat(p[0]) / parseFloat(p[1]); return NaN; }
+  return Number(s);
+}
+MX.parseNum = parseNum;
+function norm(s){ return String(s).toLowerCase().replace(/\s+/g, '').replace(/\u2212/g, '-'); }
+MX.quiz = function(id, items){
+  var box = MX.q('[data-quiz="' + id + '"]');
+  if (!box){ showErr('Quiz container missing: ' + id); return; }
+  box.classList.add('quiz');
+  box.appendChild(MX.el('div', { 'class': 'quiz-head' }, '&#10003; Quick Check'));
+  items.forEach(function(it, i){
+    var qid = id + '-' + (i + 1);
+    var card = MX.el('div', { 'class': 'q-item', 'data-qid': qid });
+    var lv = it.level ? '<span class="lv lv' + it.level + '">Level ' + it.level + '</span>' : '';
+    card.innerHTML = '<div class="q-top"><span class="q-no">Q' + (i + 1) + '</span>' + lv + '</div><div class="q-text">' + it.question_html + '</div>';
+    var fb = MX.el('div', { 'class': 'q-fb', 'aria-live': 'polite' }); fb.hidden = true;
+    var sol = MX.el('div', { 'class': 'q-sol' }, '<b>Solution</b><div>' + (it.solution_html || '') + '</div>'); sol.hidden = true;
+    var showBtn = MX.el('button', { 'class': 'btn ghost sm q-show', type: 'button' }, 'Show solution'); showBtn.hidden = true;
+    showBtn.addEventListener('click', function(){ sol.hidden = false; showBtn.hidden = true; });
+    function win(){ card.classList.add('answered'); fb.hidden = false; fb.className = 'q-fb ok'; fb.innerHTML = '&#10004; Correct!'; sol.hidden = false; showBtn.hidden = true; MX.markDone(qid); }
+    function lose(msg){ fb.hidden = false; fb.className = 'q-fb bad'; fb.innerHTML = msg || '&#10008; Not quite &mdash; try again.'; if (sol.hidden) showBtn.hidden = false; }
+    if (it.options){
+      var opts = MX.el('div', { 'class': 'q-opts' });
+      it.options.forEach(function(o, j){
+        var b = MX.el('button', { 'class': 'q-opt', type: 'button' }, '<span class="q-letter">' + String.fromCharCode(65 + j) + '</span><span>' + o + '</span>');
+        b.addEventListener('click', function(){
+          if (card.classList.contains('answered')) return;
+          if (j === it.answer){ b.classList.add('right'); MX.qa('.q-opt', opts).forEach(function(x){ x.disabled = true; }); win(); }
+          else { b.classList.add('wrong'); b.disabled = true; lose(); }
+        });
+        opts.appendChild(b);
+      });
+      card.appendChild(opts);
+    } else {
+      var row = MX.el('div', { 'class': 'q-input' });
+      var inp = MX.el('input', { type: 'text', inputmode: it.accept ? 'text' : 'decimal', placeholder: 'Your answer', 'aria-label': 'Answer' });
+      var chk = MX.el('button', { 'class': 'btn sm', type: 'button' }, 'Check');
+      row.appendChild(inp);
+      if (it.unit_html) row.appendChild(MX.el('span', null, it.unit_html));
+      row.appendChild(chk);
+      card.appendChild(row);
+      var check = function(){
+        if (card.classList.contains('answered')) return;
+        var ok = false;
+        if (it.accept){ var u = norm(inp.value); ok = it.accept.some(function(a){ return norm(a) === u; }); }
+        else {
+          var v = parseNum(inp.value);
+          if (isNaN(v)){ lose('Please enter a number (decimals or fractions like 3/4).'); return; }
+          var tol = it.tol != null ? it.tol : 1e-6;
+          var ans = [].concat(it.answer);
+          ok = ans.some(function(a){ return Math.abs(v - a) <= tol; });
+        }
+        if (ok){ inp.disabled = true; chk.disabled = true; win(); } else lose();
+      };
+      chk.addEventListener('click', check);
+      inp.addEventListener('keydown', function(e){ if (e.key === 'Enter' && !e.isComposing && e.keyCode !== 229){ e.preventDefault(); check(); } });
+    }
+    card.appendChild(fb); card.appendChild(showBtn); card.appendChild(sol);
+    box.appendChild(card);
+  });
+};
+
+/* ---- GeoGebra sample cards (lazy-loaded; page works fully offline without them) ----
+   <div class="ggb-card" data-ggb="MATERIAL_ID" data-title="..." data-author="..." data-h="520"><p>Task...</p></div> */
+MX.ggbInit = function(){
+  MX.qa('.ggb-card[data-ggb]').forEach(function(c){
+    if (c.getAttribute('data-ready')) return;
+    c.setAttribute('data-ready', '1');
+    var id = c.getAttribute('data-ggb');
+    var title = c.getAttribute('data-title') || 'GeoGebra applet';
+    var author = c.getAttribute('data-author');
+    var h = parseInt(c.getAttribute('data-h') || '520', 10);
+    var url = 'https://www.geogebra.org/m/' + id;
+    var task = c.innerHTML;
+    c.innerHTML = '<div class="ggb-head"><span class="ggb-badge">GeoGebra</span><b></b>' + (author ? '<span class="ggb-by"></span>' : '') + '</div>' +
+      '<div class="ggb-task">' + task + '</div>' +
+      '<div class="ggb-actions"><button class="btn ggb-load" type="button">&#9654; Load applet here</button>' +
+      '<a class="btn ghost" target="_blank" rel="noopener">Open on geogebra.org &#8599;</a><span class="ggb-note">Requires internet</span></div>' +
+      '<div class="ggb-frame" hidden></div>';
+    c.querySelector('.ggb-head b').textContent = title;
+    if (author) c.querySelector('.ggb-by').textContent = 'by ' + author;
+    c.querySelector('a.btn').setAttribute('href', url);
+    c.querySelector('.ggb-load').addEventListener('click', function(){
+      var f = c.querySelector('.ggb-frame');
+      f.hidden = false;
+      var w = Math.max(300, Math.min(1000, Math.round(c.clientWidth - 34)));
+      var src = 'https://www.geogebra.org/material/iframe/id/' + id + '/width/' + w + '/height/' + h +
+        '/border/888888/sfsb/true/smb/false/stb/false/stbh/false/ai/false/asb/false/sri/false/rc/false/ld/false/sdz/false/ctl/false';
+      MX.clear(f);
+      var fr = MX.el('iframe', { src: src, width: w, height: h, allowfullscreen: '', title: title, loading: 'lazy' });
+      f.appendChild(fr);
+      this.innerHTML = '&#8635; Reload applet';
+    });
+  });
+};
+
+/* ---- section nav with scroll-spy (native CSS scroll-target-group + IO fallback) ---- */
+MX.navInit = function(){
+  var nav = document.getElementById('secnav-in'); if (!nav) return;
+  var secs = MX.qa('main section.sec[id]');
+  var links = {};
+  secs.forEach(function(s){ var a = MX.el('a', { href: '#' + s.id }); a.textContent = s.getAttribute('data-nav') || s.id; nav.appendChild(a); links[s.id] = a; });
+  if (window.CSS && CSS.supports && CSS.supports('scroll-target-group: auto')) return;
+  if (!('IntersectionObserver' in window)) return;
+  var io = new IntersectionObserver(function(ents){
+    ents.forEach(function(en){
+      if (en.isIntersecting){
+        MX.qa('a', nav).forEach(function(a){ a.classList.remove('on'); });
+        var a = links[en.target.id]; if (a){ a.classList.add('on'); if (a.scrollIntoView && nav.scrollWidth > nav.clientWidth) nav.scrollLeft = a.offsetLeft - 40; }
+      }
+    });
+  }, { rootMargin: '-30% 0px -60% 0px' });
+  secs.forEach(function(s){ io.observe(s); });
+};
+
+/* ---- font size (projector mode, respects OS root font scale via %) ---- */
+function fontInit(){
+  var pct = 100;
+  try { if (store && store.getItem('f2math:fsPct')) pct = parseFloat(store.getItem('f2math:fsPct')) || 100; } catch (e) {}
+  function apply(){ document.documentElement.style.fontSize = pct + '%'; }
+  apply();
+  MX.qa('[data-fs]').forEach(function(b){
+    b.addEventListener('click', function(){
+      pct = MX.clamp(pct + 12.5 * parseInt(b.getAttribute('data-fs'), 10), 75, 175); apply();
+      try { if (store) store.setItem('f2math:fsPct', String(pct)); } catch (e) {}
+    });
+  });
+}
+
+/* ---- theme toggle (syncs meta[name="color-scheme"] and localStorage) ---- */
+function themeInit(){
+  var btn = document.getElementById('mx-theme');
+  var meta = MX.q('meta[name="color-scheme"]');
+  if (!btn || !meta) return;
+  var modes = ['light dark', 'light', 'dark'];
+  var labels = { 'light dark': 'Theme: Auto', 'light': 'Theme: Light', 'dark': 'Theme: Dark' };
+  var cur = meta.getAttribute('content') || 'light dark';
+  if (modes.indexOf(cur) < 0) cur = 'light dark';
+  function apply(){
+    meta.setAttribute('content', cur);
+    btn.textContent = labels[cur];
+  }
+  apply();
+  btn.addEventListener('click', function(){
+    cur = modes[(modes.indexOf(cur) + 1) % modes.length];
+    apply();
+    try { if (store){ if (cur === 'light dark') store.removeItem('f2math:theme'); else store.setItem('f2math:theme', cur); } } catch (e) {}
+  });
+}
+
+MX.navInit();
+fontInit();
+themeInit();
+document.addEventListener('DOMContentLoaded', function(){
+  MX.ggbInit();
+  updateProgress();
+  document.body.setAttribute('data-mx-ready', '1');
+});
+})();
+</script>
+
+<script>
+/* =====================================================================
+   CHAPTER 11 SCRIPT — activities and quizzes for Areas and Volumes (II).
+   ES5 only, zero template literals, zero literal dollar signs.
+   ===================================================================== */
+(function(){
+'use strict';
+
+/* Helper: format exact coefficient of pi as reduced integer or fraction */
+function exactPi(num, den){
+  var scale = 4;
+  var N = Math.round(num * scale);
+  var D = Math.round(den * scale);
+  if (N === 0) return '0';
+  var g = MX.gcd(N, D);
+  N = N / g;
+  D = D / g;
+  if (D === 1) return (N === 1 ? '' : String(N)) + '&pi;';
+  return MX.frac(N, D) + '&pi;';
+}
+
+/* ---------- Exploration 11.1A: Rolling wheel circumference unroller ---------- */
+function ex11_1a(){
+  var svg = document.getElementById('ex11-1a');
+  var out = document.getElementById('ex11-1a-out');
+  var ctl = document.getElementById('ex11-1a-ctl');
+  if (!svg || !out || !ctl) return;
+
+  var state = { d: 4, t: 0.65, playing: false };
+  var animId = null, lastTs = 0;
+
+  var gGrid = MX.svg('g', null, svg);
+  var gTrack = MX.svg('g', null, svg);
+  var gWheel = MX.svg('g', null, svg);
+  var gLabels = MX.svg('g', null, svg);
+
+  function draw(){
+    MX.clear(gGrid); MX.clear(gTrack); MX.clear(gWheel); MX.clear(gLabels);
+    var d = state.d, r = d / 2, t = state.t;
+    var x0 = 52, yGround = 215, pxPerCm = 24;
+    var R = r * pxPerCm;
+    var C = Math.PI * d;
+    var cPx = C * pxPerCm;
+    var cx = x0 + t * cPx;
+    var cy = yGround - R;
+
+    /* Background ground & cm ruler */
+    MX.svg('line', { x1: 25, y1: yGround, x2: 580, y2: yGround, stroke: '#94a3b8', 'stroke-width': 1.5 }, gTrack);
+    var maxCm = Math.ceil(C) + 1;
+    var cm;
+    for (cm = 0; cm <= maxCm; cm++){
+      var tx = x0 + cm * pxPerCm;
+      if (tx > 575) break;
+      MX.svg('line', { x1: tx, y1: yGround, x2: tx, y2: yGround + 7, stroke: '#64748b', 'stroke-width': 1.2 }, gTrack);
+      if (cm % 2 === 0){
+        var tl = MX.svg('text', { x: tx, y: yGround + 20, 'text-anchor': 'middle', 'class': 'lbl-s' }, gTrack);
+        tl.textContent = String(cm);
+      }
+    }
+    var cmUnit = MX.svg('text', { x: 576, y: yGround + 20, 'text-anchor': 'end', 'class': 'lbl-s' }, gTrack);
+    cmUnit.textContent = 'cm';
+
+    /* Diameter multiple markers (1d, 2d, 3d, pi*d) */
+    var mults = [
+      { k: 1, label: '1d', col: '#64748b' },
+      { k: 2, label: '2d', col: '#64748b' },
+      { k: 3, label: '3d', col: '#64748b' },
+      { k: Math.PI, label: '\u03c0d (\u2248 3.14d)', col: '#dc2626' }
+    ];
+    mults.forEach(function(m, idx){
+      var mx = x0 + m.k * d * pxPerCm;
+      if (mx <= 570){
+        MX.svg('line', { x1: mx, y1: yGround - 6, x2: mx, y2: yGround + 34 + (idx === 3 ? 14 : 0), stroke: m.col, 'stroke-width': idx === 3 ? 2 : 1.2, 'stroke-dasharray': idx === 3 ? '' : '3,3' }, gTrack);
+        var ml = MX.svg('text', { x: mx, y: yGround + 47 + (idx === 3 ? 14 : 0), 'text-anchor': 'middle', fill: m.col, 'font-size': '12.5px', 'font-weight': idx === 3 ? '700' : '600', 'font-family': 'Segoe UI, sans-serif' }, gTrack);
+        ml.textContent = m.label;
+      }
+    });
+
+    /* Unrolled cyan ribbon on track */
+    if (t > 0.001){
+      MX.svg('line', { x1: x0, y1: yGround, x2: cx, y2: yGround, stroke: '#06b6d4', 'stroke-width': 5.5, 'stroke-linecap': 'round' }, gTrack);
+    }
+
+    /* Wheel interior + dashed full circle (already unrolled part) */
+    MX.svg('circle', { cx: cx, cy: cy, r: R, fill: '#ecfeff', 'fill-opacity': 0.7, stroke: '#cbd5e1', 'stroke-width': 2.5, 'stroke-dasharray': '5,4' }, gWheel);
+
+    /* Spokes */
+    var rot = t * 2 * Math.PI;
+    var sp;
+    for (sp = 0; sp < 4; sp++){
+      var sa = Math.PI / 2 + rot + sp * Math.PI / 2;
+      MX.svg('line', { x1: cx, y1: cy, x2: cx + R * Math.cos(sa), y2: cy + R * Math.sin(sa), stroke: '#94a3b8', 'stroke-width': 1.4 }, gWheel);
+    }
+
+    /* Remaining arc still wrapped on wheel */
+    if (t < 0.002){
+      MX.svg('circle', { cx: cx, cy: cy, r: R, fill: 'none', stroke: '#06b6d4', 'stroke-width': 4.5 }, gWheel);
+    } else if (t < 0.998){
+      var aDot = Math.PI / 2 + rot;
+      var sx = cx + R * Math.cos(aDot), sy = cy + R * Math.sin(aDot);
+      var ex = cx, ey = yGround;
+      var largeArc = (1 - t) > 0.5 ? 1 : 0;
+      var pathD = 'M ' + sx + ' ' + sy + ' A ' + R + ' ' + R + ' 0 ' + largeArc + ' 1 ' + ex + ' ' + ey;
+      MX.svg('path', { d: pathD, fill: 'none', stroke: '#06b6d4', 'stroke-width': 4.5, 'stroke-linecap': 'round' }, gWheel);
+    }
+
+    /* Center & rim contact marker dot */
+    MX.svg('circle', { cx: cx, cy: cy, r: 3.5, fill: '#0e7490' }, gWheel);
+    var dotAngle = Math.PI / 2 + rot;
+    MX.svg('circle', { cx: cx + R * Math.cos(dotAngle), cy: cy + R * Math.sin(dotAngle), r: 6, fill: '#dc2626', stroke: '#fff', 'stroke-width': 2 }, gWheel);
+    MX.svg('circle', { cx: x0, cy: yGround, r: 4.5, fill: '#dc2626' }, gTrack);
+
+    /* Diameter label above wheel */
+    MX.svg('line', { x1: cx - R, y1: cy - R - 16, x2: cx + R, y2: cy - R - 16, stroke: '#1e293b', 'stroke-width': 1.4 }, gLabels);
+    MX.svg('line', { x1: cx - R, y1: cy - R - 21, x2: cx - R, y2: cy - R - 11, stroke: '#1e293b', 'stroke-width': 1.4 }, gLabels);
+    MX.svg('line', { x1: cx + R, y1: cy - R - 21, x2: cx + R, y2: cy - R - 11, stroke: '#1e293b', 'stroke-width': 1.4 }, gLabels);
+    var dl = MX.svg('text', { x: cx, y: cy - R - 22, 'text-anchor': 'middle', 'class': 'svg-val' }, gLabels);
+    dl.textContent = 'd = ' + d + ' cm';
+
+    var unrolled = t * C;
+    out.innerHTML = '<table>' +
+      '<tr><td>Diameter <i>d</i></td><td><b>' + MX.num(d, 1) + ' cm</b> (<i>r</i> = ' + MX.num(r, 2) + ' cm)</td></tr>' +
+      '<tr><td>Unrolled length</td><td><b>' + MX.fixed(unrolled, 2) + ' cm</b> (' + Math.round(t * 100) + '%)</td></tr>' +
+      '<tr><td>Circumference <i>C</i></td><td><b>' + exactPi(d, 1) + ' cm</b> &approx; ' + MX.fixed(C, 2) + ' cm</td></tr>' +
+      '<tr><th>Ratio <i>C</i> &divide; <i>d</i></th><th>' + MX.fixed(C / d, 4) + ' (&pi;)</th></tr>' +
+      '</table>';
+  }
+
+  var slD = MX.slider(ctl, { label: 'Diameter <i>d</i>', min: 2, max: 6, step: 0.5, value: state.d, format: function(v){ return v + ' cm'; }, onInput: function(v){ state.d = v; draw(); } });
+  var slT = MX.slider(ctl, { label: 'Roll progress', min: 0, max: 1, step: 0.01, value: state.t, format: function(v){ return Math.round(v * 100) + '%'; }, onInput: function(v){ state.t = v; draw(); } });
+
+  var btnRow = MX.el('div', { 'class': 'mode-bar' });
+  var playBtn = MX.el('button', { 'class': 'btn sm', type: 'button' }, '&#9654; Roll');
+  var rstBtn = MX.el('button', { 'class': 'btn ghost sm', type: 'button' }, 'Reset');
+  btnRow.appendChild(playBtn); btnRow.appendChild(rstBtn);
+  ctl.appendChild(btnRow);
+
+  function stopAnim(){
+    state.playing = false;
+    playBtn.innerHTML = '&#9654; Roll';
+    if (animId){ cancelAnimationFrame(animId); animId = null; }
+  }
+  function stepAnim(ts){
+    if (!state.playing) return;
+    if (!lastTs) lastTs = ts;
+    var dt = (ts - lastTs) / 1000;
+    lastTs = ts;
+    state.t += dt * 0.28;
+    if (state.t >= 1){
+      state.t = 1;
+      slT.value = '1';
+      slT.refresh();
+      stopAnim();
+      return;
+    }
+    slT.value = String(state.t);
+    slT.refresh();
+    animId = requestAnimationFrame(stepAnim);
+  }
+  playBtn.addEventListener('click', function(){
+    if (state.playing){ stopAnim(); return; }
+    if (state.t >= 0.99) state.t = 0;
+    state.playing = true;
+    lastTs = 0;
+    playBtn.innerHTML = '&#10074;&#10074; Pause';
+    animId = requestAnimationFrame(stepAnim);
+  });
+  rstBtn.addEventListener('click', function(){
+    stopAnim();
+    state.t = 0;
+    slT.value = '0';
+    slT.refresh();
+  });
+  draw();
+}
+
+/* ---------- Exploration 11.1B: Draggable-angle arc length & perimeter ---------- */
+function ex11_1b(){
+  var svg = document.getElementById('ex11-1b');
+  var out = document.getElementById('ex11-1b-out');
+  var ctl = document.getElementById('ex11-1b-ctl');
+  if (!svg || !out || !ctl) return;
+
+  var O = { x: 240, y: 175 };
+  var state = { r: 6, theta: 120, showPerim: false };
+
+  var circleGhost = MX.svg('circle', { cx: O.x, cy: O.y, fill: 'none', stroke: '#cbd5e1', 'stroke-width': 1.8, 'stroke-dasharray': '5,4' }, svg);
+  var sectorFill = MX.svg('path', { fill: '#ecfeff', stroke: 'none' }, svg);
+  var angArc = MX.svg('path', { fill: '#fee2e2', 'fill-opacity': 0.7, stroke: '#dc2626', 'stroke-width': 1.6 }, svg);
+  var lineOA = MX.svg('line', { x1: O.x, y1: O.y, stroke: '#1e293b', 'stroke-width': 2.2 }, svg);
+  var lineOB = MX.svg('line', { x1: O.x, y1: O.y, stroke: '#1e293b', 'stroke-width': 2.2 }, svg);
+  var arcAB = MX.svg('path', { fill: 'none', stroke: '#06b6d4', 'stroke-width': 5, 'stroke-linecap': 'round' }, svg);
+  MX.svg('circle', { cx: O.x, cy: O.y, r: 4, fill: '#1e293b' }, svg);
+  MX.svg('circle', { r: 4, fill: '#1e293b', id: 'ex11-1b-ptA' }, svg);
+  var ptA = document.getElementById('ex11-1b-ptA');
+
+  var lblO = MX.svg('text', { 'class': 'lbl' }, svg); lblO.textContent = 'O';
+  var lblA = MX.svg('text', { 'class': 'lbl' }, svg); lblA.textContent = 'A';
+  var lblB = MX.svg('text', { 'class': 'lbl' }, svg); lblB.textContent = 'B';
+  var lblR = MX.svg('text', { 'class': 'svg-note' }, svg);
+  var lblAng = MX.svg('text', { 'class': 'svg-val', fill: '#dc2626' }, svg);
+  var lblArc = MX.svg('text', { 'class': 'svg-val' }, svg);
+
+  var handleB = MX.svg('circle', { r: 10, 'class': 'handle' }, svg);
+
+  var slR, slT;
+  function draw(){
+    var R = state.r * 12;
+    var th = state.theta;
+    var rad = MX.rad(th);
+    var A = { x: O.x + R, y: O.y };
+    var B = { x: O.x + R * Math.cos(-rad), y: O.y + R * Math.sin(-rad) };
+
+    MX.attr(circleGhost, { r: R });
+    MX.attr(ptA, { cx: A.x, cy: A.y });
+    MX.attr(lineOA, { x2: A.x, y2: A.y, stroke: state.showPerim ? '#06b6d4' : '#1e293b', 'stroke-width': state.showPerim ? 4 : 2.2 });
+    MX.attr(lineOB, { x2: B.x, y2: B.y, stroke: state.showPerim ? '#06b6d4' : '#1e293b', 'stroke-width': state.showPerim ? 4 : 2.2 });
+    MX.attr(handleB, { cx: B.x, cy: B.y });
+
+    var large = th > 180 ? 1 : 0;
+    sectorFill.setAttribute('d', 'M ' + O.x + ' ' + O.y + ' L ' + A.x + ' ' + A.y + ' A ' + R + ' ' + R + ' 0 ' + large + ' 0 ' + B.x + ' ' + B.y + ' Z');
+    arcAB.setAttribute('d', 'M ' + A.x + ' ' + A.y + ' A ' + R + ' ' + R + ' 0 ' + large + ' 0 ' + B.x + ' ' + B.y);
+
+    var ar = Math.min(28, R * 0.45);
+    var ax1 = O.x + ar, ay1 = O.y;
+    var ax2 = O.x + ar * Math.cos(-rad), ay2 = O.y + ar * Math.sin(-rad);
+    angArc.setAttribute('d', 'M ' + O.x + ' ' + O.y + ' L ' + ax1 + ' ' + ay1 + ' A ' + ar + ' ' + ar + ' 0 ' + large + ' 0 ' + ax2 + ' ' + ay2 + ' Z');
+
+    MX.attr(lblO, { x: O.x - 16, y: O.y + 16 });
+    MX.attr(lblA, { x: A.x + 10, y: A.y + 5 });
+    MX.attr(lblB, { x: B.x + 14 * Math.cos(-rad) - 5, y: B.y + 14 * Math.sin(-rad) + 5 });
+    MX.attr(lblR, { x: O.x + R * 0.5 - 12, y: O.y + 18 });
+    lblR.textContent = 'r = ' + state.r + ' cm';
+
+    var midAng = -rad / 2;
+    MX.attr(lblAng, { x: O.x + (ar + 20) * Math.cos(midAng), y: O.y + (ar + 20) * Math.sin(midAng) + 4, 'text-anchor': 'middle', fill: '#dc2626' });
+    lblAng.textContent = th + '\u00b0';
+
+    MX.attr(lblArc, { x: O.x + (R + 24) * Math.cos(midAng), y: O.y + (R + 24) * Math.sin(midAng) + 4, 'text-anchor': 'middle' });
+    var lVal = (th / 360) * 2 * Math.PI * state.r;
+    lblArc.textContent = 'l \u2248 ' + lVal.toFixed(2) + ' cm';
+
+    var g = MX.gcd(th, 360);
+    var fracStr = MX.frac(th / g, 360 / g);
+    var exactL = exactPi(th * 2 * state.r, 360);
+    var perimVal = lVal + 2 * state.r;
+    out.innerHTML = '<table>' +
+      '<tr><td>Radius <i>r</i></td><td><b>' + MX.num(state.r, 1) + ' cm</b></td></tr>' +
+      '<tr><td>Central angle &theta;</td><td><b>' + th + '&deg;</b> (' + fracStr + ' of circle)</td></tr>' +
+      '<tr><td>Arc length <i>l</i></td><td><b>' + exactL + ' cm</b> &approx; ' + MX.fixed(lVal, 2) + ' cm</td></tr>' +
+      '<tr><th>Sector perimeter</th><th>(' + exactL + ' + ' + MX.num(2 * state.r, 1) + ') cm &approx; ' + MX.fixed(perimVal, 2) + ' cm</th></tr>' +
+      '</table>';
+  }
+
+  MX.draggable(svg, handleB, {
+    onMove: function(x, y){
+      var a = MX.deg(Math.atan2(-(y - O.y), x - O.x));
+      if (a < 0) a += 360;
+      state.theta = Math.round(MX.clamp(a, 10, 350));
+      slT.value = String(state.theta);
+      slT.refresh();
+    }
+  });
+
+  slR = MX.slider(ctl, { label: 'Radius <i>r</i>', min: 3, max: 10, step: 0.5, value: state.r, format: function(v){ return v + ' cm'; }, onInput: function(v){ state.r = v; draw(); } });
+  slT = MX.slider(ctl, { label: 'Angle &theta;', min: 10, max: 350, step: 1, value: state.theta, format: function(v){ return v + '&deg;'; }, onInput: function(v){ state.theta = v; draw(); } });
+
+  var presets = MX.el('div', { 'class': 'mode-bar' });
+  [60, 90, 120, 180, 270].forEach(function(ang){
+    var b = MX.el('button', { 'class': 'btn ghost sm', type: 'button' }, ang + '&deg;');
+    b.addEventListener('click', function(){ state.theta = ang; slT.value = String(ang); slT.refresh(); });
+    presets.appendChild(b);
+  });
+  var tog = MX.el('button', { 'class': 'btn ghost sm', type: 'button' }, 'Highlight perimeter (l + 2r)');
+  tog.addEventListener('click', function(){
+    state.showPerim = !state.showPerim;
+    tog.classList.toggle('active', state.showPerim);
+    draw();
+  });
+  presets.appendChild(tog);
+  ctl.appendChild(presets);
+  draw();
+}
+
+/* ---------- Exploration 11.2A: n-sector rearrangement into parallelogram ---------- */
+function ex11_2a(){
+  var svg = document.getElementById('ex11-2a');
+  var out = document.getElementById('ex11-2a-out');
+  var ctl = document.getElementById('ex11-2a-ctl');
+  if (!svg || !out || !ctl) return;
+
+  var state = { n: 12, pct: 100, playing: false };
+  var animId = null, lastTs = 0;
+
+  var gGhost = MX.svg('g', null, svg);
+  var gSectors = MX.svg('g', null, svg);
+  var gDim = MX.svg('g', null, svg);
+
+  function normAng(a){
+    while (a <= -Math.PI) a += 2 * Math.PI;
+    while (a > Math.PI) a -= 2 * Math.PI;
+    return a;
+  }
+
+  function draw(){
+    MX.clear(gGhost); MX.clear(gSectors); MX.clear(gDim);
+    var n = state.n, p = state.pct / 100;
+    var R = 82;
+    var c0 = { x: 112, y: 155 };
+    var halfA = Math.PI / n;
+    var chord = 2 * R * Math.sin(halfA);
+    var H = R * Math.cos(halfA);
+    var W = (n / 2) * chord;
+
+    /* Ghost reference circle on left */
+    MX.svg('circle', { cx: c0.x, cy: c0.y, r: R, fill: 'none', stroke: '#cbd5e1', 'stroke-width': 1.8, 'stroke-dasharray': '5,4' }, gGhost);
+    var gLbl = MX.svg('text', { x: c0.x, y: c0.y + R + 22, 'text-anchor': 'middle', 'class': 'lbl-s' }, gGhost);
+    gLbl.textContent = 'Original circle (radius r)';
+
+    var xMid = 398, yBot = 155 + H / 2, yTop = 155 - H / 2;
+    var xStart = xMid - W / 2 + chord / 2;
+
+    var i;
+    for (i = 0; i < n; i++){
+      var ang0 = -Math.PI + (i + 0.5) * (2 * Math.PI / n);
+      var k = Math.floor(i / 2);
+      var isEven = (i % 2 === 0);
+      var ax1 = isEven ? (xStart + k * chord) : (xStart + (k + 0.5) * chord);
+      var ay1 = isEven ? yBot : yTop;
+      var ang1 = isEven ? (-Math.PI / 2) : (Math.PI / 2);
+
+      var ax = c0.x + p * (ax1 - c0.x);
+      var ay = c0.y + p * (ay1 - c0.y);
+      var ang = ang0 + p * normAng(ang1 - ang0);
+
+      var aStart = ang - halfA, aEnd = ang + halfA;
+      var x1 = ax + R * Math.cos(aStart), y1 = ay + R * Math.sin(aStart);
+      var x2 = ax + R * Math.cos(aEnd), y2 = ay + R * Math.sin(aEnd);
+      var dPath = 'M ' + ax + ' ' + ay + ' L ' + x1 + ' ' + y1 + ' A ' + R + ' ' + R + ' 0 0 1 ' + x2 + ' ' + y2 + ' Z';
+      var fillCol = isEven ? '#06b6d4' : '#2563eb';
+      MX.svg('path', { d: dPath, fill: fillCol, 'fill-opacity': 0.78, stroke: '#ffffff', 'stroke-width': 1.1 }, gSectors);
+    }
+
+    /* Dimension braces when mostly rearranged */
+    if (p > 0.75){
+      var op = MX.clamp((p - 0.75) / 0.25, 0, 1);
+      var leftX = xStart - chord / 2, rightX = xStart + (n / 2 - 0.5) * chord;
+      MX.svg('line', { x1: leftX, y1: yBot + 16, x2: rightX, y2: yBot + 16, stroke: '#0e7490', 'stroke-width': 1.8, opacity: op }, gDim);
+      MX.svg('line', { x1: leftX, y1: yBot + 11, x2: leftX, y2: yBot + 21, stroke: '#0e7490', 'stroke-width': 1.8, opacity: op }, gDim);
+      MX.svg('line', { x1: rightX, y1: yBot + 11, x2: rightX, y2: yBot + 21, stroke: '#0e7490', 'stroke-width': 1.8, opacity: op }, gDim);
+      var bl = MX.svg('text', { x: (leftX + rightX) / 2, y: yBot + 34, 'text-anchor': 'middle', 'class': 'svg-val', opacity: op }, gDim);
+      bl.textContent = 'base \u2248 \u03c0r (' + (n / 2) + ' arcs)';
+
+      var hx = rightX + chord / 2 + 16;
+      MX.svg('line', { x1: hx, y1: yTop, x2: hx, y2: yBot, stroke: '#dc2626', 'stroke-width': 1.8, opacity: op }, gDim);
+      MX.svg('line', { x1: hx - 5, y1: yTop, x2: hx + 5, y2: yTop, stroke: '#dc2626', 'stroke-width': 1.8, opacity: op }, gDim);
+      MX.svg('line', { x1: hx - 5, y1: yBot, x2: hx + 5, y2: yBot, stroke: '#dc2626', 'stroke-width': 1.8, opacity: op }, gDim);
+      var hl = MX.svg('text', { x: hx + 10, y: (yTop + yBot) / 2 + 4, 'class': 'svg-val', fill: '#dc2626', opacity: op }, gDim);
+      hl.textContent = 'h \u2248 r';
+    }
+
+    var secAng = 360 / n;
+    var baseRatio = (n / 2) * 2 * Math.sin(halfA);
+    var heightRatio = Math.cos(halfA);
+    out.innerHTML = '<table>' +
+      '<tr><td>Number of sectors <i>n</i></td><td><b>' + n + '</b> (' + MX.num(secAng, 1) + '&deg; each)</td></tr>' +
+      '<tr><td>Top / bottom arcs</td><td>' + (n / 2) + ' + ' + (n / 2) + ' sectors</td></tr>' +
+      '<tr><td>Chord base sum</td><td>' + MX.fixed(baseRatio, 4) + '<i>r</i> (&rarr; &pi;<i>r</i> &approx; 3.1416<i>r</i>)</td></tr>' +
+      '<tr><td>Sector height</td><td>' + MX.fixed(heightRatio, 4) + '<i>r</i> (&rarr; 1.0000<i>r</i>)</td></tr>' +
+      '<tr><th>Limit area</th><th>&pi;<i>r</i> &times; <i>r</i> = &pi;<i>r</i><sup>2</sup></th></tr>' +
+      '</table>';
+  }
+
+  MX.slider(ctl, { label: 'Sectors <i>n</i>', min: 4, max: 48, step: 2, value: state.n, format: function(v){ return String(v); }, onInput: function(v){ state.n = v; draw(); } });
+  var slP = MX.slider(ctl, { label: 'Rearrange', min: 0, max: 100, step: 1, value: state.pct, format: function(v){ return v + '%'; }, onInput: function(v){ state.pct = v; draw(); } });
+
+  var btnRow = MX.el('div', { 'class': 'mode-bar' });
+  var animBtn = MX.el('button', { 'class': 'btn sm', type: 'button' }, '&#9654; Animate');
+  btnRow.appendChild(animBtn);
+  ctl.appendChild(btnRow);
+
+  function stopAnim(){
+    state.playing = false;
+    animBtn.innerHTML = '&#9654; Animate';
+    if (animId){ cancelAnimationFrame(animId); animId = null; }
+  }
+  function stepAnim(ts){
+    if (!state.playing) return;
+    if (!lastTs) lastTs = ts;
+    var dt = (ts - lastTs) / 1000;
+    lastTs = ts;
+    state.pct += dt * 45;
+    if (state.pct >= 100){
+      state.pct = 100;
+      slP.value = '100';
+      slP.refresh();
+      stopAnim();
+      return;
+    }
+    slP.value = String(Math.round(state.pct));
+    slP.refresh();
+    animId = requestAnimationFrame(stepAnim);
+  }
+  animBtn.addEventListener('click', function(){
+    if (state.playing){ stopAnim(); return; }
+    state.pct = 0;
+    state.playing = true;
+    lastTs = 0;
+    animBtn.innerHTML = '&#10074;&#10074; Pause';
+    animId = requestAnimationFrame(stepAnim);
+  });
+  draw();
+}
+
+/* ---------- Exploration 11.2B: Sector area vs 1/2 r l ---------- */
+function ex11_2b(){
+  var svg = document.getElementById('ex11-2b');
+  var out = document.getElementById('ex11-2b-out');
+  var ctl = document.getElementById('ex11-2b-ctl');
+  if (!svg || !out || !ctl) return;
+
+  var O = { x: 148, y: 150 };
+  var state = { r: 6, theta: 90, dissect: true };
+
+  var gLeft = MX.svg('g', null, svg);
+  var gRight = MX.svg('g', null, svg);
+  var handleB = MX.svg('circle', { r: 10, 'class': 'handle' }, svg);
+
+  var slR, slT;
+  function draw(){
+    MX.clear(gLeft); MX.clear(gRight);
+    var r = state.r, th = state.theta, rad = MX.rad(th);
+    var R = r * 11;
+    var A = { x: O.x + R, y: O.y };
+    var B = { x: O.x + R * Math.cos(-rad), y: O.y + R * Math.sin(-rad) };
+    var large = th > 180 ? 1 : 0;
+
+    /* Circle & sector */
+    MX.svg('circle', { cx: O.x, cy: O.y, r: R, fill: 'none', stroke: '#cbd5e1', 'stroke-width': 1.6, 'stroke-dasharray': '4,4' }, gLeft);
+    MX.svg('path', { d: 'M ' + O.x + ' ' + O.y + ' L ' + A.x + ' ' + A.y + ' A ' + R + ' ' + R + ' 0 ' + large + ' 0 ' + B.x + ' ' + B.y + ' Z', fill: '#cffafe', stroke: '#0e7490', 'stroke-width': 2 }, gLeft);
+
+    var m = Math.max(4, Math.min(18, Math.round(th / 15)));
+    if (state.dissect){
+      var k;
+      for (k = 1; k < m; k++){
+        var ak = -rad * (k / m);
+        MX.svg('line', { x1: O.x, y1: O.y, x2: O.x + R * Math.cos(ak), y2: O.y + R * Math.sin(ak), stroke: '#06b6d4', 'stroke-width': 1, 'stroke-dasharray': '3,2' }, gLeft);
+      }
+    }
+    MX.svg('path', { d: 'M ' + A.x + ' ' + A.y + ' A ' + R + ' ' + R + ' 0 ' + large + ' 0 ' + B.x + ' ' + B.y, fill: 'none', stroke: '#0284c7', 'stroke-width': 4 }, gLeft);
+    MX.svg('circle', { cx: O.x, cy: O.y, r: 3.5, fill: '#1e293b' }, gLeft);
+    MX.attr(handleB, { cx: B.x, cy: B.y });
+
+    var lO = MX.svg('text', { x: O.x - 15, y: O.y + 16, 'class': 'lbl' }, gLeft); lO.textContent = 'O';
+    var lA = MX.svg('text', { x: A.x + 8, y: A.y + 5, 'class': 'lbl' }, gLeft); lA.textContent = 'A';
+    var lB = MX.svg('text', { x: B.x + 14 * Math.cos(-rad) - 5, y: B.y + 14 * Math.sin(-rad) + 5, 'class': 'lbl' }, gLeft); lB.textContent = 'B';
+    var lt = MX.svg('text', { x: O.x, y: 295, 'text-anchor': 'middle', 'class': 'svg-note' }, gLeft);
+    lt.textContent = 'Sector (\u03b8 = ' + th + '\u00b0, r = ' + r + ' cm)';
+
+    /* Equivalent triangle on right */
+    var lVal = (th / 360) * 2 * Math.PI * r;
+    var triScale = Math.min(11, 235 / Math.max(18, lVal));
+    var bPx = lVal * triScale;
+    var hPx = r * triScale;
+    var tx0 = 445 - bPx / 2, tx1 = 445 + bPx / 2, tyBot = 240, tyTop = tyBot - hPx;
+
+    MX.svg('polygon', { points: tx0 + ',' + tyBot + ' ' + tx1 + ',' + tyBot + ' 445,' + tyTop, fill: '#cffafe', stroke: '#0e7490', 'stroke-width': 2 }, gRight);
+    if (state.dissect){
+      var j;
+      for (j = 1; j < m; j++){
+        var bx = tx0 + bPx * (j / m);
+        MX.svg('line', { x1: 445, y1: tyTop, x2: bx, y2: tyBot, stroke: '#06b6d4', 'stroke-width': 1, 'stroke-dasharray': '3,2' }, gRight);
+      }
+    }
+    /* Base arc-length highlight & height line */
+    MX.svg('line', { x1: tx0, y1: tyBot, x2: tx1, y2: tyBot, stroke: '#0284c7', 'stroke-width': 4 }, gRight);
+    MX.svg('line', { x1: 445, y1: tyTop, x2: 445, y2: tyBot, stroke: '#dc2626', 'stroke-width': 1.6, 'stroke-dasharray': '4,3' }, gRight);
+    MX.svg('rect', { x: 445, y: tyBot - 9, width: 9, height: 9, fill: 'none', stroke: '#dc2626', 'stroke-width': 1.2 }, gRight);
+
+    var lblBase = MX.svg('text', { x: 445, y: tyBot + 20, 'text-anchor': 'middle', 'class': 'svg-val', fill: '#0284c7' }, gRight);
+    lblBase.textContent = 'base = l \u2248 ' + lVal.toFixed(2) + ' cm';
+    var lblH = MX.svg('text', { x: 452, y: (tyTop + tyBot) / 2 + 4, 'class': 'svg-val', fill: '#dc2626' }, gRight);
+    lblH.textContent = 'r = ' + r;
+    var rt = MX.svg('text', { x: 445, y: 295, 'text-anchor': 'middle', 'class': 'svg-note' }, gRight);
+    rt.textContent = 'Equivalent triangle: Area = \u00bd \u00d7 l \u00d7 r';
+
+    /* Equal sign between panels */
+    var eq = MX.svg('text', { x: 290, y: 170, 'text-anchor': 'middle', 'font-size': '26px', 'font-weight': '700', fill: '#0e7490' }, gRight);
+    eq.textContent = '=';
+
+    var areaVal = (th / 360) * Math.PI * r * r;
+    var exactL = exactPi(th * 2 * r, 360);
+    var exactA = exactPi(th * r * r, 360);
+    out.innerHTML = '<table>' +
+      '<tr><td>Radius <i>r</i>, angle &theta;</td><td><b>' + MX.num(r, 1) + ' cm</b>, <b>' + th + '&deg;</b></td></tr>' +
+      '<tr><td>Arc length <i>l</i></td><td><b>' + exactL + ' cm</b> &approx; ' + MX.fixed(lVal, 2) + ' cm</td></tr>' +
+      '<tr><td>(&theta;/360&deg;)&pi;<i>r</i><sup>2</sup></td><td><b>' + exactA + ' cm<sup>2</sup></b> &approx; ' + MX.fixed(areaVal, 2) + ' cm<sup>2</sup></td></tr>' +
+      '<tr><th><span class="frac"><span>1</span><span>2</span></span><i>r</i><i>l</i></th><th><b>' + exactA + ' cm<sup>2</sup></b> &approx; ' + MX.fixed(0.5 * r * lVal, 2) + ' cm<sup>2</sup></th></tr>' +
+      '</table>';
+  }
+
+  MX.draggable(svg, handleB, {
+    onMove: function(x, y){
+      var a = MX.deg(Math.atan2(-(y - O.y), x - O.x));
+      if (a < 0) a += 360;
+      state.theta = Math.round(MX.clamp(a, 15, 330));
+      slT.value = String(state.theta);
+      slT.refresh();
+    }
+  });
+
+  slR = MX.slider(ctl, { label: 'Radius <i>r</i>', min: 3, max: 9, step: 0.5, value: state.r, format: function(v){ return v + ' cm'; }, onInput: function(v){ state.r = v; draw(); } });
+  slT = MX.slider(ctl, { label: 'Angle &theta;', min: 15, max: 330, step: 1, value: state.theta, format: function(v){ return v + '&deg;'; }, onInput: function(v){ state.theta = v; draw(); } });
+
+  var btnRow = MX.el('div', { 'class': 'mode-bar' });
+  var tog = MX.el('button', { 'class': 'btn ghost sm active', type: 'button' }, 'Dissect into mini-triangles');
+  tog.addEventListener('click', function(){
+    state.dissect = !state.dissect;
+    tog.classList.toggle('active', state.dissect);
+    draw();
+  });
+  btnRow.appendChild(tog);
+  ctl.appendChild(btnRow);
+  draw();
+}
+
+/* ---------- Exploration 11.3A: Right vs oblique cylinder volume (Cavalieri) ---------- */
+function ex11_3a(){
+  var svg = document.getElementById('ex11-3a');
+  var out = document.getElementById('ex11-3a-out');
+  var ctl = document.getElementById('ex11-3a-ctl');
+  if (!svg || !out || !ctl) return;
+
+  var state = { r: 3, h: 6, tilt: 20, slices: true };
+  var gCyl = MX.svg('g', null, svg);
+  var gAnn = MX.svg('g', null, svg);
+
+  function draw(){
+    MX.clear(gCyl); MX.clear(gAnn);
+    var r = state.r, h = state.h, tilt = state.tilt;
+    var rx = r * 20, ry = rx * 0.28;
+    var hp = h * 21;
+    var dx = hp * Math.tan(MX.rad(tilt));
+    var bx0 = 195, by0 = 265;
+    var tx0 = bx0 + dx, ty0 = by0 - hp;
+
+    /* Ground line */
+    MX.svg('line', { x1: 60, y1: by0, x2: 540, y2: by0, stroke: '#cbd5e1', 'stroke-width': 1.3, 'stroke-dasharray': '4,4' }, gCyl);
+
+    if (state.slices){
+      var N = 14, k;
+      for (k = 0; k < N; k++){
+        var f0 = k / N, f1 = (k + 1) / N;
+        var xA = bx0 + f0 * dx, yA = by0 - f0 * hp;
+        var xB = bx0 + f1 * dx, yB = by0 - f1 * hp;
+        var bodyD = 'M ' + (xB - rx) + ' ' + yB + ' L ' + (xA - rx) + ' ' + yA +
+          ' A ' + rx + ' ' + ry + ' 0 0 0 ' + (xA + rx) + ' ' + yA +
+          ' L ' + (xB + rx) + ' ' + yB + ' Z';
+        MX.svg('path', { d: bodyD, fill: k % 2 === 0 ? '#a5f3fc' : '#67e8f9', stroke: '#0e7490', 'stroke-width': 1 }, gCyl);
+        MX.svg('ellipse', { cx: xB, cy: yB, rx: rx, ry: ry, fill: k === N - 1 ? '#cffafe' : (k % 2 === 0 ? '#bae6fd' : '#a5f3fc'), stroke: '#0e7490', 'stroke-width': 1.1 }, gCyl);
+      }
+    } else {
+      var cylD = 'M ' + (tx0 - rx) + ' ' + ty0 + ' L ' + (bx0 - rx) + ' ' + by0 +
+        ' A ' + rx + ' ' + ry + ' 0 0 0 ' + (bx0 + rx) + ' ' + by0 +
+        ' L ' + (tx0 + rx) + ' ' + ty0 + ' Z';
+      MX.svg('path', { d: cylD, fill: '#cffafe', stroke: '#0e7490', 'stroke-width': 2 }, gCyl);
+      MX.svg('path', { d: 'M ' + (bx0 - rx) + ' ' + by0 + ' A ' + rx + ' ' + ry + ' 0 0 1 ' + (bx0 + rx) + ' ' + by0, fill: 'none', stroke: '#0e7490', 'stroke-width': 1.4, 'stroke-dasharray': '4,3' }, gCyl);
+      MX.svg('ellipse', { cx: tx0, cy: ty0, rx: rx, ry: ry, fill: '#a5f3fc', stroke: '#0e7490', 'stroke-width': 2 }, gCyl);
+    }
+
+    /* Radius arrow on top face */
+    MX.svg('circle', { cx: tx0, cy: ty0, r: 3, fill: '#1e293b' }, gAnn);
+    MX.svg('line', { x1: tx0, y1: ty0, x2: tx0 + rx, y2: ty0, stroke: '#2563eb', 'stroke-width': 2 }, gAnn);
+    var rLbl = MX.svg('text', { x: tx0 + rx * 0.5, y: ty0 - 6, 'text-anchor': 'middle', 'class': 'svg-val', fill: '#2563eb' }, gAnn);
+    rLbl.textContent = 'r = ' + r + ' cm';
+
+    /* Perpendicular height line & right-angle mark */
+    var hx = tx0 + rx + 26;
+    if (hx > 520) hx = bx0 - rx - 26;
+    MX.svg('line', { x1: tx0 + rx, y1: ty0, x2: hx + 8, y2: ty0, stroke: '#dc2626', 'stroke-width': 1, 'stroke-dasharray': '3,3' }, gAnn);
+    MX.svg('line', { x1: hx, y1: ty0, x2: hx, y2: by0, stroke: '#dc2626', 'stroke-width': 2 }, gAnn);
+    MX.svg('rect', { x: hx - 9, y: by0 - 9, width: 9, height: 9, fill: 'none', stroke: '#dc2626', 'stroke-width': 1.3 }, gAnn);
+    var hLbl = MX.svg('text', { x: hx + 8, y: (ty0 + by0) / 2 + 4, 'class': 'svg-val', fill: '#dc2626' }, gAnn);
+    hLbl.textContent = 'h = ' + h + ' cm';
+
+    var slantLen = h / Math.cos(MX.rad(tilt));
+    if (tilt > 0){
+      var sLbl = MX.svg('text', { x: bx0 - rx - 10, y: (ty0 + by0) / 2, 'text-anchor': 'end', 'class': 'svg-note' }, gAnn);
+      sLbl.textContent = 'slant \u2248 ' + slantLen.toFixed(2) + ' cm';
+    }
+
+    var baseA = Math.PI * r * r;
+    var vol = baseA * h;
+    out.innerHTML = '<table>' +
+      '<tr><td>Shape</td><td><b>' + (tilt === 0 ? 'Right cylinder' : 'Oblique cylinder (' + tilt + '&deg; tilt)') + '</b></td></tr>' +
+      '<tr><td>Base area &pi;<i>r</i><sup>2</sup></td><td><b>' + exactPi(r * r, 1) + ' cm<sup>2</sup></b> &approx; ' + MX.fixed(baseA, 2) + ' cm<sup>2</sup></td></tr>' +
+      '<tr><td>Perp. height <i>h</i></td><td><b>' + MX.num(h, 1) + ' cm</b>' + (tilt > 0 ? ' (slant ' + MX.fixed(slantLen, 2) + ' cm)' : '') + '</td></tr>' +
+      '<tr><th>Volume &pi;<i>r</i><sup>2</sup><i>h</i></th><th><b>' + exactPi(r * r * h, 1) + ' cm<sup>3</sup></b> &approx; ' + MX.fixed(vol, 2) + ' cm<sup>3</sup></th></tr>' +
+      '</table>';
+  }
+
+  MX.slider(ctl, { label: 'Radius <i>r</i>', min: 2, max: 5, step: 0.5, value: state.r, format: function(v){ return v + ' cm'; }, onInput: function(v){ state.r = v; draw(); } });
+  MX.slider(ctl, { label: 'Height <i>h</i>', min: 2, max: 8, step: 0.5, value: state.h, format: function(v){ return v + ' cm'; }, onInput: function(v){ state.h = v; draw(); } });
+  var slTilt = MX.slider(ctl, { label: 'Slant angle', min: 0, max: 35, step: 1, value: state.tilt, format: function(v){ return v + '&deg;'; }, onInput: function(v){ state.tilt = v; draw(); } });
+
+  var btnRow = MX.el('div', { 'class': 'mode-bar' });
+  var sliceBtn = MX.el('button', { 'class': 'btn ghost sm active', type: 'button' }, 'Coin slices');
+  sliceBtn.addEventListener('click', function(){
+    state.slices = !state.slices;
+    sliceBtn.classList.toggle('active', state.slices);
+    draw();
+  });
+  var rightBtn = MX.el('button', { 'class': 'btn ghost sm', type: 'button' }, 'Make Right (0&deg;)');
+  rightBtn.addEventListener('click', function(){
+    state.tilt = 0;
+    slTilt.value = '0';
+    slTilt.refresh();
+  });
+  btnRow.appendChild(sliceBtn); btnRow.appendChild(rightBtn);
+  ctl.appendChild(btnRow);
+  draw();
+}
+
+/* ---------- Exploration 11.3B: Cylinder-to-2D-net unwrapping slider ---------- */
+function ex11_3b(){
+  var svg = document.getElementById('ex11-3b');
+  var out = document.getElementById('ex11-3b-out');
+  var ctl = document.getElementById('ex11-3b-ctl');
+  if (!svg || !out || !ctl) return;
+
+  var state = { r: 2, h: 4, unwrap: 65, mode: 'closed', playing: false };
+  var animId = null, lastTs = 0;
+
+  var gDraw = MX.svg('g', null, svg);
+
+  function draw(){
+    MX.clear(gDraw);
+    var r = state.r, h = state.h, t = state.unwrap / 100;
+    var px = Math.min(18, 255 / (h + 4 * r));
+    var R = r * px;
+    var hp = h * px;
+    var flatW = 2 * Math.PI * R;
+
+    var yTop0 = 175 - hp / 2;
+    var yBot0 = 175 + hp / 2;
+    var yShift = 0.35 * R * (1 - t);
+
+    var phi = Math.max(0.001, 2 * Math.PI * (1 - t));
+    var Rc = flatW / phi;
+
+    /* Compute bottom & top cap geometry */
+    var fTop = 0.35 * (1 - t) + 1.0 * t;
+    var topCy = yTop0 + yShift - fTop * R;
+    var topRy = fTop * R;
+
+    var fBot = -0.35 * (1 - t) + 1.0 * t;
+    var botCy = yBot0 + yShift + fBot * R;
+    var botRy = Math.max(1.5, Math.abs(fBot) * R);
+
+    /* Sample curved wall strips */
+    var M = 32;
+    var pts = [], s;
+    for (s = 0; s <= M; s++){
+      var u = -0.5 + s / M;
+      var ang = u * phi;
+      var x = 300 + Rc * Math.sin(ang);
+      var z = Rc * (1 - Math.cos(ang));
+      var yT = yTop0 + yShift - 0.35 * z;
+      var yB = yBot0 + yShift - 0.35 * z;
+      pts.push({ x: x, z: z, yT: yT, yB: yB, u: u });
+    }
+
+    var strips = [];
+    for (s = 0; s < M; s++){
+      var p1 = pts[s], p2 = pts[s + 1];
+      strips.push({
+        p1: p1, p2: p2,
+        zMid: (p1.z + p2.z) * 0.5,
+        facingBack: (p2.x < p1.x)
+      });
+    }
+    /* Painter's algorithm: draw deepest strips first */
+    strips.sort(function(a, b){ return b.zMid - a.zMid; });
+
+    function drawBotCap(){
+      if (state.mode === 'tube') return;
+      MX.svg('ellipse', { cx: 300, cy: botCy, rx: R, ry: botRy, fill: '#bae6fd', 'fill-opacity': 0.9, stroke: '#0e7490', 'stroke-width': 1.8 }, gDraw);
+    }
+    function drawTopCap(){
+      if (state.mode !== 'closed') return;
+      MX.svg('ellipse', { cx: 300, cy: topCy, rx: R, ry: topRy, fill: '#bae6fd', 'fill-opacity': 0.9, stroke: '#0e7490', 'stroke-width': 1.8 }, gDraw);
+    }
+
+    if (fBot < 0) drawBotCap();
+
+    strips.forEach(function(st){
+      var polyPts = st.p1.x + ',' + st.p1.yT + ' ' + st.p2.x + ',' + st.p2.yT + ' ' + st.p2.x + ',' + st.p2.yB + ' ' + st.p1.x + ',' + st.p1.yB;
+      var col = st.facingBack ? '#67e8f9' : '#cffafe';
+      MX.svg('polygon', { points: polyPts, fill: col, 'fill-opacity': 0.92, stroke: col, 'stroke-width': 0.6 }, gDraw);
+    });
+
+    /* Crisp top/bottom/side outline of the curved sheet */
+    var topPoly = pts.map(function(p){ return p.x + ',' + p.yT; }).join(' ');
+    var botPoly = pts.map(function(p){ return p.x + ',' + p.yB; }).join(' ');
+    MX.svg('polyline', { points: topPoly, fill: 'none', stroke: '#0e7490', 'stroke-width': 1.8 }, gDraw);
+    MX.svg('polyline', { points: botPoly, fill: 'none', stroke: '#0e7490', 'stroke-width': 1.8 }, gDraw);
+    MX.svg('line', { x1: pts[0].x, y1: pts[0].yT, x2: pts[0].x, y2: pts[0].yB, stroke: '#0e7490', 'stroke-width': 1.8 }, gDraw);
+    MX.svg('line', { x1: pts[M].x, y1: pts[M].yT, x2: pts[M].x, y2: pts[M].yB, stroke: '#0e7490', 'stroke-width': 1.8 }, gDraw);
+
+    if (fBot >= 0) drawBotCap();
+    drawTopCap();
+
+    /* Dimension labels on unfolded net */
+    if (t > 0.85){
+      var op = MX.clamp((t - 0.85) / 0.15, 0, 1);
+      var xL = pts[0].x, xR = pts[M].x;
+      var wLbl = MX.svg('text', { x: 300, y: 175 + 5, 'text-anchor': 'middle', 'class': 'svg-val', opacity: op }, gDraw);
+      wLbl.textContent = 'width = 2\u03c0r \u2248 ' + (2 * Math.PI * r).toFixed(2) + ' cm';
+      var hLbl = MX.svg('text', { x: xR + 12, y: 175 + 4, 'class': 'svg-val', fill: '#dc2626', opacity: op }, gDraw);
+      hLbl.textContent = 'h = ' + h + ' cm';
+      if (state.mode === 'closed'){
+        MX.svg('line', { x1: 300, y1: topCy, x2: 300 + R, y2: topCy, stroke: '#2563eb', 'stroke-width': 1.6, opacity: op }, gDraw);
+        var rl = MX.svg('text', { x: 300 + R * 0.5, y: topCy - 6, 'text-anchor': 'middle', 'class': 'svg-note', opacity: op }, gDraw);
+        rl.textContent = 'r=' + r;
+      }
+    }
+
+    var nBases = state.mode === 'closed' ? 2 : (state.mode === 'open' ? 1 : 0);
+    var curvedExact = exactPi(2 * r * h, 1);
+    var basesExact = exactPi(nBases * r * r, 1);
+    var totalExact = exactPi(2 * r * h + nBases * r * r, 1);
+    var curvedVal = 2 * Math.PI * r * h;
+    var basesVal = nBases * Math.PI * r * r;
+    var totalVal = curvedVal + basesVal;
+
+    out.innerHTML = '<table>' +
+      '<tr><td>Curved area 2&pi;<i>rh</i></td><td><b>' + curvedExact + ' cm<sup>2</sup></b> &approx; ' + MX.fixed(curvedVal, 2) + ' cm<sup>2</sup></td></tr>' +
+      '<tr><td>Bases (' + nBases + ' &times; &pi;<i>r</i><sup>2</sup>)</td><td><b>' + basesExact + ' cm<sup>2</sup></b> &approx; ' + MX.fixed(basesVal, 2) + ' cm<sup>2</sup></td></tr>' +
+      '<tr><th>Total surface area</th><th><b>' + totalExact + ' cm<sup>2</sup></b> &approx; ' + MX.fixed(totalVal, 2) + ' cm<sup>2</sup></th></tr>' +
+      '</table>';
+  }
+
+  MX.slider(ctl, { label: 'Radius <i>r</i>', min: 1.5, max: 3.5, step: 0.5, value: state.r, format: function(v){ return v + ' cm'; }, onInput: function(v){ state.r = v; draw(); } });
+  MX.slider(ctl, { label: 'Height <i>h</i>', min: 2, max: 6, step: 0.5, value: state.h, format: function(v){ return v + ' cm'; }, onInput: function(v){ state.h = v; draw(); } });
+  var slU = MX.slider(ctl, { label: 'Unwrap', min: 0, max: 100, step: 1, value: state.unwrap, format: function(v){ return v + '%'; }, onInput: function(v){ state.unwrap = v; draw(); } });
+
+  var btnRow = MX.el('div', { 'class': 'mode-bar' });
+  var animBtn = MX.el('button', { 'class': 'btn sm', type: 'button' }, '&#9654; Animate');
+  btnRow.appendChild(animBtn);
+
+  var modes = [
+    { id: 'closed', label: 'Closed (2 bases)' },
+    { id: 'open', label: 'Open top (1 base)' },
+    { id: 'tube', label: 'Tube (0 bases)' }
+  ];
+  var modeBtns = [];
+  modes.forEach(function(m){
+    var b = MX.el('button', { 'class': 'btn ghost sm mode-btn' + (state.mode === m.id ? ' active' : ''), type: 'button' }, m.label);
+    b.addEventListener('click', function(){
+      state.mode = m.id;
+      modeBtns.forEach(function(x){ x.classList.remove('active'); });
+      b.classList.add('active');
+      draw();
+    });
+    modeBtns.push(b);
+    btnRow.appendChild(b);
+  });
+  ctl.appendChild(btnRow);
+
+  function stopAnim(){
+    state.playing = false;
+    animBtn.innerHTML = '&#9654; Animate';
+    if (animId){ cancelAnimationFrame(animId); animId = null; }
+  }
+  function stepAnim(ts){
+    if (!state.playing) return;
+    if (!lastTs) lastTs = ts;
+    var dt = (ts - lastTs) / 1000;
+    lastTs = ts;
+    state.unwrap += dt * 42;
+    if (state.unwrap >= 100){
+      state.unwrap = 100;
+      slU.value = '100';
+      slU.refresh();
+      stopAnim();
+      return;
+    }
+    slU.value = String(Math.round(state.unwrap));
+    slU.refresh();
+    animId = requestAnimationFrame(stepAnim);
+  }
+  animBtn.addEventListener('click', function(){
+    if (state.playing){ stopAnim(); return; }
+    state.unwrap = 0;
+    state.playing = true;
+    lastTs = 0;
+    animBtn.innerHTML = '&#10074;&#10074; Pause';
+    animId = requestAnimationFrame(stepAnim);
+  });
+  draw();
+}
+
+/* ---------- Quick checks ---------- */
+function quizzes(){
+  MX.quiz('q11-1a', [
+    { level: 1,
+      question_html: 'A circle has radius <span class="math"><i>r</i> = 7 cm</span>. Taking <span class="math">&pi; = <span class="frac"><span>22</span><span>7</span></span></span>, find its circumference.',
+      answer: 44, unit_html: 'cm',
+      solution_html: '<span class="math"><i>C</i> = 2&pi;<i>r</i> &approx; 2 &times; <span class="frac"><span>22</span><span>7</span></span> &times; 7 = 44 cm</span>' },
+    { level: 1,
+      question_html: 'A circular clock face has a diameter of <span class="math">24 cm</span>. Express its circumference in terms of <span class="math">&pi;</span>.',
+      options: ['12&pi; cm', '24&pi; cm', '48&pi; cm', '144&pi; cm'],
+      answer: 1,
+      solution_html: '<span class="math"><i>C</i> = &pi;<i>d</i> = &pi; &times; 24 = 24&pi; cm</span>' },
+    { level: 2,
+      question_html: 'The circumference of a circular plate is <span class="math">31.4 cm</span>. Taking <span class="math">&pi; = 3.14</span>, find the <b>radius</b> of the plate.',
+      answer: 5, unit_html: 'cm',
+      solution_html: '<span class="math">2 &times; 3.14 &times; <i>r</i> = 31.4 &rArr; 6.28<i>r</i> = 31.4 &rArr; <i>r</i> = 5 cm</span>' },
+    { level: 2,
+      question_html: 'Find the <b>perimeter</b> of a semicircle of radius <span class="math">10 cm</span> in terms of <span class="math">&pi;</span>.',
+      options: ['10&pi; cm', '20&pi; cm', '(10&pi; + 20) cm', '(5&pi; + 10) cm'],
+      answer: 2,
+      solution_html: 'Curved arc = <span class="math"><span class="frac"><span>1</span><span>2</span></span>(2&pi; &times; 10) = 10&pi; cm</span>. Including the straight diameter <span class="math">2 &times; 10 = 20 cm</span>, perimeter = <span class="math">(10&pi; + 20) cm</span>.' }
+  ]);
+
+  MX.quiz('q11-1b', [
+    { level: 1,
+      question_html: 'In a circle of radius <span class="math">12 cm</span>, a sector has a central angle of <span class="math">60&deg;</span>. Find the arc length in terms of <span class="math">&pi;</span>.',
+      options: ['2&pi; cm', '4&pi; cm', '6&pi; cm', '24&pi; cm'],
+      answer: 1,
+      solution_html: '<span class="math"><i>l</i> = <span class="frac"><span>60&deg;</span><span>360&deg;</span></span> &times; 2&pi;(12) = <span class="frac"><span>1</span><span>6</span></span> &times; 24&pi; = 4&pi; cm</span>' },
+    { level: 1,
+      question_html: 'A sector has radius <span class="math">14 cm</span> and central angle <span class="math">90&deg;</span>. Taking <span class="math">&pi; = <span class="frac"><span>22</span><span>7</span></span></span>, find the <b>perimeter</b> of the sector.',
+      answer: 50, unit_html: 'cm',
+      solution_html: 'Arc length <span class="math"><i>l</i> = <span class="frac"><span>90&deg;</span><span>360&deg;</span></span> &times; 2 &times; <span class="frac"><span>22</span><span>7</span></span> &times; 14 = 22 cm</span>. Perimeter = <span class="math">22 + 14 + 14 = 50 cm</span>.' },
+    { level: 2,
+      question_html: 'An arc of a circle of radius <span class="math">15 cm</span> has length <span class="math">10&pi; cm</span>. Find the central angle <span class="math">&theta;</span> subtended by the arc.',
+      answer: 120, unit_html: '&deg;',
+      solution_html: '<span class="math"><span class="frac"><span>&theta;</span><span>360&deg;</span></span> &times; 2&pi;(15) = 10&pi; &rArr; <span class="frac"><span>&theta;</span><span>360&deg;</span></span> = <span class="frac"><span>10</span><span>30</span></span> = <span class="frac"><span>1</span><span>3</span></span> &rArr; &theta; = 120&deg;</span>' },
+    { level: 2,
+      question_html: 'A sector has a perimeter of <span class="math">(6&pi; + 18) cm</span> and a radius of <span class="math">9 cm</span>. Find its central angle <span class="math">&theta;</span>.',
+      answer: 120, unit_html: '&deg;',
+      solution_html: 'Perimeter = <span class="math"><i>l</i> + 2<i>r</i> = <i>l</i> + 18 = 6&pi; + 18</span>, so <span class="math"><i>l</i> = 6&pi; cm</span>. Then <span class="math"><span class="frac"><span>&theta;</span><span>360&deg;</span></span> &times; 2&pi;(9) = 6&pi; &rArr; &theta; = <span class="frac"><span>6</span><span>18</span></span> &times; 360&deg; = 120&deg;</span>.' }
+  ]);
+
+  MX.quiz('q11-2a', [
+    { level: 1,
+      question_html: 'Find the area of a circle of diameter <span class="math">10 cm</span> in terms of <span class="math">&pi;</span>.',
+      options: ['10&pi; cm<sup>2</sup>', '20&pi; cm<sup>2</sup>', '25&pi; cm<sup>2</sup>', '100&pi; cm<sup>2</sup>'],
+      answer: 2,
+      solution_html: 'Radius <span class="math"><i>r</i> = <span class="frac"><span>10</span><span>2</span></span> = 5 cm</span>. Area = <span class="math">&pi;(5<sup>2</sup>) = 25&pi; cm<sup>2</sup></span>.' },
+    { level: 1,
+      question_html: 'A circular coaster has radius <span class="math">7 cm</span>. Taking <span class="math">&pi; = <span class="frac"><span>22</span><span>7</span></span></span>, find its area.',
+      answer: 154, unit_html: 'cm<sup>2</sup>',
+      solution_html: '<span class="math"><i>A</i> = &pi;<i>r</i><sup>2</sup> &approx; <span class="frac"><span>22</span><span>7</span></span> &times; 7<sup>2</sup> = 22 &times; 7 = 154 cm<sup>2</sup></span>' },
+    { level: 2,
+      question_html: 'The area of a circle is <span class="math">64&pi; cm<sup>2</sup></span>. Find its <b>diameter</b>.',
+      answer: 16, unit_html: 'cm',
+      solution_html: '<span class="math">&pi;<i>r</i><sup>2</sup> = 64&pi; &rArr; <i>r</i><sup>2</sup> = 64 &rArr; <i>r</i> = 8 cm</span>. Thus diameter <span class="math"><i>d</i> = 2 &times; 8 = 16 cm</span>.' },
+    { level: 2,
+      question_html: 'A circular fountain of radius <span class="math">5 m</span> is surrounded by a path of width <span class="math">2 m</span>. Find the area of the path in terms of <span class="math">&pi;</span>.',
+      options: ['4&pi; m<sup>2</sup>', '12&pi; m<sup>2</sup>', '24&pi; m<sup>2</sup>', '49&pi; m<sup>2</sup>'],
+      answer: 2,
+      solution_html: 'Outer radius <span class="math"><i>R</i> = 5 + 2 = 7 m</span>. Area of path = <span class="math">&pi;(7<sup>2</sup> &minus; 5<sup>2</sup>) = &pi;(49 &minus; 25) = 24&pi; m<sup>2</sup></span>.' }
+  ]);
+
+  MX.quiz('q11-2b', [
+    { level: 1,
+      question_html: 'A sector has radius <span class="math">6 cm</span> and central angle <span class="math">120&deg;</span>. Find its area in terms of <span class="math">&pi;</span>.',
+      options: ['4&pi; cm<sup>2</sup>', '12&pi; cm<sup>2</sup>', '24&pi; cm<sup>2</sup>', '36&pi; cm<sup>2</sup>'],
+      answer: 1,
+      solution_html: '<span class="math"><i>A</i> = <span class="frac"><span>120&deg;</span><span>360&deg;</span></span> &times; &pi; &times; 6<sup>2</sup> = <span class="frac"><span>1</span><span>3</span></span> &times; 36&pi; = 12&pi; cm<sup>2</sup></span>' },
+    { level: 1,
+      question_html: 'A sector has radius <span class="math">8 cm</span> and arc length <span class="math">15 cm</span>. Find the area of the sector.',
+      answer: 60, unit_html: 'cm<sup>2</sup>',
+      solution_html: '<span class="math"><i>A</i> = <span class="frac"><span>1</span><span>2</span></span><i>rl</i> = <span class="frac"><span>1</span><span>2</span></span> &times; 8 &times; 15 = 60 cm<sup>2</sup></span>' },
+    { level: 2,
+      question_html: 'The area of a sector is <span class="math">15&pi; cm<sup>2</sup></span> and its central angle is <span class="math">150&deg;</span>. Find the radius <span class="math"><i>r</i></span> of the sector.',
+      answer: 6, unit_html: 'cm',
+      solution_html: '<span class="math"><span class="frac"><span>150&deg;</span><span>360&deg;</span></span> &times; &pi;<i>r</i><sup>2</sup> = 15&pi; &rArr; <span class="frac"><span>5</span><span>12</span></span><i>r</i><sup>2</sup> = 15 &rArr; <i>r</i><sup>2</sup> = 36 &rArr; <i>r</i> = 6 cm</span>' },
+    { level: 2,
+      question_html: 'A sector has area <span class="math">54 cm<sup>2</sup></span> and arc length <span class="math">12 cm</span>. Find the radius <span class="math"><i>r</i></span> of the sector.',
+      answer: 9, unit_html: 'cm',
+      solution_html: '<span class="math"><span class="frac"><span>1</span><span>2</span></span><i>r</i>(12) = 54 &rArr; 6<i>r</i> = 54 &rArr; <i>r</i> = 9 cm</span>' }
+  ]);
+
+  MX.quiz('q11-3a', [
+    { level: 1,
+      question_html: 'A right circular cylinder has base radius <span class="math">5 cm</span> and height <span class="math">8 cm</span>. Express its volume in terms of <span class="math">&pi;</span>.',
+      options: ['40&pi; cm<sup>3</sup>', '80&pi; cm<sup>3</sup>', '200&pi; cm<sup>3</sup>', '400&pi; cm<sup>3</sup>'],
+      answer: 2,
+      solution_html: '<span class="math"><i>V</i> = &pi;<i>r</i><sup>2</sup><i>h</i> = &pi;(5<sup>2</sup>)(8) = 200&pi; cm<sup>3</sup></span>' },
+    { level: 1,
+      question_html: 'An oblique circular cylinder has base radius <span class="math">7 cm</span>, slanted edge <span class="math">12 cm</span>, and perpendicular height <span class="math">10 cm</span>. Taking <span class="math">&pi; = <span class="frac"><span>22</span><span>7</span></span></span>, find its volume.',
+      answer: 1540, unit_html: 'cm<sup>3</sup>',
+      solution_html: 'Use the perpendicular height <span class="math"><i>h</i> = 10 cm</span>: <span class="math"><i>V</i> &approx; <span class="frac"><span>22</span><span>7</span></span> &times; 7<sup>2</sup> &times; 10 = 1540 cm<sup>3</sup></span>.' },
+    { level: 2,
+      question_html: 'The volume of a right circular cylinder is <span class="math">180&pi; cm<sup>3</sup></span> and its height is <span class="math">5 cm</span>. Find its base radius <span class="math"><i>r</i></span>.',
+      answer: 6, unit_html: 'cm',
+      solution_html: '<span class="math">&pi;<i>r</i><sup>2</sup>(5) = 180&pi; &rArr; <i>r</i><sup>2</sup> = 36 &rArr; <i>r</i> = 6 cm</span>' },
+    { level: 2,
+      question_html: 'Water fills a cylindrical tank of base radius <span class="math">6 cm</span> to a depth of <span class="math">8 cm</span>. All the water is poured into an empty cylindrical tank of base radius <span class="math">4 cm</span>. Find the new depth of the water.',
+      answer: 18, unit_html: 'cm',
+      solution_html: 'Volume of water is conserved: <span class="math">&pi;(6<sup>2</sup>)(8) = &pi;(4<sup>2</sup>)<i>h</i> &rArr; 288 = 16<i>h</i> &rArr; <i>h</i> = 18 cm</span>.' }
+  ]);
+
+  MX.quiz('q11-3b', [
+    { level: 1,
+      question_html: 'A closed right circular cylinder has base radius <span class="math">4 cm</span> and height <span class="math">10 cm</span>. Find its <b>curved surface area</b> in terms of <span class="math">&pi;</span>.',
+      options: ['40&pi; cm<sup>2</sup>', '80&pi; cm<sup>2</sup>', '96&pi; cm<sup>2</sup>', '112&pi; cm<sup>2</sup>'],
+      answer: 1,
+      solution_html: '<span class="math">Curved surface area = 2&pi;<i>rh</i> = 2&pi;(4)(10) = 80&pi; cm<sup>2</sup></span>' },
+    { level: 1,
+      question_html: 'A closed tin can (right circular cylinder) has radius <span class="math">7 cm</span> and height <span class="math">10 cm</span>. Taking <span class="math">&pi; = <span class="frac"><span>22</span><span>7</span></span></span>, find its <b>total surface area</b>.',
+      answer: 748, unit_html: 'cm<sup>2</sup>',
+      solution_html: 'Curved area = <span class="math">2 &times; <span class="frac"><span>22</span><span>7</span></span> &times; 7 &times; 10 = 440 cm<sup>2</sup></span>; two bases = <span class="math">2 &times; <span class="frac"><span>22</span><span>7</span></span> &times; 49 = 308 cm<sup>2</sup></span>. Total = <span class="math">440 + 308 = 748 cm<sup>2</sup></span>.' },
+    { level: 2,
+      question_html: 'An <b>open-top</b> cylindrical pen holder has base radius <span class="math">3 cm</span> and height <span class="math">9 cm</span>. Find the area of its outer surface (curved wall + bottom base) in terms of <span class="math">&pi;</span>.',
+      options: ['54&pi; cm<sup>2</sup>', '63&pi; cm<sup>2</sup>', '72&pi; cm<sup>2</sup>', '81&pi; cm<sup>2</sup>'],
+      answer: 1,
+      solution_html: '<span class="math">2&pi;(3)(9) + &pi;(3<sup>2</sup>) = 54&pi; + 9&pi; = 63&pi; cm<sup>2</sup></span>' },
+    { level: 2,
+      question_html: 'A cylindrical road roller of radius <span class="math">7 cm</span> and length <span class="math">20 cm</span> makes 5 complete revolutions to flatten a strip. Taking <span class="math">&pi; = <span class="frac"><span>22</span><span>7</span></span></span>, find the total area flattened.',
+      answer: 4400, unit_html: 'cm<sup>2</sup>',
+      solution_html: 'Area per revolution = curved surface area = <span class="math">2 &times; <span class="frac"><span>22</span><span>7</span></span> &times; 7 &times; 20 = 880 cm<sup>2</sup></span>. For 5 revolutions: <span class="math">880 &times; 5 = 4400 cm<sup>2</sup></span>.' }
+  ]);
+}
+
+[ex11_1a, ex11_1b, ex11_2a, ex11_2b, ex11_3a, ex11_3b, quizzes].forEach(function(f){
+  try { f(); } catch (e) { MX.reportError(f.name + ': ' + e.message); }
+});
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,2013 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<script>(function(){try{var t=localStorage.getItem('f2math:theme');if(t==='light'||t==='dark'){document.querySelector('meta[name="color-scheme"]').content=t;}}catch(e){}})();</script>
+<title>Chapter 9 – Linear Equations in Two Unknowns | F2 Mathematics Interactive</title>
+<meta name="description" content="Secondary 2 Mathematics Chapter 9: Linear Equations in Two Unknowns, Graphs, Graphical Method, Substitution, Elimination, Number of Solutions, and Word Problems.">
+<style>
+/* =====================================================================
+   F2 MATH INTERACTIVE — SHARED DESIGN SYSTEM v1
+   Keep this <style> block IDENTICAL in every chapter (copy verbatim).
+   Chapter-specific CSS goes in a SECOND <style> block below it.
+   ===================================================================== */
+:root{
+  color-scheme:light dark;
+  accent-color:var(--explore);
+  --bg:#f5f7fb;--bg:light-dark(#f5f7fb,#0b1120);
+  --card:#ffffff;--card:light-dark(#ffffff,#131c31);
+  --surface:#ffffff;--surface:light-dark(#ffffff,#1a243b);
+  --surface-2:#f8fafc;--surface-2:light-dark(#f8fafc,#162033);
+  --ink:#1e293b;--ink:light-dark(#1e293b,#e2e8f0);
+  --muted:#64748b;--muted:light-dark(#64748b,#94a3b8);
+  --line:#e2e8f0;--line:light-dark(#e2e8f0,#293548);
+  --border-strong:#cbd5e1;--border-strong:light-dark(#cbd5e1,#3b4a64);
+  --nav-bg:rgba(255,255,255,.96);--nav-bg:light-dark(rgba(255,255,255,.96),rgba(19,28,49,.94));
+  --brand:#2563eb;--brand:light-dark(#2563eb,#60a5fa);
+  --brand-ink:#1e40af;--brand-ink:light-dark(#1e40af,#93c5fd);
+  --tint:#eff6ff;--tint:light-dark(#eff6ff,#172554);
+  --ok:#15803d;--ok:light-dark(#15803d,#4ade80);
+  --ok-bg:#dcfce7;--ok-bg:light-dark(#dcfce7,#14532d);
+  --bad:#b91c1c;--bad:light-dark(#b91c1c,#f87171);
+  --bad-bg:#fee2e2;--bad-bg:light-dark(#fee2e2,#450a0a);
+  --warn:#b45309;--warn:light-dark(#b45309,#fbbf24);
+  --warn-bg:#fef3c7;--warn-bg:light-dark(#fef3c7,#451a03);
+  --explore:#7c3aed;--explore:light-dark(#7c3aed,#a78bfa);
+  --explore-bg:#f5f3ff;--explore-bg:light-dark(#f5f3ff,#1e1635);
+  --explore-border:#ddd6fe;--explore-border:light-dark(#ddd6fe,#4c1d95);
+  --think-border:#e9d5ff;--think-border:light-dark(#e9d5ff,#5b21b6);
+  --ggb:#0f766e;--ggb:light-dark(#0f766e,#2dd4bf);
+  --ggb-bg:#f0fdfa;--ggb-bg:light-dark(#f0fdfa,#0d2b2a);
+  --ggb-border:#99f6e4;--ggb-border:light-dark(#99f6e4,#115e59);
+  --lv1-bg:#e0f2fe;--lv1-bg:light-dark(#e0f2fe,#0c4a6e);
+  --lv1-ink:#075985;--lv1-ink:light-dark(#075985,#bae6fd);
+  --lv2-bg:#fae8ff;--lv2-bg:light-dark(#fae8ff,#581c87);
+  --lv2-ink:#86198f;--lv2-ink:light-dark(#86198f,#f5d0fe);
+  --c1:#2563eb;--c2:#dc2626;--c3:#16a34a;--c4:#d97706;--c5:#7c3aed;--c6:#0891b2;
+  --ch:#2563eb;--ch2:#7c3aed;
+  --radius:14px;
+  --shadow:0 1px 2px rgba(15,23,42,.06),0 6px 20px rgba(15,23,42,.06);
+  --shadow:light-dark(0 1px 2px rgba(15,23,42,.06),0 6px 20px rgba(15,23,42,.06),0 1px 3px rgba(0,0,0,.45),0 8px 24px rgba(0,0,0,.4));
+}
+:root:has(> head > meta[name="color-scheme"][content="dark"]){color-scheme:dark}
+:root:has(> head > meta[name="color-scheme"][content="light"]){color-scheme:light}
+*{box-sizing:border-box}
+html{scroll-padding-top:70px;font-size:100%}
+@media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+body{margin:0;font-family:"Segoe UI",system-ui,-apple-system,"Noto Sans TC","Microsoft JhengHei",sans-serif;background:var(--bg);color:var(--ink);line-height:1.65}
+a{color:var(--brand)}
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible,[tabindex]:focus-visible{outline:2.5px solid var(--brand);outline-offset:2px}
+.skip-link{position:fixed;left:-9999px;top:8px;z-index:100;background:var(--brand);color:#fff;padding:8px 14px;border-radius:10px;text-decoration:none;font-weight:600}
+.skip-link:focus-visible{left:12px}
+.wrap{max-width:1080px;margin:0 auto;padding:0 18px}
+h1,h2,h3,h4{line-height:1.3;margin:0 0 .5em}
+h1,h2,h3{text-wrap:balance}
+p{margin:.5em 0}
+.hero .lead,.obj,.concept p,.explore .task,.think{text-wrap:pretty}
+/* ---------- top bar & hero ---------- */
+.top{background:#0f172a;color:#e2e8f0;font-size:.85rem}
+.top-in{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:44px;flex-wrap:wrap;padding:6px 0}
+.top a{color:#e2e8f0;text-decoration:none}
+.top a:hover{text-decoration:underline}
+.tools{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.prog-pill{background:rgba(255,255,255,.12);border-radius:999px;padding:2px 10px;white-space:nowrap}
+.hero{background:linear-gradient(135deg,var(--ch),var(--ch2));color:#fff;padding:34px 0 30px}
+.hero .kicker{opacity:.85;font-size:.85rem;letter-spacing:.04em;text-transform:uppercase;margin:0}
+.hero h1{font-size:2rem;margin:.2em 0 .3em}
+.hero .zh{font-weight:500;opacity:.85;font-size:.75em;margin-left:.4em}
+.hero .lead{max-width:760px;opacity:.95}
+.objectives{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.25);border-radius:var(--radius);padding:12px 18px;margin-top:16px}
+.objectives h3{font-size:1rem;margin:0 0 .3em}
+.objectives ul{margin:0;padding-left:1.2em}
+/* ---------- section nav ---------- */
+.secnav{position:sticky;top:0;z-index:20;background:var(--nav-bg);backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
+.secnav .wrap{display:flex;gap:6px;overflow-x:auto;padding-top:8px;padding-bottom:8px;scrollbar-width:thin}
+#secnav-in{scroll-target-group:auto}
+.secnav a{flex:0 0 auto;text-decoration:none;color:var(--muted);font-size:.85rem;padding:5px 12px;border-radius:999px;border:1px solid var(--line);background:var(--surface);white-space:nowrap}
+.secnav a:hover{color:var(--ink);border-color:var(--border-strong)}
+.secnav a:is(:target-current,.on){background:var(--ch);border-color:var(--ch);color:#fff}
+/* ---------- sections ---------- */
+main{padding:22px 0 40px}
+.sec{background:var(--card);border-radius:var(--radius);box-shadow:var(--shadow);padding:24px 26px;margin:0 0 26px}
+main>.sec:not(:first-child){content-visibility:auto;contain-intrinsic-size:auto 48rem}
+.sec-head{display:flex;align-items:center;gap:12px;border-bottom:2px solid var(--line);padding-bottom:10px;margin-bottom:12px}
+.sec-no{background:var(--ch);color:#fff;font-weight:700;border-radius:10px;padding:4px 10px;font-size:1.05rem}
+.sec-head h2{margin:0;font-size:1.45rem}
+.obj{color:var(--muted);font-size:.92rem;margin-top:0}
+.sub{margin-top:22px}
+.sub>h3{font-size:1.15rem;display:flex;align-items:center;gap:8px}
+.tag{display:inline-grid;place-items:center;width:1.7em;height:1.7em;border-radius:8px;background:var(--tint);color:var(--brand-ink);font-size:.85em}
+/* ---------- content boxes ---------- */
+.concept{background:var(--tint);border-left:5px solid var(--brand);border-radius:10px;padding:12px 16px;margin:12px 0}
+.concept h4{color:var(--brand-ink);margin:0 0 .3em;font-size:1rem}
+.concept h4::before{content:"\1F4A1  "}
+.note{background:var(--warn-bg);border-left:5px solid var(--warn);border-radius:10px;padding:10px 16px;margin:12px 0;font-size:.95rem}
+.example{border:1px dashed var(--border-strong);border-radius:10px;padding:12px 16px;margin:12px 0}
+.example h4{margin:0 0 .3em;font-size:1rem}
+.explore{container-type:inline-size;background:var(--explore-bg);border:1px solid var(--explore-border);border-radius:var(--radius);padding:16px 18px;margin:16px 0}
+.explore>h4{color:var(--explore);margin:0 0 .3em;font-size:1.05rem}
+.explore>h4::before{content:"\1F50D  "}
+.explore .task{margin-top:0}
+.think{background:var(--surface);border-radius:10px;padding:8px 12px;border:1px solid var(--think-border);font-size:.95rem}
+.think::before{content:"\1F914  Think: ";font-weight:600;color:var(--explore)}
+.stage{margin:12px 0;display:flex;flex-wrap:wrap;gap:14px;align-items:flex-start}
+.stage svg,.stage canvas{width:100%;max-width:640px;height:auto;background:#ffffff;color:#1e293b;border:1px solid var(--line);border-radius:10px;touch-action:none;user-select:none;-webkit-user-select:none}
+.stage .side{flex:1 1 220px;min-width:200px}
+@container (max-width:560px){.stage{flex-direction:column}.stage .side{width:100%}}
+.controls{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;margin:10px 0}
+.slider{display:flex;align-items:center;gap:8px;font-size:.95rem}
+.slider input[type=range]{width:170px;accent-color:var(--explore)}
+.sl-val{min-width:3.2em;font-weight:600;font-variant-numeric:tabular-nums}
+.readout{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:10px 14px;font-variant-numeric:tabular-nums;margin:8px 0}
+.readout table{border-collapse:collapse}
+.readout td,.readout th{padding:3px 10px;border-bottom:1px solid var(--line);text-align:left}
+.btn{font:inherit;font-size:.9rem;cursor:pointer;border:1px solid var(--brand);background:var(--brand);color:#fff;border-radius:9px;padding:6px 14px;text-decoration:none;display:inline-flex;align-items:center;gap:6px}
+.btn:hover{filter:brightness(1.08)}
+.btn.ghost{background:var(--surface);color:var(--brand)}
+.btn.sm{padding:2px 9px;font-size:.8rem}
+.top .btn.ghost{background:transparent;color:#e2e8f0;border-color:#475569}
+input[type=number],input[type=text],select{font:inherit;padding:5px 8px;border:1px solid var(--border-strong);border-radius:8px;background:var(--surface);color:var(--ink)}
+input[type=number]{width:7em}
+.ok-text{color:var(--ok);font-weight:600}.bad-text{color:var(--bad);font-weight:600}
+.pill{display:inline-block;padding:1px 9px;border-radius:999px;background:var(--tint);color:var(--brand-ink);font-size:.82rem}
+details.hint{margin:8px 0;background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:6px 12px}
+details.hint summary{cursor:pointer;font-weight:600;color:var(--brand-ink)}
+@media (prefers-reduced-motion:no-preference){
+  details.hint::details-content{interpolate-size:allow-keywords;block-size:0;overflow:clip;transition:block-size .22s ease,content-visibility .22s allow-discrete}
+  details.hint[open]::details-content{block-size:auto}
+}
+table.data{border-collapse:collapse;margin:8px 0;background:var(--surface)}
+table.data th,table.data td{border:1px solid var(--border-strong);padding:4px 10px;text-align:center}
+table.data th{background:var(--surface-2)}
+/* ---------- SVG drawing conventions ---------- */
+.handle{fill:var(--brand);stroke:#fff;stroke-width:2.5;cursor:grab;filter:drop-shadow(0 1px 2px rgba(0,0,0,.35))}
+.handle:hover{fill:var(--brand-ink)}
+.handle.dragging{cursor:grabbing}
+.lbl{font:600 15px "Times New Roman",serif;font-style:italic;fill:#1e293b;pointer-events:none}
+.lbl-s{font:13px "Segoe UI",sans-serif;fill:#64748b;pointer-events:none}
+.gridline{stroke:#eef2f7;stroke-width:1}
+.axis{stroke:#94a3b8;stroke-width:1.3}
+/* ---------- PURE HTML MATH TYPOGRAPHY ---------- */
+.math{font-family:"Cambria Math","Cambria","Times New Roman",serif;font-size:1.06em;white-space:nowrap}
+.math i,i.v{font-family:"Times New Roman",serif;font-style:italic}
+.eq{display:block;text-align:center;margin:.7em 0;font-family:"Cambria Math","Cambria","Times New Roman",serif;font-size:1.12em;line-height:2}
+.frac{display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;margin:0 .12em;line-height:1.2;font-size:.95em}
+.frac>span{display:block;padding:0 .25em;text-align:center}
+.frac>span:first-child{border-bottom:1.5px solid currentColor}
+.sqrt{white-space:nowrap}
+.sqrt>span{border-top:1.5px solid currentColor;padding:0 .12em;margin-left:.05em}
+.box{display:inline-block;min-width:1.6em;border:1.5px dashed var(--border-strong);border-radius:4px;text-align:center;padding:0 .2em}
+.hl1{color:var(--c1);font-weight:600}.hl2{color:var(--c2);font-weight:600}.hl3{color:var(--c3);font-weight:600}.hl4{color:var(--c4);font-weight:600}
+/* ---------- GeoGebra cards ---------- */
+.ggb-card{background:var(--ggb-bg);border:1px solid var(--ggb-border);border-radius:var(--radius);padding:14px 16px;margin:16px 0}
+.ggb-head{display:flex;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:4px}
+.ggb-badge{background:var(--ggb);color:#fff;font-size:.72rem;font-weight:700;letter-spacing:.04em;border-radius:6px;padding:2px 7px;text-transform:uppercase}
+.ggb-by{color:var(--muted);font-size:.85rem}
+.ggb-task{font-size:.95rem}
+.ggb-actions{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:8px}
+.ggb-card .btn{background:var(--ggb);border-color:var(--ggb);color:#fff}
+.ggb-card .btn.ghost{background:var(--surface);color:var(--ggb)}
+.ggb-note{color:var(--muted);font-size:.8rem}
+.ggb-frame{margin-top:12px;overflow:auto;background:#ffffff;border-radius:10px}
+.ggb-frame iframe{display:block;border:0;max-width:100%}
+/* ---------- Quick-check quiz ---------- */
+.quiz{border:1px solid var(--line);border-radius:var(--radius);padding:14px 16px;margin:18px 0;background:var(--surface-2)}
+.quiz-head{font-weight:700;color:var(--ok);margin-bottom:6px}
+.q-item{border-top:1px solid var(--line);padding:12px 0}
+.q-item:first-of-type{border-top:0}
+.q-top{display:flex;gap:8px;align-items:center;margin-bottom:4px}
+.q-no{font-weight:700;color:var(--muted)}
+.lv{font-size:.72rem;font-weight:700;border-radius:6px;padding:1px 7px}
+.lv1{background:var(--lv1-bg);color:var(--lv1-ink)}.lv2{background:var(--lv2-bg);color:var(--lv2-ink)}
+.q-item.done .q-no::after{content:" \2714";color:var(--ok)}
+.q-opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:8px;margin-top:8px}
+.q-opt{font:inherit;text-align:left;display:flex;gap:8px;align-items:center;background:var(--surface);border:1.5px solid var(--border-strong);border-radius:10px;padding:8px 12px;cursor:pointer;color:var(--ink)}
+.q-opt:hover:not(:disabled){border-color:var(--brand)}
+.q-opt:disabled{cursor:default}
+.q-letter{font-weight:700;color:var(--muted)}
+.q-opt.right{border-color:var(--ok);background:var(--ok-bg)}
+.q-opt.wrong{border-color:var(--bad);background:var(--bad-bg);opacity:.8}
+.q-input{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:8px}
+.q-fb{margin-top:8px;font-weight:600}
+.q-fb.ok{color:var(--ok)}.q-fb.bad{color:var(--bad)}
+.q-sol{margin-top:8px;background:var(--surface);border-left:4px solid var(--ok);border-radius:8px;padding:8px 12px;font-size:.95rem}
+.q-show{margin-left:4px}
+/* ---------- footer ---------- */
+.foot{border-top:1px solid var(--line);background:var(--card);padding:18px 0;font-size:.9rem}
+.foot .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
+#mx-errors{position:fixed;bottom:10px;left:10px;right:10px;background:var(--bad);color:#fff;padding:8px 12px;border-radius:8px;font:13px monospace;z-index:99}
+@media (max-width:640px){.sec{padding:18px 14px}.hero h1{font-size:1.55rem}.slider input[type=range]{width:130px}}
+@media print{.secnav,.top,.ggb-actions,.foot,.skip-link{display:none}.sec{box-shadow:none;border:1px solid #ccc;break-inside:avoid-page;content-visibility:visible}.hero{color:#000;background:none}}
+</style>
+<style>
+/* ---- Chapter-specific CSS ---- */
+.sys-wrap{text-align:center;margin:.6em 0}
+.sys{display:inline-flex;align-items:center;gap:8px;text-align:left}
+.sys-brace{font-size:2.45em;line-height:1;font-weight:300;color:var(--muted);font-family:"Times New Roman",serif;user-select:none}
+.sys-lines{display:flex;flex-direction:column;gap:3px;font-family:"Cambria Math","Cambria","Times New Roman",serif;font-size:1.1em}
+.btn-row{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
+.btn.active{background:var(--explore);border-color:var(--explore);color:#fff}
+.badge-ok{display:inline-block;padding:2px 9px;border-radius:999px;background:var(--ok-bg);color:var(--ok);font-size:.82rem;font-weight:700}
+.badge-bad{display:inline-block;padding:2px 9px;border-radius:999px;background:var(--bad-bg);color:var(--bad);font-size:.82rem;font-weight:700}
+.badge-warn{display:inline-block;padding:2px 9px;border-radius:999px;background:var(--warn-bg);color:var(--warn);font-size:.82rem;font-weight:700}
+.step-list{display:flex;flex-direction:column;gap:8px;margin:10px 0}
+.step-card{background:var(--surface);border:1.5px solid var(--line);border-radius:10px;padding:10px 14px;transition:border-color .15s}
+.step-card.active{border-color:var(--explore);box-shadow:0 0 0 2px var(--explore-border)}
+.step-card.dim{opacity:.42}
+.step-head{font-size:.82rem;font-weight:700;text-transform:uppercase;letter-spacing:.03em;color:var(--explore);margin-bottom:4px}
+.grid-2{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px;margin:10px 0}
+.case-card{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:10px 14px}
+.case-card h5{margin:0 0 4px;font-size:.98rem}
+</style>
+</head>
+<body data-chapter="s2-ch09-linear-equations-two-unknowns" style="--ch:#6366f1;--ch2:#4338ca">
+<a class="skip-link" href="#main-content">Skip to main content</a>
+
+<header class="top">
+  <div class="wrap top-in">
+    <a href="../../index.html">&larr; F2 Math Hub 總目錄</a>
+    <div class="tools">
+      <span class="prog-pill" id="mx-prog">Quick checks: 0/0</span>
+      <button class="btn ghost sm" type="button" data-fs="-1" title="Smaller text" aria-label="Decrease text size">A&minus;</button>
+      <button class="btn ghost sm" type="button" data-fs="1" title="Larger text (projector)" aria-label="Increase text size">A+</button>
+      <button class="btn ghost sm" type="button" id="mx-theme" title="Switch theme (Auto / Light / Dark)" aria-label="Switch color theme">Theme: Auto</button>
+    </div>
+  </div>
+</header>
+
+<div class="hero">
+  <div class="wrap">
+    <p class="kicker">Secondary 2 &middot; Book 2B &middot; Chapter 9</p>
+    <h1>Linear Equations in Two Unknowns <span class="zh">二元一次方程</span></h1>
+    <p class="lead">Connect algebra with straight-line graphs on the coordinate plane, solve simultaneous linear equations graphically and algebraically, classify systems by their number of solutions, and model real-world problems.</p>
+    <div class="objectives">
+      <h3>Learning objectives</h3>
+      <ul>
+        <li>Recognise linear equations in two unknowns <span class="math"><i>ax</i> + <i>by</i> + <i>c</i> = 0</span>, find ordered-pair solutions, and draw their straight-line graphs.</li>
+        <li>Solve simultaneous linear equations in two unknowns using the graphical method and understand its approximate nature.</li>
+        <li>Solve simultaneous linear equations accurately using the method of substitution and the method of elimination.</li>
+        <li>Determine whether a system has a unique solution, no solution, or infinitely many solutions, and solve daily-life applications.</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<nav class="secnav" aria-label="Chapter sections"><div class="wrap" id="secnav-in"></div></nav>
+
+<main class="wrap" id="main-content" tabindex="-1">
+
+  <!-- ==================== SECTION 9.1 ==================== -->
+  <section class="sec" id="s9-1" data-nav="9.1 Graphs of Linear Equations">
+    <div class="sec-head"><span class="sec-no">9.1</span><h2>Linear Equations in Two Unknowns and their Graphs</h2></div>
+    <p class="obj">Objective: Understand equations of the form <span class="math"><i>ax</i> + <i>by</i> + <i>c</i> = 0</span>, find their solutions as ordered pairs, and plot their graphs.</p>
+
+    <div class="sub" id="s9-1a">
+      <h3><span class="tag">A</span> Introduction to Linear Equations in Two Unknowns</h3>
+
+      <div class="concept">
+        <h4>Key idea &mdash; General form</h4>
+        <p>An equation that can be written in the form</p>
+        <p class="eq"><i>ax</i> + <i>by</i> + <i>c</i> = 0</p>
+        <p>where <span class="math"><i>a</i></span>, <span class="math"><i>b</i></span> and <span class="math"><i>c</i></span> are constants and <span class="math"><i>a</i>, <i>b</i></span> are <b>not both zero</b> (for two unknowns, <span class="math"><i>a</i> &ne; 0</span> and <span class="math"><i>b</i> &ne; 0</span>), is called a <b>linear equation in two unknowns</b> <span class="math"><i>x</i></span> and <span class="math"><i>y</i></span>.</p>
+        <ul>
+          <li>Each term containing an unknown has degree <b>1</b> (no <span class="math"><i>x</i><sup>2</sup></span>, <span class="math"><i>y</i><sup>2</sup></span>, <span class="math"><i>xy</i></span>, or <span class="math"><span class="frac"><span>1</span><span><i>x</i></span></span></span>).</li>
+          <li>When <span class="math"><i>a</i> = 0</span> (giving <span class="math"><i>y</i> = <i>k</i></span>) or <span class="math"><i>b</i> = 0</span> (giving <span class="math"><i>x</i> = <i>h</i></span>), it reduces to one unknown, yet its graph on the coordinate plane is still a straight line.</li>
+        </ul>
+      </div>
+
+      <div class="example">
+        <h4>Worked Example 9.1A &nbsp;Identifying linear equations in two unknowns</h4>
+        <p>Determine which of the following are linear equations in two unknowns <span class="math"><i>x</i></span> and <span class="math"><i>y</i></span>:</p>
+        <ol>
+          <li><span class="math">3<i>x</i> &minus; 2<i>y</i> + 5 = 0</span> &rarr; <b>Yes</b> (<span class="math"><i>a</i> = 3, <i>b</i> = &minus;2, <i>c</i> = 5</span>).</li>
+          <li><span class="math"><i>y</i> = 4<i>x</i> &minus; 1</span> &rarr; <b>Yes</b>, it rearranges to <span class="math">4<i>x</i> &minus; <i>y</i> &minus; 1 = 0</span>.</li>
+          <li><span class="math"><i>x</i><sup>2</sup> + <i>y</i> = 3</span> &rarr; <b>No</b>, it contains <span class="math"><i>x</i><sup>2</sup></span> (degree 2).</li>
+          <li><span class="math"><i>xy</i> = 6</span> &rarr; <b>No</b>, the product <span class="math"><i>xy</i></span> has degree 2.</li>
+          <li><span class="math"><span class="frac"><span>2</span><span><i>x</i></span></span> + <i>y</i> = 1</span> &rarr; <b>No</b>, the unknown <span class="math"><i>x</i></span> is in a denominator.</li>
+        </ol>
+      </div>
+
+      <div class="ggb-card" data-ggb="b6GvF2en" data-title="Role of a, b and c in general equation of a line ax+by+c=0" data-author="Mathguru" data-h="480">
+        <p>Adjust the sliders for <span class="math"><i>a</i></span>, <span class="math"><i>b</i></span> and <span class="math"><i>c</i></span> in <span class="math"><i>ax</i> + <i>by</i> + <i>c</i> = 0</span>. Observe what happens when <span class="math"><i>a</i> = 0</span> or <span class="math"><i>b</i> = 0</span>.</p>
+      </div>
+    </div>
+
+    <div class="sub" id="s9-1b">
+      <h3><span class="tag">B</span> Solutions of Linear Equations in Two Unknowns</h3>
+
+      <div class="concept">
+        <h4>Key idea &mdash; Ordered pairs &amp; infinitely many solutions</h4>
+        <p>A pair of values <span class="math">(<i>x</i>, <i>y</i>)</span> that satisfies the equation (makes <span class="math">LHS = RHS</span>) is called a <b>solution</b> of the equation, written as an <b>ordered pair</b> <span class="math">(<i>x</i>, <i>y</i>)</span>.</p>
+        <p>Because we can choose <i>any</i> real value for <span class="math"><i>x</i></span> and solve for <span class="math"><i>y</i></span>, a linear equation in two unknowns has <b>infinitely many solutions</b>.</p>
+      </div>
+
+      <div class="example">
+        <h4>Worked Example 9.1B &nbsp;Checking and finding solutions</h4>
+        <p>Consider the equation <span class="math">2<i>x</i> + <i>y</i> = 6</span>.</p>
+        <p><b>(a)</b> Is <span class="math">(1, 4)</span> a solution? Is <span class="math">(4, &minus;1)</span> a solution?</p>
+        <p>Substitute <span class="math"><i>x</i> = 1, <i>y</i> = 4</span>: <span class="math">LHS = 2(1) + 4 = 6 = RHS</span> &rarr; <b>Yes</b>, <span class="math">(1, 4)</span> is a solution.<br>
+           Substitute <span class="math"><i>x</i> = 4, <i>y</i> = &minus;1</span>: <span class="math">LHS = 2(4) + (&minus;1) = 7 &ne; 6</span> &rarr; <b>No</b>, <span class="math">(4, &minus;1)</span> is not a solution.</p>
+        <p><b>(b)</b> Complete a table of five solutions by rewriting as <span class="math"><i>y</i> = 6 &minus; 2<i>x</i></span>:</p>
+        <table class="data">
+          <tr><th><i>x</i></th><td>&minus;1</td><td>0</td><td>1</td><td>2</td><td>3</td></tr>
+          <tr><th><i>y</i></th><td>8</td><td>6</td><td>4</td><td>2</td><td>0</td></tr>
+        </table>
+      </div>
+
+      <div class="ggb-card" data-ggb="vHeRqsrz" data-title="Table of Points for a Linear Equation" data-author="Dave Johnston / GreenMaths" data-h="480">
+        <p>Explore how each <span class="math">(<i>x</i>, <i>y</i>)</span> row in the table of values produces a point on the coordinate plane.</p>
+      </div>
+    </div>
+
+    <div class="sub" id="s9-1c">
+      <h3><span class="tag">C</span> Graphs of Linear Equations in Two Unknowns</h3>
+
+      <div class="concept">
+        <h4>Key idea &mdash; Every point on the line is a solution</h4>
+        <p>When all solutions <span class="math">(<i>x</i>, <i>y</i>)</span> of <span class="math"><i>ax</i> + <i>by</i> + <i>c</i> = 0</span> are plotted on a rectangular coordinate plane, they form a <b>straight line</b>.</p>
+        <ul>
+          <li>If a point <span class="math">(<i>p</i>, <i>q</i>)</span> <b>lies on the line</b>, then <span class="math">(<i>p</i>, <i>q</i>)</span> satisfies the equation.</li>
+          <li>If a point <b>does not lie on the line</b>, it does <b>not</b> satisfy the equation.</li>
+          <li>To draw the graph, find <b>3 points</b> (often the <span class="math"><i>x</i></span>-intercept where <span class="math"><i>y</i> = 0</span>, the <span class="math"><i>y</i></span>-intercept where <span class="math"><i>x</i> = 0</span>, and one check point) and join them with a ruler.</li>
+        </ul>
+      </div>
+
+      <div class="explore">
+        <h4>Exploration 9.1 &nbsp;Equation, Table &amp; Test-Point Lab</h4>
+        <p class="task">Adjust <span class="math"><i>a</i>, <i>b</i>, <i>c</i></span> in <span class="math"><i>ax</i> + <i>by</i> + <i>c</i> = 0</span> (or click a preset), and <b>drag the point <i>P</i></b> around the coordinate plane to test when <span class="math">LHS = 0</span>.</p>
+        <div class="btn-row" id="ex91-pre"></div>
+        <div class="controls" id="ex91-ctl"></div>
+        <div class="stage">
+          <svg id="ex91" viewBox="0 0 560 380" aria-label="Interactive coordinate plane for ax + by + c = 0"></svg>
+          <div class="side">
+            <div class="readout" id="ex91-out"></div>
+            <div class="readout" id="ex91-tab"></div>
+          </div>
+        </div>
+        <p class="think">Set <span class="math"><i>a</i> = 0, <i>b</i> = 1, <i>c</i> = &minus;3</span>. What kind of line do you get? What happens if <span class="math"><i>b</i> = 0</span> instead, and why does <span class="math"><i>a</i> = 0, <i>b</i> = 0</span> fail to form a line?</p>
+      </div>
+
+      <div class="example">
+        <h4>Worked Example 9.1C &nbsp;Testing points on a graph</h4>
+        <p>For the line <span class="math">3<i>x</i> &minus; 2<i>y</i> = 6</span>, find its intercepts and determine whether <span class="math"><i>A</i>(&minus;2, &minus;6)</span> and <span class="math"><i>B</i>(3, 1)</span> lie on the line.</p>
+        <ul>
+          <li>When <span class="math"><i>x</i> = 0</span>: <span class="math">&minus;2<i>y</i> = 6 &rArr; <i>y</i> = &minus;3</span>, so <span class="math"><i>y</i></span>-intercept point is <span class="math">(0, &minus;3)</span>.</li>
+          <li>When <span class="math"><i>y</i> = 0</span>: <span class="math">3<i>x</i> = 6 &rArr; <i>x</i> = 2</span>, so <span class="math"><i>x</i></span>-intercept point is <span class="math">(2, 0)</span>.</li>
+          <li>For <span class="math"><i>A</i>(&minus;2, &minus;6)</span>: <span class="math">LHS = 3(&minus;2) &minus; 2(&minus;6) = &minus;6 + 12 = 6 = RHS</span> &rarr; <b><i>A</i> lies on the line</b>.</li>
+          <li>For <span class="math"><i>B</i>(3, 1)</span>: <span class="math">LHS = 3(3) &minus; 2(1) = 7 &ne; 6</span> &rarr; <b><i>B</i> does not lie on the line</b>.</li>
+        </ul>
+      </div>
+
+      <div class="ggb-card" data-ggb="M2wgERbB" data-title="Linear Equations &amp; Points" data-author="GreenMaths" data-h="480">
+        <p>Plot points and verify directly on GeoGebra whether they lie on the straight line of the given linear equation.</p>
+      </div>
+
+      <div data-quiz="q9-1"></div>
+    </div>
+  </section>
+
+  <!-- ==================== SECTION 9.2 ==================== -->
+  <section class="sec" id="s9-2" data-nav="9.2 Graphical Method">
+    <div class="sec-head"><span class="sec-no">9.2</span><h2>Solving Simultaneous Linear Equations by the Graphical Method</h2></div>
+    <p class="obj">Objective: Understand simultaneous linear equations, solve them by finding the intersection of two lines, and recognise the approximate nature of graphical solutions.</p>
+
+    <div class="sub" id="s9-2a">
+      <h3><span class="tag">A</span> Concept of Simultaneous Linear Equations in Two Unknowns</h3>
+
+      <div class="concept">
+        <h4>Key idea &mdash; Satisfying two equations together</h4>
+        <p>Two linear equations in the same two unknowns <span class="math"><i>x</i></span> and <span class="math"><i>y</i></span> considered together form a pair of <b>simultaneous linear equations in two unknowns</b>, written with a brace:</p>
+        <div class="sys-wrap"><div class="sys"><span class="sys-brace">{</span><div class="sys-lines"><span><i>a</i><sub>1</sub><i>x</i> + <i>b</i><sub>1</sub><i>y</i> = <i>c</i><sub>1</sub></span><span><i>a</i><sub>2</sub><i>x</i> + <i>b</i><sub>2</sub><i>y</i> = <i>c</i><sub>2</sub></span></div></div></div>
+        <p>An ordered pair <span class="math">(<i>x</i>, <i>y</i>)</span> is a <b>solution of the simultaneous equations</b> only if it satisfies <b>both</b> equations at the same time.</p>
+      </div>
+
+      <div class="example">
+        <h4>Worked Example 9.2A &nbsp;Verifying a simultaneous solution</h4>
+        <p>Check whether <span class="math">(3, 1)</span> or <span class="math">(1, 2)</span> is the solution of:</p>
+        <div class="sys-wrap"><div class="sys"><span class="sys-brace">{</span><div class="sys-lines"><span><i>x</i> + 2<i>y</i> = 5 &nbsp;&nbsp;&hellip; (1)</span><span>2<i>x</i> &minus; <i>y</i> = 5 &nbsp;&nbsp;&hellip; (2)</span></div></div></div>
+        <ul>
+          <li>Test <span class="math">(3, 1)</span>: Eq (1) gives <span class="math">3 + 2(1) = 5</span> (&check;); Eq (2) gives <span class="math">2(3) &minus; 1 = 5</span> (&check;). Both hold, so <span class="math"><b><i>x</i> = 3, <i>y</i> = 1</b></span> is the solution.</li>
+          <li>Test <span class="math">(1, 2)</span>: Eq (1) gives <span class="math">1 + 2(2) = 5</span> (&check;), but Eq (2) gives <span class="math">2(1) &minus; 2 = 0 &ne; 5</span> (&cross;). Thus <span class="math">(1, 2)</span> is <b>not</b> a solution of the system.</li>
+        </ul>
+      </div>
+
+      <div class="ggb-card" data-ggb="UC8m9zkS" data-title="Simultaneous Linear Equations 聯立二元一次方程" data-author="Alex CHIK / Cristina Masotta" data-h="500">
+        <p>Compare the graphs of the two equations and observe the special meaning of the point shared by both lines.</p>
+      </div>
+    </div>
+
+    <div class="sub" id="s9-2b">
+      <h3><span class="tag">B</span> Solving Simultaneous Linear Equations by the Graphical Method</h3>
+
+      <div class="concept">
+        <h4>Key idea &mdash; The point of intersection</h4>
+        <p>Every point on Line 1 satisfies Equation (1), and every point on Line 2 satisfies Equation (2). Therefore, the <b>point of intersection</b> <span class="math">(<i>x</i><sub>0</sub>, <i>y</i><sub>0</sub>)</span> lies on <b>both</b> lines simultaneously, giving the solution <span class="math"><i>x</i> = <i>x</i><sub>0</sub>, <i>y</i> = <i>y</i><sub>0</sub></span>.</p>
+      </div>
+
+      <div class="explore">
+        <h4>Exploration 9.2B &nbsp;Find the Intersection Graphically</h4>
+        <p class="task">Choose a system (or adjust the lines with sliders) and <b>drag the probe point <i>Q</i></b> to the intersection of <span class="hl1">Line 1</span> and <span class="hl2">Line 2</span>. Watch when both equations turn green at once!</p>
+        <div class="btn-row" id="ex92b-pre"></div>
+        <div class="controls" id="ex92b-ctl"></div>
+        <div class="stage">
+          <svg id="ex92b" viewBox="0 0 560 380" aria-label="Interactive graphical simultaneous equations solver"></svg>
+          <div class="side">
+            <div class="readout" id="ex92b-out"></div>
+          </div>
+        </div>
+        <p class="think">When <span class="math"><i>Q</i></span> moves along <span class="hl1">Line 1</span> only, why is <span class="hl2">Line 2</span> not satisfied yet? Where is the <i>only</i> place both equations are true together?</p>
+      </div>
+
+      <div class="example">
+        <h4>Worked Example 9.2B &nbsp;Graphical solution</h4>
+        <p>Solve <span class="math"><i>x</i> + <i>y</i> = 4</span> and <span class="math">2<i>x</i> &minus; <i>y</i> = 2</span> graphically.</p>
+        <p>1. For <span class="math"><i>x</i> + <i>y</i> = 4</span>, plot <span class="math">(0, 4), (2, 2), (4, 0)</span>.<br>
+           2. For <span class="math">2<i>x</i> &minus; <i>y</i> = 2</span>, plot <span class="math">(0, &minus;2), (2, 2), (3, 4)</span>.<br>
+           3. The two straight lines intersect at <span class="math">(2, 2)</span>. Hence the solution is <span class="math"><b><i>x</i> = 2, <i>y</i> = 2</b></span>.</p>
+      </div>
+
+      <div class="ggb-card" data-ggb="DtcsHYgS" data-title="Solving Simultaneous Linear Equations Graphically" data-author="David Smith" data-h="500">
+        <p>Move the sliders to build different pairs of linear equations and read off their point of intersection.</p>
+      </div>
+    </div>
+
+    <div class="sub" id="s9-2c">
+      <h3><span class="tag">C</span> Approximate Nature of the Graphical Method</h3>
+
+      <div class="concept">
+        <h4>Key idea &mdash; Why graphs give approximations</h4>
+        <p>When two lines intersect at non-integer coordinates (such as <span class="math">(<span class="frac"><span>27</span><span>13</span></span>, <span class="frac"><span>8</span><span>13</span></span>)</span>), reading coordinates off a drawn grid gives only an <b>approximate solution</b> (e.g. <span class="math"><i>x</i> &approx; 2.1, <i>y</i> &approx; 0.6</span>) due to grid spacing, pencil thickness, and visual estimation.</p>
+      </div>
+
+      <div class="explore">
+        <h4>Exploration 9.2C &nbsp;Zoom In to Test Graphical Accuracy</h4>
+        <p class="task">Drag the crosshair <i>E</i> to estimate the intersection on the <span class="math">1&times;</span> grid, then click <b>Zoom 4&times;</b> and <b>Zoom 16&times;</b> to see how far a grid reading can be from the exact fraction!</p>
+        <div class="btn-row" id="ex92c-pre"></div>
+        <div class="stage">
+          <svg id="ex92c" viewBox="0 0 560 360" aria-label="Zoomable coordinate plane showing approximate nature of graphical method"></svg>
+          <div class="side">
+            <div class="readout" id="ex92c-out"></div>
+          </div>
+        </div>
+        <p class="think">At <span class="math">1&times;</span> zoom, could you tell the difference between <span class="math"><i>x</i> = 2.1</span> and the exact fraction? Why do we need algebraic methods in Section 9.3?</p>
+      </div>
+
+      <div class="ggb-card" data-ggb="Rz6KMDFk" data-title="Graphical and Algebraic System of Equations Solver" data-author="GeoGebra Community" data-h="500">
+        <p>Compare the graphical intersection estimate with the exact algebraic solution for any system you enter.</p>
+      </div>
+
+      <div data-quiz="q9-2"></div>
+    </div>
+  </section>
+
+  <!-- ==================== SECTION 9.3 ==================== -->
+  <section class="sec" id="s9-3" data-nav="9.3 Algebraic Methods">
+    <div class="sec-head"><span class="sec-no">9.3</span><h2>Solving Simultaneous Linear Equations by Algebraic Methods</h2></div>
+    <p class="obj">Objective: Obtain exact solutions using substitution and elimination, and classify systems with one, zero, or infinitely many solutions.</p>
+
+    <div class="sub" id="s9-3a">
+      <h3><span class="tag">A</span> Method of Substitution</h3>
+
+      <div class="concept">
+        <h4>Key idea &mdash; Replace one unknown to get a single-variable equation</h4>
+        <ol>
+          <li>Choose the simpler equation and make one unknown (say <span class="math"><i>y</i></span> or <span class="math"><i>x</i></span>) the <b>subject</b>.</li>
+          <li><b>Substitute</b> that expression into the <i>other</i> equation to eliminate one unknown.</li>
+          <li>Solve the resulting linear equation in one unknown.</li>
+          <li>Substitute the value back to find the other unknown, and check both equations.</li>
+        </ol>
+      </div>
+
+      <div class="example">
+        <h4>Worked Example 9.3A &nbsp;Solving by substitution</h4>
+        <p>Solve the simultaneous equations:</p>
+        <div class="sys-wrap"><div class="sys"><span class="sys-brace">{</span><div class="sys-lines"><span>2<i>x</i> &minus; <i>y</i> = 5 &nbsp;&nbsp;&nbsp;&nbsp;&hellip; (1)</span><span>5<i>x</i> + 3<i>y</i> = 18 &nbsp;&nbsp;&hellip; (2)</span></div></div></div>
+        <p>From (1), <span class="math hl1"><i>y</i> = 2<i>x</i> &minus; 5</span> &nbsp;&hellip; (3).<br>
+           Substitute (3) into (2): <span class="math">5<i>x</i> + 3(<span class="hl1">2<i>x</i> &minus; 5</span>) = 18</span><br>
+           <span class="math">5<i>x</i> + 6<i>x</i> &minus; 15 = 18 &rArr; 11<i>x</i> = 33 &rArr; <b><i>x</i> = 3</b></span>.<br>
+           Substitute <span class="math"><i>x</i> = 3</span> into (3): <span class="math"><i>y</i> = 2(3) &minus; 5 = <b>1</b></span>.<br>
+           Therefore, the solution is <span class="math"><b><i>x</i> = 3, <i>y</i> = 1</b></span>.</p>
+      </div>
+
+      <div class="explore">
+        <h4>Exploration 9.3A &nbsp;Step-by-Step Substitution Machine</h4>
+        <p class="task">Select a system and step through each stage of the substitution method. Notice how the highlighted expression replaces the unknown inside brackets.</p>
+        <div class="btn-row" id="ex93a-pre"></div>
+        <div class="btn-row" id="ex93a-ctl"></div>
+        <div id="ex93a-steps" class="step-list"></div>
+        <p class="think">Why is it important to put brackets around the substituted expression when multiplying by a coefficient or subtracting?</p>
+      </div>
+
+      <div class="ggb-card" data-ggb="D9eaNgSQ" data-title="Solving Systems of Equations by Substitution" data-author="GeoGebra Community" data-h="500">
+        <p>Practise generating and checking step-by-step substitution solutions on GeoGebra.</p>
+      </div>
+
+      <div data-quiz="q9-3a"></div>
+    </div>
+
+    <div class="sub" id="s9-3b">
+      <h3><span class="tag">B</span> Method of Elimination</h3>
+
+      <div class="concept">
+        <h4>Key idea &mdash; Match coefficients, then add or subtract</h4>
+        <ol>
+          <li>Multiply one or both equations by suitable constants so that the coefficients of <span class="math"><i>x</i></span> (or <span class="math"><i>y</i></span>) have the <b>same magnitude</b>.</li>
+          <li>If the matched coefficients have <b>opposite signs</b> (<span class="math">+</span> and <span class="math">&minus;</span>), <b>add</b> the equations; if they have the <b>same sign</b>, <b>subtract</b> them.</li>
+          <li>Solve for the remaining unknown, then substitute back to find the eliminated unknown.</li>
+        </ol>
+      </div>
+
+      <div class="example">
+        <h4>Worked Example 9.3B &nbsp;Elimination with LCM scaling</h4>
+        <p>Solve the simultaneous equations:</p>
+        <div class="sys-wrap"><div class="sys"><span class="sys-brace">{</span><div class="sys-lines"><span>2<i>x</i> + 3<i>y</i> = 12 &nbsp;&nbsp;&hellip; (1)</span><span>3<i>x</i> + 2<i>y</i> = 13 &nbsp;&nbsp;&hellip; (2)</span></div></div></div>
+        <p>Match the coefficients of <span class="math"><i>x</i></span> (LCM of 2 and 3 is 6):<br>
+           <span class="math">(1) &times; 3: &nbsp; <span class="hl1">6<i>x</i></span> + 9<i>y</i> = 36 &nbsp;&nbsp;&hellip; (3)</span><br>
+           <span class="math">(2) &times; 2: &nbsp; <span class="hl1">6<i>x</i></span> + 4<i>y</i> = 26 &nbsp;&nbsp;&hellip; (4)</span><br>
+           <span class="math">(3) &minus; (4): &nbsp; 5<i>y</i> = 10 &rArr; <b><i>y</i> = 2</b></span>.<br>
+           Substitute <span class="math"><i>y</i> = 2</span> into (1): <span class="math">2<i>x</i> + 3(2) = 12 &rArr; 2<i>x</i> = 6 &rArr; <b><i>x</i> = 3</b></span>.<br>
+           Therefore, the solution is <span class="math"><b><i>x</i> = 3, <i>y</i> = 2</b></span>.</p>
+      </div>
+
+      <div class="explore">
+        <h4>Exploration 9.3B &nbsp;Interactive Elimination Lab</h4>
+        <p class="task">Pick a system and choose whether to scale the equations and whether to <b>Add (+)</b> or <b>Subtract (&minus;)</b> to eliminate one unknown.</p>
+        <div class="btn-row" id="ex93b-pre"></div>
+        <div id="ex93b-body" class="readout"></div>
+        <p class="think">How do you decide quickly whether to <b>add</b> or <b>subtract</b> two equations once a coefficient is matched?</p>
+      </div>
+
+      <div class="ggb-card" data-ggb="MXa3HKy3" data-title="Simultaneous Equations: Elimination" data-author="Darren Green &amp; David T." data-h="500">
+        <p>Scale the equations to match coefficients and verify how elimination produces the exact intersection.</p>
+      </div>
+
+      <div data-quiz="q9-3b"></div>
+    </div>
+
+    <div class="sub" id="s9-3c">
+      <h3><span class="tag">C</span> Number of Solutions of Simultaneous Linear Equations</h3>
+
+      <div class="concept">
+        <h4>Key idea &mdash; Three possible cases for two straight lines</h4>
+        <p>Consider <span class="math"><i>a</i><sub>1</sub><i>x</i> + <i>b</i><sub>1</sub><i>y</i> = <i>c</i><sub>1</sub></span> and <span class="math"><i>a</i><sub>2</sub><i>x</i> + <i>b</i><sub>2</sub><i>y</i> = <i>c</i><sub>2</sub></span> (with <span class="math"><i>a</i><sub>2</sub>, <i>b</i><sub>2</sub>, <i>c</i><sub>2</sub> &ne; 0</span>):</p>
+        <div class="grid-2">
+          <div class="case-card">
+            <h5 class="hl1">1. One unique solution</h5>
+            <p><span class="math"><span class="frac"><span><i>a</i><sub>1</sub></span><span><i>a</i><sub>2</sub></span></span> &ne; <span class="frac"><span><i>b</i><sub>1</sub></span><span><i>b</i><sub>2</sub></span></span></span></p>
+            <p>Lines have different slopes &rarr; <b>intersect at 1 point</b>.</p>
+          </div>
+          <div class="case-card">
+            <h5 class="hl2">2. No solution</h5>
+            <p><span class="math"><span class="frac"><span><i>a</i><sub>1</sub></span><span><i>a</i><sub>2</sub></span></span> = <span class="frac"><span><i>b</i><sub>1</sub></span><span><i>b</i><sub>2</sub></span></span> &ne; <span class="frac"><span><i>c</i><sub>1</sub></span><span><i>c</i><sub>2</sub></span></span></span></p>
+            <p>Lines are <b>parallel</b> (never meet); algebra gives a false statement like <span class="math">0 = 5</span>.</p>
+          </div>
+          <div class="case-card">
+            <h5 class="hl3">3. Infinitely many solutions</h5>
+            <p><span class="math"><span class="frac"><span><i>a</i><sub>1</sub></span><span><i>a</i><sub>2</sub></span></span> = <span class="frac"><span><i>b</i><sub>1</sub></span><span><i>b</i><sub>2</sub></span></span> = <span class="frac"><span><i>c</i><sub>1</sub></span><span><i>c</i><sub>2</sub></span></span></span></p>
+            <p>Lines are <b>coincident</b> (the exact same line); algebra gives an identity <span class="math">0 = 0</span>.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="explore">
+        <h4>Exploration 9.3C &nbsp;Intersecting, Parallel or Coincident?</h4>
+        <p class="task">Line 1 is fixed as <span class="math hl1">2<i>x</i> &minus; <i>y</i> = 2</span>. Adjust <span class="math"><i>a</i><sub>2</sub>, <i>b</i><sub>2</sub>, <i>c</i><sub>2</sub></span> for <span class="hl2">Line 2</span> (or try the 3 case buttons) and watch the coefficient ratios and the graph.</p>
+        <div class="btn-row" id="ex93c-pre"></div>
+        <div class="controls" id="ex93c-ctl"></div>
+        <div class="stage">
+          <svg id="ex93c" viewBox="0 0 560 360" aria-label="Three cases of simultaneous linear equations"></svg>
+          <div class="side">
+            <div class="readout" id="ex93c-out"></div>
+          </div>
+        </div>
+        <p class="think">When two equations have the same <span class="math"><i>a</i><sub>1</sub>/<i>a</i><sub>2</sub> = <i>b</i><sub>1</sub>/<i>b</i><sub>2</sub></span>, what role does <span class="math"><i>c</i><sub>2</sub></span> play in separating <b>no solution</b> from <b>infinitely many solutions</b>?</p>
+      </div>
+
+      <div class="example">
+        <h4>Worked Example 9.3C &nbsp;Classifying systems</h4>
+        <p>Find the value of <span class="math"><i>k</i></span> if <span class="math"><i>kx</i> + 6<i>y</i> = 10</span> and <span class="math">2<i>x</i> + 3<i>y</i> = <i>m</i></span> have:</p>
+        <ul>
+          <li><b>No solution:</b> we need <span class="math"><span class="frac"><span><i>k</i></span><span>2</span></span> = <span class="frac"><span>6</span><span>3</span></span> &ne; <span class="frac"><span>10</span><span><i>m</i></span></span></span>, so <span class="math"><b><i>k</i> = 4</b></span> and <span class="math"><b><i>m</i> &ne; 5</b></span>.</li>
+          <li><b>Infinitely many solutions:</b> we need <span class="math"><span class="frac"><span><i>k</i></span><span>2</span></span> = <span class="frac"><span>6</span><span>3</span></span> = <span class="frac"><span>10</span><span><i>m</i></span></span></span>, so <span class="math"><b><i>k</i> = 4</b></span> and <span class="math"><b><i>m</i> = 5</b></span>.</li>
+        </ul>
+      </div>
+
+      <div class="ggb-card" data-ggb="yFrWprjR" data-title="Types of solutions to systems of linear equations" data-author="Thomas Gebbie" data-h="500">
+        <p>Change the equations on GeoGebra to observe unique, zero, and infinitely many solutions geometrically.</p>
+      </div>
+
+      <div data-quiz="q9-3c"></div>
+    </div>
+  </section>
+
+  <!-- ==================== SECTION 9.4 ==================== -->
+  <section class="sec" id="s9-4" data-nav="9.4 Applications">
+    <div class="sec-head"><span class="sec-no">9.4</span><h2>Applications of Simultaneous Linear Equations</h2></div>
+    <p class="obj">Objective: Translate daily-life problems involving tickets, coins, ages and mixtures into simultaneous linear equations and solve them.</p>
+
+    <div class="concept">
+      <h4>Key idea &mdash; Four-step problem-solving strategy</h4>
+      <ol>
+        <li><b>Define</b> the two unknowns clearly using letters <span class="math"><i>x</i></span> and <span class="math"><i>y</i></span> (include units!).</li>
+        <li><b>Formulate</b> two equations from the two conditions given in the question.</li>
+        <li><b>Solve</b> the simultaneous equations using substitution or elimination.</li>
+        <li><b>Check &amp; State</b> the final answer in a complete sentence, checking both conditions in the original story.</li>
+      </ol>
+    </div>
+
+    <div class="explore">
+      <h4>Exploration 9.4 &nbsp;Word-Problem Equation &amp; Balance Lab</h4>
+      <p class="task">Choose a Hong Kong word-problem scenario. Adjust the sliders for <span class="math"><i>x</i></span> and <span class="math"><i>y</i></span> to satisfy <b>both</b> conditions simultaneously, or click <b>Reveal Algebraic Solution</b> to inspect the equations.</p>
+      <div class="btn-row" id="ex94-pre"></div>
+      <div class="controls" id="ex94-ctl"></div>
+      <div class="stage">
+        <svg id="ex94" viewBox="0 0 560 280" aria-label="Dual condition bar checker for word problems"></svg>
+        <div class="side">
+          <div class="readout" id="ex94-out"></div>
+        </div>
+      </div>
+      <p class="think">Why does satisfying only Condition 1 (such as total ticket count) still leave many guesses, while combining Condition 1 and Condition 2 pins down a single exact answer?</p>
+    </div>
+
+    <div class="grid-2">
+      <div class="example">
+        <h4>Worked Example 9.4A &nbsp;Tickets</h4>
+        <p>A museum charges HK&#36;40 per adult and HK&#36;25 per student. A group of 12 people paid HK&#36;375 in total. Find the numbers of adults and students.</p>
+        <p>Let there be <span class="math"><i>x</i></span> adults and <span class="math"><i>y</i></span> students.</p>
+        <div class="sys-wrap"><div class="sys"><span class="sys-brace">{</span><div class="sys-lines"><span><i>x</i> + <i>y</i> = 12 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&hellip; (1)</span><span>40<i>x</i> + 25<i>y</i> = 375 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&hellip; (2)</span></div></div></div>
+        <p>Divide (2) by 5: <span class="math">8<i>x</i> + 5<i>y</i> = 75</span> &hellip; (3).<br>
+           <span class="math">(1) &times; 5: &nbsp; 5<i>x</i> + 5<i>y</i> = 60</span> &hellip; (4).<br>
+           <span class="math">(3) &minus; (4): &nbsp; 3<i>x</i> = 15 &rArr; <b><i>x</i> = 5</b></span>, then <span class="math"><i>y</i> = 12 &minus; 5 = <b>7</b></span>.<br>
+           There are <b>5 adults</b> and <b>7 students</b>.</p>
+      </div>
+
+      <div class="example">
+        <h4>Worked Example 9.4B &nbsp;Coins</h4>
+        <p>Mary has 18 coins consisting of HK&#36;2 and HK&#36;5 coins, with a total value of HK&#36;63. How many of each coin does she have?</p>
+        <p>Let there be <span class="math"><i>x</i></span> HK&#36;2 coins and <span class="math"><i>y</i></span> HK&#36;5 coins.</p>
+        <div class="sys-wrap"><div class="sys"><span class="sys-brace">{</span><div class="sys-lines"><span><i>x</i> + <i>y</i> = 18 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&hellip; (1)</span><span>2<i>x</i> + 5<i>y</i> = 63 &nbsp;&nbsp;&nbsp;&nbsp;&hellip; (2)</span></div></div></div>
+        <p><span class="math">(2) &minus; 2 &times; (1): &nbsp; 3<i>y</i> = 27 &rArr; <b><i>y</i> = 9</b></span>, and <span class="math"><i>x</i> = 18 &minus; 9 = <b>9</b></span>.<br>
+           Mary has <b>9 HK&#36;2 coins</b> and <b>9 HK&#36;5 coins</b>.</p>
+      </div>
+
+      <div class="example">
+        <h4>Worked Example 9.4C &nbsp;Ages</h4>
+        <p>Four years ago, a father was 5 times as old as his son. In 2 years, he will be 3 times as old as his son. Find their present ages.</p>
+        <p>Let the father&rsquo;s and son&rsquo;s present ages be <span class="math"><i>x</i></span> and <span class="math"><i>y</i></span> years.</p>
+        <div class="sys-wrap"><div class="sys"><span class="sys-brace">{</span><div class="sys-lines"><span><i>x</i> &minus; 4 = 5(<i>y</i> &minus; 4) &rArr; <i>x</i> &minus; 5<i>y</i> = &minus;16 &nbsp;&hellip; (1)</span><span><i>x</i> + 2 = 3(<i>y</i> + 2) &rArr; <i>x</i> &minus; 3<i>y</i> = 4 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&hellip; (2)</span></div></div></div>
+        <p><span class="math">(2) &minus; (1): &nbsp; 2<i>y</i> = 20 &rArr; <b><i>y</i> = 10</b></span>.<br>
+           From (2): <span class="math"><i>x</i> = 3(10) + 4 = <b>34</b></span>.<br>
+           The father is <b>34</b> and the son is <b>10</b>.</p>
+      </div>
+
+      <div class="example">
+        <h4>Worked Example 9.4D &nbsp;Mixtures</h4>
+        <p>A merchant mixes Grade A tea (HK&#36;120/kg) with Grade B tea (HK&#36;80/kg) to make 10 kg of blend costing HK&#36;96/kg. Find the mass of each grade.</p>
+        <p>Let <span class="math"><i>x</i></span> kg of Grade A and <span class="math"><i>y</i></span> kg of Grade B be used.</p>
+        <div class="sys-wrap"><div class="sys"><span class="sys-brace">{</span><div class="sys-lines"><span><i>x</i> + <i>y</i> = 10 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&hellip; (1)</span><span>120<i>x</i> + 80<i>y</i> = 10 &times; 96 = 960 &nbsp;&nbsp;&hellip; (2)</span></div></div></div>
+        <p>Divide (2) by 40: <span class="math">3<i>x</i> + 2<i>y</i> = 24</span> &hellip; (3).<br>
+           <span class="math">(3) &minus; 2 &times; (1): &nbsp; <b><i>x</i> = 4</b></span>, so <span class="math"><b><i>y</i> = 6</b></span>.<br>
+           Use <b>4 kg</b> of Grade A and <b>6 kg</b> of Grade B.</p>
+      </div>
+    </div>
+
+    <div class="ggb-card" data-ggb="gmejebzs" data-title="Word Problems by Graphing Systems" data-author="GeoGebra Community" data-h="500">
+      <p>Model word problems as two straight-line graphs and find the break-even or target intersection point.</p>
+    </div>
+
+    <div class="ggb-card" data-ggb="gQjngES4" data-title="Mixtures and Solutions" data-author="rpal" data-h="500">
+      <p>Explore how mixing two concentrations or prices produces a weighted average between the two components.</p>
+    </div>
+
+    <div data-quiz="q9-4"></div>
+  </section>
+
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <span>&larr; <a href="../s2-ch08-similarity/index.html">Chapter 8: Similarity</a></span>
+    <span><a href="../s2-ch10-pythagoras-irrational-numbers/index.html">Chapter 10: Pythagoras&rsquo; Theorem and Irrational Numbers</a> &rarr;</span>
+  </div>
+</footer>
+<div id="mx-errors" role="alert" hidden></div>
+
+<script>
+/* =====================================================================
+   F2 MATH INTERACTIVE — SHARED TOOLKIT "MX" v1
+   Keep this <script> block IDENTICAL in every chapter (copy verbatim).
+   RULES: no template literals, no literal dollar sign anywhere.
+   ===================================================================== */
+(function(){
+'use strict';
+var MX = window.MX = {};
+MX.errors = [];
+function showErr(msg){
+  MX.errors.push(msg);
+  var b = document.getElementById('mx-errors');
+  if (b){ b.hidden = false; b.textContent = 'Script error: ' + MX.errors.join(' | '); }
+}
+MX.reportError = showErr;
+window.addEventListener('error', function(e){ showErr(String(e.message || e)); });
+
+/* ---- DOM helpers ---- */
+MX.q = function(s, r){ return (r || document).querySelector(s); };
+MX.qa = function(s, r){ return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
+MX.el = function(tag, attrs, html){
+  var e = document.createElement(tag);
+  if (attrs){ for (var k in attrs){ if (k === 'class') e.className = attrs[k]; else e.setAttribute(k, attrs[k]); } }
+  if (html != null) e.innerHTML = html;
+  return e;
+};
+MX.NS = 'http://www.w3.org/2000/svg';
+MX.svg = function(tag, attrs, parent){
+  var e = document.createElementNS(MX.NS, tag);
+  if (attrs){ for (var k in attrs) e.setAttribute(k, attrs[k]); }
+  if (parent) parent.appendChild(e);
+  return e;
+};
+MX.attr = function(e, attrs){ for (var k in attrs) e.setAttribute(k, attrs[k]); return e; };
+MX.clear = function(e){ while (e.firstChild) e.removeChild(e.firstChild); return e; };
+
+/* ---- number helpers (output HTML strings) ---- */
+MX.clamp = function(x, a, b){ return Math.max(a, Math.min(b, x)); };
+MX.round = function(x, dp){ var p = Math.pow(10, dp || 0); return Math.round(x * p) / p; };
+MX.gcd = function(a, b){ a = Math.abs(a); b = Math.abs(b); while (b){ var t = b; b = a % b; a = t; } return a; };
+MX.lcm = function(a, b){ return Math.abs(a * b) / MX.gcd(a, b); };
+/* MX.num(x, dp): rounds to dp (default 2), drops trailing zeros, uses &minus; */
+MX.num = function(x, dp){
+  if (dp == null) dp = 2;
+  var r = MX.round(x, dp);
+  if (r === 0) return '0';
+  var s = String(Math.abs(r));
+  return (r < 0 ? '&minus;' : '') + s;
+};
+/* MX.fixed(x, dp): fixed decimals, uses &minus; */
+MX.fixed = function(x, dp){
+  var s = Math.abs(x).toFixed(dp);
+  return (x < 0 && Number(s) !== 0 ? '&minus;' : '') + s;
+};
+MX.frac = function(n, d){ return '<span class="frac"><span>' + n + '</span><span>' + d + '</span></span>'; };
+MX.sqrt = function(x){ return '<span class="sqrt">&radic;<span>' + x + '</span></span>'; };
+MX.v = function(name){ return '<i>' + name + '</i>'; };
+/* signed term for building expressions: MX.signed(-3) -> " &minus; 3", MX.signed(3) -> " + 3" */
+MX.signed = function(x, dp){ return (x < 0 ? ' &minus; ' : ' + ') + MX.num(Math.abs(x), dp); };
+
+/* ---- geometry helpers ---- */
+MX.rad = function(d){ return d * Math.PI / 180; };
+MX.deg = function(r){ return r * 180 / Math.PI; };
+MX.dist = function(a, b){ return Math.hypot(a.x - b.x, a.y - b.y); };
+MX.mid = function(a, b){ return { x: (a.x + b.x) / 2, y: (a.y + b.y) / 2 }; };
+/* angle ABC (at vertex B) in degrees, 0..180 */
+MX.angle = function(A, B, C){
+  var v1x = A.x - B.x, v1y = A.y - B.y, v2x = C.x - B.x, v2y = C.y - B.y;
+  var c = (v1x * v2x + v1y * v2y) / (Math.hypot(v1x, v1y) * Math.hypot(v2x, v2y) || 1);
+  return MX.deg(Math.acos(MX.clamp(c, -1, 1)));
+};
+/* SVG path for an angle arc at B between rays BA and BC, radius r */
+MX.arcPath = function(A, B, C, r){
+  var a1 = Math.atan2(A.y - B.y, A.x - B.x), a2 = Math.atan2(C.y - B.y, C.x - B.x);
+  var d = a2 - a1; while (d <= -Math.PI) d += 2 * Math.PI; while (d > Math.PI) d -= 2 * Math.PI;
+  var p1 = { x: B.x + r * Math.cos(a1), y: B.y + r * Math.sin(a1) };
+  var p2 = { x: B.x + r * Math.cos(a1 + d), y: B.y + r * Math.sin(a1 + d) };
+  return 'M' + B.x + ' ' + B.y + ' L' + p1.x + ' ' + p1.y + ' A' + r + ' ' + r + ' 0 0 ' + (d > 0 ? 1 : 0) + ' ' + p2.x + ' ' + p2.y + ' Z';
+};
+/* point on the angle bisector at B, distance r (for placing angle labels) */
+MX.bisectorPoint = function(A, B, C, r){
+  var a1 = Math.atan2(A.y - B.y, A.x - B.x), a2 = Math.atan2(C.y - B.y, C.x - B.x);
+  var d = a2 - a1; while (d <= -Math.PI) d += 2 * Math.PI; while (d > Math.PI) d -= 2 * Math.PI;
+  var m = a1 + d / 2;
+  return { x: B.x + r * Math.cos(m), y: B.y + r * Math.sin(m) };
+};
+
+/* ---- pointer / dragging ---- */
+MX.pointer = function(svg, evt){
+  var pt = svg.createSVGPoint(); pt.x = evt.clientX; pt.y = evt.clientY;
+  var m = svg.getScreenCTM(); if (!m) return { x: 0, y: 0 };
+  var p = pt.matrixTransform(m.inverse());
+  return { x: p.x, y: p.y };
+};
+/* MX.draggable(svg, element, { onMove: function(x,y){}, constrain: function(x,y){ return {x:..,y:..}; }, onEnd: fn }) */
+MX.draggable = function(svg, el, opts){
+  var active = false;
+  el.classList.add('drag'); el.style.touchAction = 'none';
+  el.addEventListener('pointerdown', function(e){ active = true; el.classList.add('dragging'); try { el.setPointerCapture(e.pointerId); } catch (err) {} e.preventDefault(); });
+  el.addEventListener('pointermove', function(e){
+    if (!active) return;
+    var p = MX.pointer(svg, e);
+    if (opts.constrain){ var c = opts.constrain(p.x, p.y); if (c) p = c; }
+    opts.onMove(p.x, p.y);
+  });
+  function end(){ if (active){ active = false; el.classList.remove('dragging'); if (opts.onEnd) opts.onEnd(); } }
+  el.addEventListener('pointerup', end); el.addEventListener('pointercancel', end);
+};
+
+/* ---- sliders ----
+   MX.slider(parentOrSelector, {label, min, max, step, value, format: fn(v)->html, onInput: fn(v)})
+   Calls onInput once immediately (unless silent:true). Returns the <input>. */
+MX.slider = function(parent, o){
+  var p = typeof parent === 'string' ? MX.q(parent) : parent;
+  var wrap = MX.el('label', { 'class': 'slider' });
+  wrap.appendChild(MX.el('span', { 'class': 'sl-lab' }, o.label || ''));
+  var inp = MX.el('input', { type: 'range', min: o.min, max: o.max, step: o.step || 1, value: o.value });
+  var out = MX.el('output', { 'class': 'sl-val' });
+  wrap.appendChild(inp); wrap.appendChild(out); p.appendChild(wrap);
+  function upd(){ var v = parseFloat(inp.value); out.innerHTML = o.format ? o.format(v) : String(v); if (o.onInput) o.onInput(v); }
+  inp.addEventListener('input', upd);
+  inp.refresh = upd;
+  if (!o.silent) upd();
+  return inp;
+};
+
+/* ---- storage & progress ---- */
+var store = (function(){ try { var k = '__mx'; localStorage.setItem(k, k); localStorage.removeItem(k); return localStorage; } catch (e) { return null; } })();
+MX.store = store;
+MX.chapter = document.body.getAttribute('data-chapter') || 'unknown';
+var KEY = 'f2math:' + MX.chapter;
+var prog = { done: {} };
+try { if (store){ var saved = JSON.parse(store.getItem(KEY) || 'null'); if (saved && saved.done) prog.done = saved.done; } } catch (e) {}
+function updateProgress(){
+  var items = MX.qa('.q-item');
+  var n = 0;
+  items.forEach(function(it){ if (prog.done[it.getAttribute('data-qid')]){ n++; it.classList.add('done'); } });
+  var pill = document.getElementById('mx-prog');
+  if (pill) pill.textContent = 'Quick checks: ' + n + '/' + items.length;
+  if (store){ try { store.setItem(KEY, JSON.stringify({ done: prog.done, count: n, total: items.length, updated: Date.now() })); } catch (e) {} }
+}
+MX.markDone = function(qid){ prog.done[qid] = 1; updateProgress(); };
+
+/* ---- quick-check quiz ----
+   MX.quiz('q1-2a', [ item, ... ])  renders into <div data-quiz="q1-2a"></div>
+   item (multiple choice): { level:1|2, question_html, options:[html,...], answer: index, solution_html }
+   item (numeric):         { level, question_html, answer: number | [numbers], tol: 0.01, unit_html, solution_html }
+   item (short text):      { level, question_html, accept: ['3:4', ...], solution_html }   (compared ignoring spaces/case)
+   Numeric answers accept decimals, negatives and fractions such as 3/4 or -5/2. */
+function parseNum(s){
+  s = String(s).replace(/\s+/g, '').replace(/\u2212/g, '-');
+  if (s === '') return NaN;
+  if (s.indexOf('/') > 0){ var p = s.split('/'); if (p.length === 2) return parseFloat(p[0]) / parseFloat(p[1]); return NaN; }
+  return Number(s);
+}
+MX.parseNum = parseNum;
+function norm(s){ return String(s).toLowerCase().replace(/\s+/g, '').replace(/\u2212/g, '-'); }
+MX.quiz = function(id, items){
+  var box = MX.q('[data-quiz="' + id + '"]');
+  if (!box){ showErr('Quiz container missing: ' + id); return; }
+  box.classList.add('quiz');
+  box.appendChild(MX.el('div', { 'class': 'quiz-head' }, '&#10003; Quick Check'));
+  items.forEach(function(it, i){
+    var qid = id + '-' + (i + 1);
+    var card = MX.el('div', { 'class': 'q-item', 'data-qid': qid });
+    var lv = it.level ? '<span class="lv lv' + it.level + '">Level ' + it.level + '</span>' : '';
+    card.innerHTML = '<div class="q-top"><span class="q-no">Q' + (i + 1) + '</span>' + lv + '</div><div class="q-text">' + it.question_html + '</div>';
+    var fb = MX.el('div', { 'class': 'q-fb', 'aria-live': 'polite' }); fb.hidden = true;
+    var sol = MX.el('div', { 'class': 'q-sol' }, '<b>Solution</b><div>' + (it.solution_html || '') + '</div>'); sol.hidden = true;
+    var showBtn = MX.el('button', { 'class': 'btn ghost sm q-show', type: 'button' }, 'Show solution'); showBtn.hidden = true;
+    showBtn.addEventListener('click', function(){ sol.hidden = false; showBtn.hidden = true; });
+    function win(){ card.classList.add('answered'); fb.hidden = false; fb.className = 'q-fb ok'; fb.innerHTML = '&#10004; Correct!'; sol.hidden = false; showBtn.hidden = true; MX.markDone(qid); }
+    function lose(msg){ fb.hidden = false; fb.className = 'q-fb bad'; fb.innerHTML = msg || '&#10008; Not quite &mdash; try again.'; if (sol.hidden) showBtn.hidden = false; }
+    if (it.options){
+      var opts = MX.el('div', { 'class': 'q-opts' });
+      it.options.forEach(function(o, j){
+        var b = MX.el('button', { 'class': 'q-opt', type: 'button' }, '<span class="q-letter">' + String.fromCharCode(65 + j) + '</span><span>' + o + '</span>');
+        b.addEventListener('click', function(){
+          if (card.classList.contains('answered')) return;
+          if (j === it.answer){ b.classList.add('right'); MX.qa('.q-opt', opts).forEach(function(x){ x.disabled = true; }); win(); }
+          else { b.classList.add('wrong'); b.disabled = true; lose(); }
+        });
+        opts.appendChild(b);
+      });
+      card.appendChild(opts);
+    } else {
+      var row = MX.el('div', { 'class': 'q-input' });
+      var inp = MX.el('input', { type: 'text', inputmode: it.accept ? 'text' : 'decimal', placeholder: 'Your answer', 'aria-label': 'Answer' });
+      var chk = MX.el('button', { 'class': 'btn sm', type: 'button' }, 'Check');
+      row.appendChild(inp);
+      if (it.unit_html) row.appendChild(MX.el('span', null, it.unit_html));
+      row.appendChild(chk);
+      card.appendChild(row);
+      var check = function(){
+        if (card.classList.contains('answered')) return;
+        var ok = false;
+        if (it.accept){ var u = norm(inp.value); ok = it.accept.some(function(a){ return norm(a) === u; }); }
+        else {
+          var v = parseNum(inp.value);
+          if (isNaN(v)){ lose('Please enter a number (decimals or fractions like 3/4).'); return; }
+          var tol = it.tol != null ? it.tol : 1e-6;
+          var ans = [].concat(it.answer);
+          ok = ans.some(function(a){ return Math.abs(v - a) <= tol; });
+        }
+        if (ok){ inp.disabled = true; chk.disabled = true; win(); } else lose();
+      };
+      chk.addEventListener('click', check);
+      inp.addEventListener('keydown', function(e){ if (e.key === 'Enter' && !e.isComposing && e.keyCode !== 229){ e.preventDefault(); check(); } });
+    }
+    card.appendChild(fb); card.appendChild(showBtn); card.appendChild(sol);
+    box.appendChild(card);
+  });
+};
+
+/* ---- GeoGebra sample cards (lazy-loaded; page works fully offline without them) ----
+   <div class="ggb-card" data-ggb="MATERIAL_ID" data-title="..." data-author="..." data-h="520"><p>Task...</p></div> */
+MX.ggbInit = function(){
+  MX.qa('.ggb-card[data-ggb]').forEach(function(c){
+    if (c.getAttribute('data-ready')) return;
+    c.setAttribute('data-ready', '1');
+    var id = c.getAttribute('data-ggb');
+    var title = c.getAttribute('data-title') || 'GeoGebra applet';
+    var author = c.getAttribute('data-author');
+    var h = parseInt(c.getAttribute('data-h') || '520', 10);
+    var url = 'https://www.geogebra.org/m/' + id;
+    var task = c.innerHTML;
+    c.innerHTML = '<div class="ggb-head"><span class="ggb-badge">GeoGebra</span><b></b>' + (author ? '<span class="ggb-by"></span>' : '') + '</div>' +
+      '<div class="ggb-task">' + task + '</div>' +
+      '<div class="ggb-actions"><button class="btn ggb-load" type="button">&#9654; Load applet here</button>' +
+      '<a class="btn ghost" target="_blank" rel="noopener">Open on geogebra.org &#8599;</a><span class="ggb-note">Requires internet</span></div>' +
+      '<div class="ggb-frame" hidden></div>';
+    c.querySelector('.ggb-head b').textContent = title;
+    if (author) c.querySelector('.ggb-by').textContent = 'by ' + author;
+    c.querySelector('a.btn').setAttribute('href', url);
+    c.querySelector('.ggb-load').addEventListener('click', function(){
+      var f = c.querySelector('.ggb-frame');
+      f.hidden = false;
+      var w = Math.max(300, Math.min(1000, Math.round(c.clientWidth - 34)));
+      var src = 'https://www.geogebra.org/material/iframe/id/' + id + '/width/' + w + '/height/' + h +
+        '/border/888888/sfsb/true/smb/false/stb/false/stbh/false/ai/false/asb/false/sri/false/rc/false/ld/false/sdz/false/ctl/false';
+      MX.clear(f);
+      var fr = MX.el('iframe', { src: src, width: w, height: h, allowfullscreen: '', title: title, loading: 'lazy' });
+      f.appendChild(fr);
+      this.innerHTML = '&#8635; Reload applet';
+    });
+  });
+};
+
+/* ---- section nav with scroll-spy (native CSS scroll-target-group + IO fallback) ---- */
+MX.navInit = function(){
+  var nav = document.getElementById('secnav-in'); if (!nav) return;
+  var secs = MX.qa('main section.sec[id]');
+  var links = {};
+  secs.forEach(function(s){ var a = MX.el('a', { href: '#' + s.id }); a.textContent = s.getAttribute('data-nav') || s.id; nav.appendChild(a); links[s.id] = a; });
+  if (window.CSS && CSS.supports && CSS.supports('scroll-target-group: auto')) return;
+  if (!('IntersectionObserver' in window)) return;
+  var io = new IntersectionObserver(function(ents){
+    ents.forEach(function(en){
+      if (en.isIntersecting){
+        MX.qa('a', nav).forEach(function(a){ a.classList.remove('on'); });
+        var a = links[en.target.id]; if (a){ a.classList.add('on'); if (a.scrollIntoView && nav.scrollWidth > nav.clientWidth) nav.scrollLeft = a.offsetLeft - 40; }
+      }
+    });
+  }, { rootMargin: '-30% 0px -60% 0px' });
+  secs.forEach(function(s){ io.observe(s); });
+};
+
+/* ---- font size (projector mode, respects OS root font scale via %) ---- */
+function fontInit(){
+  var pct = 100;
+  try { if (store && store.getItem('f2math:fsPct')) pct = parseFloat(store.getItem('f2math:fsPct')) || 100; } catch (e) {}
+  function apply(){ document.documentElement.style.fontSize = pct + '%'; }
+  apply();
+  MX.qa('[data-fs]').forEach(function(b){
+    b.addEventListener('click', function(){
+      pct = MX.clamp(pct + 12.5 * parseInt(b.getAttribute('data-fs'), 10), 75, 175); apply();
+      try { if (store) store.setItem('f2math:fsPct', String(pct)); } catch (e) {}
+    });
+  });
+}
+
+/* ---- theme toggle (syncs meta[name="color-scheme"] and localStorage) ---- */
+function themeInit(){
+  var btn = document.getElementById('mx-theme');
+  var meta = MX.q('meta[name="color-scheme"]');
+  if (!btn || !meta) return;
+  var modes = ['light dark', 'light', 'dark'];
+  var labels = { 'light dark': 'Theme: Auto', 'light': 'Theme: Light', 'dark': 'Theme: Dark' };
+  var cur = meta.getAttribute('content') || 'light dark';
+  if (modes.indexOf(cur) < 0) cur = 'light dark';
+  function apply(){
+    meta.setAttribute('content', cur);
+    btn.textContent = labels[cur];
+  }
+  apply();
+  btn.addEventListener('click', function(){
+    cur = modes[(modes.indexOf(cur) + 1) % modes.length];
+    apply();
+    try { if (store){ if (cur === 'light dark') store.removeItem('f2math:theme'); else store.setItem('f2math:theme', cur); } } catch (e) {}
+  });
+}
+
+MX.navInit();
+fontInit();
+themeInit();
+document.addEventListener('DOMContentLoaded', function(){
+  MX.ggbInit();
+  updateProgress();
+  document.body.setAttribute('data-mx-ready', '1');
+});
+})();
+</script>
+
+<script>
+/* =====================================================================
+   CHAPTER SCRIPT — activities and quizzes for Chapter 9.
+   ES5 only, zero dollar signs, zero backticks.
+   ===================================================================== */
+(function(){
+'use strict';
+
+/* ---- Shared SVG coordinate-plane helpers ---- */
+function clipLine(a, b, c, xmin, xmax, ymin, ymax){
+  var pts = [];
+  if (Math.abs(b) > 1e-9){
+    var y1 = (-c - a * xmin) / b;
+    if (y1 >= ymin - 1e-6 && y1 <= ymax + 1e-6) pts.push({ x: xmin, y: MX.clamp(y1, ymin, ymax) });
+    var y2 = (-c - a * xmax) / b;
+    if (y2 >= ymin - 1e-6 && y2 <= ymax + 1e-6) pts.push({ x: xmax, y: MX.clamp(y2, ymin, ymax) });
+  }
+  if (Math.abs(a) > 1e-9){
+    var x1 = (-c - b * ymin) / a;
+    if (x1 >= xmin - 1e-6 && x1 <= xmax + 1e-6) pts.push({ x: MX.clamp(x1, xmin, xmax), y: ymin });
+    var x2 = (-c - b * ymax) / a;
+    if (x2 >= xmin - 1e-6 && x2 <= xmax + 1e-6) pts.push({ x: MX.clamp(x2, xmin, xmax), y: ymax });
+  }
+  var uniq = [];
+  pts.forEach(function(p){
+    var dup = uniq.some(function(q){ return Math.hypot(p.x - q.x, p.y - q.y) < 1e-4; });
+    if (!dup) uniq.push(p);
+  });
+  if (uniq.length < 2) return null;
+  var best = [uniq[0], uniq[1]], bestD = 0;
+  for (var i = 0; i < uniq.length; i++){
+    for (var j = i + 1; j < uniq.length; j++){
+      var d = Math.hypot(uniq[i].x - uniq[j].x, uniq[i].y - uniq[j].y);
+      if (d > bestD){ bestD = d; best = [uniq[i], uniq[j]]; }
+    }
+  }
+  return best;
+}
+
+function makePlane(svg, o){
+  var W = o.w || 560, H = o.h || 380;
+  var padL = o.padL != null ? o.padL : 40, padR = o.padR != null ? o.padR : 40;
+  var padT = o.padT != null ? o.padT : 30, padB = o.padB != null ? o.padB : 30;
+  var xmin = o.xmin, xmax = o.xmax, ymin = o.ymin, ymax = o.ymax;
+  var step = o.step || 1;
+  var pw = W - padL - padR, ph = H - padT - padB;
+  function toPx(x, y){
+    return {
+      x: padL + (x - xmin) / (xmax - xmin) * pw,
+      y: padT + (ymax - y) / (ymax - ymin) * ph
+    };
+  }
+  function toMath(px, py){
+    return {
+      x: xmin + (px - padL) / pw * (xmax - xmin),
+      y: ymax - (py - padT) / ph * (ymax - ymin)
+    };
+  }
+  MX.clear(svg);
+  var defs = MX.svg('defs', null, svg);
+  var clip = MX.svg('clipPath', { id: svg.id + '-clip' }, defs);
+  MX.svg('rect', { x: padL, y: padT, width: pw, height: ph }, clip);
+
+  var gGrid = MX.svg('g', null, svg);
+  var gLine = MX.svg('g', { 'clip-path': 'url(#' + svg.id + '-clip)' }, svg);
+  var gFg = MX.svg('g', null, svg);
+
+  function svgNum(val, dp){
+    var r = MX.round(val, dp);
+    if (r === 0) return '0';
+    return (r < 0 ? '\u2212' : '') + String(Math.abs(r));
+  }
+
+  var eps = step * 1e-4;
+  var gx = Math.ceil((xmin - eps) / step) * step;
+  for (; gx <= xmax + eps; gx += step){
+    var vx = toPx(gx, 0).x;
+    var isAx = Math.abs(gx) < eps;
+    MX.svg('line', { x1: vx, y1: padT, x2: vx, y2: padT + ph, 'class': isAx ? 'axis' : 'gridline' }, gGrid);
+    if (!isAx && (!o.labelStep || Math.abs(Math.round(gx / o.labelStep) - gx / o.labelStep) < 1e-3)){
+      var ly = (ymin <= 0 && ymax >= 0) ? toPx(0, 0).y + 14 : padT + ph + 14;
+      ly = MX.clamp(ly, padT + 14, padT + ph + 14);
+      var tx = MX.svg('text', { x: vx, y: ly, 'text-anchor': 'middle', 'class': 'lbl-s', 'font-size': 11 }, gGrid);
+      tx.textContent = svgNum(gx, o.dp != null ? o.dp : 2);
+    }
+  }
+  var gy = Math.ceil((ymin - eps) / step) * step;
+  for (; gy <= ymax + eps; gy += step){
+    var vy = toPx(0, gy).y;
+    var isAy = Math.abs(gy) < eps;
+    MX.svg('line', { x1: padL, y1: vy, x2: padL + pw, y2: vy, 'class': isAy ? 'axis' : 'gridline' }, gGrid);
+    if (!isAy && (!o.labelStep || Math.abs(Math.round(gy / o.labelStep) - gy / o.labelStep) < 1e-3)){
+      var lx = (xmin <= 0 && xmax >= 0) ? toPx(0, 0).x - 8 : padL - 6;
+      lx = MX.clamp(lx, padL - 6, padL + pw - 10);
+      var ty = MX.svg('text', { x: lx, y: vy + 4, 'text-anchor': 'end', 'class': 'lbl-s', 'font-size': 11 }, gGrid);
+      ty.textContent = svgNum(gy, o.dp != null ? o.dp : 2);
+    }
+  }
+  if (xmin <= 0 && xmax >= 0 && ymin <= 0 && ymax >= 0){
+    var O = toPx(0, 0);
+    var to = MX.svg('text', { x: O.x - 8, y: O.y + 14, 'text-anchor': 'end', 'class': 'lbl', 'font-size': 12 }, gGrid);
+    to.textContent = 'O';
+    var txL = MX.svg('text', { x: padL + pw + 10, y: O.y + 4, 'class': 'lbl' }, gGrid);
+    txL.textContent = 'x';
+    var tyL = MX.svg('text', { x: O.x + 8, y: padT - 8, 'class': 'lbl' }, gGrid);
+    tyL.textContent = 'y';
+  }
+  MX.svg('rect', { x: padL, y: padT, width: pw, height: ph, fill: 'none', stroke: '#cbd5e1', 'stroke-width': 1 }, gGrid);
+  return { toPx: toPx, toMath: toMath, gGrid: gGrid, gLine: gLine, gFg: gFg, xmin: xmin, xmax: xmax, ymin: ymin, ymax: ymax };
+}
+
+function fmtTerm(coef, sym, first){
+  if (coef === 0) return '';
+  var abs = Math.abs(coef);
+  var numPart = abs === 1 ? '' : MX.num(abs, 2);
+  var body = numPart + '<i>' + sym + '</i>';
+  if (first) return (coef < 0 ? '&minus;' : '') + body;
+  return (coef < 0 ? ' &minus; ' : ' + ') + body;
+}
+
+function fmtGen(a, b, c){
+  var s = '';
+  if (a !== 0) s += fmtTerm(a, 'x', true);
+  if (b !== 0) s += fmtTerm(b, 'y', s === '');
+  if (c !== 0){
+    if (s === '') s += MX.num(c, 2);
+    else s += (c < 0 ? ' &minus; ' : ' + ') + MX.num(Math.abs(c), 2);
+  }
+  if (s === '') s = '0';
+  return s + ' = 0';
+}
+
+function fmtStd(a, b, rhs){
+  var s = '';
+  if (a !== 0) s += fmtTerm(a, 'x', true);
+  if (b !== 0) s += fmtTerm(b, 'y', s === '');
+  if (s === '') s = '0';
+  return s + ' = ' + MX.num(rhs, 2);
+}
+
+/* ---------- Exploration 9.1: ax + by + c = 0 & draggable test point ---------- */
+function ex91(){
+  var svg = document.getElementById('ex91');
+  var preBox = document.getElementById('ex91-pre');
+  var ctlBox = document.getElementById('ex91-ctl');
+  var outBox = document.getElementById('ex91-out');
+  var tabBox = document.getElementById('ex91-tab');
+
+  var plane = makePlane(svg, { w: 560, h: 380, xmin: -6, xmax: 6, ymin: -4, ymax: 4, step: 1 });
+  var lineEl = MX.svg('line', { stroke: '#2563eb', 'stroke-width': 3, 'stroke-linecap': 'round' }, plane.gLine);
+  var sampleLayer = MX.svg('g', null, plane.gFg);
+  var pHandle = MX.svg('circle', { r: 10, 'class': 'handle' }, plane.gFg);
+  var pLabel = MX.svg('text', { 'class': 'lbl' }, plane.gFg);
+
+  var st = { a: 2, b: 1, c: -4, px: 1, py: 2, snap: true };
+
+  var presets = [
+    { label: '2<i>x</i> + <i>y</i> &minus; 4 = 0', a: 2, b: 1, c: -4, px: 1, py: 2 },
+    { label: '<i>x</i> &minus; 2<i>y</i> + 2 = 0', a: 1, b: -2, c: 2, px: 2, py: 2 },
+    { label: '<i>y</i> = 3 (horizontal)', a: 0, b: 1, c: -3, px: 2, py: 3 },
+    { label: '<i>x</i> = &minus;2 (vertical)', a: 1, b: 0, c: 2, px: -2, py: 1 }
+  ];
+
+  var sA, sB, sC;
+  presets.forEach(function(pr){
+    var b = MX.el('button', { 'class': 'btn ghost sm', type: 'button' }, pr.label);
+    b.addEventListener('click', function(){
+      st.a = pr.a; st.b = pr.b; st.c = pr.c; st.px = pr.px; st.py = pr.py;
+      sA.value = st.a; sB.value = st.b; sC.value = st.c;
+      sA.refresh(); sB.refresh(); sC.refresh();
+      draw();
+    });
+    preBox.appendChild(b);
+  });
+
+  var snapBtn = MX.el('button', { 'class': 'btn ghost sm', type: 'button' }, 'Snap grid: ON (0.5)');
+  snapBtn.addEventListener('click', function(){
+    st.snap = !st.snap;
+    snapBtn.textContent = st.snap ? 'Snap grid: ON (0.5)' : 'Snap grid: OFF';
+  });
+  preBox.appendChild(snapBtn);
+
+  sA = MX.slider(ctlBox, { label: '<i>a</i> =', min: -4, max: 4, step: 1, value: st.a, silent: true, format: function(v){ return MX.num(v, 0); }, onInput: function(v){ st.a = v; draw(); } });
+  sB = MX.slider(ctlBox, { label: '<i>b</i> =', min: -4, max: 4, step: 1, value: st.b, silent: true, format: function(v){ return MX.num(v, 0); }, onInput: function(v){ st.b = v; draw(); } });
+  sC = MX.slider(ctlBox, { label: '<i>c</i> =', min: -8, max: 8, step: 1, value: st.c, silent: true, format: function(v){ return MX.num(v, 0); }, onInput: function(v){ st.c = v; draw(); } });
+  sA.refresh(); sB.refresh(); sC.refresh();
+
+  MX.draggable(svg, pHandle, {
+    constrain: function(px, py){
+      var m = plane.toMath(px, py);
+      var mx = MX.clamp(m.x, -6, 6), my = MX.clamp(m.y, -4, 4);
+      if (st.snap){ mx = Math.round(mx * 2) / 2; my = Math.round(my * 2) / 2; }
+      return plane.toPx(mx, my);
+    },
+    onMove: function(px, py){
+      var m = plane.toMath(px, py);
+      st.px = MX.round(m.x, 2);
+      st.py = MX.round(m.y, 2);
+      draw();
+    }
+  });
+
+  function draw(){
+    MX.clear(sampleLayer);
+    var valid = !(st.a === 0 && st.b === 0);
+    var seg = valid ? clipLine(st.a, st.b, st.c, -6, 6, -4, 4) : null;
+    if (seg){
+      var p1 = plane.toPx(seg[0].x, seg[0].y), p2 = plane.toPx(seg[1].x, seg[1].y);
+      MX.attr(lineEl, { x1: p1.x, y1: p1.y, x2: p2.x, y2: p2.y, display: '' });
+    } else {
+      MX.attr(lineEl, { display: 'none' });
+    }
+
+    var rows = [];
+    if (valid){
+      if (st.b !== 0){
+        [-2, 0, 2].forEach(function(xv){
+          var yv = (-st.c - st.a * xv) / st.b;
+          rows.push({ x: xv, y: yv });
+          if (yv >= -4 && yv <= 4){
+            var sp = plane.toPx(xv, yv);
+            MX.svg('circle', { cx: sp.x, cy: sp.y, r: 4.5, fill: '#fff', stroke: '#2563eb', 'stroke-width': 2 }, sampleLayer);
+          }
+        });
+      } else {
+        var xConst = -st.c / st.a;
+        [-2, 0, 2].forEach(function(yv){
+          rows.push({ x: xConst, y: yv });
+          if (xConst >= -6 && xConst <= 6){
+            var sp = plane.toPx(xConst, yv);
+            MX.svg('circle', { cx: sp.x, cy: sp.y, r: 4.5, fill: '#fff', stroke: '#2563eb', 'stroke-width': 2 }, sampleLayer);
+          }
+        });
+      }
+    }
+
+    var pp = plane.toPx(st.px, st.py);
+    var lhs = st.a * st.px + st.b * st.py + st.c;
+    var onLine = valid && Math.abs(lhs) < 0.05;
+    MX.attr(pHandle, { cx: pp.x, cy: pp.y, fill: onLine ? '#16a34a' : '#dc2626' });
+    MX.attr(pLabel, { x: pp.x + 12, y: pp.y - 10 });
+    pLabel.textContent = 'P(' + (st.px < 0 ? '\u2212' + Math.abs(MX.round(st.px, 1)) : MX.round(st.px, 1)) + ', ' + (st.py < 0 ? '\u2212' + Math.abs(MX.round(st.py, 1)) : MX.round(st.py, 1)) + ')';
+
+    var eqHtml = '<div class="math"><b>' + fmtGen(st.a, st.b, st.c) + '</b></div>';
+    if (!valid){
+      outBox.innerHTML = eqHtml + '<p class="bad-text">Both <i>a</i> = 0 and <i>b</i> = 0! Not a linear equation.</p>';
+      tabBox.innerHTML = 'No line to sample.';
+      return;
+    }
+    var subHtml = 'Test <i>P</i>(' + MX.num(st.px, 1) + ', ' + MX.num(st.py, 1) + '):<br>' +
+      '<span class="math">LHS = (' + MX.num(st.a, 0) + ')(' + MX.num(st.px, 1) + ') + (' + MX.num(st.b, 0) + ')(' + MX.num(st.py, 1) + ') + (' + MX.num(st.c, 0) + ') = <b>' + MX.num(lhs, 2) + '</b></span><br>' +
+      (onLine ? '<span class="badge-ok">LHS = 0 &rarr; On the line (Solution!)</span>' : '<span class="badge-bad">LHS &ne; 0 &rarr; Not on the line</span>');
+    outBox.innerHTML = eqHtml + '<hr style="border:0;border-top:1px solid var(--line);margin:6px 0">' + subHtml;
+
+    var t = '<b>Sample solutions (hollow dots):</b><table style="margin-top:4px;width:100%"><tr><th><i>x</i></th><th><i>y</i></th><th>Check</th></tr>';
+    rows.forEach(function(r){
+      t += '<tr><td>' + MX.num(r.x, 2) + '</td><td>' + MX.num(r.y, 2) + '</td><td>0</td></tr>';
+    });
+    t += '</table>';
+    tabBox.innerHTML = t;
+  }
+  draw();
+}
+
+/* ---------- Exploration 9.2B: Two-line intersection explorer ---------- */
+function ex92b(){
+  var svg = document.getElementById('ex92b');
+  var preBox = document.getElementById('ex92b-pre');
+  var ctlBox = document.getElementById('ex92b-ctl');
+  var outBox = document.getElementById('ex92b-out');
+
+  var plane = makePlane(svg, { w: 560, h: 380, xmin: -6, xmax: 6, ymin: -4, ymax: 4, step: 1 });
+  var l1El = MX.svg('line', { stroke: '#2563eb', 'stroke-width': 3 }, plane.gLine);
+  var l2El = MX.svg('line', { stroke: '#dc2626', 'stroke-width': 3 }, plane.gLine);
+  var exactDot = MX.svg('circle', { r: 6, fill: '#16a34a', stroke: '#fff', 'stroke-width': 2 }, plane.gFg);
+  var qHandle = MX.svg('circle', { r: 10, 'class': 'handle' }, plane.gFg);
+  var qLabel = MX.svg('text', { 'class': 'lbl' }, plane.gFg);
+
+  var st = { a1: 1, b1: 1, c1: 3, a2: 1, b2: -1, c2: 1, qx: 0, qy: 0, showExact: false };
+  var presets = [
+    { label: '<i>x</i> + <i>y</i> = 3, &nbsp; <i>x</i> &minus; <i>y</i> = 1', a1: 1, b1: 1, c1: 3, a2: 1, b2: -1, c2: 1 },
+    { label: '2<i>x</i> + <i>y</i> = 4, &nbsp; <i>x</i> &minus; 2<i>y</i> = &minus;3', a1: 2, b1: 1, c1: 4, a2: 1, b2: -2, c2: -3 },
+    { label: '<i>x</i> + 2<i>y</i> = 4, &nbsp; 2<i>x</i> &minus; <i>y</i> = 3', a1: 1, b1: 2, c1: 4, a2: 2, b2: -1, c2: 3 }
+  ];
+
+  var sC1, sC2;
+  presets.forEach(function(pr){
+    var b = MX.el('button', { 'class': 'btn ghost sm', type: 'button' }, pr.label);
+    b.addEventListener('click', function(){
+      st.a1 = pr.a1; st.b1 = pr.b1; st.c1 = pr.c1;
+      st.a2 = pr.a2; st.b2 = pr.b2; st.c2 = pr.c2;
+      sC1.value = st.c1; sC2.value = st.c2;
+      sC1.refresh(); sC2.refresh();
+      draw();
+    });
+    preBox.appendChild(b);
+  });
+
+  var togBtn = MX.el('button', { 'class': 'btn ghost sm', type: 'button' }, 'Show exact intersection');
+  togBtn.addEventListener('click', function(){
+    st.showExact = !st.showExact;
+    togBtn.textContent = st.showExact ? 'Hide exact intersection' : 'Show exact intersection';
+    draw();
+  });
+  preBox.appendChild(togBtn);
+
+  sC1 = MX.slider(ctlBox, { label: 'Shift <i>L</i><sub>1</sub> RHS =', min: -6, max: 6, step: 1, value: st.c1, silent: true, format: function(v){ return MX.num(v, 0); }, onInput: function(v){ st.c1 = v; draw(); } });
+  sC2 = MX.slider(ctlBox, { label: 'Shift <i>L</i><sub>2</sub> RHS =', min: -6, max: 6, step: 1, value: st.c2, silent: true, format: function(v){ return MX.num(v, 0); }, onInput: function(v){ st.c2 = v; draw(); } });
+  sC1.refresh(); sC2.refresh();
+
+  MX.draggable(svg, qHandle, {
+    constrain: function(px, py){
+      var m = plane.toMath(px, py);
+      var mx = Math.round(MX.clamp(m.x, -6, 6) * 2) / 2;
+      var my = Math.round(MX.clamp(m.y, -4, 4) * 2) / 2;
+      return plane.toPx(mx, my);
+    },
+    onMove: function(px, py){
+      var m = plane.toMath(px, py);
+      st.qx = MX.round(m.x, 1); st.qy = MX.round(m.y, 1);
+      draw();
+    }
+  });
+
+  function draw(){
+    var s1 = clipLine(st.a1, st.b1, -st.c1, -6, 6, -4, 4);
+    var s2 = clipLine(st.a2, st.b2, -st.c2, -6, 6, -4, 4);
+    if (s1){
+      var p1a = plane.toPx(s1[0].x, s1[0].y), p1b = plane.toPx(s1[1].x, s1[1].y);
+      MX.attr(l1El, { x1: p1a.x, y1: p1a.y, x2: p1b.x, y2: p1b.y });
+    }
+    if (s2){
+      var p2a = plane.toPx(s2[0].x, s2[0].y), p2b = plane.toPx(s2[1].x, s2[1].y);
+      MX.attr(l2El, { x1: p2a.x, y1: p2a.y, x2: p2b.x, y2: p2b.y });
+    }
+
+    var det = st.a1 * st.b2 - st.a2 * st.b1;
+    var ix = (st.c1 * st.b2 - st.c2 * st.b1) / det;
+    var iy = (st.a1 * st.c2 - st.a2 * st.c1) / det;
+
+    if (st.showExact && ix >= -6 && ix <= 6 && iy >= -4 && iy <= 4){
+      var ip = plane.toPx(ix, iy);
+      MX.attr(exactDot, { cx: ip.x, cy: ip.y, display: '' });
+    } else {
+      MX.attr(exactDot, { display: 'none' });
+    }
+
+    var qp = plane.toPx(st.qx, st.qy);
+    var lhs1 = st.a1 * st.qx + st.b1 * st.qy;
+    var lhs2 = st.a2 * st.qx + st.b2 * st.qy;
+    var ok1 = Math.abs(lhs1 - st.c1) < 0.05;
+    var ok2 = Math.abs(lhs2 - st.c2) < 0.05;
+    var both = ok1 && ok2;
+    MX.attr(qHandle, { cx: qp.x, cy: qp.y, fill: both ? '#16a34a' : '#2563eb' });
+    MX.attr(qLabel, { x: qp.x + 12, y: qp.y - 10 });
+    qLabel.textContent = 'Q(' + (st.qx < 0 ? '\u2212' + Math.abs(st.qx) : st.qx) + ', ' + (st.qy < 0 ? '\u2212' + Math.abs(st.qy) : st.qy) + ')';
+
+    outBox.innerHTML =
+      '<div><span class="hl1"><i>L</i><sub>1</sub>: ' + fmtStd(st.a1, st.b1, st.c1) + '</span></div>' +
+      '<div><span class="hl2"><i>L</i><sub>2</sub>: ' + fmtStd(st.a2, st.b2, st.c2) + '</span></div>' +
+      '<hr style="border:0;border-top:1px solid var(--line);margin:6px 0">' +
+      '<div>Probe <b><i>Q</i>(' + MX.num(st.qx, 1) + ', ' + MX.num(st.qy, 1) + ')</b>:</div>' +
+      '<div><i>L</i><sub>1</sub> LHS = <b>' + MX.num(lhs1, 1) + '</b> ' + (ok1 ? '<span class="badge-ok">= ' + MX.num(st.c1, 0) + '</span>' : '<span class="badge-bad">&ne; ' + MX.num(st.c1, 0) + '</span>') + '</div>' +
+      '<div><i>L</i><sub>2</sub> LHS = <b>' + MX.num(lhs2, 1) + '</b> ' + (ok2 ? '<span class="badge-ok">= ' + MX.num(st.c2, 0) + '</span>' : '<span class="badge-bad">&ne; ' + MX.num(st.c2, 0) + '</span>') + '</div>' +
+      '<div style="margin-top:6px">' + (both ? '<span class="badge-ok">Simultaneous Solution Found!</span>' : 'Drag <i>Q</i> until both equations match.') + '</div>' +
+      (st.showExact ? '<div style="margin-top:6px">Exact intersection: <b>(' + MX.num(ix, 2) + ', ' + MX.num(iy, 2) + ')</b></div>' : '');
+  }
+  draw();
+}
+
+/* ---------- Exploration 9.2C: Zoom-in approximate nature explorer ---------- */
+function ex92c(){
+  var svg = document.getElementById('ex92c');
+  var preBox = document.getElementById('ex92c-pre');
+  var outBox = document.getElementById('ex92c-out');
+
+  var systems = [
+    { label: '2<i>x</i> + 3<i>y</i> = 6 &amp; 3<i>x</i> &minus; 2<i>y</i> = 5', a1: 2, b1: 3, c1: 6, a2: 3, b2: -2, c2: 5, ix: 27 / 13, iy: 8 / 13, fx: MX.frac(27, 13), fy: MX.frac(8, 13) },
+    { label: '<i>x</i> + 2<i>y</i> = 5 &amp; 3<i>x</i> &minus; <i>y</i> = 4', a1: 1, b1: 2, c1: 5, a2: 3, b2: -1, c2: 4, ix: 13 / 7, iy: 9 / 7, fx: MX.frac(13, 7), fy: MX.frac(9, 7) }
+  ];
+  var st = { sysIdx: 0, zoom: 1, ex: 2.1, ey: 0.6 };
+
+  var zoomBtns = [];
+  [1, 4, 16].forEach(function(z){
+    var b = MX.el('button', { 'class': 'btn ghost sm' + (z === 1 ? ' active' : ''), type: 'button' }, 'Zoom ' + z + '&times;');
+    b.addEventListener('click', function(){
+      st.zoom = z;
+      zoomBtns.forEach(function(x){ x.classList.remove('active'); });
+      b.classList.add('active');
+      render();
+    });
+    zoomBtns.push(b);
+    preBox.appendChild(b);
+  });
+
+  var sysBtns = [];
+  systems.forEach(function(sy, idx){
+    var b = MX.el('button', { 'class': 'btn ghost sm' + (idx === 0 ? ' active' : ''), type: 'button' }, sy.label);
+    b.addEventListener('click', function(){
+      st.sysIdx = idx;
+      st.ex = MX.round(sy.ix, 1);
+      st.ey = MX.round(sy.iy, 1);
+      sysBtns.forEach(function(x){ x.classList.remove('active'); });
+      b.classList.add('active');
+      render();
+    });
+    sysBtns.push(b);
+    preBox.appendChild(b);
+  });
+
+  function render(){
+    var sy = systems[st.sysIdx];
+    var halfW = 4.2 / st.zoom, halfH = 2.6 / st.zoom;
+    var step = st.zoom === 1 ? 1 : (st.zoom === 4 ? 0.2 : 0.05);
+    var labelStep = st.zoom === 1 ? 1 : (st.zoom === 4 ? 0.4 : 0.1);
+    var dp = st.zoom === 1 ? 0 : 2;
+    var cx = st.zoom === 1 ? 1.5 : sy.ix;
+    var cy = st.zoom === 1 ? 1.0 : sy.iy;
+    var xmin = cx - halfW, xmax = cx + halfW, ymin = cy - halfH, ymax = cy + halfH;
+
+    var plane = makePlane(svg, { w: 560, h: 360, xmin: xmin, xmax: xmax, ymin: ymin, ymax: ymax, step: step, labelStep: labelStep, dp: dp, padL: 52, padR: 26, padT: 24, padB: 32 });
+    var s1 = clipLine(sy.a1, sy.b1, -sy.c1, xmin, xmax, ymin, ymax);
+    var s2 = clipLine(sy.a2, sy.b2, -sy.c2, xmin, xmax, ymin, ymax);
+    if (s1){
+      var p1a = plane.toPx(s1[0].x, s1[0].y), p1b = plane.toPx(s1[1].x, s1[1].y);
+      MX.svg('line', { x1: p1a.x, y1: p1a.y, x2: p1b.x, y2: p1b.y, stroke: '#2563eb', 'stroke-width': 2.5 }, plane.gLine);
+    }
+    if (s2){
+      var p2a = plane.toPx(s2[0].x, s2[0].y), p2b = plane.toPx(s2[1].x, s2[1].y);
+      MX.svg('line', { x1: p2a.x, y1: p2a.y, x2: p2b.x, y2: p2b.y, stroke: '#dc2626', 'stroke-width': 2.5 }, plane.gLine);
+    }
+
+    var ip = plane.toPx(sy.ix, sy.iy);
+    MX.svg('circle', { cx: ip.x, cy: ip.y, r: 4.5, fill: '#16a34a' }, plane.gFg);
+
+    st.ex = MX.clamp(st.ex, xmin, xmax);
+    st.ey = MX.clamp(st.ey, ymin, ymax);
+    var ep = plane.toPx(st.ex, st.ey);
+    var cross = MX.svg('g', null, plane.gFg);
+    var hLine = MX.svg('line', { x1: ep.x - 14, y1: ep.y, x2: ep.x + 14, y2: ep.y, stroke: '#7c3aed', 'stroke-width': 1.5 }, cross);
+    var vLine = MX.svg('line', { x1: ep.x, y1: ep.y - 14, x2: ep.x, y2: ep.y + 14, stroke: '#7c3aed', 'stroke-width': 1.5 }, cross);
+    var eHandle = MX.svg('circle', { cx: ep.x, cy: ep.y, r: 8, fill: 'rgba(124,58,237,0.2)', stroke: '#7c3aed', 'stroke-width': 2, 'class': 'handle' }, cross);
+
+    MX.draggable(svg, eHandle, {
+      constrain: function(px, py){
+        var m = plane.toMath(px, py);
+        return plane.toPx(MX.clamp(m.x, xmin, xmax), MX.clamp(m.y, ymin, ymax));
+      },
+      onMove: function(px, py){
+        var m = plane.toMath(px, py);
+        st.ex = m.x; st.ey = m.y;
+        var np = plane.toPx(st.ex, st.ey);
+        MX.attr(eHandle, { cx: np.x, cy: np.y });
+        MX.attr(hLine, { x1: np.x - 14, y1: np.y, x2: np.x + 14, y2: np.y });
+        MX.attr(vLine, { x1: np.x, y1: np.y - 14, x2: np.x, y2: np.y + 14 });
+        updateOut();
+      }
+    });
+
+    function updateOut(){
+      var dx = Math.abs(st.ex - sy.ix), dy = Math.abs(st.ey - sy.iy);
+      outBox.innerHTML =
+        '<div><b>System:</b> <span class="math">' + sy.label + '</span></div>' +
+        '<div><b>Zoom level:</b> ' + st.zoom + '&times; (grid step = ' + step + ')</div>' +
+        '<hr style="border:0;border-top:1px solid var(--line);margin:6px 0">' +
+        '<div>Your estimate <i>E</i>: <b>(' + MX.fixed(st.ex, 3) + ', ' + MX.fixed(st.ey, 3) + ')</b></div>' +
+        '<div>Exact solution: <span class="math">(' + sy.fx + ', ' + sy.fy + ')</span> &approx; (' + MX.fixed(sy.ix, 4) + ', ' + MX.fixed(sy.iy, 4) + ')</div>' +
+        '<div>Estimation error: &Delta;<i>x</i> = ' + MX.fixed(dx, 4) + ', &Delta;<i>y</i> = ' + MX.fixed(dy, 4) + '</div>';
+    }
+    updateOut();
+  }
+  render();
+}
+
+/* ---------- Exploration 9.3A: Substitution Stepper ---------- */
+function ex93a(){
+  var preBox = document.getElementById('ex93a-pre');
+  var ctlBox = document.getElementById('ex93a-ctl');
+  var stepsBox = document.getElementById('ex93a-steps');
+
+  var cases = [
+    {
+      label: '<i>y</i> = 2<i>x</i> &minus; 1, &nbsp; 3<i>x</i> + <i>y</i> = 9',
+      steps: [
+        { title: 'Step 1: Identify subject', html: 'From (1), <span class="math hl1"><i>y</i> = 2<i>x</i> &minus; 1</span> is already the subject.' },
+        { title: 'Step 2: Substitute into (2)', html: 'Replace <span class="hl1"><i>y</i></span> in <span class="math">3<i>x</i> + <i>y</i> = 9</span>:<br><span class="math">3<i>x</i> + (<span class="hl1">2<i>x</i> &minus; 1</span>) = 9</span>' },
+        { title: 'Step 3: Solve for <i>x</i>', html: '<span class="math">5<i>x</i> &minus; 1 = 9 &rArr; 5<i>x</i> = 10 &rArr; <b><i>x</i> = 2</b></span>' },
+        { title: 'Step 4: Back-substitute', html: '<span class="math"><i>y</i> = 2(2) &minus; 1 = <b>3</b></span>' },
+        { title: 'Step 5: Check both equations', html: '(1) <span class="math">2(2) &minus; 1 = 3</span> (&check;), &nbsp; (2) <span class="math">3(2) + 3 = 9</span> (&check;). Solution: <b><i>x</i> = 2, <i>y</i> = 3</b>.' }
+      ]
+    },
+    {
+      label: '<i>x</i> = 2<i>y</i> &minus; 1, &nbsp; 3<i>x</i> &minus; 4<i>y</i> = 5',
+      steps: [
+        { title: 'Step 1: Identify subject', html: 'From (1), <span class="math hl1"><i>x</i> = 2<i>y</i> &minus; 1</span> is the subject.' },
+        { title: 'Step 2: Substitute into (2)', html: 'Replace <span class="hl1"><i>x</i></span> in <span class="math">3<i>x</i> &minus; 4<i>y</i> = 5</span>:<br><span class="math">3(<span class="hl1">2<i>y</i> &minus; 1</span>) &minus; 4<i>y</i> = 5</span>' },
+        { title: 'Step 3: Solve for <i>y</i>', html: '<span class="math">6<i>y</i> &minus; 3 &minus; 4<i>y</i> = 5 &rArr; 2<i>y</i> = 8 &rArr; <b><i>y</i> = 4</b></span>' },
+        { title: 'Step 4: Back-substitute', html: '<span class="math"><i>x</i> = 2(4) &minus; 1 = <b>7</b></span>' },
+        { title: 'Step 5: Check both equations', html: '(1) <span class="math">2(4) &minus; 1 = 7</span> (&check;), &nbsp; (2) <span class="math">3(7) &minus; 4(4) = 5</span> (&check;). Solution: <b><i>x</i> = 7, <i>y</i> = 4</b>.' }
+      ]
+    },
+    {
+      label: '2<i>x</i> + <i>y</i> = 5, &nbsp; 3<i>x</i> &minus; 2<i>y</i> = 11',
+      steps: [
+        { title: 'Step 1: Rearrange (1) for <i>y</i>', html: 'From <span class="math">2<i>x</i> + <i>y</i> = 5</span>, make <span class="math"><i>y</i></span> the subject: <span class="math hl1"><i>y</i> = 5 &minus; 2<i>x</i></span>.' },
+        { title: 'Step 2: Substitute into (2)', html: '<span class="math">3<i>x</i> &minus; 2(<span class="hl1">5 &minus; 2<i>x</i></span>) = 11</span> (note brackets with &minus;2!)' },
+        { title: 'Step 3: Solve for <i>x</i>', html: '<span class="math">3<i>x</i> &minus; 10 + 4<i>x</i> = 11 &rArr; 7<i>x</i> = 21 &rArr; <b><i>x</i> = 3</b></span>' },
+        { title: 'Step 4: Back-substitute', html: '<span class="math"><i>y</i> = 5 &minus; 2(3) = <b>&minus;1</b></span>' },
+        { title: 'Step 5: Check both equations', html: '(1) <span class="math">2(3) + (&minus;1) = 5</span> (&check;), &nbsp; (2) <span class="math">3(3) &minus; 2(&minus;1) = 11</span> (&check;). Solution: <b><i>x</i> = 3, <i>y</i> = &minus;1</b>.' }
+      ]
+    }
+  ];
+
+  var idx = 0, step = 1;
+  var caseBtns = [];
+  cases.forEach(function(c, i){
+    var b = MX.el('button', { 'class': 'btn ghost sm' + (i === 0 ? ' active' : ''), type: 'button' }, c.label);
+    b.addEventListener('click', function(){
+      idx = i; step = 1;
+      caseBtns.forEach(function(x){ x.classList.remove('active'); });
+      b.classList.add('active');
+      render();
+    });
+    caseBtns.push(b);
+    preBox.appendChild(b);
+  });
+
+  var bPrev = MX.el('button', { 'class': 'btn ghost sm', type: 'button' }, '&larr; Prev');
+  var bNext = MX.el('button', { 'class': 'btn sm', type: 'button' }, 'Next step &rarr;');
+  var bAll = MX.el('button', { 'class': 'btn ghost sm', type: 'button' }, 'Show all');
+  var bReset = MX.el('button', { 'class': 'btn ghost sm', type: 'button' }, 'Reset');
+  bPrev.addEventListener('click', function(){ step = Math.max(1, step - 1); render(); });
+  bNext.addEventListener('click', function(){ step = Math.min(5, step + 1); render(); });
+  bAll.addEventListener('click', function(){ step = 5; render(); });
+  bReset.addEventListener('click', function(){ step = 1; render(); });
+  [bPrev, bNext, bAll, bReset].forEach(function(b){ ctlBox.appendChild(b); });
+
+  function render(){
+    MX.clear(stepsBox);
+    cases[idx].steps.forEach(function(s, i){
+      var n = i + 1;
+      var cls = 'step-card' + (n === step ? ' active' : (n > step ? ' dim' : ''));
+      stepsBox.appendChild(MX.el('div', { 'class': cls }, '<div class="step-head">' + s.title + '</div><div>' + (n <= step ? s.html : '<i>Click Next step to reveal&hellip;</i>') + '</div>'));
+    });
+    bPrev.disabled = step <= 1;
+    bNext.disabled = step >= 5;
+  }
+  render();
+}
+
+/* ---------- Exploration 9.3B: Interactive Elimination Lab ---------- */
+function ex93b(){
+  var preBox = document.getElementById('ex93b-pre');
+  var bodyBox = document.getElementById('ex93b-body');
+
+  var cases = [
+    {
+      label: '3<i>x</i> + 2<i>y</i> = 11, &nbsp; 5<i>x</i> &minus; 2<i>y</i> = 13',
+      a1: 3, b1: 2, c1: 11, a2: 5, b2: -2, c2: 13,
+      defK1: 1, defK2: 1, solX: 3, solY: 1,
+      hint: 'Notice +2<i>y</i> and &minus;2<i>y</i> already have opposite signs! Keep multipliers at &times;1 and click <b>Add (+)</b>.'
+    },
+    {
+      label: '4<i>x</i> + 3<i>y</i> = 17, &nbsp; 4<i>x</i> &minus; <i>y</i> = 5',
+      a1: 4, b1: 3, c1: 17, a2: 4, b2: -1, c2: 5,
+      defK1: 1, defK2: 1, solX: 2, solY: 3,
+      hint: 'Both equations have +4<i>x</i> (same sign). Keep multipliers at &times;1 and click <b>Subtract (&minus;)</b>.'
+    },
+    {
+      label: '2<i>x</i> + 3<i>y</i> = 13, &nbsp; 3<i>x</i> &minus; 2<i>y</i> = 0',
+      a1: 2, b1: 3, c1: 13, a2: 3, b2: -2, c2: 0,
+      defK1: 2, defK2: 3, solX: 2, solY: 3,
+      hint: 'Try multiplying Eq(1) by 2 and Eq(2) by 3 to match +6<i>y</i> and &minus;6<i>y</i>, then click <b>Add (+)</b>.'
+    }
+  ];
+
+  var idx = 0, k1 = 1, k2 = 1, op = null;
+  var caseBtns = [];
+  cases.forEach(function(c, i){
+    var b = MX.el('button', { 'class': 'btn ghost sm' + (i === 0 ? ' active' : ''), type: 'button' }, c.label);
+    b.addEventListener('click', function(){
+      idx = i; k1 = 1; k2 = 1; op = null;
+      caseBtns.forEach(function(x){ x.classList.remove('active'); });
+      b.classList.add('active');
+      render();
+    });
+    caseBtns.push(b);
+    preBox.appendChild(b);
+  });
+
+  function render(){
+    var cs = cases[idx];
+    var A1 = cs.a1 * k1, B1 = cs.b1 * k1, C1 = cs.c1 * k1;
+    var A2 = cs.a2 * k2, B2 = cs.b2 * k2, C2 = cs.c2 * k2;
+
+    var html = '<div style="margin-bottom:6px">' + cs.hint + '</div>' +
+      '<div class="grid-2">' +
+      '<div><b>Eq (1) &times; ' + k1 + ':</b> <span class="math">' + fmtStd(A1, B1, C1) + '</span><div class="btn-row" id="ex93b-k1"></div></div>' +
+      '<div><b>Eq (2) &times; ' + k2 + ':</b> <span class="math">' + fmtStd(A2, B2, C2) + '</span><div class="btn-row" id="ex93b-k2"></div></div>' +
+      '</div>' +
+      '<div class="btn-row" id="ex93b-ops"></div>' +
+      '<div id="ex93b-res" style="margin-top:8px"></div>';
+    bodyBox.innerHTML = html;
+
+    var k1Row = document.getElementById('ex93b-k1');
+    var k2Row = document.getElementById('ex93b-k2');
+    [1, 2, 3].forEach(function(m){
+      var b1 = MX.el('button', { 'class': 'btn ghost sm' + (k1 === m ? ' active' : ''), type: 'button' }, '&times;' + m);
+      b1.addEventListener('click', function(){ k1 = m; op = null; render(); });
+      k1Row.appendChild(b1);
+      var b2 = MX.el('button', { 'class': 'btn ghost sm' + (k2 === m ? ' active' : ''), type: 'button' }, '&times;' + m);
+      b2.addEventListener('click', function(){ k2 = m; op = null; render(); });
+      k2Row.appendChild(b2);
+    });
+
+    var opsRow = document.getElementById('ex93b-ops');
+    var bAdd = MX.el('button', { 'class': 'btn sm' + (op === 'add' ? ' active' : ''), type: 'button' }, 'Add (+)');
+    var bSub = MX.el('button', { 'class': 'btn sm' + (op === 'sub' ? ' active' : ''), type: 'button' }, 'Subtract (&minus;)');
+    bAdd.addEventListener('click', function(){ op = 'add'; render(); });
+    bSub.addEventListener('click', function(){ op = 'sub'; render(); });
+    opsRow.appendChild(bAdd);
+    opsRow.appendChild(bSub);
+
+    var resBox = document.getElementById('ex93b-res');
+    if (!op){
+      resBox.innerHTML = 'Choose multipliers (if needed) and click <b>Add (+)</b> or <b>Subtract (&minus;)</b>.';
+      return;
+    }
+    var sgn = op === 'add' ? 1 : -1;
+    var Ar = A1 + sgn * A2, Br = B1 + sgn * B2, Cr = C1 + sgn * C2;
+    var elim = (Ar === 0 && Br !== 0) || (Br === 0 && Ar !== 0);
+    var resEq = fmtStd(Ar, Br, Cr);
+    if (elim){
+      var msg = Ar === 0 ? '<i>x</i> is eliminated!' : '<i>y</i> is eliminated!';
+      var solveStr = Ar === 0
+        ? ('<i>y</i> = ' + MX.num(Cr / Br, 2) + ', then back-substituting gives <i>x</i> = ' + MX.num(cs.solX, 2))
+        : ('<i>x</i> = ' + MX.num(Cr / Ar, 2) + ', then back-substituting gives <i>y</i> = ' + MX.num(cs.solY, 2));
+      resBox.innerHTML = '<span class="badge-ok">' + msg + '</span> &nbsp; <span class="math">' + resEq + '</span><br>' +
+        '<span class="math">' + solveStr + ' &rArr; <b>(' + cs.solX + ', ' + cs.solY + ')</b></span>';
+    } else {
+      resBox.innerHTML = '<span class="badge-warn">Neither unknown cancelled!</span> &nbsp; Result: <span class="math">' + resEq + '</span>. Try matching a coefficient or switching Add/Subtract.';
+    }
+  }
+  render();
+}
+
+/* ---------- Exploration 9.3C: Three cases of solutions ---------- */
+function ex93c(){
+  var svg = document.getElementById('ex93c');
+  var preBox = document.getElementById('ex93c-pre');
+  var ctlBox = document.getElementById('ex93c-ctl');
+  var outBox = document.getElementById('ex93c-out');
+
+  var plane = makePlane(svg, { w: 560, h: 360, xmin: -5, xmax: 5, ymin: -4, ymax: 4, step: 1 });
+  var l1El = MX.svg('line', { stroke: '#2563eb', 'stroke-width': 3.5 }, plane.gLine);
+  var l2El = MX.svg('line', { stroke: '#dc2626', 'stroke-width': 2.5, 'stroke-dasharray': '7 4' }, plane.gLine);
+  var intDot = MX.svg('circle', { r: 6, fill: '#16a34a', stroke: '#fff', 'stroke-width': 2 }, plane.gFg);
+
+  var a1 = 2, b1 = -1, c1 = 2;
+  var st = { a2: 4, b2: -2, c2: 4 };
+  var sA, sB, sC;
+
+  var presets = [
+    { label: 'Intersecting (1 solution)', a2: 1, b2: 1, c2: 4 },
+    { label: 'Parallel (No solution)', a2: 4, b2: -2, c2: -4 },
+    { label: 'Coincident (Infinitely many)', a2: 4, b2: -2, c2: 4 }
+  ];
+  presets.forEach(function(pr){
+    var b = MX.el('button', { 'class': 'btn ghost sm', type: 'button' }, pr.label);
+    b.addEventListener('click', function(){
+      st.a2 = pr.a2; st.b2 = pr.b2; st.c2 = pr.c2;
+      sA.value = st.a2; sB.value = st.b2; sC.value = st.c2;
+      sA.refresh(); sB.refresh(); sC.refresh();
+      draw();
+    });
+    preBox.appendChild(b);
+  });
+
+  sA = MX.slider(ctlBox, { label: '<i>a</i><sub>2</sub> =', min: -4, max: 4, step: 1, value: st.a2, silent: true, format: function(v){ return MX.num(v, 0); }, onInput: function(v){ st.a2 = v; draw(); } });
+  sB = MX.slider(ctlBox, { label: '<i>b</i><sub>2</sub> =', min: -4, max: 4, step: 1, value: st.b2, silent: true, format: function(v){ return MX.num(v, 0); }, onInput: function(v){ st.b2 = v; draw(); } });
+  sC = MX.slider(ctlBox, { label: '<i>c</i><sub>2</sub> =', min: -8, max: 8, step: 1, value: st.c2, silent: true, format: function(v){ return MX.num(v, 0); }, onInput: function(v){ st.c2 = v; draw(); } });
+  sA.refresh(); sB.refresh(); sC.refresh();
+
+  function draw(){
+    var s1 = clipLine(a1, b1, -c1, -5, 5, -4, 4);
+    if (s1){
+      var p1a = plane.toPx(s1[0].x, s1[0].y), p1b = plane.toPx(s1[1].x, s1[1].y);
+      MX.attr(l1El, { x1: p1a.x, y1: p1a.y, x2: p1b.x, y2: p1b.y });
+    }
+    var valid2 = !(st.a2 === 0 && st.b2 === 0);
+    var s2 = valid2 ? clipLine(st.a2, st.b2, -st.c2, -5, 5, -4, 4) : null;
+    if (s2){
+      var p2a = plane.toPx(s2[0].x, s2[0].y), p2b = plane.toPx(s2[1].x, s2[1].y);
+      MX.attr(l2El, { x1: p2a.x, y1: p2a.y, x2: p2b.x, y2: p2b.y, display: '' });
+    } else {
+      MX.attr(l2El, { display: 'none' });
+    }
+
+    var det = a1 * st.b2 - st.a2 * b1;
+    var dc = a1 * st.c2 - st.a2 * c1;
+    var db = b1 * st.c2 - st.b2 * c1;
+
+    if (!valid2){
+      MX.attr(intDot, { display: 'none' });
+      outBox.innerHTML = '<div><span class="hl1"><i>L</i><sub>1</sub>: 2<i>x</i> &minus; <i>y</i> = 2</span></div>' +
+        '<p class="bad-text"><i>a</i><sub>2</sub> and <i>b</i><sub>2</sub> cannot both be 0.</p>';
+      return;
+    }
+
+    var badge, desc, ratios;
+    if (det !== 0){
+      var ix = (c1 * st.b2 - st.c2 * b1) / det;
+      var iy = (a1 * st.c2 - st.a2 * c1) / det;
+      if (ix >= -5 && ix <= 5 && iy >= -4 && iy <= 4){
+        var ip = plane.toPx(ix, iy);
+        MX.attr(intDot, { cx: ip.x, cy: ip.y, display: '' });
+      } else {
+        MX.attr(intDot, { display: 'none' });
+      }
+      badge = '<span class="badge-ok">1 Unique Solution (Intersecting)</span>';
+      desc = 'Intersection at <b>(' + MX.num(ix, 2) + ', ' + MX.num(iy, 2) + ')</b>.';
+    } else if (dc === 0 && db === 0){
+      MX.attr(intDot, { display: 'none' });
+      badge = '<span class="badge-warn">Infinitely Many Solutions (Coincident)</span>';
+      desc = 'Every point on <i>L</i><sub>1</sub> is also on <i>L</i><sub>2</sub>.';
+    } else {
+      MX.attr(intDot, { display: 'none' });
+      badge = '<span class="badge-bad">No Solution (Parallel Lines)</span>';
+      desc = 'Same slope, different intercepts &mdash; they never meet.';
+    }
+
+    if (st.a2 !== 0 && st.b2 !== 0 && st.c2 !== 0){
+      ratios = '<span class="math">' + MX.frac(a1, st.a2) + ' vs ' + MX.frac(b1, st.b2) + ' vs ' + MX.frac(c1, st.c2) + '</span>';
+    } else {
+      ratios = '<span class="math"><i>a</i><sub>1</sub><i>b</i><sub>2</sub> &minus; <i>a</i><sub>2</sub><i>b</i><sub>1</sub> = ' + MX.num(det, 0) + '</span>';
+    }
+
+    outBox.innerHTML =
+      '<div><span class="hl1"><i>L</i><sub>1</sub>: 2<i>x</i> &minus; <i>y</i> = 2</span></div>' +
+      '<div><span class="hl2"><i>L</i><sub>2</sub>: ' + fmtStd(st.a2, st.b2, st.c2) + '</span></div>' +
+      '<hr style="border:0;border-top:1px solid var(--line);margin:6px 0">' +
+      '<div><b>Ratios:</b> ' + ratios + '</div>' +
+      '<div style="margin-top:6px">' + badge + '</div>' +
+      '<div style="margin-top:4px">' + desc + '</div>';
+  }
+  draw();
+}
+
+/* ---------- Exploration 9.4: Word-Problem Dual Condition Balance ---------- */
+function ex94(){
+  var svg = document.getElementById('ex94');
+  var preBox = document.getElementById('ex94-pre');
+  var ctlBox = document.getElementById('ex94-ctl');
+  var outBox = document.getElementById('ex94-out');
+
+  var hkd = 'HK' + String.fromCharCode(36);
+  var scenarios = [
+    {
+      label: 'Museum Tickets',
+      xName: 'Adults (<i>x</i>)', yName: 'Students (<i>y</i>)',
+      maxX: 14, maxY: 14, initX: 4, initY: 8,
+      c1Label: 'Condition 1: Total people (x + y)', t1: 12, u1: ' people', pre1: '',
+      c2Label: 'Condition 2: Total cost (40x + 25y)', a2: 40, b2: 25, t2: 375, u2: '', pre2: hkd,
+      ansX: 5, ansY: 7,
+      eqs: '<i>x</i> + <i>y</i> = 12 &nbsp;and&nbsp; 40<i>x</i> + 25<i>y</i> = 375'
+    },
+    {
+      label: 'Piggy Bank Coins',
+      xName: 'HK&#36;2 coins (<i>x</i>)', yName: 'HK&#36;5 coins (<i>y</i>)',
+      maxX: 20, maxY: 20, initX: 10, initY: 8,
+      c1Label: 'Condition 1: Total coins (x + y)', t1: 18, u1: ' coins', pre1: '',
+      c2Label: 'Condition 2: Total value (2x + 5y)', a2: 2, b2: 5, t2: 63, u2: '', pre2: hkd,
+      ansX: 9, ansY: 9,
+      eqs: '<i>x</i> + <i>y</i> = 18 &nbsp;and&nbsp; 2<i>x</i> + 5<i>y</i> = 63'
+    },
+    {
+      label: 'Tea Mixture',
+      xName: 'Grade A kg (<i>x</i>)', yName: 'Grade B kg (<i>y</i>)',
+      maxX: 12, maxY: 12, initX: 5, initY: 5,
+      c1Label: 'Condition 1: Total mass (x + y)', t1: 10, u1: ' kg', pre1: '',
+      c2Label: 'Condition 2: Total cost (120x + 80y)', a2: 120, b2: 80, t2: 960, u2: '', pre2: hkd,
+      ansX: 4, ansY: 6,
+      eqs: '<i>x</i> + <i>y</i> = 10 &nbsp;and&nbsp; 120<i>x</i> + 80<i>y</i> = 960'
+    }
+  ];
+
+  var st = { idx: 0, x: 4, y: 8, showSol: false };
+  var btns = [];
+  scenarios.forEach(function(sc, i){
+    var b = MX.el('button', { 'class': 'btn ghost sm' + (i === 0 ? ' active' : ''), type: 'button' }, sc.label);
+    b.addEventListener('click', function(){
+      st.idx = i; st.x = sc.initX; st.y = sc.initY; st.showSol = false;
+      btns.forEach(function(x){ x.classList.remove('active'); });
+      b.classList.add('active');
+      rebuildSliders();
+      draw();
+    });
+    btns.push(b);
+    preBox.appendChild(b);
+  });
+
+  var solBtn = MX.el('button', { 'class': 'btn ghost sm', type: 'button' }, 'Reveal Algebraic Solution');
+  solBtn.addEventListener('click', function(){
+    st.showSol = !st.showSol;
+    solBtn.textContent = st.showSol ? 'Hide Solution' : 'Reveal Algebraic Solution';
+    draw();
+  });
+  preBox.appendChild(solBtn);
+
+  function rebuildSliders(){
+    MX.clear(ctlBox);
+    var sc = scenarios[st.idx];
+    MX.slider(ctlBox, { label: sc.xName + ' =', min: 0, max: sc.maxX, step: 1, value: st.x, format: function(v){ return MX.num(v, 0); }, onInput: function(v){ st.x = v; draw(); } });
+    MX.slider(ctlBox, { label: sc.yName + ' =', min: 0, max: sc.maxY, step: 1, value: st.y, format: function(v){ return MX.num(v, 0); }, onInput: function(v){ st.y = v; draw(); } });
+    solBtn.textContent = st.showSol ? 'Hide Solution' : 'Reveal Algebraic Solution';
+  }
+
+  function draw(){
+    var sc = scenarios[st.idx];
+    var v1 = st.x + st.y;
+    var v2 = sc.a2 * st.x + sc.b2 * st.y;
+    var ok1 = v1 === sc.t1;
+    var ok2 = v2 === sc.t2;
+
+    MX.clear(svg);
+    var maxW = 460;
+    function drawBar(yTop, label, cur, target, ok, pre, unit){
+      var txt = MX.svg('text', { x: 40, y: yTop, 'class': 'lbl-s', 'font-size': 13, fill: '#1e293b' }, svg);
+      txt.textContent = label + ': ' + pre + cur + unit + ' (target: ' + pre + target + unit + ')';
+      MX.svg('rect', { x: 40, y: yTop + 10, width: maxW, height: 24, rx: 6, fill: '#f1f5f9', stroke: '#cbd5e1' }, svg);
+      var ratio = MX.clamp(cur / (target * 1.4), 0, 1);
+      MX.svg('rect', { x: 40, y: yTop + 10, width: maxW * ratio, height: 24, rx: 6, fill: ok ? '#16a34a' : '#6366f1' }, svg);
+      var tx = 40 + maxW * (1 / 1.4);
+      MX.svg('line', { x1: tx, y1: yTop + 5, x2: tx, y2: yTop + 39, stroke: '#dc2626', 'stroke-width': 2.5, 'stroke-dasharray': '4 3' }, svg);
+      var tLbl = MX.svg('text', { x: tx, y: yTop + 54, 'text-anchor': 'middle', 'class': 'lbl-s', 'font-size': 11, fill: '#dc2626' }, svg);
+      tLbl.textContent = 'Target = ' + pre + target + unit;
+    }
+    drawBar(45, sc.c1Label, v1, sc.t1, ok1, sc.pre1, sc.u1);
+    drawBar(160, sc.c2Label, v2, sc.t2, ok2, sc.pre2, sc.u2);
+
+    var status = (ok1 && ok2)
+      ? '<span class="badge-ok">Both conditions satisfied! Solution found!</span>'
+      : (ok1 ? '<span class="badge-warn">Condition 1 matches, but Condition 2 does not!</span>' : (ok2 ? '<span class="badge-warn">Condition 2 matches, but Condition 1 does not!</span>' : 'Adjust <i>x</i> and <i>y</i> until both bars reach the red target line.'));
+
+    outBox.innerHTML =
+      '<div><b>Equations:</b> <span class="math">' + sc.eqs + '</span></div>' +
+      '<hr style="border:0;border-top:1px solid var(--line);margin:6px 0">' +
+      '<div>' + status + '</div>' +
+      (st.showSol ? '<div style="margin-top:6px"><b>Algebraic solution:</b> <span class="math"><i>x</i> = ' + sc.ansX + ', <i>y</i> = ' + sc.ansY + '</span></div>' : '');
+  }
+
+  rebuildSliders();
+  draw();
+}
+
+/* ---------- Quick checks ---------- */
+function quizzes(){
+  MX.quiz('q9-1', [
+    { level: 1,
+      question_html: 'Which of the following is a linear equation in two unknowns <span class="math"><i>x</i></span> and <span class="math"><i>y</i></span>?',
+      options: [
+        '<span class="math"><i>x</i><sup>2</sup> + <i>y</i> = 5</span>',
+        '<span class="math">3<i>x</i> &minus; 4<i>y</i> = 12</span>',
+        '<span class="math"><i>xy</i> &minus; 2 = 0</span>',
+        '<span class="math"><span class="frac"><span>1</span><span><i>x</i></span></span> + <i>y</i> = 3</span>'
+      ],
+      answer: 1,
+      solution_html: '<span class="math">3<i>x</i> &minus; 4<i>y</i> = 12</span> can be written as <span class="math">3<i>x</i> &minus; 4<i>y</i> &minus; 12 = 0</span>, where both unknowns have degree 1.' },
+    { level: 1,
+      question_html: 'If <span class="math">(2, <i>k</i>)</span> is a solution of <span class="math">3<i>x</i> + 2<i>y</i> = 14</span>, find the value of <span class="math"><i>k</i></span>.',
+      answer: 4,
+      solution_html: 'Substitute <span class="math"><i>x</i> = 2, <i>y</i> = <i>k</i></span>: <span class="math">3(2) + 2<i>k</i> = 14 &rArr; 6 + 2<i>k</i> = 14 &rArr; 2<i>k</i> = 8 &rArr; <i>k</i> = 4</span>.' },
+    { level: 2,
+      question_html: 'The graph of <span class="math">2<i>x</i> &minus; 5<i>y</i> + 10 = 0</span> cuts the <span class="math"><i>x</i></span>-axis at <span class="math"><i>P</i></span>. What are the coordinates of <span class="math"><i>P</i></span>?',
+      options: ['<span class="math">(&minus;5, 0)</span>', '<span class="math">(0, &minus;5)</span>', '<span class="math">(0, 2)</span>', '<span class="math">(5, 0)</span>'],
+      answer: 0,
+      solution_html: 'On the <span class="math"><i>x</i></span>-axis, <span class="math"><i>y</i> = 0</span>. Substitute <span class="math"><i>y</i> = 0</span>: <span class="math">2<i>x</i> + 10 = 0 &rArr; <i>x</i> = &minus;5</span>. Thus <span class="math"><i>P</i>(&minus;5, 0)</span>.' },
+    { level: 2,
+      question_html: 'If the point <span class="math">(<i>a</i>, <i>a</i> &minus; 1)</span> lies on the graph of <span class="math">3<i>x</i> &minus; <i>y</i> = 9</span>, find <span class="math"><i>a</i></span>.',
+      answer: 4,
+      solution_html: 'Substitute <span class="math"><i>x</i> = <i>a</i>, <i>y</i> = <i>a</i> &minus; 1</span>: <span class="math">3<i>a</i> &minus; (<i>a</i> &minus; 1) = 9 &rArr; 2<i>a</i> + 1 = 9 &rArr; 2<i>a</i> = 8 &rArr; <i>a</i> = 4</span>.' }
+  ]);
+
+  MX.quiz('q9-2', [
+    { level: 1,
+      question_html: 'The straight lines <span class="math"><i>x</i> + <i>y</i> = 5</span> and <span class="math"><i>x</i> &minus; <i>y</i> = 1</span> intersect at <span class="math">(3, 2)</span>. What is the solution of the simultaneous equations?',
+      options: ['<span class="math"><i>x</i> = 2, <i>y</i> = 3</span>', '<span class="math"><i>x</i> = 3, <i>y</i> = 2</span>', '<span class="math"><i>x</i> = 5, <i>y</i> = 1</span>', 'No solution'],
+      answer: 1,
+      solution_html: 'The coordinates of the intersection point <span class="math">(3, 2)</span> give <span class="math"><i>x</i> = 3, <i>y</i> = 2</span>.' },
+    { level: 1,
+      question_html: 'Which ordered pair satisfies <b>both</b> <span class="math">2<i>x</i> + <i>y</i> = 7</span> and <span class="math"><i>x</i> &minus; <i>y</i> = 2</span>?',
+      options: ['<span class="math">(2, 3)</span>', '<span class="math">(4, 2)</span>', '<span class="math">(3, 1)</span>', '<span class="math">(1, 5)</span>'],
+      answer: 2,
+      solution_html: 'For <span class="math">(3, 1)</span>: <span class="math">2(3) + 1 = 7</span> (&check;) and <span class="math">3 &minus; 1 = 2</span> (&check;).' },
+    { level: 2,
+      question_html: 'The lines <span class="math">3<i>x</i> + 2<i>y</i> = 7</span> and <span class="math">2<i>x</i> &minus; 3<i>y</i> = 2</span> intersect near <span class="math">(1.9, 0.6)</span>. Why is the graphical method not sufficient if we need an exact answer?',
+      options: [
+        'Straight lines only intersect at integers',
+        'Reading non-integer intersection coordinates from a grid gives only an approximate value',
+        'Parallel lines always intersect at <span class="math">(0, 0)</span>',
+        'Linear equations in two unknowns have no exact solutions'
+      ],
+      answer: 1,
+      solution_html: 'The exact solution is <span class="math">(<span class="frac"><span>25</span><span>13</span></span>, <span class="frac"><span>8</span><span>13</span></span>)</span>, which cannot be read exactly from a grid, so the graphical method yields only an approximation.' },
+    { level: 2,
+      question_html: 'The graphs of <span class="math"><i>ax</i> + <i>y</i> = 5</span> and <span class="math"><i>x</i> &minus; <i>by</i> = 1</span> intersect at <span class="math">(2, 1)</span>. Find <span class="math"><i>a</i> + <i>b</i></span>.',
+      answer: 3,
+      solution_html: 'Substitute <span class="math">(2, 1)</span> into both: <span class="math">2<i>a</i> + 1 = 5 &rArr; <i>a</i> = 2</span>; <span class="math">2 &minus; <i>b</i>(1) = 1 &rArr; <i>b</i> = 1</span>. Thus <span class="math"><i>a</i> + <i>b</i> = 2 + 1 = 3</span>.' }
+  ]);
+
+  MX.quiz('q9-3a', [
+    { level: 1,
+      question_html: 'Solve <span class="math"><i>y</i> = 3<i>x</i></span> and <span class="math">2<i>x</i> + <i>y</i> = 15</span> by substitution. Find <span class="math"><i>x</i></span>.',
+      answer: 3,
+      solution_html: 'Substitute <span class="math"><i>y</i> = 3<i>x</i></span> into <span class="math">2<i>x</i> + <i>y</i> = 15</span>: <span class="math">2<i>x</i> + 3<i>x</i> = 15 &rArr; 5<i>x</i> = 15 &rArr; <i>x</i> = 3</span>.' },
+    { level: 1,
+      question_html: 'Solve <span class="math"><i>x</i> = <i>y</i> + 4</span> and <span class="math">3<i>x</i> &minus; 2<i>y</i> = 17</span>. Find <span class="math"><i>y</i></span>.',
+      answer: 5,
+      solution_html: 'Substitute <span class="math"><i>x</i> = <i>y</i> + 4</span>: <span class="math">3(<i>y</i> + 4) &minus; 2<i>y</i> = 17 &rArr; 3<i>y</i> + 12 &minus; 2<i>y</i> = 17 &rArr; <i>y</i> = 5</span>.' },
+    { level: 2,
+      question_html: 'To solve <span class="math">2<i>x</i> + <i>y</i> = 7</span> and <span class="math">3<i>x</i> &minus; 2<i>y</i> = 7</span> by substitution, which expression correctly replaces <span class="math"><i>y</i></span> in the second equation?',
+      options: ['<span class="math">7 + 2<i>x</i></span>', '<span class="math">7 &minus; 2<i>x</i></span>', '<span class="math">2<i>x</i> &minus; 7</span>', '<span class="math"><span class="frac"><span>7 &minus; <i>x</i></span><span>2</span></span></span>'],
+      answer: 1,
+      solution_html: 'From <span class="math">2<i>x</i> + <i>y</i> = 7</span>, subtracting <span class="math">2<i>x</i></span> gives <span class="math"><i>y</i> = 7 &minus; 2<i>x</i></span>.' },
+    { level: 2,
+      question_html: 'Solve <span class="math">3<i>x</i> &minus; <i>y</i> = 10</span> and <span class="math">4<i>x</i> + 5<i>y</i> = 7</span>. Find <span class="math"><i>x</i> + <i>y</i></span>.',
+      answer: 2,
+      solution_html: 'From (1), <span class="math"><i>y</i> = 3<i>x</i> &minus; 10</span>. Substitute into (2): <span class="math">4<i>x</i> + 5(3<i>x</i> &minus; 10) = 7 &rArr; 19<i>x</i> = 57 &rArr; <i>x</i> = 3</span>, so <span class="math"><i>y</i> = 3(3) &minus; 10 = &minus;1</span>. Thus <span class="math"><i>x</i> + <i>y</i> = 3 + (&minus;1) = 2</span>.' }
+  ]);
+
+  MX.quiz('q9-3b', [
+    { level: 1,
+      question_html: 'Solve <span class="math">4<i>x</i> + <i>y</i> = 11</span> and <span class="math">2<i>x</i> &minus; <i>y</i> = 1</span> by elimination. Find <span class="math"><i>x</i></span>.',
+      answer: 2,
+      solution_html: 'Add the two equations: <span class="math">6<i>x</i> = 12 &rArr; <i>x</i> = 2</span> (and <span class="math"><i>y</i> = 3</span>).' },
+    { level: 1,
+      question_html: 'To eliminate <span class="math"><i>x</i></span> directly from <span class="math">3<i>x</i> + 4<i>y</i> = 10</span> and <span class="math">3<i>x</i> &minus; 2<i>y</i> = 4</span>, what should we do?',
+      options: [
+        'Add the two equations',
+        'Subtract the second equation from the first',
+        'Multiply both equations by 3',
+        'Divide both equations by 2'
+      ],
+      answer: 1,
+      solution_html: 'Both equations have <span class="math">+3<i>x</i></span> (same sign), so subtracting eliminates <span class="math"><i>x</i></span>: <span class="math">6<i>y</i> = 6 &rArr; <i>y</i> = 1</span>.' },
+    { level: 2,
+      question_html: 'Solve <span class="math">2<i>x</i> + 5<i>y</i> = 1</span> and <span class="math">3<i>x</i> + 4<i>y</i> = 5</span>. Find <span class="math"><i>y</i></span>.',
+      answer: -1,
+      solution_html: 'Multiply (1) by 3: <span class="math">6<i>x</i> + 15<i>y</i> = 3</span>. Multiply (2) by 2: <span class="math">6<i>x</i> + 8<i>y</i> = 10</span>. Subtracting gives <span class="math">7<i>y</i> = &minus;7 &rArr; <i>y</i> = &minus;1</span>.' },
+    { level: 2,
+      question_html: 'Solve <span class="math">5<i>x</i> &minus; 3<i>y</i> = 19</span> and <span class="math">2<i>x</i> + 7<i>y</i> = &minus;17</span>. Find <span class="math"><i>x</i> &minus; <i>y</i></span>.',
+      answer: 5,
+      solution_html: 'Multiply (1) by 2: <span class="math">10<i>x</i> &minus; 6<i>y</i> = 38</span>; multiply (2) by 5: <span class="math">10<i>x</i> + 35<i>y</i> = &minus;85</span>. Subtract: <span class="math">&minus;41<i>y</i> = 123 &rArr; <i>y</i> = &minus;3</span>, then <span class="math">5<i>x</i> + 9 = 19 &rArr; <i>x</i> = 2</span>. So <span class="math"><i>x</i> &minus; <i>y</i> = 2 &minus; (&minus;3) = 5</span>.' }
+  ]);
+
+  MX.quiz('q9-3c', [
+    { level: 1,
+      question_html: 'How many solutions does the system <span class="math">2<i>x</i> &minus; <i>y</i> = 4</span> and <span class="math">4<i>x</i> &minus; 2<i>y</i> = 7</span> have?',
+      options: ['One unique solution', 'Two solutions', 'No solution', 'Infinitely many solutions'],
+      answer: 2,
+      solution_html: 'Here <span class="math"><span class="frac"><span>2</span><span>4</span></span> = <span class="frac"><span>&minus;1</span><span>&minus;2</span></span> &ne; <span class="frac"><span>4</span><span>7</span></span></span>, so the lines are parallel and there is <b>no solution</b>.' },
+    { level: 1,
+      question_html: 'If the graphs of two linear equations are coincident (the same straight line), how many solutions does the system have?',
+      options: ['No solution', 'Exactly one solution', 'Exactly two solutions', 'Infinitely many solutions'],
+      answer: 3,
+      solution_html: 'Every point on the shared line satisfies both equations, giving <b>infinitely many solutions</b>.' },
+    { level: 2,
+      question_html: 'If <span class="math">3<i>x</i> + <i>ky</i> = 6</span> and <span class="math">6<i>x</i> &minus; 4<i>y</i> = 12</span> have infinitely many solutions, find <span class="math"><i>k</i></span>.',
+      answer: -2,
+      solution_html: 'For infinitely many solutions, <span class="math"><span class="frac"><span>3</span><span>6</span></span> = <span class="frac"><span><i>k</i></span><span>&minus;4</span></span> = <span class="frac"><span>6</span><span>12</span></span> = <span class="frac"><span>1</span><span>2</span></span></span>, so <span class="math"><i>k</i> = &minus;2</span>.' },
+    { level: 2,
+      question_html: 'If <span class="math"><i>kx</i> + 2<i>y</i> = 5</span> and <span class="math">6<i>x</i> + 4<i>y</i> = 11</span> have no solution, find <span class="math"><i>k</i></span>.',
+      answer: 3,
+      solution_html: 'For no solution, <span class="math"><span class="frac"><span><i>k</i></span><span>6</span></span> = <span class="frac"><span>2</span><span>4</span></span> = <span class="frac"><span>1</span><span>2</span></span> &ne; <span class="frac"><span>5</span><span>11</span></span></span>, so <span class="math"><i>k</i> = 3</span>.' }
+  ]);
+
+  MX.quiz('q9-4', [
+    { level: 1,
+      question_html: 'A cinema sells adult tickets at HK&#36;80 each and child tickets at HK&#36;50 each. Mr Chan buys 6 tickets for HK&#36;390. How many adult tickets does he buy?',
+      answer: 3, unit_html: 'adult tickets',
+      solution_html: 'Let <span class="math"><i>x</i></span> be adult tickets and <span class="math"><i>y</i></span> be child tickets: <span class="math"><i>x</i> + <i>y</i> = 6</span> and <span class="math">80<i>x</i> + 50<i>y</i> = 390</span>. Eliminating <span class="math"><i>y</i></span>: <span class="math">80<i>x</i> + 50(6 &minus; <i>x</i>) = 390 &rArr; 30<i>x</i> = 90 &rArr; <i>x</i> = 3</span>.' },
+    { level: 1,
+      question_html: 'Tom has 15 coins made up of HK&#36;1 and HK&#36;5 coins. Their total value is HK&#36;43. How many HK&#36;5 coins does he have?',
+      answer: 7, unit_html: 'HK&#36;5 coins',
+      solution_html: 'Let <span class="math"><i>x</i></span> be HK&#36;1 coins and <span class="math"><i>y</i></span> be HK&#36;5 coins: <span class="math"><i>x</i> + <i>y</i> = 15</span> and <span class="math"><i>x</i> + 5<i>y</i> = 43</span>. Subtracting gives <span class="math">4<i>y</i> = 28 &rArr; <i>y</i> = 7</span>.' },
+    { level: 2,
+      question_html: 'The sum of Amy&rsquo;s and Ben&rsquo;s present ages is 32. Five years later, Amy will be twice as old as Ben. Find Amy&rsquo;s present age.',
+      answer: 23, unit_html: 'years old',
+      solution_html: 'Let Amy&rsquo;s and Ben&rsquo;s ages be <span class="math"><i>a</i></span> and <span class="math"><i>b</i></span>. Then <span class="math"><i>a</i> + <i>b</i> = 32</span> and <span class="math"><i>a</i> + 5 = 2(<i>b</i> + 5) &rArr; <i>a</i> &minus; 2<i>b</i> = 5</span>. Subtracting gives <span class="math">3<i>b</i> = 27 &rArr; <i>b</i> = 9</span>, so <span class="math"><i>a</i> = 32 &minus; 9 = 23</span>.' },
+    { level: 2,
+      question_html: 'A chemist mixes <span class="math"><i>x</i></span> mL of a 10% salt solution with <span class="math"><i>y</i></span> mL of a 30% salt solution to obtain 200 mL of an 18% salt solution. Find <span class="math"><i>x</i></span>.',
+      answer: 120, unit_html: 'mL',
+      solution_html: '<span class="math"><i>x</i> + <i>y</i> = 200</span> and <span class="math">0.1<i>x</i> + 0.3<i>y</i> = 0.18(200) = 36 &rArr; <i>x</i> + 3<i>y</i> = 360</span>. Subtracting gives <span class="math">2<i>y</i> = 160 &rArr; <i>y</i> = 80</span>, so <span class="math"><i>x</i> = 120</span>.' }
+  ]);
+}
+
+[ex91, ex92b, ex92c, ex93a, ex93b, ex93c, ex94, quizzes].forEach(function(f){
+  try { f(); } catch (e) { MX.reportError((f.name || 'activity') + ': ' + e.message); }
+});
+})();
+</script>
+</body>
+</html>

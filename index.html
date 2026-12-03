@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<script>(function(){try{var t=localStorage.getItem('f2math:theme');if(t==='light'||t==='dark'){document.querySelector('meta[name="color-scheme"]').content=t;}}catch(e){}})();</script>
+<title>Junior Secondary Mathematics Interactive Hub 初中數學互動學習總目錄</title>
+<meta name="description" content="Interactive explorations, GeoGebra samples and quick checks for every chapter and section of the junior secondary mathematics curriculum.">
+<style>
+:root{
+  color-scheme:light dark;
+  --bg:#f5f7fb;--bg:light-dark(#f5f7fb,#0b1120);
+  --card:#fff;--card:light-dark(#ffffff,#131c31);
+  --surface:#fff;--surface:light-dark(#ffffff,#1a243b);
+  --nav-bg:rgba(255,255,255,.96);--nav-bg:light-dark(rgba(255,255,255,.96),rgba(19,28,49,.94));
+  --ink:#1e293b;--ink:light-dark(#1e293b,#e2e8f0);
+  --muted:#64748b;--muted:light-dark(#64748b,#94a3b8);
+  --line:#e2e8f0;--line:light-dark(#e2e8f0,#293548);
+  --border-strong:#cbd5e1;--border-strong:light-dark(#cbd5e1,#3b4a64);
+  --brand:#2563eb;--brand:light-dark(#2563eb,#60a5fa);
+  --brand-ink:#1e40af;--brand-ink:light-dark(#1e40af,#93c5fd);
+  --tint:#eff6ff;--tint:light-dark(#eff6ff,#172554);
+  --ok:#15803d;--ok:light-dark(#15803d,#4ade80);
+  --tab-on-bg:#1e293b;--tab-on-bg:light-dark(#1e293b,#e2e8f0);
+  --tab-on-ink:#fff;--tab-on-ink:light-dark(#ffffff,#0f172a);
+  --radius:16px;
+  --shadow:0 1px 2px rgba(15,23,42,.06),0 8px 24px rgba(15,23,42,.07);
+  --shadow:light-dark(0 1px 2px rgba(15,23,42,.06),0 8px 24px rgba(15,23,42,.07),0 1px 3px rgba(0,0,0,.45),0 8px 24px rgba(0,0,0,.4));
+}
+:root:has(> head > meta[name="color-scheme"][content="dark"]){color-scheme:dark}
+:root:has(> head > meta[name="color-scheme"][content="light"]){color-scheme:light}
+*{box-sizing:border-box}
+html{font-size:100%}
+@media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+body{margin:0;font-family:"Segoe UI",system-ui,-apple-system,"Noto Sans TC","Microsoft JhengHei",sans-serif;background:var(--bg);color:var(--ink);line-height:1.6}
+a{color:var(--brand)}
+a:focus-visible,button:focus-visible,input:focus-visible,[tabindex]:focus-visible{outline:2.5px solid var(--brand);outline-offset:2px}
+.skip-link{position:fixed;left:-9999px;top:8px;z-index:100;background:var(--brand);color:#fff;padding:8px 14px;border-radius:10px;text-decoration:none;font-weight:600}
+.skip-link:focus-visible{left:12px}
+.wrap{max-width:1180px;margin:0 auto;padding:0 18px}
+h1,h2,h3{text-wrap:balance}
+header.hero{background:radial-gradient(1200px 400px at 10% -10%,#60a5fa 0,transparent 60%),linear-gradient(135deg,#1e3a8a,#6d28d9);color:#fff;padding:42px 0 36px}
+.hero h1{margin:0;font-size:2.1rem;line-height:1.25}
+.hero h1 small{display:block;font-size:.6em;font-weight:500;opacity:.85;margin-top:4px}
+.hero p{max-width:780px;opacity:.92;text-wrap:pretty}
+.stats{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+.stat{background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.25);border-radius:12px;padding:8px 14px;font-size:.9rem}
+.stat b{font-size:1.25rem;display:block;line-height:1.2}
+.bar{position:sticky;top:0;z-index:10;background:var(--nav-bg);backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
+.bar .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:10px;padding-top:10px;padding-bottom:10px}
+.tabs{display:flex;gap:6px;flex-wrap:wrap}
+.tab{font:inherit;font-size:.9rem;cursor:pointer;border:1px solid var(--line);background:var(--surface);color:var(--muted);border-radius:999px;padding:6px 14px}
+.tab:hover{color:var(--ink);border-color:var(--border-strong)}
+.tab.on{background:var(--tab-on-bg);border-color:var(--tab-on-bg);color:var(--tab-on-ink)}
+.tab .cnt{opacity:.7;margin-left:4px}
+.search{flex:1 1 240px;display:flex;justify-content:flex-end;align-items:center;gap:8px}
+.search input{font:inherit;width:100%;max-width:340px;padding:7px 12px;border:1px solid var(--border-strong);border-radius:999px;background:var(--surface);color:var(--ink)}
+.theme-btn{font:inherit;font-size:.85rem;cursor:pointer;border:1px solid var(--border-strong);background:var(--surface);color:var(--ink);border-radius:999px;padding:6px 12px;white-space:nowrap}
+.theme-btn:hover{border-color:var(--brand)}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+main{padding:24px 0 50px}
+.tier{margin-bottom:34px}
+.tier:not(:first-child){content-visibility:auto;contain-intrinsic-size:auto 36rem}
+.tier-head{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin:0 0 4px}
+.tier-head h2{margin:0;font-size:1.5rem}
+.tier-head .zh{color:var(--muted)}
+.book{margin:18px 0 8px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.05em;font-size:.82rem;display:flex;align-items:center;gap:10px}
+.book::after{content:"";flex:1;height:1px;background:var(--line)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(330px,1fr));gap:16px}
+.card{container-type:inline-size;background:var(--card);border-radius:var(--radius);box-shadow:var(--shadow);overflow:hidden;display:flex;flex-direction:column;border:1px solid transparent;transition:transform .15s,border-color .15s}
+.card:hover{transform:translateY(-2px);border-color:#c7d2fe}
+@media (prefers-reduced-motion:reduce){.card{transition:none}}
+.card-top{padding:16px 18px 12px;color:#fff;background:linear-gradient(135deg,var(--c1),var(--c2));text-decoration:none;display:block}
+.card-top .no{font-size:.8rem;opacity:.9;text-transform:uppercase;letter-spacing:.05em}
+.card-top h3{margin:2px 0 0;font-size:1.2rem;line-height:1.3}
+.card-top .zh{display:block;font-weight:500;opacity:.9;font-size:.92rem}
+.card-body{padding:12px 18px 14px;flex:1;display:flex;flex-direction:column}
+.secs{list-style:none;margin:0 0 10px;padding:0;font-size:.9rem}
+.secs li{border-bottom:1px dashed var(--line)}
+.secs li:last-child{border-bottom:0}
+.secs a{display:flex;gap:8px;padding:5px 0;text-decoration:none;color:var(--ink)}
+.secs a:hover{color:var(--brand)}
+.secs .sn{color:var(--muted);font-variant-numeric:tabular-nums;min-width:2.6em}
+.card-foot{margin-top:auto;display:flex;align-items:center;gap:10px}
+progress.prog{flex:1;inline-size:100%;height:8px;accent-color:var(--ok)}
+.prog-t{font-size:.8rem;color:var(--muted);white-space:nowrap}
+.go{font:inherit;font-size:.85rem;text-decoration:none;background:var(--brand);color:#fff;border-radius:9px;padding:5px 12px;white-space:nowrap}
+.card.planned{opacity:.6}
+.card.planned .card-top{background:linear-gradient(135deg,#94a3b8,#64748b)}
+.soon{font-size:.8rem;color:var(--muted)}
+.empty{background:var(--card);border:2px dashed var(--border-strong);border-radius:var(--radius);padding:22px;color:var(--muted)}
+.empty code{background:var(--tint);padding:1px 6px;border-radius:5px}
+.legend{display:flex;flex-wrap:wrap;gap:14px;font-size:.88rem;color:var(--muted);margin-top:8px}
+footer{border-top:1px solid var(--line);background:var(--card);padding:18px 0;font-size:.88rem;color:var(--muted)}
+.hidden{display:none!important}
+@media (max-width:640px){.hero h1{font-size:1.6rem}.grid{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to chapters</a>
+
+<header class="hero">
+  <div class="wrap">
+    <h1>Junior Secondary Mathematics &middot; Interactive Hub<small>初中數學互動學習總目錄</small></h1>
+    <p>Each chapter follows the teaching schedule section by section. Every section has hands-on explorations you can drag and adjust, hand-picked GeoGebra samples, and quick checks at Level 1 and Level 2. The explorations work offline. GeoGebra applets load only when you click them.</p>
+    <div class="stats" id="stats"></div>
+  </div>
+</header>
+
+<div class="bar">
+  <div class="wrap">
+    <div class="tabs" id="tabs" role="tablist" aria-label="Form levels"></div>
+    <div class="search">
+      <input id="q" type="search" placeholder="Search chapters &amp; sections&hellip; (e.g. sector, SAS, histogram)" aria-label="Search chapters and sections">
+      <button class="theme-btn" id="hub-theme" type="button" title="Switch theme (Auto / Light / Dark)" aria-label="Switch color theme">Theme: Auto</button>
+    </div>
+    <span id="search-status" class="sr-only" aria-live="polite"></span>
+  </div>
+</div>
+
+<main class="wrap" id="main" tabindex="-1"></main>
+
+<footer>
+  <div class="wrap">
+    Static site with no build step and no external scripts. Maths is typeset in plain HTML, so it renders offline, on GitHub Pages and inside Google Sites. Your quick-check progress is saved in this browser only.
+  </div>
+</footer>
+
+<script>
+/* =====================================================================
+   CHAPTER MANIFEST — the only thing to edit when adding a chapter.
+   tier: 's1' | 's2' | 's3'; status: 'ready' | 'planned'
+   slug must equal the folder name under chapters/.
+   Section anchors follow the convention  #s<chapterNo>-<sectionNo>  (e.g. #s4-3).
+   ===================================================================== */
+var TIERS = [
+  { id: 's1', name: 'Secondary 1', zh: '中一', books: ['1A', '1B'] },
+  { id: 's2', name: 'Secondary 2', zh: '中二', books: ['2A', '2B'] },
+  { id: 's3', name: 'Secondary 3', zh: '中三', books: ['3A', '3B'] }
+];
+
+var CHAPTERS = [
+  { tier: 's2', book: '2A', no: 1, slug: 's2-ch01-errors-in-measurement', title: 'Errors in Measurement', zh: '度量的誤差', colors: ['#0ea5e9', '#2563eb'], status: 'ready',
+    sections: ['1.1 Concept of Errors in Measurement', '1.2 Maximum Absolute Errors', '1.3 Relative Errors and Percentage Errors'] },
+  { tier: 's2', book: '2A', no: 2, slug: 's2-ch02-identities-factorization', title: 'Identities and Factorization', zh: '恆等式與因式分解', colors: ['#8b5cf6', '#6d28d9'], status: 'ready',
+    sections: ['2.1 Meaning of Identities', '2.2 Some Important Algebraic Identities', '2.3 Factorization of Simple Algebraic Expressions'] },
+  { tier: 's2', book: '2A', no: 3, slug: 's2-ch03-algebraic-fractions-formulas', title: 'Algebraic Fractions and Formulas', zh: '代數分式與公式', colors: ['#ec4899', '#be185d'], status: 'ready',
+    sections: ['3.1 Manipulation of Simple Algebraic Fractions', '3.2 Formulas and Substitution', '3.3 Change of Subject'] },
+  { tier: 's2', book: '2A', no: 4, slug: 's2-ch04-angles-rectilinear-figures', title: 'Angles related to Rectilinear Figures', zh: '與直線圖形有關的角', colors: ['#f97316', '#c2410c'], status: 'ready',
+    sections: ['4.1 Angles of a Triangle', '4.2 Isosceles Triangles', '4.3 Angles of a Polygon', '4.4 Tessellation (NF)'] },
+  { tier: 's2', book: '2A', no: 5, slug: 's2-ch05-congruence', title: 'Congruence', zh: '全等', colors: ['#10b981', '#047857'], status: 'ready',
+    sections: ['5.1 Concept of Congruent Triangles', '5.2 Conditions for Congruent Triangles', '5.3 Proofs related to Congruent Triangles', '5.4 Concept of Congruent 2-D Figures (NF)', '5.5 Geometric Construction Using Compasses and a Straight Edge (NF)'] },
+  { tier: 's2', book: '2A', no: 6, slug: 's2-ch06-statistical-charts', title: 'More about Statistical Charts', zh: '統計圖的進一步認識', colors: ['#14b8a6', '#0f766e'], status: 'ready',
+    sections: ['6.1 Histograms', '6.2 Frequency Polygons and Curves', '6.3 Cumulative Frequency Polygons and Curves', '6.4 Choosing an Appropriate Chart to Present Data', '6.5 Uses and Abuses of Statistical Charts'] },
+  { tier: 's2', book: '2B', no: 7, slug: 's2-ch07-rate-ratio-proportion', title: 'Rate, Ratio and Proportion', zh: '率、比及比例', colors: ['#eab308', '#b45309'], status: 'ready',
+    sections: ['7.1 Rates', '7.2 Ratios', '7.3 Proportions', '7.4 Direct and Inverse Proportions'] },
+  { tier: 's2', book: '2B', no: 8, slug: 's2-ch08-similarity', title: 'Similarity', zh: '相似', colors: ['#22c55e', '#15803d'], status: 'ready',
+    sections: ['8.1 Concept of Similar Triangles', '8.2 Conditions for Similar Triangles', '8.3 More Proofs related to Similar Triangles', '8.4 Concept of Similar 2-D Figures'] },
+  { tier: 's2', book: '2B', no: 9, slug: 's2-ch09-linear-equations-two-unknowns', title: 'Linear Equations in Two Unknowns', zh: '二元一次方程', colors: ['#6366f1', '#4338ca'], status: 'ready',
+    sections: ['9.1 Linear Equations in Two Unknowns and their Graphs', '9.2 Solving Simultaneous Linear Equations by the Graphical Method', '9.3 Solving Simultaneous Linear Equations by Algebraic Methods', '9.4 Applications of Simultaneous Linear Equations'] },
+  { tier: 's2', book: '2B', no: 10, slug: 's2-ch10-pythagoras-irrational-numbers', title: 'Pythagoras&rsquo; Theorem and Irrational Numbers', zh: '畢氏定理與無理數', colors: ['#ef4444', '#b91c1c'], status: 'ready',
+    sections: ['10.1 Square Roots and <i>n</i>th Roots', '10.2 Pythagoras&rsquo; Theorem and its Proofs', '10.3 Converse of Pythagoras&rsquo; Theorem', '10.4 Applications of Pythagoras&rsquo; Theorem and its Converse', '10.5 Rational Numbers and Irrational Numbers', '10.6 Manipulations of Quadratic Surds (NF)'] },
+  { tier: 's2', book: '2B', no: 11, slug: 's2-ch11-areas-volumes-2', title: 'Areas and Volumes (II)', zh: '面積與體積（二）', colors: ['#06b6d4', '#0e7490'], status: 'ready',
+    sections: ['11.1 Lengths of Arcs', '11.2 Areas of Sectors', '11.3 Circular Cylinders'] },
+  { tier: 's2', book: '2B', no: 12, slug: 's2-ch12-trigonometric-ratios', title: 'Trigonometric Ratios', zh: '三角比', colors: ['#a855f7', '#7e22ce'], status: 'ready',
+    sections: ['12.1 Introduction to Trigonometric Ratios', '12.2 Sine Ratio', '12.3 Cosine Ratio', '12.4 Tangent Ratio', '12.5 Properties and Applications of Trigonometric Ratios'] }
+];
+
+(function(){
+'use strict';
+function el(tag, cls, html){ var e = document.createElement(tag); if (cls) e.className = cls; if (html != null) e.innerHTML = html; return e; }
+var store = null; try { localStorage.setItem('__t', '1'); localStorage.removeItem('__t'); store = localStorage; } catch (e) {}
+function progressOf(slug){
+  if (!store) return null;
+  try { var p = JSON.parse(store.getItem('f2math:' + slug) || 'null'); if (p && p.total) return p; } catch (e) {}
+  return null;
+}
+function stripTags(s){ var d = document.createElement('div'); d.innerHTML = s; return d.textContent || ''; }
+
+var main = document.getElementById('main');
+var current = 's2';
+try { var h = (location.hash || '').replace('#', ''); if (TIERS.some(function(t){ return t.id === h; })) current = h; } catch (e) {}
+
+/* stats */
+var ready = CHAPTERS.filter(function(c){ return c.status === 'ready'; });
+var nSec = ready.reduce(function(a, c){ return a + c.sections.length; }, 0);
+var doneQ = 0, totalQ = 0;
+ready.forEach(function(c){ var p = progressOf(c.slug); if (p){ doneQ += p.count || 0; totalQ += p.total || 0; } });
+document.getElementById('stats').innerHTML =
+  '<div class="stat"><b>' + ready.length + '</b>chapters ready</div>' +
+  '<div class="stat"><b>' + nSec + '</b>sections</div>' +
+  '<div class="stat"><b>' + (totalQ ? doneQ + '/' + totalQ : '&mdash;') + '</b>quick checks done (visited chapters)</div>';
+
+/* tabs */
+var tabs = document.getElementById('tabs');
+function setTab(id, focusBtn){
+  current = id;
+  if (id !== 'all'){ try { history.replaceState(null, '', '#' + id); } catch (e) {} }
+  render();
+  if (focusBtn){
+    var active = tabs.querySelector('[data-tier="' + id + '"]');
+    if (active) active.focus();
+  }
+}
+TIERS.forEach(function(t){
+  var n = CHAPTERS.filter(function(c){ return c.tier === t.id; }).length;
+  var b = el('button', 'tab', t.name + ' ' + t.zh + '<span class="cnt">(' + n + ')</span>');
+  b.type = 'button'; b.setAttribute('data-tier', t.id); b.setAttribute('role', 'tab');
+  b.addEventListener('click', function(){ setTab(t.id, false); });
+  tabs.appendChild(b);
+});
+var all = el('button', 'tab', 'All'); all.type = 'button'; all.setAttribute('data-tier', 'all'); all.setAttribute('role', 'tab');
+all.addEventListener('click', function(){ setTab('all', false); });
+tabs.appendChild(all);
+tabs.addEventListener('keydown', function(e){
+  var list = Array.prototype.slice.call(tabs.querySelectorAll('[role="tab"]'));
+  var idx = list.indexOf(document.activeElement);
+  if (idx < 0) return;
+  var next = -1;
+  if (e.key === 'ArrowRight') next = (idx + 1) % list.length;
+  else if (e.key === 'ArrowLeft') next = (idx - 1 + list.length) % list.length;
+  else if (e.key === 'Home') next = 0;
+  else if (e.key === 'End') next = list.length - 1;
+  if (next >= 0){ e.preventDefault(); setTab(list[next].getAttribute('data-tier'), true); }
+});
+
+/* theme toggle */
+(function(){
+  var btn = document.getElementById('hub-theme');
+  var meta = document.querySelector('meta[name="color-scheme"]');
+  if (!btn || !meta) return;
+  var modes = ['light dark', 'light', 'dark'];
+  var labels = { 'light dark': 'Theme: Auto', 'light': 'Theme: Light', 'dark': 'Theme: Dark' };
+  var cur = meta.getAttribute('content') || 'light dark';
+  if (modes.indexOf(cur) < 0) cur = 'light dark';
+  function apply(){ meta.setAttribute('content', cur); btn.textContent = labels[cur]; }
+  apply();
+  btn.addEventListener('click', function(){
+    cur = modes[(modes.indexOf(cur) + 1) % modes.length];
+    apply();
+    try { if (store){ if (cur === 'light dark') store.removeItem('f2math:theme'); else store.setItem('f2math:theme', cur); } } catch (e) {}
+  });
+})();
+
+function card(c){
+  var url = 'chapters/' + c.slug + '/index.html';
+  var d = el('article', 'card' + (c.status === 'ready' ? '' : ' planned'));
+  d.style.setProperty('--c1', c.colors[0]); d.style.setProperty('--c2', c.colors[1]);
+  d.setAttribute('data-search', (stripTags(c.title) + ' ' + c.zh + ' ' + stripTags(c.sections.join(' ')) + ' chapter ' + c.no).toLowerCase());
+  var top = el(c.status === 'ready' ? 'a' : 'div', 'card-top', '<div class="no">Book ' + c.book + ' &middot; Chapter ' + c.no + '</div><h3>' + c.title + '<span class="zh">' + c.zh + '</span></h3>');
+  if (c.status === 'ready') top.href = url;
+  d.appendChild(top);
+  var body = el('div', 'card-body');
+  var ul = el('ul', 'secs');
+  c.sections.forEach(function(s){
+    var m = s.match(/^(\d+)\.(\d+)\s+(.*)/);
+    var li = el('li');
+    if (m && c.status === 'ready'){ var a = el('a', null, '<span class="sn">' + m[1] + '.' + m[2] + '</span><span>' + m[3] + '</span>'); a.href = url + '#s' + m[1] + '-' + m[2]; li.appendChild(a); }
+    else li.innerHTML = '<a><span class="sn">' + (m ? m[1] + '.' + m[2] : '') + '</span><span>' + (m ? m[3] : s) + '</span></a>';
+    ul.appendChild(li);
+  });
+  body.appendChild(ul);
+  var foot = el('div', 'card-foot');
+  if (c.status === 'ready'){
+    var p = progressOf(c.slug), pct = p ? Math.round(100 * p.count / p.total) : 0;
+    var label = p ? (p.count + ' of ' + p.total + ' quick checks completed') : 'Not started';
+    foot.innerHTML = '<progress class="prog" max="100" value="' + pct + '" aria-label="' + label + '"></progress><span class="prog-t">' + (p ? p.count + '/' + p.total : 'not started') + '</span>';
+    var go = el('a', 'go', 'Open &rarr;'); go.href = url; foot.appendChild(go);
+  } else foot.innerHTML = '<span class="soon">Coming soon</span>';
+  body.appendChild(foot);
+  d.appendChild(body);
+  return d;
+}
+
+function render(){
+  Array.prototype.forEach.call(tabs.children, function(b){
+    var on = b.getAttribute('data-tier') === current;
+    b.classList.toggle('on', on);
+    b.setAttribute('aria-selected', on ? 'true' : 'false');
+    b.setAttribute('tabindex', on ? '0' : '-1');
+  });
+  main.innerHTML = '';
+  TIERS.forEach(function(t){
+    if (current !== 'all' && current !== t.id) return;
+    var sec = el('section', 'tier');
+    sec.appendChild(el('div', 'tier-head', '<h2>' + t.name + '</h2><span class="zh">' + t.zh + '</span>'));
+    var list = CHAPTERS.filter(function(c){ return c.tier === t.id; });
+    if (!list.length){
+      sec.appendChild(el('div', 'empty', 'No chapters yet. To add one, copy <code>chapters/_template/</code> to <code>chapters/' + t.id + '-ch01-&lt;topic&gt;/</code> and add an entry to the <code>CHAPTERS</code> list in this page. See <code>README.md</code> for details.'));
+    }
+    t.books.forEach(function(bk){
+      var inBook = list.filter(function(c){ return c.book === bk; }).sort(function(a, b){ return a.no - b.no; });
+      if (!inBook.length) return;
+      sec.appendChild(el('div', 'book', 'Book ' + bk));
+      var g = el('div', 'grid');
+      inBook.forEach(function(c){ g.appendChild(card(c)); });
+      sec.appendChild(g);
+    });
+    main.appendChild(sec);
+  });
+  filter();
+}
+
+var qInput = document.getElementById('q');
+var qStatus = document.getElementById('search-status');
+function filter(){
+  var q = qInput.value.trim().toLowerCase();
+  var shown = 0;
+  Array.prototype.forEach.call(main.querySelectorAll('.card'), function(c){
+    var hide = !!q && c.getAttribute('data-search').indexOf(q) < 0;
+    c.classList.toggle('hidden', hide);
+    if (!hide) shown++;
+  });
+  if (qStatus) qStatus.textContent = q ? (shown + ' chapter' + (shown === 1 ? '' : 's') + ' matching ' + qInput.value.trim()) : '';
+}
+qInput.addEventListener('input', function(){ if (qInput.value.trim() && current !== 'all'){ current = 'all'; render(); } else filter(); });
+qInput.addEventListener('keydown', function(e){
+  if (e.key === 'Enter' && !e.isComposing && e.keyCode !== 229){ e.preventDefault(); filter(); }
+});
+render();
+})();
+</script>
+</body>
+</html>

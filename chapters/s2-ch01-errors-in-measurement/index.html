@@ -1,0 +1,1487 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<script>(function(){try{var t=localStorage.getItem('f2math:theme');if(t==='light'||t==='dark'){document.querySelector('meta[name="color-scheme"]').content=t;}}catch(e){}})();</script>
+<title>Chapter 1 – Errors in Measurement | F2 Mathematics Interactive</title>
+<meta name="description" content="Interactive Secondary 2 Mathematics Chapter 1: Errors in Measurement — concept of errors, absolute and maximum absolute errors, error intervals, relative errors, and percentage errors.">
+<style>
+/* =====================================================================
+   F2 MATH INTERACTIVE — SHARED DESIGN SYSTEM v1
+   Keep this <style> block IDENTICAL in every chapter (copy verbatim).
+   Chapter-specific CSS goes in a SECOND <style> block below it.
+   ===================================================================== */
+:root{
+  color-scheme:light dark;
+  accent-color:var(--explore);
+  --bg:#f5f7fb;--bg:light-dark(#f5f7fb,#0b1120);
+  --card:#ffffff;--card:light-dark(#ffffff,#131c31);
+  --surface:#ffffff;--surface:light-dark(#ffffff,#1a243b);
+  --surface-2:#f8fafc;--surface-2:light-dark(#f8fafc,#162033);
+  --ink:#1e293b;--ink:light-dark(#1e293b,#e2e8f0);
+  --muted:#64748b;--muted:light-dark(#64748b,#94a3b8);
+  --line:#e2e8f0;--line:light-dark(#e2e8f0,#293548);
+  --border-strong:#cbd5e1;--border-strong:light-dark(#cbd5e1,#3b4a64);
+  --nav-bg:rgba(255,255,255,.96);--nav-bg:light-dark(rgba(255,255,255,.96),rgba(19,28,49,.94));
+  --brand:#2563eb;--brand:light-dark(#2563eb,#60a5fa);
+  --brand-ink:#1e40af;--brand-ink:light-dark(#1e40af,#93c5fd);
+  --tint:#eff6ff;--tint:light-dark(#eff6ff,#172554);
+  --ok:#15803d;--ok:light-dark(#15803d,#4ade80);
+  --ok-bg:#dcfce7;--ok-bg:light-dark(#dcfce7,#14532d);
+  --bad:#b91c1c;--bad:light-dark(#b91c1c,#f87171);
+  --bad-bg:#fee2e2;--bad-bg:light-dark(#fee2e2,#450a0a);
+  --warn:#b45309;--warn:light-dark(#b45309,#fbbf24);
+  --warn-bg:#fef3c7;--warn-bg:light-dark(#fef3c7,#451a03);
+  --explore:#7c3aed;--explore:light-dark(#7c3aed,#a78bfa);
+  --explore-bg:#f5f3ff;--explore-bg:light-dark(#f5f3ff,#1e1635);
+  --explore-border:#ddd6fe;--explore-border:light-dark(#ddd6fe,#4c1d95);
+  --think-border:#e9d5ff;--think-border:light-dark(#e9d5ff,#5b21b6);
+  --ggb:#0f766e;--ggb:light-dark(#0f766e,#2dd4bf);
+  --ggb-bg:#f0fdfa;--ggb-bg:light-dark(#f0fdfa,#0d2b2a);
+  --ggb-border:#99f6e4;--ggb-border:light-dark(#99f6e4,#115e59);
+  --lv1-bg:#e0f2fe;--lv1-bg:light-dark(#e0f2fe,#0c4a6e);
+  --lv1-ink:#075985;--lv1-ink:light-dark(#075985,#bae6fd);
+  --lv2-bg:#fae8ff;--lv2-bg:light-dark(#fae8ff,#581c87);
+  --lv2-ink:#86198f;--lv2-ink:light-dark(#86198f,#f5d0fe);
+  --c1:#2563eb;--c2:#dc2626;--c3:#16a34a;--c4:#d97706;--c5:#7c3aed;--c6:#0891b2;
+  --ch:#2563eb;--ch2:#7c3aed;
+  --radius:14px;
+  --shadow:0 1px 2px rgba(15,23,42,.06),0 6px 20px rgba(15,23,42,.06);
+  --shadow:light-dark(0 1px 2px rgba(15,23,42,.06),0 6px 20px rgba(15,23,42,.06),0 1px 3px rgba(0,0,0,.45),0 8px 24px rgba(0,0,0,.4));
+}
+:root:has(> head > meta[name="color-scheme"][content="dark"]){color-scheme:dark}
+:root:has(> head > meta[name="color-scheme"][content="light"]){color-scheme:light}
+*{box-sizing:border-box}
+html{scroll-padding-top:70px;font-size:100%}
+@media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+body{margin:0;font-family:"Segoe UI",system-ui,-apple-system,"Noto Sans TC","Microsoft JhengHei",sans-serif;background:var(--bg);color:var(--ink);line-height:1.65}
+a{color:var(--brand)}
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible,[tabindex]:focus-visible{outline:2.5px solid var(--brand);outline-offset:2px}
+.skip-link{position:fixed;left:-9999px;top:8px;z-index:100;background:var(--brand);color:#fff;padding:8px 14px;border-radius:10px;text-decoration:none;font-weight:600}
+.skip-link:focus-visible{left:12px}
+.wrap{max-width:1080px;margin:0 auto;padding:0 18px}
+h1,h2,h3,h4{line-height:1.3;margin:0 0 .5em}
+h1,h2,h3{text-wrap:balance}
+p{margin:.5em 0}
+.hero .lead,.obj,.concept p,.explore .task,.think{text-wrap:pretty}
+/* ---------- top bar & hero ---------- */
+.top{background:#0f172a;color:#e2e8f0;font-size:.85rem}
+.top-in{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:44px;flex-wrap:wrap;padding:6px 0}
+.top a{color:#e2e8f0;text-decoration:none}
+.top a:hover{text-decoration:underline}
+.tools{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.prog-pill{background:rgba(255,255,255,.12);border-radius:999px;padding:2px 10px;white-space:nowrap}
+.hero{background:linear-gradient(135deg,var(--ch),var(--ch2));color:#fff;padding:34px 0 30px}
+.hero .kicker{opacity:.85;font-size:.85rem;letter-spacing:.04em;text-transform:uppercase;margin:0}
+.hero h1{font-size:2rem;margin:.2em 0 .3em}
+.hero .zh{font-weight:500;opacity:.85;font-size:.75em;margin-left:.4em}
+.hero .lead{max-width:760px;opacity:.95}
+.objectives{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.25);border-radius:var(--radius);padding:12px 18px;margin-top:16px}
+.objectives h3{font-size:1rem;margin:0 0 .3em}
+.objectives ul{margin:0;padding-left:1.2em}
+/* ---------- section nav ---------- */
+.secnav{position:sticky;top:0;z-index:20;background:var(--nav-bg);backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
+.secnav .wrap{display:flex;gap:6px;overflow-x:auto;padding-top:8px;padding-bottom:8px;scrollbar-width:thin}
+#secnav-in{scroll-target-group:auto}
+.secnav a{flex:0 0 auto;text-decoration:none;color:var(--muted);font-size:.85rem;padding:5px 12px;border-radius:999px;border:1px solid var(--line);background:var(--surface);white-space:nowrap}
+.secnav a:hover{color:var(--ink);border-color:var(--border-strong)}
+.secnav a:is(:target-current,.on){background:var(--ch);border-color:var(--ch);color:#fff}
+/* ---------- sections ---------- */
+main{padding:22px 0 40px}
+.sec{background:var(--card);border-radius:var(--radius);box-shadow:var(--shadow);padding:24px 26px;margin:0 0 26px}
+main>.sec:not(:first-child){content-visibility:auto;contain-intrinsic-size:auto 48rem}
+.sec-head{display:flex;align-items:center;gap:12px;border-bottom:2px solid var(--line);padding-bottom:10px;margin-bottom:12px}
+.sec-no{background:var(--ch);color:#fff;font-weight:700;border-radius:10px;padding:4px 10px;font-size:1.05rem}
+.sec-head h2{margin:0;font-size:1.45rem}
+.obj{color:var(--muted);font-size:.92rem;margin-top:0}
+.sub{margin-top:22px}
+.sub>h3{font-size:1.15rem;display:flex;align-items:center;gap:8px}
+.tag{display:inline-grid;place-items:center;width:1.7em;height:1.7em;border-radius:8px;background:var(--tint);color:var(--brand-ink);font-size:.85em}
+/* ---------- content boxes ---------- */
+.concept{background:var(--tint);border-left:5px solid var(--brand);border-radius:10px;padding:12px 16px;margin:12px 0}
+.concept h4{color:var(--brand-ink);margin:0 0 .3em;font-size:1rem}
+.concept h4::before{content:"\1F4A1  "}
+.note{background:var(--warn-bg);border-left:5px solid var(--warn);border-radius:10px;padding:10px 16px;margin:12px 0;font-size:.95rem}
+.example{border:1px dashed var(--border-strong);border-radius:10px;padding:12px 16px;margin:12px 0}
+.example h4{margin:0 0 .3em;font-size:1rem}
+.explore{container-type:inline-size;background:var(--explore-bg);border:1px solid var(--explore-border);border-radius:var(--radius);padding:16px 18px;margin:16px 0}
+.explore>h4{color:var(--explore);margin:0 0 .3em;font-size:1.05rem}
+.explore>h4::before{content:"\1F50D  "}
+.explore .task{margin-top:0}
+.think{background:var(--surface);border-radius:10px;padding:8px 12px;border:1px solid var(--think-border);font-size:.95rem}
+.think::before{content:"\1F914  Think: ";font-weight:600;color:var(--explore)}
+.stage{margin:12px 0;display:flex;flex-wrap:wrap;gap:14px;align-items:flex-start}
+.stage svg,.stage canvas{width:100%;max-width:640px;height:auto;background:#ffffff;color:#1e293b;border:1px solid var(--line);border-radius:10px;touch-action:none;user-select:none;-webkit-user-select:none}
+.stage .side{flex:1 1 220px;min-width:200px}
+@container (max-width:560px){.stage{flex-direction:column}.stage .side{width:100%}}
+.controls{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;margin:10px 0}
+.slider{display:flex;align-items:center;gap:8px;font-size:.95rem}
+.slider input[type=range]{width:170px;accent-color:var(--explore)}
+.sl-val{min-width:3.2em;font-weight:600;font-variant-numeric:tabular-nums}
+.readout{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:10px 14px;font-variant-numeric:tabular-nums;margin:8px 0}
+.readout table{border-collapse:collapse}
+.readout td,.readout th{padding:3px 10px;border-bottom:1px solid var(--line);text-align:left}
+.btn{font:inherit;font-size:.9rem;cursor:pointer;border:1px solid var(--brand);background:var(--brand);color:#fff;border-radius:9px;padding:6px 14px;text-decoration:none;display:inline-flex;align-items:center;gap:6px}
+.btn:hover{filter:brightness(1.08)}
+.btn.ghost{background:var(--surface);color:var(--brand)}
+.btn.sm{padding:2px 9px;font-size:.8rem}
+.top .btn.ghost{background:transparent;color:#e2e8f0;border-color:#475569}
+input[type=number],input[type=text],select{font:inherit;padding:5px 8px;border:1px solid var(--border-strong);border-radius:8px;background:var(--surface);color:var(--ink)}
+input[type=number]{width:7em}
+.ok-text{color:var(--ok);font-weight:600}.bad-text{color:var(--bad);font-weight:600}
+.pill{display:inline-block;padding:1px 9px;border-radius:999px;background:var(--tint);color:var(--brand-ink);font-size:.82rem}
+details.hint{margin:8px 0;background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:6px 12px}
+details.hint summary{cursor:pointer;font-weight:600;color:var(--brand-ink)}
+@media (prefers-reduced-motion:no-preference){
+  details.hint::details-content{interpolate-size:allow-keywords;block-size:0;overflow:clip;transition:block-size .22s ease,content-visibility .22s allow-discrete}
+  details.hint[open]::details-content{block-size:auto}
+}
+table.data{border-collapse:collapse;margin:8px 0;background:var(--surface)}
+table.data th,table.data td{border:1px solid var(--border-strong);padding:4px 10px;text-align:center}
+table.data th{background:var(--surface-2)}
+/* ---------- SVG drawing conventions ---------- */
+.handle{fill:var(--brand);stroke:#fff;stroke-width:2.5;cursor:grab;filter:drop-shadow(0 1px 2px rgba(0,0,0,.35))}
+.handle:hover{fill:var(--brand-ink)}
+.handle.dragging{cursor:grabbing}
+.lbl{font:600 15px "Times New Roman",serif;font-style:italic;fill:#1e293b;pointer-events:none}
+.lbl-s{font:13px "Segoe UI",sans-serif;fill:#64748b;pointer-events:none}
+.gridline{stroke:#eef2f7;stroke-width:1}
+.axis{stroke:#94a3b8;stroke-width:1.3}
+/* ---------- PURE HTML MATH TYPOGRAPHY ---------- */
+.math{font-family:"Cambria Math","Cambria","Times New Roman",serif;font-size:1.06em;white-space:nowrap}
+.math i,i.v{font-family:"Times New Roman",serif;font-style:italic}
+.eq{display:block;text-align:center;margin:.7em 0;font-family:"Cambria Math","Cambria","Times New Roman",serif;font-size:1.12em;line-height:2}
+.frac{display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;margin:0 .12em;line-height:1.2;font-size:.95em}
+.frac>span{display:block;padding:0 .25em;text-align:center}
+.frac>span:first-child{border-bottom:1.5px solid currentColor}
+.sqrt{white-space:nowrap}
+.sqrt>span{border-top:1.5px solid currentColor;padding:0 .12em;margin-left:.05em}
+.box{display:inline-block;min-width:1.6em;border:1.5px dashed var(--border-strong);border-radius:4px;text-align:center;padding:0 .2em}
+.hl1{color:var(--c1);font-weight:600}.hl2{color:var(--c2);font-weight:600}.hl3{color:var(--c3);font-weight:600}.hl4{color:var(--c4);font-weight:600}
+/* ---------- GeoGebra cards ---------- */
+.ggb-card{background:var(--ggb-bg);border:1px solid var(--ggb-border);border-radius:var(--radius);padding:14px 16px;margin:16px 0}
+.ggb-head{display:flex;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:4px}
+.ggb-badge{background:var(--ggb);color:#fff;font-size:.72rem;font-weight:700;letter-spacing:.04em;border-radius:6px;padding:2px 7px;text-transform:uppercase}
+.ggb-by{color:var(--muted);font-size:.85rem}
+.ggb-task{font-size:.95rem}
+.ggb-actions{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:8px}
+.ggb-card .btn{background:var(--ggb);border-color:var(--ggb);color:#fff}
+.ggb-card .btn.ghost{background:var(--surface);color:var(--ggb)}
+.ggb-note{color:var(--muted);font-size:.8rem}
+.ggb-frame{margin-top:12px;overflow:auto;background:#ffffff;border-radius:10px}
+.ggb-frame iframe{display:block;border:0;max-width:100%}
+/* ---------- Quick-check quiz ---------- */
+.quiz{border:1px solid var(--line);border-radius:var(--radius);padding:14px 16px;margin:18px 0;background:var(--surface-2)}
+.quiz-head{font-weight:700;color:var(--ok);margin-bottom:6px}
+.q-item{border-top:1px solid var(--line);padding:12px 0}
+.q-item:first-of-type{border-top:0}
+.q-top{display:flex;gap:8px;align-items:center;margin-bottom:4px}
+.q-no{font-weight:700;color:var(--muted)}
+.lv{font-size:.72rem;font-weight:700;border-radius:6px;padding:1px 7px}
+.lv1{background:var(--lv1-bg);color:var(--lv1-ink)}.lv2{background:var(--lv2-bg);color:var(--lv2-ink)}
+.q-item.done .q-no::after{content:" \2714";color:var(--ok)}
+.q-opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:8px;margin-top:8px}
+.q-opt{font:inherit;text-align:left;display:flex;gap:8px;align-items:center;background:var(--surface);border:1.5px solid var(--border-strong);border-radius:10px;padding:8px 12px;cursor:pointer;color:var(--ink)}
+.q-opt:hover:not(:disabled){border-color:var(--brand)}
+.q-opt:disabled{cursor:default}
+.q-letter{font-weight:700;color:var(--muted)}
+.q-opt.right{border-color:var(--ok);background:var(--ok-bg)}
+.q-opt.wrong{border-color:var(--bad);background:var(--bad-bg);opacity:.8}
+.q-input{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:8px}
+.q-fb{margin-top:8px;font-weight:600}
+.q-fb.ok{color:var(--ok)}.q-fb.bad{color:var(--bad)}
+.q-sol{margin-top:8px;background:var(--surface);border-left:4px solid var(--ok);border-radius:8px;padding:8px 12px;font-size:.95rem}
+.q-show{margin-left:4px}
+/* ---------- footer ---------- */
+.foot{border-top:1px solid var(--line);background:var(--card);padding:18px 0;font-size:.9rem}
+.foot .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
+#mx-errors{position:fixed;bottom:10px;left:10px;right:10px;background:var(--bad);color:#fff;padding:8px 12px;border-radius:8px;font:13px monospace;z-index:99}
+@media (max-width:640px){.sec{padding:18px 14px}.hero h1{font-size:1.55rem}.slider input[type=range]{width:130px}}
+@media print{.secnav,.top,.ggb-actions,.foot,.skip-link{display:none}.sec{box-shadow:none;border:1px solid #ccc;break-inside:avoid-page;content-visibility:visible}.hero{color:#000;background:none}}
+</style>
+<style>
+/* ---- Chapter-specific CSS ---- */
+.btn-grp{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.btn.active{background:var(--explore);border-color:var(--explore);color:#fff}
+.ctl-label{font-size:.85rem;font-weight:600;color:var(--muted);margin-right:4px}
+.verdict{border-radius:10px;padding:8px 12px;margin-top:8px;font-size:.92rem;font-weight:600;border:1px solid var(--line);background:var(--surface)}
+.verdict.ok{background:var(--ok-bg);color:var(--ok);border-color:var(--ok)}
+.verdict.warn{background:var(--warn-bg);color:var(--warn);border-color:var(--warn)}
+.verdict.bad{background:var(--bad-bg);color:var(--bad);border-color:var(--bad)}
+.ex-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:10px;margin:8px 0}
+.ex-col{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:10px 12px}
+.ex-col h5{margin:0 0 6px;font-size:.92rem;color:var(--brand-ink)}
+</style>
+</head>
+<body data-chapter="s2-ch01-errors-in-measurement" style="--ch:#0ea5e9;--ch2:#2563eb">
+<a class="skip-link" href="#main-content">Skip to main content</a>
+
+<header class="top">
+  <div class="wrap top-in">
+    <a href="../../index.html">&larr; F2 Math Hub 總目錄</a>
+    <div class="tools">
+      <span class="prog-pill" id="mx-prog">Quick checks: 0/0</span>
+      <button class="btn ghost sm" type="button" data-fs="-1" title="Smaller text" aria-label="Decrease text size">A&minus;</button>
+      <button class="btn ghost sm" type="button" data-fs="1" title="Larger text (projector)" aria-label="Increase text size">A+</button>
+      <button class="btn ghost sm" type="button" id="mx-theme" title="Switch theme (Auto / Light / Dark)" aria-label="Switch color theme">Theme: Auto</button>
+    </div>
+  </div>
+</header>
+
+<div class="hero">
+  <div class="wrap">
+    <p class="kicker">Secondary 2 &middot; Book 2A &middot; Chapter 1</p>
+    <h1>Errors in Measurement <span class="zh">度量的誤差</span></h1>
+    <p class="lead">Every physical measurement is only an approximation. Explore how scale intervals affect accuracy, how maximum absolute errors bound the true value, and how relative and percentage errors let us compare measurements fairly.</p>
+    <div class="objectives">
+      <h3>Learning objectives</h3>
+      <ul>
+        <li>Understand why measured values are approximate and how the scale interval of a measuring tool affects accuracy.</li>
+        <li>Find the absolute error, maximum absolute error, lower limit, upper limit, and range of an actual value.</li>
+        <li>Calculate relative errors and percentage errors, and use them to compare the accuracy of measurements.</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<nav class="secnav" aria-label="Chapter sections"><div class="wrap" id="secnav-in"></div></nav>
+
+<main class="wrap" id="main-content" tabindex="-1">
+
+  <!-- ==================== SECTION 1.1 ==================== -->
+  <section class="sec" id="s1-1" data-nav="1.1 Concept of Errors">
+    <div class="sec-head"><span class="sec-no">1.1</span><h2>Concept of Errors in Measurement</h2></div>
+    <p class="obj">Objective: Understand that actual values are unknown and all measured values are approximate, and relate scale intervals to the degree of accuracy.</p>
+
+    <div class="concept">
+      <h4>Key ideas</h4>
+      <p>In real life, when we measure a continuous quantity (such as length, weight, time, or temperature), the <b>actual value</b> is unknown and cannot be found exactly. Every <b>measured value</b> is an <b>approximate value</b> obtained by reading to the nearest scale mark on a measuring tool.</p>
+      <p>The <b>scale interval</b> (or division) of a measuring tool is the value represented by the smallest spacing between two adjacent scale marks. A measuring tool with a <b>smaller scale interval</b> gives a <b>higher degree of accuracy</b>.</p>
+    </div>
+
+    <div class="explore">
+      <h4>Exploration 1.1 &nbsp;Scale Interval &amp; Degree of Accuracy</h4>
+      <p class="task">Drag the right end of the wooden bar to change its length, and switch between rulers with different scale intervals (<span class="math">1 cm</span>, <span class="math">0.5 cm</span>, <span class="math">0.2 cm</span>, <span class="math">0.1 cm</span>). Watch how the reading to the nearest mark changes.</p>
+      <div class="stage">
+        <svg id="ex11" viewBox="0 0 600 265" aria-label="Interactive ruler with adjustable scale interval"></svg>
+        <div class="side">
+          <div class="controls" id="ex11-ctl"></div>
+          <div class="readout" id="ex11-out"></div>
+        </div>
+      </div>
+      <p class="think">Try clicking <b>Mystery length</b> (which hides the actual length, just like in real life) and switch from the <span class="math">1 cm</span> ruler to the <span class="math">0.1 cm</span> ruler. Why can we get a better estimate with a smaller scale interval, even though we still do not know the exact actual length?</p>
+    </div>
+
+    <div class="example">
+      <h4>Worked Example 1.1</h4>
+      <p><b>(a)</b> Peter measures the temperature of a cup of water with Thermometer <i>X</i> (scale interval <span class="math">1 &deg;C</span>) and Thermometer <i>Y</i> (scale interval <span class="math">0.2 &deg;C</span>). Which thermometer gives a more accurate measurement?</p>
+      <p><b>(b)</b> On a ruler where each <span class="math">1 cm</span> is divided into <span class="math">5</span> equal parts, the end of a key lies between <span class="math">6.2 cm</span> and <span class="math">6.4 cm</span>, and is closer to <span class="math">6.4 cm</span>. State the scale interval and the measured length.</p>
+      <details class="hint">
+        <summary>Show solution</summary>
+        <p><b>(a)</b> Since <span class="math">0.2 &deg;C &lt; 1 &deg;C</span>, Thermometer <i>Y</i> has a smaller scale interval, so it gives a <b>more accurate</b> measurement.</p>
+        <p><b>(b)</b> Scale interval = <span class="frac"><span>1 cm</span><span>5</span></span> = <span class="math">0.2 cm</span>. Reading to the nearest scale mark, the measured length is <span class="math">6.4 cm</span>.</p>
+      </details>
+    </div>
+
+    <div class="ggb-card" data-ggb="w7jwbjc8" data-title="Measuring Length with a Centimeter Ruler" data-author="Tim Brzezinski &amp; Anthony Or" data-h="500">
+      <p>Practice reading lengths on a centimetre ruler and observe how the position of an object aligns with scale marks.</p>
+    </div>
+
+    <div class="ggb-card" data-ggb="kqqs9phw" data-title="Scale Intervals and Degree of Accuracy" data-author="GeoGebra Content Team" data-h="500">
+      <p>Compare different scale intervals on measuring instruments and see how a finer scale interval improves accuracy.</p>
+    </div>
+
+    <div data-quiz="q1-1"></div>
+  </section>
+
+  <!-- ==================== SECTION 1.2 ==================== -->
+  <section class="sec" id="s1-2" data-nav="1.2 Max Absolute Errors">
+    <div class="sec-head"><span class="sec-no">1.2</span><h2>Maximum Absolute Errors</h2></div>
+    <p class="obj">Objective: Calculate absolute errors when the actual value is known, and determine the maximum absolute error, lower limit, and upper limit from a scale interval.</p>
+
+    <div class="sub" id="s1-2a">
+      <h3><span class="tag">A</span> Absolute Errors</h3>
+
+      <div class="concept">
+        <h4>Definition: Absolute error</h4>
+        <p>The <b>absolute error</b> of a measurement is the positive difference (or zero) between the measured value and the actual value:</p>
+        <p class="eq">Absolute error = |Measured value &minus; Actual value|</p>
+        <p>An absolute error is <b>never negative</b> (<span class="math">&ge; 0</span>) and carries the <b>same unit</b> as the measurement. A smaller absolute error means the measured value is closer to the actual value.</p>
+      </div>
+
+      <div class="explore">
+        <h4>Exploration 1.2A &nbsp;Overestimates, Underestimates &amp; Absolute Error</h4>
+        <p class="task">Drag the blue <b>Measured value</b> pointer along the number line and adjust the <b>Actual value</b> slider. Compare the signed difference (<span class="math">Measured &minus; Actual</span>) with the absolute error (<span class="math">|Measured &minus; Actual|</span>).</p>
+        <div class="stage">
+          <svg id="ex12a" viewBox="0 0 600 235" aria-label="Absolute error on a number line"></svg>
+          <div class="side">
+            <div class="controls" id="ex12a-ctl"></div>
+            <div class="readout" id="ex12a-out"></div>
+          </div>
+        </div>
+        <p class="think">Suppose the actual length of a rod is <span class="math">15.0 cm</span>. Student A measures <span class="math">16.2 cm</span> and Student B measures <span class="math">13.8 cm</span>. Do they have the same absolute error? Why is absolute error defined with absolute value brackets?</p>
+      </div>
+
+      <div class="example">
+        <h4>Worked Example 1.2A</h4>
+        <p>The actual mass of a textbook is <span class="math">640 g</span>. Using two different scales, Carmen measures it as <span class="math">634 g</span> and Leo measures it as <span class="math">648 g</span>. Find the absolute error of each measurement. Whose measurement is more accurate?</p>
+        <details class="hint">
+          <summary>Show solution</summary>
+          <p>Carmen's absolute error = <span class="math">|634 &minus; 640| = |&minus;6| = 6 g</span>.</p>
+          <p>Leo's absolute error = <span class="math">|648 &minus; 640| = 8 g</span>.</p>
+          <p>Since <span class="math">6 g &lt; 8 g</span>, Carmen's measurement has a smaller absolute error and is therefore <b>more accurate</b>.</p>
+        </details>
+      </div>
+
+      <div class="ggb-card" data-ggb="bsq57h5b" data-title="Calculating Absolute, Relative, and Percent Error" data-author="GeoGebra Content Team" data-h="500">
+        <p>Enter or adjust measured and actual values to see how absolute error is calculated step by step.</p>
+      </div>
+
+      <div data-quiz="q1-2a"></div>
+    </div>
+
+    <div class="sub" id="s1-2b">
+      <h3><span class="tag">B</span> Maximum Absolute Errors and Error Intervals</h3>
+
+      <div class="concept">
+        <h4>Key formulas: Maximum absolute error &amp; error interval</h4>
+        <p>In practice, the actual value is unknown, so we cannot find the exact absolute error. However, when a measurement is taken to the nearest scale mark, the error can never exceed half of one scale interval:</p>
+        <p class="eq">Maximum absolute error = <span class="frac"><span>1</span><span>2</span></span> &times; Scale interval</p>
+        <p>From the measured value and maximum absolute error, we can bound the actual value between two limits:</p>
+        <p class="eq">Lower limit = Measured value &minus; Maximum absolute error<br>Upper limit = Measured value + Maximum absolute error</p>
+        <p class="eq"><span class="hl3">Lower limit &le; Actual value &lt; Upper limit</span></p>
+      </div>
+
+      <div class="note">
+        <b>Why <span class="math">&le;</span> on the left and <span class="math">&lt;</span> on the right?</b> Under the standard round-to-nearest convention, a value exactly halfway between two marks rounds up. For example, if a length is measured as <span class="math">15 cm</span> (nearest <span class="math">1 cm</span>), <span class="math">14.5 cm</span> rounds to <span class="math">15 cm</span> (so <span class="math">14.5</span> is included: <span class="math">&le;</span>), whereas <span class="math">15.5 cm</span> rounds up to <span class="math">16 cm</span> (so <span class="math">15.5</span> is excluded: <span class="math">&lt;</span>).
+      </div>
+
+      <div class="concept">
+        <h4>Methods of reducing errors in measurement</h4>
+        <ul>
+          <li><b>Use a tool with a smaller scale interval</b> (e.g. a vernier caliper or a <span class="math">0.1 cm</span> ruler instead of a <span class="math">1 cm</span> ruler).</li>
+          <li><b>Measure multiple identical objects together</b> and divide by the total number of objects (e.g. measure the thickness of <span class="math">100</span> sheets of paper together, then divide by <span class="math">100</span> &mdash; this also divides the maximum absolute error per sheet by <span class="math">100</span>!).</li>
+          <li><b>Read vertically at eye level</b> to avoid parallax error, and check that the tool starts cleanly at zero.</li>
+        </ul>
+      </div>
+
+      <div class="explore">
+        <h4>Exploration 1.2B &nbsp;Error Intervals &amp; Boundary Limits</h4>
+        <p class="task">Choose a <b>Scale interval</b> and adjust the <b>Measured value</b>. Drag the test pin (<b>Actual value</b>) along the number line to see which actual values round to the measured value, and test the exact Lower Limit (<span class="math">&le;</span>) and Upper Limit (<span class="math">&lt;</span>)!</p>
+        <div class="stage">
+          <svg id="ex12b" viewBox="0 0 600 260" aria-label="Error interval with lower and upper limits"></svg>
+          <div class="side">
+            <div class="controls" id="ex12b-ctl"></div>
+            <div class="readout" id="ex12b-out"></div>
+          </div>
+        </div>
+        <p class="think">Watch the green shaded interval as you shrink the scale interval from <span class="math">2 cm</span> down to <span class="math">0.1 cm</span>. What happens to the width of the error interval, and why does clicking <b>Test Upper Limit</b> turn the pin red?</p>
+      </div>
+
+      <div class="example">
+        <h4>Worked Example 1.2B (1) &mdash; Finding limits</h4>
+        <p>The mass of a parcel is measured as <span class="math">2.4 kg</span> using a weighing scale with a scale interval of <span class="math">0.2 kg</span>. Find:</p>
+        <p><b>(a)</b> the maximum absolute error of the measurement;<br><b>(b)</b> the lower limit and upper limit of the actual mass;<br><b>(c)</b> the range of the actual mass <i>m</i> kg.</p>
+        <details class="hint">
+          <summary>Show solution</summary>
+          <p><b>(a)</b> Maximum absolute error = <span class="frac"><span>1</span><span>2</span></span> &times; <span class="math">0.2 kg</span> = <span class="math">0.1 kg</span>.</p>
+          <p><b>(b)</b> Lower limit = <span class="math">2.4 &minus; 0.1 = 2.3 kg</span>; &nbsp;Upper limit = <span class="math">2.4 + 0.1 = 2.5 kg</span>.</p>
+          <p><b>(c)</b> The range of the actual mass is <span class="math">2.3 &le; <i>m</i> &lt; 2.5</span>.</p>
+        </details>
+      </div>
+
+      <div class="example">
+        <h4>Worked Example 1.2B (2) &mdash; Reducing error &amp; perimeter limits</h4>
+        <p><b>(a)</b> The thickness of <span class="math">200</span> identical sheets of paper is measured as <span class="math">2.4 cm</span>, correct to the nearest <span class="math">0.1 cm</span>. Estimate the thickness of one sheet and find its maximum absolute error.</p>
+        <p><b>(b)</b> The length and width of a rectangular bookmark are measured as <span class="math">14 cm</span> and <span class="math">5 cm</span> respectively, both correct to the nearest <span class="math">1 cm</span>. Find the range of the actual perimeter <i>P</i> cm of the bookmark.</p>
+        <details class="hint">
+          <summary>Show solution</summary>
+          <p><b>(a)</b> Estimated thickness of 1 sheet = <span class="frac"><span>2.4 cm</span><span>200</span></span> = <span class="math">0.012 cm</span>.<br>
+          Max abs error of 200 sheets = <span class="frac"><span>1</span><span>2</span></span> &times; <span class="math">0.1</span> = <span class="math">0.05 cm</span>.<br>
+          Max abs error of 1 sheet = <span class="frac"><span>0.05 cm</span><span>200</span></span> = <span class="math">0.00025 cm</span>.</p>
+          <p><b>(b)</b> Max abs error for each side = <span class="frac"><span>1</span><span>2</span></span> &times; <span class="math">1</span> = <span class="math">0.5 cm</span>.<br>
+          Lower limit of length = <span class="math">13.5 cm</span>, upper limit = <span class="math">14.5 cm</span>.<br>
+          Lower limit of width = <span class="math">4.5 cm</span>, upper limit = <span class="math">5.5 cm</span>.<br>
+          Lower limit of <i>P</i> = <span class="math">2 &times; (13.5 + 4.5) = 36 cm</span>; &nbsp;Upper limit of <i>P</i> = <span class="math">2 &times; (14.5 + 5.5) = 40 cm</span>.<br>
+          Therefore, <span class="math">36 &le; <i>P</i> &lt; 40</span>.</p>
+        </details>
+      </div>
+
+      <div class="ggb-card" data-ggb="sZN7kF7J" data-title="Errors in Measurement" data-author="Anthony Or" data-h="520">
+        <p>Explore how different measuring tools lead to different maximum absolute errors and error intervals.</p>
+      </div>
+
+      <div class="ggb-card" data-ggb="HSy3NRFa" data-title="Maximum Absolute Error and Error Interval" data-author="Eric Chiu" data-h="520">
+        <p>Adjust the measured value and scale interval to visualize the lower limit, upper limit, and range of the actual value.</p>
+      </div>
+
+      <div data-quiz="q1-2b"></div>
+    </div>
+  </section>
+
+  <!-- ==================== SECTION 1.3 ==================== -->
+  <section class="sec" id="s1-3" data-nav="1.3 Relative &amp; Percentage Errors">
+    <div class="sec-head"><span class="sec-no">1.3</span><h2>Relative Errors and Percentage Errors</h2></div>
+    <p class="obj">Objective: Understand why maximum absolute error alone cannot judge accuracy, and calculate relative errors and percentage errors to compare measurements.</p>
+
+    <div class="concept">
+      <h4>Shortcoming of maximum absolute error</h4>
+      <p>Suppose you measure a <span class="math">5 cm</span> eraser and a <span class="math">100 m</span> (<span class="math">10 000 cm</span>) running track, both with a maximum absolute error of <span class="math">0.5 cm</span>. Even though the maximum absolute errors are identical (<span class="math">0.5 cm</span>), being off by <span class="math">0.5 cm</span> on a <span class="math">5 cm</span> eraser is a huge error (<span class="math">10%</span>), whereas <span class="math">0.5 cm</span> on a <span class="math">100 m</span> track is tiny (<span class="math">0.005%</span>)!</p>
+      <p>Thus, <b>maximum absolute error alone cannot tell us how accurate a measurement is</b> without comparing it to the size of the measured value.</p>
+    </div>
+
+    <div class="concept">
+      <h4>Key formulas: Relative error &amp; percentage error</h4>
+      <p class="eq">Relative error = <span class="frac"><span>Maximum absolute error</span><span>Measured value</span></span></p>
+      <p class="eq">Percentage error = Relative error &times; <span class="math">100%</span> = <span class="frac"><span>Maximum absolute error</span><span>Measured value</span></span> &times; <span class="math">100%</span></p>
+      <p><b>Important notes:</b></p>
+      <ul>
+        <li>Make sure the numerator and denominator are in the <b>same unit</b> before dividing.</li>
+        <li><b>Relative error has NO unit</b> (it is a pure fraction or decimal).</li>
+        <li>A <b>smaller</b> relative error (or percentage error) indicates a <b>more accurate</b> measurement.</li>
+      </ul>
+    </div>
+
+    <div class="explore">
+      <h4>Exploration 1.3 &nbsp;Relative Error vs Maximum Absolute Error Comparator</h4>
+      <p class="task">Compare two measurements <b>A</b> and <b>B</b>. Try the preset scenarios or drag the sliders to see how a measurement with a <em>larger</em> maximum absolute error can actually have a <em>smaller</em> percentage error (and therefore be <b>more accurate</b>)!</p>
+      <div class="stage">
+        <svg id="ex13" viewBox="0 0 600 265" aria-label="Comparator for maximum absolute error and percentage error"></svg>
+        <div class="side">
+          <div class="controls" id="ex13-ctl"></div>
+          <div class="readout" id="ex13-out"></div>
+        </div>
+      </div>
+      <p class="think">Click the second preset (<b>Larger Abs Error, Worse vs Better</b>). Measurement B has a maximum absolute error <span class="math">5</span> times larger than A (<span class="math">0.5 cm</span> vs <span class="math">0.1 cm</span>). Why is Measurement B still <b>5 times more accurate</b> than Measurement A?</p>
+    </div>
+
+    <div class="example">
+      <h4>Worked Example 1.3 (1) &mdash; Finding relative &amp; percentage errors</h4>
+      <p>The length of a classroom whiteboard is measured as <span class="math">2.5 m</span>, correct to the nearest <span class="math">0.1 m</span>. Find the relative error and percentage error of this measurement.</p>
+      <details class="hint">
+        <summary>Show solution</summary>
+        <p>Maximum absolute error = <span class="frac"><span>1</span><span>2</span></span> &times; <span class="math">0.1 m</span> = <span class="math">0.05 m</span>.</p>
+        <p>Relative error = <span class="frac"><span>0.05 m</span><span>2.5 m</span></span> = <span class="frac"><span>1</span><span>50</span></span> = <span class="math">0.02</span>.</p>
+        <p>Percentage error = <span class="math">0.02 &times; 100% = 2%</span>.</p>
+      </details>
+    </div>
+
+    <div class="example">
+      <h4>Worked Example 1.3 (2) &mdash; Comparing accuracy &amp; reverse calculation</h4>
+      <p><b>(a)</b> A bag of flour is measured as <span class="math">1.5 kg</span> (scale interval <span class="math">0.1 kg</span>), and a gold ring is measured as <span class="math">10 g</span> (scale interval <span class="math">0.5 g</span>). Which measurement is more accurate?</p>
+      <p><b>(b)</b> The height of a door is measured as <span class="math">200 cm</span> with a percentage error of <span class="math">1.5%</span>. Find the maximum absolute error and the lower limit of the actual height.</p>
+      <details class="hint">
+        <summary>Show solution</summary>
+        <p><b>(a)</b> Flour: max abs error = <span class="frac"><span>1</span><span>2</span></span> &times; <span class="math">0.1</span> = <span class="math">0.05 kg</span>.<br>
+        Percentage error of flour = <span class="frac"><span>0.05</span><span>1.5</span></span> &times; <span class="math">100%</span> &asymp; <span class="math">3.33%</span>.<br>
+        Ring: max abs error = <span class="frac"><span>1</span><span>2</span></span> &times; <span class="math">0.5</span> = <span class="math">0.25 g</span>.<br>
+        Percentage error of ring = <span class="frac"><span>0.25</span><span>10</span></span> &times; <span class="math">100%</span> = <span class="math">2.5%</span>.<br>
+        Since <span class="math">2.5% &lt; 3.33%</span>, the measurement of the <b>gold ring</b> is more accurate.</p>
+        <p><b>(b)</b> Maximum absolute error = <span class="math">200 cm &times; 1.5% = 200 &times; 0.015 = 3 cm</span>.<br>
+        Lower limit of actual height = <span class="math">200 &minus; 3 = 197 cm</span>.</p>
+      </details>
+    </div>
+
+    <div class="ggb-card" data-ggb="mK7QT7cy" data-title="Relative Error" data-author="Tom Owsiak" data-h="500">
+      <p>Investigate how relative error compares the size of an error against the measured or actual quantity.</p>
+    </div>
+
+    <div class="ggb-card" data-ggb="ejusjkj8" data-title="Percent Error: IM 7.4.14" data-author="Illustrative Mathematics" data-h="520">
+      <p>Work through interactive scenarios calculating percent error and interpreting what percent error tells us about precision.</p>
+    </div>
+
+    <div data-quiz="q1-3"></div>
+  </section>
+
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <span><a href="../../index.html">&larr; Back to Hub</a></span>
+    <span><a href="../s2-ch02-identities-factorization/index.html">Chapter 2: Identities and Factorization &rarr;</a></span>
+  </div>
+</footer>
+<div id="mx-errors" role="alert" hidden></div>
+
+<script>
+/* =====================================================================
+   F2 MATH INTERACTIVE — SHARED TOOLKIT "MX" v1
+   Keep this <script> block IDENTICAL in every chapter (copy verbatim).
+   RULES: no template literals, no literal dollar sign anywhere.
+   ===================================================================== */
+(function(){
+'use strict';
+var MX = window.MX = {};
+MX.errors = [];
+function showErr(msg){
+  MX.errors.push(msg);
+  var b = document.getElementById('mx-errors');
+  if (b){ b.hidden = false; b.textContent = 'Script error: ' + MX.errors.join(' | '); }
+}
+MX.reportError = showErr;
+window.addEventListener('error', function(e){ showErr(String(e.message || e)); });
+
+/* ---- DOM helpers ---- */
+MX.q = function(s, r){ return (r || document).querySelector(s); };
+MX.qa = function(s, r){ return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
+MX.el = function(tag, attrs, html){
+  var e = document.createElement(tag);
+  if (attrs){ for (var k in attrs){ if (k === 'class') e.className = attrs[k]; else e.setAttribute(k, attrs[k]); } }
+  if (html != null) e.innerHTML = html;
+  return e;
+};
+MX.NS = 'http://www.w3.org/2000/svg';
+MX.svg = function(tag, attrs, parent){
+  var e = document.createElementNS(MX.NS, tag);
+  if (attrs){ for (var k in attrs) e.setAttribute(k, attrs[k]); }
+  if (parent) parent.appendChild(e);
+  return e;
+};
+MX.attr = function(e, attrs){ for (var k in attrs) e.setAttribute(k, attrs[k]); return e; };
+MX.clear = function(e){ while (e.firstChild) e.removeChild(e.firstChild); return e; };
+
+/* ---- number helpers (output HTML strings) ---- */
+MX.clamp = function(x, a, b){ return Math.max(a, Math.min(b, x)); };
+MX.round = function(x, dp){ var p = Math.pow(10, dp || 0); return Math.round(x * p) / p; };
+MX.gcd = function(a, b){ a = Math.abs(a); b = Math.abs(b); while (b){ var t = b; b = a % b; a = t; } return a; };
+MX.lcm = function(a, b){ return Math.abs(a * b) / MX.gcd(a, b); };
+/* MX.num(x, dp): rounds to dp (default 2), drops trailing zeros, uses &minus; */
+MX.num = function(x, dp){
+  if (dp == null) dp = 2;
+  var r = MX.round(x, dp);
+  if (r === 0) return '0';
+  var s = String(Math.abs(r));
+  return (r < 0 ? '&minus;' : '') + s;
+};
+/* MX.fixed(x, dp): fixed decimals, uses &minus; */
+MX.fixed = function(x, dp){
+  var s = Math.abs(x).toFixed(dp);
+  return (x < 0 && Number(s) !== 0 ? '&minus;' : '') + s;
+};
+MX.frac = function(n, d){ return '<span class="frac"><span>' + n + '</span><span>' + d + '</span></span>'; };
+MX.sqrt = function(x){ return '<span class="sqrt">&radic;<span>' + x + '</span></span>'; };
+MX.v = function(name){ return '<i>' + name + '</i>'; };
+/* signed term for building expressions: MX.signed(-3) -> " &minus; 3", MX.signed(3) -> " + 3" */
+MX.signed = function(x, dp){ return (x < 0 ? ' &minus; ' : ' + ') + MX.num(Math.abs(x), dp); };
+
+/* ---- geometry helpers ---- */
+MX.rad = function(d){ return d * Math.PI / 180; };
+MX.deg = function(r){ return r * 180 / Math.PI; };
+MX.dist = function(a, b){ return Math.hypot(a.x - b.x, a.y - b.y); };
+MX.mid = function(a, b){ return { x: (a.x + b.x) / 2, y: (a.y + b.y) / 2 }; };
+/* angle ABC (at vertex B) in degrees, 0..180 */
+MX.angle = function(A, B, C){
+  var v1x = A.x - B.x, v1y = A.y - B.y, v2x = C.x - B.x, v2y = C.y - B.y;
+  var c = (v1x * v2x + v1y * v2y) / (Math.hypot(v1x, v1y) * Math.hypot(v2x, v2y) || 1);
+  return MX.deg(Math.acos(MX.clamp(c, -1, 1)));
+};
+/* SVG path for an angle arc at B between rays BA and BC, radius r */
+MX.arcPath = function(A, B, C, r){
+  var a1 = Math.atan2(A.y - B.y, A.x - B.x), a2 = Math.atan2(C.y - B.y, C.x - B.x);
+  var d = a2 - a1; while (d <= -Math.PI) d += 2 * Math.PI; while (d > Math.PI) d -= 2 * Math.PI;
+  var p1 = { x: B.x + r * Math.cos(a1), y: B.y + r * Math.sin(a1) };
+  var p2 = { x: B.x + r * Math.cos(a1 + d), y: B.y + r * Math.sin(a1 + d) };
+  return 'M' + B.x + ' ' + B.y + ' L' + p1.x + ' ' + p1.y + ' A' + r + ' ' + r + ' 0 0 ' + (d > 0 ? 1 : 0) + ' ' + p2.x + ' ' + p2.y + ' Z';
+};
+/* point on the angle bisector at B, distance r (for placing angle labels) */
+MX.bisectorPoint = function(A, B, C, r){
+  var a1 = Math.atan2(A.y - B.y, A.x - B.x), a2 = Math.atan2(C.y - B.y, C.x - B.x);
+  var d = a2 - a1; while (d <= -Math.PI) d += 2 * Math.PI; while (d > Math.PI) d -= 2 * Math.PI;
+  var m = a1 + d / 2;
+  return { x: B.x + r * Math.cos(m), y: B.y + r * Math.sin(m) };
+};
+
+/* ---- pointer / dragging ---- */
+MX.pointer = function(svg, evt){
+  var pt = svg.createSVGPoint(); pt.x = evt.clientX; pt.y = evt.clientY;
+  var m = svg.getScreenCTM(); if (!m) return { x: 0, y: 0 };
+  var p = pt.matrixTransform(m.inverse());
+  return { x: p.x, y: p.y };
+};
+/* MX.draggable(svg, element, { onMove: function(x,y){}, constrain: function(x,y){ return {x:..,y:..}; }, onEnd: fn }) */
+MX.draggable = function(svg, el, opts){
+  var active = false;
+  el.classList.add('drag'); el.style.touchAction = 'none';
+  el.addEventListener('pointerdown', function(e){ active = true; el.classList.add('dragging'); try { el.setPointerCapture(e.pointerId); } catch (err) {} e.preventDefault(); });
+  el.addEventListener('pointermove', function(e){
+    if (!active) return;
+    var p = MX.pointer(svg, e);
+    if (opts.constrain){ var c = opts.constrain(p.x, p.y); if (c) p = c; }
+    opts.onMove(p.x, p.y);
+  });
+  function end(){ if (active){ active = false; el.classList.remove('dragging'); if (opts.onEnd) opts.onEnd(); } }
+  el.addEventListener('pointerup', end); el.addEventListener('pointercancel', end);
+};
+
+/* ---- sliders ----
+   MX.slider(parentOrSelector, {label, min, max, step, value, format: fn(v)->html, onInput: fn(v)})
+   Calls onInput once immediately (unless silent:true). Returns the <input>. */
+MX.slider = function(parent, o){
+  var p = typeof parent === 'string' ? MX.q(parent) : parent;
+  var wrap = MX.el('label', { 'class': 'slider' });
+  wrap.appendChild(MX.el('span', { 'class': 'sl-lab' }, o.label || ''));
+  var inp = MX.el('input', { type: 'range', min: o.min, max: o.max, step: o.step || 1, value: o.value });
+  var out = MX.el('output', { 'class': 'sl-val' });
+  wrap.appendChild(inp); wrap.appendChild(out); p.appendChild(wrap);
+  function upd(){ var v = parseFloat(inp.value); out.innerHTML = o.format ? o.format(v) : String(v); if (o.onInput) o.onInput(v); }
+  inp.addEventListener('input', upd);
+  inp.refresh = upd;
+  if (!o.silent) upd();
+  return inp;
+};
+
+/* ---- storage & progress ---- */
+var store = (function(){ try { var k = '__mx'; localStorage.setItem(k, k); localStorage.removeItem(k); return localStorage; } catch (e) { return null; } })();
+MX.store = store;
+MX.chapter = document.body.getAttribute('data-chapter') || 'unknown';
+var KEY = 'f2math:' + MX.chapter;
+var prog = { done: {} };
+try { if (store){ var saved = JSON.parse(store.getItem(KEY) || 'null'); if (saved && saved.done) prog.done = saved.done; } } catch (e) {}
+function updateProgress(){
+  var items = MX.qa('.q-item');
+  var n = 0;
+  items.forEach(function(it){ if (prog.done[it.getAttribute('data-qid')]){ n++; it.classList.add('done'); } });
+  var pill = document.getElementById('mx-prog');
+  if (pill) pill.textContent = 'Quick checks: ' + n + '/' + items.length;
+  if (store){ try { store.setItem(KEY, JSON.stringify({ done: prog.done, count: n, total: items.length, updated: Date.now() })); } catch (e) {} }
+}
+MX.markDone = function(qid){ prog.done[qid] = 1; updateProgress(); };
+
+/* ---- quick-check quiz ----
+   MX.quiz('q1-2a', [ item, ... ])  renders into <div data-quiz="q1-2a"></div>
+   item (multiple choice): { level:1|2, question_html, options:[html,...], answer: index, solution_html }
+   item (numeric):         { level, question_html, answer: number | [numbers], tol: 0.01, unit_html, solution_html }
+   item (short text):      { level, question_html, accept: ['3:4', ...], solution_html }   (compared ignoring spaces/case)
+   Numeric answers accept decimals, negatives and fractions such as 3/4 or -5/2. */
+function parseNum(s){
+  s = String(s).replace(/\s+/g, '').replace(/\u2212/g, '-');
+  if (s === '') return NaN;
+  if (s.indexOf('/') > 0){ var p = s.split('/'); if (p.length === 2) return parseFloat(p[0]) / parseFloat(p[1]); return NaN; }
+  return Number(s);
+}
+MX.parseNum = parseNum;
+function norm(s){ return String(s).toLowerCase().replace(/\s+/g, '').replace(/\u2212/g, '-'); }
+MX.quiz = function(id, items){
+  var box = MX.q('[data-quiz="' + id + '"]');
+  if (!box){ showErr('Quiz container missing: ' + id); return; }
+  box.classList.add('quiz');
+  box.appendChild(MX.el('div', { 'class': 'quiz-head' }, '&#10003; Quick Check'));
+  items.forEach(function(it, i){
+    var qid = id + '-' + (i + 1);
+    var card = MX.el('div', { 'class': 'q-item', 'data-qid': qid });
+    var lv = it.level ? '<span class="lv lv' + it.level + '">Level ' + it.level + '</span>' : '';
+    card.innerHTML = '<div class="q-top"><span class="q-no">Q' + (i + 1) + '</span>' + lv + '</div><div class="q-text">' + it.question_html + '</div>';
+    var fb = MX.el('div', { 'class': 'q-fb', 'aria-live': 'polite' }); fb.hidden = true;
+    var sol = MX.el('div', { 'class': 'q-sol' }, '<b>Solution</b><div>' + (it.solution_html || '') + '</div>'); sol.hidden = true;
+    var showBtn = MX.el('button', { 'class': 'btn ghost sm q-show', type: 'button' }, 'Show solution'); showBtn.hidden = true;
+    showBtn.addEventListener('click', function(){ sol.hidden = false; showBtn.hidden = true; });
+    function win(){ card.classList.add('answered'); fb.hidden = false; fb.className = 'q-fb ok'; fb.innerHTML = '&#10004; Correct!'; sol.hidden = false; showBtn.hidden = true; MX.markDone(qid); }
+    function lose(msg){ fb.hidden = false; fb.className = 'q-fb bad'; fb.innerHTML = msg || '&#10008; Not quite &mdash; try again.'; if (sol.hidden) showBtn.hidden = false; }
+    if (it.options){
+      var opts = MX.el('div', { 'class': 'q-opts' });
+      it.options.forEach(function(o, j){
+        var b = MX.el('button', { 'class': 'q-opt', type: 'button' }, '<span class="q-letter">' + String.fromCharCode(65 + j) + '</span><span>' + o + '</span>');
+        b.addEventListener('click', function(){
+          if (card.classList.contains('answered')) return;
+          if (j === it.answer){ b.classList.add('right'); MX.qa('.q-opt', opts).forEach(function(x){ x.disabled = true; }); win(); }
+          else { b.classList.add('wrong'); b.disabled = true; lose(); }
+        });
+        opts.appendChild(b);
+      });
+      card.appendChild(opts);
+    } else {
+      var row = MX.el('div', { 'class': 'q-input' });
+      var inp = MX.el('input', { type: 'text', inputmode: it.accept ? 'text' : 'decimal', placeholder: 'Your answer', 'aria-label': 'Answer' });
+      var chk = MX.el('button', { 'class': 'btn sm', type: 'button' }, 'Check');
+      row.appendChild(inp);
+      if (it.unit_html) row.appendChild(MX.el('span', null, it.unit_html));
+      row.appendChild(chk);
+      card.appendChild(row);
+      var check = function(){
+        if (card.classList.contains('answered')) return;
+        var ok = false;
+        if (it.accept){ var u = norm(inp.value); ok = it.accept.some(function(a){ return norm(a) === u; }); }
+        else {
+          var v = parseNum(inp.value);
+          if (isNaN(v)){ lose('Please enter a number (decimals or fractions like 3/4).'); return; }
+          var tol = it.tol != null ? it.tol : 1e-6;
+          var ans = [].concat(it.answer);
+          ok = ans.some(function(a){ return Math.abs(v - a) <= tol; });
+        }
+        if (ok){ inp.disabled = true; chk.disabled = true; win(); } else lose();
+      };
+      chk.addEventListener('click', check);
+      inp.addEventListener('keydown', function(e){ if (e.key === 'Enter' && !e.isComposing && e.keyCode !== 229){ e.preventDefault(); check(); } });
+    }
+    card.appendChild(fb); card.appendChild(showBtn); card.appendChild(sol);
+    box.appendChild(card);
+  });
+};
+
+/* ---- GeoGebra sample cards (lazy-loaded; page works fully offline without them) ----
+   <div class="ggb-card" data-ggb="MATERIAL_ID" data-title="..." data-author="..." data-h="520"><p>Task...</p></div> */
+MX.ggbInit = function(){
+  MX.qa('.ggb-card[data-ggb]').forEach(function(c){
+    if (c.getAttribute('data-ready')) return;
+    c.setAttribute('data-ready', '1');
+    var id = c.getAttribute('data-ggb');
+    var title = c.getAttribute('data-title') || 'GeoGebra applet';
+    var author = c.getAttribute('data-author');
+    var h = parseInt(c.getAttribute('data-h') || '520', 10);
+    var url = 'https://www.geogebra.org/m/' + id;
+    var task = c.innerHTML;
+    c.innerHTML = '<div class="ggb-head"><span class="ggb-badge">GeoGebra</span><b></b>' + (author ? '<span class="ggb-by"></span>' : '') + '</div>' +
+      '<div class="ggb-task">' + task + '</div>' +
+      '<div class="ggb-actions"><button class="btn ggb-load" type="button">&#9654; Load applet here</button>' +
+      '<a class="btn ghost" target="_blank" rel="noopener">Open on geogebra.org &#8599;</a><span class="ggb-note">Requires internet</span></div>' +
+      '<div class="ggb-frame" hidden></div>';
+    c.querySelector('.ggb-head b').textContent = title;
+    if (author) c.querySelector('.ggb-by').textContent = 'by ' + author;
+    c.querySelector('a.btn').setAttribute('href', url);
+    c.querySelector('.ggb-load').addEventListener('click', function(){
+      var f = c.querySelector('.ggb-frame');
+      f.hidden = false;
+      var w = Math.max(300, Math.min(1000, Math.round(c.clientWidth - 34)));
+      var src = 'https://www.geogebra.org/material/iframe/id/' + id + '/width/' + w + '/height/' + h +
+        '/border/888888/sfsb/true/smb/false/stb/false/stbh/false/ai/false/asb/false/sri/false/rc/false/ld/false/sdz/false/ctl/false';
+      MX.clear(f);
+      var fr = MX.el('iframe', { src: src, width: w, height: h, allowfullscreen: '', title: title, loading: 'lazy' });
+      f.appendChild(fr);
+      this.innerHTML = '&#8635; Reload applet';
+    });
+  });
+};
+
+/* ---- section nav with scroll-spy (native CSS scroll-target-group + IO fallback) ---- */
+MX.navInit = function(){
+  var nav = document.getElementById('secnav-in'); if (!nav) return;
+  var secs = MX.qa('main section.sec[id]');
+  var links = {};
+  secs.forEach(function(s){ var a = MX.el('a', { href: '#' + s.id }); a.textContent = s.getAttribute('data-nav') || s.id; nav.appendChild(a); links[s.id] = a; });
+  if (window.CSS && CSS.supports && CSS.supports('scroll-target-group: auto')) return;
+  if (!('IntersectionObserver' in window)) return;
+  var io = new IntersectionObserver(function(ents){
+    ents.forEach(function(en){
+      if (en.isIntersecting){
+        MX.qa('a', nav).forEach(function(a){ a.classList.remove('on'); });
+        var a = links[en.target.id]; if (a){ a.classList.add('on'); if (a.scrollIntoView && nav.scrollWidth > nav.clientWidth) nav.scrollLeft = a.offsetLeft - 40; }
+      }
+    });
+  }, { rootMargin: '-30% 0px -60% 0px' });
+  secs.forEach(function(s){ io.observe(s); });
+};
+
+/* ---- font size (projector mode, respects OS root font scale via %) ---- */
+function fontInit(){
+  var pct = 100;
+  try { if (store && store.getItem('f2math:fsPct')) pct = parseFloat(store.getItem('f2math:fsPct')) || 100; } catch (e) {}
+  function apply(){ document.documentElement.style.fontSize = pct + '%'; }
+  apply();
+  MX.qa('[data-fs]').forEach(function(b){
+    b.addEventListener('click', function(){
+      pct = MX.clamp(pct + 12.5 * parseInt(b.getAttribute('data-fs'), 10), 75, 175); apply();
+      try { if (store) store.setItem('f2math:fsPct', String(pct)); } catch (e) {}
+    });
+  });
+}
+
+/* ---- theme toggle (syncs meta[name="color-scheme"] and localStorage) ---- */
+function themeInit(){
+  var btn = document.getElementById('mx-theme');
+  var meta = MX.q('meta[name="color-scheme"]');
+  if (!btn || !meta) return;
+  var modes = ['light dark', 'light', 'dark'];
+  var labels = { 'light dark': 'Theme: Auto', 'light': 'Theme: Light', 'dark': 'Theme: Dark' };
+  var cur = meta.getAttribute('content') || 'light dark';
+  if (modes.indexOf(cur) < 0) cur = 'light dark';
+  function apply(){
+    meta.setAttribute('content', cur);
+    btn.textContent = labels[cur];
+  }
+  apply();
+  btn.addEventListener('click', function(){
+    cur = modes[(modes.indexOf(cur) + 1) % modes.length];
+    apply();
+    try { if (store){ if (cur === 'light dark') store.removeItem('f2math:theme'); else store.setItem('f2math:theme', cur); } } catch (e) {}
+  });
+}
+
+MX.navInit();
+fontInit();
+themeInit();
+document.addEventListener('DOMContentLoaded', function(){
+  MX.ggbInit();
+  updateProgress();
+  document.body.setAttribute('data-mx-ready', '1');
+});
+})();
+</script>
+
+<script>
+/* =====================================================================
+   CHAPTER SCRIPT — activities and quizzes for Chapter 1.
+   Wrap each activity in its own function so one failure does not break the rest.
+   ===================================================================== */
+(function(){
+'use strict';
+
+/* ---------- Exploration 1.1: Scale interval & degree of accuracy ---------- */
+function ex11(){
+  var svg = document.getElementById('ex11');
+  var out = document.getElementById('ex11-out');
+  var ctl = document.getElementById('ex11-ctl');
+  if (!svg || !out || !ctl) return;
+
+  var actualLen = 3.34;
+  var scaleInt = 1;
+  var hideActual = false;
+  var x0 = 50, pxPerCm = 100;
+
+  MX.svg('rect', { x: 24, y: 16, width: 552, height: 234, rx: 10, fill: '#f8fafc', stroke: '#e2e8f0' }, svg);
+  var titleTxt = MX.svg('text', { x: 36, y: 36, 'font-size': 13, 'font-weight': 700, fill: '#475569' }, svg);
+  titleTxt.textContent = 'Drag the blue handle to change the bar length';
+
+  /* Bar (object being measured) */
+  var bar = MX.svg('rect', { x: x0, y: 50, height: 34, rx: 4, fill: '#fde68a', stroke: '#b45309', 'stroke-width': 2 }, svg);
+  MX.svg('line', { x1: x0, y1: 44, x2: x0, y2: 148, stroke: '#64748b', 'stroke-width': 1.5, 'stroke-dasharray': '3 3' }, svg);
+  var guideLine = MX.svg('line', { y1: 84, y2: 148, stroke: '#dc2626', 'stroke-width': 1.8, 'stroke-dasharray': '4 3' }, svg);
+
+  /* Error bracket between tip and nearest mark */
+  var errLine = MX.svg('line', { y1: 112, y2: 112, stroke: '#dc2626', 'stroke-width': 2.5 }, svg);
+  var errLbl = MX.svg('text', { y: 104, 'text-anchor': 'middle', 'font-size': 12, 'font-weight': 700, fill: '#dc2626' }, svg);
+
+  /* Ruler body & ticks */
+  MX.svg('rect', { x: 32, y: 148, width: 536, height: 64, rx: 6, fill: '#ffffff', stroke: '#475569', 'stroke-width': 1.5 }, svg);
+  var ticksG = MX.svg('g', {}, svg);
+  var markHi = MX.svg('line', { y1: 148, y2: 184, stroke: '#2563eb', 'stroke-width': 3.5 }, svg);
+  var markTri = MX.svg('polygon', { fill: '#2563eb' }, svg);
+  var measLbl = MX.svg('text', { y: 233, 'text-anchor': 'middle', 'font-size': 13, 'font-weight': 700, fill: '#2563eb' }, svg);
+  var actLbl = MX.svg('text', { y: 42, 'text-anchor': 'end', 'font-size': 13, 'font-weight': 700, fill: '#b45309' }, svg);
+
+  /* Draggable tip handle */
+  var handle = MX.svg('circle', { cy: 67, r: 11, 'class': 'handle' }, svg);
+  MX.draggable(svg, handle, {
+    constrain: function(x, y){ return { x: MX.clamp(x, x0 + 60, x0 + 480), y: 67 }; },
+    onMove: function(x){
+      actualLen = MX.round((x - x0) / pxPerCm, 2);
+      draw();
+    }
+  });
+
+  function drawTicks(){
+    MX.clear(ticksG);
+    var steps = Math.round(5 / scaleInt);
+    var i, v, tx, isMajor, isHalf, h;
+    for (i = 0; i <= steps; i++){
+      v = MX.round(i * scaleInt, 2);
+      tx = x0 + v * pxPerCm;
+      isMajor = Math.abs(v - Math.round(v)) < 1e-6;
+      isHalf = !isMajor && Math.abs((v * 2) - Math.round(v * 2)) < 1e-6;
+      h = isMajor ? 26 : (isHalf ? 18 : 12);
+      MX.svg('line', {
+        x1: tx, y1: 148, x2: tx, y2: 148 + h,
+        stroke: isMajor ? '#1e293b' : '#64748b',
+        'stroke-width': isMajor ? 2 : 1.2
+      }, ticksG);
+      if (isMajor){
+        var t = MX.svg('text', { x: tx, y: 196, 'text-anchor': 'middle', 'font-size': 13, 'font-weight': 700, fill: '#1e293b' }, ticksG);
+        t.textContent = String(Math.round(v)) + (Math.round(v) === 5 ? ' cm' : '');
+      }
+    }
+  }
+
+  function draw(){
+    drawTicks();
+    var xTip = x0 + actualLen * pxPerCm;
+    var measured = MX.round(Math.floor(actualLen / scaleInt + 0.5 + 1e-9) * scaleInt, 2);
+    var xMeas = x0 + measured * pxPerCm;
+
+    MX.attr(bar, { width: Math.max(10, xTip - x0) });
+    MX.attr(handle, { cx: xTip });
+    MX.attr(guideLine, { x1: xTip, x2: xTip });
+
+    MX.attr(markHi, { x1: xMeas, x2: xMeas });
+    MX.attr(markTri, { points: xMeas + ',148 ' + (xMeas - 6) + ',137 ' + (xMeas + 6) + ',137' });
+    MX.attr(measLbl, { x: MX.clamp(xMeas, 90, 510) });
+    measLbl.textContent = 'Nearest mark: ' + MX.num(measured, 2) + ' cm';
+
+    MX.attr(actLbl, { x: 560 });
+    actLbl.textContent = hideActual ? 'Actual: hidden' : ('Actual: ' + MX.fixed(actualLen, 2) + ' cm');
+
+    var diff = Math.abs(measured - actualLen);
+    if (!hideActual && Math.abs(xTip - xMeas) > 3){
+      errLine.style.display = '';
+      errLbl.style.display = '';
+      MX.attr(errLine, { x1: Math.min(xTip, xMeas), x2: Math.max(xTip, xMeas) });
+      MX.attr(errLbl, { x: (xTip + xMeas) / 2 });
+      errLbl.textContent = 'error ' + MX.fixed(diff, 2) + ' cm';
+    } else {
+      errLine.style.display = 'none';
+      errLbl.style.display = 'none';
+    }
+
+    var dp = scaleInt < 0.5 ? 2 : 1;
+    out.innerHTML = '<table>' +
+      '<tr><td>Scale interval</td><td><b>' + MX.num(scaleInt, 2) + ' cm</b></td></tr>' +
+      '<tr><td class="hl1">Measured value</td><td><b>' + MX.num(measured, dp) + ' cm</b></td></tr>' +
+      '<tr><td>Actual value</td><td>' + (hideActual ? '<i>Hidden (unknown)</i>' : MX.fixed(actualLen, 2) + ' cm') + '</td></tr>' +
+      '<tr><td class="hl2">Error |M &minus; A|</td><td>' + (hideActual ? '<i>Hidden</i>' : MX.fixed(diff, 2) + ' cm') + '</td></tr>' +
+      '</table>';
+  }
+
+  /* Controls */
+  var grp = MX.el('div', { 'class': 'btn-grp' });
+  grp.appendChild(MX.el('span', { 'class': 'ctl-label' }, 'Scale interval:'));
+  var scaleBtns = [];
+  [1, 0.5, 0.2, 0.1].forEach(function(s){
+    var b = MX.el('button', { 'class': 'btn ghost sm' + (s === scaleInt ? ' active' : ''), type: 'button' }, MX.num(s, 1) + ' cm');
+    b.addEventListener('click', function(){
+      scaleInt = s;
+      scaleBtns.forEach(function(x){ x.classList.remove('active'); });
+      b.classList.add('active');
+      draw();
+    });
+    scaleBtns.push(b);
+    grp.appendChild(b);
+  });
+  ctl.appendChild(grp);
+
+  var grp2 = MX.el('div', { 'class': 'btn-grp' });
+  var toggleBtn = MX.el('button', { 'class': 'btn ghost sm', type: 'button' }, 'Hide actual length');
+  toggleBtn.addEventListener('click', function(){
+    hideActual = !hideActual;
+    toggleBtn.textContent = hideActual ? 'Show actual length' : 'Hide actual length';
+    draw();
+  });
+  var randBtn = MX.el('button', { 'class': 'btn sm', type: 'button' }, 'Mystery length');
+  randBtn.addEventListener('click', function(){
+    actualLen = MX.round(0.75 + Math.random() * 3.9, 2);
+    hideActual = true;
+    toggleBtn.textContent = 'Show actual length';
+    draw();
+  });
+  grp2.appendChild(randBtn);
+  grp2.appendChild(toggleBtn);
+  ctl.appendChild(grp2);
+
+  draw();
+}
+
+/* ---------- Exploration 1.2A: Absolute error on a number line ---------- */
+function ex12a(){
+  var svg = document.getElementById('ex12a');
+  var out = document.getElementById('ex12a-out');
+  var ctl = document.getElementById('ex12a-ctl');
+  if (!svg || !out || !ctl) return;
+
+  var actual = 15.0;
+  var measured = 16.2;
+  var x0 = 50, minV = 10, maxV = 20, pxPerCm = 50;
+  function toX(v){ return x0 + (v - minV) * pxPerCm; }
+
+  MX.svg('rect', { x: 20, y: 14, width: 560, height: 208, rx: 10, fill: '#f8fafc', stroke: '#e2e8f0' }, svg);
+
+  /* Number line ticks */
+  var axisY = 142;
+  MX.svg('line', { x1: 35, y1: axisY, x2: 565, y2: axisY, stroke: '#475569', 'stroke-width': 2 }, svg);
+  var i, v, tx;
+  for (i = 0; i <= 20; i++){
+    v = minV + i * 0.5;
+    tx = toX(v);
+    var maj = (i % 2 === 0);
+    MX.svg('line', { x1: tx, y1: axisY - (maj ? 8 : 4), x2: tx, y2: axisY + (maj ? 8 : 4), stroke: '#475569', 'stroke-width': maj ? 1.8 : 1 }, svg);
+    if (maj){
+      var lb = MX.svg('text', { x: tx, y: axisY + 24, 'text-anchor': 'middle', 'font-size': 12, fill: '#475569' }, svg);
+      lb.textContent = String(v);
+    }
+  }
+
+  /* Gap bar at top */
+  var gA = MX.svg('line', { y1: 68, y2: axisY, stroke: '#16a34a', 'stroke-width': 1.5, 'stroke-dasharray': '4 3' }, svg);
+  var gM = MX.svg('line', { y1: 68, y2: axisY, stroke: '#2563eb', 'stroke-width': 1.5, 'stroke-dasharray': '4 3' }, svg);
+  var gapRect = MX.svg('rect', { y: 62, height: 14, rx: 4 }, svg);
+  var gapTxt = MX.svg('text', { y: 50, 'text-anchor': 'middle', 'font-size': 14, 'font-weight': 700 }, svg);
+
+  /* Actual pin (above line) */
+  var actLine = MX.svg('line', { y1: 108, y2: axisY, stroke: '#16a34a', 'stroke-width': 2.5 }, svg);
+  var actDot = MX.svg('polygon', { fill: '#16a34a' }, svg);
+  var actTxt = MX.svg('text', { y: 100, 'text-anchor': 'middle', 'font-size': 13, 'font-weight': 700, fill: '#15803d' }, svg);
+
+  /* Measured draggable handle (on line) */
+  var measHandle = MX.svg('circle', { cy: axisY, r: 11, 'class': 'handle' }, svg);
+  var measTxt = MX.svg('text', { y: 196, 'text-anchor': 'middle', 'font-size': 13, 'font-weight': 700, fill: '#1e40af' }, svg);
+  var measStem = MX.svg('line', { y1: axisY + 11, y2: 180, stroke: '#2563eb', 'stroke-width': 1.5 }, svg);
+
+  MX.draggable(svg, measHandle, {
+    constrain: function(x){ return { x: MX.clamp(x, toX(minV), toX(maxV)), y: axisY }; },
+    onMove: function(x){
+      measured = MX.round((x - x0) / pxPerCm + minV, 1);
+      draw();
+    }
+  });
+
+  function draw(){
+    var xA = toX(actual), xM = toX(measured);
+    var diff = MX.round(measured - actual, 1);
+    var absErr = MX.round(Math.abs(diff), 1);
+    var col = diff > 0 ? '#d97706' : (diff < 0 ? '#7c3aed' : '#16a34a');
+
+    MX.attr(gA, { x1: xA, x2: xA });
+    MX.attr(gM, { x1: xM, x2: xM });
+    MX.attr(gapRect, { x: Math.min(xA, xM), width: Math.max(2, Math.abs(xM - xA)), fill: col, 'fill-opacity': 0.35, stroke: col, 'stroke-width': 1.5 });
+    MX.attr(gapTxt, { x: MX.clamp((xA + xM) / 2, 110, 490), fill: col });
+    gapTxt.textContent = '|Measured \u2212 Actual| = ' + MX.fixed(absErr, 1) + ' cm';
+
+    MX.attr(actLine, { x1: xA, x2: xA });
+    MX.attr(actDot, { points: xA + ',' + axisY + ' ' + (xA - 7) + ',' + (axisY - 12) + ' ' + (xA + 7) + ',' + (axisY - 12) });
+    MX.attr(actTxt, { x: MX.clamp(xA, 75, 525) });
+    actTxt.textContent = 'Actual: ' + MX.fixed(actual, 1) + ' cm';
+
+    MX.attr(measHandle, { cx: xM });
+    MX.attr(measStem, { x1: xM, x2: xM });
+    MX.attr(measTxt, { x: MX.clamp(xM, 85, 515) });
+    measTxt.textContent = 'Measured: ' + MX.fixed(measured, 1) + ' cm';
+
+    var dirText = diff > 0 ? 'Overestimate (+)' : (diff < 0 ? 'Underestimate (\u2212)' : 'Exact match');
+    out.innerHTML = '<table>' +
+      '<tr><td class="hl3">Actual value</td><td><b>' + MX.fixed(actual, 1) + ' cm</b></td></tr>' +
+      '<tr><td class="hl1">Measured value</td><td><b>' + MX.fixed(measured, 1) + ' cm</b></td></tr>' +
+      '<tr><td>Measured &minus; Actual</td><td>' + (diff > 0 ? '+' : '') + MX.fixed(diff, 1) + ' cm (' + dirText + ')</td></tr>' +
+      '<tr><td class="hl2">Absolute error</td><td><b>' + MX.fixed(absErr, 1) + ' cm</b> (&ge; 0)</td></tr>' +
+      '</table>';
+  }
+
+  MX.slider(ctl, {
+    label: 'Actual value:', min: 12.0, max: 18.0, step: 0.1, value: actual,
+    format: function(v){ return MX.fixed(v, 1) + ' cm'; },
+    onInput: function(v){ actual = v; draw(); }
+  });
+
+  var pGrp = MX.el('div', { 'class': 'btn-grp' });
+  [
+    { lbl: '+1.4 cm over', d: 1.4 },
+    { lbl: '&minus;1.4 cm under', d: -1.4 },
+    { lbl: 'Exact (0)', d: 0 }
+  ].forEach(function(item){
+    var b = MX.el('button', { 'class': 'btn ghost sm', type: 'button' }, item.lbl);
+    b.addEventListener('click', function(){
+      measured = MX.round(MX.clamp(actual + item.d, minV, maxV), 1);
+      draw();
+    });
+    pGrp.appendChild(b);
+  });
+  ctl.appendChild(pGrp);
+
+  draw();
+}
+
+/* ---------- Exploration 1.2B: Max absolute error & error interval ---------- */
+function ex12b(){
+  var svg = document.getElementById('ex12b');
+  var out = document.getElementById('ex12b-out');
+  var ctl = document.getElementById('ex12b-ctl');
+  if (!svg || !out || !ctl) return;
+
+  var measured = 15;
+  var scaleInt = 1;
+  var testOffset = 0.25;
+  var halfSpan = 2.4;
+  var xCenter = 300;
+  var pxPerCm = 520 / (2 * halfSpan);
+  var axisY = 148;
+
+  function toX(v){ return xCenter + (v - measured) * pxPerCm; }
+
+  MX.svg('rect', { x: 18, y: 14, width: 564, height: 232, rx: 10, fill: '#f8fafc', stroke: '#e2e8f0' }, svg);
+
+  /* Shaded interval band */
+  var intBand = MX.svg('rect', { y: 98, height: 50, fill: '#dcfce7', stroke: '#16a34a', 'stroke-width': 1.5, rx: 4 }, svg);
+  var ticksG = MX.svg('g', {}, svg);
+  MX.svg('line', { x1: 30, y1: axisY, x2: 570, y2: axisY, stroke: '#475569', 'stroke-width': 2 }, svg);
+
+  /* Bracket arrows from measured to lower & upper */
+  var errTxt = MX.svg('text', { x: xCenter, y: 42, 'text-anchor': 'middle', 'font-size': 13, 'font-weight': 700, fill: '#15803d' }, svg);
+  var intTxt = MX.svg('text', { x: xCenter, y: 86, 'text-anchor': 'middle', 'font-size': 13, 'font-weight': 700, fill: '#15803d' }, svg);
+  var brkL = MX.svg('line', { y1: 62, y2: 62, stroke: '#15803d', 'stroke-width': 2 }, svg);
+  var brkU = MX.svg('line', { y1: 62, y2: 62, stroke: '#15803d', 'stroke-width': 2 }, svg);
+
+  /* Boundary dots: solid at lower, hollow at upper */
+  var dotLow = MX.svg('circle', { cy: axisY, r: 6.5, fill: '#16a34a', stroke: '#14532d', 'stroke-width': 1.5 }, svg);
+  var dotUpp = MX.svg('circle', { cy: axisY, r: 6.5, fill: '#ffffff', stroke: '#16a34a', 'stroke-width': 2.5 }, svg);
+  var lblLow = MX.svg('text', { y: axisY + 24, 'text-anchor': 'middle', 'font-size': 12, 'font-weight': 700, fill: '#15803d' }, svg);
+  var lblUpp = MX.svg('text', { y: axisY + 24, 'text-anchor': 'middle', 'font-size': 12, 'font-weight': 700, fill: '#15803d' }, svg);
+
+  /* Draggable test actual value pin */
+  var pinLine = MX.svg('line', { y1: axisY, y2: 196, 'stroke-width': 2.5 }, svg);
+  var pinTip = MX.svg('polygon', {}, svg);
+  var testHandle = MX.svg('circle', { cy: 204, r: 11, 'class': 'handle' }, svg);
+  var testBadge = MX.svg('text', { y: 234, 'text-anchor': 'middle', 'font-size': 13, 'font-weight': 700 }, svg);
+
+  MX.draggable(svg, testHandle, {
+    constrain: function(x){ return { x: MX.clamp(x, 45, 555), y: 204 }; },
+    onMove: function(x){
+      testOffset = MX.round((x - xCenter) / pxPerCm, 2);
+      draw();
+    }
+  });
+
+  function drawTicks(){
+    MX.clear(ticksG);
+    var kMin = Math.floor(-halfSpan / scaleInt);
+    var kMax = Math.ceil(halfSpan / scaleInt);
+    var k, val, tx, isMeas;
+    for (k = kMin; k <= kMax; k++){
+      val = MX.round(measured + k * scaleInt, 2);
+      tx = toX(val);
+      if (tx < 36 || tx > 564) continue;
+      isMeas = (k === 0);
+      MX.svg('line', {
+        x1: tx, y1: axisY - (isMeas ? 16 : 9), x2: tx, y2: axisY + (isMeas ? 10 : 7),
+        stroke: isMeas ? '#2563eb' : '#64748b',
+        'stroke-width': isMeas ? 3 : 1.5
+      }, ticksG);
+      if (isMeas || (scaleInt >= 0.5 && Math.abs(k) <= 2) || (scaleInt === 0.2 && (k % 5 === 0 || Math.abs(k) === 1)) || (scaleInt === 0.1 && (k % 5 === 0))){
+        var t = MX.svg('text', {
+          x: tx, y: axisY - 19, 'text-anchor': 'middle',
+          'font-size': isMeas ? 13 : 11, 'font-weight': isMeas ? 700 : 400,
+          fill: isMeas ? '#2563eb' : '#64748b'
+        }, ticksG);
+        t.textContent = MX.num(val, 2);
+      }
+    }
+  }
+
+  function draw(){
+    drawTicks();
+    var maxErr = MX.round(0.5 * scaleInt, 3);
+    var lower = MX.round(measured - maxErr, 3);
+    var upper = MX.round(measured + maxErr, 3);
+    var xL = toX(lower), xU = toX(upper);
+
+    MX.attr(intBand, { x: xL, width: Math.max(2, xU - xL) });
+    MX.attr(brkL, { x1: xL, x2: xCenter - 4 });
+    MX.attr(brkU, { x1: xCenter + 4, x2: xU });
+    errTxt.textContent = 'Max absolute error = \u00BD \u00D7 ' + MX.num(scaleInt, 2) + ' = \u00B1' + MX.num(maxErr, 3) + ' cm';
+    intTxt.textContent = MX.num(lower, 3) + ' \u2264 Actual < ' + MX.num(upper, 3);
+
+    MX.attr(dotLow, { cx: xL });
+    MX.attr(dotUpp, { cx: xU });
+    MX.attr(lblLow, { x: Math.min(xL, xCenter - 26) });
+    MX.attr(lblUpp, { x: Math.max(xU, xCenter + 26) });
+    lblLow.textContent = MX.num(lower, 3);
+    lblUpp.textContent = MX.num(upper, 3);
+
+    var testVal = MX.round(measured + testOffset, 3);
+    var xT = toX(testVal);
+    var inside = (testVal >= lower - 1e-9) && (testVal < upper - 1e-9);
+    /* Standard round half up relative to scale marks */
+    var roundedMark = MX.round(measured + Math.floor((testVal - measured) / scaleInt + 0.5 + 1e-9) * scaleInt, 3);
+    var pinCol = inside ? '#15803d' : '#dc2626';
+
+    MX.attr(pinLine, { x1: xT, x2: xT, stroke: pinCol });
+    MX.attr(pinTip, { points: xT + ',' + axisY + ' ' + (xT - 5) + ',' + (axisY + 10) + ' ' + (xT + 5) + ',' + (axisY + 10), fill: pinCol });
+    MX.attr(testHandle, { cx: xT });
+    MX.attr(testBadge, { x: MX.clamp(xT, 125, 475), fill: pinCol });
+    testBadge.textContent = 'Test actual: ' + MX.num(testVal, 3) + ' cm \u2192 rounds to ' + MX.num(roundedMark, 3) + ' cm';
+
+    var dp = scaleInt < 0.5 ? 3 : 2;
+    out.innerHTML = '<table>' +
+      '<tr><td>Measured value</td><td><b>' + MX.num(measured, 2) + ' cm</b></td></tr>' +
+      '<tr><td>Scale interval</td><td>' + MX.num(scaleInt, 2) + ' cm</td></tr>' +
+      '<tr><td>Max abs error</td><td><b>' + MX.num(maxErr, dp) + ' cm</b></td></tr>' +
+      '<tr><td class="hl3">Lower limit (&le;)</td><td><b>' + MX.num(lower, dp) + ' cm</b></td></tr>' +
+      '<tr><td class="hl2">Upper limit (&lt;)</td><td><b>' + MX.num(upper, dp) + ' cm</b></td></tr>' +
+      '<tr><td>Range of actual <i>x</i></td><td><b>' + MX.num(lower, dp) + ' &le; <i>x</i> &lt; ' + MX.num(upper, dp) + '</b></td></tr>' +
+      '</table>' +
+      '<div class="verdict ' + (inside ? 'ok' : 'bad') + '">' +
+      (inside ? '&#10004; Valid! ' : '&#10008; Outside range! ') +
+      'Actual = ' + MX.num(testVal, 3) + ' cm rounds to ' + MX.num(roundedMark, 3) + ' cm.</div>';
+  }
+
+  /* Controls */
+  var grp = MX.el('div', { 'class': 'btn-grp' });
+  grp.appendChild(MX.el('span', { 'class': 'ctl-label' }, 'Scale interval:'));
+  var sBtns = [];
+  [2, 1, 0.5, 0.2, 0.1].forEach(function(s){
+    var b = MX.el('button', { 'class': 'btn ghost sm' + (s === scaleInt ? ' active' : ''), type: 'button' }, MX.num(s, 1) + ' cm');
+    b.addEventListener('click', function(){
+      scaleInt = s;
+      sBtns.forEach(function(x){ x.classList.remove('active'); });
+      b.classList.add('active');
+      testOffset = MX.clamp(testOffset, -2.0, 2.0);
+      draw();
+    });
+    sBtns.push(b);
+    grp.appendChild(b);
+  });
+  ctl.appendChild(grp);
+
+  MX.slider(ctl, {
+    label: 'Measured:', min: 10, max: 20, step: 1, value: measured,
+    format: function(v){ return MX.num(v, 0) + ' cm'; },
+    onInput: function(v){ measured = v; draw(); }
+  });
+
+  var tGrp = MX.el('div', { 'class': 'btn-grp' });
+  tGrp.appendChild(MX.el('span', { 'class': 'ctl-label' }, 'Boundary test:'));
+  [
+    { lbl: 'Test Lower Limit', fn: function(){ testOffset = MX.round(-0.5 * scaleInt, 3); } },
+    { lbl: 'Test Upper Limit', fn: function(){ testOffset = MX.round(0.5 * scaleInt, 3); } },
+    { lbl: 'Test Midpoint', fn: function(){ testOffset = 0; } }
+  ].forEach(function(it){
+    var b = MX.el('button', { 'class': 'btn ghost sm', type: 'button' }, it.lbl);
+    b.addEventListener('click', function(){ it.fn(); draw(); });
+    tGrp.appendChild(b);
+  });
+  ctl.appendChild(tGrp);
+
+  draw();
+}
+
+/* ---------- Exploration 1.3: Relative vs Maximum Absolute Error Comparator ---------- */
+function ex13(){
+  var svg = document.getElementById('ex13');
+  var out = document.getElementById('ex13-out');
+  var ctl = document.getElementById('ex13-ctl');
+  if (!svg || !out || !ctl) return;
+
+  var valA = 10, scaleA = 1.0;
+  var valB = 100, scaleB = 1.0;
+
+  MX.svg('rect', { x: 14, y: 14, width: 278, height: 236, rx: 10, fill: '#f8fafc', stroke: '#e2e8f0' }, svg);
+  MX.svg('rect', { x: 308, y: 14, width: 278, height: 236, rx: 10, fill: '#f8fafc', stroke: '#e2e8f0' }, svg);
+
+  var h1 = MX.svg('text', { x: 28, y: 38, 'font-size': 13.5, 'font-weight': 700, fill: '#1e293b' }, svg);
+  h1.textContent = '1. Max Absolute Error (Raw Size)';
+  var h2 = MX.svg('text', { x: 322, y: 38, 'font-size': 13.5, 'font-weight': 700, fill: '#1e293b' }, svg);
+  h2.textContent = '2. Percentage Error (Accuracy)';
+
+  /* Left panel bars */
+  var lblAbsA = MX.svg('text', { x: 28, y: 74, 'font-size': 13, 'font-weight': 700, fill: '#2563eb' }, svg);
+  MX.svg('rect', { x: 28, y: 84, width: 246, height: 24, rx: 5, fill: '#e2e8f0' }, svg);
+  var barAbsA = MX.svg('rect', { x: 28, y: 84, height: 24, rx: 5, fill: '#2563eb' }, svg);
+  var valAbsA = MX.svg('text', { x: 28, y: 126, 'font-size': 12.5, fill: '#475569' }, svg);
+
+  var lblAbsB = MX.svg('text', { x: 28, y: 162, 'font-size': 13, 'font-weight': 700, fill: '#7c3aed' }, svg);
+  MX.svg('rect', { x: 28, y: 172, width: 246, height: 24, rx: 5, fill: '#e2e8f0' }, svg);
+  var barAbsB = MX.svg('rect', { x: 28, y: 172, height: 24, rx: 5, fill: '#7c3aed' }, svg);
+  var valAbsB = MX.svg('text', { x: 28, y: 214, 'font-size': 12.5, fill: '#475569' }, svg);
+
+  /* Right panel bars */
+  var lblPctA = MX.svg('text', { x: 322, y: 74, 'font-size': 13, 'font-weight': 700, fill: '#2563eb' }, svg);
+  MX.svg('rect', { x: 322, y: 84, width: 246, height: 24, rx: 5, fill: '#e2e8f0' }, svg);
+  var barPctA = MX.svg('rect', { x: 322, y: 84, height: 24, rx: 5, fill: '#2563eb' }, svg);
+  var valPctA = MX.svg('text', { x: 322, y: 126, 'font-size': 12.5, fill: '#475569' }, svg);
+
+  var lblPctB = MX.svg('text', { x: 322, y: 162, 'font-size': 13, 'font-weight': 700, fill: '#7c3aed' }, svg);
+  MX.svg('rect', { x: 322, y: 172, width: 246, height: 24, rx: 5, fill: '#e2e8f0' }, svg);
+  var barPctB = MX.svg('rect', { x: 322, y: 172, height: 24, rx: 5, fill: '#7c3aed' }, svg);
+  var valPctB = MX.svg('text', { x: 322, y: 214, 'font-size': 12.5, fill: '#475569' }, svg);
+
+  var svgVerdict = MX.svg('text', { x: 447, y: 238, 'text-anchor': 'middle', 'font-size': 13, 'font-weight': 700 }, svg);
+
+  function simpFrac(num, den){
+    var n = Math.round(num * 1000), d = Math.round(den * 1000);
+    var g = MX.gcd(n, d) || 1;
+    return MX.frac(n / g, d / g);
+  }
+
+  function draw(){
+    var errA = MX.round(0.5 * scaleA, 3);
+    var errB = MX.round(0.5 * scaleB, 3);
+    var relA = errA / valA;
+    var relB = errB / valB;
+    var pctA = relA * 100;
+    var pctB = relB * 100;
+
+    var maxErr = Math.max(errA, errB, 0.1);
+    var maxPct = Math.max(pctA, pctB, 0.5);
+
+    lblAbsA.textContent = 'A (' + valA + ' cm, div ' + MX.num(scaleA, 1) + ')';
+    lblAbsB.textContent = 'B (' + valB + ' cm, div ' + MX.num(scaleB, 1) + ')';
+    MX.attr(barAbsA, { width: Math.max(4, Math.round(246 * errA / maxErr)) });
+    MX.attr(barAbsB, { width: Math.max(4, Math.round(246 * errB / maxErr)) });
+    valAbsA.textContent = 'Max abs error = ' + MX.num(errA, 2) + ' cm';
+    valAbsB.textContent = 'Max abs error = ' + MX.num(errB, 2) + ' cm';
+
+    lblPctA.textContent = 'Measurement A';
+    lblPctB.textContent = 'Measurement B';
+    MX.attr(barPctA, { width: Math.max(4, Math.round(246 * pctA / maxPct)) });
+    MX.attr(barPctB, { width: Math.max(4, Math.round(246 * pctB / maxPct)) });
+    valPctA.textContent = 'Percentage error = ' + MX.num(pctA, 2) + '%';
+    valPctB.textContent = 'Percentage error = ' + MX.num(pctB, 2) + '%';
+
+    var verdictClass = 'ok', verdictMsg = '';
+    if (Math.abs(pctA - pctB) < 1e-6){
+      svgVerdict.setAttribute('fill', '#b45309');
+      svgVerdict.textContent = 'Equal percentage error (tie)';
+      verdictClass = 'warn';
+      verdictMsg = 'Both measurements have the same accuracy (' + MX.num(pctA, 2) + '%).';
+    } else if (pctA < pctB){
+      svgVerdict.setAttribute('fill', '#15803d');
+      svgVerdict.textContent = 'A is more accurate (' + MX.num(pctA, 2) + '% < ' + MX.num(pctB, 2) + '%)';
+      verdictMsg = 'Measurement A is more accurate because ' + MX.num(pctA, 2) + '% < ' + MX.num(pctB, 2) + '%.';
+    } else {
+      svgVerdict.setAttribute('fill', '#15803d');
+      svgVerdict.textContent = 'B is more accurate (' + MX.num(pctB, 2) + '% < ' + MX.num(pctA, 2) + '%)';
+      verdictMsg = 'Measurement B is more accurate because ' + MX.num(pctB, 2) + '% < ' + MX.num(pctA, 2) + '%.';
+    }
+
+    out.innerHTML = '<table>' +
+      '<tr><th>Quantity</th><th class="hl1">A</th><th class="hl4">B</th></tr>' +
+      '<tr><td>Measured</td><td>' + valA + ' cm</td><td>' + valB + ' cm</td></tr>' +
+      '<tr><td>Scale div</td><td>' + MX.num(scaleA, 1) + ' cm</td><td>' + MX.num(scaleB, 1) + ' cm</td></tr>' +
+      '<tr><td>Max abs err</td><td>' + MX.num(errA, 2) + ' cm</td><td>' + MX.num(errB, 2) + ' cm</td></tr>' +
+      '<tr><td>Rel. error</td><td>' + simpFrac(errA, valA) + ' (&asymp; ' + MX.num(relA, 4) + ')</td><td>' + simpFrac(errB, valB) + ' (&asymp; ' + MX.num(relB, 4) + ')</td></tr>' +
+      '<tr><td><b>% error</b></td><td><b>' + MX.num(pctA, 2) + '%</b></td><td><b>' + MX.num(pctB, 2) + '%</b></td></tr>' +
+      '</table>' +
+      '<div class="verdict ' + verdictClass + '">' + verdictMsg + '</div>';
+  }
+
+  /* Preset buttons */
+  var pGrp = MX.el('div', { 'class': 'btn-grp' });
+  pGrp.appendChild(MX.el('span', { 'class': 'ctl-label' }, 'Presets:'));
+  var slVA, slSA, slVB, slSB;
+  function applyPreset(aV, aS, bV, bS){
+    slVA.value = aV; slVA.refresh();
+    slSA.value = aS; slSA.refresh();
+    slVB.value = bV; slVB.refresh();
+    slSB.value = bS; slSB.refresh();
+  }
+  [
+    { lbl: 'Same abs error (10 vs 100)', args: [10, 1.0, 100, 1.0] },
+    { lbl: 'Larger abs error, better accuracy!', args: [8, 0.2, 200, 1.0] },
+    { lbl: 'Same object, finer tool', args: [25, 0.5, 25, 0.1] }
+  ].forEach(function(p){
+    var b = MX.el('button', { 'class': 'btn ghost sm', type: 'button' }, p.lbl);
+    b.addEventListener('click', function(){ applyPreset(p.args[0], p.args[1], p.args[2], p.args[3]); });
+    pGrp.appendChild(b);
+  });
+  ctl.appendChild(pGrp);
+
+  var grid = MX.el('div', { 'class': 'ex-grid' });
+  var colA = MX.el('div', { 'class': 'ex-col' }, '<h5>Measurement A</h5>');
+  var colB = MX.el('div', { 'class': 'ex-col' }, '<h5>Measurement B</h5>');
+  grid.appendChild(colA);
+  grid.appendChild(colB);
+  ctl.appendChild(grid);
+
+  slVA = MX.slider(colA, { label: 'Measured:', min: 5, max: 250, step: 1, value: valA, format: function(v){ return v + ' cm'; }, onInput: function(v){ valA = v; draw(); } });
+  slSA = MX.slider(colA, { label: 'Scale div:', min: 0.1, max: 2.0, step: 0.1, value: scaleA, format: function(v){ return MX.num(v, 1) + ' cm'; }, onInput: function(v){ scaleA = v; draw(); } });
+  slVB = MX.slider(colB, { label: 'Measured:', min: 5, max: 250, step: 1, value: valB, format: function(v){ return v + ' cm'; }, onInput: function(v){ valB = v; draw(); } });
+  slSB = MX.slider(colB, { label: 'Scale div:', min: 0.1, max: 2.0, step: 0.1, value: scaleB, format: function(v){ return MX.num(v, 1) + ' cm'; }, onInput: function(v){ scaleB = v; draw(); } });
+
+  draw();
+}
+
+/* ---------- Quick checks ---------- */
+function quizzes(){
+  MX.quiz('q1-1', [
+    { level: 1,
+      question_html: 'Which of the following statements about measurement is <b>correct</b>?',
+      options: [
+        'A very expensive ruler can always measure the exact actual length of an object.',
+        'All measured values are approximate because the actual value cannot be found exactly.',
+        'A ruler with a scale interval of <span class="math">1 cm</span> is more accurate than one with <span class="math">0.1 cm</span>.',
+        'Two measurements of the same object must always give identical readings.'
+      ],
+      answer: 1,
+      solution_html: 'Because every measuring tool has a limited scale interval, the actual value is unknown and every measured value is approximate. A smaller scale interval (<span class="math">0.1 cm</span>) gives higher accuracy.' },
+    { level: 1,
+      question_html: 'Three weighing scales have scale intervals of <span class="math">10 g</span>, <span class="math">5 g</span> and <span class="math">1 g</span> respectively. Which scale gives the <b>highest</b> degree of accuracy?',
+      options: ['The <span class="math">10 g</span> scale', 'The <span class="math">5 g</span> scale', 'The <span class="math">1 g</span> scale', 'All three give the same accuracy'],
+      answer: 2,
+      solution_html: 'A smaller scale interval gives a higher degree of accuracy. Since <span class="math">1 g &lt; 5 g &lt; 10 g</span>, the <span class="math">1 g</span> scale is the most accurate.' },
+    { level: 1,
+      question_html: 'On a thermometer, each <span class="math">1 &deg;C</span> interval is equally divided into <span class="math">5</span> smaller divisions. Find its scale interval.',
+      answer: 0.2, tol: 0.001, unit_html: '&deg;C',
+      solution_html: 'Scale interval = <span class="frac"><span>1 &deg;C</span><span>5</span></span> = <span class="math">0.2 &deg;C</span>.' },
+    { level: 2,
+      question_html: 'A student measures the length of a ribbon using a ruler with a scale interval of <span class="math">0.5 cm</span>. The end of the ribbon lies at <span class="math">14.32 cm</span>. What measured length should be recorded by reading to the nearest scale mark?',
+      answer: 14.5, tol: 0.001, unit_html: 'cm',
+      solution_html: 'The adjacent scale marks are <span class="math">14.0 cm</span> and <span class="math">14.5 cm</span>. Since <span class="math">14.32 cm</span> is <span class="math">0.18 cm</span> from <span class="math">14.5 cm</span> and <span class="math">0.32 cm</span> from <span class="math">14.0 cm</span>, the nearest mark is <span class="math">14.5 cm</span>.' }
+  ]);
+
+  MX.quiz('q1-2a', [
+    { level: 1,
+      question_html: 'The actual mass of a bag of apples is <span class="math">850 g</span>. Tom measures its mass as <span class="math">842 g</span>. Find the absolute error of his measurement.',
+      answer: 8, unit_html: 'g',
+      solution_html: 'Absolute error = <span class="math">|842 &minus; 850| = |&minus;8| = 8 g</span>.' },
+    { level: 1,
+      question_html: 'The actual length of a metal rod is <span class="math">25.0 cm</span>. Amy measures it as <span class="math">25.4 cm</span>, while Ben measures it as <span class="math">24.7 cm</span>. Find the absolute error of Ben&rsquo;s measurement.',
+      answer: 0.3, tol: 0.001, unit_html: 'cm',
+      solution_html: 'Absolute error = <span class="math">|24.7 &minus; 25.0| = 0.3 cm</span>.' },
+    { level: 2,
+      question_html: 'The actual volume of water in a bottle is <span class="math">500 mL</span>. Three students obtain <span class="math">492 mL</span>, <span class="math">506 mL</span> and <span class="math">509 mL</span>. Which statement is <b>correct</b>?',
+      options: [
+        'The absolute error of <span class="math">492 mL</span> is <span class="math">&minus;8 mL</span>.',
+        '<span class="math">506 mL</span> is the most accurate measurement among the three.',
+        '<span class="math">492 mL</span> and <span class="math">509 mL</span> have the same absolute error.',
+        '<span class="math">509 mL</span> is closer to <span class="math">500 mL</span> than <span class="math">492 mL</span> is.'
+      ],
+      answer: 1,
+      solution_html: 'Absolute errors are <span class="math">|492 &minus; 500| = 8 mL</span>, <span class="math">|506 &minus; 500| = 6 mL</span>, and <span class="math">|509 &minus; 500| = 9 mL</span>. Absolute error is never negative, and <span class="math">506 mL</span> has the smallest absolute error (<span class="math">6 mL</span>).' },
+    { level: 2,
+      question_html: 'The actual length of a corridor is <span class="math">12.5 m</span>. A student measures it as <span class="math">1235 cm</span>. Find the absolute error of this measurement in <b>cm</b>.',
+      answer: 15, unit_html: 'cm',
+      solution_html: 'Convert to the same unit: <span class="math">12.5 m = 1250 cm</span>. Absolute error = <span class="math">|1235 &minus; 1250| = 15 cm</span>.' }
+  ]);
+
+  MX.quiz('q1-2b', [
+    { level: 1,
+      question_html: 'A stopwatch has a scale interval of <span class="math">0.2 s</span>. Find the maximum absolute error of a time measured with this stopwatch.',
+      answer: 0.1, tol: 0.001, unit_html: 's',
+      solution_html: 'Maximum absolute error = <span class="frac"><span>1</span><span>2</span></span> &times; <span class="math">0.2 s = 0.1 s</span>.' },
+    { level: 1,
+      question_html: 'The weight of a parcel is measured as <span class="math">3.6 kg</span>, correct to the nearest <span class="math">0.1 kg</span>. What is the range of the actual weight <i>w</i> kg?',
+      options: [
+        '<span class="math">3.5 &le; <i>w</i> &lt; 3.7</span>',
+        '<span class="math">3.55 &le; <i>w</i> &lt; 3.65</span>',
+        '<span class="math">3.55 &lt; <i>w</i> &le; 3.65</span>',
+        '<span class="math">3.55 &le; <i>w</i> &le; 3.65</span>'
+      ],
+      answer: 1,
+      solution_html: 'Max abs error = <span class="frac"><span>1</span><span>2</span></span> &times; <span class="math">0.1 = 0.05 kg</span>. Lower limit = <span class="math">3.6 &minus; 0.05 = 3.55 kg</span>; upper limit = <span class="math">3.6 + 0.05 = 3.65 kg</span>. Hence <span class="math">3.55 &le; <i>w</i> &lt; 3.65</span>.' },
+    { level: 2,
+      question_html: 'The length and width of a rectangular card are measured as <span class="math">12 cm</span> and <span class="math">8 cm</span> respectively, both correct to the nearest <span class="math">1 cm</span>. Find the <b>upper limit</b> of the actual perimeter of the card.',
+      answer: 42, unit_html: 'cm',
+      solution_html: 'Max abs error = <span class="frac"><span>1</span><span>2</span></span> &times; <span class="math">1 = 0.5 cm</span>. Upper limit of length = <span class="math">12.5 cm</span>, upper limit of width = <span class="math">8.5 cm</span>. Upper limit of perimeter = <span class="math">2 &times; (12.5 + 8.5) = 42 cm</span>.' },
+    { level: 2,
+      question_html: 'A student stacks <span class="math">100</span> identical sheets of paper and measures the total thickness as <span class="math">1.2 cm</span> using a ruler with scale interval <span class="math">0.1 cm</span>. Find the maximum absolute error of the estimated thickness of <b>one</b> sheet (in cm).',
+      answer: 0.0005, tol: 0.00001, unit_html: 'cm',
+      solution_html: 'Max abs error for <span class="math">100</span> sheets = <span class="frac"><span>1</span><span>2</span></span> &times; <span class="math">0.1 = 0.05 cm</span>. Dividing by <span class="math">100</span>, max abs error for <span class="math">1</span> sheet = <span class="frac"><span>0.05</span><span>100</span></span> = <span class="math">0.0005 cm</span>.' }
+  ]);
+
+  MX.quiz('q1-3', [
+    { level: 1,
+      question_html: 'The length of a book is measured as <span class="math">25 cm</span>, correct to the nearest <span class="math">1 cm</span>. Find the <b>percentage error</b> of this measurement.',
+      answer: 2, tol: 0.01, unit_html: '%',
+      solution_html: 'Max abs error = <span class="frac"><span>1</span><span>2</span></span> &times; <span class="math">1 = 0.5 cm</span>. Percentage error = <span class="frac"><span>0.5</span><span>25</span></span> &times; <span class="math">100% = 2%</span>.' },
+    { level: 1,
+      question_html: 'The mass of a melon is measured as <span class="math">2.5 kg</span> using a scale with a scale interval of <span class="math">0.2 kg</span>. Find the <b>relative error</b> (enter a decimal or fraction).',
+      answer: 0.04, tol: 0.0001,
+      solution_html: 'Max abs error = <span class="frac"><span>1</span><span>2</span></span> &times; <span class="math">0.2 = 0.1 kg</span>. Relative error = <span class="frac"><span>0.1</span><span>2.5</span></span> = <span class="frac"><span>1</span><span>25</span></span> = <span class="math">0.04</span> (no unit).' },
+    { level: 2,
+      question_html: 'David measures the length of his desk as <span class="math">1.2 m</span> (correct to the nearest <span class="math">0.1 m</span>) and the height of a cup as <span class="math">10 cm</span> (correct to the nearest <span class="math">1 cm</span>). Which measurement is <b>more accurate</b>, and why?',
+      options: [
+        'The desk, because its percentage error (&asymp; <span class="math">4.17%</span>) is smaller than that of the cup (<span class="math">5%</span>).',
+        'The cup, because its maximum absolute error (<span class="math">0.5 cm</span>) is smaller than that of the desk (<span class="math">5 cm</span>).',
+        'Both are equally accurate because both have <span class="math">1</span> significant figure in the error.',
+        'The cup, because <span class="math">10 cm</span> is smaller than <span class="math">1.2 m</span>.'
+      ],
+      answer: 0,
+      solution_html: 'Desk: max abs error = <span class="math">0.05 m</span>, percentage error = <span class="frac"><span>0.05</span><span>1.2</span></span> &times; <span class="math">100% &asymp; 4.17%</span>. Cup: max abs error = <span class="math">0.5 cm</span>, percentage error = <span class="frac"><span>0.5</span><span>10</span></span> &times; <span class="math">100% = 5%</span>. Since <span class="math">4.17% &lt; 5%</span>, the measurement of the desk is more accurate.' },
+    { level: 2,
+      question_html: 'The capacity of a water tank is measured as <span class="math">400 L</span> with a percentage error of <span class="math">2.5%</span>. Find the <b>maximum absolute error</b> of this measurement.',
+      answer: 10, tol: 0.01, unit_html: 'L',
+      solution_html: 'Maximum absolute error = Measured value &times; Percentage error = <span class="math">400 L &times; 2.5% = 400 &times; 0.025 = 10 L</span>.' }
+  ]);
+}
+
+[ex11, ex12a, ex12b, ex13, quizzes].forEach(function(f){ try { f(); } catch (e) { MX.reportError(f.name + ': ' + e.message); } });
+})();
+</script>
+</body>
+</html>
