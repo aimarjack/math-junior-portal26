@@ -35,6 +35,7 @@
   --warn:#b45309;--warn:light-dark(#b45309,#fbbf24);
   --warn-bg:#fef3c7;--warn-bg:light-dark(#fef3c7,#451a03);
   --explore:#7c3aed;--explore:light-dark(#7c3aed,#a78bfa);
+  --explore-btn:#7c3aed;--explore-btn:light-dark(#7c3aed,#6d28d9);
   --explore-bg:#f5f3ff;--explore-bg:light-dark(#f5f3ff,#1e1635);
   --explore-border:#ddd6fe;--explore-border:light-dark(#ddd6fe,#4c1d95);
   --think-border:#e9d5ff;--think-border:light-dark(#e9d5ff,#5b21b6);
@@ -118,8 +119,9 @@ main>.sec:not(:first-child){content-visibility:auto;contain-intrinsic-size:auto 
 @container (max-width:560px){.stage{flex-direction:column}.stage .side{width:100%}}
 .controls{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;margin:10px 0}
 .slider{display:flex;align-items:center;gap:8px;font-size:.95rem}
-.slider input[type=range]{width:170px;accent-color:var(--explore)}
-.sl-val{min-width:3.2em;font-weight:600;font-variant-numeric:tabular-nums}
+.sl-lab{white-space:nowrap}
+.slider input[type=range]{width:145px;max-width:100%;accent-color:var(--explore)}
+.sl-val{min-width:3.2em;font-weight:600;font-variant-numeric:tabular-nums;white-space:nowrap}
 .readout{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:10px 14px;font-variant-numeric:tabular-nums;margin:8px 0}
 .readout table{border-collapse:collapse}
 .readout td,.readout th{padding:3px 10px;border-bottom:1px solid var(--line);text-align:left}
@@ -170,8 +172,9 @@ table.data th{background:var(--surface-2)}
 .ggb-card .btn{background:var(--ggb);border-color:var(--ggb);color:#fff}
 .ggb-card .btn.ghost{background:var(--surface);color:var(--ggb)}
 .ggb-note{color:var(--muted);font-size:.8rem}
-.ggb-frame{margin-top:12px;overflow:auto;background:#ffffff;border-radius:10px}
-.ggb-frame iframe{display:block;border:0;max-width:100%}
+.ggb-frame{margin-top:12px;overflow:hidden;background:#ffffff;border:1px solid var(--line);border-radius:10px;position:relative;max-width:100%}
+.ggb-frame iframe{display:block;border:0;max-width:none;transform-origin:0 0}
+.ggb-scale-note{font-size:.78rem;color:var(--muted);margin-top:6px}
 /* ---------- Quick-check quiz ---------- */
 .quiz{border:1px solid var(--line);border-radius:var(--radius);padding:14px 16px;margin:18px 0;background:var(--surface-2)}
 .quiz-head{font-weight:700;color:var(--ok);margin-bottom:6px}
@@ -209,7 +212,7 @@ table.data th{background:var(--surface-2)}
 .tab-row{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 12px}
 .tab-btn{font:inherit;font-size:.88rem;cursor:pointer;border:1px solid var(--border-strong);background:var(--surface);color:var(--ink);border-radius:9px;padding:5px 12px}
 .tab-btn:hover{border-color:var(--explore)}
-.tab-btn.on{background:var(--explore);border-color:var(--explore);color:#fff;font-weight:600}
+.tab-btn.on{background:var(--explore-btn);border-color:var(--explore-btn);color:#fff;font-weight:600}
 .calc-box{background:var(--surface);border:1px solid var(--border-strong);border-radius:12px;padding:12px 16px;margin:12px 0;display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px 18px}
 .calc-col h4{margin:0 0 6px;font-size:.95rem;color:var(--brand-ink)}
 .calc-row{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
@@ -308,11 +311,11 @@ table.data th{background:var(--surface-2)}
       </div>
     </div>
 
-    <div class="ggb-card" data-ggb="ekr86zpj" data-title="Opposite, Adjacent, Hypotenuse in a Right Triangle" data-author="Tim Brzezinski" data-h="500">
-      <p>Switch between the two acute angles in the right-angled triangle and practise identifying the Opposite, Adjacent and Hypotenuse sides.</p>
+    <div class="ggb-card" data-ggb="gs2mfwss" data-w="1000" data-h="690" data-title="Quiz on Opposite, Adjacent &amp; Hypotenuse 辨認對邊、鄰邊、斜邊：測驗" data-author="Alex CHIK (gMath)">
+      <p>Practise identifying the Opposite, Adjacent and Hypotenuse sides relative to a specified acute angle in rotated right-angled triangles.</p>
     </div>
 
-    <div class="ggb-card" data-ggb="wQyWpWbs" data-title="Trig Ratios of Similar Right Triangles" data-author="GeoGebra" data-h="500">
+    <div class="ggb-card" data-ggb="wQyWpWbs" data-w="950" data-h="604" data-title="Trig Ratios of Similar Right Triangles" data-author="GeoGebra">
       <p>Resize the right-angled triangle while keeping the acute angle fixed. Observe how the side ratios remain unchanged across similar triangles.</p>
     </div>
 
@@ -353,8 +356,8 @@ table.data th{background:var(--surface-2)}
         <p class="eq">sin <i>P</i> = <span class="frac"><span><i>QR</i></span><span><i>PR</i></span></span> = <span class="frac"><span>12</span><span>13</span></span> &nbsp;&nbsp;&nbsp;&nbsp; sin <i>R</i> = <span class="frac"><span><i>PQ</i></span><span><i>PR</i></span></span> = <span class="frac"><span>5</span><span>13</span></span></p>
       </div>
 
-      <div class="ggb-card" data-ggb="vfrn24qk" data-title="Sine Ratio" data-author="John Sweeney" data-h="500">
-        <p>Adjust the angle and triangle size to explore how the sine ratio compares the opposite side to the hypotenuse.</p>
+      <div class="ggb-card" data-ggb="Hp2X37NC" data-w="1000" data-h="690" data-title="Trigonometric Ratios: Sine 三角比：正弦" data-author="Alex CHIK (gMath)">
+        <p>Explore <span class="math">sin &theta; = <span class="frac"><span>Opposite</span><span>Hypotenuse</span></span></span> across similar right-angled triangles as you vary the acute angle and triangle size.</p>
       </div>
     </div>
 
@@ -394,10 +397,6 @@ table.data th{background:var(--surface-2)}
         <p>(a) Find <span class="math">sin 38&deg;</span>, correct to 3 significant figures. &rarr; <span class="math">sin 38&deg; &approx; 0.616</span>.</p>
         <p>(b) Given that <span class="math">sin &theta; = 0.725</span> where &theta; is acute, find &theta;, correct to 1 decimal place. &rarr; <span class="math">&theta; = sin<sup>&minus;1</sup>(0.725) &approx; 46.5&deg;</span>.</p>
       </div>
-
-      <div class="ggb-card" data-ggb="P4T3FQvH" data-title="Sine and Cosine Ratio Explorer" data-author="Dan Dale and Tim Brzezinski" data-h="500">
-        <p>Compare the sine and cosine ratios dynamically as you vary the acute angle.</p>
-      </div>
     </div>
 
     <div class="sub" id="s12-2c">
@@ -422,7 +421,7 @@ table.data th{background:var(--surface-2)}
           <span class="math">sin <i>A</i> = <span class="frac"><span>7</span><span>11</span></span> &rArr; &ang;<i>A</i> = sin<sup>&minus;1</sup>(<span class="frac"><span>7</span><span>11</span></span>) &approx; 39.5&deg;</span>.</p>
       </div>
 
-      <div class="ggb-card" data-ggb="pacr4rhh" data-title="Using Inverse Trig Functions to Find Acute Angles of Right Triangles" data-author="Tim Brzezinski" data-h="500">
+      <div class="ggb-card" data-ggb="pacr4rhh" data-w="689" data-h="639" data-title="Using Inverse Trig Functions to Find Acute Angles of Right Triangles" data-author="Tim Brzezinski">
         <p>Practise finding acute angles of right-angled triangles using inverse trigonometric functions.</p>
       </div>
 
@@ -463,8 +462,8 @@ table.data th{background:var(--surface-2)}
         <p class="eq">cos <i>X</i> = <span class="frac"><span><i>XY</i></span><span><i>XZ</i></span></span> = <span class="frac"><span>24</span><span>25</span></span> &nbsp;&nbsp;&nbsp;&nbsp; cos <i>Z</i> = <span class="frac"><span><i>YZ</i></span><span><i>XZ</i></span></span> = <span class="frac"><span>7</span><span>25</span></span></p>
       </div>
 
-      <div class="ggb-card" data-ggb="d8qczrqn" data-title="Cosine Ratio" data-author="John Sweeney" data-h="500">
-        <p>Vary the acute angle and observe how the cosine ratio compares the adjacent side to the hypotenuse.</p>
+      <div class="ggb-card" data-ggb="kr7YZf8Q" data-w="1000" data-h="690" data-title="Trigonometric Ratios: Cosine &amp; Tangent 三角比：餘弦和正切" data-author="Alex CHIK (gMath)">
+        <p>Compare <span class="math">cos &theta; = <span class="frac"><span>Adjacent</span><span>Hypotenuse</span></span></span> and <span class="math">tan &theta; = <span class="frac"><span>Opposite</span><span>Adjacent</span></span></span> as you vary the acute angle and triangle dimensions.</p>
       </div>
     </div>
 
@@ -496,7 +495,7 @@ table.data th{background:var(--surface-2)}
         <p>(b) Given <span class="math">cos &theta; = 0.42</span> (&theta; acute), find &theta;, correct to 1 decimal place. &rarr; <span class="math">&theta; = cos<sup>&minus;1</sup>(0.42) &approx; 65.2&deg;</span>.</p>
       </div>
 
-      <div class="ggb-card" data-ggb="aNumDynt" data-title="Trigonometric Ratios of Acute Angles" data-author="Ms. VW and suranteran" data-h="500">
+      <div class="ggb-card" data-ggb="aNumDynt" data-w="1382" data-h="574" data-title="Trigonometric Ratios of Acute Angles" data-author="Ms. VW and suranteran">
         <p>Explore sine, cosine and tangent values for acute angles and compare them against calculator values.</p>
       </div>
     </div>
@@ -558,12 +557,8 @@ table.data th{background:var(--surface-2)}
         <p class="eq">tan <i>D</i> = <span class="frac"><span><i>EF</i></span><span><i>DE</i></span></span> = <span class="frac"><span>12</span><span>9</span></span> = <span class="frac"><span>4</span><span>3</span></span> &nbsp;&nbsp;&nbsp;&nbsp; tan <i>F</i> = <span class="frac"><span><i>DE</i></span><span><i>EF</i></span></span> = <span class="frac"><span>9</span><span>12</span></span> = <span class="frac"><span>3</span><span>4</span></span></p>
       </div>
 
-      <div class="ggb-card" data-ggb="p6febcsw" data-title="Tangent Ratio" data-author="GeoGebra" data-h="500">
-        <p>Investigate the tangent ratio as the opposite and adjacent sides change.</p>
-      </div>
-
-      <div class="ggb-card" data-ggb="PzUwx72A" data-title="Tangent Ratio Exploration" data-author="GeoGebra" data-h="500">
-        <p>Explore why the tangent ratio equals the slope of the hypotenuse and how it grows rapidly near 90&deg;.</p>
+      <div class="ggb-card" data-ggb="AzCaN2ra" data-w="1000" data-h="600" data-title="Quiz on Trigonometric Ratios 辨認三角比：測驗" data-author="Alex CHIK (gMath)">
+        <p>Consolidate recognizing <span class="math">sin</span>, <span class="math">cos</span> and <span class="math">tan</span> ratios on right-angled triangles in various orientations.</p>
       </div>
     </div>
 
@@ -626,8 +621,8 @@ table.data th{background:var(--surface-2)}
           <span class="math">tan 54&deg; = <span class="frac"><span>18</span><span><i>AC</i></span></span> &rArr; <i>AC</i> = <span class="frac"><span>18</span><span>tan 54&deg;</span></span> &approx; 13.1 cm</span>.</p>
       </div>
 
-      <div class="ggb-card" data-ggb="jXFyk9Wr" data-title="Finding Unknown Sides Practice" data-author="Tim Brzezinski" data-h="520">
-        <p>Practise choosing between sine, cosine and tangent to solve for unknown sides in right-angled triangles.</p>
+      <div class="ggb-card" data-ggb="ajHWPktF" data-w="1000" data-h="600" data-title="Quiz on Solving Right Triangles (Finding Side Lengths) 解直角三角形：測驗1（求邊長）" data-author="Alex CHIK (gMath)">
+        <p>Practise finding unknown side lengths in right-angled triangles using <span class="math">sin</span>, <span class="math">cos</span> or <span class="math">tan</span>.</p>
       </div>
 
       <div data-quiz="q12-4"></div>
@@ -674,12 +669,12 @@ table.data th{background:var(--surface-2)}
           Since <span class="math">sin 25&deg; = cos(90&deg; &minus; 25&deg;) = cos 65&deg;</span> and <span class="math">sin<sup>2</sup> 40&deg; + cos<sup>2</sup> 40&deg; = 1</span>, the expression equals <span class="math">1 + 1 = 2</span>.</p>
       </div>
 
-      <div class="ggb-card" data-ggb="PadktXVn" data-title="Visualizing the Pythagorean Trigonometric Identity" data-author="GeoGebra" data-h="500">
+      <div class="ggb-card" data-ggb="PadktXVn" data-w="700" data-h="430" data-title="Visualizing the Pythagorean Trigonometric Identity" data-author="GeoGebra">
         <p>Observe visually why <span class="math">sin<sup>2</sup> &theta; + cos<sup>2</sup> &theta; = 1</span> holds for every acute angle &theta;.</p>
       </div>
 
-      <div class="ggb-card" data-ggb="jhj2Xnnd" data-title="Sine and Cosine of Complementary Angles" data-author="Math Cubed" data-h="500">
-        <p>Compare the sine of an angle with the cosine of its complement <span class="math">(90&deg; &minus; &theta;)</span>.</p>
+      <div class="ggb-card" data-ggb="drkObJkz" data-w="940" data-h="540" data-title="Relations Among Trigonometric Ratios 三角比的關係" data-author="Alex CHIK (gMath)">
+        <p>Inspect complementary angles (<span class="math">90&deg; &minus; &theta;</span>), the quotient identity (<span class="math">tan &theta; = <span class="frac"><span>sin &theta;</span><span>cos &theta;</span></span></span>) and the Pythagorean identity (<span class="math">sin<sup>2</sup> &theta; + cos<sup>2</sup> &theta; = 1</span>).</p>
       </div>
 
       <div data-quiz="q12-5a"></div>
@@ -725,6 +720,7 @@ table.data th{background:var(--surface-2)}
 
     <div class="sub" id="s12-5c">
       <h3><span class="tag">C</span> Solving Real-life Problems</h3>
+      <div class="note"><b>Curriculum Note:</b> In some revised HK EDB textbook editions, real-life applications (angles of elevation and depression, gradient, and bearings) are taught in S3. They are included here for schools covering full S2 trigonometry.</div>
       <div class="concept">
         <h4>Angles of Elevation &amp; Depression, Gradient and Bearings</h4>
         <ul>
@@ -754,18 +750,56 @@ table.data th{background:var(--surface-2)}
           The angle of elevation from the boat is also 32&deg;. Horizontal distance <span class="math">= <span class="frac"><span>50</span><span>tan 32&deg;</span></span> &approx; 80.0 m</span>.</p>
         <p>(b) <b>Gradient:</b> A ramp has a gradient of 1 : 5. Find its angle of inclination &theta; (corr. to 1 d.p.).<br>
           <span class="math">tan &theta; = <span class="frac"><span>1</span><span>5</span></span> = 0.2 &rArr; &theta; &approx; 11.3&deg;</span>.</p>
-        <p>(c) <b>Bearings:</b> A ship sails 12 km due East from port <i>O</i> to <i>A</i>, then 16 km due North to <i>B</i>. Find the distance <i>OB</i> and the true bearing of <i>B</i> from <i>O</i> (corr. to 1 d.p.).<br>
-          By Pythagoras&rsquo; theorem, <span class="math"><i>OB</i> = <span class="sqrt">&radic;<span>12<sup>2</sup> + 16<sup>2</sup></span></span> = 20 km</span>.<br>
-          In △<i>OAB</i> (&ang;<i>A</i> = 90&deg;), <span class="math">tan &ang;<i>NOB</i> = <span class="frac"><span>12</span><span>16</span></span> = 0.75 &rArr; &ang;<i>NOB</i> &approx; 36.9&deg;</span>.<br>
-          So the compass bearing is <span class="math">N36.9&deg;E</span> and the true bearing is <span class="math">036.9&deg;</span>.</p>
+        <div class="ex-grid">
+          <div>
+            <p>(c) <b>Bearings:</b> A ship sails 12 km due East from port <i>O</i> to <i>A</i>, then 16 km due North to <i>B</i>. Find the distance <i>OB</i> and the true bearing of <i>B</i> from <i>O</i> (corr. to 1 d.p.).<br>
+              By Pythagoras&rsquo; theorem, <span class="math"><i>OB</i> = <span class="sqrt">&radic;<span>12<sup>2</sup> + 16<sup>2</sup></span></span> = 20 km</span>.<br>
+              In △<i>OAB</i> (&ang;<i>A</i> = 90&deg;), <span class="math">tan &ang;<i>NOB</i> = <span class="frac"><span>12</span><span>16</span></span> = 0.75 &rArr; &ang;<i>NOB</i> &approx; 36.9&deg;</span>.<br>
+              So the compass bearing is <span class="math">N36.9&deg;E</span> and the true bearing is <span class="math">036.9&deg;</span>.</p>
+          </div>
+          <svg class="fig-inline" style="max-width:340px" viewBox="0 0 340 272" aria-label="Bearings diagram showing ship sailing 12 km East from O to A and 16 km North to B with parallel North arrows and alternate angles">
+            <rect width="340" height="272" fill="#ffffff"/>
+            <polygon points="90,235 198,235 198,91" fill="#f5f3ff" stroke="none"/>
+            <!-- Parallel North arrows at O and B -->
+            <line x1="90" y1="235" x2="90" y2="75" stroke="#1e293b" stroke-width="1.6"/>
+            <polygon points="90,71 85.5,81 94.5,81" fill="#1e293b"/>
+            <line x1="198" y1="91" x2="198" y2="28" stroke="#1e293b" stroke-width="1.6"/>
+            <polygon points="198,24 193.5,34 202.5,34" fill="#1e293b"/>
+            <!-- Triangle legs OA (12 km East) and AB (16 km North) -->
+            <line x1="90" y1="235" x2="198" y2="235" stroke="#1e293b" stroke-width="2"/>
+            <line x1="198" y1="235" x2="198" y2="91" stroke="#1e293b" stroke-width="2"/>
+            <!-- Dashed 20 km track OB -->
+            <line x1="90" y1="235" x2="198" y2="91" stroke="#2563eb" stroke-width="2.2" stroke-dasharray="6 4"/>
+            <!-- Right angle at A -->
+            <polyline points="184,235 184,221 198,221" fill="none" stroke="#1e293b" stroke-width="1.6"/>
+            <!-- Matching alternate angle arcs: angle NOB = angle OBA -->
+            <path d="M 90 191 A 44 44 0 0 1 116.4 199.8" fill="none" stroke="#7c3aed" stroke-width="2"/>
+            <path d="M 198 135 A 44 44 0 0 1 171.6 126.2" fill="none" stroke="#7c3aed" stroke-width="2"/>
+            <!-- Points -->
+            <circle cx="90" cy="235" r="3.5" fill="#1e293b"/>
+            <circle cx="198" cy="235" r="3.5" fill="#1e293b"/>
+            <circle cx="198" cy="91" r="3.5" fill="#1e293b"/>
+            <!-- Labels -->
+            <text x="90" y="62" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="13" font-weight="700" fill="#1e293b">N</text>
+            <text x="198" y="17" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="13" font-weight="700" fill="#1e293b">N</text>
+            <text x="78" y="246" text-anchor="end" class="lbl">O</text>
+            <text x="208" y="246" text-anchor="start" class="lbl">A</text>
+            <text x="208" y="96" text-anchor="start" class="lbl">B</text>
+            <text x="144" y="256" text-anchor="middle" class="lbl-s" fill="#1e293b">12 km (East)</text>
+            <text x="208" y="168" text-anchor="start" class="lbl-s" fill="#1e293b">16 km (North)</text>
+            <text x="134" y="154" text-anchor="end" font-family="Segoe UI, sans-serif" font-size="13" font-weight="600" fill="#2563eb">20 km</text>
+            <text x="113" y="174" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="12" font-weight="600" fill="#7c3aed">36.9&deg;</text>
+            <text x="175" y="152" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="12" font-weight="600" fill="#7c3aed">36.9&deg;</text>
+          </svg>
+        </div>
       </div>
 
-      <div class="ggb-card" data-ggb="wwrwfnka" data-title="Angles of Elevation and Depression" data-author="Patrick Chung" data-h="500">
-        <p>Move the observer and target to compare the horizontal lines, line of sight, angle of elevation and angle of depression.</p>
+      <div class="ggb-card" data-ggb="oH85BlXB" data-w="1000" data-h="690" data-title="Angle of Elevation &amp; Angle of Depression 仰角和俯角" data-author="Alex CHIK (gMath)">
+        <p>Move the observer and target to compare the horizontal lines and line of sight, and see why the angle of elevation equals the angle of depression (<span class="math">alt. &ang;s</span>).</p>
       </div>
 
-      <div class="ggb-card" data-ggb="m5kUz6qh" data-title="Bearings in Navigation" data-author="Tim Brzezinski" data-h="500">
-        <p>Explore how bearings are measured clockwise from North and practise converting between directions and bearings.</p>
+      <div class="ggb-card" data-ggb="PZUnG4Fg" data-w="1000" data-h="690" data-title="Bearings (Map of Hong Kong) 方位（香港地圖）" data-author="Alex CHIK (gMath)">
+        <p>Practise reading true bearings (<span class="math">000&deg;</span>&ndash;<span class="math">360&deg;</span>) and compass bearings (<span class="math">N/S ... E/W</span>) on a map of Hong Kong.</p>
       </div>
 
       <div data-quiz="q12-5c"></div>
@@ -902,10 +936,12 @@ MX.slider = function(parent, o){
   var inp = MX.el('input', { type: 'range', min: o.min, max: o.max, step: o.step || 1, value: o.value });
   var out = MX.el('output', { 'class': 'sl-val' });
   wrap.appendChild(inp); wrap.appendChild(out); p.appendChild(wrap);
-  function upd(){ var v = parseFloat(inp.value); out.innerHTML = o.format ? o.format(v) : String(v); if (o.onInput) o.onInput(v); }
+  function showVal(){ var v = parseFloat(inp.value); out.innerHTML = o.format ? o.format(v) : String(v); }
+  function upd(){ showVal(); if (o.onInput) o.onInput(parseFloat(inp.value)); }
   inp.addEventListener('input', upd);
   inp.refresh = upd;
-  if (!o.silent) upd();
+  showVal();
+  if (!o.silent && o.onInput) o.onInput(parseFloat(inp.value));
   return inp;
 };
 
@@ -998,7 +1034,7 @@ MX.quiz = function(id, items){
 };
 
 /* ---- GeoGebra sample cards (lazy-loaded; page works fully offline without them) ----
-   <div class="ggb-card" data-ggb="MATERIAL_ID" data-title="..." data-author="..." data-h="520"><p>Task...</p></div> */
+   <div class="ggb-card" data-ggb="MATERIAL_ID" data-w="1000" data-h="690" data-title="..." data-author="..."><p>Task...</p></div> */
 MX.ggbInit = function(){
   MX.qa('.ggb-card[data-ggb]').forEach(function(c){
     if (c.getAttribute('data-ready')) return;
@@ -1006,26 +1042,70 @@ MX.ggbInit = function(){
     var id = c.getAttribute('data-ggb');
     var title = c.getAttribute('data-title') || 'GeoGebra applet';
     var author = c.getAttribute('data-author');
-    var h = parseInt(c.getAttribute('data-h') || '520', 10);
+    var rawW = parseInt(c.getAttribute('data-w') || '0', 10);
+    var nh = parseInt(c.getAttribute('data-h') || '520', 10);
+    var stb = c.getAttribute('data-stb') === '1';
+    var ai = c.getAttribute('data-ai') === '1';
+    var mb = c.getAttribute('data-mb') === '1';
+    var sri = c.getAttribute('data-sri') !== '0';
+    var sdz = c.getAttribute('data-sdz') !== '0';
     var url = 'https://www.geogebra.org/m/' + id;
     var task = c.innerHTML;
     c.innerHTML = '<div class="ggb-head"><span class="ggb-badge">GeoGebra</span><b></b>' + (author ? '<span class="ggb-by"></span>' : '') + '</div>' +
       '<div class="ggb-task">' + task + '</div>' +
       '<div class="ggb-actions"><button class="btn ggb-load" type="button">&#9654; Load applet here</button>' +
       '<a class="btn ghost" target="_blank" rel="noopener">Open on geogebra.org &#8599;</a><span class="ggb-note">Requires internet</span></div>' +
-      '<div class="ggb-frame" hidden></div>';
+      '<div class="ggb-frame" hidden></div><div class="ggb-scale-note" hidden></div>';
     c.querySelector('.ggb-head b').textContent = title;
     if (author) c.querySelector('.ggb-by').textContent = 'by ' + author;
     c.querySelector('a.btn').setAttribute('href', url);
     c.querySelector('.ggb-load').addEventListener('click', function(){
       var f = c.querySelector('.ggb-frame');
+      var note = c.querySelector('.ggb-scale-note');
       f.hidden = false;
-      var w = Math.max(300, Math.min(1000, Math.round(c.clientWidth - 34)));
-      var src = 'https://www.geogebra.org/material/iframe/id/' + id + '/width/' + w + '/height/' + h +
-        '/border/888888/sfsb/true/smb/false/stb/false/stbh/false/ai/false/asb/false/sri/false/rc/false/ld/false/sdz/false/ctl/false';
+      var availW = Math.max(260, Math.floor((c.clientWidth || 720) - 34));
+      var nw = rawW > 0 ? rawW : Math.max(850, Math.min(1000, availW));
+      var extraH = (stb ? 54 : 0) + (ai ? 46 : 0) + (mb ? 40 : 0);
+      var totalH = nh + extraH;
+      var src = 'https://www.geogebra.org/material/iframe/id/' + id + '/width/' + nw + '/height/' + totalH +
+        '/border/888888/sfsb/true/smb/' + (mb ? 'true' : 'false') +
+        '/stb/' + (stb ? 'true' : 'false') + '/stbh/false' +
+        '/ai/' + (ai ? 'true' : 'false') + '/asb/false' +
+        '/sri/' + (sri ? 'true' : 'false') + '/rc/false/ld/false' +
+        '/sdz/' + (sdz ? 'true' : 'false') + '/ctl/false';
       MX.clear(f);
-      var fr = MX.el('iframe', { src: src, width: w, height: h, allowfullscreen: '', title: title, loading: 'lazy' });
+      var fr = MX.el('iframe', { src: src, width: nw, height: totalH, allowfullscreen: '', title: title, loading: 'lazy' });
+      fr.style.width = nw + 'px';
+      fr.style.height = totalH + 'px';
       f.appendChild(fr);
+      function fit(){
+        if (f.hidden || !fr.parentNode) return;
+        var cur = Math.max(260, Math.floor((c.clientWidth || nw) - 34));
+        var sc = Math.min(1, cur / nw);
+        f.style.width = Math.round(nw * sc) + 'px';
+        f.style.height = Math.round(totalH * sc) + 'px';
+        fr.style.transform = sc < 0.999 ? 'scale(' + sc.toFixed(4) + ')' : 'none';
+        if (note){
+          if (sc < 0.65){
+            note.hidden = false;
+            note.textContent = 'Scaled to ' + Math.round(sc * 100) + '% to show full figure \u2014 use Fullscreen or Open on geogebra.org for larger controls.';
+          } else {
+            note.hidden = true;
+          }
+        }
+      }
+      c._mxFit = fit;
+      fit();
+      if (!c._mxFitWired){
+        c._mxFitWired = true;
+        if (window.ResizeObserver){
+          var ro = new ResizeObserver(function(){ if (c._mxFit) c._mxFit(); });
+          ro.observe(c);
+        } else {
+          var rt = null;
+          window.addEventListener('resize', function(){ clearTimeout(rt); rt = setTimeout(function(){ if (c._mxFit) c._mxFit(); }, 120); });
+        }
+      }
       this.innerHTML = '&#8635; Reload applet';
     });
   });

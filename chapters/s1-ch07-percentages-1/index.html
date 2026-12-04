@@ -1,0 +1,1731 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<script>(function(){try{var t=localStorage.getItem('f2math:theme');if(t==='light'||t==='dark'){document.querySelector('meta[name="color-scheme"]').content=t;}}catch(e){}})();</script>
+<title>Chapter 7 – Percentages (I) | F1 Mathematics Interactive</title>
+<meta name="description" content="Secondary 1 Mathematics Chapter 7: Percentages (I) — Simple Percentages, Comparing Two Quantities, Percentage Change, Profit &amp; Loss, and Discount.">
+<style>
+/* =====================================================================
+   F2 MATH INTERACTIVE — SHARED DESIGN SYSTEM v1
+   Keep this <style> block IDENTICAL in every chapter (copy verbatim).
+   Chapter-specific CSS goes in a SECOND <style> block below it.
+   ===================================================================== */
+:root{
+  color-scheme:light dark;
+  accent-color:var(--explore);
+  --bg:#f5f7fb;--bg:light-dark(#f5f7fb,#0b1120);
+  --card:#ffffff;--card:light-dark(#ffffff,#131c31);
+  --surface:#ffffff;--surface:light-dark(#ffffff,#1a243b);
+  --surface-2:#f8fafc;--surface-2:light-dark(#f8fafc,#162033);
+  --ink:#1e293b;--ink:light-dark(#1e293b,#e2e8f0);
+  --muted:#64748b;--muted:light-dark(#64748b,#94a3b8);
+  --line:#e2e8f0;--line:light-dark(#e2e8f0,#293548);
+  --border-strong:#cbd5e1;--border-strong:light-dark(#cbd5e1,#3b4a64);
+  --nav-bg:rgba(255,255,255,.96);--nav-bg:light-dark(rgba(255,255,255,.96),rgba(19,28,49,.94));
+  --brand:#2563eb;--brand:light-dark(#2563eb,#60a5fa);
+  --brand-ink:#1e40af;--brand-ink:light-dark(#1e40af,#93c5fd);
+  --tint:#eff6ff;--tint:light-dark(#eff6ff,#172554);
+  --ok:#15803d;--ok:light-dark(#15803d,#4ade80);
+  --ok-bg:#dcfce7;--ok-bg:light-dark(#dcfce7,#14532d);
+  --bad:#b91c1c;--bad:light-dark(#b91c1c,#f87171);
+  --bad-bg:#fee2e2;--bad-bg:light-dark(#fee2e2,#450a0a);
+  --warn:#b45309;--warn:light-dark(#b45309,#fbbf24);
+  --warn-bg:#fef3c7;--warn-bg:light-dark(#fef3c7,#451a03);
+  --explore:#7c3aed;--explore:light-dark(#7c3aed,#a78bfa);
+  --explore-btn:#7c3aed;--explore-btn:light-dark(#7c3aed,#6d28d9);
+  --explore-bg:#f5f3ff;--explore-bg:light-dark(#f5f3ff,#1e1635);
+  --explore-border:#ddd6fe;--explore-border:light-dark(#ddd6fe,#4c1d95);
+  --think-border:#e9d5ff;--think-border:light-dark(#e9d5ff,#5b21b6);
+  --ggb:#0f766e;--ggb:light-dark(#0f766e,#2dd4bf);
+  --ggb-bg:#f0fdfa;--ggb-bg:light-dark(#f0fdfa,#0d2b2a);
+  --ggb-border:#99f6e4;--ggb-border:light-dark(#99f6e4,#115e59);
+  --lv1-bg:#e0f2fe;--lv1-bg:light-dark(#e0f2fe,#0c4a6e);
+  --lv1-ink:#075985;--lv1-ink:light-dark(#075985,#bae6fd);
+  --lv2-bg:#fae8ff;--lv2-bg:light-dark(#fae8ff,#581c87);
+  --lv2-ink:#86198f;--lv2-ink:light-dark(#86198f,#f5d0fe);
+  --c1:#2563eb;--c2:#dc2626;--c3:#16a34a;--c4:#d97706;--c5:#7c3aed;--c6:#0891b2;
+  --ch:#2563eb;--ch2:#7c3aed;
+  --radius:14px;
+  --shadow:0 1px 2px rgba(15,23,42,.06),0 6px 20px rgba(15,23,42,.06);
+  --shadow:light-dark(0 1px 2px rgba(15,23,42,.06),0 6px 20px rgba(15,23,42,.06),0 1px 3px rgba(0,0,0,.45),0 8px 24px rgba(0,0,0,.4));
+}
+:root:has(> head > meta[name="color-scheme"][content="dark"]){color-scheme:dark}
+:root:has(> head > meta[name="color-scheme"][content="light"]){color-scheme:light}
+*{box-sizing:border-box}
+html{scroll-padding-top:70px;font-size:100%}
+@media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+body{margin:0;font-family:"Segoe UI",system-ui,-apple-system,"Noto Sans TC","Microsoft JhengHei",sans-serif;background:var(--bg);color:var(--ink);line-height:1.65}
+a{color:var(--brand)}
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible,[tabindex]:focus-visible{outline:2.5px solid var(--brand);outline-offset:2px}
+.skip-link{position:fixed;left:-9999px;top:8px;z-index:100;background:var(--brand);color:#fff;padding:8px 14px;border-radius:10px;text-decoration:none;font-weight:600}
+.skip-link:focus-visible{left:12px}
+.wrap{max-width:1080px;margin:0 auto;padding:0 18px}
+h1,h2,h3,h4{line-height:1.3;margin:0 0 .5em}
+h1,h2,h3{text-wrap:balance}
+p{margin:.5em 0}
+.hero .lead,.obj,.concept p,.explore .task,.think{text-wrap:pretty}
+/* ---------- top bar & hero ---------- */
+.top{background:#0f172a;color:#e2e8f0;font-size:.85rem}
+.top-in{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:44px;flex-wrap:wrap;padding:6px 0}
+.top a{color:#e2e8f0;text-decoration:none}
+.top a:hover{text-decoration:underline}
+.tools{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.prog-pill{background:rgba(255,255,255,.12);border-radius:999px;padding:2px 10px;white-space:nowrap}
+.hero{background:linear-gradient(135deg,var(--ch),var(--ch2));color:#fff;padding:34px 0 30px}
+.hero .kicker{opacity:.85;font-size:.85rem;letter-spacing:.04em;text-transform:uppercase;margin:0}
+.hero h1{font-size:2rem;margin:.2em 0 .3em}
+.hero .zh{font-weight:500;opacity:.85;font-size:.75em;margin-left:.4em}
+.hero .lead{max-width:760px;opacity:.95}
+.objectives{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.25);border-radius:var(--radius);padding:12px 18px;margin-top:16px}
+.objectives h3{font-size:1rem;margin:0 0 .3em}
+.objectives ul{margin:0;padding-left:1.2em}
+/* ---------- section nav ---------- */
+.secnav{position:sticky;top:0;z-index:20;background:var(--nav-bg);backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
+.secnav .wrap{display:flex;gap:6px;overflow-x:auto;padding-top:8px;padding-bottom:8px;scrollbar-width:thin}
+#secnav-in{scroll-target-group:auto}
+.secnav a{flex:0 0 auto;text-decoration:none;color:var(--muted);font-size:.85rem;padding:5px 12px;border-radius:999px;border:1px solid var(--line);background:var(--surface);white-space:nowrap}
+.secnav a:hover{color:var(--ink);border-color:var(--border-strong)}
+.secnav a:is(:target-current,.on){background:var(--ch);border-color:var(--ch);color:#fff}
+/* ---------- sections ---------- */
+main{padding:22px 0 40px}
+.sec{background:var(--card);border-radius:var(--radius);box-shadow:var(--shadow);padding:24px 26px;margin:0 0 26px}
+main>.sec:not(:first-child){content-visibility:auto;contain-intrinsic-size:auto 48rem}
+.sec-head{display:flex;align-items:center;gap:12px;border-bottom:2px solid var(--line);padding-bottom:10px;margin-bottom:12px}
+.sec-no{background:var(--ch);color:#fff;font-weight:700;border-radius:10px;padding:4px 10px;font-size:1.05rem}
+.sec-head h2{margin:0;font-size:1.45rem}
+.obj{color:var(--muted);font-size:.92rem;margin-top:0}
+.sub{margin-top:22px}
+.sub>h3{font-size:1.15rem;display:flex;align-items:center;gap:8px}
+.tag{display:inline-grid;place-items:center;width:1.7em;height:1.7em;border-radius:8px;background:var(--tint);color:var(--brand-ink);font-size:.85em}
+/* ---------- content boxes ---------- */
+.concept{background:var(--tint);border-left:5px solid var(--brand);border-radius:10px;padding:12px 16px;margin:12px 0}
+.concept h4{color:var(--brand-ink);margin:0 0 .3em;font-size:1rem}
+.concept h4::before{content:"\1F4A1  "}
+.note{background:var(--warn-bg);border-left:5px solid var(--warn);border-radius:10px;padding:10px 16px;margin:12px 0;font-size:.95rem}
+.example{border:1px dashed var(--border-strong);border-radius:10px;padding:12px 16px;margin:12px 0}
+.example h4{margin:0 0 .3em;font-size:1rem}
+.explore{container-type:inline-size;background:var(--explore-bg);border:1px solid var(--explore-border);border-radius:var(--radius);padding:16px 18px;margin:16px 0}
+.explore>h4{color:var(--explore);margin:0 0 .3em;font-size:1.05rem}
+.explore>h4::before{content:"\1F50D  "}
+.explore .task{margin-top:0}
+.think{background:var(--surface);border-radius:10px;padding:8px 12px;border:1px solid var(--think-border);font-size:.95rem}
+.think::before{content:"\1F914  Think: ";font-weight:600;color:var(--explore)}
+.stage{margin:12px 0;display:flex;flex-wrap:wrap;gap:14px;align-items:flex-start}
+.stage svg,.stage canvas{width:100%;max-width:640px;height:auto;background:#ffffff;color:#1e293b;border:1px solid var(--line);border-radius:10px;touch-action:none;user-select:none;-webkit-user-select:none}
+.stage .side{flex:1 1 220px;min-width:200px}
+@container (max-width:560px){.stage{flex-direction:column}.stage .side{width:100%}}
+.controls{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;margin:10px 0}
+.slider{display:flex;align-items:center;gap:8px;font-size:.95rem}
+.sl-lab{white-space:nowrap}
+.slider input[type=range]{width:145px;max-width:100%;accent-color:var(--explore)}
+.sl-val{min-width:3.2em;font-weight:600;font-variant-numeric:tabular-nums;white-space:nowrap}
+.readout{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:10px 14px;font-variant-numeric:tabular-nums;margin:8px 0}
+.readout table{border-collapse:collapse}
+.readout td,.readout th{padding:3px 10px;border-bottom:1px solid var(--line);text-align:left}
+.btn{font:inherit;font-size:.9rem;cursor:pointer;border:1px solid var(--brand);background:var(--brand);color:#fff;border-radius:9px;padding:6px 14px;text-decoration:none;display:inline-flex;align-items:center;gap:6px}
+.btn:hover{filter:brightness(1.08)}
+.btn.ghost{background:var(--surface);color:var(--brand)}
+.btn.sm{padding:2px 9px;font-size:.8rem}
+.top .btn.ghost{background:transparent;color:#e2e8f0;border-color:#475569}
+input[type=number],input[type=text],select{font:inherit;padding:5px 8px;border:1px solid var(--border-strong);border-radius:8px;background:var(--surface);color:var(--ink)}
+input[type=number]{width:7em}
+.ok-text{color:var(--ok);font-weight:600}.bad-text{color:var(--bad);font-weight:600}
+.pill{display:inline-block;padding:1px 9px;border-radius:999px;background:var(--tint);color:var(--brand-ink);font-size:.82rem}
+details.hint{margin:8px 0;background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:6px 12px}
+details.hint summary{cursor:pointer;font-weight:600;color:var(--brand-ink)}
+@media (prefers-reduced-motion:no-preference){
+  details.hint::details-content{interpolate-size:allow-keywords;block-size:0;overflow:clip;transition:block-size .22s ease,content-visibility .22s allow-discrete}
+  details.hint[open]::details-content{block-size:auto}
+}
+table.data{border-collapse:collapse;margin:8px 0;background:var(--surface)}
+table.data th,table.data td{border:1px solid var(--border-strong);padding:4px 10px;text-align:center}
+table.data th{background:var(--surface-2)}
+/* ---------- SVG drawing conventions ---------- */
+.handle{fill:var(--brand);stroke:#fff;stroke-width:2.5;cursor:grab;filter:drop-shadow(0 1px 2px rgba(0,0,0,.35))}
+.handle:hover{fill:var(--brand-ink)}
+.handle.dragging{cursor:grabbing}
+.lbl{font:600 15px "Times New Roman",serif;font-style:italic;fill:#1e293b;pointer-events:none}
+.lbl-s{font:13px "Segoe UI",sans-serif;fill:#64748b;pointer-events:none}
+.gridline{stroke:#eef2f7;stroke-width:1}
+.axis{stroke:#94a3b8;stroke-width:1.3}
+/* ---------- PURE HTML MATH TYPOGRAPHY ---------- */
+.math{font-family:"Cambria Math","Cambria","Times New Roman",serif;font-size:1.06em;white-space:nowrap}
+.math i,i.v{font-family:"Times New Roman",serif;font-style:italic}
+.eq{display:block;text-align:center;margin:.7em 0;font-family:"Cambria Math","Cambria","Times New Roman",serif;font-size:1.12em;line-height:2}
+.frac{display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;margin:0 .12em;line-height:1.2;font-size:.95em}
+.frac>span{display:block;padding:0 .25em;text-align:center}
+.frac>span:first-child{border-bottom:1.5px solid currentColor}
+.sqrt{white-space:nowrap}
+.sqrt>span{border-top:1.5px solid currentColor;padding:0 .12em;margin-left:.05em}
+.box{display:inline-block;min-width:1.6em;border:1.5px dashed var(--border-strong);border-radius:4px;text-align:center;padding:0 .2em}
+.hl1{color:var(--c1);font-weight:600}.hl2{color:var(--c2);font-weight:600}.hl3{color:var(--c3);font-weight:600}.hl4{color:var(--c4);font-weight:600}
+/* ---------- GeoGebra cards ---------- */
+.ggb-card{background:var(--ggb-bg);border:1px solid var(--ggb-border);border-radius:var(--radius);padding:14px 16px;margin:16px 0}
+.ggb-head{display:flex;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:4px}
+.ggb-badge{background:var(--ggb);color:#fff;font-size:.72rem;font-weight:700;letter-spacing:.04em;border-radius:6px;padding:2px 7px;text-transform:uppercase}
+.ggb-by{color:var(--muted);font-size:.85rem}
+.ggb-task{font-size:.95rem}
+.ggb-actions{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:8px}
+.ggb-card .btn{background:var(--ggb);border-color:var(--ggb);color:#fff}
+.ggb-card .btn.ghost{background:var(--surface);color:var(--ggb)}
+.ggb-note{color:var(--muted);font-size:.8rem}
+.ggb-frame{margin-top:12px;overflow:hidden;background:#ffffff;border:1px solid var(--line);border-radius:10px;position:relative;max-width:100%}
+.ggb-frame iframe{display:block;border:0;max-width:none;transform-origin:0 0}
+.ggb-scale-note{font-size:.78rem;color:var(--muted);margin-top:6px}
+/* ---------- Quick-check quiz ---------- */
+.quiz{border:1px solid var(--line);border-radius:var(--radius);padding:14px 16px;margin:18px 0;background:var(--surface-2)}
+.quiz-head{font-weight:700;color:var(--ok);margin-bottom:6px}
+.q-item{border-top:1px solid var(--line);padding:12px 0}
+.q-item:first-of-type{border-top:0}
+.q-top{display:flex;gap:8px;align-items:center;margin-bottom:4px}
+.q-no{font-weight:700;color:var(--muted)}
+.lv{font-size:.72rem;font-weight:700;border-radius:6px;padding:1px 7px}
+.lv1{background:var(--lv1-bg);color:var(--lv1-ink)}.lv2{background:var(--lv2-bg);color:var(--lv2-ink)}
+.q-item.done .q-no::after{content:" \2714";color:var(--ok)}
+.q-opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:8px;margin-top:8px}
+.q-opt{font:inherit;text-align:left;display:flex;gap:8px;align-items:center;background:var(--surface);border:1.5px solid var(--border-strong);border-radius:10px;padding:8px 12px;cursor:pointer;color:var(--ink)}
+.q-opt:hover:not(:disabled){border-color:var(--brand)}
+.q-opt:disabled{cursor:default}
+.q-letter{font-weight:700;color:var(--muted)}
+.q-opt.right{border-color:var(--ok);background:var(--ok-bg)}
+.q-opt.wrong{border-color:var(--bad);background:var(--bad-bg);opacity:.8}
+.q-input{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:8px}
+.q-fb{margin-top:8px;font-weight:600}
+.q-fb.ok{color:var(--ok)}.q-fb.bad{color:var(--bad)}
+.q-sol{margin-top:8px;background:var(--surface);border-left:4px solid var(--ok);border-radius:8px;padding:8px 12px;font-size:.95rem}
+.q-show{margin-left:4px}
+/* ---------- footer ---------- */
+.foot{border-top:1px solid var(--line);background:var(--card);padding:18px 0;font-size:.9rem}
+.foot .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
+#mx-errors{position:fixed;bottom:10px;left:10px;right:10px;background:var(--bad);color:#fff;padding:8px 12px;border-radius:8px;font:13px monospace;z-index:99}
+@media (max-width:640px){.sec{padding:18px 14px}.hero h1{font-size:1.55rem}.slider input[type=range]{width:130px}}
+@media print{.secnav,.top,.ggb-actions,.foot,.skip-link{display:none}.sec{box-shadow:none;border:1px solid #ccc;break-inside:avoid-page;content-visibility:visible}.hero{color:#000;background:none}}
+</style>
+<style>
+/* ---- Chapter-specific CSS (optional) ---- */
+.preset-row{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
+.status-pill{display:inline-block;padding:2px 10px;border-radius:999px;font-size:.82rem;font-weight:700;letter-spacing:.02em}
+.status-ok{background:var(--ok-bg);color:var(--ok)}
+.status-bad{background:var(--bad-bg);color:var(--bad)}
+.status-even{background:var(--warn-bg);color:var(--warn)}
+.formula-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px;margin:10px 0}
+.formula-card{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:10px 14px}
+.formula-card h5{margin:0 0 4px;font-size:.92rem;color:var(--brand-ink)}
+.chain-flow{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:8px;margin:10px 0;font-weight:600}
+.chain-node{background:var(--surface);border:1.5px solid var(--border-strong);border-radius:10px;padding:6px 12px;text-align:center}
+.chain-arrow{color:var(--muted);font-size:.9rem}
+.grid-cell{cursor:pointer;transition:opacity .1s ease}
+.grid-cell:hover{opacity:.82}
+</style>
+</head>
+<body data-chapter="s1-ch07-percentages-1" style="--ch:#eab308;--ch2:#b45309">
+<a class="skip-link" href="#main-content">Skip to main content</a>
+
+<header class="top">
+  <div class="wrap top-in">
+    <a href="../../index.html#s1">&larr; S1 Math Hub 總目錄</a>
+    <div class="tools">
+      <span class="prog-pill" id="mx-prog">Quick checks: 0/0</span>
+      <button class="btn ghost sm" type="button" data-fs="-1" title="Smaller text" aria-label="Decrease text size">A&minus;</button>
+      <button class="btn ghost sm" type="button" data-fs="1" title="Larger text (projector)" aria-label="Increase text size">A+</button>
+      <button class="btn ghost sm" type="button" id="mx-theme" title="Switch theme (Auto / Light / Dark)" aria-label="Switch color theme">Theme: Auto</button>
+    </div>
+  </div>
+</header>
+
+<div class="hero">
+  <div class="wrap">
+    <p class="kicker">Secondary 1 &middot; Book 1B &middot; Chapter 7</p>
+    <h1>Percentages (I) <span class="zh">百分法（一）</span></h1>
+    <p class="lead">Master percentages as parts of 100, compare two quantities with the right base, explore why percentage increases and decreases are asymmetric, and solve real-world profit, loss and discount chains.</p>
+    <div class="objectives">
+      <h3>Learning objectives</h3>
+      <ul>
+        <li>Convert fluently between percentages, decimals and fractions, and find a part, whole or percentage.</li>
+        <li>Compare two quantities by percentage (&ldquo;more than&rdquo; / &ldquo;less than&rdquo;) and solve word problems using linear equations.</li>
+        <li>Calculate percentage increase, percentage decrease and signed percentage change using the original value as denominator.</li>
+        <li>Solve problems on profit, loss and discount, including multi-step cost &rarr; marked &rarr; selling price chains.</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<nav class="secnav" aria-label="Chapter sections"><div class="wrap" id="secnav-in"></div></nav>
+
+<main class="wrap" id="main-content" tabindex="-1">
+
+  <!-- ==================== 7.1 SIMPLE PERCENTAGES ==================== -->
+  <section class="sec" id="s7-1" data-nav="7.1 Simple Percentages">
+    <div class="sec-head"><span class="sec-no">7.1</span><h2>Simple Problems on Percentages</h2></div>
+    <p class="obj">Objective: Revise conversions and part&ndash;whole problems, and compare two quantities by percentage.</p>
+
+    <div class="sub" id="s7-1a">
+      <h3><span class="tag">A</span> Revision on Percentages</h3>
+
+      <div class="concept">
+        <h4>Meaning &amp; Conversions (<span class="math">% &harr; decimal &harr; fraction</span>)</h4>
+        <p><strong>Per cent</strong> (<span class="math">%</span>) means <em>&ldquo;out of 100&rdquo;</em>: <span class="math"><i>p</i>% = <span class="frac"><span><i>p</i></span><span>100</span></span></span>.</p>
+        <div class="formula-grid">
+          <div class="formula-card">
+            <h5>% &rarr; Fraction / Decimal</h5>
+            <p><span class="math"><i>p</i>% = <span class="frac"><span><i>p</i></span><span>100</span></span> = <i>p</i> &divide; 100</span><br>e.g. <span class="math">35% = <span class="frac"><span>35</span><span>100</span></span> = <span class="frac"><span>7</span><span>20</span></span> = 0.35</span></p>
+          </div>
+          <div class="formula-card">
+            <h5>Fraction / Decimal &rarr; %</h5>
+            <p>Multiply by <span class="math">100%</span>:<br>e.g. <span class="math"><span class="frac"><span>3</span><span>8</span></span> &times; 100% = 37.5%</span>, &nbsp; <span class="math">0.42 &times; 100% = 42%</span></p>
+          </div>
+          <div class="formula-card">
+            <h5>Part, Whole &amp; Percentage</h5>
+            <p><span class="math">Part = Whole &times; Percentage</span><br>
+            <span class="math">Percentage = <span class="frac"><span>Part</span><span>Whole</span></span> &times; 100%</span><br>
+            <span class="math">Whole = <span class="frac"><span>Part</span><span>Percentage</span></span></span></p>
+          </div>
+        </div>
+      </div>
+
+      <div class="explore">
+        <h4>Exploration 7.1A &nbsp;10&times;10 Percent Grid &amp; Part&ndash;Whole Explorer</h4>
+        <p class="task">Click or drag across the 10&times;10 grid (or use the sliders) to shade squares out of 100. Change the <strong>Whole</strong> value to see how the same percentage gives a different part.</p>
+        <div class="stage">
+          <svg id="ex71a" viewBox="0 0 580 280" aria-label="10 by 10 percentage grid and part-whole bar"></svg>
+          <div class="side">
+            <div class="readout" id="ex71a-out"></div>
+            <div class="controls" id="ex71a-ctl"></div>
+          </div>
+        </div>
+        <p class="think">How does simplifying <span class="math"><span class="frac"><span><i>p</i></span><span>100</span></span></span> show up on the 10&times;10 grid (for example at 25% or 40%)? If the Whole doubles from 200 to 400 while the percentage stays at 35%, what happens to the Part?</p>
+      </div>
+
+      <div class="example">
+        <h4>Worked Example 7.1A</h4>
+        <p><strong>1.</strong> Express <span class="math">37.5%</span> as a decimal and a fraction in its simplest form, and express <span class="math"><span class="frac"><span>7</span><span>20</span></span></span> as a percentage.</p>
+        <p class="eq"><span class="math">37.5% = <span class="frac"><span>37.5</span><span>100</span></span> = 0.375</span> &nbsp;&nbsp;&nbsp; and &nbsp;&nbsp;&nbsp; <span class="math">37.5% = <span class="frac"><span>375</span><span>1000</span></span> = <span class="frac"><span>3</span><span>8</span></span></span></p>
+        <p class="eq"><span class="math"><span class="frac"><span>7</span><span>20</span></span> = <span class="frac"><span>7</span><span>20</span></span> &times; 100% = 35%</span></p>
+        <p><strong>2.</strong> (a) Out of 45 students in S1A, 18 wear glasses. What percentage of the class wears glasses?<br>
+        (b) 24% of a sum of money is HK&#36;96. Find the total sum of money.</p>
+        <p>(a) Percentage = <span class="math"><span class="frac"><span>18</span><span>45</span></span> &times; 100% = <span class="frac"><span>2</span><span>5</span></span> &times; 100% = 40%</span>.</p>
+        <p>(b) Let the total sum be <span class="math">HK&#36;<i>x</i></span>. Then <span class="math">24% &times; <i>x</i> = 96</span> &rArr; <span class="math">0.24<i>x</i> = 96</span> &rArr; <span class="math"><i>x</i> = <span class="frac"><span>96</span><span>0.24</span></span> = 400</span>. The total sum is <strong>HK&#36;400</strong>.</p>
+      </div>
+
+      <div class="ggb-card" data-ggb="CTHdxcBm" data-title="Percentage grid shaded explorer" data-author="amylava" data-h="500">
+        <p>Shade different regions on the 100-square grid and check the matching fraction, decimal and percentage.</p>
+      </div>
+    </div>
+
+    <div class="sub" id="s7-1b">
+      <h3><span class="tag">B</span> Comparing Two Quantities by Percentage</h3>
+
+      <div class="concept">
+        <h4>Comparing <span class="math"><i>A</i></span> and <span class="math"><i>B</i></span> (&ldquo;more than&rdquo; / &ldquo;less than&rdquo;)</h4>
+        <p>To compare quantity <span class="math"><i>A</i></span> with a reference quantity <span class="math"><i>B</i></span>, always put the quantity <strong>after &ldquo;than&rdquo;</strong> (<span class="math"><i>B</i></span>) as the denominator (<span class="math">100%</span>):</p>
+        <p class="eq">If <span class="math"><i>A</i> &gt; <i>B</i></span>: &nbsp; <span class="math"><i>A</i></span> is <span class="math"><span class="frac"><span><i>A</i> &minus; <i>B</i></span><span><span class="hl4"><i>B</i></span></span></span> &times; 100%</span> <strong>more than</strong> <span class="math"><i>B</i></span>, &nbsp; so <span class="math"><i>A</i> = <i>B</i>(1 + <i>x</i>%)</span>.</p>
+        <p class="eq">If <span class="math"><i>A</i> &lt; <i>B</i></span>: &nbsp; <span class="math"><i>A</i></span> is <span class="math"><span class="frac"><span><i>B</i> &minus; <i>A</i></span><span><span class="hl4"><i>B</i></span></span></span> &times; 100%</span> <strong>less than</strong> <span class="math"><i>B</i></span>, &nbsp; so <span class="math"><i>A</i> = <i>B</i>(1 &minus; <i>x</i>%)</span>.</p>
+      </div>
+
+      <div class="note">
+        <strong>Watch the base!</strong> &ldquo;<span class="math"><i>A</i></span> is 25% more than <span class="math"><i>B</i></span>&rdquo; does <strong>not</strong> mean &ldquo;<span class="math"><i>B</i></span> is 25% less than <span class="math"><i>A</i></span>&rdquo; &mdash; the two sentences use different denominators!
+      </div>
+
+      <div class="explore">
+        <h4>Exploration 7.1B &nbsp;Two-Bar Percentage Comparison Explorer</h4>
+        <p class="task">Adjust <span class="hl1"><i>A</i></span> and <span class="hl4"><i>B</i></span> to compare both statements at once: &ldquo;<i>A</i> compared to <i>B</i>&rdquo; versus &ldquo;<i>B</i> compared to <i>A</i>&rdquo;.</p>
+        <div class="stage">
+          <svg id="ex71b" viewBox="0 0 580 250" aria-label="Two-bar percentage comparison model"></svg>
+          <div class="side">
+            <div class="readout" id="ex71b-out"></div>
+            <div class="controls" id="ex71b-ctl"></div>
+          </div>
+        </div>
+        <p class="think">Click the preset <strong><i>A</i> = 125, <i>B</i> = 100</strong>. Why is <i>A</i> 25% more than <i>B</i>, yet <i>B</i> is only 20% less than <i>A</i>?</p>
+      </div>
+
+      <div class="example">
+        <h4>Worked Example 7.1B (Comparison &amp; Solving with Equations)</h4>
+        <p><strong>1.</strong> Tom has HK&#36;180 and Mary has HK&#36;150. (a) By what percentage does Tom have more money than Mary? (b) By what percentage does Mary have less money than Tom?</p>
+        <p>(a) Base = Mary&rsquo;s money = HK&#36;150: &nbsp; <span class="math"><span class="frac"><span>180 &minus; 150</span><span>150</span></span> &times; 100% = <span class="frac"><span>30</span><span>150</span></span> &times; 100% = <strong>20%</strong></span>.</p>
+        <p>(b) Base = Tom&rsquo;s money = HK&#36;180: &nbsp; <span class="math"><span class="frac"><span>180 &minus; 150</span><span>180</span></span> &times; 100% = <span class="frac"><span>30</span><span>180</span></span> &times; 100% = 16<span class="frac"><span>2</span><span>3</span></span>% &asymp; <strong>16.7%</strong></span>.</p>
+        <p><strong>2.</strong> There are 276 girls in a school, which is <span class="math">15%</span> more than the number of boys. Find the number of boys.</p>
+        <p>Let <span class="math"><i>x</i></span> be the number of boys (the base after &ldquo;than&rdquo;).</p>
+        <p class="eq"><span class="math"><i>x</i>(1 + 15%) = 276</span> &nbsp;&rArr;&nbsp; <span class="math">1.15<i>x</i> = 276</span> &nbsp;&rArr;&nbsp; <span class="math"><i>x</i> = <span class="frac"><span>276</span><span>1.15</span></span> = <strong>240</strong></span></p>
+        <p>There are <strong>240</strong> boys in the school.</p>
+      </div>
+
+      <div class="ggb-card" data-ggb="hqgda2yu" data-title="Comparing Percentages" data-author="Ryan Monagle" data-h="500">
+        <p>Compare two quantities visually and see how the reference bar determines the percentage.</p>
+      </div>
+
+      <div class="ggb-card" data-ggb="AvN2U9cn" data-title="Ruler (double number line) model for percentages" data-author="Eric Karnowski" data-h="500">
+        <p>Use the double number line (percentage ruler) to align quantities with percentages and solve part&ndash;whole problems.</p>
+      </div>
+
+      <div data-quiz="q7-1"></div>
+    </div>
+  </section>
+
+  <!-- ==================== 7.2 PERCENTAGE CHANGE ==================== -->
+  <section class="sec" id="s7-2" data-nav="7.2 Percentage Change">
+    <div class="sec-head"><span class="sec-no">7.2</span><h2>Percentage Change</h2></div>
+    <p class="obj">Objective: Compute percentage increase, percentage decrease and signed percentage change, and understand why consecutive changes are asymmetric.</p>
+
+    <div class="sub" id="s7-2a">
+      <h3><span class="tag">A</span> Percentage Increase</h3>
+
+      <div class="concept">
+        <h4>Percentage Increase Formula</h4>
+        <p>When a quantity rises from an <strong>Original value</strong> to a larger <strong>New value</strong>:</p>
+        <p class="eq">Increase = New value &minus; Original value</p>
+        <p class="eq">Percentage increase = <span class="frac"><span>Increase</span><span><span class="hl1">Original value</span></span></span> &times; 100% &nbsp;&nbsp;&nbsp;&nbsp; New value = Original value &times; (1 + Percentage increase)</p>
+      </div>
+
+      <div class="explore">
+        <h4>Exploration 7.2A &nbsp;Original vs. New Value Bar Explorer</h4>
+        <p class="task">Slide the <strong>Original value</strong> and the <strong>Percentage change</strong> to watch how the new bar grows or shrinks relative to the original 100% bar.</p>
+        <div class="stage">
+          <svg id="ex72a" viewBox="0 0 580 230" aria-label="Original versus new value bar model"></svg>
+          <div class="side">
+            <div class="readout" id="ex72a-out"></div>
+            <div class="controls" id="ex72a-ctl"></div>
+          </div>
+        </div>
+        <p class="think">Keep the percentage increase fixed at <span class="math">+25%</span> and slide the Original value from 80 to 240. Does the amount of increase stay the same? Why is the denominator always the Original value?</p>
+      </div>
+    </div>
+
+    <div class="sub" id="s7-2b">
+      <h3><span class="tag">B</span> Percentage Decrease &amp; Asymmetry</h3>
+
+      <div class="concept">
+        <h4>Percentage Decrease &amp; Why Up-Then-Down Does Not Cancel</h4>
+        <p>When a quantity drops from an <strong>Original value</strong> to a smaller <strong>New value</strong>:</p>
+        <p class="eq">Decrease = Original value &minus; New value &nbsp;&nbsp;&nbsp;&nbsp; Percentage decrease = <span class="frac"><span>Decrease</span><span><span class="hl1">Original value</span></span></span> &times; 100%</p>
+        <p class="eq">New value = Original value &times; (1 &minus; Percentage decrease)</p>
+      </div>
+
+      <div class="note">
+        <strong>Key Asymmetry:</strong> Going from <strong>100 to 120</strong> is a <strong>+20%</strong> increase (base 100), whereas going back from <strong>120 to 100</strong> is a <strong>&minus;16<span class="frac"><span>2</span><span>3</span></span>% (&asymp; &minus;16.7%)</strong> decrease (base 120)! Increasing by 20% then decreasing by 20% gives <span class="math">100 &times; 1.2 &times; 0.8 = 96</span> (a net <strong>4% loss</strong>).
+      </div>
+
+      <div class="explore">
+        <h4>Exploration 7.2B &nbsp;Consecutive Change &amp; Asymmetry Explorer</h4>
+        <p class="task">Apply Step 1 (<span class="math"><i>r</i><sub>1</sub>%</span>) and then Step 2 (<span class="math"><i>r</i><sub>2</sub>%</span>), or click a preset to test whether two changes cancel out.</p>
+        <div class="stage">
+          <svg id="ex72b" viewBox="0 0 580 250" aria-label="Two-step percentage change asymmetry explorer"></svg>
+          <div class="side">
+            <div class="readout" id="ex72b-out"></div>
+            <div class="controls" id="ex72b-ctl"></div>
+          </div>
+        </div>
+        <p class="think">Start with <span class="math">+20%</span> then <span class="math">&minus;20%</span>. Why is the final value 96 instead of 100? Which preset brings 120 back to 100?</p>
+      </div>
+    </div>
+
+    <div class="sub" id="s7-2c">
+      <h3><span class="tag">C</span> Percentage Change</h3>
+
+      <div class="concept">
+        <h4>Signed Percentage Change</h4>
+        <p>We can combine increase and decrease into one single formula:</p>
+        <p class="eq">Percentage change = <span class="frac"><span>New value &minus; Original value</span><span>Original value</span></span> &times; 100%</p>
+        <p>A <strong>positive (+)</strong> result indicates a <strong>percentage increase</strong>; a <strong>negative (&minus;)</strong> result indicates a <strong>percentage decrease</strong>.</p>
+      </div>
+
+      <div class="example">
+        <h4>Worked Example 7.2</h4>
+        <p><strong>1.</strong> A bus fare rises from HK&#36;8 to HK&#36;10. Find the percentage increase.</p>
+        <p class="eq">Percentage increase = <span class="frac"><span>10 &minus; 8</span><span>8</span></span> &times; 100% = <span class="frac"><span>2</span><span>8</span></span> &times; 100% = <strong>25%</strong></p>
+        <p><strong>2.</strong> After a <span class="math">15%</span> decrease, the price of a jacket becomes HK&#36;340. Find its original price.</p>
+        <p>Let the original price be <span class="math">HK&#36;<i>x</i></span>. Then <span class="math"><i>x</i>(1 &minus; 15%) = 340</span> &rArr; <span class="math">0.85<i>x</i> = 340</span> &rArr; <span class="math"><i>x</i> = <span class="frac"><span>340</span><span>0.85</span></span> = <strong>400</strong></span>. The original price was <strong>HK&#36;400</strong>.</p>
+        <p><strong>3.</strong> Museum visitors changed from 2500 on Saturday to 2100 on Sunday. Find the percentage change.</p>
+        <p class="eq">Percentage change = <span class="frac"><span>2100 &minus; 2500</span><span>2500</span></span> &times; 100% = <span class="frac"><span>&minus;400</span><span>2500</span></span> &times; 100% = <strong>&minus;16%</strong> &nbsp;(a 16% decrease)</p>
+      </div>
+
+      <div class="ggb-card" data-ggb="G3Rbbuys" data-title="Percentage Change" data-author="Tom Carpenter" data-h="500">
+        <p>Explore how changing the original and new values affects the percentage increase or decrease.</p>
+      </div>
+
+      <div class="ggb-card" data-ggb="dSUEK385" data-title="Percent Increase/Decrease Bar Model" data-author="Edward Knote" data-h="500">
+        <p>Compare the 100% original bar with the increased or decreased bar model.</p>
+      </div>
+
+      <div class="ggb-card" data-ggb="Xe73OGlj" data-title="Percentage Change 百分改變" data-author="Alex CHIK (gMath)" data-h="500">
+        <p>Practise calculating percentage change and original/new values with random problems.</p>
+      </div>
+
+      <div data-quiz="q7-2"></div>
+    </div>
+  </section>
+
+  <!-- ==================== 7.3 PROFIT & LOSS ==================== -->
+  <section class="sec" id="s7-3" data-nav="7.3 Profit &amp; Loss">
+    <div class="sec-head"><span class="sec-no">7.3</span><h2>Profit and Loss</h2></div>
+    <p class="obj">Objective: Calculate profit, loss, profit percentage and loss percentage, always using Cost Price (C.P.) as the denominator.</p>
+
+    <div class="sub" id="s7-3a">
+      <h3><span class="tag">A</span> Profit</h3>
+
+      <div class="concept">
+        <h4>Profit &amp; Profit Percentage (<span class="math">S.P. &gt; C.P.</span>)</h4>
+        <p>Let <strong>Cost Price (C.P.)</strong> be the price a shop pays to buy an item, and <strong>Selling Price (S.P.)</strong> be the price it sells the item for.</p>
+        <p class="eq">Profit = S.P. &minus; C.P. &nbsp;&nbsp;&nbsp;&nbsp; Profit % = <span class="frac"><span>Profit</span><span><span class="hl1">C.P.</span></span></span> &times; 100%</p>
+        <p class="eq">S.P. = C.P. &times; (1 + Profit %)</p>
+      </div>
+    </div>
+
+    <div class="sub" id="s7-3b">
+      <h3><span class="tag">B</span> Loss</h3>
+
+      <div class="concept">
+        <h4>Loss &amp; Loss Percentage (<span class="math">S.P. &lt; C.P.</span>)</h4>
+        <p>When an item is sold for less than its cost price, the shop suffers a <strong>loss</strong>:</p>
+        <p class="eq">Loss = C.P. &minus; S.P. &nbsp;&nbsp;&nbsp;&nbsp; Loss % = <span class="frac"><span>Loss</span><span><span class="hl1">C.P.</span></span></span> &times; 100%</p>
+        <p class="eq">S.P. = C.P. &times; (1 &minus; Loss %)</p>
+      </div>
+
+      <div class="note">
+        <strong>Always divide by Cost Price (C.P.):</strong> Both Profit % and Loss % treat <strong>C.P. as 100%</strong>, never S.P.!
+      </div>
+
+      <div class="explore">
+        <h4>Exploration 7.3 &nbsp;Cost Price vs. Selling Price Profit / Loss Bar</h4>
+        <p class="task">Slide <strong>Cost Price (C.P.)</strong> and <strong>Selling Price (S.P.)</strong> to see when the transaction makes a <span class="hl3">profit</span>, suffers a <span class="hl2">loss</span>, or breaks even.</p>
+        <div class="stage">
+          <svg id="ex73" viewBox="0 0 580 230" aria-label="Cost price versus selling price profit and loss bar"></svg>
+          <div class="side">
+            <div class="readout" id="ex73-out"></div>
+            <div class="controls" id="ex73-ctl"></div>
+          </div>
+        </div>
+        <p class="think">Set <span class="math">C.P. = HK&#36;200</span> and <span class="math">S.P. = HK&#36;250</span> to get a 25% profit. Now swap them (<span class="math">C.P. = HK&#36;250</span>, <span class="math">S.P. = HK&#36;200</span>). Why is the loss percentage 20% instead of 25%?</p>
+      </div>
+
+      <div class="example">
+        <h4>Worked Examples 7.3</h4>
+        <p><strong>1 (Profit):</strong> (a) A shop buys headphones for HK&#36;320 and sells them at a 35% profit. Find the profit and selling price.<br>
+        (b) A watch is sold for HK&#36;540 at a 20% profit. Find its cost price.</p>
+        <p>(a) Profit = <span class="math">320 &times; 35% = <strong>HK&#36;112</strong></span>; &nbsp; S.P. = <span class="math">320 + 112 = <strong>HK&#36;432</strong></span>.</p>
+        <p>(b) Let <span class="math">C.P. = HK&#36;<i>x</i></span>. &nbsp; <span class="math"><i>x</i>(1 + 20%) = 540</span> &rArr; <span class="math">1.2<i>x</i> = 540</span> &rArr; <span class="math"><i>x</i> = <strong>HK&#36;450</strong></span>.</p>
+        <p><strong>2 (Loss):</strong> (a) A bicycle bought for HK&#36;1200 is sold for HK&#36;960. Find the loss and loss percentage.<br>
+        (b) A bag is sold for HK&#36;425 at a 15% loss. Find its cost price.</p>
+        <p>(a) Loss = <span class="math">1200 &minus; 960 = <strong>HK&#36;240</strong></span>; &nbsp; Loss % = <span class="math"><span class="frac"><span>240</span><span>1200</span></span> &times; 100% = <strong>20%</strong></span>.</p>
+        <p>(b) Let <span class="math">C.P. = HK&#36;<i>y</i></span>. &nbsp; <span class="math"><i>y</i>(1 &minus; 15%) = 425</span> &rArr; <span class="math">0.85<i>y</i> = 425</span> &rArr; <span class="math"><i>y</i> = <strong>HK&#36;500</strong></span>.</p>
+      </div>
+
+      <div class="ggb-card" data-ggb="w4GwJ2yh" data-title="PROFIT OR LOSS?" data-author="Pratima Nayak" data-h="500">
+        <p>Test different cost prices and selling prices to identify profit vs. loss and check the percentage.</p>
+      </div>
+
+      <div class="ggb-card" data-ggb="UTez4Xyt" data-title="Quiz on Percentage Profit &amp; Loss 盈虧百分率測驗" data-author="Alex CHIK (gMath)" data-h="500">
+        <p>Generate self-check questions on finding C.P., S.P., profit % and loss %.</p>
+      </div>
+
+      <div class="ggb-card" data-ggb="ZDQm4Xap" data-title="百分數：折扣、盈利與虧損" data-author="Anthony OR (柯志明)" data-h="520">
+        <p>Explore the relationship among cost price, marked price, selling price, discount and profit/loss.</p>
+      </div>
+
+      <div data-quiz="q7-3"></div>
+    </div>
+  </section>
+
+  <!-- ==================== 7.4 DISCOUNT ==================== -->
+  <section class="sec" id="s7-4" data-nav="7.4 Discount">
+    <div class="sec-head"><span class="sec-no">7.4</span><h2>Discount</h2></div>
+    <p class="obj">Objective: Calculate discount and discount percentage from marked price, and connect the full retail pricing chain from cost price to selling price.</p>
+
+    <div class="sub" id="s7-4a">
+      <h3><span class="tag">A</span> Marked Price, Selling Price &amp; Discount</h3>
+
+      <div class="concept">
+        <h4>Discount &amp; Discount Percentage</h4>
+        <p>Shops put a price tag called the <strong>Marked Price (M.P.)</strong> on an item, then offer a <strong>discount</strong> so the customer pays the <strong>Selling Price (S.P.)</strong>:</p>
+        <p class="eq">Discount = M.P. &minus; S.P. &nbsp;&nbsp;&nbsp;&nbsp; Discount % = <span class="frac"><span>Discount</span><span><span class="hl4">M.P.</span></span></span> &times; 100%</p>
+        <p class="eq">S.P. = M.P. &times; (1 &minus; Discount %)</p>
+      </div>
+
+      <div class="concept">
+        <h4>The Retail Pricing Chain (<span class="math">C.P. &rarr; M.P. &rarr; S.P.</span>)</h4>
+        <div class="chain-flow">
+          <div class="chain-node"><span class="hl1">Cost Price (C.P.)</span><br><small>Shop&rsquo;s cost</small></div>
+          <span class="chain-arrow">&rarr; + Mark-up % of C.P. &rarr;</span>
+          <div class="chain-node"><span class="hl4">Marked Price (M.P.)</span><br><small>Price tag</small></div>
+          <span class="chain-arrow">&rarr; &minus; Discount % of M.P. &rarr;</span>
+          <div class="chain-node"><span class="hl3">Selling Price (S.P.)</span><br><small>Customer pays</small></div>
+        </div>
+        <p>To find whether the shop makes a <strong>profit or loss</strong> at the end, compare the final <strong>S.P.</strong> back to the original <strong>C.P.</strong> (NOT M.P.!). Notice that Mark-up % uses <strong>C.P.</strong> as its base, whereas Discount % uses <strong>M.P.</strong> as its base.</p>
+      </div>
+
+      <div class="explore">
+        <h4>Exploration 7.4 &nbsp;Retail Chain Explorer (<span class="math">C.P. &rarr; M.P. &rarr; S.P.</span>)</h4>
+        <p class="task">Set the <strong>Cost Price</strong>, <strong>Mark-up %</strong> and <strong>Discount %</strong> to trace how a shop sets its price tag and whether the final sale ends in a profit or a loss.</p>
+        <div class="stage">
+          <svg id="ex74" viewBox="0 0 580 265" aria-label="Retail pricing chain from cost price to marked price to selling price"></svg>
+          <div class="side">
+            <div class="readout" id="ex74-out"></div>
+            <div class="controls" id="ex74-ctl"></div>
+          </div>
+        </div>
+        <p class="think">Click <strong>Mark up 40%, 40% off</strong>. Why does the shop lose 16% instead of breaking even? Which preset produces exact break-even (0% profit/loss)?</p>
+      </div>
+
+      <div class="example">
+        <h4>Worked Examples 7.4</h4>
+        <p><strong>1 (Basic Discount):</strong> (a) A backpack has a marked price of HK&#36;480 and is sold at a 15% discount. Find the discount and selling price.<br>
+        (b) A pair of shoes is sold for HK&#36;306 after a 15% discount. Find its marked price.</p>
+        <p>(a) Discount = <span class="math">480 &times; 15% = <strong>HK&#36;72</strong></span>; &nbsp; S.P. = <span class="math">480 &minus; 72 = <strong>HK&#36;408</strong></span>.</p>
+        <p>(b) Let <span class="math">M.P. = HK&#36;<i>x</i></span>. &nbsp; <span class="math"><i>x</i>(1 &minus; 15%) = 306</span> &rArr; <span class="math">0.85<i>x</i> = 306</span> &rArr; <span class="math"><i>x</i> = <strong>HK&#36;360</strong></span>.</p>
+        <p><strong>2 (Multi-step Chain):</strong> A jacket costs a shop HK&#36;400. The shop marks it 50% above cost and then sells it at a 20% discount. Find (a) the marked price, (b) the selling price, and (c) the actual profit percentage.</p>
+        <p>(a) <span class="math">M.P. = 400 &times; (1 + 50%) = 400 &times; 1.5 = <strong>HK&#36;600</strong></span>.</p>
+        <p>(b) <span class="math">S.P. = 600 &times; (1 &minus; 20%) = 600 &times; 0.8 = <strong>HK&#36;480</strong></span>.</p>
+        <p>(c) Profit = <span class="math">480 &minus; 400 = HK&#36;80</span> &rArr; Profit % = <span class="math"><span class="frac"><span>80</span><span>400</span></span> &times; 100% = <strong>20%</strong></span>.</p>
+      </div>
+
+      <div class="ggb-card" data-ggb="xgsjrab6" data-title="Cost &amp; Selling Price 成本與售價" data-author="Alex CHIK (gMath)" data-h="500">
+        <p>Practise multi-step problems connecting cost price, marked price, discount and profit/loss.</p>
+      </div>
+
+      <div class="ggb-card" data-ggb="mzmjkwgk" data-title="Discount" data-author="Anthony OR (柯志明)" data-h="500">
+        <p>Adjust the marked price and discount percentage to observe how the selling price changes.</p>
+      </div>
+
+      <div data-quiz="q7-4"></div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <span>&larr; <a href="../s1-ch06-introduction-to-statistics/index.html">Chapter 6: Introduction to Statistics and Statistical Charts</a></span>
+    <span><a href="../s1-ch08-approximate-values-estimation/index.html">Chapter 8: Approximate Values and Numerical Estimation</a> &rarr;</span>
+  </div>
+</footer>
+<div id="mx-errors" role="alert" hidden></div>
+
+<script>
+/* =====================================================================
+   F2 MATH INTERACTIVE — SHARED TOOLKIT "MX" v1
+   Keep this <script> block IDENTICAL in every chapter (copy verbatim).
+   RULES: no template literals, no literal dollar sign anywhere.
+   ===================================================================== */
+(function(){
+'use strict';
+var MX = window.MX = {};
+MX.errors = [];
+function showErr(msg){
+  MX.errors.push(msg);
+  var b = document.getElementById('mx-errors');
+  if (b){ b.hidden = false; b.textContent = 'Script error: ' + MX.errors.join(' | '); }
+}
+MX.reportError = showErr;
+window.addEventListener('error', function(e){ showErr(String(e.message || e)); });
+
+/* ---- DOM helpers ---- */
+MX.q = function(s, r){ return (r || document).querySelector(s); };
+MX.qa = function(s, r){ return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
+MX.el = function(tag, attrs, html){
+  var e = document.createElement(tag);
+  if (attrs){ for (var k in attrs){ if (k === 'class') e.className = attrs[k]; else e.setAttribute(k, attrs[k]); } }
+  if (html != null) e.innerHTML = html;
+  return e;
+};
+MX.NS = 'http://www.w3.org/2000/svg';
+MX.svg = function(tag, attrs, parent){
+  var e = document.createElementNS(MX.NS, tag);
+  if (attrs){ for (var k in attrs) e.setAttribute(k, attrs[k]); }
+  if (parent) parent.appendChild(e);
+  return e;
+};
+MX.attr = function(e, attrs){ for (var k in attrs) e.setAttribute(k, attrs[k]); return e; };
+MX.clear = function(e){ while (e.firstChild) e.removeChild(e.firstChild); return e; };
+
+/* ---- number helpers (output HTML strings) ---- */
+MX.clamp = function(x, a, b){ return Math.max(a, Math.min(b, x)); };
+MX.round = function(x, dp){ var p = Math.pow(10, dp || 0); return Math.round(x * p) / p; };
+MX.gcd = function(a, b){ a = Math.abs(a); b = Math.abs(b); while (b){ var t = b; b = a % b; a = t; } return a; };
+MX.lcm = function(a, b){ return Math.abs(a * b) / MX.gcd(a, b); };
+/* MX.num(x, dp): rounds to dp (default 2), drops trailing zeros, uses &minus; */
+MX.num = function(x, dp){
+  if (dp == null) dp = 2;
+  var r = MX.round(x, dp);
+  if (r === 0) return '0';
+  var s = String(Math.abs(r));
+  return (r < 0 ? '&minus;' : '') + s;
+};
+/* MX.fixed(x, dp): fixed decimals, uses &minus; */
+MX.fixed = function(x, dp){
+  var s = Math.abs(x).toFixed(dp);
+  return (x < 0 && Number(s) !== 0 ? '&minus;' : '') + s;
+};
+MX.frac = function(n, d){ return '<span class="frac"><span>' + n + '</span><span>' + d + '</span></span>'; };
+MX.sqrt = function(x){ return '<span class="sqrt">&radic;<span>' + x + '</span></span>'; };
+MX.v = function(name){ return '<i>' + name + '</i>'; };
+/* signed term for building expressions: MX.signed(-3) -> " &minus; 3", MX.signed(3) -> " + 3" */
+MX.signed = function(x, dp){ return (x < 0 ? ' &minus; ' : ' + ') + MX.num(Math.abs(x), dp); };
+
+/* ---- geometry helpers ---- */
+MX.rad = function(d){ return d * Math.PI / 180; };
+MX.deg = function(r){ return r * 180 / Math.PI; };
+MX.dist = function(a, b){ return Math.hypot(a.x - b.x, a.y - b.y); };
+MX.mid = function(a, b){ return { x: (a.x + b.x) / 2, y: (a.y + b.y) / 2 }; };
+/* angle ABC (at vertex B) in degrees, 0..180 */
+MX.angle = function(A, B, C){
+  var v1x = A.x - B.x, v1y = A.y - B.y, v2x = C.x - B.x, v2y = C.y - B.y;
+  var c = (v1x * v2x + v1y * v2y) / (Math.hypot(v1x, v1y) * Math.hypot(v2x, v2y) || 1);
+  return MX.deg(Math.acos(MX.clamp(c, -1, 1)));
+};
+/* SVG path for an angle arc at B between rays BA and BC, radius r */
+MX.arcPath = function(A, B, C, r){
+  var a1 = Math.atan2(A.y - B.y, A.x - B.x), a2 = Math.atan2(C.y - B.y, C.x - B.x);
+  var d = a2 - a1; while (d <= -Math.PI) d += 2 * Math.PI; while (d > Math.PI) d -= 2 * Math.PI;
+  var p1 = { x: B.x + r * Math.cos(a1), y: B.y + r * Math.sin(a1) };
+  var p2 = { x: B.x + r * Math.cos(a1 + d), y: B.y + r * Math.sin(a1 + d) };
+  return 'M' + B.x + ' ' + B.y + ' L' + p1.x + ' ' + p1.y + ' A' + r + ' ' + r + ' 0 0 ' + (d > 0 ? 1 : 0) + ' ' + p2.x + ' ' + p2.y + ' Z';
+};
+/* point on the angle bisector at B, distance r (for placing angle labels) */
+MX.bisectorPoint = function(A, B, C, r){
+  var a1 = Math.atan2(A.y - B.y, A.x - B.x), a2 = Math.atan2(C.y - B.y, C.x - B.x);
+  var d = a2 - a1; while (d <= -Math.PI) d += 2 * Math.PI; while (d > Math.PI) d -= 2 * Math.PI;
+  var m = a1 + d / 2;
+  return { x: B.x + r * Math.cos(m), y: B.y + r * Math.sin(m) };
+};
+
+/* ---- pointer / dragging ---- */
+MX.pointer = function(svg, evt){
+  var pt = svg.createSVGPoint(); pt.x = evt.clientX; pt.y = evt.clientY;
+  var m = svg.getScreenCTM(); if (!m) return { x: 0, y: 0 };
+  var p = pt.matrixTransform(m.inverse());
+  return { x: p.x, y: p.y };
+};
+/* MX.draggable(svg, element, { onMove: function(x,y){}, constrain: function(x,y){ return {x:..,y:..}; }, onEnd: fn }) */
+MX.draggable = function(svg, el, opts){
+  var active = false;
+  el.classList.add('drag'); el.style.touchAction = 'none';
+  el.addEventListener('pointerdown', function(e){ active = true; el.classList.add('dragging'); try { el.setPointerCapture(e.pointerId); } catch (err) {} e.preventDefault(); });
+  el.addEventListener('pointermove', function(e){
+    if (!active) return;
+    var p = MX.pointer(svg, e);
+    if (opts.constrain){ var c = opts.constrain(p.x, p.y); if (c) p = c; }
+    opts.onMove(p.x, p.y);
+  });
+  function end(){ if (active){ active = false; el.classList.remove('dragging'); if (opts.onEnd) opts.onEnd(); } }
+  el.addEventListener('pointerup', end); el.addEventListener('pointercancel', end);
+};
+
+/* ---- sliders ----
+   MX.slider(parentOrSelector, {label, min, max, step, value, format: fn(v)->html, onInput: fn(v)})
+   Calls onInput once immediately (unless silent:true). Returns the <input>. */
+MX.slider = function(parent, o){
+  var p = typeof parent === 'string' ? MX.q(parent) : parent;
+  var wrap = MX.el('label', { 'class': 'slider' });
+  wrap.appendChild(MX.el('span', { 'class': 'sl-lab' }, o.label || ''));
+  var inp = MX.el('input', { type: 'range', min: o.min, max: o.max, step: o.step || 1, value: o.value });
+  var out = MX.el('output', { 'class': 'sl-val' });
+  wrap.appendChild(inp); wrap.appendChild(out); p.appendChild(wrap);
+  function showVal(){ var v = parseFloat(inp.value); out.innerHTML = o.format ? o.format(v) : String(v); }
+  function upd(){ showVal(); if (o.onInput) o.onInput(parseFloat(inp.value)); }
+  inp.addEventListener('input', upd);
+  inp.refresh = upd;
+  showVal();
+  if (!o.silent && o.onInput) o.onInput(parseFloat(inp.value));
+  return inp;
+};
+
+/* ---- storage & progress ---- */
+var store = (function(){ try { var k = '__mx'; localStorage.setItem(k, k); localStorage.removeItem(k); return localStorage; } catch (e) { return null; } })();
+MX.store = store;
+MX.chapter = document.body.getAttribute('data-chapter') || 'unknown';
+var KEY = 'f2math:' + MX.chapter;
+var prog = { done: {} };
+try { if (store){ var saved = JSON.parse(store.getItem(KEY) || 'null'); if (saved && saved.done) prog.done = saved.done; } } catch (e) {}
+function updateProgress(){
+  var items = MX.qa('.q-item');
+  var n = 0;
+  items.forEach(function(it){ if (prog.done[it.getAttribute('data-qid')]){ n++; it.classList.add('done'); } });
+  var pill = document.getElementById('mx-prog');
+  if (pill) pill.textContent = 'Quick checks: ' + n + '/' + items.length;
+  if (store){ try { store.setItem(KEY, JSON.stringify({ done: prog.done, count: n, total: items.length, updated: Date.now() })); } catch (e) {} }
+}
+MX.markDone = function(qid){ prog.done[qid] = 1; updateProgress(); };
+
+/* ---- quick-check quiz ----
+   MX.quiz('q1-2a', [ item, ... ])  renders into <div data-quiz="q1-2a"></div>
+   item (multiple choice): { level:1|2, question_html, options:[html,...], answer: index, solution_html }
+   item (numeric):         { level, question_html, answer: number | [numbers], tol: 0.01, unit_html, solution_html }
+   item (short text):      { level, question_html, accept: ['3:4', ...], solution_html }   (compared ignoring spaces/case)
+   Numeric answers accept decimals, negatives and fractions such as 3/4 or -5/2. */
+function parseNum(s){
+  s = String(s).replace(/\s+/g, '').replace(/\u2212/g, '-');
+  if (s === '') return NaN;
+  if (s.indexOf('/') > 0){ var p = s.split('/'); if (p.length === 2) return parseFloat(p[0]) / parseFloat(p[1]); return NaN; }
+  return Number(s);
+}
+MX.parseNum = parseNum;
+function norm(s){ return String(s).toLowerCase().replace(/\s+/g, '').replace(/\u2212/g, '-'); }
+MX.quiz = function(id, items){
+  var box = MX.q('[data-quiz="' + id + '"]');
+  if (!box){ showErr('Quiz container missing: ' + id); return; }
+  box.classList.add('quiz');
+  box.appendChild(MX.el('div', { 'class': 'quiz-head' }, '&#10003; Quick Check'));
+  items.forEach(function(it, i){
+    var qid = id + '-' + (i + 1);
+    var card = MX.el('div', { 'class': 'q-item', 'data-qid': qid });
+    var lv = it.level ? '<span class="lv lv' + it.level + '">Level ' + it.level + '</span>' : '';
+    card.innerHTML = '<div class="q-top"><span class="q-no">Q' + (i + 1) + '</span>' + lv + '</div><div class="q-text">' + it.question_html + '</div>';
+    var fb = MX.el('div', { 'class': 'q-fb', 'aria-live': 'polite' }); fb.hidden = true;
+    var sol = MX.el('div', { 'class': 'q-sol' }, '<b>Solution</b><div>' + (it.solution_html || '') + '</div>'); sol.hidden = true;
+    var showBtn = MX.el('button', { 'class': 'btn ghost sm q-show', type: 'button' }, 'Show solution'); showBtn.hidden = true;
+    showBtn.addEventListener('click', function(){ sol.hidden = false; showBtn.hidden = true; });
+    function win(){ card.classList.add('answered'); fb.hidden = false; fb.className = 'q-fb ok'; fb.innerHTML = '&#10004; Correct!'; sol.hidden = false; showBtn.hidden = true; MX.markDone(qid); }
+    function lose(msg){ fb.hidden = false; fb.className = 'q-fb bad'; fb.innerHTML = msg || '&#10008; Not quite &mdash; try again.'; if (sol.hidden) showBtn.hidden = false; }
+    if (it.options){
+      var opts = MX.el('div', { 'class': 'q-opts' });
+      it.options.forEach(function(o, j){
+        var b = MX.el('button', { 'class': 'q-opt', type: 'button' }, '<span class="q-letter">' + String.fromCharCode(65 + j) + '</span><span>' + o + '</span>');
+        b.addEventListener('click', function(){
+          if (card.classList.contains('answered')) return;
+          if (j === it.answer){ b.classList.add('right'); MX.qa('.q-opt', opts).forEach(function(x){ x.disabled = true; }); win(); }
+          else { b.classList.add('wrong'); b.disabled = true; lose(); }
+        });
+        opts.appendChild(b);
+      });
+      card.appendChild(opts);
+    } else {
+      var row = MX.el('div', { 'class': 'q-input' });
+      var inp = MX.el('input', { type: 'text', inputmode: it.accept ? 'text' : 'decimal', placeholder: 'Your answer', 'aria-label': 'Answer' });
+      var chk = MX.el('button', { 'class': 'btn sm', type: 'button' }, 'Check');
+      row.appendChild(inp);
+      if (it.unit_html) row.appendChild(MX.el('span', null, it.unit_html));
+      row.appendChild(chk);
+      card.appendChild(row);
+      var check = function(){
+        if (card.classList.contains('answered')) return;
+        var ok = false;
+        if (it.accept){ var u = norm(inp.value); ok = it.accept.some(function(a){ return norm(a) === u; }); }
+        else {
+          var v = parseNum(inp.value);
+          if (isNaN(v)){ lose('Please enter a number (decimals or fractions like 3/4).'); return; }
+          var tol = it.tol != null ? it.tol : 1e-6;
+          var ans = [].concat(it.answer);
+          ok = ans.some(function(a){ return Math.abs(v - a) <= tol; });
+        }
+        if (ok){ inp.disabled = true; chk.disabled = true; win(); } else lose();
+      };
+      chk.addEventListener('click', check);
+      inp.addEventListener('keydown', function(e){ if (e.key === 'Enter' && !e.isComposing && e.keyCode !== 229){ e.preventDefault(); check(); } });
+    }
+    card.appendChild(fb); card.appendChild(showBtn); card.appendChild(sol);
+    box.appendChild(card);
+  });
+};
+
+/* ---- GeoGebra sample cards (lazy-loaded; page works fully offline without them) ----
+   <div class="ggb-card" data-ggb="MATERIAL_ID" data-w="1000" data-h="690" data-title="..." data-author="..."><p>Task...</p></div> */
+MX.ggbInit = function(){
+  MX.qa('.ggb-card[data-ggb]').forEach(function(c){
+    if (c.getAttribute('data-ready')) return;
+    c.setAttribute('data-ready', '1');
+    var id = c.getAttribute('data-ggb');
+    var title = c.getAttribute('data-title') || 'GeoGebra applet';
+    var author = c.getAttribute('data-author');
+    var rawW = parseInt(c.getAttribute('data-w') || '0', 10);
+    var nh = parseInt(c.getAttribute('data-h') || '520', 10);
+    var stb = c.getAttribute('data-stb') === '1';
+    var ai = c.getAttribute('data-ai') === '1';
+    var mb = c.getAttribute('data-mb') === '1';
+    var sri = c.getAttribute('data-sri') !== '0';
+    var sdz = c.getAttribute('data-sdz') !== '0';
+    var url = 'https://www.geogebra.org/m/' + id;
+    var task = c.innerHTML;
+    c.innerHTML = '<div class="ggb-head"><span class="ggb-badge">GeoGebra</span><b></b>' + (author ? '<span class="ggb-by"></span>' : '') + '</div>' +
+      '<div class="ggb-task">' + task + '</div>' +
+      '<div class="ggb-actions"><button class="btn ggb-load" type="button">&#9654; Load applet here</button>' +
+      '<a class="btn ghost" target="_blank" rel="noopener">Open on geogebra.org &#8599;</a><span class="ggb-note">Requires internet</span></div>' +
+      '<div class="ggb-frame" hidden></div><div class="ggb-scale-note" hidden></div>';
+    c.querySelector('.ggb-head b').textContent = title;
+    if (author) c.querySelector('.ggb-by').textContent = 'by ' + author;
+    c.querySelector('a.btn').setAttribute('href', url);
+    c.querySelector('.ggb-load').addEventListener('click', function(){
+      var f = c.querySelector('.ggb-frame');
+      var note = c.querySelector('.ggb-scale-note');
+      f.hidden = false;
+      var availW = Math.max(260, Math.floor((c.clientWidth || 720) - 34));
+      var nw = rawW > 0 ? rawW : Math.max(850, Math.min(1000, availW));
+      var extraH = (stb ? 54 : 0) + (ai ? 46 : 0) + (mb ? 40 : 0);
+      var totalH = nh + extraH;
+      var src = 'https://www.geogebra.org/material/iframe/id/' + id + '/width/' + nw + '/height/' + totalH +
+        '/border/888888/sfsb/true/smb/' + (mb ? 'true' : 'false') +
+        '/stb/' + (stb ? 'true' : 'false') + '/stbh/false' +
+        '/ai/' + (ai ? 'true' : 'false') + '/asb/false' +
+        '/sri/' + (sri ? 'true' : 'false') + '/rc/false/ld/false' +
+        '/sdz/' + (sdz ? 'true' : 'false') + '/ctl/false';
+      MX.clear(f);
+      var fr = MX.el('iframe', { src: src, width: nw, height: totalH, allowfullscreen: '', title: title, loading: 'lazy' });
+      fr.style.width = nw + 'px';
+      fr.style.height = totalH + 'px';
+      f.appendChild(fr);
+      function fit(){
+        if (f.hidden || !fr.parentNode) return;
+        var cur = Math.max(260, Math.floor((c.clientWidth || nw) - 34));
+        var sc = Math.min(1, cur / nw);
+        f.style.width = Math.round(nw * sc) + 'px';
+        f.style.height = Math.round(totalH * sc) + 'px';
+        fr.style.transform = sc < 0.999 ? 'scale(' + sc.toFixed(4) + ')' : 'none';
+        if (note){
+          if (sc < 0.65){
+            note.hidden = false;
+            note.textContent = 'Scaled to ' + Math.round(sc * 100) + '% to show full figure \u2014 use Fullscreen or Open on geogebra.org for larger controls.';
+          } else {
+            note.hidden = true;
+          }
+        }
+      }
+      c._mxFit = fit;
+      fit();
+      if (!c._mxFitWired){
+        c._mxFitWired = true;
+        if (window.ResizeObserver){
+          var ro = new ResizeObserver(function(){ if (c._mxFit) c._mxFit(); });
+          ro.observe(c);
+        } else {
+          var rt = null;
+          window.addEventListener('resize', function(){ clearTimeout(rt); rt = setTimeout(function(){ if (c._mxFit) c._mxFit(); }, 120); });
+        }
+      }
+      this.innerHTML = '&#8635; Reload applet';
+    });
+  });
+};
+
+/* ---- section nav with scroll-spy (native CSS scroll-target-group + IO fallback) ---- */
+MX.navInit = function(){
+  var nav = document.getElementById('secnav-in'); if (!nav) return;
+  var secs = MX.qa('main section.sec[id]');
+  var links = {};
+  secs.forEach(function(s){ var a = MX.el('a', { href: '#' + s.id }); a.textContent = s.getAttribute('data-nav') || s.id; nav.appendChild(a); links[s.id] = a; });
+  if (window.CSS && CSS.supports && CSS.supports('scroll-target-group: auto')) return;
+  if (!('IntersectionObserver' in window)) return;
+  var io = new IntersectionObserver(function(ents){
+    ents.forEach(function(en){
+      if (en.isIntersecting){
+        MX.qa('a', nav).forEach(function(a){ a.classList.remove('on'); });
+        var a = links[en.target.id]; if (a){ a.classList.add('on'); if (a.scrollIntoView && nav.scrollWidth > nav.clientWidth) nav.scrollLeft = a.offsetLeft - 40; }
+      }
+    });
+  }, { rootMargin: '-30% 0px -60% 0px' });
+  secs.forEach(function(s){ io.observe(s); });
+};
+
+/* ---- font size (projector mode, respects OS root font scale via %) ---- */
+function fontInit(){
+  var pct = 100;
+  try { if (store && store.getItem('f2math:fsPct')) pct = parseFloat(store.getItem('f2math:fsPct')) || 100; } catch (e) {}
+  function apply(){ document.documentElement.style.fontSize = pct + '%'; }
+  apply();
+  MX.qa('[data-fs]').forEach(function(b){
+    b.addEventListener('click', function(){
+      pct = MX.clamp(pct + 12.5 * parseInt(b.getAttribute('data-fs'), 10), 75, 175); apply();
+      try { if (store) store.setItem('f2math:fsPct', String(pct)); } catch (e) {}
+    });
+  });
+}
+
+/* ---- theme toggle (syncs meta[name="color-scheme"] and localStorage) ---- */
+function themeInit(){
+  var btn = document.getElementById('mx-theme');
+  var meta = MX.q('meta[name="color-scheme"]');
+  if (!btn || !meta) return;
+  var modes = ['light dark', 'light', 'dark'];
+  var labels = { 'light dark': 'Theme: Auto', 'light': 'Theme: Light', 'dark': 'Theme: Dark' };
+  var cur = meta.getAttribute('content') || 'light dark';
+  if (modes.indexOf(cur) < 0) cur = 'light dark';
+  function apply(){
+    meta.setAttribute('content', cur);
+    btn.textContent = labels[cur];
+  }
+  apply();
+  btn.addEventListener('click', function(){
+    cur = modes[(modes.indexOf(cur) + 1) % modes.length];
+    apply();
+    try { if (store){ if (cur === 'light dark') store.removeItem('f2math:theme'); else store.setItem('f2math:theme', cur); } } catch (e) {}
+  });
+}
+
+MX.navInit();
+fontInit();
+themeInit();
+document.addEventListener('DOMContentLoaded', function(){
+  MX.ggbInit();
+  updateProgress();
+  document.body.setAttribute('data-mx-ready', '1');
+});
+})();
+</script>
+
+<script>
+/* =====================================================================
+   CHAPTER SCRIPT — activities and quizzes for this chapter.
+   Wrap each activity in its own function so one failure does not break the rest.
+   ===================================================================== */
+(function(){
+'use strict';
+
+function svgText(x, y, txt, attrs, parent){
+  var a = { x: x, y: y, fill: '#1e293b', 'font-size': '13', 'font-family': 'Segoe UI,sans-serif' };
+  if (attrs){ for (var k in attrs) a[k] = attrs[k]; }
+  var t = MX.svg('text', a, parent);
+  t.textContent = txt;
+  return t;
+}
+
+/* ---------- Exploration 7.1A: 10x10 Percent Grid & Part-Whole Explorer ---------- */
+function ex71a(){
+  var svg = document.getElementById('ex71a');
+  var out = document.getElementById('ex71a-out');
+  var ctl = document.getElementById('ex71a-ctl');
+  if (!svg || !out || !ctl) return;
+
+  var shaded = [];
+  var i;
+  for (i = 0; i < 100; i++) shaded.push(i < 35);
+  var whole = 200;
+
+  svgText(24, 22, '10 x 10 Grid (100 equal squares)', { 'font-weight': '700', 'font-size': '14', fill: '#1e293b' }, svg);
+  svgText(290, 22, 'Part vs. Whole Bar', { 'font-weight': '700', 'font-size': '14', fill: '#1e293b' }, svg);
+
+  var cells = [];
+  var gx0 = 24, gy0 = 34, cellSz = 20, gap = 2;
+  var painting = false, paintVal = true;
+
+  function setFromCount(cnt){
+    for (var idx = 0; idx < 100; idx++) shaded[idx] = idx < cnt;
+  }
+
+  for (var r = 0; r < 10; r++){
+    for (var c = 0; c < 10; c++){
+      (function(idx, row, col){
+        var rect = MX.svg('rect', {
+          x: gx0 + col * (cellSz + gap),
+          y: gy0 + row * (cellSz + gap),
+          width: cellSz,
+          height: cellSz,
+          rx: 3,
+          fill: '#e2e8f0',
+          stroke: '#cbd5e1',
+          'stroke-width': 1,
+          'class': 'grid-cell'
+        }, svg);
+        rect.addEventListener('pointerdown', function(e){
+          e.preventDefault();
+          painting = true;
+          paintVal = !shaded[idx];
+          shaded[idx] = paintVal;
+          syncSliderFromGrid();
+          draw();
+        });
+        rect.addEventListener('pointerenter', function(){
+          if (!painting) return;
+          if (shaded[idx] !== paintVal){
+            shaded[idx] = paintVal;
+            syncSliderFromGrid();
+            draw();
+          }
+        });
+        cells.push(rect);
+      })(r * 10 + c, r, c);
+    }
+  }
+  window.addEventListener('pointerup', function(){ painting = false; });
+
+  /* Bar comparison on the right */
+  var bx = 290, bw = 250;
+  svgText(bx, 68, 'Whole (100%)', { 'font-weight': '600', fill: '#475569' }, svg);
+  MX.svg('rect', { x: bx, y: 76, width: bw, height: 34, rx: 6, fill: '#eff6ff', stroke: '#2563eb', 'stroke-width': 1.5 }, svg);
+  var wholeLbl = svgText(bx + bw / 2, 98, '', { 'text-anchor': 'middle', 'font-weight': '700', fill: '#1e40af', 'font-size': '14' }, svg);
+
+  svgText(bx, 146, 'Shaded Part', { 'font-weight': '600', fill: '#475569' }, svg);
+  MX.svg('rect', { x: bx, y: 154, width: bw, height: 34, rx: 6, fill: '#f8fafc', stroke: '#cbd5e1', 'stroke-width': 1 }, svg);
+  var partBar = MX.svg('rect', { x: bx, y: 154, width: 0, height: 34, rx: 6, fill: '#eab308', stroke: '#b45309', 'stroke-width': 1.5 }, svg);
+  var partLbl = svgText(bx + 8, 176, '', { 'font-weight': '700', fill: '#1e293b', 'font-size': '13' }, svg);
+
+  [25, 50, 75, 100].forEach(function(mark){
+    var mx = bx + bw * mark / 100;
+    MX.svg('line', { x1: mx, y1: 112, x2: mx, y2: 194, stroke: '#94a3b8', 'stroke-width': 1, 'stroke-dasharray': '3,3' }, svg);
+    svgText(mx, 209, mark + '%', { 'text-anchor': 'middle', 'font-size': '11', fill: '#64748b' }, svg);
+  });
+
+  var eqText = svgText(bx, 240, '', { 'font-size': '13', 'font-weight': '600', fill: '#0f172a' }, svg);
+
+  function countShaded(){
+    var n = 0;
+    for (var k = 0; k < 100; k++) if (shaded[k]) n++;
+    return n;
+  }
+
+  var pctSlider = MX.slider(ctl, {
+    label: 'Shaded %:', min: 0, max: 100, step: 1, value: 35, silent: true,
+    format: function(v){ return v + '%'; },
+    onInput: function(v){ setFromCount(v); draw(); }
+  });
+
+  var wholeSlider = MX.slider(ctl, {
+    label: 'Whole:', min: 40, max: 400, step: 20, value: 200, silent: true,
+    format: function(v){ return String(v); },
+    onInput: function(v){ whole = v; draw(); }
+  });
+
+  function syncSliderFromGrid(){
+    var cnt = countShaded();
+    pctSlider.value = cnt;
+    var slVal = pctSlider.parentNode.querySelector('.sl-val');
+    if (slVal) slVal.textContent = cnt + '%';
+  }
+
+  var presets = MX.el('div', { 'class': 'preset-row' });
+  [0, 25, 35, 50, 75].forEach(function(p){
+    var b = MX.el('button', { 'class': 'btn ghost sm', type: 'button' }, p === 0 ? 'Clear (0%)' : p + '%');
+    b.addEventListener('click', function(){
+      setFromCount(p);
+      syncSliderFromGrid();
+      draw();
+    });
+    presets.appendChild(b);
+  });
+  ctl.appendChild(presets);
+
+  function draw(){
+    var p = countShaded();
+    for (var idx = 0; idx < 100; idx++){
+      MX.attr(cells[idx], {
+        fill: shaded[idx] ? '#eab308' : '#f1f5f9',
+        stroke: shaded[idx] ? '#b45309' : '#cbd5e1'
+      });
+    }
+    var partVal = whole * p / 100;
+    wholeLbl.textContent = 'Whole = ' + whole + ' (100%)';
+    var pw = bw * p / 100;
+    MX.attr(partBar, { width: pw });
+    partLbl.textContent = 'Part = ' + MX.round(partVal, 2) + ' (' + p + '%)';
+    MX.attr(partLbl, { x: pw > 135 ? bx + pw / 2 : bx + pw + 8, 'text-anchor': pw > 135 ? 'middle' : 'start' });
+    eqText.textContent = p + '% of ' + whole + ' = ' + MX.round(partVal, 2);
+
+    var g = MX.gcd(p, 100);
+    var simpFrac = p === 0 ? '0' : (p === 100 ? '1' : MX.frac(p / g, 100 / g));
+    var rawFrac = p === 0 || p === 100 ? '' : ' <span class="lbl-s">(from ' + MX.frac(p, 100) + ')</span>';
+    out.innerHTML = '<table>' +
+      '<tr><th>Percentage</th><td class="hl4">' + p + '%</td></tr>' +
+      '<tr><th>Fraction</th><td><span class="math">' + simpFrac + '</span>' + rawFrac + '</td></tr>' +
+      '<tr><th>Decimal</th><td>' + MX.num(p / 100, 2) + '</td></tr>' +
+      '<tr><th>Part of ' + whole + '</th><td class="hl1"><b>' + MX.num(partVal, 2) + '</b></td></tr>' +
+      '</table>';
+  }
+  pctSlider.refresh();
+  wholeSlider.refresh();
+  draw();
+}
+
+/* ---------- Exploration 7.1B: Two-Bar Percentage Comparison Explorer ---------- */
+function ex71b(){
+  var svg = document.getElementById('ex71b');
+  var out = document.getElementById('ex71b-out');
+  var ctl = document.getElementById('ex71b-ctl');
+  if (!svg || !out || !ctl) return;
+
+  var valA = 150, valB = 120;
+  var x0 = 95, maxW = 360;
+
+  svgText(24, 24, 'Compare Quantity A and Quantity B', { 'font-weight': '700', 'font-size': '14' }, svg);
+  svgText(24, 66, 'A', { 'font-weight': '700', 'font-size': '15', fill: '#2563eb' }, svg);
+  svgText(24, 126, 'B', { 'font-weight': '700', 'font-size': '15', fill: '#d97706' }, svg);
+
+  var barA = MX.svg('rect', { x: x0, y: 42, width: 100, height: 34, rx: 6, fill: '#3b82f6', stroke: '#1d4ed8', 'stroke-width': 1.5 }, svg);
+  var barB = MX.svg('rect', { x: x0, y: 102, width: 100, height: 34, rx: 6, fill: '#f59e0b', stroke: '#b45309', 'stroke-width': 1.5 }, svg);
+  var txtA = svgText(x0 + 10, 64, '', { 'font-weight': '700', fill: '#ffffff', 'font-size': '14' }, svg);
+  var txtB = svgText(x0 + 10, 124, '', { 'font-weight': '700', fill: '#ffffff', 'font-size': '14' }, svg);
+
+  var lineA = MX.svg('line', { x1: x0, y1: 36, x2: x0, y2: 152, stroke: '#2563eb', 'stroke-width': 1.2, 'stroke-dasharray': '4,3' }, svg);
+  var lineB = MX.svg('line', { x1: x0, y1: 36, x2: x0, y2: 152, stroke: '#d97706', 'stroke-width': 1.2, 'stroke-dasharray': '4,3' }, svg);
+  var diffBar = MX.svg('rect', { x: x0, y: 146, width: 0, height: 6, rx: 3, fill: '#7c3aed' }, svg);
+  var diffTxt = svgText(x0, 168, '', { 'text-anchor': 'middle', 'font-weight': '600', fill: '#7c3aed', 'font-size': '12' }, svg);
+
+  MX.svg('rect', { x: 24, y: 182, width: 532, height: 54, rx: 8, fill: '#f8fafc', stroke: '#e2e8f0', 'stroke-width': 1 }, svg);
+  var cmp1 = svgText(38, 204, '', { 'font-size': '13', 'font-weight': '600', fill: '#1e293b' }, svg);
+  var cmp2 = svgText(38, 224, '', { 'font-size': '13', 'font-weight': '600', fill: '#1e293b' }, svg);
+
+  var slA = MX.slider(ctl, {
+    label: 'A:', min: 20, max: 200, step: 5, value: 150, silent: true,
+    onInput: function(v){ valA = v; draw(); }
+  });
+  var slB = MX.slider(ctl, {
+    label: 'B:', min: 20, max: 200, step: 5, value: 120, silent: true,
+    onInput: function(v){ valB = v; draw(); }
+  });
+
+  var presets = MX.el('div', { 'class': 'preset-row' });
+  [
+    { lbl: 'A=125, B=100', a: 125, b: 100 },
+    { lbl: 'A=180, B=150', a: 180, b: 150 },
+    { lbl: 'A=60, B=100', a: 60, b: 100 }
+  ].forEach(function(p){
+    var btn = MX.el('button', { 'class': 'btn ghost sm', type: 'button' }, p.lbl);
+    btn.addEventListener('click', function(){
+      valA = p.a; valB = p.b;
+      slA.value = p.a; slB.value = p.b;
+      slA.refresh(); slB.refresh();
+      draw();
+    });
+    presets.appendChild(btn);
+  });
+  ctl.appendChild(presets);
+
+  function draw(){
+    var wA = maxW * valA / 200;
+    var wB = maxW * valB / 200;
+    MX.attr(barA, { width: wA });
+    MX.attr(barB, { width: wB });
+    txtA.textContent = String(valA);
+    txtB.textContent = String(valB);
+    MX.attr(txtA, { x: wA > 42 ? x0 + wA / 2 : x0 + wA + 8, 'text-anchor': wA > 42 ? 'middle' : 'start', fill: wA > 42 ? '#ffffff' : '#1e293b' });
+    MX.attr(txtB, { x: wB > 42 ? x0 + wB / 2 : x0 + wB + 8, 'text-anchor': wB > 42 ? 'middle' : 'start', fill: wB > 42 ? '#ffffff' : '#1e293b' });
+
+    MX.attr(lineA, { x1: x0 + wA, x2: x0 + wA });
+    MX.attr(lineB, { x1: x0 + wB, x2: x0 + wB });
+
+    var d = Math.abs(valA - valB);
+    var lx = x0 + Math.min(wA, wB), lw = Math.abs(wA - wB);
+    MX.attr(diffBar, { x: lx, width: lw });
+    diffTxt.textContent = d === 0 ? 'Equal (diff = 0)' : 'Difference = ' + d;
+    MX.attr(diffTxt, { x: lx + lw / 2 });
+
+    var pAB = (valA - valB) / valB * 100;
+    var pBA = (valB - valA) / valA * 100;
+    var sAB, sBA;
+    if (d === 0){
+      sAB = 'A is equal to B (0% difference)';
+      sBA = 'B is equal to A (0% difference)';
+    } else if (valA > valB){
+      sAB = 'Base = B (' + valB + '): A is ' + MX.round(pAB, 2) + '% MORE than B';
+      sBA = 'Base = A (' + valA + '): B is ' + MX.round(-pBA, 2) + '% LESS than A';
+    } else {
+      sAB = 'Base = B (' + valB + '): A is ' + MX.round(-pAB, 2) + '% LESS than B';
+      sBA = 'Base = A (' + valA + '): B is ' + MX.round(pBA, 2) + '% MORE than A';
+    }
+    cmp1.textContent = sAB;
+    cmp2.textContent = sBA;
+
+    var pctMoreLessAB = d === 0 ? '0%' : (valA > valB ? MX.num(pAB, 2) + '% more' : MX.num(-pAB, 2) + '% less');
+    var pctMoreLessBA = d === 0 ? '0%' : (valB > valA ? MX.num(pBA, 2) + '% more' : MX.num(-pBA, 2) + '% less');
+    out.innerHTML = '<table>' +
+      '<tr><th>A vs. B (base = B)</th><td><span class="math">' + MX.frac(d, valB) + ' &times; 100%</span> = <b>' + pctMoreLessAB + '</b></td></tr>' +
+      '<tr><th>B vs. A (base = A)</th><td><span class="math">' + MX.frac(d, valA) + ' &times; 100%</span> = <b>' + pctMoreLessBA + '</b></td></tr>' +
+      '</table>';
+  }
+  slA.refresh();
+  slB.refresh();
+  draw();
+}
+
+/* ---------- Exploration 7.2A: Original vs New Bar Explorer ---------- */
+function ex72a(){
+  var svg = document.getElementById('ex72a');
+  var out = document.getElementById('ex72a-out');
+  var ctl = document.getElementById('ex72a-ctl');
+  if (!svg || !out || !ctl) return;
+
+  var orig = 100, pct = 25;
+  var x0 = 115, maxW = 390;
+
+  svgText(24, 24, 'Original Value vs. New Value', { 'font-weight': '700', 'font-size': '14' }, svg);
+  svgText(24, 68, 'Original', { 'font-weight': '700', fill: '#2563eb' }, svg);
+  svgText(24, 134, 'New', { 'font-weight': '700', fill: '#1e293b' }, svg);
+
+  var origBar = MX.svg('rect', { x: x0, y: 44, width: 100, height: 34, rx: 6, fill: '#3b82f6', stroke: '#1d4ed8', 'stroke-width': 1.5 }, svg);
+  var origTxt = svgText(x0 + 10, 66, '', { 'font-weight': '700', fill: '#ffffff', 'font-size': '14' }, svg);
+
+  var baseBar = MX.svg('rect', { x: x0, y: 110, width: 100, height: 34, rx: 6, fill: '#93c5fd', stroke: '#2563eb', 'stroke-width': 1.2 }, svg);
+  var chgBar = MX.svg('rect', { x: x0, y: 110, width: 0, height: 34, rx: 4, fill: '#22c55e', stroke: '#15803d', 'stroke-width': 1.5 }, svg);
+  var newTxt = svgText(x0 + 10, 132, '', { 'font-weight': '700', fill: '#0f172a', 'font-size': '13' }, svg);
+
+  var refLine = MX.svg('line', { x1: x0, y1: 38, x2: x0, y2: 160, stroke: '#1d4ed8', 'stroke-width': 1.4, 'stroke-dasharray': '4,3' }, svg);
+  var refTxt = svgText(x0, 174, 'Original = 100%', { 'text-anchor': 'middle', 'font-size': '11', 'font-weight': '600', fill: '#1d4ed8' }, svg);
+  var formulaTxt = svgText(24, 208, '', { 'font-size': '13', 'font-weight': '600', fill: '#1e293b' }, svg);
+
+  var slOrig = MX.slider(ctl, {
+    label: 'Original:', min: 40, max: 300, step: 10, value: 100, silent: true,
+    onInput: function(v){ orig = v; draw(); }
+  });
+  var slPct = MX.slider(ctl, {
+    label: '% Change:', min: -60, max: 100, step: 5, value: 25, silent: true,
+    format: function(v){ return (v > 0 ? '+' : '') + v + '%'; },
+    onInput: function(v){ pct = v; draw(); }
+  });
+
+  function draw(){
+    var newVal = orig * (1 + pct / 100);
+    var diff = newVal - orig;
+    var scaleMax = Math.max(orig, newVal, 100);
+    var wOrig = maxW * orig / scaleMax;
+    var wNew = maxW * newVal / scaleMax;
+
+    MX.attr(origBar, { width: wOrig });
+    origTxt.textContent = MX.round(orig, 2) + ' (100%)';
+    MX.attr(origTxt, { x: wOrig > 105 ? x0 + wOrig / 2 : x0 + wOrig + 8, 'text-anchor': wOrig > 105 ? 'middle' : 'start', fill: wOrig > 105 ? '#ffffff' : '#1e293b' });
+
+    MX.attr(refLine, { x1: x0 + wOrig, x2: x0 + wOrig });
+    MX.attr(refTxt, { x: x0 + wOrig });
+
+    if (pct >= 0){
+      MX.attr(baseBar, { width: wOrig, fill: '#bfdbfe' });
+      MX.attr(chgBar, { x: x0 + wOrig, width: Math.max(0, wNew - wOrig), fill: '#22c55e', stroke: '#15803d', 'stroke-dasharray': 'none' });
+    } else {
+      MX.attr(baseBar, { width: wNew, fill: '#93c5fd' });
+      MX.attr(chgBar, { x: x0 + wNew, width: Math.max(0, wOrig - wNew), fill: '#fee2e2', stroke: '#dc2626', 'stroke-dasharray': '4,3' });
+    }
+    newTxt.textContent = 'New = ' + MX.round(newVal, 2) + ' (' + (100 + pct) + '%)';
+    MX.attr(newTxt, { x: wNew > 130 ? x0 + wNew / 2 : x0 + Math.max(wNew, wOrig) + 8, 'text-anchor': wNew > 130 ? 'middle' : 'start' });
+
+    var signStr = pct > 0 ? '+' : (pct < 0 ? '-' : '');
+    formulaTxt.textContent = 'New = ' + orig + ' x (1 ' + (pct >= 0 ? '+ ' + pct : '- ' + Math.abs(pct)) + '%) = ' + MX.round(newVal, 2);
+
+    var tagCls = pct > 0 ? 'hl3' : (pct < 0 ? 'hl2' : '');
+    var chgHtml = diff === 0 ? '0' : (diff > 0 ? '+' + MX.num(diff, 2) : MX.num(diff, 2));
+    out.innerHTML = '<table>' +
+      '<tr><th>Original</th><td>' + orig + '</td></tr>' +
+      '<tr><th>Change</th><td class="' + tagCls + '">' + chgHtml + ' (' + signStr + Math.abs(pct) + '%)</td></tr>' +
+      '<tr><th>New value</th><td><b>' + MX.num(newVal, 2) + '</b></td></tr>' +
+      '<tr><th>Check %</th><td><span class="math">' + MX.frac(MX.num(diff, 2), orig) + ' &times; 100%</span> = <b>' + (pct > 0 ? '+' : '') + MX.num(pct, 2) + '%</b></td></tr>' +
+      '</table>';
+  }
+  slOrig.refresh();
+  slPct.refresh();
+  draw();
+}
+
+/* ---------- Exploration 7.2B: Consecutive Change & Asymmetry Explorer ---------- */
+function ex72b(){
+  var svg = document.getElementById('ex72b');
+  var out = document.getElementById('ex72b-out');
+  var ctl = document.getElementById('ex72b-ctl');
+  if (!svg || !out || !ctl) return;
+
+  var start = 100, r1 = 20, r2 = -20;
+  var x0 = 120, maxW = 370;
+
+  svgText(24, 24, 'Two-Step Percentage Change (Does it return to Start?)', { 'font-weight': '700', 'font-size': '14' }, svg);
+  svgText(24, 62, 'Start', { 'font-weight': '700', fill: '#2563eb' }, svg);
+  svgText(24, 118, 'After Step 1', { 'font-weight': '700', fill: '#7c3aed' }, svg);
+  svgText(24, 174, 'After Step 2', { 'font-weight': '700', fill: '#1e293b' }, svg);
+
+  var b0 = MX.svg('rect', { x: x0, y: 40, width: 100, height: 30, rx: 6, fill: '#3b82f6', stroke: '#1d4ed8', 'stroke-width': 1.5 }, svg);
+  var b1 = MX.svg('rect', { x: x0, y: 96, width: 100, height: 30, rx: 6, fill: '#8b5cf6', stroke: '#6d28d9', 'stroke-width': 1.5 }, svg);
+  var b2 = MX.svg('rect', { x: x0, y: 152, width: 100, height: 30, rx: 6, fill: '#dc2626', stroke: '#991b1b', 'stroke-width': 1.5 }, svg);
+
+  var t0 = svgText(x0 + 8, 60, '', { 'font-weight': '700', fill: '#ffffff', 'font-size': '13' }, svg);
+  var t1 = svgText(x0 + 8, 116, '', { 'font-weight': '700', fill: '#ffffff', 'font-size': '13' }, svg);
+  var t2 = svgText(x0 + 8, 172, '', { 'font-weight': '700', fill: '#ffffff', 'font-size': '13' }, svg);
+
+  var startLine = MX.svg('line', { x1: x0, y1: 35, x2: x0, y2: 194, stroke: '#1d4ed8', 'stroke-width': 1.4, 'stroke-dasharray': '4,3' }, svg);
+  var startLineLbl = svgText(x0, 208, 'Start level', { 'text-anchor': 'middle', 'font-size': '11', fill: '#1d4ed8', 'font-weight': '600' }, svg);
+  var summaryTxt = svgText(24, 234, '', { 'font-size': '13', 'font-weight': '700', fill: '#1e293b' }, svg);
+
+  var slS = MX.slider(ctl, {
+    label: 'Start:', min: 50, max: 400, step: 10, value: 100, silent: true,
+    onInput: function(v){ start = v; draw(); }
+  });
+  var slR1 = MX.slider(ctl, {
+    label: 'Step 1 (r1):', min: -50, max: 80, step: 5, value: 20, silent: true,
+    format: function(v){ return (v > 0 ? '+' : '') + v + '%'; },
+    onInput: function(v){ r1 = v; draw(); }
+  });
+  var slR2 = MX.slider(ctl, {
+    label: 'Step 2 (r2):', min: -50, max: 80, step: 5, value: -20, silent: true,
+    format: function(v){ return (v > 0 ? '+' : '') + v + '%'; },
+    onInput: function(v){ r2 = v; draw(); }
+  });
+
+  var presets = MX.el('div', { 'class': 'preset-row' });
+  [
+    { lbl: '+20% then -20%', a: 20, b: -20 },
+    { lbl: '-20% then +20%', a: -20, b: 20 },
+    { lbl: '+25% then -20% (back to 100%)', a: 25, b: -20 }
+  ].forEach(function(p){
+    var btn = MX.el('button', { 'class': 'btn ghost sm', type: 'button' }, p.lbl);
+    btn.addEventListener('click', function(){
+      r1 = p.a; r2 = p.b;
+      slR1.value = p.a; slR2.value = p.b;
+      slR1.refresh(); slR2.refresh();
+      draw();
+    });
+    presets.appendChild(btn);
+  });
+  ctl.appendChild(presets);
+
+  function draw(){
+    var v1 = start * (1 + r1 / 100);
+    var v2 = v1 * (1 + r2 / 100);
+    var net = v2 - start;
+    var netPct = net / start * 100;
+    var scaleMax = Math.max(start, v1, v2, 100);
+
+    var w0 = maxW * start / scaleMax;
+    var w1 = maxW * v1 / scaleMax;
+    var w2 = maxW * v2 / scaleMax;
+
+    MX.attr(b0, { width: w0 });
+    MX.attr(b1, { width: w1 });
+    MX.attr(b2, {
+      width: w2,
+      fill: Math.abs(net) < 1e-9 ? '#eab308' : (net > 0 ? '#16a34a' : '#dc2626'),
+      stroke: Math.abs(net) < 1e-9 ? '#b45309' : (net > 0 ? '#15803d' : '#991b1b')
+    });
+
+    t0.textContent = String(MX.round(start, 2));
+    t1.textContent = MX.round(v1, 2) + ' (' + (r1 >= 0 ? '+' : '') + r1 + '%)';
+    t2.textContent = MX.round(v2, 2) + ' (' + (r2 >= 0 ? '+' : '') + r2 + '% of Step 1)';
+
+    MX.attr(t0, { x: w0 > 60 ? x0 + w0 / 2 : x0 + w0 + 6, 'text-anchor': w0 > 60 ? 'middle' : 'start', fill: w0 > 60 ? '#ffffff' : '#1e293b' });
+    MX.attr(t1, { x: w1 > 110 ? x0 + w1 / 2 : x0 + w1 + 6, 'text-anchor': w1 > 110 ? 'middle' : 'start', fill: w1 > 110 ? '#ffffff' : '#1e293b' });
+    MX.attr(t2, { x: w2 > 140 ? x0 + w2 / 2 : x0 + w2 + 6, 'text-anchor': w2 > 140 ? 'middle' : 'start', fill: w2 > 140 ? '#ffffff' : '#1e293b' });
+
+    MX.attr(startLine, { x1: x0 + w0, x2: x0 + w0 });
+    MX.attr(startLineLbl, { x: x0 + w0 });
+
+    var netStr = (netPct > 0 ? '+' : '') + MX.round(netPct, 2) + '%';
+    summaryTxt.textContent = 'Overall change from Start: ' + MX.round(start, 2) + ' -> ' + MX.round(v2, 2) + ' (' + netStr + ')';
+    MX.attr(summaryTxt, { fill: Math.abs(net) < 1e-9 ? '#b45309' : (net > 0 ? '#15803d' : '#b91c1c') });
+
+    out.innerHTML = '<table>' +
+      '<tr><th>Start</th><td>' + MX.num(start, 2) + '</td></tr>' +
+      '<tr><th>After Step 1 (' + (r1 >= 0 ? '+' : '') + r1 + '%)</th><td>' + MX.num(v1, 2) + '</td></tr>' +
+      '<tr><th>After Step 2 (' + (r2 >= 0 ? '+' : '') + r2 + '%)</th><td><b>' + MX.num(v2, 2) + '</b></td></tr>' +
+      '<tr><th>Net % change</th><td><b>' + (netPct > 0 ? '+' : '') + MX.num(netPct, 2) + '%</b></td></tr>' +
+      '</table>';
+  }
+  slS.refresh();
+  slR1.refresh();
+  slR2.refresh();
+  draw();
+}
+
+/* ---------- Exploration 7.3: Profit & Loss Bar Explorer ---------- */
+function ex73(){
+  var svg = document.getElementById('ex73');
+  var out = document.getElementById('ex73-out');
+  var ctl = document.getElementById('ex73-ctl');
+  if (!svg || !out || !ctl) return;
+
+  var cp = 200, sp = 260;
+  var x0 = 115, maxW = 380;
+
+  svgText(24, 24, 'Cost Price (C.P.) vs. Selling Price (S.P.)', { 'font-weight': '700', 'font-size': '14' }, svg);
+  svgText(24, 68, 'C.P. (100%)', { 'font-weight': '700', fill: '#2563eb' }, svg);
+  svgText(24, 134, 'S.P.', { 'font-weight': '700', fill: '#1e293b' }, svg);
+
+  var cpBar = MX.svg('rect', { x: x0, y: 44, width: 100, height: 34, rx: 6, fill: '#3b82f6', stroke: '#1d4ed8', 'stroke-width': 1.5 }, svg);
+  var cpTxt = svgText(x0 + 10, 66, '', { 'font-weight': '700', fill: '#ffffff', 'font-size': '13' }, svg);
+
+  var spBase = MX.svg('rect', { x: x0, y: 110, width: 100, height: 34, rx: 6, fill: '#93c5fd', stroke: '#2563eb', 'stroke-width': 1.2 }, svg);
+  var spDiff = MX.svg('rect', { x: x0, y: 110, width: 0, height: 34, rx: 4, fill: '#22c55e', stroke: '#15803d', 'stroke-width': 1.5 }, svg);
+  var spTxt = svgText(x0 + 10, 132, '', { 'font-weight': '700', fill: '#0f172a', 'font-size': '13' }, svg);
+
+  var refLine = MX.svg('line', { x1: x0, y1: 38, x2: x0, y2: 160, stroke: '#1d4ed8', 'stroke-width': 1.4, 'stroke-dasharray': '4,3' }, svg);
+  var refLbl = svgText(x0, 174, 'Base = C.P.', { 'text-anchor': 'middle', 'font-size': '11', 'font-weight': '600', fill: '#1d4ed8' }, svg);
+  var noteTxt = svgText(24, 206, '', { 'font-size': '13', 'font-weight': '700', fill: '#1e293b' }, svg);
+
+  var slCP = MX.slider(ctl, {
+    label: 'C.P.:', min: 40, max: 400, step: 10, value: 200, silent: true,
+    format: function(v){ return 'HK&#36;' + v; },
+    onInput: function(v){ cp = v; draw(); }
+  });
+  var slSP = MX.slider(ctl, {
+    label: 'S.P.:', min: 40, max: 500, step: 10, value: 260, silent: true,
+    format: function(v){ return 'HK&#36;' + v; },
+    onInput: function(v){ sp = v; draw(); }
+  });
+
+  var presets = MX.el('div', { 'class': 'preset-row' });
+  [
+    { lbl: 'C.P. 200, S.P. 250', c: 200, s: 250 },
+    { lbl: 'C.P. 250, S.P. 200', c: 250, s: 200 },
+    { lbl: 'Break-even', c: 200, s: 200 }
+  ].forEach(function(p){
+    var btn = MX.el('button', { 'class': 'btn ghost sm', type: 'button' }, p.lbl);
+    btn.addEventListener('click', function(){
+      cp = p.c; sp = p.s;
+      slCP.value = p.c; slSP.value = p.s;
+      slCP.refresh(); slSP.refresh();
+      draw();
+    });
+    presets.appendChild(btn);
+  });
+  ctl.appendChild(presets);
+
+  function draw(){
+    var scaleMax = Math.max(cp, sp, 100);
+    var wCP = maxW * cp / scaleMax;
+    var wSP = maxW * sp / scaleMax;
+    MX.attr(cpBar, { width: wCP });
+    cpTxt.textContent = 'HKD ' + cp;
+    MX.attr(cpTxt, { x: wCP > 80 ? x0 + wCP / 2 : x0 + wCP + 8, 'text-anchor': wCP > 80 ? 'middle' : 'start', fill: wCP > 80 ? '#ffffff' : '#1e293b' });
+
+    MX.attr(refLine, { x1: x0 + wCP, x2: x0 + wCP });
+    MX.attr(refLbl, { x: x0 + wCP });
+
+    var diff = sp - cp;
+    if (diff > 0){
+      MX.attr(spBase, { width: wCP, fill: '#bfdbfe' });
+      MX.attr(spDiff, { x: x0 + wCP, width: wSP - wCP, fill: '#22c55e', stroke: '#15803d', 'stroke-dasharray': 'none' });
+      noteTxt.textContent = 'Profit = S.P. - C.P. = HKD ' + diff + '  (' + MX.round(diff / cp * 100, 2) + '% of C.P.)';
+      MX.attr(noteTxt, { fill: '#15803d' });
+    } else if (diff < 0){
+      MX.attr(spBase, { width: wSP, fill: '#93c5fd' });
+      MX.attr(spDiff, { x: x0 + wSP, width: wCP - wSP, fill: '#fee2e2', stroke: '#dc2626', 'stroke-dasharray': '4,3' });
+      noteTxt.textContent = 'Loss = C.P. - S.P. = HKD ' + (-diff) + '  (' + MX.round((-diff) / cp * 100, 2) + '% of C.P.)';
+      MX.attr(noteTxt, { fill: '#b91c1c' });
+    } else {
+      MX.attr(spBase, { width: wCP, fill: '#fef3c7', stroke: '#b45309' });
+      MX.attr(spDiff, { width: 0 });
+      noteTxt.textContent = 'Break-even: S.P. = C.P. (0% profit/loss)';
+      MX.attr(noteTxt, { fill: '#b45309' });
+    }
+    spTxt.textContent = 'HKD ' + sp;
+    MX.attr(spTxt, { x: wSP > 80 ? x0 + wSP / 2 : x0 + Math.max(wSP, wCP) + 8, 'text-anchor': wSP > 80 ? 'middle' : 'start' });
+
+    var badge = diff > 0 ? '<span class="status-pill status-ok">PROFIT</span>' :
+                (diff < 0 ? '<span class="status-pill status-bad">LOSS</span>' : '<span class="status-pill status-even">BREAK-EVEN</span>');
+    var absDiff = Math.abs(diff);
+    var rate = absDiff / cp * 100;
+    var labelRow = diff >= 0 ? 'Profit %' : 'Loss %';
+    var diffRow = diff >= 0 ? 'Profit' : 'Loss';
+    out.innerHTML = '<div style="margin-bottom:6px">' + badge + '</div><table>' +
+      '<tr><th>Cost Price (C.P.)</th><td>HK&#36;' + cp + '</td></tr>' +
+      '<tr><th>Selling Price (S.P.)</th><td>HK&#36;' + sp + '</td></tr>' +
+      '<tr><th>' + diffRow + '</th><td>HK&#36;' + absDiff + '</td></tr>' +
+      '<tr><th>' + labelRow + '</th><td><span class="math">' + MX.frac(absDiff, cp) + ' &times; 100%</span> = <b>' + MX.num(rate, 2) + '%</b></td></tr>' +
+      '</table>';
+  }
+  slCP.refresh();
+  slSP.refresh();
+  draw();
+}
+
+/* ---------- Exploration 7.4: Retail Chain Explorer (C.P. -> M.P. -> S.P.) ---------- */
+function ex74(){
+  var svg = document.getElementById('ex74');
+  var out = document.getElementById('ex74-out');
+  var ctl = document.getElementById('ex74-ctl');
+  if (!svg || !out || !ctl) return;
+
+  var cp = 200, markup = 50, disc = 20;
+  var x0 = 115, maxW = 370;
+
+  svgText(24, 24, 'Retail Pricing Chain: C.P. -> M.P. -> S.P.', { 'font-weight': '700', 'font-size': '14' }, svg);
+  svgText(24, 62, 'Cost (C.P.)', { 'font-weight': '700', fill: '#2563eb' }, svg);
+  svgText(24, 118, 'Marked (M.P.)', { 'font-weight': '700', fill: '#b45309' }, svg);
+  svgText(24, 174, 'Selling (S.P.)', { 'font-weight': '700', fill: '#1e293b' }, svg);
+
+  var cpBar = MX.svg('rect', { x: x0, y: 40, width: 100, height: 30, rx: 6, fill: '#3b82f6', stroke: '#1d4ed8', 'stroke-width': 1.5 }, svg);
+  var mpBase = MX.svg('rect', { x: x0, y: 96, width: 100, height: 30, rx: 6, fill: '#fde68a', stroke: '#d97706', 'stroke-width': 1.2 }, svg);
+  var mpExtra = MX.svg('rect', { x: x0, y: 96, width: 0, height: 30, rx: 4, fill: '#f59e0b', stroke: '#b45309', 'stroke-width': 1.5 }, svg);
+  var spBar = MX.svg('rect', { x: x0, y: 152, width: 100, height: 30, rx: 6, fill: '#16a34a', stroke: '#15803d', 'stroke-width': 1.5 }, svg);
+  var discCut = MX.svg('rect', { x: x0, y: 152, width: 0, height: 30, rx: 4, fill: '#f1f5f9', stroke: '#64748b', 'stroke-width': 1.2, 'stroke-dasharray': '4,3' }, svg);
+
+  var cpTxt = svgText(x0 + 8, 60, '', { 'font-weight': '700', fill: '#ffffff', 'font-size': '12' }, svg);
+  var mpTxt = svgText(x0 + 8, 116, '', { 'font-weight': '700', fill: '#1e293b', 'font-size': '12' }, svg);
+  var spTxt = svgText(x0 + 8, 172, '', { 'font-weight': '700', fill: '#ffffff', 'font-size': '12' }, svg);
+
+  var cpLine = MX.svg('line', { x1: x0, y1: 35, x2: x0, y2: 194, stroke: '#1d4ed8', 'stroke-width': 1.3, 'stroke-dasharray': '4,3' }, svg);
+  var mpLine = MX.svg('line', { x1: x0, y1: 90, x2: x0, y2: 194, stroke: '#b45309', 'stroke-width': 1.3, 'stroke-dasharray': '4,3' }, svg);
+  var cpLineLbl = svgText(x0, 208, 'C.P.', { 'text-anchor': 'middle', 'font-size': '11', fill: '#1d4ed8', 'font-weight': '600' }, svg);
+  var mpLineLbl = svgText(x0, 208, 'M.P.', { 'text-anchor': 'middle', 'font-size': '11', fill: '#b45309', 'font-weight': '600' }, svg);
+  var resTxt = svgText(24, 240, '', { 'font-size': '13', 'font-weight': '700', fill: '#1e293b' }, svg);
+
+  var slCP = MX.slider(ctl, {
+    label: 'C.P.:', min: 100, max: 500, step: 20, value: 200, silent: true,
+    format: function(v){ return 'HK&#36;' + v; },
+    onInput: function(v){ cp = v; draw(); }
+  });
+  var slMU = MX.slider(ctl, {
+    label: 'Mark-up %:', min: 0, max: 100, step: 5, value: 50, silent: true,
+    format: function(v){ return '+' + v + '%'; },
+    onInput: function(v){ markup = v; draw(); }
+  });
+  var slDS = MX.slider(ctl, {
+    label: 'Discount %:', min: 0, max: 60, step: 5, value: 20, silent: true,
+    format: function(v){ return v + '%'; },
+    onInput: function(v){ disc = v; draw(); }
+  });
+
+  var presets = MX.el('div', { 'class': 'preset-row' });
+  [
+    { lbl: 'Mark up 50%, 20% off', mu: 50, ds: 20 },
+    { lbl: 'Mark up 40%, 40% off', mu: 40, ds: 40 },
+    { lbl: 'Mark up 25%, 20% off', mu: 25, ds: 20 }
+  ].forEach(function(p){
+    var btn = MX.el('button', { 'class': 'btn ghost sm', type: 'button' }, p.lbl);
+    btn.addEventListener('click', function(){
+      markup = p.mu; disc = p.ds;
+      slMU.value = p.mu; slDS.value = p.ds;
+      slMU.refresh(); slDS.refresh();
+      draw();
+    });
+    presets.appendChild(btn);
+  });
+  ctl.appendChild(presets);
+
+  function draw(){
+    var mp = cp * (1 + markup / 100);
+    var sp = mp * (1 - disc / 100);
+    var discountAmt = mp - sp;
+    var profit = sp - cp;
+    var profitPct = profit / cp * 100;
+    var scaleMax = Math.max(mp, cp, 100);
+
+    var wCP = maxW * cp / scaleMax;
+    var wMP = maxW * mp / scaleMax;
+    var wSP = maxW * sp / scaleMax;
+
+    MX.attr(cpBar, { width: wCP });
+    MX.attr(mpBase, { width: wCP });
+    MX.attr(mpExtra, { x: x0 + wCP, width: Math.max(0, wMP - wCP) });
+
+    var spFill = Math.abs(profit) < 1e-9 ? '#eab308' : (profit > 0 ? '#16a34a' : '#dc2626');
+    var spStroke = Math.abs(profit) < 1e-9 ? '#b45309' : (profit > 0 ? '#15803d' : '#991b1b');
+    MX.attr(spBar, { width: wSP, fill: spFill, stroke: spStroke });
+    MX.attr(discCut, { x: x0 + wSP, width: Math.max(0, wMP - wSP) });
+
+    cpTxt.textContent = 'HKD ' + MX.round(cp, 2);
+    mpTxt.textContent = 'HKD ' + MX.round(mp, 2) + ' (+' + markup + '%)';
+    spTxt.textContent = 'HKD ' + MX.round(sp, 2) + ' (-' + disc + '% off M.P.)';
+
+    MX.attr(cpTxt, { x: wCP > 75 ? x0 + wCP / 2 : x0 + wCP + 6, 'text-anchor': wCP > 75 ? 'middle' : 'start', fill: wCP > 75 ? '#ffffff' : '#1e293b' });
+    MX.attr(mpTxt, { x: wMP > 140 ? x0 + wMP / 2 : x0 + wMP + 6, 'text-anchor': wMP > 140 ? 'middle' : 'start', fill: '#1e293b' });
+    MX.attr(spTxt, { x: wSP > 165 ? x0 + wSP / 2 : x0 + wMP + 6, 'text-anchor': wSP > 165 ? 'middle' : 'start', fill: wSP > 165 ? '#ffffff' : '#1e293b' });
+
+    MX.attr(cpLine, { x1: x0 + wCP, x2: x0 + wCP });
+    MX.attr(mpLine, { x1: x0 + wMP, x2: x0 + wMP });
+    MX.attr(cpLineLbl, { x: x0 + wCP });
+    MX.attr(mpLineLbl, { x: x0 + wMP });
+
+    if (Math.abs(profit) < 1e-9){
+      resTxt.textContent = 'Result: S.P. equals C.P. -> Break-even (0% profit/loss)';
+      MX.attr(resTxt, { fill: '#b45309' });
+    } else if (profit > 0){
+      resTxt.textContent = 'Result: Profit = HKD ' + MX.round(profit, 2) + ' (+' + MX.round(profitPct, 2) + '% on C.P.)';
+      MX.attr(resTxt, { fill: '#15803d' });
+    } else {
+      resTxt.textContent = 'Result: Loss = HKD ' + MX.round(-profit, 2) + ' (-' + MX.round(-profitPct, 2) + '% on C.P.)';
+      MX.attr(resTxt, { fill: '#b91c1c' });
+    }
+
+    var badge = Math.abs(profit) < 1e-9 ? '<span class="status-pill status-even">BREAK-EVEN</span>' :
+                (profit > 0 ? '<span class="status-pill status-ok">PROFIT ' + MX.num(profitPct, 2) + '%</span>' :
+                              '<span class="status-pill status-bad">LOSS ' + MX.num(-profitPct, 2) + '%</span>');
+    out.innerHTML = '<div style="margin-bottom:6px">' + badge + '</div><table>' +
+      '<tr><th>Cost Price (C.P.)</th><td>HK&#36;' + MX.num(cp, 2) + '</td></tr>' +
+      '<tr><th>Marked Price (M.P.)</th><td>HK&#36;' + MX.num(mp, 2) + ' <span class="lbl-s">(+' + markup + '% on C.P.)</span></td></tr>' +
+      '<tr><th>Discount</th><td>HK&#36;' + MX.num(discountAmt, 2) + ' <span class="lbl-s">(' + disc + '% off M.P.)</span></td></tr>' +
+      '<tr><th>Selling Price (S.P.)</th><td><b>HK&#36;' + MX.num(sp, 2) + '</b></td></tr>' +
+      '<tr><th>' + (profit >= 0 ? 'Net Profit' : 'Net Loss') + '</th><td>HK&#36;' + MX.num(Math.abs(profit), 2) + ' (' + MX.num(Math.abs(profitPct), 2) + '%)</td></tr>' +
+      '</table>';
+  }
+  slCP.refresh();
+  slMU.refresh();
+  slDS.refresh();
+  draw();
+}
+
+/* ---------- Quick checks ---------- */
+function quizzes(){
+  MX.quiz('q7-1', [
+    { level: 1,
+      question_html: 'Express <span class="math"><span class="frac"><span>3</span><span>8</span></span></span> as a percentage.',
+      answer: 37.5, unit_html: '%',
+      solution_html: '<span class="frac"><span>3</span><span>8</span></span> &times; 100% = 0.375 &times; 100% = <b>37.5%</b>' },
+    { level: 1,
+      question_html: '30% of a number is 45. Find the number.',
+      answer: 150,
+      solution_html: 'Let the number be <i>x</i>. &nbsp; 0.30<i>x</i> = 45 &rArr; <i>x</i> = <span class="frac"><span>45</span><span>0.30</span></span> = <b>150</b>.' },
+    { level: 2,
+      question_html: 'John has HK&#36;250 and Amy has HK&#36;200. Which statement is true?',
+      options: [
+        'John has 25% more than Amy; Amy has 25% less than John.',
+        'John has 25% more than Amy; Amy has 20% less than John.',
+        'John has 20% more than Amy; Amy has 25% less than John.',
+        'John has 20% more than Amy; Amy has 20% less than John.'
+      ],
+      answer: 1,
+      solution_html: 'More than Amy (base 200): <span class="frac"><span>250 &minus; 200</span><span>200</span></span> &times; 100% = <b>25%</b>.<br>Less than John (base 250): <span class="frac"><span>250 &minus; 200</span><span>250</span></span> &times; 100% = <b>20%</b>.' },
+    { level: 2,
+      question_html: 'A school library has 336 fiction books, which is 12% more than the number of non-fiction books. How many non-fiction books are there?',
+      answer: 300, unit_html: 'books',
+      solution_html: 'Let the number of non-fiction books be <i>x</i>. Then <i>x</i>(1 + 12%) = 336 &rArr; 1.12<i>x</i> = 336 &rArr; <i>x</i> = <span class="frac"><span>336</span><span>1.12</span></span> = <b>300</b>.' }
+  ]);
+
+  MX.quiz('q7-2', [
+    { level: 1,
+      question_html: 'The weight of a puppy increases from 4 kg to 5 kg. Find the percentage increase.',
+      answer: 25, unit_html: '%',
+      solution_html: 'Percentage increase = <span class="frac"><span>5 &minus; 4</span><span>4</span></span> &times; 100% = <span class="frac"><span>1</span><span>4</span></span> &times; 100% = <b>25%</b>.' },
+    { level: 1,
+      question_html: 'A train fare drops from HK&#36;50 to HK&#36;42. Find the percentage decrease.',
+      answer: 16, unit_html: '%',
+      solution_html: 'Percentage decrease = <span class="frac"><span>50 &minus; 42</span><span>50</span></span> &times; 100% = <span class="frac"><span>8</span><span>50</span></span> &times; 100% = <b>16%</b>.' },
+    { level: 2,
+      question_html: 'After a 20% decrease, the price of a T-shirt is HK&#36;144. Find its original price.',
+      answer: 180, unit_html: 'HK&#36;',
+      solution_html: 'Let original price = HK&#36;<i>x</i>. &nbsp; <i>x</i>(1 &minus; 20%) = 144 &rArr; 0.8<i>x</i> = 144 &rArr; <i>x</i> = <span class="frac"><span>144</span><span>0.8</span></span> = <b>180</b> (HK&#36;180).' },
+    { level: 2,
+      question_html: 'A share price rises by 25% on Monday and then falls by 20% on Tuesday. What is the overall percentage change over the two days?',
+      options: ['+5%', '0% (no change)', '&minus;5%', '&minus;4%'],
+      answer: 1,
+      solution_html: 'Let Monday start at 100. After +25%: 100 &times; 1.25 = 125. After &minus;20%: 125 &times; 0.80 = 100. Overall change = <b>0%</b>.' }
+  ]);
+
+  MX.quiz('q7-3', [
+    { level: 1,
+      question_html: 'A book costs HK&#36;80 and is sold for HK&#36;100. Find the profit percentage.',
+      answer: 25, unit_html: '%',
+      solution_html: 'Profit = 100 &minus; 80 = HK&#36;20. &nbsp; Profit % = <span class="frac"><span>20</span><span>80</span></span> &times; 100% = <b>25%</b>.' },
+    { level: 1,
+      question_html: 'A shop buys a lamp for HK&#36;240 and sells it at a 15% loss. Find the selling price.',
+      answer: 204, unit_html: 'HK&#36;',
+      solution_html: 'S.P. = 240 &times; (1 &minus; 15%) = 240 &times; 0.85 = <b>HK&#36;204</b>.' },
+    { level: 2,
+      question_html: 'A camera is sold for HK&#36;1380 at a 15% profit. Find its cost price.',
+      answer: 1200, unit_html: 'HK&#36;',
+      solution_html: 'Let C.P. = HK&#36;<i>x</i>. &nbsp; <i>x</i>(1 + 15%) = 1380 &rArr; 1.15<i>x</i> = 1380 &rArr; <i>x</i> = <span class="frac"><span>1380</span><span>1.15</span></span> = <b>HK&#36;1200</b>.' },
+    { level: 2,
+      question_html: 'A vase is sold for HK&#36;360 at a 20% loss. What was the cost price of the vase?',
+      options: ['HK&#36;288', 'HK&#36;432', 'HK&#36;450', 'HK&#36;480'],
+      answer: 2,
+      solution_html: 'Let C.P. = HK&#36;<i>x</i>. &nbsp; <i>x</i>(1 &minus; 20%) = 360 &rArr; 0.8<i>x</i> = 360 &rArr; <i>x</i> = <span class="frac"><span>360</span><span>0.8</span></span> = <b>HK&#36;450</b>.' }
+  ]);
+
+  MX.quiz('q7-4', [
+    { level: 1,
+      question_html: 'A pair of jeans with a marked price of HK&#36;320 is sold for HK&#36;272. Find the discount percentage.',
+      answer: 15, unit_html: '%',
+      solution_html: 'Discount = 320 &minus; 272 = HK&#36;48. &nbsp; Discount % = <span class="frac"><span>48</span><span>320</span></span> &times; 100% = <b>15%</b>.' },
+    { level: 1,
+      question_html: 'A desk lamp is sold for HK&#36;210 after a 30% discount. Find its marked price.',
+      answer: 300, unit_html: 'HK&#36;',
+      solution_html: 'Let M.P. = HK&#36;<i>x</i>. &nbsp; <i>x</i>(1 &minus; 30%) = 210 &rArr; 0.7<i>x</i> = 210 &rArr; <i>x</i> = <span class="frac"><span>210</span><span>0.7</span></span> = <b>HK&#36;300</b>.' },
+    { level: 2,
+      question_html: 'A coat costs HK&#36;500. A shop marks it 40% above cost, then sells it at a 15% discount. Find the actual profit percentage.',
+      answer: 19, unit_html: '%',
+      solution_html: 'M.P. = 500 &times; 1.4 = HK&#36;700.<br>S.P. = 700 &times; (1 &minus; 15%) = 700 &times; 0.85 = HK&#36;595.<br>Profit = 595 &minus; 500 = HK&#36;95 &rArr; Profit % = <span class="frac"><span>95</span><span>500</span></span> &times; 100% = <b>19%</b>.' },
+    { level: 2,
+      question_html: 'A shopkeeper marks goods 20% above cost price and then offers a 20% discount. What is the overall result?',
+      options: ['Breaks even (0%)', 'A profit of 4%', 'A loss of 4%', 'A loss of 2%'],
+      answer: 2,
+      solution_html: 'Let C.P. = 100. &nbsp; M.P. = 100 &times; 1.2 = 120. &nbsp; S.P. = 120 &times; 0.8 = 96. &nbsp; Since 96 &lt; 100, the shop suffers <b>a loss of 4%</b>.' }
+  ]);
+}
+
+[ex71a, ex71b, ex72a, ex72b, ex73, ex74, quizzes].forEach(function(f){ try { f(); } catch (e) { MX.reportError(f.name + ': ' + e.message); } });
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,1839 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<script>(function(){try{var t=localStorage.getItem('f2math:theme');if(t==='light'||t==='dark'){document.querySelector('meta[name="color-scheme"]').content=t;}}catch(e){}})();</script>
+<title>Chapter 8 – Approximate Values and Numerical Estimation | F1 Mathematics Interactive</title>
+<meta name="description" content="Secondary 1 Mathematics Chapter 8: Approximate Values (rounding off, rounding up, rounding down, significant figures) and Numerical Estimation strategies and real-life problems.">
+<style>
+/* =====================================================================
+   F2 MATH INTERACTIVE — SHARED DESIGN SYSTEM v1
+   Keep this <style> block IDENTICAL in every chapter (copy verbatim).
+   Chapter-specific CSS goes in a SECOND <style> block below it.
+   ===================================================================== */
+:root{
+  color-scheme:light dark;
+  accent-color:var(--explore);
+  --bg:#f5f7fb;--bg:light-dark(#f5f7fb,#0b1120);
+  --card:#ffffff;--card:light-dark(#ffffff,#131c31);
+  --surface:#ffffff;--surface:light-dark(#ffffff,#1a243b);
+  --surface-2:#f8fafc;--surface-2:light-dark(#f8fafc,#162033);
+  --ink:#1e293b;--ink:light-dark(#1e293b,#e2e8f0);
+  --muted:#64748b;--muted:light-dark(#64748b,#94a3b8);
+  --line:#e2e8f0;--line:light-dark(#e2e8f0,#293548);
+  --border-strong:#cbd5e1;--border-strong:light-dark(#cbd5e1,#3b4a64);
+  --nav-bg:rgba(255,255,255,.96);--nav-bg:light-dark(rgba(255,255,255,.96),rgba(19,28,49,.94));
+  --brand:#2563eb;--brand:light-dark(#2563eb,#60a5fa);
+  --brand-ink:#1e40af;--brand-ink:light-dark(#1e40af,#93c5fd);
+  --tint:#eff6ff;--tint:light-dark(#eff6ff,#172554);
+  --ok:#15803d;--ok:light-dark(#15803d,#4ade80);
+  --ok-bg:#dcfce7;--ok-bg:light-dark(#dcfce7,#14532d);
+  --bad:#b91c1c;--bad:light-dark(#b91c1c,#f87171);
+  --bad-bg:#fee2e2;--bad-bg:light-dark(#fee2e2,#450a0a);
+  --warn:#b45309;--warn:light-dark(#b45309,#fbbf24);
+  --warn-bg:#fef3c7;--warn-bg:light-dark(#fef3c7,#451a03);
+  --explore:#7c3aed;--explore:light-dark(#7c3aed,#a78bfa);
+  --explore-btn:#7c3aed;--explore-btn:light-dark(#7c3aed,#6d28d9);
+  --explore-bg:#f5f3ff;--explore-bg:light-dark(#f5f3ff,#1e1635);
+  --explore-border:#ddd6fe;--explore-border:light-dark(#ddd6fe,#4c1d95);
+  --think-border:#e9d5ff;--think-border:light-dark(#e9d5ff,#5b21b6);
+  --ggb:#0f766e;--ggb:light-dark(#0f766e,#2dd4bf);
+  --ggb-bg:#f0fdfa;--ggb-bg:light-dark(#f0fdfa,#0d2b2a);
+  --ggb-border:#99f6e4;--ggb-border:light-dark(#99f6e4,#115e59);
+  --lv1-bg:#e0f2fe;--lv1-bg:light-dark(#e0f2fe,#0c4a6e);
+  --lv1-ink:#075985;--lv1-ink:light-dark(#075985,#bae6fd);
+  --lv2-bg:#fae8ff;--lv2-bg:light-dark(#fae8ff,#581c87);
+  --lv2-ink:#86198f;--lv2-ink:light-dark(#86198f,#f5d0fe);
+  --c1:#2563eb;--c2:#dc2626;--c3:#16a34a;--c4:#d97706;--c5:#7c3aed;--c6:#0891b2;
+  --ch:#2563eb;--ch2:#7c3aed;
+  --radius:14px;
+  --shadow:0 1px 2px rgba(15,23,42,.06),0 6px 20px rgba(15,23,42,.06);
+  --shadow:light-dark(0 1px 2px rgba(15,23,42,.06),0 6px 20px rgba(15,23,42,.06),0 1px 3px rgba(0,0,0,.45),0 8px 24px rgba(0,0,0,.4));
+}
+:root:has(> head > meta[name="color-scheme"][content="dark"]){color-scheme:dark}
+:root:has(> head > meta[name="color-scheme"][content="light"]){color-scheme:light}
+*{box-sizing:border-box}
+html{scroll-padding-top:70px;font-size:100%}
+@media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+body{margin:0;font-family:"Segoe UI",system-ui,-apple-system,"Noto Sans TC","Microsoft JhengHei",sans-serif;background:var(--bg);color:var(--ink);line-height:1.65}
+a{color:var(--brand)}
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible,[tabindex]:focus-visible{outline:2.5px solid var(--brand);outline-offset:2px}
+.skip-link{position:fixed;left:-9999px;top:8px;z-index:100;background:var(--brand);color:#fff;padding:8px 14px;border-radius:10px;text-decoration:none;font-weight:600}
+.skip-link:focus-visible{left:12px}
+.wrap{max-width:1080px;margin:0 auto;padding:0 18px}
+h1,h2,h3,h4{line-height:1.3;margin:0 0 .5em}
+h1,h2,h3{text-wrap:balance}
+p{margin:.5em 0}
+.hero .lead,.obj,.concept p,.explore .task,.think{text-wrap:pretty}
+/* ---------- top bar & hero ---------- */
+.top{background:#0f172a;color:#e2e8f0;font-size:.85rem}
+.top-in{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:44px;flex-wrap:wrap;padding:6px 0}
+.top a{color:#e2e8f0;text-decoration:none}
+.top a:hover{text-decoration:underline}
+.tools{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.prog-pill{background:rgba(255,255,255,.12);border-radius:999px;padding:2px 10px;white-space:nowrap}
+.hero{background:linear-gradient(135deg,var(--ch),var(--ch2));color:#fff;padding:34px 0 30px}
+.hero .kicker{opacity:.85;font-size:.85rem;letter-spacing:.04em;text-transform:uppercase;margin:0}
+.hero h1{font-size:2rem;margin:.2em 0 .3em}
+.hero .zh{font-weight:500;opacity:.85;font-size:.75em;margin-left:.4em}
+.hero .lead{max-width:760px;opacity:.95}
+.objectives{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.25);border-radius:var(--radius);padding:12px 18px;margin-top:16px}
+.objectives h3{font-size:1rem;margin:0 0 .3em}
+.objectives ul{margin:0;padding-left:1.2em}
+/* ---------- section nav ---------- */
+.secnav{position:sticky;top:0;z-index:20;background:var(--nav-bg);backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
+.secnav .wrap{display:flex;gap:6px;overflow-x:auto;padding-top:8px;padding-bottom:8px;scrollbar-width:thin}
+#secnav-in{scroll-target-group:auto}
+.secnav a{flex:0 0 auto;text-decoration:none;color:var(--muted);font-size:.85rem;padding:5px 12px;border-radius:999px;border:1px solid var(--line);background:var(--surface);white-space:nowrap}
+.secnav a:hover{color:var(--ink);border-color:var(--border-strong)}
+.secnav a:is(:target-current,.on){background:var(--ch);border-color:var(--ch);color:#fff}
+/* ---------- sections ---------- */
+main{padding:22px 0 40px}
+.sec{background:var(--card);border-radius:var(--radius);box-shadow:var(--shadow);padding:24px 26px;margin:0 0 26px}
+main>.sec:not(:first-child){content-visibility:auto;contain-intrinsic-size:auto 48rem}
+.sec-head{display:flex;align-items:center;gap:12px;border-bottom:2px solid var(--line);padding-bottom:10px;margin-bottom:12px}
+.sec-no{background:var(--ch);color:#fff;font-weight:700;border-radius:10px;padding:4px 10px;font-size:1.05rem}
+.sec-head h2{margin:0;font-size:1.45rem}
+.obj{color:var(--muted);font-size:.92rem;margin-top:0}
+.sub{margin-top:22px}
+.sub>h3{font-size:1.15rem;display:flex;align-items:center;gap:8px}
+.tag{display:inline-grid;place-items:center;width:1.7em;height:1.7em;border-radius:8px;background:var(--tint);color:var(--brand-ink);font-size:.85em}
+/* ---------- content boxes ---------- */
+.concept{background:var(--tint);border-left:5px solid var(--brand);border-radius:10px;padding:12px 16px;margin:12px 0}
+.concept h4{color:var(--brand-ink);margin:0 0 .3em;font-size:1rem}
+.concept h4::before{content:"\1F4A1  "}
+.note{background:var(--warn-bg);border-left:5px solid var(--warn);border-radius:10px;padding:10px 16px;margin:12px 0;font-size:.95rem}
+.example{border:1px dashed var(--border-strong);border-radius:10px;padding:12px 16px;margin:12px 0}
+.example h4{margin:0 0 .3em;font-size:1rem}
+.explore{container-type:inline-size;background:var(--explore-bg);border:1px solid var(--explore-border);border-radius:var(--radius);padding:16px 18px;margin:16px 0}
+.explore>h4{color:var(--explore);margin:0 0 .3em;font-size:1.05rem}
+.explore>h4::before{content:"\1F50D  "}
+.explore .task{margin-top:0}
+.think{background:var(--surface);border-radius:10px;padding:8px 12px;border:1px solid var(--think-border);font-size:.95rem}
+.think::before{content:"\1F914  Think: ";font-weight:600;color:var(--explore)}
+.stage{margin:12px 0;display:flex;flex-wrap:wrap;gap:14px;align-items:flex-start}
+.stage svg,.stage canvas{width:100%;max-width:640px;height:auto;background:#ffffff;color:#1e293b;border:1px solid var(--line);border-radius:10px;touch-action:none;user-select:none;-webkit-user-select:none}
+.stage .side{flex:1 1 220px;min-width:200px}
+@container (max-width:560px){.stage{flex-direction:column}.stage .side{width:100%}}
+.controls{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;margin:10px 0}
+.slider{display:flex;align-items:center;gap:8px;font-size:.95rem}
+.sl-lab{white-space:nowrap}
+.slider input[type=range]{width:145px;max-width:100%;accent-color:var(--explore)}
+.sl-val{min-width:3.2em;font-weight:600;font-variant-numeric:tabular-nums;white-space:nowrap}
+.readout{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:10px 14px;font-variant-numeric:tabular-nums;margin:8px 0}
+.readout table{border-collapse:collapse}
+.readout td,.readout th{padding:3px 10px;border-bottom:1px solid var(--line);text-align:left}
+.btn{font:inherit;font-size:.9rem;cursor:pointer;border:1px solid var(--brand);background:var(--brand);color:#fff;border-radius:9px;padding:6px 14px;text-decoration:none;display:inline-flex;align-items:center;gap:6px}
+.btn:hover{filter:brightness(1.08)}
+.btn.ghost{background:var(--surface);color:var(--brand)}
+.btn.sm{padding:2px 9px;font-size:.8rem}
+.top .btn.ghost{background:transparent;color:#e2e8f0;border-color:#475569}
+input[type=number],input[type=text],select{font:inherit;padding:5px 8px;border:1px solid var(--border-strong);border-radius:8px;background:var(--surface);color:var(--ink)}
+input[type=number]{width:7em}
+.ok-text{color:var(--ok);font-weight:600}.bad-text{color:var(--bad);font-weight:600}
+.pill{display:inline-block;padding:1px 9px;border-radius:999px;background:var(--tint);color:var(--brand-ink);font-size:.82rem}
+details.hint{margin:8px 0;background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:6px 12px}
+details.hint summary{cursor:pointer;font-weight:600;color:var(--brand-ink)}
+@media (prefers-reduced-motion:no-preference){
+  details.hint::details-content{interpolate-size:allow-keywords;block-size:0;overflow:clip;transition:block-size .22s ease,content-visibility .22s allow-discrete}
+  details.hint[open]::details-content{block-size:auto}
+}
+table.data{border-collapse:collapse;margin:8px 0;background:var(--surface)}
+table.data th,table.data td{border:1px solid var(--border-strong);padding:4px 10px;text-align:center}
+table.data th{background:var(--surface-2)}
+/* ---------- SVG drawing conventions ---------- */
+.handle{fill:var(--brand);stroke:#fff;stroke-width:2.5;cursor:grab;filter:drop-shadow(0 1px 2px rgba(0,0,0,.35))}
+.handle:hover{fill:var(--brand-ink)}
+.handle.dragging{cursor:grabbing}
+.lbl{font:600 15px "Times New Roman",serif;font-style:italic;fill:#1e293b;pointer-events:none}
+.lbl-s{font:13px "Segoe UI",sans-serif;fill:#64748b;pointer-events:none}
+.gridline{stroke:#eef2f7;stroke-width:1}
+.axis{stroke:#94a3b8;stroke-width:1.3}
+/* ---------- PURE HTML MATH TYPOGRAPHY ---------- */
+.math{font-family:"Cambria Math","Cambria","Times New Roman",serif;font-size:1.06em;white-space:nowrap}
+.math i,i.v{font-family:"Times New Roman",serif;font-style:italic}
+.eq{display:block;text-align:center;margin:.7em 0;font-family:"Cambria Math","Cambria","Times New Roman",serif;font-size:1.12em;line-height:2}
+.frac{display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;margin:0 .12em;line-height:1.2;font-size:.95em}
+.frac>span{display:block;padding:0 .25em;text-align:center}
+.frac>span:first-child{border-bottom:1.5px solid currentColor}
+.sqrt{white-space:nowrap}
+.sqrt>span{border-top:1.5px solid currentColor;padding:0 .12em;margin-left:.05em}
+.box{display:inline-block;min-width:1.6em;border:1.5px dashed var(--border-strong);border-radius:4px;text-align:center;padding:0 .2em}
+.hl1{color:var(--c1);font-weight:600}.hl2{color:var(--c2);font-weight:600}.hl3{color:var(--c3);font-weight:600}.hl4{color:var(--c4);font-weight:600}
+/* ---------- GeoGebra cards ---------- */
+.ggb-card{background:var(--ggb-bg);border:1px solid var(--ggb-border);border-radius:var(--radius);padding:14px 16px;margin:16px 0}
+.ggb-head{display:flex;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:4px}
+.ggb-badge{background:var(--ggb);color:#fff;font-size:.72rem;font-weight:700;letter-spacing:.04em;border-radius:6px;padding:2px 7px;text-transform:uppercase}
+.ggb-by{color:var(--muted);font-size:.85rem}
+.ggb-task{font-size:.95rem}
+.ggb-actions{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:8px}
+.ggb-card .btn{background:var(--ggb);border-color:var(--ggb);color:#fff}
+.ggb-card .btn.ghost{background:var(--surface);color:var(--ggb)}
+.ggb-note{color:var(--muted);font-size:.8rem}
+.ggb-frame{margin-top:12px;overflow:hidden;background:#ffffff;border:1px solid var(--line);border-radius:10px;position:relative;max-width:100%}
+.ggb-frame iframe{display:block;border:0;max-width:none;transform-origin:0 0}
+.ggb-scale-note{font-size:.78rem;color:var(--muted);margin-top:6px}
+/* ---------- Quick-check quiz ---------- */
+.quiz{border:1px solid var(--line);border-radius:var(--radius);padding:14px 16px;margin:18px 0;background:var(--surface-2)}
+.quiz-head{font-weight:700;color:var(--ok);margin-bottom:6px}
+.q-item{border-top:1px solid var(--line);padding:12px 0}
+.q-item:first-of-type{border-top:0}
+.q-top{display:flex;gap:8px;align-items:center;margin-bottom:4px}
+.q-no{font-weight:700;color:var(--muted)}
+.lv{font-size:.72rem;font-weight:700;border-radius:6px;padding:1px 7px}
+.lv1{background:var(--lv1-bg);color:var(--lv1-ink)}.lv2{background:var(--lv2-bg);color:var(--lv2-ink)}
+.q-item.done .q-no::after{content:" \2714";color:var(--ok)}
+.q-opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:8px;margin-top:8px}
+.q-opt{font:inherit;text-align:left;display:flex;gap:8px;align-items:center;background:var(--surface);border:1.5px solid var(--border-strong);border-radius:10px;padding:8px 12px;cursor:pointer;color:var(--ink)}
+.q-opt:hover:not(:disabled){border-color:var(--brand)}
+.q-opt:disabled{cursor:default}
+.q-letter{font-weight:700;color:var(--muted)}
+.q-opt.right{border-color:var(--ok);background:var(--ok-bg)}
+.q-opt.wrong{border-color:var(--bad);background:var(--bad-bg);opacity:.8}
+.q-input{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:8px}
+.q-fb{margin-top:8px;font-weight:600}
+.q-fb.ok{color:var(--ok)}.q-fb.bad{color:var(--bad)}
+.q-sol{margin-top:8px;background:var(--surface);border-left:4px solid var(--ok);border-radius:8px;padding:8px 12px;font-size:.95rem}
+.q-show{margin-left:4px}
+/* ---------- footer ---------- */
+.foot{border-top:1px solid var(--line);background:var(--card);padding:18px 0;font-size:.9rem}
+.foot .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
+#mx-errors{position:fixed;bottom:10px;left:10px;right:10px;background:var(--bad);color:#fff;padding:8px 12px;border-radius:8px;font:13px monospace;z-index:99}
+@media (max-width:640px){.sec{padding:18px 14px}.hero h1{font-size:1.55rem}.slider input[type=range]{width:130px}}
+@media print{.secnav,.top,.ggb-actions,.foot,.skip-link{display:none}.sec{box-shadow:none;border:1px solid #ccc;break-inside:avoid-page;content-visibility:visible}.hero{color:#000;background:none}}
+</style>
+<style>
+/* ---- Chapter-specific CSS ---- */
+.btn-row{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0}
+.btn.active,.btn.ghost.active{background:var(--explore);border-color:var(--explore);color:#fff}
+.chip{font:inherit;font-size:.82rem;cursor:pointer;border:1px solid var(--border-strong);background:var(--surface);color:var(--ink);border-radius:999px;padding:3px 10px}
+.chip:hover{border-color:var(--explore)}
+.chip.active{background:var(--explore);border-color:var(--explore);color:#fff}
+.digit-row{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:12px 0 8px}
+.dbox{display:inline-flex;flex-direction:column;align-items:center;min-width:2.3em;padding:6px 8px;border-radius:10px;border:2px solid var(--border-strong);background:var(--surface);font-family:"Cambria Math","Segoe UI",monospace;font-size:1.25rem;font-weight:700;line-height:1.1}
+.dbox small{font-size:.65rem;font-weight:600;margin-top:3px;font-family:"Segoe UI",sans-serif;text-transform:uppercase;letter-spacing:.03em}
+.dbox.dot{min-width:1.2em;border-color:transparent;background:transparent;padding:6px 2px}
+.dbox.lead{border-color:var(--border-strong);color:var(--muted);background:var(--surface-2);opacity:.78}
+.dbox.nz{border-color:var(--c1);background:var(--tint);color:var(--brand-ink)}
+.dbox.cap{border-color:var(--c3);background:var(--ok-bg);color:var(--ok)}
+.dbox.trail{border-color:var(--c5);background:var(--explore-bg);color:var(--explore)}
+.dbox.ambig{border-color:var(--c4);background:var(--warn-bg);color:var(--warn);border-style:dashed}
+.legend{display:flex;flex-wrap:wrap;gap:8px 14px;font-size:.82rem;margin:4px 0 10px;color:var(--muted)}
+.leg-dot{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:4px;vertical-align:middle}
+.verdict{border-radius:10px;padding:9px 12px;margin-top:8px;font-size:.92rem;font-weight:600}
+.verdict.ok{background:var(--ok-bg);color:var(--ok);border:1px solid var(--ok)}
+.verdict.bad{background:var(--bad-bg);color:var(--bad);border:1px solid var(--bad)}
+.verdict.warn{background:var(--warn-bg);color:var(--warn);border:1px solid var(--warn)}
+.compare-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin:10px 0}
+.compare-card{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:10px 14px}
+.compare-card h5{margin:0 0 .35em;font-size:.98rem;color:var(--brand-ink)}
+</style>
+</head>
+<body data-chapter="s1-ch08-approximate-values-estimation" style="--ch:#22c55e;--ch2:#15803d">
+<a class="skip-link" href="#main-content">Skip to main content</a>
+
+<header class="top">
+  <div class="wrap top-in">
+    <a href="../../index.html#s1">&larr; S1 Math Hub 總目錄</a>
+    <div class="tools">
+      <span class="prog-pill" id="mx-prog">Quick checks: 0/0</span>
+      <button class="btn ghost sm" type="button" data-fs="-1" title="Smaller text" aria-label="Decrease text size">A&minus;</button>
+      <button class="btn ghost sm" type="button" data-fs="1" title="Larger text (projector)" aria-label="Increase text size">A+</button>
+      <button class="btn ghost sm" type="button" id="mx-theme" title="Switch theme (Auto / Light / Dark)" aria-label="Switch color theme">Theme: Auto</button>
+    </div>
+  </div>
+</header>
+
+<div class="hero">
+  <div class="wrap">
+    <p class="kicker">Secondary 1 &middot; Book 1B &middot; Chapter 8</p>
+    <h1>Approximate Values and Numerical Estimation <span class="zh">近似值與數值估算</span></h1>
+    <p class="lead">Learn when numbers are exact or approximate, master rounding off, rounding up and rounding down to place values, decimal places and significant figures, and apply estimation strategies to everyday HK&#36; and capacity decisions.</p>
+    <div class="objectives">
+      <h3>Learning objectives</h3>
+      <ul>
+        <li>Distinguish between exact values and approximate values, and round numbers by <strong>rounding off</strong>, <strong>rounding up</strong> and <strong>rounding down</strong>.</li>
+        <li>Identify <strong>significant figures</strong> (including leading, captive and trailing zeros) and round numbers to a given number of significant figures.</li>
+        <li>Estimate calculation results using rounding off, rounding up and rounding down, and choose the right strategy for real-life problems.</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<nav class="secnav" aria-label="Chapter sections"><div class="wrap" id="secnav-in"></div></nav>
+
+<main class="wrap" id="main-content" tabindex="-1">
+
+  <!-- ==================== SECTION 8.1 ==================== -->
+  <section class="sec" id="s8-1" data-nav="8.1 Approximate Values">
+    <div class="sec-head"><span class="sec-no">8.1</span><h2>Approximate Values <span class="zh">近似值</span></h2></div>
+    <p class="obj">Objective: Round numbers to a specified place value, decimal place or number of significant figures using rounding off, rounding up and rounding down.</p>
+
+    <!-- ---------- 8.1A ---------- -->
+    <div class="sub" id="s8-1a">
+      <h3><span class="tag">A</span> Rounding: Round Off, Round Up and Round Down</h3>
+
+      <div class="concept">
+        <h4>Exact Values vs Approximate Values</h4>
+        <p>An <strong>exact value</strong> comes from counting or exact definition (e.g. 34 students in a classroom, 60 minutes in 1 hour). An <strong>approximate value</strong> comes from measurement or rounding (e.g. height &approx; 158 cm, Hong Kong population &approx; 7 500 000).</p>
+        <p>We use the symbol <span class="math">&approx;</span> (reads &ldquo;is approximately equal to&rdquo;) when writing rounded values.</p>
+      </div>
+
+      <div class="concept">
+        <h4>Three Rounding Methods (to a target place value or decimal place)</h4>
+        <p>Locate the <strong>target digit</strong> (the required place value or decimal place) and look at the digits to its right:</p>
+        <div class="compare-grid">
+          <div class="compare-card">
+            <h5>1. Round off (四捨五入)</h5>
+            <p>Check the <strong>next digit</strong> to the right:</p>
+            <ul>
+              <li>If it is <strong>0, 1, 2, 3 or 4</strong>, keep the target digit unchanged.</li>
+              <li>If it is <strong>5, 6, 7, 8 or 9</strong>, add 1 to the target digit.</li>
+            </ul>
+            <p>Replace digits after the target place with 0 (before the decimal point) or drop them (after the decimal point).</p>
+          </div>
+          <div class="compare-card">
+            <h5>2. Round up (上捨入)</h5>
+            <p>If there is <strong>any non-zero digit</strong> after the target place, add <strong>1</strong> to the target digit.</p>
+            <p>If all digits after the target place are 0, the number stays unchanged.</p>
+            <p>e.g. <span class="math">4.12 &approx; 4.2</span> (round up to 1 d.p.),<br><span class="math">4.10 = 4.1</span> (already exact).</p>
+          </div>
+          <div class="compare-card">
+            <h5>3. Round down (下捨入)</h5>
+            <p>Keep the target digit unchanged and drop all digits after the decimal point (or replace integer trailing digits with 0).</p>
+            <p>e.g. <span class="math">4.19 &approx; 4.1</span> (round down to 1 d.p.),<br><span class="math">389 &approx; 380</span> (round down to nearest ten).</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="note">
+        <strong>Decimal places (d.p.) vs Whole-number place values:</strong> When rounding <span class="math">4.996</span> off to <strong>2 decimal places</strong>, carrying 1 turns <span class="math">4.99</span> into <span class="math">5.00</span>. You <strong>must keep the trailing zeros</strong> (<span class="math">5.00</span>, not <span class="math">5</span>) to show the accuracy is to 2 d.p.!
+      </div>
+
+      <div class="explore">
+        <h4>Exploration 8.1A &nbsp;Rounding Number Line Lab</h4>
+        <p class="task">Drag the blue point along the number line (or use the slider) and switch the rounding precision. Click <strong>Zoom on active interval</strong> to inspect the half-way point between two neighbouring grid marks.</p>
+        <div class="stage">
+          <svg id="ex81a" viewBox="0 0 600 280" aria-label="Interactive rounding number line"></svg>
+          <div class="side">
+            <div class="controls" id="ex81a-ctl"></div>
+            <div class="readout" id="ex81a-out"></div>
+          </div>
+        </div>
+        <p class="think">Look at the midpoint between two neighbouring ticks. Why do <em>Round Off</em> and <em>Round Up</em> give the same answer on the right half (including the midpoint), while <em>Round Off</em> and <em>Round Down</em> agree on the left half? What happens if the point sits <em>exactly</em> on a tick mark?</p>
+      </div>
+
+      <div class="example">
+        <h4>Worked Example 1 &nbsp;Comparing the three methods</h4>
+        <p>Round <span class="math">482.574</span> using each method to: (a) the nearest ten, &nbsp;(b) the nearest integer, &nbsp;(c) 2 decimal places.</p>
+        <table class="data">
+          <tr><th>Target accuracy</th><th>Round off</th><th>Round up</th><th>Round down</th></tr>
+          <tr><td>(a) Nearest ten</td><td><span class="math">480</span> <span class="lbl-s">(2 &lt; 5)</span></td><td><span class="math">490</span></td><td><span class="math">480</span></td></tr>
+          <tr><td>(b) Nearest integer</td><td><span class="math">483</span> <span class="lbl-s">(5 &ge; 5)</span></td><td><span class="math">483</span></td><td><span class="math">482</span></td></tr>
+          <tr><td>(c) 2 decimal places</td><td><span class="math">482.57</span> <span class="lbl-s">(4 &lt; 5)</span></td><td><span class="math">482.58</span></td><td><span class="math">482.57</span></td></tr>
+        </table>
+      </div>
+
+      <div class="example">
+        <h4>Worked Example 2 &nbsp;Carry-over with trailing zeros</h4>
+        <p>Round <span class="math">39.964</span> off to 1 decimal place.</p>
+        <p><strong>Solution:</strong> The 1st decimal place is <span class="math">9</span>, and the next digit is <span class="math">6 &ge; 5</span>. Adding <span class="math">0.1</span> to <span class="math">39.9</span> gives <span class="math">40.0</span>. We keep the <span class="math">.0</span> to indicate 1 decimal place: <span class="math">39.964 &approx; 40.0</span> (cor. to 1 d.p.).</p>
+      </div>
+
+      <div class="ggb-card" data-ggb="KU3qXEAr" data-title="Rounding Off" data-author="Arthur Lee" data-h="480">
+        <p>Generate numbers and practise rounding off to the requested place value or decimal place on the number line.</p>
+      </div>
+
+      <div class="ggb-card" data-ggb="achKw2SG" data-title="Find the Decimal Numbers on the Number Line" data-author="Lew W. S." data-h="460">
+        <p>Locate decimal numbers between grid intervals on the number line to strengthen your sense of place value before rounding.</p>
+      </div>
+
+      <div class="ggb-card" data-ggb="nBYeDNha" data-title="Rounding Quiz (Decimal Places) 小數位：測驗" data-author="Alex CHIK" data-h="500">
+        <p>Test your speed and accuracy at rounding decimals to 1, 2 or 3 decimal places.</p>
+      </div>
+
+      <div data-quiz="q8-1a"></div>
+    </div>
+
+    <!-- ---------- 8.1B ---------- -->
+    <div class="sub" id="s8-1b">
+      <h3><span class="tag">B</span> Significant Figures <span class="zh">有效數字</span></h3>
+
+      <div class="concept">
+        <h4>Counting Significant Figures (sig. fig.)</h4>
+        <p>To count significant figures, start at the <strong>first non-zero digit</strong> on the left and count to the right:</p>
+        <ul>
+          <li><span class="hl1">All non-zero digits</span> (<span class="math">1</span> to <span class="math">9</span>) are <strong>always significant</strong>.</li>
+          <li><span class="hl3">Captive zeros</span> (zeros between non-zero digits, e.g. <span class="math">2<u>0</u>5</span>, <span class="math">1.<u>00</u>8</span>) are <strong>significant</strong>.</li>
+          <li><span class="muted">Leading zeros</span> (zeros before the first non-zero digit, e.g. <span class="math"><u>0.00</u>45</span>) are <strong>NOT significant</strong> &mdash; they only hold the place value.</li>
+          <li><span class="hl4" style="color:var(--c5)">Trailing zeros after a decimal point</span> (e.g. <span class="math">0.06<u>0</u></span>, <span class="math">3.5<u>0</u></span>) <strong>ARE significant</strong> &mdash; they show measurement precision.</li>
+          <li><span class="hl4">Trailing zeros in a whole number</span> (e.g. <span class="math">45<u>00</u></span>): when obtained by rounding (e.g. <span class="math">4538</span> to 2 sig. fig.), they are placeholder zeros (not significant unless specified).</li>
+        </ul>
+      </div>
+
+      <div class="concept">
+        <h4>Why <span class="math">0.060</span> is NOT the same as <span class="math">0.06</span></h4>
+        <p>Although <span class="math">0.060 = 0.06</span> as exact decimals, as <strong>approximate values</strong> they represent different precisions:</p>
+        <ul>
+          <li><span class="math">0.06</span> (<strong>1 sig. fig.</strong>): exact value <span class="math"><i>x</i></span> satisfies <span class="math">0.055 &le; <i>x</i> &lt; 0.065</span> (interval width <span class="math">0.01</span>).</li>
+          <li><span class="math">0.060</span> (<strong>2 sig. fig.</strong>): exact value <span class="math"><i>x</i></span> satisfies <span class="math">0.0595 &le; <i>x</i> &lt; 0.0605</span> (interval width <span class="math">0.001</span> &mdash; <strong>10 times more precise</strong>!).</li>
+        </ul>
+      </div>
+
+      <div class="concept">
+        <h4>Rounding to <i>n</i> Significant Figures</h4>
+        <p>Find the <strong>1st significant figure</strong> (first non-zero digit), count <i>n</i> digits to locate the <strong><i>n</i>-th significant figure</strong>, then apply Round Off, Round Up or Round Down using the digits to its right:</p>
+        <ul>
+          <li>If the <i>n</i>-th sig. fig. is <strong>before the decimal point</strong>, replace following integer digits with <strong>placeholder zeros</strong> (e.g. <span class="math">38 420 &approx; 38 000</span>, cor. to 2 sig. fig.).</li>
+          <li>If the <i>n</i>-th sig. fig. is <strong>after the decimal point</strong> and becomes <span class="math">0</span> by carrying, <strong>keep that trailing zero</strong> (e.g. <span class="math">0.0498 &approx; 0.050</span>, cor. to 2 sig. fig.).</li>
+        </ul>
+      </div>
+
+      <div class="explore">
+        <h4>Exploration 8.1B &nbsp;Significant Figure Inspector &amp; Precision Interval Lab</h4>
+        <p class="task">Select a preset number or type any positive number below to inspect which digits are significant. Use the SVG number line to compare the exact-value intervals of <code>0.06</code> vs <code>0.060</code> or your rounded value.</p>
+        <div class="controls" id="ex81b-ctl"></div>
+        <div class="digit-row" id="ex81b-boxes" aria-label="Color-coded digits"></div>
+        <div class="legend">
+          <span><span class="leg-dot" style="background:var(--c1)"></span>Non-zero (sig.)</span>
+          <span><span class="leg-dot" style="background:var(--c3)"></span>Captive 0 (sig.)</span>
+          <span><span class="leg-dot" style="background:var(--c5)"></span>Trailing 0 after &lsquo;.&rsquo; (sig.)</span>
+          <span><span class="leg-dot" style="background:#cbd5e1"></span>Leading 0 (not sig.)</span>
+          <span><span class="leg-dot" style="background:var(--c4)"></span>Whole-number trailing 0 (placeholder)</span>
+        </div>
+        <div class="stage">
+          <svg id="ex81b" viewBox="0 0 600 220" aria-label="Exact value intervals comparison"></svg>
+          <div class="side">
+            <div class="readout" id="ex81b-out"></div>
+          </div>
+        </div>
+        <p class="think">Compare <code>0.060</code> and <code>0.06</code>. Why is the zero right after the decimal point in <code>0.060</code> <em>not</em> significant, whereas the zero at the very end <em>is</em> significant? How much narrower is the interval for <code>0.060</code>?</p>
+      </div>
+
+      <div class="example">
+        <h4>Worked Example 3 &nbsp;Counting significant figures</h4>
+        <p>State the number of significant figures in each approximate value:</p>
+        <ul>
+          <li><span class="math">0.007030</span> &rarr; <strong>4 sig. fig.</strong> (the three leading zeros are not significant; <span class="math">7</span>, captive <span class="math">0</span>, <span class="math">3</span>, and trailing <span class="math">0</span> after decimal are all significant).</li>
+          <li><span class="math">5.04</span> &rarr; <strong>3 sig. fig.</strong> (captive <span class="math">0</span> is significant).</li>
+          <li><span class="math">6200</span> (rounded to the nearest hundred) &rarr; <strong>2 sig. fig.</strong> (<span class="math">6</span> and <span class="math">2</span>; the two trailing zeros are placeholders).</li>
+        </ul>
+      </div>
+
+      <div class="example">
+        <h4>Worked Example 4 &nbsp;Rounding to 2 significant figures</h4>
+        <table class="data">
+          <tr><th>Number</th><th>2nd sig. fig.</th><th>Round off (2 s.f.)</th><th>Round up (2 s.f.)</th><th>Round down (2 s.f.)</th></tr>
+          <tr><td><span class="math">0.05972</span></td><td><span class="math">9</span> (thousandths)</td><td><span class="math">0.060</span></td><td><span class="math">0.060</span></td><td><span class="math">0.059</span></td></tr>
+          <tr><td><span class="math">48 630</span></td><td><span class="math">8</span> (thousands)</td><td><span class="math">49 000</span></td><td><span class="math">49 000</span></td><td><span class="math">48 000</span></td></tr>
+        </table>
+      </div>
+
+      <div class="ggb-card" data-ggb="jqmhy3um" data-title="近似值：有效數字" data-author="Anthony OR 柯志明, Alex CHIK" data-h="500">
+        <p>Explore how digits are counted as significant figures and practise rounding numbers to a required number of significant figures.</p>
+      </div>
+
+      <div class="ggb-card" data-ggb="H2RMoWxa" data-title="Rounding Quiz (Significant Figures) 有效數字：測驗" data-author="Alex CHIK" data-h="500">
+        <p>Practise rounding integers and decimals to 1, 2 or 3 significant figures with instant feedback.</p>
+      </div>
+
+      <div data-quiz="q8-1b"></div>
+    </div>
+  </section>
+
+  <!-- ==================== SECTION 8.2 ==================== -->
+  <section class="sec" id="s8-2" data-nav="8.2 Numerical Estimation">
+    <div class="sec-head"><span class="sec-no">8.2</span><h2>Numerical Estimation <span class="zh">數值估算</span></h2></div>
+    <p class="obj">Objective: Estimate numerical expressions using rounding off, rounding up and rounding down, and select the appropriate strategy to solve real-life problems.</p>
+
+    <!-- ---------- 8.2A ---------- -->
+    <div class="sub" id="s8-2a">
+      <h3><span class="tag">A</span> Numerical Estimation Strategies</h3>
+
+      <div class="concept">
+        <h4>Three Numerical Estimation Strategies</h4>
+        <p>Before computing, replace each number with an approximate value to make mental arithmetic easy. Depending on the purpose, choose one of three strategies:</p>
+        <ul>
+          <li><strong>By Rounding Off (四捨五入法估算):</strong> Round each number off to a convenient place value or significant figure. Usually gives an estimate <strong>close to the exact value</strong>.</li>
+          <li><strong>By Rounding Up (上捨入法估算):</strong> Round every positive term/factor <strong>up</strong>. For addition or multiplication, the estimate is guaranteed to be <strong>&ge; the exact value</strong> (an <em>overestimate</em>).</li>
+          <li><strong>By Rounding Down (下捨入法估算):</strong> Round every positive term/factor <strong>down</strong>. For addition or multiplication, the estimate is guaranteed to be <strong>&le; the exact value</strong> (an <em>underestimate</em>).</li>
+        </ul>
+      </div>
+
+      <div class="note">
+        <strong>Watch out for subtraction (<span class="math"><i>a</i> &minus; <i>b</i></span>)!</strong> To get a guaranteed <em>overestimate</em> of <span class="math"><i>a</i> &minus; <i>b</i></span>, make <span class="math"><i>a</i></span> larger (round <span class="math"><i>a</i></span> <strong>up</strong>) and subtract a smaller <span class="math"><i>b</i></span> (round <span class="math"><i>b</i></span> <strong>down</strong>). To get a guaranteed <em>underestimate</em>, round <span class="math"><i>a</i></span> <strong>down</strong> and <span class="math"><i>b</i></span> <strong>up</strong>.
+      </div>
+
+      <div class="explore">
+        <h4>Exploration 8.2A &nbsp;Comparing the Three Estimation Strategies</h4>
+        <p class="task">Select an operation and rounding unit, then adjust the sliders for the numbers. Watch how the <strong>Round-Down</strong>, <strong>Round-Off</strong> and <strong>Round-Up</strong> bars compare with the exact value dashed line.</p>
+        <div class="stage">
+          <svg id="ex82a" viewBox="0 0 600 250" aria-label="Numerical estimation bar comparison"></svg>
+          <div class="side">
+            <div class="controls" id="ex82a-ctl"></div>
+            <div class="readout" id="ex82a-out"></div>
+          </div>
+        </div>
+        <p class="think">For sums and products of positive numbers, why does the Round-Down bar never pass the exact value line, while the Round-Up bar never falls short of it? Which strategy is closest on average, and why can&rsquo;t you rely on Round Off if you need a 100% guarantee?</p>
+      </div>
+
+      <div class="example">
+        <h4>Worked Example 5 &nbsp;Estimating a sum by all three strategies</h4>
+        <p>Estimate <span class="math">48.3 + 21.7 + 34.2 + 16.9</span> by rounding each number to the nearest integer.</p>
+        <ul>
+          <li><strong>By rounding off:</strong> <span class="math">48 + 22 + 34 + 17 = 121</span> <span class="lbl-s">(Exact = 121.1)</span></li>
+          <li><strong>By rounding up:</strong> <span class="math">49 + 22 + 35 + 17 = 123</span> <span class="lbl-s">(&ge; 121.1, overestimate)</span></li>
+          <li><strong>By rounding down:</strong> <span class="math">48 + 21 + 34 + 16 = 119</span> <span class="lbl-s">(&le; 121.1, underestimate)</span></li>
+        </ul>
+      </div>
+
+      <div class="example">
+        <h4>Worked Example 6 &nbsp;Estimating a product using significant figures</h4>
+        <p>Estimate <span class="math">19.8 &times; 4.3</span> by rounding off each number to 1 significant figure.</p>
+        <p class="eq">19.8 &times; 4.3 &approx; 20 &times; 4 = 80</p>
+      </div>
+
+      <div class="ggb-card" data-ggb="wnuwbvev" data-title="S1 CH5 Estimating by Rounding off/up/down" data-author="KK CHU" data-h="500">
+        <p>Practise choosing between rounding off, rounding up and rounding down to estimate sums and products.</p>
+      </div>
+
+      <div class="ggb-card" data-ggb="yzva8nks" data-title="Estimating Decimal Differences" data-author="GeoGebra Content Team" data-h="480">
+        <p>Explore how rounding affects differences between decimals and test your mental estimation skills.</p>
+      </div>
+
+      <div class="ggb-card" data-ggb="kWKwNh5N" data-title="加減併式與估算" data-author="陳嬿羽" data-h="500">
+        <p>Practise estimating combined addition and subtraction expressions step by step.</p>
+      </div>
+
+      <div data-quiz="q8-2a"></div>
+    </div>
+
+    <!-- ---------- 8.2B ---------- -->
+    <div class="sub" id="s8-2b">
+      <h3><span class="tag">B</span> Real-Life Problems related to Numerical Estimation</h3>
+
+      <div class="concept">
+        <h4>Choosing the Right Strategy to Guarantee a Decision</h4>
+        <p>In real life, we often want a <strong>100% certain conclusion</strong> without doing exact arithmetic:</p>
+        <ul>
+          <li><strong>Checking if money (<span class="math">HK&#36;</span>) is enough:</strong> Round prices <strong>UP</strong>.
+            <br>If <span class="math">Round-Up Total &le; Budget</span>, then <span class="math">Exact Total &le; Round-Up Total &le; Budget</span> &rarr; <strong>Definitely enough!</strong></li>
+          <li><strong>Checking if money (<span class="math">HK&#36;</span>) is NOT enough:</strong> Round prices <strong>DOWN</strong>.
+            <br>If <span class="math">Round-Down Total &gt; Budget</span>, then <span class="math">Exact Total &ge; Round-Down Total &gt; Budget</span> &rarr; <strong>Definitely NOT enough!</strong></li>
+          <li><strong>Checking if containers/bottles hold at least a required capacity (or reaching a minimum spending threshold):</strong> Round capacities/prices <strong>DOWN</strong>.
+            <br>If <span class="math">Round-Down Total &ge; Target</span>, then <span class="math">Exact Total &ge; Round-Down Total &ge; Target</span> &rarr; <strong>Definitely meets the requirement!</strong></li>
+        </ul>
+      </div>
+
+      <div class="note">
+        <strong>What if the test is inconclusive?</strong> For example, if your budget is <span class="math">HK&#36;150</span> and rounding up to the nearest <span class="math">HK&#36;10</span> gives <span class="math">HK&#36;170 &gt; HK&#36;150</span>, that does <em>not</em> prove you lack money! Try a <strong>finer rounding unit</strong> (e.g. nearest <span class="math">HK&#36;1</span>) or check the Round-Down bound.
+      </div>
+
+      <div class="explore">
+        <h4>Exploration 8.2B &nbsp;Real-Life Decision Lab: Shopping &amp; Capacity</h4>
+        <p class="task">Switch between a <strong>Supermarket Budget Check (HK&#36;)</strong> and a <strong>Bottle Capacity Check (L)</strong>. Adjust the quantities/values and rounding unit to see when an estimate gives a <strong>guaranteed</strong> conclusion.</p>
+        <div class="stage">
+          <svg id="ex82b" viewBox="0 0 600 250" aria-label="Real-life estimation decision chart"></svg>
+          <div class="side">
+            <div class="controls" id="ex82b-ctl"></div>
+            <div class="readout" id="ex82b-out"></div>
+          </div>
+        </div>
+        <p class="think">In the Supermarket scenario, why can a <em>Round-Up</em> total below your HK&#36; budget guarantee you can pay, while a <em>Round-Up</em> total above your budget leaves you unsure? How does that flip in the Bottle Capacity scenario?</p>
+      </div>
+
+      <div class="example">
+        <h4>Worked Example 7 &nbsp;Is the money enough?</h4>
+        <p>Ada has <span class="math">HK&#36;200</span>. She wants to buy 3 notebooks at <span class="math">HK&#36;18.40</span> each, 2 pens at <span class="math">HK&#36;12.80</span> each, and 1 calculator at <span class="math">HK&#36;108.50</span>. Does she have enough money? Explain without finding the exact total.</p>
+        <p><strong>Solution:</strong> Round each price <strong>up</strong> to the nearest <span class="math">HK&#36;1</span>:</p>
+        <p class="eq">Estimated total &le; 3 &times; 19 + 2 &times; 13 + 109 = 57 + 26 + 109 = HK&#36;192</p>
+        <p>Since <span class="math">HK&#36;192 &le; HK&#36;200</span>, Ada <strong>definitely has enough money</strong>.</p>
+      </div>
+
+      <div class="example">
+        <h4>Worked Example 8 &nbsp;Reaching a minimum requirement</h4>
+        <p>A hiker needs at least <span class="math">10 L</span> of water for a camp. She fills 6 identical containers, each holding <span class="math">1.84 L</span>. Does she have enough water?</p>
+        <p><strong>Solution:</strong> Round <span class="math">1.84 L</span> <strong>down</strong> to 1 decimal place (<span class="math">1.8 L</span>):</p>
+        <p class="eq">Estimated water &ge; 6 &times; 1.8 = 10.8 L</p>
+        <p>Since even the underestimate <span class="math">10.8 L &ge; 10 L</span>, she <strong>definitely has enough water</strong>.</p>
+      </div>
+
+      <div data-quiz="q8-2b"></div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <span>&larr; <a href="../s1-ch07-percentages-1/index.html">Chapter 7: Percentages (I)</a></span>
+    <span><a href="../s1-ch09-areas-volumes-1/index.html">Chapter 9: Areas and Volumes (I)</a> &rarr;</span>
+  </div>
+</footer>
+<div id="mx-errors" role="alert" hidden></div>
+
+<script>
+/* =====================================================================
+   F2 MATH INTERACTIVE — SHARED TOOLKIT "MX" v1
+   Keep this <script> block IDENTICAL in every chapter (copy verbatim).
+   RULES: no template literals, no literal dollar sign anywhere.
+   ===================================================================== */
+(function(){
+'use strict';
+var MX = window.MX = {};
+MX.errors = [];
+function showErr(msg){
+  MX.errors.push(msg);
+  var b = document.getElementById('mx-errors');
+  if (b){ b.hidden = false; b.textContent = 'Script error: ' + MX.errors.join(' | '); }
+}
+MX.reportError = showErr;
+window.addEventListener('error', function(e){ showErr(String(e.message || e)); });
+
+/* ---- DOM helpers ---- */
+MX.q = function(s, r){ return (r || document).querySelector(s); };
+MX.qa = function(s, r){ return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
+MX.el = function(tag, attrs, html){
+  var e = document.createElement(tag);
+  if (attrs){ for (var k in attrs){ if (k === 'class') e.className = attrs[k]; else e.setAttribute(k, attrs[k]); } }
+  if (html != null) e.innerHTML = html;
+  return e;
+};
+MX.NS = 'http://www.w3.org/2000/svg';
+MX.svg = function(tag, attrs, parent){
+  var e = document.createElementNS(MX.NS, tag);
+  if (attrs){ for (var k in attrs) e.setAttribute(k, attrs[k]); }
+  if (parent) parent.appendChild(e);
+  return e;
+};
+MX.attr = function(e, attrs){ for (var k in attrs) e.setAttribute(k, attrs[k]); return e; };
+MX.clear = function(e){ while (e.firstChild) e.removeChild(e.firstChild); return e; };
+
+/* ---- number helpers (output HTML strings) ---- */
+MX.clamp = function(x, a, b){ return Math.max(a, Math.min(b, x)); };
+MX.round = function(x, dp){ var p = Math.pow(10, dp || 0); return Math.round(x * p) / p; };
+MX.gcd = function(a, b){ a = Math.abs(a); b = Math.abs(b); while (b){ var t = b; b = a % b; a = t; } return a; };
+MX.lcm = function(a, b){ return Math.abs(a * b) / MX.gcd(a, b); };
+/* MX.num(x, dp): rounds to dp (default 2), drops trailing zeros, uses &minus; */
+MX.num = function(x, dp){
+  if (dp == null) dp = 2;
+  var r = MX.round(x, dp);
+  if (r === 0) return '0';
+  var s = String(Math.abs(r));
+  return (r < 0 ? '&minus;' : '') + s;
+};
+/* MX.fixed(x, dp): fixed decimals, uses &minus; */
+MX.fixed = function(x, dp){
+  var s = Math.abs(x).toFixed(dp);
+  return (x < 0 && Number(s) !== 0 ? '&minus;' : '') + s;
+};
+MX.frac = function(n, d){ return '<span class="frac"><span>' + n + '</span><span>' + d + '</span></span>'; };
+MX.sqrt = function(x){ return '<span class="sqrt">&radic;<span>' + x + '</span></span>'; };
+MX.v = function(name){ return '<i>' + name + '</i>'; };
+/* signed term for building expressions: MX.signed(-3) -> " &minus; 3", MX.signed(3) -> " + 3" */
+MX.signed = function(x, dp){ return (x < 0 ? ' &minus; ' : ' + ') + MX.num(Math.abs(x), dp); };
+
+/* ---- geometry helpers ---- */
+MX.rad = function(d){ return d * Math.PI / 180; };
+MX.deg = function(r){ return r * 180 / Math.PI; };
+MX.dist = function(a, b){ return Math.hypot(a.x - b.x, a.y - b.y); };
+MX.mid = function(a, b){ return { x: (a.x + b.x) / 2, y: (a.y + b.y) / 2 }; };
+/* angle ABC (at vertex B) in degrees, 0..180 */
+MX.angle = function(A, B, C){
+  var v1x = A.x - B.x, v1y = A.y - B.y, v2x = C.x - B.x, v2y = C.y - B.y;
+  var c = (v1x * v2x + v1y * v2y) / (Math.hypot(v1x, v1y) * Math.hypot(v2x, v2y) || 1);
+  return MX.deg(Math.acos(MX.clamp(c, -1, 1)));
+};
+/* SVG path for an angle arc at B between rays BA and BC, radius r */
+MX.arcPath = function(A, B, C, r){
+  var a1 = Math.atan2(A.y - B.y, A.x - B.x), a2 = Math.atan2(C.y - B.y, C.x - B.x);
+  var d = a2 - a1; while (d <= -Math.PI) d += 2 * Math.PI; while (d > Math.PI) d -= 2 * Math.PI;
+  var p1 = { x: B.x + r * Math.cos(a1), y: B.y + r * Math.sin(a1) };
+  var p2 = { x: B.x + r * Math.cos(a1 + d), y: B.y + r * Math.sin(a1 + d) };
+  return 'M' + B.x + ' ' + B.y + ' L' + p1.x + ' ' + p1.y + ' A' + r + ' ' + r + ' 0 0 ' + (d > 0 ? 1 : 0) + ' ' + p2.x + ' ' + p2.y + ' Z';
+};
+/* point on the angle bisector at B, distance r (for placing angle labels) */
+MX.bisectorPoint = function(A, B, C, r){
+  var a1 = Math.atan2(A.y - B.y, A.x - B.x), a2 = Math.atan2(C.y - B.y, C.x - B.x);
+  var d = a2 - a1; while (d <= -Math.PI) d += 2 * Math.PI; while (d > Math.PI) d -= 2 * Math.PI;
+  var m = a1 + d / 2;
+  return { x: B.x + r * Math.cos(m), y: B.y + r * Math.sin(m) };
+};
+
+/* ---- pointer / dragging ---- */
+MX.pointer = function(svg, evt){
+  var pt = svg.createSVGPoint(); pt.x = evt.clientX; pt.y = evt.clientY;
+  var m = svg.getScreenCTM(); if (!m) return { x: 0, y: 0 };
+  var p = pt.matrixTransform(m.inverse());
+  return { x: p.x, y: p.y };
+};
+/* MX.draggable(svg, element, { onMove: function(x,y){}, constrain: function(x,y){ return {x:..,y:..}; }, onEnd: fn }) */
+MX.draggable = function(svg, el, opts){
+  var active = false;
+  el.classList.add('drag'); el.style.touchAction = 'none';
+  el.addEventListener('pointerdown', function(e){ active = true; el.classList.add('dragging'); try { el.setPointerCapture(e.pointerId); } catch (err) {} e.preventDefault(); });
+  el.addEventListener('pointermove', function(e){
+    if (!active) return;
+    var p = MX.pointer(svg, e);
+    if (opts.constrain){ var c = opts.constrain(p.x, p.y); if (c) p = c; }
+    opts.onMove(p.x, p.y);
+  });
+  function end(){ if (active){ active = false; el.classList.remove('dragging'); if (opts.onEnd) opts.onEnd(); } }
+  el.addEventListener('pointerup', end); el.addEventListener('pointercancel', end);
+};
+
+/* ---- sliders ----
+   MX.slider(parentOrSelector, {label, min, max, step, value, format: fn(v)->html, onInput: fn(v)})
+   Calls onInput once immediately (unless silent:true). Returns the <input>. */
+MX.slider = function(parent, o){
+  var p = typeof parent === 'string' ? MX.q(parent) : parent;
+  var wrap = MX.el('label', { 'class': 'slider' });
+  wrap.appendChild(MX.el('span', { 'class': 'sl-lab' }, o.label || ''));
+  var inp = MX.el('input', { type: 'range', min: o.min, max: o.max, step: o.step || 1, value: o.value });
+  var out = MX.el('output', { 'class': 'sl-val' });
+  wrap.appendChild(inp); wrap.appendChild(out); p.appendChild(wrap);
+  function showVal(){ var v = parseFloat(inp.value); out.innerHTML = o.format ? o.format(v) : String(v); }
+  function upd(){ showVal(); if (o.onInput) o.onInput(parseFloat(inp.value)); }
+  inp.addEventListener('input', upd);
+  inp.refresh = upd;
+  showVal();
+  if (!o.silent && o.onInput) o.onInput(parseFloat(inp.value));
+  return inp;
+};
+
+/* ---- storage & progress ---- */
+var store = (function(){ try { var k = '__mx'; localStorage.setItem(k, k); localStorage.removeItem(k); return localStorage; } catch (e) { return null; } })();
+MX.store = store;
+MX.chapter = document.body.getAttribute('data-chapter') || 'unknown';
+var KEY = 'f2math:' + MX.chapter;
+var prog = { done: {} };
+try { if (store){ var saved = JSON.parse(store.getItem(KEY) || 'null'); if (saved && saved.done) prog.done = saved.done; } } catch (e) {}
+function updateProgress(){
+  var items = MX.qa('.q-item');
+  var n = 0;
+  items.forEach(function(it){ if (prog.done[it.getAttribute('data-qid')]){ n++; it.classList.add('done'); } });
+  var pill = document.getElementById('mx-prog');
+  if (pill) pill.textContent = 'Quick checks: ' + n + '/' + items.length;
+  if (store){ try { store.setItem(KEY, JSON.stringify({ done: prog.done, count: n, total: items.length, updated: Date.now() })); } catch (e) {} }
+}
+MX.markDone = function(qid){ prog.done[qid] = 1; updateProgress(); };
+
+/* ---- quick-check quiz ----
+   MX.quiz('q1-2a', [ item, ... ])  renders into <div data-quiz="q1-2a"></div>
+   item (multiple choice): { level:1|2, question_html, options:[html,...], answer: index, solution_html }
+   item (numeric):         { level, question_html, answer: number | [numbers], tol: 0.01, unit_html, solution_html }
+   item (short text):      { level, question_html, accept: ['3:4', ...], solution_html }   (compared ignoring spaces/case)
+   Numeric answers accept decimals, negatives and fractions such as 3/4 or -5/2. */
+function parseNum(s){
+  s = String(s).replace(/\s+/g, '').replace(/\u2212/g, '-');
+  if (s === '') return NaN;
+  if (s.indexOf('/') > 0){ var p = s.split('/'); if (p.length === 2) return parseFloat(p[0]) / parseFloat(p[1]); return NaN; }
+  return Number(s);
+}
+MX.parseNum = parseNum;
+function norm(s){ return String(s).toLowerCase().replace(/\s+/g, '').replace(/\u2212/g, '-'); }
+MX.quiz = function(id, items){
+  var box = MX.q('[data-quiz="' + id + '"]');
+  if (!box){ showErr('Quiz container missing: ' + id); return; }
+  box.classList.add('quiz');
+  box.appendChild(MX.el('div', { 'class': 'quiz-head' }, '&#10003; Quick Check'));
+  items.forEach(function(it, i){
+    var qid = id + '-' + (i + 1);
+    var card = MX.el('div', { 'class': 'q-item', 'data-qid': qid });
+    var lv = it.level ? '<span class="lv lv' + it.level + '">Level ' + it.level + '</span>' : '';
+    card.innerHTML = '<div class="q-top"><span class="q-no">Q' + (i + 1) + '</span>' + lv + '</div><div class="q-text">' + it.question_html + '</div>';
+    var fb = MX.el('div', { 'class': 'q-fb', 'aria-live': 'polite' }); fb.hidden = true;
+    var sol = MX.el('div', { 'class': 'q-sol' }, '<b>Solution</b><div>' + (it.solution_html || '') + '</div>'); sol.hidden = true;
+    var showBtn = MX.el('button', { 'class': 'btn ghost sm q-show', type: 'button' }, 'Show solution'); showBtn.hidden = true;
+    showBtn.addEventListener('click', function(){ sol.hidden = false; showBtn.hidden = true; });
+    function win(){ card.classList.add('answered'); fb.hidden = false; fb.className = 'q-fb ok'; fb.innerHTML = '&#10004; Correct!'; sol.hidden = false; showBtn.hidden = true; MX.markDone(qid); }
+    function lose(msg){ fb.hidden = false; fb.className = 'q-fb bad'; fb.innerHTML = msg || '&#10008; Not quite &mdash; try again.'; if (sol.hidden) showBtn.hidden = false; }
+    if (it.options){
+      var opts = MX.el('div', { 'class': 'q-opts' });
+      it.options.forEach(function(o, j){
+        var b = MX.el('button', { 'class': 'q-opt', type: 'button' }, '<span class="q-letter">' + String.fromCharCode(65 + j) + '</span><span>' + o + '</span>');
+        b.addEventListener('click', function(){
+          if (card.classList.contains('answered')) return;
+          if (j === it.answer){ b.classList.add('right'); MX.qa('.q-opt', opts).forEach(function(x){ x.disabled = true; }); win(); }
+          else { b.classList.add('wrong'); b.disabled = true; lose(); }
+        });
+        opts.appendChild(b);
+      });
+      card.appendChild(opts);
+    } else {
+      var row = MX.el('div', { 'class': 'q-input' });
+      var inp = MX.el('input', { type: 'text', inputmode: it.accept ? 'text' : 'decimal', placeholder: 'Your answer', 'aria-label': 'Answer' });
+      var chk = MX.el('button', { 'class': 'btn sm', type: 'button' }, 'Check');
+      row.appendChild(inp);
+      if (it.unit_html) row.appendChild(MX.el('span', null, it.unit_html));
+      row.appendChild(chk);
+      card.appendChild(row);
+      var check = function(){
+        if (card.classList.contains('answered')) return;
+        var ok = false;
+        if (it.accept){ var u = norm(inp.value); ok = it.accept.some(function(a){ return norm(a) === u; }); }
+        else {
+          var v = parseNum(inp.value);
+          if (isNaN(v)){ lose('Please enter a number (decimals or fractions like 3/4).'); return; }
+          var tol = it.tol != null ? it.tol : 1e-6;
+          var ans = [].concat(it.answer);
+          ok = ans.some(function(a){ return Math.abs(v - a) <= tol; });
+        }
+        if (ok){ inp.disabled = true; chk.disabled = true; win(); } else lose();
+      };
+      chk.addEventListener('click', check);
+      inp.addEventListener('keydown', function(e){ if (e.key === 'Enter' && !e.isComposing && e.keyCode !== 229){ e.preventDefault(); check(); } });
+    }
+    card.appendChild(fb); card.appendChild(showBtn); card.appendChild(sol);
+    box.appendChild(card);
+  });
+};
+
+/* ---- GeoGebra sample cards (lazy-loaded; page works fully offline without them) ----
+   <div class="ggb-card" data-ggb="MATERIAL_ID" data-w="1000" data-h="690" data-title="..." data-author="..."><p>Task...</p></div> */
+MX.ggbInit = function(){
+  MX.qa('.ggb-card[data-ggb]').forEach(function(c){
+    if (c.getAttribute('data-ready')) return;
+    c.setAttribute('data-ready', '1');
+    var id = c.getAttribute('data-ggb');
+    var title = c.getAttribute('data-title') || 'GeoGebra applet';
+    var author = c.getAttribute('data-author');
+    var rawW = parseInt(c.getAttribute('data-w') || '0', 10);
+    var nh = parseInt(c.getAttribute('data-h') || '520', 10);
+    var stb = c.getAttribute('data-stb') === '1';
+    var ai = c.getAttribute('data-ai') === '1';
+    var mb = c.getAttribute('data-mb') === '1';
+    var sri = c.getAttribute('data-sri') !== '0';
+    var sdz = c.getAttribute('data-sdz') !== '0';
+    var url = 'https://www.geogebra.org/m/' + id;
+    var task = c.innerHTML;
+    c.innerHTML = '<div class="ggb-head"><span class="ggb-badge">GeoGebra</span><b></b>' + (author ? '<span class="ggb-by"></span>' : '') + '</div>' +
+      '<div class="ggb-task">' + task + '</div>' +
+      '<div class="ggb-actions"><button class="btn ggb-load" type="button">&#9654; Load applet here</button>' +
+      '<a class="btn ghost" target="_blank" rel="noopener">Open on geogebra.org &#8599;</a><span class="ggb-note">Requires internet</span></div>' +
+      '<div class="ggb-frame" hidden></div><div class="ggb-scale-note" hidden></div>';
+    c.querySelector('.ggb-head b').textContent = title;
+    if (author) c.querySelector('.ggb-by').textContent = 'by ' + author;
+    c.querySelector('a.btn').setAttribute('href', url);
+    c.querySelector('.ggb-load').addEventListener('click', function(){
+      var f = c.querySelector('.ggb-frame');
+      var note = c.querySelector('.ggb-scale-note');
+      f.hidden = false;
+      var availW = Math.max(260, Math.floor((c.clientWidth || 720) - 34));
+      var nw = rawW > 0 ? rawW : Math.max(850, Math.min(1000, availW));
+      var extraH = (stb ? 54 : 0) + (ai ? 46 : 0) + (mb ? 40 : 0);
+      var totalH = nh + extraH;
+      var src = 'https://www.geogebra.org/material/iframe/id/' + id + '/width/' + nw + '/height/' + totalH +
+        '/border/888888/sfsb/true/smb/' + (mb ? 'true' : 'false') +
+        '/stb/' + (stb ? 'true' : 'false') + '/stbh/false' +
+        '/ai/' + (ai ? 'true' : 'false') + '/asb/false' +
+        '/sri/' + (sri ? 'true' : 'false') + '/rc/false/ld/false' +
+        '/sdz/' + (sdz ? 'true' : 'false') + '/ctl/false';
+      MX.clear(f);
+      var fr = MX.el('iframe', { src: src, width: nw, height: totalH, allowfullscreen: '', title: title, loading: 'lazy' });
+      fr.style.width = nw + 'px';
+      fr.style.height = totalH + 'px';
+      f.appendChild(fr);
+      function fit(){
+        if (f.hidden || !fr.parentNode) return;
+        var cur = Math.max(260, Math.floor((c.clientWidth || nw) - 34));
+        var sc = Math.min(1, cur / nw);
+        f.style.width = Math.round(nw * sc) + 'px';
+        f.style.height = Math.round(totalH * sc) + 'px';
+        fr.style.transform = sc < 0.999 ? 'scale(' + sc.toFixed(4) + ')' : 'none';
+        if (note){
+          if (sc < 0.65){
+            note.hidden = false;
+            note.textContent = 'Scaled to ' + Math.round(sc * 100) + '% to show full figure \u2014 use Fullscreen or Open on geogebra.org for larger controls.';
+          } else {
+            note.hidden = true;
+          }
+        }
+      }
+      c._mxFit = fit;
+      fit();
+      if (!c._mxFitWired){
+        c._mxFitWired = true;
+        if (window.ResizeObserver){
+          var ro = new ResizeObserver(function(){ if (c._mxFit) c._mxFit(); });
+          ro.observe(c);
+        } else {
+          var rt = null;
+          window.addEventListener('resize', function(){ clearTimeout(rt); rt = setTimeout(function(){ if (c._mxFit) c._mxFit(); }, 120); });
+        }
+      }
+      this.innerHTML = '&#8635; Reload applet';
+    });
+  });
+};
+
+/* ---- section nav with scroll-spy (native CSS scroll-target-group + IO fallback) ---- */
+MX.navInit = function(){
+  var nav = document.getElementById('secnav-in'); if (!nav) return;
+  var secs = MX.qa('main section.sec[id]');
+  var links = {};
+  secs.forEach(function(s){ var a = MX.el('a', { href: '#' + s.id }); a.textContent = s.getAttribute('data-nav') || s.id; nav.appendChild(a); links[s.id] = a; });
+  if (window.CSS && CSS.supports && CSS.supports('scroll-target-group: auto')) return;
+  if (!('IntersectionObserver' in window)) return;
+  var io = new IntersectionObserver(function(ents){
+    ents.forEach(function(en){
+      if (en.isIntersecting){
+        MX.qa('a', nav).forEach(function(a){ a.classList.remove('on'); });
+        var a = links[en.target.id]; if (a){ a.classList.add('on'); if (a.scrollIntoView && nav.scrollWidth > nav.clientWidth) nav.scrollLeft = a.offsetLeft - 40; }
+      }
+    });
+  }, { rootMargin: '-30% 0px -60% 0px' });
+  secs.forEach(function(s){ io.observe(s); });
+};
+
+/* ---- font size (projector mode, respects OS root font scale via %) ---- */
+function fontInit(){
+  var pct = 100;
+  try { if (store && store.getItem('f2math:fsPct')) pct = parseFloat(store.getItem('f2math:fsPct')) || 100; } catch (e) {}
+  function apply(){ document.documentElement.style.fontSize = pct + '%'; }
+  apply();
+  MX.qa('[data-fs]').forEach(function(b){
+    b.addEventListener('click', function(){
+      pct = MX.clamp(pct + 12.5 * parseInt(b.getAttribute('data-fs'), 10), 75, 175); apply();
+      try { if (store) store.setItem('f2math:fsPct', String(pct)); } catch (e) {}
+    });
+  });
+}
+
+/* ---- theme toggle (syncs meta[name="color-scheme"] and localStorage) ---- */
+function themeInit(){
+  var btn = document.getElementById('mx-theme');
+  var meta = MX.q('meta[name="color-scheme"]');
+  if (!btn || !meta) return;
+  var modes = ['light dark', 'light', 'dark'];
+  var labels = { 'light dark': 'Theme: Auto', 'light': 'Theme: Light', 'dark': 'Theme: Dark' };
+  var cur = meta.getAttribute('content') || 'light dark';
+  if (modes.indexOf(cur) < 0) cur = 'light dark';
+  function apply(){
+    meta.setAttribute('content', cur);
+    btn.textContent = labels[cur];
+  }
+  apply();
+  btn.addEventListener('click', function(){
+    cur = modes[(modes.indexOf(cur) + 1) % modes.length];
+    apply();
+    try { if (store){ if (cur === 'light dark') store.removeItem('f2math:theme'); else store.setItem('f2math:theme', cur); } } catch (e) {}
+  });
+}
+
+MX.navInit();
+fontInit();
+themeInit();
+document.addEventListener('DOMContentLoaded', function(){
+  MX.ggbInit();
+  updateProgress();
+  document.body.setAttribute('data-mx-ready', '1');
+});
+})();
+</script>
+
+<script>
+/* =====================================================================
+   CHAPTER SCRIPT — activities and quizzes for Chapter 8.
+   ES5 only, zero literal dollar signs, zero template literals.
+   ===================================================================== */
+(function(){
+'use strict';
+
+/* ---------- Exploration 8.1A: Zoomable Number Line Lab ---------- */
+function ex81a(){
+  var svg = document.getElementById('ex81a');
+  var ctl = document.getElementById('ex81a-ctl');
+  var out = document.getElementById('ex81a-out');
+  if (!svg || !ctl || !out) return;
+
+  var MODES = {
+    ten: { label: 'Nearest 10', step: 10, subScale: 1, dp: 0, minK: 20, maxK: 70, initK: 43 },
+    int: { label: 'Nearest 1', step: 1, subScale: 10, dp: 1, minK: 20, maxK: 70, initK: 45 },
+    dp1: { label: '1 d.p.', step: 0.1, subScale: 100, dp: 2, minK: 320, maxK: 370, initK: 346 },
+    dp2: { label: '2 d.p.', step: 0.01, subScale: 1000, dp: 3, minK: 340, maxK: 345, initK: 3427 }
+  };
+  /* Fix dp2 minK/maxK so initK sits inside 3.400 .. 3.450 */
+  MODES.dp2.minK = 3400; MODES.dp2.maxK = 3450; MODES.dp2.initK = 3427;
+
+  var modeKey = 'dp1';
+  var k = MODES[modeKey].initK;
+  var zoomed = false;
+
+  /* Build SVG layers BEFORE sliders/controls */
+  var bgLeft = MX.svg('rect', { x: 0, y: 120, width: 0, height: 50, fill: '#fef3c7', opacity: 0.55 }, svg);
+  var bgRight = MX.svg('rect', { x: 0, y: 120, width: 0, height: 50, fill: '#dcfce7', opacity: 0.65 }, svg);
+  var tickLayer = MX.svg('g', {}, svg);
+  var axisLine = MX.svg('line', { x1: 42, y1: 145, x2: 558, y2: 145, stroke: '#334155', 'stroke-width': 2.5 }, svg);
+  var arcLayer = MX.svg('g', {}, svg);
+  var markerGroup = MX.svg('g', {}, svg);
+  var valLine = MX.svg('line', { x1: 300, y1: 100, x2: 300, y2: 185, stroke: '#2563eb', 'stroke-width': 1.5, 'stroke-dasharray': '4,3' }, markerGroup);
+  var valBadge = MX.svg('rect', { x: 256, y: 68, width: 88, height: 26, rx: 6, fill: '#2563eb' }, markerGroup);
+  var valText = MX.svg('text', { x: 300, y: 86, 'text-anchor': 'middle', fill: '#ffffff', 'font-size': '13', 'font-weight': '700', 'font-family': 'Segoe UI, sans-serif' }, markerGroup);
+  var handle = MX.svg('circle', { cx: 300, cy: 145, r: 10, 'class': 'handle' }, markerGroup);
+
+  function fmtVal(n, dp){
+    return dp > 0 ? n.toFixed(dp) : String(Math.round(n));
+  }
+
+  function getBounds(){
+    var m = MODES[modeKey];
+    var lowTickK = Math.floor(k / 10) * 10;
+    if (k === m.maxK) lowTickK = m.maxK - 10;
+    var highTickK = lowTickK + 10;
+    if (!zoomed) return { viewMinK: m.minK, viewMaxK: m.maxK, lowK: lowTickK, highK: highTickK };
+    return { viewMinK: lowTickK - 1, viewMaxK: highTickK + 1, lowK: lowTickK, highK: highTickK };
+  }
+
+  function kToX(kv, b){
+    return 46 + (kv - b.viewMinK) / (b.viewMaxK - b.viewMinK) * 508;
+  }
+
+  function xToK(px, b){
+    var frac = MX.clamp((px - 46) / 508, 0, 1);
+    var kv = Math.round(b.viewMinK + frac * (b.viewMaxK - b.viewMinK));
+    var m = MODES[modeKey];
+    return MX.clamp(kv, m.minK, m.maxK);
+  }
+
+  function drawArcArrow(x1, x2, yArc, color, label, above){
+    var g = MX.svg('g', {}, arcLayer);
+    var mx = (x1 + x2) / 2;
+    var ctrlY = above ? yArc : yArc;
+    if (Math.abs(x2 - x1) < 3){
+      MX.svg('circle', { cx: x2, cy: 145, r: 5, fill: color }, g);
+    } else {
+      var d = 'M' + x1 + ' 145 Q' + mx + ' ' + ctrlY + ' ' + x2 + ' 145';
+      MX.svg('path', { d: d, fill: 'none', stroke: color, 'stroke-width': 2.2 }, g);
+      var dir = x2 > x1 ? -1 : 1;
+      MX.svg('polygon', { points: x2 + ',145 ' + (x2 + dir * 7) + ',' + (145 + (above ? -5 : 5)) + ' ' + (x2 + dir * 2) + ',145', fill: color }, g);
+    }
+    var ly = above ? (yArc + 12) : (yArc - 4);
+    var lx = Math.abs(x2 - x1) < 3 ? x2 : (x1 + x2) / 2;
+    lx = MX.clamp(lx, 70, 530);
+    var t = MX.svg('text', { x: lx, y: ly, 'text-anchor': 'middle', fill: color, 'font-size': '12', 'font-weight': '700', 'font-family': 'Segoe UI, sans-serif' }, g);
+    t.textContent = label;
+  }
+
+  function draw(){
+    var m = MODES[modeKey];
+    var b = getBounds();
+    MX.clear(tickLayer);
+    MX.clear(arcLayer);
+
+    var lx = kToX(b.lowK, b);
+    var mx = kToX(b.lowK + 5, b);
+    var rx = kToX(b.highK, b);
+    MX.attr(bgLeft, { x: lx, width: Math.max(0, mx - lx) });
+    MX.attr(bgRight, { x: mx, width: Math.max(0, rx - mx) });
+
+    /* Ticks */
+    for (var kv = b.viewMinK; kv <= b.viewMaxK; kv++){
+      var tx = kToX(kv, b);
+      var isMajor = (kv % 10 === 0);
+      var isMid = (kv % 10 === 5);
+      var h = isMajor ? 14 : (isMid ? 10 : 5);
+      MX.svg('line', {
+        x1: tx, y1: 145 - h, x2: tx, y2: 145 + h,
+        stroke: isMajor ? '#0f172a' : (isMid ? '#7c3aed' : '#94a3b8'),
+        'stroke-width': isMajor ? 2 : (isMid ? 1.5 : 1)
+      }, tickLayer);
+      if (isMajor){
+        var lb = MX.svg('text', { x: tx, y: 176, 'text-anchor': 'middle', fill: '#1e293b', 'font-size': '13', 'font-weight': '700', 'font-family': 'Segoe UI, sans-serif' }, tickLayer);
+        lb.textContent = fmtVal(kv / m.subScale, Math.max(0, m.dp - 1));
+      } else if (zoomed && isMid){
+        var mlb = MX.svg('text', { x: tx, y: 172, 'text-anchor': 'middle', fill: '#7c3aed', 'font-size': '11', 'font-weight': '600', 'font-family': 'Segoe UI, sans-serif' }, tickLayer);
+        mlb.textContent = fmtVal(kv / m.subScale, m.dp);
+      }
+    }
+
+    var exactVal = k / m.subScale;
+    var rem = ((k % 10) + 10) % 10;
+    var lowNum = Math.floor(k / 10) * 10;
+    var highNum = lowNum + 10;
+    var rDownK = lowNum;
+    var rUpK = (rem === 0) ? lowNum : highNum;
+    var rOffK = (rem >= 5) ? highNum : lowNum;
+
+    var outDp = Math.max(0, m.dp - 1);
+    var sExact = fmtVal(exactVal, m.dp);
+    var sOff = fmtVal(rOffK / m.subScale, outDp);
+    var sUp = fmtVal(rUpK / m.subScale, outDp);
+    var sDown = fmtVal(rDownK / m.subScale, outDp);
+
+    var px = kToX(k, b);
+    MX.attr(handle, { cx: px, cy: 145 });
+    MX.attr(valLine, { x1: px, x2: px });
+    var bx = MX.clamp(px - 44, 12, 500);
+    MX.attr(valBadge, { x: bx });
+    MX.attr(valText, { x: bx + 44 });
+    valText.textContent = sExact;
+
+    /* Draw three strategy arrows cleanly separated vertically */
+    drawArcArrow(px, kToX(rOffK, b), 28, '#2563eb', 'Round off: ' + sOff, true);
+    drawArcArrow(px, kToX(rUpK, b), 220, '#7c3aed', 'Round up: ' + sUp, false);
+    drawArcArrow(px, kToX(rDownK, b), 258, '#d97706', 'Round down: ' + sDown, false);
+
+    /* Readout table */
+    var noteMsg = rem === 0
+      ? 'Exact grid mark (next digit is 0): all three methods give ' + sExact + '.'
+      : (rem >= 5
+          ? 'Deciding digit is <b>' + rem + ' &ge; 5</b>: Round off agrees with <b>Round up</b>.'
+          : 'Deciding digit is <b>' + rem + ' &lt; 5</b>: Round off agrees with <b>Round down</b>.');
+
+    out.innerHTML = '<table>' +
+      '<tr><th>Exact value</th><td><strong>' + sExact + '</strong></td></tr>' +
+      '<tr><td class="hl1">Round off (' + m.label + ')</td><td><b>' + sOff + '</b></td></tr>' +
+      '<tr><td style="color:#7c3aed;font-weight:600">Round up (' + m.label + ')</td><td><b>' + sUp + '</b></td></tr>' +
+      '<tr><td class="hl4">Round down (' + m.label + ')</td><td><b>' + sDown + '</b></td></tr>' +
+      '</table><p style="margin:6px 0 0;font-size:.88rem">' + noteMsg + '</p>';
+  }
+
+  MX.draggable(svg, handle, {
+    onMove: function(x){
+      k = xToK(x, getBounds());
+      if (sl){ sl.value = k; sl.refresh(); }
+      draw();
+    }
+  });
+
+  /* Controls */
+  var modeWrap = MX.el('div', { 'class': 'btn-row' });
+  var modeBtns = {};
+  ['ten', 'int', 'dp1', 'dp2'].forEach(function(mk){
+    var b = MX.el('button', { 'class': 'btn ghost sm' + (mk === modeKey ? ' active' : ''), type: 'button' }, MODES[mk].label);
+    b.addEventListener('click', function(){
+      modeKey = mk;
+      k = MODES[mk].initK;
+      Object.keys(modeBtns).forEach(function(key){ modeBtns[key].classList.toggle('active', key === mk); });
+      sl.min = MODES[mk].minK; sl.max = MODES[mk].maxK; sl.step = 1; sl.value = k;
+      sl.refresh();
+      draw();
+    });
+    modeBtns[mk] = b;
+    modeWrap.appendChild(b);
+  });
+  ctl.appendChild(modeWrap);
+
+  var zoomBtn = MX.el('button', { 'class': 'btn ghost sm', type: 'button' }, 'Zoom on active interval');
+  zoomBtn.addEventListener('click', function(){
+    zoomed = !zoomed;
+    zoomBtn.classList.toggle('active', zoomed);
+    zoomBtn.textContent = zoomed ? 'Show full number line' : 'Zoom on active interval';
+    draw();
+  });
+  ctl.appendChild(zoomBtn);
+
+  var slWrap = MX.el('div', { style: 'width:100%' });
+  ctl.appendChild(slWrap);
+  var sl = MX.slider(slWrap, {
+    label: 'Value:',
+    min: MODES[modeKey].minK,
+    max: MODES[modeKey].maxK,
+    step: 1,
+    value: k,
+    silent: true,
+    format: function(v){
+      var m = MODES[modeKey];
+      return fmtVal(v / m.subScale, m.dp);
+    },
+    onInput: function(v){
+      k = Math.round(v);
+      draw();
+    }
+  });
+
+  /* Preset boundary chips */
+  var chipWrap = MX.el('div', { 'class': 'btn-row' });
+  [
+    { name: 'Exact tick (.0)', offset: 0 },
+    { name: 'Halfway (.5)', offset: 5 },
+    { name: 'Just below (.4)', offset: 4 },
+    { name: 'High (.9)', offset: 9 }
+  ].forEach(function(pr){
+    var c = MX.el('button', { 'class': 'chip', type: 'button' }, pr.name);
+    c.addEventListener('click', function(){
+      var m = MODES[modeKey];
+      var base = Math.floor(k / 10) * 10;
+      if (base + pr.offset > m.maxK) base = m.maxK - 10;
+      k = base + pr.offset;
+      sl.value = k; sl.refresh();
+      draw();
+    });
+    chipWrap.appendChild(c);
+  });
+  ctl.appendChild(chipWrap);
+
+  sl.refresh();
+  draw();
+}
+
+/* ---------- Exploration 8.1B: Significant Figure Inspector & Precision Intervals ---------- */
+function ex81b(){
+  var ctl = document.getElementById('ex81b-ctl');
+  var boxes = document.getElementById('ex81b-boxes');
+  var svg = document.getElementById('ex81b');
+  var out = document.getElementById('ex81b-out');
+  if (!ctl || !boxes || !svg || !out) return;
+
+  var currentStr = '0.060';
+  var targetSf = 2;
+
+  function cleanNumStr(raw){
+    var s = String(raw || '').replace(/\s+/g, '');
+    if (!s.length) return null;
+    var dots = 0, i;
+    for (i = 0; i < s.length; i++){
+      var c = s.charAt(i);
+      if (c === '.'){ dots++; if (dots > 1 || i === 0 || i === s.length - 1) return null; }
+      else if (c < '0' || c > '9'){ return null; }
+    }
+    if (Number(s) === 0) return null;
+    /* strip superfluous leading zeros before the last integer digit */
+    s = s.replace(/^0+(?=\d)/, '');
+    return s;
+  }
+
+  function analyzeDigits(s){
+    var dotIdx = s.indexOf('.');
+    var hasDot = dotIdx >= 0;
+    var firstNZ = -1;
+    var lastNZ = -1;
+    var i;
+    for (i = 0; i < s.length; i++){
+      if (s.charAt(i) !== '.' && s.charAt(i) !== '0'){
+        if (firstNZ < 0) firstNZ = i;
+        lastNZ = i;
+      }
+    }
+    var tags = [];
+    var sigIndices = [];
+    for (i = 0; i < s.length; i++){
+      var ch = s.charAt(i);
+      if (ch === '.'){ tags.push({ ch: '.', cls: 'dot', role: '' }); continue; }
+      if (i < firstNZ){
+        tags.push({ ch: ch, cls: 'lead', role: 'lead' });
+      } else if (ch !== '0'){
+        tags.push({ ch: ch, cls: 'nz', role: 'sig' });
+        sigIndices.push(i);
+      } else if (i < lastNZ){
+        tags.push({ ch: ch, cls: 'cap', role: 'sig' });
+        sigIndices.push(i);
+      } else if (hasDot && i > dotIdx){
+        tags.push({ ch: ch, cls: 'trail', role: 'sig' });
+        sigIndices.push(i);
+      } else {
+        tags.push({ ch: ch, cls: 'ambig', role: 'place' });
+      }
+    }
+    /* Compute place value of last significant digit (or last digit before placeholder) */
+    var lastSigIdx = sigIndices[sigIndices.length - 1];
+    var expOfLastSig;
+    if (!hasDot){
+      expOfLastSig = (s.length - 1) - lastSigIdx;
+    } else if (lastSigIdx < dotIdx){
+      expOfLastSig = dotIdx - 1 - lastSigIdx;
+    } else {
+      expOfLastSig = dotIdx - lastSigIdx;
+    }
+    return {
+      s: s,
+      tags: tags,
+      sigCount: sigIndices.length,
+      firstNZ: firstNZ,
+      sigIndices: sigIndices,
+      unit: Math.pow(10, expOfLastSig),
+      hasAmbig: tags.some(function(t){ return t.cls === 'ambig'; })
+    };
+  }
+
+  function roundToSf(val, n, mode){
+    if (val <= 0) return '0';
+    var exp = Math.floor(Math.log(val) / Math.LN10 + 1e-12);
+    var p = Math.pow(10, exp - n + 1);
+    var scaled = val / p;
+    var r;
+    if (mode === 'off') r = Math.round(scaled + 1e-12);
+    else if (mode === 'up') r = Math.ceil(scaled - 1e-12);
+    else r = Math.floor(scaled + 1e-12);
+    var res = r * p;
+    var dp = Math.max(0, n - 1 - Math.floor(Math.log(res) / Math.LN10 + 1e-12));
+    return dp > 0 ? res.toFixed(dp) : String(Math.round(res));
+  }
+
+  function drawIntervalSvg(info){
+    MX.clear(svg);
+    var val = Number(info.s);
+    var isSixCompare = (info.s === '0.06' || info.s === '0.060');
+
+    if (isSixCompare){
+      /* Compare 0.06 (1 s.f.) vs 0.060 (2 s.f.) directly on 0.050 .. 0.070 */
+      var minV = 0.050, maxV = 0.070;
+      function px(v){ return 48 + (v - minV) / (maxV - minV) * 504; }
+
+      var title = MX.svg('text', { x: 300, y: 24, 'text-anchor': 'middle', fill: '#1e293b', 'font-size': '14', 'font-weight': '700', 'font-family': 'Segoe UI, sans-serif' }, svg);
+      title.textContent = 'Exact-Value Intervals: 0.06 (1 sig. fig.) vs 0.060 (2 sig. fig.)';
+
+      /* Axis */
+      MX.svg('line', { x1: 44, y1: 175, x2: 556, y2: 175, stroke: '#334155', 'stroke-width': 2 }, svg);
+      for (var t = 50; t <= 70; t++){
+        var tv = t / 1000;
+        var tx = px(tv);
+        var maj = (t % 5 === 0);
+        MX.svg('line', { x1: tx, y1: 175 - (maj ? 8 : 4), x2: tx, y2: 175 + (maj ? 8 : 4), stroke: maj ? '#0f172a' : '#94a3b8', 'stroke-width': maj ? 1.8 : 1 }, svg);
+        if (maj){
+          var lb = MX.svg('text', { x: tx, y: 198, 'text-anchor': 'middle', fill: '#475569', 'font-size': '12', 'font-family': 'Segoe UI, sans-serif' }, svg);
+          lb.textContent = tv.toFixed(3);
+        }
+      }
+      /* 0.06 bar */
+      var x1a = px(0.055), x1b = px(0.065);
+      MX.svg('rect', { x: x1a, y: 52, width: x1b - x1a, height: 22, rx: 4, fill: '#dbeafe', stroke: '#2563eb', 'stroke-width': 2 }, svg);
+      MX.svg('circle', { cx: x1a, cy: 63, r: 4.5, fill: '#2563eb' }, svg);
+      MX.svg('circle', { cx: x1b, cy: 63, r: 4.5, fill: '#ffffff', stroke: '#2563eb', 'stroke-width': 2 }, svg);
+      var t1 = MX.svg('text', { x: 300, y: 45, 'text-anchor': 'middle', fill: '#1e40af', 'font-size': '12.5', 'font-weight': '700', 'font-family': 'Segoe UI, sans-serif' }, svg);
+      t1.textContent = '0.06 (1 s.f.): 0.055 <= x < 0.065  (width = 0.010)';
+
+      /* 0.060 bar */
+      var x2a = px(0.0595), x2b = px(0.0605);
+      MX.svg('rect', { x: x2a, y: 112, width: x2b - x2a, height: 22, rx: 3, fill: '#f3e8ff', stroke: '#7c3aed', 'stroke-width': 2 }, svg);
+      MX.svg('circle', { cx: x2a, cy: 123, r: 4, fill: '#7c3aed' }, svg);
+      MX.svg('circle', { cx: x2b, cy: 123, r: 4, fill: '#ffffff', stroke: '#7c3aed', 'stroke-width': 2 }, svg);
+      var t2 = MX.svg('text', { x: 300, y: 105, 'text-anchor': 'middle', fill: '#6d28d9', 'font-size': '12.5', 'font-weight': '700', 'font-family': 'Segoe UI, sans-serif' }, svg);
+      t2.textContent = '0.060 (2 s.f.): 0.0595 <= x < 0.0605  (width = 0.001 — 10x narrower!)';
+
+      /* Center line at 0.060 */
+      MX.svg('line', { x1: px(0.06), y1: 50, x2: px(0.06), y2: 175, stroke: '#64748b', 'stroke-dasharray': '3,3' }, svg);
+      return;
+    }
+
+    /* General interval for the inspected number */
+    var u = info.unit;
+    var lo = val - 0.5 * u;
+    var hi = val + 0.5 * u;
+    var span = u * 2.4;
+    var gMin = val - span / 2;
+    var gMax = val + span / 2;
+    function gpx(v){ return 52 + (v - gMin) / (gMax - gMin) * 496; }
+
+    var head = MX.svg('text', { x: 300, y: 26, 'text-anchor': 'middle', fill: '#1e293b', 'font-size': '14', 'font-weight': '700', 'font-family': 'Segoe UI, sans-serif' }, svg);
+    head.textContent = 'Exact-Value Range if ' + info.s + ' is rounded off to ' + info.sigCount + ' sig. fig.';
+
+    MX.svg('line', { x1: 44, y1: 155, x2: 556, y2: 155, stroke: '#334155', 'stroke-width': 2 }, svg);
+    var dpLbl = Math.max(0, Math.round(-Math.log(u) / Math.LN10) + 1);
+    [lo, val, hi].forEach(function(pt, idx){
+      var x = gpx(pt);
+      MX.svg('line', { x1: x, y1: 147, x2: x, y2: 163, stroke: '#0f172a', 'stroke-width': 2 }, svg);
+      var lbl = MX.svg('text', { x: x, y: 184, 'text-anchor': 'middle', fill: idx === 1 ? '#1e40af' : '#475569', 'font-size': '12.5', 'font-weight': idx === 1 ? '700' : '600', 'font-family': 'Segoe UI, sans-serif' }, svg);
+      lbl.textContent = dpLbl > 0 ? pt.toFixed(dpLbl) : String(Math.round(pt));
+    });
+    var bx1 = gpx(lo), bx2 = gpx(hi);
+    MX.svg('rect', { x: bx1, y: 82, width: bx2 - bx1, height: 26, rx: 5, fill: '#dcfce7', stroke: '#15803d', 'stroke-width': 2 }, svg);
+    MX.svg('circle', { cx: bx1, cy: 95, r: 5, fill: '#15803d' }, svg);
+    MX.svg('circle', { cx: bx2, cy: 95, r: 5, fill: '#ffffff', stroke: '#15803d', 'stroke-width': 2 }, svg);
+    MX.svg('line', { x1: gpx(val), y1: 80, x2: gpx(val), y2: 155, stroke: '#2563eb', 'stroke-dasharray': '3,3' }, svg);
+
+    var desc = MX.svg('text', { x: 300, y: 68, 'text-anchor': 'middle', fill: '#15803d', 'font-size': '12.5', 'font-weight': '700', 'font-family': 'Segoe UI, sans-serif' }, svg);
+    var loTxt = dpLbl > 0 ? lo.toFixed(dpLbl) : String(Math.round(lo));
+    var hiTxt = dpLbl > 0 ? hi.toFixed(dpLbl) : String(Math.round(hi));
+    desc.textContent = loTxt + ' <= x < ' + hiTxt + '  (unit = ' + u + ')';
+  }
+
+  function render(){
+    var info = analyzeDigits(currentStr);
+    MX.clear(boxes);
+    info.tags.forEach(function(t){
+      var labelTxt = t.cls === 'lead' ? 'lead' : (t.cls === 'nz' ? 'sig' : (t.cls === 'cap' ? 'cap' : (t.cls === 'trail' ? 'sig' : (t.cls === 'ambig' ? '0-pad' : ''))));
+      var d = MX.el('div', { 'class': 'dbox ' + t.cls }, '<span>' + t.ch + '</span>' + (labelTxt ? '<small>' + labelTxt + '</small>' : ''));
+      boxes.appendChild(d);
+    });
+
+    drawIntervalSvg(info);
+
+    var val = Number(info.s);
+    var sfNote = info.hasAmbig
+      ? '<b>' + info.sigCount + ' sig. fig.</b> (assuming trailing whole-number zeros are placeholders)'
+      : '<b>' + info.sigCount + ' sig. fig.</b>';
+
+    out.innerHTML = '<table>' +
+      '<tr><th>Number</th><td><strong>' + info.s + '</strong></td></tr>' +
+      '<tr><th>Significant figures</th><td>' + sfNote + '</td></tr>' +
+      '<tr><th colspan="2" style="padding-top:8px">Rounded to ' + targetSf + ' sig. fig.:</th></tr>' +
+      '<tr><td class="hl1">Round off</td><td><b>' + roundToSf(val, targetSf, 'off') + '</b></td></tr>' +
+      '<tr><td style="color:#7c3aed;font-weight:600">Round up</td><td><b>' + roundToSf(val, targetSf, 'up') + '</b></td></tr>' +
+      '<tr><td class="hl4">Round down</td><td><b>' + roundToSf(val, targetSf, 'down') + '</b></td></tr>' +
+      '</table>';
+  }
+
+  /* Controls */
+  var presets = ['0.060', '0.06', '0.00405', '20.50', '3080', '0.05972', '48630'];
+  var pRow = MX.el('div', { 'class': 'btn-row' });
+  var chipMap = {};
+  presets.forEach(function(p){
+    var b = MX.el('button', { 'class': 'chip' + (p === currentStr ? ' active' : ''), type: 'button' }, p);
+    b.addEventListener('click', function(){
+      currentStr = p;
+      inp.value = p;
+      Object.keys(chipMap).forEach(function(k){ chipMap[k].classList.toggle('active', k === p); });
+      render();
+    });
+    chipMap[p] = b;
+    pRow.appendChild(b);
+  });
+  ctl.appendChild(pRow);
+
+  var inpRow = MX.el('div', { 'class': 'btn-row', style: 'align-items:center' });
+  inpRow.appendChild(MX.el('label', { 'for': 'ex81b-inp', style: 'font-size:.9rem;font-weight:600' }, 'Try your own:'));
+  var inp = MX.el('input', { id: 'ex81b-inp', type: 'text', value: currentStr, style: 'width:8.5em', inputmode: 'decimal' });
+  var applyBtn = MX.el('button', { 'class': 'btn sm', type: 'button' }, 'Inspect');
+  function applyInput(){
+    var c = cleanNumStr(inp.value);
+    if (!c) return;
+    currentStr = c;
+    Object.keys(chipMap).forEach(function(k){ chipMap[k].classList.toggle('active', k === c); });
+    render();
+  }
+  applyBtn.addEventListener('click', applyInput);
+  inp.addEventListener('keydown', function(e){ if (e.key === 'Enter' && !e.isComposing && e.keyCode !== 229){ e.preventDefault(); applyInput(); } });
+  inpRow.appendChild(inp);
+  inpRow.appendChild(applyBtn);
+
+  inpRow.appendChild(MX.el('span', { style: 'margin-left:8px;font-size:.9rem;font-weight:600' }, 'Round to:'));
+  var sfBtns = {};
+  [1, 2, 3, 4].forEach(function(n){
+    var sb = MX.el('button', { 'class': 'btn ghost sm' + (n === targetSf ? ' active' : ''), type: 'button' }, n + ' s.f.');
+    sb.addEventListener('click', function(){
+      targetSf = n;
+      Object.keys(sfBtns).forEach(function(k){ sfBtns[k].classList.toggle('active', Number(k) === n); });
+      render();
+    });
+    sfBtns[n] = sb;
+    inpRow.appendChild(sb);
+  });
+  ctl.appendChild(inpRow);
+
+  render();
+}
+
+/* ---------- Exploration 8.2A: Numerical Estimation Explorer ---------- */
+function ex82a(){
+  var svg = document.getElementById('ex82a');
+  var ctl = document.getElementById('ex82a-ctl');
+  var out = document.getElementById('ex82a-out');
+  if (!svg || !ctl || !out) return;
+
+  var op = 'add'; /* 'add' | 'mul' */
+  var unit = 'int'; /* 'int' | 'ten' | 'sf1' */
+  var vals = { a: 18.4, b: 27.6, c: 14.3 };
+
+  function roundBy(v, u, mode){
+    if (u === 'int'){
+      if (mode === 'off') return Math.round(v);
+      if (mode === 'up') return Math.ceil(v - 1e-9);
+      return Math.floor(v + 1e-9);
+    }
+    if (u === 'ten'){
+      if (mode === 'off') return Math.round(v / 10) * 10;
+      if (mode === 'up') return Math.ceil(v / 10 - 1e-9) * 10;
+      return Math.floor(v / 10 + 1e-9) * 10;
+    }
+    /* 1 sig fig */
+    var exp = Math.floor(Math.log(v) / Math.LN10 + 1e-12);
+    var p = Math.pow(10, exp);
+    if (mode === 'off') return Math.round(v / p) * p;
+    if (mode === 'up') return Math.ceil(v / p - 1e-9) * p;
+    return Math.floor(v / p + 1e-9) * p;
+  }
+
+  function draw(){
+    MX.clear(svg);
+    var nums = (op === 'add') ? [vals.a, vals.b, vals.c] : [vals.a, vals.b];
+    var exact = (op === 'add') ? (vals.a + vals.b + vals.c) : (vals.a * vals.b);
+
+    var rDown = nums.map(function(n){ return roundBy(n, unit, 'down'); });
+    var rOff  = nums.map(function(n){ return roundBy(n, unit, 'off'); });
+    var rUp   = nums.map(function(n){ return roundBy(n, unit, 'up'); });
+
+    function combine(arr){ return op === 'add' ? arr.reduce(function(s, x){ return s + x; }, 0) : arr[0] * arr[1]; }
+    var vDown = combine(rDown);
+    var vOff  = combine(rOff);
+    var vUp   = combine(rUp);
+
+    var maxScale = Math.max(vUp, exact, 10) * 1.15;
+    function wPx(v){ return Math.max(2, (v / maxScale) * 410); }
+
+    var title = MX.svg('text', { x: 300, y: 24, 'text-anchor': 'middle', fill: '#1e293b', 'font-size': '14', 'font-weight': '700', 'font-family': 'Segoe UI, sans-serif' }, svg);
+    title.textContent = (op === 'add' ? 'Sum: ' : 'Product: ') + nums.map(function(x){ return x.toFixed(1); }).join(op === 'add' ? ' + ' : ' x ');
+
+    var rows = [
+      { label: 'Exact', val: exact, color: '#1e293b', expr: exact.toFixed(2) },
+      { label: 'Round down', val: vDown, color: '#d97706', expr: rDown.join(op === 'add' ? ' + ' : ' x ') + ' = ' + vDown },
+      { label: 'Round off', val: vOff, color: '#2563eb', expr: rOff.join(op === 'add' ? ' + ' : ' x ') + ' = ' + vOff },
+      { label: 'Round up', val: vUp, color: '#16a34a', expr: rUp.join(op === 'add' ? ' + ' : ' x ') + ' = ' + vUp }
+    ];
+
+    var x0 = 115;
+    rows.forEach(function(r, idx){
+      var y = 48 + idx * 46;
+      var lb = MX.svg('text', { x: x0 - 8, y: y + 19, 'text-anchor': 'end', fill: r.color, 'font-size': '12.5', 'font-weight': '700', 'font-family': 'Segoe UI, sans-serif' }, svg);
+      lb.textContent = r.label;
+      var bw = wPx(r.val);
+      MX.svg('rect', { x: x0, y: y, width: bw, height: 28, rx: 5, fill: r.color, opacity: 0.88 }, svg);
+      var vt = MX.svg('text', { x: x0 + bw + 8, y: y + 19, fill: '#1e293b', 'font-size': '12', 'font-weight': '700', 'font-family': 'Segoe UI, sans-serif' }, svg);
+      vt.textContent = (idx === 0 ? exact.toFixed(2) : String(r.val));
+    });
+
+    /* Vertical exact reference line */
+    var exX = x0 + wPx(exact);
+    MX.svg('line', { x1: exX, y1: 42, x2: exX, y2: 230, stroke: '#0f172a', 'stroke-width': 2, 'stroke-dasharray': '5,3' }, svg);
+
+    out.innerHTML = '<table>' +
+      '<tr><th>Exact value</th><td><strong>' + exact.toFixed(2) + '</strong></td></tr>' +
+      '<tr><td class="hl4">Round down</td><td>' + rDown.join(op === 'add' ? ' + ' : ' &times; ') + ' = <b>' + vDown + '</b> (&le; exact)</td></tr>' +
+      '<tr><td class="hl1">Round off</td><td>' + rOff.join(op === 'add' ? ' + ' : ' &times; ') + ' = <b>' + vOff + '</b></td></tr>' +
+      '<tr><td class="hl3">Round up</td><td>' + rUp.join(op === 'add' ? ' + ' : ' &times; ') + ' = <b>' + vUp + '</b> (&ge; exact)</td></tr>' +
+      '</table>';
+  }
+
+  /* Controls */
+  var opRow = MX.el('div', { 'class': 'btn-row' });
+  var opBtns = {};
+  [{ k: 'add', t: 'Addition (a + b + c)' }, { k: 'mul', t: 'Multiplication (a × b)' }].forEach(function(o){
+    var b = MX.el('button', { 'class': 'btn ghost sm' + (o.k === op ? ' active' : ''), type: 'button' }, o.t);
+    b.addEventListener('click', function(){
+      op = o.k;
+      Object.keys(opBtns).forEach(function(k){ opBtns[k].classList.toggle('active', k === op); });
+      slC.parentNode.style.display = (op === 'add') ? '' : 'none';
+      draw();
+    });
+    opBtns[o.k] = b;
+    opRow.appendChild(b);
+  });
+  ctl.appendChild(opRow);
+
+  var uRow = MX.el('div', { 'class': 'btn-row' });
+  var uBtns = {};
+  [{ k: 'int', t: 'Nearest 1' }, { k: 'ten', t: 'Nearest 10' }, { k: 'sf1', t: '1 sig. fig.' }].forEach(function(u){
+    var b = MX.el('button', { 'class': 'chip' + (u.k === unit ? ' active' : ''), type: 'button' }, u.t);
+    b.addEventListener('click', function(){
+      unit = u.k;
+      Object.keys(uBtns).forEach(function(k){ uBtns[k].classList.toggle('active', k === unit); });
+      draw();
+    });
+    uBtns[u.k] = b;
+    uRow.appendChild(b);
+  });
+  ctl.appendChild(uRow);
+
+  var slWrap = MX.el('div', { style: 'width:100%' });
+  ctl.appendChild(slWrap);
+  MX.slider(slWrap, { label: 'a:', min: 5, max: 45, step: 0.1, value: vals.a, silent: true, format: function(v){ return v.toFixed(1); }, onInput: function(v){ vals.a = v; draw(); } });
+  MX.slider(slWrap, { label: 'b:', min: 5, max: 45, step: 0.1, value: vals.b, silent: true, format: function(v){ return v.toFixed(1); }, onInput: function(v){ vals.b = v; draw(); } });
+  var slC = MX.slider(slWrap, { label: 'c:', min: 5, max: 45, step: 0.1, value: vals.c, silent: true, format: function(v){ return v.toFixed(1); }, onInput: function(v){ vals.c = v; draw(); } });
+
+  draw();
+}
+
+/* ---------- Exploration 8.2B: Real-Life Decision Lab ---------- */
+function ex82b(){
+  var svg = document.getElementById('ex82b');
+  var ctl = document.getElementById('ex82b-ctl');
+  var out = document.getElementById('ex82b-out');
+  if (!svg || !ctl || !out) return;
+
+  var scen = 'shop'; /* 'shop' | 'cap' */
+  var unit = 'fine'; /* 'fine' (nearest 1 / 1 d.p.) | 'coarse' (nearest 10 / integer) */
+  var showExact = false;
+
+  var shop = { budget: 160, p1: 24.8, p2: 68.5, p3: 19.3, p4: 32.9 };
+  var cap  = { target: 10, count: 6, vol: 1.84 };
+
+  function roundVal(v, mode){
+    if (scen === 'shop'){
+      var step = (unit === 'fine') ? 1 : 10;
+      if (mode === 'up') return Math.ceil(v / step - 1e-9) * step;
+      if (mode === 'down') return Math.floor(v / step + 1e-9) * step;
+      return Math.round(v / step) * step;
+    } else {
+      var stepC = (unit === 'fine') ? 0.1 : 1;
+      if (mode === 'up') return Math.ceil(v / stepC - 1e-9) * stepC;
+      if (mode === 'down') return Math.floor(v / stepC + 1e-9) * stepC;
+      return Math.round(v / stepC) * stepC;
+    }
+  }
+
+  function draw(){
+    MX.clear(svg);
+    var thresh, exact, rDown, rOff, rUp, unitSym, titleStr, verdictCls, verdictHtml;
+
+    if (scen === 'shop'){
+      thresh = shop.budget;
+      var items = [shop.p1, shop.p2, shop.p3, shop.p4];
+      exact = items.reduce(function(s, x){ return s + x; }, 0);
+      rDown = items.reduce(function(s, x){ return s + roundVal(x, 'down'); }, 0);
+      rOff  = items.reduce(function(s, x){ return s + roundVal(x, 'off'); }, 0);
+      rUp   = items.reduce(function(s, x){ return s + roundVal(x, 'up'); }, 0);
+      unitSym = 'HK&#36;';
+      titleStr = 'Supermarket Basket vs Budget (HKD ' + thresh + ')';
+
+      if (rUp <= thresh){
+        verdictCls = 'ok';
+        verdictHtml = 'Guaranteed ENOUGH! Round-up cost (HK&#36;' + rUp + ') &le; HK&#36;' + thresh + ', so exact cost is definitely within budget.';
+      } else if (rDown > thresh){
+        verdictCls = 'bad';
+        verdictHtml = 'Definitely NOT enough! Even round-down cost (HK&#36;' + rDown + ') &gt; HK&#36;' + thresh + '.';
+      } else {
+        verdictCls = 'warn';
+        verdictHtml = 'Inconclusive with current rounding unit (Round-down HK&#36;' + rDown + ' &le; HK&#36;' + thresh + ' &lt; Round-up HK&#36;' + rUp + '). Try a finer unit!';
+      }
+    } else {
+      thresh = cap.target;
+      exact = cap.count * cap.vol;
+      rDown = MX.round(cap.count * roundVal(cap.vol, 'down'), 2);
+      rOff  = MX.round(cap.count * roundVal(cap.vol, 'off'), 2);
+      rUp   = MX.round(cap.count * roundVal(cap.vol, 'up'), 2);
+      unitSym = 'L';
+      titleStr = cap.count + ' Bottles x ' + cap.vol.toFixed(2) + ' L vs Required ' + thresh + ' L';
+
+      if (rDown >= thresh){
+        verdictCls = 'ok';
+        verdictHtml = 'Guaranteed ENOUGH water! Round-down capacity (' + rDown.toFixed(1) + ' L) &ge; ' + thresh + ' L.';
+      } else if (rUp < thresh){
+        verdictCls = 'bad';
+        verdictHtml = 'Definitely NOT enough! Even round-up capacity (' + rUp.toFixed(1) + ' L) &lt; ' + thresh + ' L.';
+      } else {
+        verdictCls = 'warn';
+        verdictHtml = 'Inconclusive with current rounding unit (Round-down ' + rDown.toFixed(1) + ' L &lt; ' + thresh + ' L &le; Round-up ' + rUp.toFixed(1) + ' L). Try 1 d.p.!';
+      }
+    }
+
+    var maxS = Math.max(thresh, rUp, exact, 10) * 1.18;
+    var x0 = 110;
+    function wPx(v){ return Math.max(2, (v / maxS) * 400); }
+
+    var tEl = MX.svg('text', { x: 300, y: 24, 'text-anchor': 'middle', fill: '#1e293b', 'font-size': '14', 'font-weight': '700', 'font-family': 'Segoe UI, sans-serif' }, svg);
+    tEl.textContent = titleStr;
+
+    var bars = [
+      { label: 'Round down', val: rDown, color: '#d97706' },
+      { label: 'Round off',  val: rOff,  color: '#2563eb' },
+      { label: 'Round up',   val: rUp,   color: '#16a34a' }
+    ];
+    if (showExact) bars.push({ label: 'Exact total', val: exact, color: '#0f172a' });
+
+    bars.forEach(function(b, idx){
+      var y = 48 + idx * 44;
+      var lb = MX.svg('text', { x: x0 - 8, y: y + 19, 'text-anchor': 'end', fill: b.color, 'font-size': '12.5', 'font-weight': '700', 'font-family': 'Segoe UI, sans-serif' }, svg);
+      lb.textContent = b.label;
+      var bw = wPx(b.val);
+      MX.svg('rect', { x: x0, y: y, width: bw, height: 26, rx: 5, fill: b.color, opacity: 0.88 }, svg);
+      var vt = MX.svg('text', { x: x0 + bw + 8, y: y + 18, fill: '#1e293b', 'font-size': '12', 'font-weight': '700', 'font-family': 'Segoe UI, sans-serif' }, svg);
+      vt.textContent = scen === 'shop' ? ('HKD ' + b.val.toFixed(b.label === 'Exact total' ? 2 : 0)) : (b.val.toFixed(b.label === 'Exact total' ? 2 : 1) + ' L');
+    });
+
+    /* Threshold vertical line */
+    var tx = x0 + wPx(thresh);
+    MX.svg('line', { x1: tx, y1: 40, x2: tx, y2: 224, stroke: '#dc2626', 'stroke-width': 2.5, 'stroke-dasharray': '6,3' }, svg);
+    var tLb = MX.svg('text', { x: tx, y: 240, 'text-anchor': 'middle', fill: '#dc2626', 'font-size': '12.5', 'font-weight': '700', 'font-family': 'Segoe UI, sans-serif' }, svg);
+    tLb.textContent = (scen === 'shop' ? 'Budget: HKD ' + thresh : 'Target: ' + thresh + ' L');
+
+    /* Readout */
+    var pre = scen === 'shop' ? 'HK&#36;' : '';
+    var suf = scen === 'shop' ? '' : ' L';
+    var exactRow = showExact ? '<tr><th>Exact total</th><td><strong>' + pre + exact.toFixed(2) + suf + '</strong></td></tr>' : '';
+    out.innerHTML = '<table>' +
+      '<tr><td class="hl4">Round down</td><td><b>' + pre + (scen === 'shop' ? rDown : rDown.toFixed(1)) + suf + '</b></td></tr>' +
+      '<tr><td class="hl1">Round off</td><td><b>' + pre + (scen === 'shop' ? rOff : rOff.toFixed(1)) + suf + '</b></td></tr>' +
+      '<tr><td class="hl3">Round up</td><td><b>' + pre + (scen === 'shop' ? rUp : rUp.toFixed(1)) + suf + '</b></td></tr>' +
+      exactRow +
+      '</table><div class="verdict ' + verdictCls + '">' + verdictHtml + '</div>';
+  }
+
+  /* Controls */
+  var scRow = MX.el('div', { 'class': 'btn-row' });
+  var scBtns = {};
+  [{ k: 'shop', t: 'Shopping (HK&#36;)' }, { k: 'cap', t: 'Bottle Capacity (L)' }].forEach(function(s){
+    var b = MX.el('button', { 'class': 'btn ghost sm' + (s.k === scen ? ' active' : ''), type: 'button' }, s.t);
+    b.addEventListener('click', function(){
+      scen = s.k;
+      Object.keys(scBtns).forEach(function(k){ scBtns[k].classList.toggle('active', k === scen); });
+      rebuildSliders();
+      draw();
+    });
+    scBtns[s.k] = b;
+    scRow.appendChild(b);
+  });
+  ctl.appendChild(scRow);
+
+  var uRow = MX.el('div', { 'class': 'btn-row' });
+  var uBtns = {};
+  function updateUnitLabels(){
+    if (scen === 'shop'){
+      uBtns.fine.innerHTML = 'Nearest HK&#36;1';
+      uBtns.coarse.innerHTML = 'Nearest HK&#36;10';
+    } else {
+      uBtns.fine.textContent = 'Nearest 0.1 L (1 d.p.)';
+      uBtns.coarse.textContent = 'Nearest 1 L';
+    }
+  }
+  ['fine', 'coarse'].forEach(function(uk){
+    var b = MX.el('button', { 'class': 'chip' + (uk === unit ? ' active' : ''), type: 'button' }, uk);
+    b.addEventListener('click', function(){
+      unit = uk;
+      Object.keys(uBtns).forEach(function(k){ uBtns[k].classList.toggle('active', k === unit); });
+      draw();
+    });
+    uBtns[uk] = b;
+    uRow.appendChild(b);
+  });
+  var revBtn = MX.el('button', { 'class': 'chip', type: 'button' }, 'Reveal exact');
+  revBtn.addEventListener('click', function(){
+    showExact = !showExact;
+    revBtn.classList.toggle('active', showExact);
+    revBtn.textContent = showExact ? 'Hide exact' : 'Reveal exact';
+    draw();
+  });
+  uRow.appendChild(revBtn);
+  ctl.appendChild(uRow);
+
+  var slWrap = MX.el('div', { style: 'width:100%' });
+  ctl.appendChild(slWrap);
+
+  function rebuildSliders(){
+    MX.clear(slWrap);
+    updateUnitLabels();
+    if (scen === 'shop'){
+      MX.slider(slWrap, { label: 'Budget:', min: 130, max: 190, step: 5, value: shop.budget, silent: true, format: function(v){ return 'HK&#36;' + v; }, onInput: function(v){ shop.budget = v; draw(); } });
+      MX.slider(slWrap, { label: 'Item 1:', min: 12, max: 40, step: 0.1, value: shop.p1, silent: true, format: function(v){ return 'HK&#36;' + v.toFixed(1); }, onInput: function(v){ shop.p1 = v; draw(); } });
+      MX.slider(slWrap, { label: 'Item 2:', min: 45, max: 85, step: 0.1, value: shop.p2, silent: true, format: function(v){ return 'HK&#36;' + v.toFixed(1); }, onInput: function(v){ shop.p2 = v; draw(); } });
+    } else {
+      MX.slider(slWrap, { label: 'Target:', min: 6, max: 16, step: 0.5, value: cap.target, silent: true, format: function(v){ return v.toFixed(1) + ' L'; }, onInput: function(v){ cap.target = v; draw(); } });
+      MX.slider(slWrap, { label: 'Bottles:', min: 4, max: 9, step: 1, value: cap.count, silent: true, format: function(v){ return String(v); }, onInput: function(v){ cap.count = v; draw(); } });
+      MX.slider(slWrap, { label: 'Each:', min: 1.2, max: 2.3, step: 0.02, value: cap.vol, silent: true, format: function(v){ return v.toFixed(2) + ' L'; }, onInput: function(v){ cap.vol = v; draw(); } });
+    }
+  }
+
+  rebuildSliders();
+  draw();
+}
+
+/* ---------- Quick checks ---------- */
+function quizzes(){
+  MX.quiz('q8-1a', [
+    { level: 1,
+      question_html: 'Round <span class="math">3.748</span> off to 2 decimal places.',
+      answer: 3.75, tol: 1e-6,
+      solution_html: 'The 3rd decimal place is <span class="math">8 &ge; 5</span>, so add 1 to the 2nd decimal digit (<span class="math">4 + 1 = 5</span>). Thus <span class="math">3.748 &approx; 3.75</span>.' },
+    { level: 1,
+      question_html: 'Round <span class="math">64.21</span> <strong>up</strong> to the nearest integer.',
+      options: ['<span class="math">64</span>', '<span class="math">65</span>', '<span class="math">60</span>', '<span class="math">70</span>'],
+      answer: 1,
+      solution_html: 'Since the decimal part (<span class="math">.21</span>) is non-zero, rounding up increases the units digit from <span class="math">4</span> to <span class="math">5</span>, giving <span class="math">65</span>.' },
+    { level: 2,
+      question_html: 'Round <span class="math">5.996</span> off to 2 decimal places.',
+      options: ['<span class="math">5.99</span>', '<span class="math">6</span>', '<span class="math">6.0</span>', '<span class="math">6.00</span>'],
+      answer: 3,
+      solution_html: 'The 3rd decimal digit is <span class="math">6 &ge; 5</span>, so adding <span class="math">0.01</span> to <span class="math">5.99</span> carries to <span class="math">6.00</span>. Keep both trailing zeros to show 2 decimal places.' },
+    { level: 2,
+      question_html: 'A positive integer <span class="math"><i>x</i></span> is rounded <strong>down</strong> to the nearest ten to give <span class="math">240</span>. Find the largest possible value of <span class="math"><i>x</i></span>.',
+      answer: 249,
+      solution_html: 'Every integer from <span class="math">240</span> to <span class="math">249</span> rounds down to <span class="math">240</span> (whereas <span class="math">250</span> rounds down to <span class="math">250</span>). The largest possible integer is <span class="math">249</span>.' }
+  ]);
+
+  MX.quiz('q8-1b', [
+    { level: 1,
+      question_html: 'How many significant figures does <span class="math">0.04050</span> have?',
+      answer: 4,
+      solution_html: 'Start at the first non-zero digit <span class="math">4</span> and count to the end: <span class="math">4, 0, 5, 0</span>. Both the captive zero and the trailing zero after the decimal point are significant, so there are <span class="math">4</span> significant figures.' },
+    { level: 1,
+      question_html: 'Round <span class="math">0.03749</span> off to 2 significant figures.',
+      options: ['<span class="math">0.037</span>', '<span class="math">0.038</span>', '<span class="math">0.04</span>', '<span class="math">0.03</span>'],
+      answer: 0,
+      solution_html: 'The 1st and 2nd significant figures are <span class="math">3</span> and <span class="math">7</span>. The next digit is <span class="math">4 &lt; 5</span>, so <span class="math">0.03749 &approx; 0.037</span>.' },
+    { level: 2,
+      question_html: 'Round <span class="math">29 840</span> <strong>up</strong> to 2 significant figures.',
+      options: ['<span class="math">29 000</span>', '<span class="math">30 000</span>', '<span class="math">300</span>', '<span class="math">29 800</span>'],
+      answer: 1,
+      solution_html: 'The 2nd significant figure is <span class="math">9</span> (thousands place). Since <span class="math">840</span> is non-zero, rounding up adds 1 thousand to <span class="math">29</span> thousand, giving <span class="math">30 000</span>.' },
+    { level: 2,
+      question_html: 'Which statement correctly compares the measured values <span class="math">0.06</span> m and <span class="math">0.060</span> m?',
+      options: [
+        'Both have 1 significant figure and the same exact-value range.',
+        '<span class="math">0.060</span> m has 2 significant figures and a narrower exact-value range (<span class="math">0.0595 &le; <i>x</i> &lt; 0.0605</span>) than <span class="math">0.06</span> m.',
+        '<span class="math">0.06</span> m is more precise because it has fewer digits.',
+        '<span class="math">0.060</span> m has 3 significant figures.'
+      ],
+      answer: 1,
+      solution_html: '<span class="math">0.06</span> has 1 sig. fig. (<span class="math">0.055 &le; <i>x</i> &lt; 0.065</span>), while <span class="math">0.060</span> has 2 sig. fig. because its trailing zero after the decimal point is significant, giving a 10 times narrower range <span class="math">0.0595 &le; <i>x</i> &lt; 0.0605</span>.' }
+  ]);
+
+  MX.quiz('q8-2a', [
+    { level: 1,
+      question_html: 'Estimate <span class="math">18.3 + 41.8 + 29.4 + 10.6</span> by rounding <strong>off</strong> each number to the nearest integer.',
+      answer: 100,
+      solution_html: 'Rounding off to the nearest integer gives <span class="math">18 + 42 + 29 + 11 = 100</span>.' },
+    { level: 1,
+      question_html: 'Estimate <span class="math">23.4 &times; 6.2</span> by rounding <strong>down</strong> each number to the nearest integer.',
+      answer: 138,
+      solution_html: 'Rounding down to the nearest integer gives <span class="math">23 &times; 6 = 138</span>.' },
+    { level: 2,
+      question_html: 'To obtain an estimate guaranteed to be <strong>&ge; the exact value</strong> of <span class="math">52.3 &minus; 18.7</span>, how should you round the two numbers to the nearest ten?',
+      options: [
+        'Round <span class="math">52.3</span> up to <span class="math">60</span> and <span class="math">18.7</span> down to <span class="math">10</span> (<span class="math">60 &minus; 10 = 50</span>).',
+        'Round <span class="math">52.3</span> down to <span class="math">50</span> and <span class="math">18.7</span> up to <span class="math">20</span> (<span class="math">50 &minus; 20 = 30</span>).',
+        'Round both up to <span class="math">60</span> and <span class="math">20</span> (<span class="math">60 &minus; 20 = 40</span>).',
+        'Round both down to <span class="math">50</span> and <span class="math">10</span> (<span class="math">50 &minus; 10 = 40</span>).'
+      ],
+      answer: 0,
+      solution_html: 'In <span class="math"><i>a</i> &minus; <i>b</i></span>, making <span class="math"><i>a</i></span> larger (<span class="math">60 &ge; 52.3</span>) and subtracting a smaller <span class="math"><i>b</i></span> (<span class="math">10 &le; 18.7</span>) guarantees an overestimate (<span class="math">50 &ge; 33.6</span>).' },
+    { level: 2,
+      question_html: 'Estimate <span class="math">412 &times; 19.6</span> by rounding <strong>off</strong> each number to 1 significant figure.',
+      answer: 8000,
+      solution_html: 'Rounding off to 1 sig. fig. gives <span class="math">412 &approx; 400</span> and <span class="math">19.6 &approx; 20</span>. Thus <span class="math">400 &times; 20 = 8000</span>.' }
+  ]);
+
+  MX.quiz('q8-2b', [
+    { level: 1,
+      question_html: 'Leo has <span class="math">HK&#36;120</span>. He buys 3 sandwiches at <span class="math">HK&#36;26.80</span> each and 2 drinks at <span class="math">HK&#36;14.50</span> each. Which estimation proves his money is <strong>definitely enough</strong>?',
+      options: [
+        'Round up each price to nearest HK&#36;1: <span class="math">3 &times; 27 + 2 &times; 15 = HK&#36;111 &le; HK&#36;120</span>.',
+        'Round down each price to nearest HK&#36;1: <span class="math">3 &times; 26 + 2 &times; 14 = HK&#36;106 &le; HK&#36;120</span>.',
+        'Round up each price to nearest HK&#36;10: <span class="math">3 &times; 30 + 2 &times; 20 = HK&#36;130 &gt; HK&#36;120</span>.',
+        'Round down each price to nearest HK&#36;10: <span class="math">3 &times; 20 + 2 &times; 10 = HK&#36;80 &le; HK&#36;120</span>.'
+      ],
+      answer: 0,
+      solution_html: 'Rounding each price <strong>up</strong> gives an upper bound of <span class="math">3 &times; 27 + 2 &times; 15 = HK&#36;111</span>. Since the maximum possible cost is <span class="math">HK&#36;111 &le; HK&#36;120</span>, his money is definitely enough.' },
+    { level: 1,
+      question_html: 'A hiking team needs at least <span class="math">3.5 L</span> of water. They bring 6 bottles holding <span class="math">0.63 L</span> each. Which estimation proves they have enough water?',
+      options: [
+        'Round <span class="math">0.63</span> up to <span class="math">0.7</span>: <span class="math">6 &times; 0.7 = 4.2 L &ge; 3.5 L</span>.',
+        'Round <span class="math">0.63</span> down to <span class="math">0.6</span>: <span class="math">6 &times; 0.6 = 3.6 L &ge; 3.5 L</span>.',
+        'Round <span class="math">0.63</span> down to <span class="math">0.5</span>: <span class="math">6 &times; 0.5 = 3.0 L &lt; 3.5 L</span>.',
+        'Round <span class="math">0.63</span> off to <span class="math">1</span>: <span class="math">6 &times; 1 = 6 L &ge; 3.5 L</span>.'
+      ],
+      answer: 1,
+      solution_html: 'To guarantee a minimum amount is reached, round <strong>down</strong>: <span class="math">0.63 L</span> rounds down to <span class="math">0.6 L</span>, so total water <span class="math">&ge; 6 &times; 0.6 = 3.6 L &ge; 3.5 L</span>.' },
+    { level: 2,
+      question_html: 'May has <span class="math">HK&#36;150</span>. She wants to buy 4 bowls of noodles at <span class="math">HK&#36;42.50</span> each. Can she prove she does <strong>not</strong> have enough money by rounding?',
+      options: [
+        'Yes: round <span class="math">42.50</span> down to <span class="math">40</span>; <span class="math">4 &times; 40 = HK&#36;160 &gt; HK&#36;150</span>, so exact cost &ge; HK&#36;160.',
+        'Yes: round <span class="math">42.50</span> up to <span class="math">50</span>; <span class="math">4 &times; 50 = HK&#36;200 &gt; HK&#36;150</span>.',
+        'No: rounding down always shows money is enough.',
+        'No: you must find the exact product.'
+      ],
+      answer: 0,
+      solution_html: 'Rounding <strong>down</strong> gives a lower bound: <span class="math">4 &times; HK&#36;40 = HK&#36;160</span>. Since even the underestimate exceeds <span class="math">HK&#36;150</span>, May definitely does not have enough money.' },
+    { level: 2,
+      question_html: 'Five boxes weighing <span class="math">71.4 kg</span>, <span class="math">68.2 kg</span>, <span class="math">74.9 kg</span>, <span class="math">62.5 kg</span> and <span class="math">77.1 kg</span> are placed in a lift. Estimate the total weight by rounding <strong>up</strong> each weight to the nearest <span class="math">10 kg</span>.',
+      answer: 380, unit_html: 'kg',
+      solution_html: 'Rounding up each weight to the nearest <span class="math">10 kg</span> gives <span class="math">80 + 70 + 80 + 70 + 80 = 380 kg</span>.' }
+  ]);
+}
+
+[ex81a, ex81b, ex82a, ex82b, quizzes].forEach(function(f){ try { f(); } catch (e) { MX.reportError(f.name + ': ' + e.message); } });
+})();
+</script>
+</body>
+</html>

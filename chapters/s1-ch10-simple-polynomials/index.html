@@ -1,0 +1,1961 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<script>(function(){try{var t=localStorage.getItem('f2math:theme');if(t==='light'||t==='dark'){document.querySelector('meta[name="color-scheme"]').content=t;}}catch(e){}})();</script>
+<title>Chapter 10 – Manipulation of Simple Polynomials | F1 Mathematics Interactive</title>
+<meta name="description" content="Secondary 1 Chapter 10 interactive mathematics: laws of positive integral indices, terminology and evaluation of polynomials, addition, subtraction and multiplication of polynomials.">
+<style>
+/* =====================================================================
+   F2 MATH INTERACTIVE — SHARED DESIGN SYSTEM v1
+   Keep this <style> block IDENTICAL in every chapter (copy verbatim).
+   Chapter-specific CSS goes in a SECOND <style> block below it.
+   ===================================================================== */
+:root{
+  color-scheme:light dark;
+  accent-color:var(--explore);
+  --bg:#f5f7fb;--bg:light-dark(#f5f7fb,#0b1120);
+  --card:#ffffff;--card:light-dark(#ffffff,#131c31);
+  --surface:#ffffff;--surface:light-dark(#ffffff,#1a243b);
+  --surface-2:#f8fafc;--surface-2:light-dark(#f8fafc,#162033);
+  --ink:#1e293b;--ink:light-dark(#1e293b,#e2e8f0);
+  --muted:#64748b;--muted:light-dark(#64748b,#94a3b8);
+  --line:#e2e8f0;--line:light-dark(#e2e8f0,#293548);
+  --border-strong:#cbd5e1;--border-strong:light-dark(#cbd5e1,#3b4a64);
+  --nav-bg:rgba(255,255,255,.96);--nav-bg:light-dark(rgba(255,255,255,.96),rgba(19,28,49,.94));
+  --brand:#2563eb;--brand:light-dark(#2563eb,#60a5fa);
+  --brand-ink:#1e40af;--brand-ink:light-dark(#1e40af,#93c5fd);
+  --tint:#eff6ff;--tint:light-dark(#eff6ff,#172554);
+  --ok:#15803d;--ok:light-dark(#15803d,#4ade80);
+  --ok-bg:#dcfce7;--ok-bg:light-dark(#dcfce7,#14532d);
+  --bad:#b91c1c;--bad:light-dark(#b91c1c,#f87171);
+  --bad-bg:#fee2e2;--bad-bg:light-dark(#fee2e2,#450a0a);
+  --warn:#b45309;--warn:light-dark(#b45309,#fbbf24);
+  --warn-bg:#fef3c7;--warn-bg:light-dark(#fef3c7,#451a03);
+  --explore:#7c3aed;--explore:light-dark(#7c3aed,#a78bfa);
+  --explore-btn:#7c3aed;--explore-btn:light-dark(#7c3aed,#6d28d9);
+  --explore-bg:#f5f3ff;--explore-bg:light-dark(#f5f3ff,#1e1635);
+  --explore-border:#ddd6fe;--explore-border:light-dark(#ddd6fe,#4c1d95);
+  --think-border:#e9d5ff;--think-border:light-dark(#e9d5ff,#5b21b6);
+  --ggb:#0f766e;--ggb:light-dark(#0f766e,#2dd4bf);
+  --ggb-bg:#f0fdfa;--ggb-bg:light-dark(#f0fdfa,#0d2b2a);
+  --ggb-border:#99f6e4;--ggb-border:light-dark(#99f6e4,#115e59);
+  --lv1-bg:#e0f2fe;--lv1-bg:light-dark(#e0f2fe,#0c4a6e);
+  --lv1-ink:#075985;--lv1-ink:light-dark(#075985,#bae6fd);
+  --lv2-bg:#fae8ff;--lv2-bg:light-dark(#fae8ff,#581c87);
+  --lv2-ink:#86198f;--lv2-ink:light-dark(#86198f,#f5d0fe);
+  --c1:#2563eb;--c2:#dc2626;--c3:#16a34a;--c4:#d97706;--c5:#7c3aed;--c6:#0891b2;
+  --ch:#2563eb;--ch2:#7c3aed;
+  --radius:14px;
+  --shadow:0 1px 2px rgba(15,23,42,.06),0 6px 20px rgba(15,23,42,.06);
+  --shadow:light-dark(0 1px 2px rgba(15,23,42,.06),0 6px 20px rgba(15,23,42,.06),0 1px 3px rgba(0,0,0,.45),0 8px 24px rgba(0,0,0,.4));
+}
+:root:has(> head > meta[name="color-scheme"][content="dark"]){color-scheme:dark}
+:root:has(> head > meta[name="color-scheme"][content="light"]){color-scheme:light}
+*{box-sizing:border-box}
+html{scroll-padding-top:70px;font-size:100%}
+@media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+body{margin:0;font-family:"Segoe UI",system-ui,-apple-system,"Noto Sans TC","Microsoft JhengHei",sans-serif;background:var(--bg);color:var(--ink);line-height:1.65}
+a{color:var(--brand)}
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible,[tabindex]:focus-visible{outline:2.5px solid var(--brand);outline-offset:2px}
+.skip-link{position:fixed;left:-9999px;top:8px;z-index:100;background:var(--brand);color:#fff;padding:8px 14px;border-radius:10px;text-decoration:none;font-weight:600}
+.skip-link:focus-visible{left:12px}
+.wrap{max-width:1080px;margin:0 auto;padding:0 18px}
+h1,h2,h3,h4{line-height:1.3;margin:0 0 .5em}
+h1,h2,h3{text-wrap:balance}
+p{margin:.5em 0}
+.hero .lead,.obj,.concept p,.explore .task,.think{text-wrap:pretty}
+/* ---------- top bar & hero ---------- */
+.top{background:#0f172a;color:#e2e8f0;font-size:.85rem}
+.top-in{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:44px;flex-wrap:wrap;padding:6px 0}
+.top a{color:#e2e8f0;text-decoration:none}
+.top a:hover{text-decoration:underline}
+.tools{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.prog-pill{background:rgba(255,255,255,.12);border-radius:999px;padding:2px 10px;white-space:nowrap}
+.hero{background:linear-gradient(135deg,var(--ch),var(--ch2));color:#fff;padding:34px 0 30px}
+.hero .kicker{opacity:.85;font-size:.85rem;letter-spacing:.04em;text-transform:uppercase;margin:0}
+.hero h1{font-size:2rem;margin:.2em 0 .3em}
+.hero .zh{font-weight:500;opacity:.85;font-size:.75em;margin-left:.4em}
+.hero .lead{max-width:760px;opacity:.95}
+.objectives{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.25);border-radius:var(--radius);padding:12px 18px;margin-top:16px}
+.objectives h3{font-size:1rem;margin:0 0 .3em}
+.objectives ul{margin:0;padding-left:1.2em}
+/* ---------- section nav ---------- */
+.secnav{position:sticky;top:0;z-index:20;background:var(--nav-bg);backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
+.secnav .wrap{display:flex;gap:6px;overflow-x:auto;padding-top:8px;padding-bottom:8px;scrollbar-width:thin}
+#secnav-in{scroll-target-group:auto}
+.secnav a{flex:0 0 auto;text-decoration:none;color:var(--muted);font-size:.85rem;padding:5px 12px;border-radius:999px;border:1px solid var(--line);background:var(--surface);white-space:nowrap}
+.secnav a:hover{color:var(--ink);border-color:var(--border-strong)}
+.secnav a:is(:target-current,.on){background:var(--ch);border-color:var(--ch);color:#fff}
+/* ---------- sections ---------- */
+main{padding:22px 0 40px}
+.sec{background:var(--card);border-radius:var(--radius);box-shadow:var(--shadow);padding:24px 26px;margin:0 0 26px}
+main>.sec:not(:first-child){content-visibility:auto;contain-intrinsic-size:auto 48rem}
+.sec-head{display:flex;align-items:center;gap:12px;border-bottom:2px solid var(--line);padding-bottom:10px;margin-bottom:12px}
+.sec-no{background:var(--ch);color:#fff;font-weight:700;border-radius:10px;padding:4px 10px;font-size:1.05rem}
+.sec-head h2{margin:0;font-size:1.45rem}
+.obj{color:var(--muted);font-size:.92rem;margin-top:0}
+.sub{margin-top:22px}
+.sub>h3{font-size:1.15rem;display:flex;align-items:center;gap:8px}
+.tag{display:inline-grid;place-items:center;width:1.7em;height:1.7em;border-radius:8px;background:var(--tint);color:var(--brand-ink);font-size:.85em}
+/* ---------- content boxes ---------- */
+.concept{background:var(--tint);border-left:5px solid var(--brand);border-radius:10px;padding:12px 16px;margin:12px 0}
+.concept h4{color:var(--brand-ink);margin:0 0 .3em;font-size:1rem}
+.concept h4::before{content:"\1F4A1  "}
+.note{background:var(--warn-bg);border-left:5px solid var(--warn);border-radius:10px;padding:10px 16px;margin:12px 0;font-size:.95rem}
+.example{border:1px dashed var(--border-strong);border-radius:10px;padding:12px 16px;margin:12px 0}
+.example h4{margin:0 0 .3em;font-size:1rem}
+.explore{container-type:inline-size;background:var(--explore-bg);border:1px solid var(--explore-border);border-radius:var(--radius);padding:16px 18px;margin:16px 0}
+.explore>h4{color:var(--explore);margin:0 0 .3em;font-size:1.05rem}
+.explore>h4::before{content:"\1F50D  "}
+.explore .task{margin-top:0}
+.think{background:var(--surface);border-radius:10px;padding:8px 12px;border:1px solid var(--think-border);font-size:.95rem}
+.think::before{content:"\1F914  Think: ";font-weight:600;color:var(--explore)}
+.stage{margin:12px 0;display:flex;flex-wrap:wrap;gap:14px;align-items:flex-start}
+.stage svg,.stage canvas{width:100%;max-width:640px;height:auto;background:#ffffff;color:#1e293b;border:1px solid var(--line);border-radius:10px;touch-action:none;user-select:none;-webkit-user-select:none}
+.stage .side{flex:1 1 220px;min-width:200px}
+@container (max-width:560px){.stage{flex-direction:column}.stage .side{width:100%}}
+.controls{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;margin:10px 0}
+.slider{display:flex;align-items:center;gap:8px;font-size:.95rem}
+.sl-lab{white-space:nowrap}
+.slider input[type=range]{width:145px;max-width:100%;accent-color:var(--explore)}
+.sl-val{min-width:3.2em;font-weight:600;font-variant-numeric:tabular-nums;white-space:nowrap}
+.readout{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:10px 14px;font-variant-numeric:tabular-nums;margin:8px 0}
+.readout table{border-collapse:collapse}
+.readout td,.readout th{padding:3px 10px;border-bottom:1px solid var(--line);text-align:left}
+.btn{font:inherit;font-size:.9rem;cursor:pointer;border:1px solid var(--brand);background:var(--brand);color:#fff;border-radius:9px;padding:6px 14px;text-decoration:none;display:inline-flex;align-items:center;gap:6px}
+.btn:hover{filter:brightness(1.08)}
+.btn.ghost{background:var(--surface);color:var(--brand)}
+.btn.sm{padding:2px 9px;font-size:.8rem}
+.top .btn.ghost{background:transparent;color:#e2e8f0;border-color:#475569}
+input[type=number],input[type=text],select{font:inherit;padding:5px 8px;border:1px solid var(--border-strong);border-radius:8px;background:var(--surface);color:var(--ink)}
+input[type=number]{width:7em}
+.ok-text{color:var(--ok);font-weight:600}.bad-text{color:var(--bad);font-weight:600}
+.pill{display:inline-block;padding:1px 9px;border-radius:999px;background:var(--tint);color:var(--brand-ink);font-size:.82rem}
+details.hint{margin:8px 0;background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:6px 12px}
+details.hint summary{cursor:pointer;font-weight:600;color:var(--brand-ink)}
+@media (prefers-reduced-motion:no-preference){
+  details.hint::details-content{interpolate-size:allow-keywords;block-size:0;overflow:clip;transition:block-size .22s ease,content-visibility .22s allow-discrete}
+  details.hint[open]::details-content{block-size:auto}
+}
+table.data{border-collapse:collapse;margin:8px 0;background:var(--surface)}
+table.data th,table.data td{border:1px solid var(--border-strong);padding:4px 10px;text-align:center}
+table.data th{background:var(--surface-2)}
+/* ---------- SVG drawing conventions ---------- */
+.handle{fill:var(--brand);stroke:#fff;stroke-width:2.5;cursor:grab;filter:drop-shadow(0 1px 2px rgba(0,0,0,.35))}
+.handle:hover{fill:var(--brand-ink)}
+.handle.dragging{cursor:grabbing}
+.lbl{font:600 15px "Times New Roman",serif;font-style:italic;fill:#1e293b;pointer-events:none}
+.lbl-s{font:13px "Segoe UI",sans-serif;fill:#64748b;pointer-events:none}
+.gridline{stroke:#eef2f7;stroke-width:1}
+.axis{stroke:#94a3b8;stroke-width:1.3}
+/* ---------- PURE HTML MATH TYPOGRAPHY ---------- */
+.math{font-family:"Cambria Math","Cambria","Times New Roman",serif;font-size:1.06em;white-space:nowrap}
+.math i,i.v{font-family:"Times New Roman",serif;font-style:italic}
+.eq{display:block;text-align:center;margin:.7em 0;font-family:"Cambria Math","Cambria","Times New Roman",serif;font-size:1.12em;line-height:2}
+.frac{display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;margin:0 .12em;line-height:1.2;font-size:.95em}
+.frac>span{display:block;padding:0 .25em;text-align:center}
+.frac>span:first-child{border-bottom:1.5px solid currentColor}
+.sqrt{white-space:nowrap}
+.sqrt>span{border-top:1.5px solid currentColor;padding:0 .12em;margin-left:.05em}
+.box{display:inline-block;min-width:1.6em;border:1.5px dashed var(--border-strong);border-radius:4px;text-align:center;padding:0 .2em}
+.hl1{color:var(--c1);font-weight:600}.hl2{color:var(--c2);font-weight:600}.hl3{color:var(--c3);font-weight:600}.hl4{color:var(--c4);font-weight:600}
+/* ---------- GeoGebra cards ---------- */
+.ggb-card{background:var(--ggb-bg);border:1px solid var(--ggb-border);border-radius:var(--radius);padding:14px 16px;margin:16px 0}
+.ggb-head{display:flex;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:4px}
+.ggb-badge{background:var(--ggb);color:#fff;font-size:.72rem;font-weight:700;letter-spacing:.04em;border-radius:6px;padding:2px 7px;text-transform:uppercase}
+.ggb-by{color:var(--muted);font-size:.85rem}
+.ggb-task{font-size:.95rem}
+.ggb-actions{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:8px}
+.ggb-card .btn{background:var(--ggb);border-color:var(--ggb);color:#fff}
+.ggb-card .btn.ghost{background:var(--surface);color:var(--ggb)}
+.ggb-note{color:var(--muted);font-size:.8rem}
+.ggb-frame{margin-top:12px;overflow:hidden;background:#ffffff;border:1px solid var(--line);border-radius:10px;position:relative;max-width:100%}
+.ggb-frame iframe{display:block;border:0;max-width:none;transform-origin:0 0}
+.ggb-scale-note{font-size:.78rem;color:var(--muted);margin-top:6px}
+/* ---------- Quick-check quiz ---------- */
+.quiz{border:1px solid var(--line);border-radius:var(--radius);padding:14px 16px;margin:18px 0;background:var(--surface-2)}
+.quiz-head{font-weight:700;color:var(--ok);margin-bottom:6px}
+.q-item{border-top:1px solid var(--line);padding:12px 0}
+.q-item:first-of-type{border-top:0}
+.q-top{display:flex;gap:8px;align-items:center;margin-bottom:4px}
+.q-no{font-weight:700;color:var(--muted)}
+.lv{font-size:.72rem;font-weight:700;border-radius:6px;padding:1px 7px}
+.lv1{background:var(--lv1-bg);color:var(--lv1-ink)}.lv2{background:var(--lv2-bg);color:var(--lv2-ink)}
+.q-item.done .q-no::after{content:" \2714";color:var(--ok)}
+.q-opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:8px;margin-top:8px}
+.q-opt{font:inherit;text-align:left;display:flex;gap:8px;align-items:center;background:var(--surface);border:1.5px solid var(--border-strong);border-radius:10px;padding:8px 12px;cursor:pointer;color:var(--ink)}
+.q-opt:hover:not(:disabled){border-color:var(--brand)}
+.q-opt:disabled{cursor:default}
+.q-letter{font-weight:700;color:var(--muted)}
+.q-opt.right{border-color:var(--ok);background:var(--ok-bg)}
+.q-opt.wrong{border-color:var(--bad);background:var(--bad-bg);opacity:.8}
+.q-input{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:8px}
+.q-fb{margin-top:8px;font-weight:600}
+.q-fb.ok{color:var(--ok)}.q-fb.bad{color:var(--bad)}
+.q-sol{margin-top:8px;background:var(--surface);border-left:4px solid var(--ok);border-radius:8px;padding:8px 12px;font-size:.95rem}
+.q-show{margin-left:4px}
+/* ---------- footer ---------- */
+.foot{border-top:1px solid var(--line);background:var(--card);padding:18px 0;font-size:.9rem}
+.foot .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
+#mx-errors{position:fixed;bottom:10px;left:10px;right:10px;background:var(--bad);color:#fff;padding:8px 12px;border-radius:8px;font:13px monospace;z-index:99}
+@media (max-width:640px){.sec{padding:18px 14px}.hero h1{font-size:1.55rem}.slider input[type=range]{width:130px}}
+@media print{.secnav,.top,.ggb-actions,.foot,.skip-link{display:none}.sec{box-shadow:none;border:1px solid #ccc;break-inside:avoid-page;content-visibility:visible}.hero{color:#000;background:none}}
+</style>
+<style>
+/* ---- Chapter-specific CSS ---- */
+.seg{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0}
+.seg button{font:inherit;font-size:.85rem;cursor:pointer;border:1px solid var(--border-strong);background:var(--surface);color:var(--ink);border-radius:8px;padding:4px 10px}
+.seg button:hover{border-color:var(--ch);color:var(--ch)}
+.seg button.on{background:var(--ch);border-color:var(--ch);color:#fff;font-weight:600}
+.rule-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px;margin:10px 0}
+.r-card{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:10px 13px;font-size:.94rem}
+.r-card b{display:block;font-size:.84rem;color:var(--muted);margin-bottom:3px}
+.ex-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px;margin-top:8px}
+.ex-col{background:var(--surface-2);border:1px solid var(--line);border-radius:10px;padding:10px 14px}
+.step-box{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:10px 13px;margin:8px 0;font-size:.94rem}
+.ex-steps{margin:6px 0 0;padding-left:1.3em}
+.ex-steps li{margin:4px 0}
+.vert-calc{display:inline-block;font-family:"Cambria Math","Cambria","Times New Roman",serif;font-size:1.05em;background:var(--surface-2);border:1px solid var(--line);border-radius:8px;padding:8px 14px;margin:6px 0;line-height:1.55}
+.vert-calc .vc-row{display:grid;grid-template-columns:2em 4.2em 4.2em 4.2em;text-align:right;gap:4px}
+.vert-calc .vc-line{border-top:1.5px solid var(--ink);margin-top:3px;padding-top:3px;font-weight:700}
+.badge-ok,.badge-warn,.badge-bad{display:inline-block;padding:2px 9px;border-radius:999px;font-weight:700;font-size:.82rem;margin:2px 0}
+.badge-ok{background:var(--ok-bg);color:var(--ok)}
+.badge-warn{background:var(--warn-bg);color:var(--warn)}
+.badge-bad{background:var(--bad-bg);color:var(--bad)}
+</style>
+</head>
+<body data-chapter="s1-ch10-simple-polynomials" style="--ch:#6366f1;--ch2:#4338ca">
+<a class="skip-link" href="#main-content">Skip to main content</a>
+
+<header class="top">
+  <div class="wrap top-in">
+    <a href="../../index.html#s1">&larr; S1 Math Hub 總目錄</a>
+    <div class="tools">
+      <span class="prog-pill" id="mx-prog">Quick checks: 0/0</span>
+      <button class="btn ghost sm" type="button" data-fs="-1" title="Smaller text" aria-label="Decrease text size">A&minus;</button>
+      <button class="btn ghost sm" type="button" data-fs="1" title="Larger text (projector)" aria-label="Increase text size">A+</button>
+      <button class="btn ghost sm" type="button" id="mx-theme" title="Switch theme (Auto / Light / Dark)" aria-label="Switch color theme">Theme: Auto</button>
+    </div>
+  </div>
+</header>
+
+<div class="hero">
+  <div class="wrap">
+    <p class="kicker">Secondary 1 &middot; Book 1B &middot; Chapter 10</p>
+    <h1>Manipulation of Simple Polynomials <span class="zh">簡單多項式的運算</span></h1>
+    <p class="lead">Master the laws of positive integral indices, unpack the anatomy and arrangement of polynomials, combine like terms visually with algebra tiles, and expand products using area-grid models.</p>
+    <div class="objectives">
+      <h3>Learning objectives</h3>
+      <ul>
+        <li>Apply the laws of indices <span class="math"><i>a</i><sup><i>m</i></sup> &times; <i>a</i><sup><i>n</i></sup> = <i>a</i><sup><i>m</i>+<i>n</i></sup></span> and <span class="math"><i>a</i><sup><i>m</i></sup> &divide; <i>a</i><sup><i>n</i></sup> = <i>a</i><sup><i>m</i>&minus;<i>n</i></sup></span> (<span class="math"><i>m</i> &gt; <i>n</i></span>, <span class="math"><i>a</i> &ne; 0</span>) to simplify expressions.</li>
+        <li>Identify coefficients, constant terms, degrees, and like terms of polynomials, arrange terms in ascending or descending powers, simplify polynomials, and evaluate them by substitution.</li>
+        <li>Add and subtract polynomials by removing brackets accurately and collecting like terms horizontally or vertically.</li>
+        <li>Multiply a polynomial by a monomial or another polynomial using the distributive law and area models.</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<nav class="secnav" aria-label="Chapter sections"><div class="wrap" id="secnav-in"></div></nav>
+
+<main class="wrap" id="main-content" tabindex="-1">
+
+  <!-- ==================== SECTION 10.1 ==================== -->
+  <section class="sec" id="s10-1" data-nav="10.1 Laws of Indices">
+    <div class="sec-head"><span class="sec-no">10.1</span><h2>Laws of Positive Integral Indices</h2></div>
+    <p class="obj">Objective: Understand and apply the multiplication and division laws of indices with positive integers (<span class="math"><i>m</i>, <i>n</i></span>).</p>
+
+    <div class="sub" id="s10-1a">
+      <h3><span class="tag">A</span> Law of Indices for <span class="math"><i>a</i><sup><i>m</i></sup> &times; <i>a</i><sup><i>n</i></sup> = <i>a</i><sup><i>m</i>+<i>n</i></sup></span></h3>
+
+      <div class="concept">
+        <h4>Key idea &mdash; Multiplying powers with the same base</h4>
+        <p>Recall index notation: <span class="math"><i>a</i><sup><i>m</i></sup> = <i>a</i> &times; <i>a</i> &times; &hellip; &times; <i>a</i></span> (<span class="math"><i>m</i></span> factors of <span class="math"><i>a</i></span>), where <span class="math"><i>a</i></span> is the <b>base</b> and <span class="math"><i>m</i></span> is the <b>index</b> (or exponent). Also remember <span class="math"><i>a</i><sup>1</sup> = <i>a</i></span>.</p>
+        <p>When we multiply two powers with the <b>same base</b> <span class="math"><i>a</i></span>, we count the total number of factors of <span class="math"><i>a</i></span>:</p>
+        <p class="eq"><i>a</i><sup><i>m</i></sup> &times; <i>a</i><sup><i>n</i></sup> = <span class="hl1">(<i>a</i> &times; &hellip; &times; <i>a</i>)</span> &times; <span class="hl2">(<i>a</i> &times; &hellip; &times; <i>a</i>)</span> = <i>a</i><sup><i>m</i> + <i>n</i></sup> &nbsp;&nbsp;(for positive integers <i>m</i>, <i>n</i>)</p>
+      </div>
+
+      <div class="note">
+        <b>Watch out!</b> Keep the base unchanged and <b>add</b> the indices &mdash; never multiply the indices! Also, different bases cannot be merged: <span class="math"><i>a</i><sup>3</sup> &times; <i>a</i><sup>2</sup> = <i>a</i><sup>5</sup></span> (NOT <span class="math"><i>a</i><sup>6</sup></span>), and <span class="math"><i>x</i><sup>3</sup> &times; <i>y</i><sup>2</sup></span> cannot be combined into a single power.
+      </div>
+
+      <div class="explore">
+        <h4>Exploration 10.1A &nbsp;Factor-Expansion Explorer: <span class="math"><i>a</i><sup><i>m</i></sup> &times; <i>a</i><sup><i>n</i></sup></span></h4>
+        <p class="task">Choose a base and adjust <span class="math"><i>m</i></span> and <span class="math"><i>n</i></span>. Watch how expanding each power into individual factors explains why the indices add up.</p>
+        <div class="seg" id="ex101a-base" role="group" aria-label="Base selector"></div>
+        <div class="stage">
+          <svg id="ex101a-svg" viewBox="0 0 600 250" aria-label="Factor expansion for multiplying powers"></svg>
+          <div class="side">
+            <div class="controls" id="ex101a-ctl"></div>
+            <div class="readout" id="ex101a-out"></div>
+          </div>
+        </div>
+        <p class="think">If <span class="math"><i>m</i> = 3</span> and <span class="math"><i>n</i> = 4</span>, why is <span class="math">2<sup>3</sup> &times; 2<sup>4</sup> = 2<sup>7</sup></span> instead of <span class="math">4<sup>7</sup></span> or <span class="math">2<sup>12</sup></span>?</p>
+      </div>
+
+      <div class="example">
+        <h4>Worked Example 10.1 &nbsp;Multiplying powers</h4>
+        <div class="ex-grid">
+          <div class="ex-col">
+            <p><b>(a)</b> <span class="math"><i>x</i><sup>5</sup> &times; <i>x</i> &times; <i>x</i><sup>3</sup></span></p>
+            <p><span class="math">= <i>x</i><sup>5 + 1 + 3</sup></span> &nbsp;<span class="pill">remember <i>x</i> = <i>x</i><sup>1</sup></span></p>
+            <p><span class="math">= <i>x</i><sup>9</sup></span></p>
+          </div>
+          <div class="ex-col">
+            <p><b>(b)</b> <span class="math">(&minus;2<i>a</i><sup>3</sup><i>b</i><sup>2</sup>)(5<i>a</i><sup>4</sup><i>b</i><sup>3</sup>)</span></p>
+            <p><span class="math">= (&minus;2 &times; 5)(<i>a</i><sup>3</sup> &times; <i>a</i><sup>4</sup>)(<i>b</i><sup>2</sup> &times; <i>b</i><sup>3</sup>)</span></p>
+            <p><span class="math">= &minus;10<i>a</i><sup>7</sup><i>b</i><sup>5</sup></span></p>
+          </div>
+        </div>
+      </div>
+
+      <div class="ggb-card" data-ggb="c9ay6af9" data-title="Laws of Exponents 1: Multiplying powers of the same base" data-author="Oscar Arcera L&oacute;pez" data-h="500">
+        <p>Adjust the base and exponents in this GeoGebra applet to check how multiplying powers with the same base combines their exponents.</p>
+      </div>
+    </div>
+
+    <div class="sub" id="s10-1b">
+      <h3><span class="tag">B</span> Law of Indices for <span class="math"><i>a</i><sup><i>m</i></sup> &divide; <i>a</i><sup><i>n</i></sup> = <i>a</i><sup><i>m</i>&minus;<i>n</i></sup></span> (<span class="math"><i>m</i> &gt; <i>n</i></span>)</h3>
+
+      <div class="concept">
+        <h4>Key idea &mdash; Dividing powers with the same non-zero base</h4>
+        <p>Write <span class="math"><i>a</i><sup><i>m</i></sup> &divide; <i>a</i><sup><i>n</i></sup></span> as a fraction and cancel matching factors of <span class="math"><i>a</i></span> from the numerator and denominator (for <span class="math"><i>a</i> &ne; 0</span>):</p>
+        <p class="eq"><span class="frac"><span><i>a</i><sup><i>m</i></sup></span><span><i>a</i><sup><i>n</i></sup></span></span> = <i>a</i><sup><i>m</i> &minus; <i>n</i></sup> &nbsp;&nbsp;(where <i>a</i> &ne; 0 and positive integers <i>m</i> &gt; <i>n</i>)</p>
+        <p>When <span class="math"><i>m</i> = <i>n</i></span> and <span class="math"><i>a</i> &ne; 0</span>, every factor cancels out, leaving <span class="math"><span class="frac"><span><i>a</i><sup><i>m</i></sup></span><span><i>a</i><sup><i>m</i></sup></span></span> = 1</span>.</p>
+      </div>
+
+      <div class="explore">
+        <h4>Exploration 10.1B &nbsp;Cancelling Factors: <span class="math"><i>a</i><sup><i>m</i></sup> &divide; <i>a</i><sup><i>n</i></sup></span></h4>
+        <p class="task">Set <span class="math"><i>m</i></span> and <span class="math"><i>n</i></span> (<span class="math"><i>m</i> &gt; <i>n</i></span>) and choose a base. Observe how each denominator factor cancels one numerator factor.</p>
+        <div class="seg" id="ex101b-base" role="group" aria-label="Division base selector"></div>
+        <div class="stage">
+          <svg id="ex101b-svg" viewBox="0 0 600 250" aria-label="Cancelling numerator and denominator factors"></svg>
+          <div class="side">
+            <div class="controls" id="ex101b-ctl"></div>
+            <div class="readout" id="ex101b-out"></div>
+          </div>
+        </div>
+        <p class="think">When <span class="math"><i>m</i> = 6</span> and <span class="math"><i>n</i> = 2</span>, how many pairs cancel out, and why is <span class="math"><i>a</i><sup>6</sup> &divide; <i>a</i><sup>2</sup></span> equal to <span class="math"><i>a</i><sup>4</sup></span> instead of <span class="math"><i>a</i><sup>3</sup></span>?</p>
+      </div>
+
+      <div class="example">
+        <h4>Worked Example 10.2 &nbsp;Dividing powers &amp; mixed operations</h4>
+        <div class="ex-grid">
+          <div class="ex-col">
+            <p><b>(a)</b> <span class="math"><i>y</i><sup>9</sup> &divide; <i>y</i><sup>4</sup></span></p>
+            <p><span class="math">= <i>y</i><sup>9 &minus; 4</sup> = <i>y</i><sup>5</sup></span></p>
+          </div>
+          <div class="ex-col">
+            <p><b>(b)</b> <span class="math"><span class="frac"><span>18<i>p</i><sup>6</sup><i>q</i><sup>4</sup></span><span>&minus;6<i>p</i><sup>2</sup><i>q</i></span></span></span></p>
+            <p><span class="math">= <span class="frac"><span>18</span><span>&minus;6</span></span> &times; <i>p</i><sup>6 &minus; 2</sup> &times; <i>q</i><sup>4 &minus; 1</sup> = &minus;3<i>p</i><sup>4</sup><i>q</i><sup>3</sup></span></p>
+          </div>
+          <div class="ex-col">
+            <p><b>(c)</b> <span class="math"><span class="frac"><span><i>m</i><sup>4</sup> &times; <i>m</i><sup>5</sup></span><span><i>m</i><sup>3</sup></span></span></span></p>
+            <p><span class="math">= <span class="frac"><span><i>m</i><sup>4 + 5</sup></span><span><i>m</i><sup>3</sup></span></span> = <i>m</i><sup>9 &minus; 3</sup> = <i>m</i><sup>6</sup></span></p>
+          </div>
+        </div>
+      </div>
+
+      <div class="ggb-card" data-ggb="cchc9h3b" data-title="Laws of Exponents 2: Dividing Powers of the same base" data-author="Oscar Arcera L&oacute;pez" data-h="500">
+        <p>Experiment with dividing powers of the same base and observe how factors cancel in the fraction.</p>
+      </div>
+
+      <div data-quiz="q10-1"></div>
+    </div>
+  </section>
+
+  <!-- ==================== SECTION 10.2 ==================== -->
+  <section class="sec" id="s10-2" data-nav="10.2 Polynomials">
+    <div class="sec-head"><span class="sec-no">10.2</span><h2>Polynomials</h2></div>
+    <p class="obj">Objective: Understand monomials and polynomials, identify coefficients, constant terms and degrees, arrange terms in order, simplify like terms, and evaluate polynomials.</p>
+
+    <div class="sub" id="s10-2a">
+      <h3><span class="tag">A</span> Basic Concepts of Monomials and Polynomials</h3>
+
+      <div class="concept">
+        <h4>Key idea &mdash; Terms, coefficients, degree and like terms</h4>
+        <div class="rule-grid">
+          <div class="r-card"><b>Monomial (單項式)</b>A single number, variable, or product of numbers and variables with non-negative integer indices, e.g. <span class="math">7</span>, <span class="math">&minus;3<i>x</i></span>, <span class="math">4<i>x</i><sup>2</sup><i>y</i></span>. (Note: <span class="math"><span class="frac"><span>5</span><span><i>x</i></span></span></span> is NOT a monomial because <span class="math"><i>x</i></span> is in the denominator.)</div>
+          <div class="r-card"><b>Polynomial (多項式)</b>A monomial or a sum/difference of monomials. Special names: <b>binomial</b> (2 terms, e.g. <span class="math">2<i>x</i> + 1</span>) and <b>trinomial</b> (3 terms, e.g. <span class="math"><i>x</i><sup>2</sup> &minus; 4<i>x</i> + 3</span>).</div>
+          <div class="r-card"><b>Coefficient &amp; Constant term</b>In <span class="math">&minus;5<i>x</i><sup>2</sup> + <i>x</i> &minus; 8</span>, the coefficient of <span class="math"><i>x</i><sup>2</sup></span> is <span class="math">&minus;5</span>, the coefficient of <span class="math"><i>x</i></span> is <span class="math">1</span>, and the <b>constant term</b> (no variable) is <span class="math">&minus;8</span>.</div>
+          <div class="r-card"><b>Degree (次數)</b>The degree of a monomial is the <b>sum of the indices of its variables</b> (a non-zero constant has degree 0). The <b>degree of a polynomial</b> is the highest degree among all its terms.</div>
+        </div>
+        <p><b>Like terms (同類項)</b> have the exact same variable parts (same letters with the same indices), such as <span class="math">3<i>x</i><sup>2</sup><i>y</i></span> and <span class="math">&minus;7<i>x</i><sup>2</sup><i>y</i></span>. Terms like <span class="math">3<i>x</i><sup>2</sup><i>y</i></span> and <span class="math">3<i>xy</i><sup>2</sup></span> are <b>unlike terms</b>.</p>
+      </div>
+
+      <div class="ggb-card" data-ggb="RmGdnAyG" data-title="Terms about Polynomials 多項式的用語" data-author="Alex CHIK" data-h="500">
+        <p>Click through examples of polynomials to practise identifying number of terms, coefficients, constant term and degree.</p>
+      </div>
+    </div>
+
+    <div class="sub" id="s10-2b">
+      <h3><span class="tag">B</span> Arrangement of Terms</h3>
+
+      <div class="concept">
+        <h4>Key idea &mdash; Descending and ascending powers</h4>
+        <p>To keep polynomials tidy and easy to compare, we arrange the terms according to the index of a chosen variable:</p>
+        <ul class="ex-steps">
+          <li><b>Descending powers of <span class="math"><i>x</i></span> (降冪排列):</b> indices go from highest down to constant term, e.g. <span class="math">4<i>x</i><sup>3</sup> &minus; 2<i>x</i><sup>2</sup> + 5<i>x</i> &minus; 7</span>.</li>
+          <li><b>Ascending powers of <span class="math"><i>x</i></span> (升冪排列):</b> constant term first, then increasing powers of <span class="math"><i>x</i></span>, e.g. <span class="math">&minus;7 + 5<i>x</i> &minus; 2<i>x</i><sup>2</sup> + 4<i>x</i><sup>3</sup></span>.</li>
+        </ul>
+      </div>
+
+      <div class="explore">
+        <h4>Exploration 10.2A &nbsp;Polynomial Anatomy Inspector &amp; Power Sorter</h4>
+        <p class="task">Pick a polynomial and switch between <b>As given</b>, <b>Descending powers</b>, and <b>Ascending powers</b>. Inspect every term&rsquo;s sign, coefficient, variable index and degree.</p>
+        <div class="seg" id="ex102a-presets" role="group" aria-label="Polynomial presets"></div>
+        <div class="seg" id="ex102a-order" role="group" aria-label="Arrangement order"></div>
+        <div class="stage">
+          <svg id="ex102a-svg" viewBox="0 0 600 250" aria-label="Polynomial anatomy cards and sorting"></svg>
+          <div class="side">
+            <div class="readout" id="ex102a-out"></div>
+          </div>
+        </div>
+        <p class="think">When you move a term like <span class="math">&minus;3<i>x</i><sup>2</sup></span> to the front in descending order, why must the minus sign travel with the <span class="math">3<i>x</i><sup>2</sup></span>?</p>
+      </div>
+
+      <div class="ggb-card" data-ggb="qyfusc4r" data-title="Polynomial in ascending powers of x" data-author="Alex CHIK" data-h="500">
+        <p>Practise reordering polynomial terms into ascending powers of <span class="math"><i>x</i></span> and check your arrangement interactively.</p>
+      </div>
+    </div>
+
+    <div class="sub" id="s10-2c">
+      <h3><span class="tag">C</span> Simplification of Polynomials</h3>
+
+      <div class="concept">
+        <h4>Key idea &mdash; Collecting like terms</h4>
+        <p>A polynomial is simplified by grouping <b>like terms</b> together and adding or subtracting their coefficients, then writing the result in descending (or ascending) powers:</p>
+        <p class="eq">4<i>x</i><sup>2</sup> &minus; 3<i>x</i> + 5 &minus; <i>x</i><sup>2</sup> + 7<i>x</i> &minus; 2 = <span class="hl1">(4 &minus; 1)<i>x</i><sup>2</sup></span> + <span class="hl2">(&minus;3 + 7)<i>x</i></span> + <span class="hl3">(5 &minus; 2)</span> = 3<i>x</i><sup>2</sup> + 4<i>x</i> + 3</p>
+      </div>
+
+      <div class="example">
+        <h4>Worked Example 10.3 &nbsp;Anatomy, simplification &amp; arrangement</h4>
+        <p>Consider <span class="math">3<i>x</i> &minus; 4<i>x</i><sup>3</sup> + 2 + 5<i>x</i><sup>3</sup> &minus; 7<i>x</i> &minus; 6</span>.</p>
+        <div class="step-box">
+          <p><b>(a) Simplify:</b> group like terms: <span class="math">(&minus;4<i>x</i><sup>3</sup> + 5<i>x</i><sup>3</sup>) + (3<i>x</i> &minus; 7<i>x</i>) + (2 &minus; 6) = <i>x</i><sup>3</sup> &minus; 4<i>x</i> &minus; 4</span>.</p>
+          <p><b>(b)</b> In descending powers of <span class="math"><i>x</i></span>: <span class="math"><i>x</i><sup>3</sup> &minus; 4<i>x</i> &minus; 4</span> (degree = <span class="math">3</span>, coefficient of <span class="math"><i>x</i><sup>2</sup></span> is <span class="math">0</span>, constant term = <span class="math">&minus;4</span>).</p>
+          <p><b>(c)</b> In ascending powers of <span class="math"><i>x</i></span>: <span class="math">&minus;4 &minus; 4<i>x</i> + <i>x</i><sup>3</sup></span>.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="sub" id="s10-2d">
+      <h3><span class="tag">D</span> Value of a Polynomial</h3>
+
+      <div class="concept">
+        <h4>Key idea &mdash; Substitution into a polynomial</h4>
+        <p>To find the <b>value of a polynomial</b> for a given value of the variable, replace every occurrence of the variable with that number (always use <b>brackets</b> when substituting negative numbers!) and calculate.</p>
+        <p class="eq">For <span class="math"><i>P</i>(<i>x</i>) = 2<i>x</i><sup>2</sup> &minus; 3<i>x</i> + 1</span> when <span class="math"><i>x</i> = &minus;2</span>: &nbsp; <span class="math">2(&minus;2)<sup>2</sup> &minus; 3(&minus;2) + 1 = 2(4) + 6 + 1 = 15</span></p>
+      </div>
+
+      <div class="note">
+        <b>Tip:</b> Always simplify a polynomial <i>before</i> substituting numbers if possible &mdash; fewer terms means faster calculation and fewer sign errors! Also remember <span class="math">(&minus;2)<sup>2</sup> = +4</span> whereas <span class="math">&minus;2<sup>2</sup> = &minus;4</span>.
+      </div>
+
+      <div class="explore">
+        <h4>Exploration 10.2B &nbsp;Polynomial Value Evaluator</h4>
+        <p class="task">Select a polynomial and drag the <span class="math"><i>x</i></span> slider from <span class="math">&minus;4</span> to <span class="math">4</span>. Watch each term&rsquo;s signed contribution and the total value.</p>
+        <div class="seg" id="ex102d-presets" role="group" aria-label="Evaluator polynomial presets"></div>
+        <div class="stage">
+          <svg id="ex102d-svg" viewBox="0 0 600 250" aria-label="Term contributions to polynomial value"></svg>
+          <div class="side">
+            <div class="controls" id="ex102d-ctl"></div>
+            <div class="readout" id="ex102d-out"></div>
+          </div>
+        </div>
+        <p class="think">Look at the <span class="math"><i>x</i><sup>2</sup></span> term when <span class="math"><i>x</i></span> changes from <span class="math">+3</span> to <span class="math">&minus;3</span>. Why does the <span class="math"><i>x</i><sup>2</sup></span> bar keep the same sign, while the <span class="math"><i>x</i></span> bar flips sign?</p>
+      </div>
+
+      <div class="ggb-card" data-ggb="sp6qrvwK" data-title="Value of Polynomial(多項式的值)" data-author="chisunch1" data-h="500">
+        <p>Test different values of <span class="math"><i>x</i></span> (positive, zero and negative) and verify the evaluated polynomial step by step.</p>
+      </div>
+
+      <div data-quiz="q10-2"></div>
+    </div>
+  </section>
+
+  <!-- ==================== SECTION 10.3 ==================== -->
+  <section class="sec" id="s10-3" data-nav="10.3 Add &amp; Subtract">
+    <div class="sec-head"><span class="sec-no">10.3</span><h2>Addition and Subtraction of Polynomials</h2></div>
+    <p class="obj">Objective: Remove brackets accurately using sign rules and add or subtract polynomials horizontally and vertically.</p>
+
+    <div class="concept">
+      <h4>Key idea &mdash; Removing brackets &amp; collecting like terms</h4>
+      <div class="rule-grid">
+        <div class="r-card"><b>Plus sign before brackets: <span class="math">+( &hellip; )</span></b>Keep the sign of every term inside unchanged:<br><span class="math">+(3<i>x</i><sup>2</sup> &minus; 2<i>x</i> + 1) = +3<i>x</i><sup>2</sup> &minus; 2<i>x</i> + 1</span></div>
+        <div class="r-card"><b>Minus sign before brackets: <span class="math">&minus;( &hellip; )</span></b>Reverse (flip) the sign of <b>every</b> term inside:<br><span class="math">&minus;(3<i>x</i><sup>2</sup> &minus; 2<i>x</i> + 1) = &minus;3<i>x</i><sup>2</sup> + 2<i>x</i> &minus; 1</span></div>
+      </div>
+      <p><b>Two methods:</b> <b>Horizontal method</b> (remove brackets, group like terms, simplify) or <b>Vertical method</b> (align like terms in columns, leaving space or <span class="math">0</span> for missing powers).</p>
+    </div>
+
+    <div class="note">
+      <b>Most common error in S1 algebra:</b> forgetting to flip the signs of the 2nd and 3rd terms after a minus sign! Remember <span class="math">&minus;(<i>a</i> &minus; <i>b</i> + <i>c</i>) = &minus;<i>a</i> + <i>b</i> &minus; <i>c</i></span>.
+    </div>
+
+    <div class="explore">
+      <h4>Exploration 10.3 &nbsp;Bracket Remover &amp; Algebra-Tile Zero-Pair Combiner</h4>
+      <p class="task">Switch between <b>Addition (+)</b> and <b>Subtraction (&minus;)</b>, choose a pair of polynomials, and step through removing brackets and cancelling positive/negative zero pairs.</p>
+      <div class="seg" id="ex103-op" role="group" aria-label="Operation toggle"></div>
+      <div class="seg" id="ex103-presets" role="group" aria-label="Polynomial pair presets"></div>
+      <div class="seg" id="ex103-step" role="group" aria-label="Step selector"></div>
+      <div class="stage">
+        <svg id="ex103-svg" viewBox="0 0 600 280" aria-label="Algebra tiles zero-pair combiner"></svg>
+        <div class="side">
+          <div class="readout" id="ex103-out"></div>
+        </div>
+      </div>
+      <p class="think">When you switch from Addition to Subtraction, what happens to all the tiles of the second polynomial? Why do a positive tile and a negative tile of the same size cancel to zero?</p>
+    </div>
+
+    <div class="example">
+      <h4>Worked Example 10.4 &nbsp;Horizontal &amp; vertical subtraction</h4>
+      <p>Simplify <span class="math">(4<i>x</i><sup>2</sup> &minus; 3<i>x</i> + 5) &minus; (2<i>x</i><sup>2</sup> + 5<i>x</i> &minus; 1)</span>.</p>
+      <div class="ex-grid">
+        <div class="ex-col">
+          <p><b>Horizontal method:</b></p>
+          <p><span class="math">= 4<i>x</i><sup>2</sup> &minus; 3<i>x</i> + 5 &minus; 2<i>x</i><sup>2</sup> &minus; 5<i>x</i> + 1</span></p>
+          <p><span class="math">= (4 &minus; 2)<i>x</i><sup>2</sup> + (&minus;3 &minus; 5)<i>x</i> + (5 + 1)</span></p>
+          <p><span class="math">= 2<i>x</i><sup>2</sup> &minus; 8<i>x</i> + 6</span></p>
+        </div>
+        <div class="ex-col">
+          <p><b>Vertical method:</b></p>
+          <div class="vert-calc">
+            <div class="vc-row"><span></span><span>4<i>x</i><sup>2</sup></span><span>&minus;3<i>x</i></span><span>+5</span></div>
+            <div class="vc-row"><span>&minus;)</span><span>2<i>x</i><sup>2</sup></span><span>+5<i>x</i></span><span>&minus;1</span></div>
+            <div class="vc-row vc-line"><span></span><span>2<i>x</i><sup>2</sup></span><span>&minus;8<i>x</i></span><span>+6</span></div>
+          </div>
+        </div>
+      </div>
+      <p style="margin-top:8px"><b>Everyday link:</b> If a pen costs <span class="math">HK&#36;(2<i>x</i> + 5)</span> and a ruler costs <span class="math">HK&#36;(<i>x</i> &minus; 2)</span>, the pen costs <span class="math">(2<i>x</i> + 5) &minus; (<i>x</i> &minus; 2) = HK&#36;(<i>x</i> + 7)</span> more than the ruler.</p>
+    </div>
+
+    <div class="ggb-card" data-ggb="tc8EDgVa" data-title="Algebra Tiles for adding and subtracting simple polynomials" data-author="Christopher G. Burke, Duane Habecker" data-h="520">
+      <p>Drag positive and negative algebra tiles on the mat to build two polynomials, combine like tiles and remove zero pairs.</p>
+    </div>
+
+    <div class="ggb-card" data-ggb="yecsnjkd" data-title="Addition and Subtraction of Polynomials (多項式的加法和減法)" data-author="現代中學數學" data-h="500">
+      <p>Practise horizontal and vertical addition and subtraction of polynomials step by step.</p>
+    </div>
+
+    <div data-quiz="q10-3"></div>
+  </section>
+
+  <!-- ==================== SECTION 10.4 ==================== -->
+  <section class="sec" id="s10-4" data-nav="10.4 Multiplication">
+    <div class="sec-head"><span class="sec-no">10.4</span><h2>Multiplication of Polynomials</h2></div>
+    <p class="obj">Objective: Apply the distributive law to multiply a polynomial by a monomial, and expand products of binomials and polynomials using area grids and term-by-term expansion.</p>
+
+    <div class="sub" id="s10-4a">
+      <h3><span class="tag">A</span> Distributive Law of Multiplication (Monomial &times; Polynomial)</h3>
+
+      <div class="concept">
+        <h4>Key idea &mdash; Distributing a monomial across every term</h4>
+        <p>By the <b>distributive law</b>, multiplying a monomial by a polynomial multiplies the monomial by <b>every single term</b> inside the brackets (using the index law <span class="math"><i>a</i><sup><i>m</i></sup> &times; <i>a</i><sup><i>n</i></sup> = <i>a</i><sup><i>m</i>+<i>n</i></sup></span> when needed):</p>
+        <p class="eq"><span class="hl1"><i>a</i></span>(<span class="hl2"><i>b</i></span> + <span class="hl3"><i>c</i></span>) = <span class="hl1"><i>a</i></span><span class="hl2"><i>b</i></span> + <span class="hl1"><i>a</i></span><span class="hl3"><i>c</i></span> &nbsp;&nbsp;&nbsp; and &nbsp;&nbsp;&nbsp; (<span class="hl2"><i>b</i></span> + <span class="hl3"><i>c</i></span>)<span class="hl1"><i>a</i></span> = <span class="hl2"><i>b</i></span><span class="hl1"><i>a</i></span> + <span class="hl3"><i>c</i></span><span class="hl1"><i>a</i></span></p>
+      </div>
+
+      <div class="explore">
+        <h4>Exploration 10.4A &nbsp;Area-Grid Explorer: Monomial &times; Polynomial</h4>
+        <p class="task">Choose the outside monomial factor and adjust the polynomial terms inside the brackets. Watch each rectangle region show one partial product.</p>
+        <div class="seg" id="ex104a-mono" role="group" aria-label="Monomial factor selector"></div>
+        <div class="stage">
+          <svg id="ex104a-svg" viewBox="0 0 600 240" aria-label="Area grid for monomial times polynomial"></svg>
+          <div class="side">
+            <div class="controls" id="ex104a-ctl"></div>
+            <div class="readout" id="ex104a-out"></div>
+          </div>
+        </div>
+        <p class="think">When you multiply <span class="math">&minus;2<i>x</i>(3<i>x</i> &minus; 4)</span>, why does the second partial product become positive (<span class="math">+8<i>x</i></span>)?</p>
+      </div>
+
+      <div class="example">
+        <h4>Worked Example 10.5 &nbsp;Monomial &times; polynomial</h4>
+        <div class="ex-grid">
+          <div class="ex-col">
+            <p><b>(a)</b> <span class="math">3<i>x</i>(2<i>x</i><sup>2</sup> &minus; 4<i>x</i> + 5)</span></p>
+            <p><span class="math">= 3<i>x</i>(2<i>x</i><sup>2</sup>) + 3<i>x</i>(&minus;4<i>x</i>) + 3<i>x</i>(5)</span></p>
+            <p><span class="math">= 6<i>x</i><sup>3</sup> &minus; 12<i>x</i><sup>2</sup> + 15<i>x</i></span></p>
+          </div>
+          <div class="ex-col">
+            <p><b>(b)</b> <span class="math">2<i>a</i>(<i>a</i> &minus; 3) &minus; <i>a</i>(4<i>a</i> &minus; 5)</span></p>
+            <p><span class="math">= 2<i>a</i><sup>2</sup> &minus; 6<i>a</i> &minus; 4<i>a</i><sup>2</sup> + 5<i>a</i></span></p>
+            <p><span class="math">= &minus;2<i>a</i><sup>2</sup> &minus; <i>a</i></span></p>
+          </div>
+        </div>
+      </div>
+
+      <div class="ggb-card" data-ggb="kagpwpdx" data-title="Multiplying Monomials with Polynomials Using Area Models" data-author="GeoGebra Content Team" data-h="500">
+        <p>Explore how the total area of partitioned rectangles represents the distributive law for monomial times polynomial.</p>
+      </div>
+
+      <div class="ggb-card" data-ggb="dej5npcb" data-title="Area Model for Distributive Laws 分配律的面積模型" data-author="Cody Taggart" data-h="500">
+        <p>Adjust side lengths in the area model and connect each sub-rectangle to a term of the expanded expression.</p>
+      </div>
+    </div>
+
+    <div class="sub" id="s10-4b">
+      <h3><span class="tag">B</span> Multiplication of Binomials and Polynomials</h3>
+
+      <div class="concept">
+        <h4>Key idea &mdash; Every term in the first &times; every term in the second</h4>
+        <p>Apply the distributive law twice (or use an <b>area grid / box method</b>) so every term in the first bracket multiplies every term in the second bracket, then collect like terms:</p>
+        <p class="eq">(<i>a</i> + <i>b</i>)(<i>c</i> + <i>d</i>) = <i>a</i>(<i>c</i> + <i>d</i>) + <i>b</i>(<i>c</i> + <i>d</i>) = <i>ac</i> + <i>ad</i> + <i>bc</i> + <i>bd</i></p>
+      </div>
+
+      <div class="note">
+        <b>Don&rsquo;t forget the middle terms!</b> A classic mistake is writing <span class="math">(<i>x</i> + 3)(<i>x</i> + 2) = <i>x</i><sup>2</sup> + 6</span>. The grid has <b>4 cells</b>, not 2 &mdash; the two <span class="math"><i>x</i></span>-cells (<span class="math">2<i>x</i> + 3<i>x</i> = 5<i>x</i></span>) must also be included!
+      </div>
+
+      <div class="explore">
+        <h4>Exploration 10.4B &nbsp;Area-Grid Box Multiplier for Polynomials</h4>
+        <p class="task">Choose <b>Binomial &times; Binomial (2&times;2)</b> or <b>Binomial &times; Trinomial (2&times;3)</b> and adjust the coefficients. Notice how like-degree cells line up diagonally to combine!</p>
+        <div class="seg" id="ex104b-mode" role="group" aria-label="Grid size mode"></div>
+        <div class="stage">
+          <svg id="ex104b-svg" viewBox="0 0 600 270" aria-label="Area grid box multiplier"></svg>
+          <div class="side">
+            <div class="controls" id="ex104b-ctl"></div>
+            <div class="readout" id="ex104b-out"></div>
+          </div>
+        </div>
+        <p class="think">In a <span class="math">2 &times; 2</span> binomial product <span class="math">(<i>ax</i> + <i>b</i>)(<i>cx</i> + <i>d</i>)</span>, which two cells of the grid are always like terms?</p>
+      </div>
+
+      <div class="example">
+        <h4>Worked Example 10.6 &nbsp;Binomial &times; binomial and binomial &times; trinomial</h4>
+        <div class="ex-grid">
+          <div class="ex-col">
+            <p><b>(a)</b> <span class="math">(2<i>x</i> &minus; 3)(<i>x</i> + 5)</span></p>
+            <p><span class="math">= 2<i>x</i>(<i>x</i> + 5) &minus; 3(<i>x</i> + 5)</span></p>
+            <p><span class="math">= 2<i>x</i><sup>2</sup> + 10<i>x</i> &minus; 3<i>x</i> &minus; 15</span></p>
+            <p><span class="math">= 2<i>x</i><sup>2</sup> + 7<i>x</i> &minus; 15</span></p>
+          </div>
+          <div class="ex-col">
+            <p><b>(b)</b> <span class="math">(<i>x</i> + 2)(<i>x</i><sup>2</sup> &minus; 3<i>x</i> + 4)</span></p>
+            <p><span class="math">= <i>x</i>(<i>x</i><sup>2</sup> &minus; 3<i>x</i> + 4) + 2(<i>x</i><sup>2</sup> &minus; 3<i>x</i> + 4)</span></p>
+            <p><span class="math">= <i>x</i><sup>3</sup> &minus; 3<i>x</i><sup>2</sup> + 4<i>x</i> + 2<i>x</i><sup>2</sup> &minus; 6<i>x</i> + 8</span></p>
+            <p><span class="math">= <i>x</i><sup>3</sup> &minus; <i>x</i><sup>2</sup> &minus; 2<i>x</i> + 8</span></p>
+          </div>
+        </div>
+      </div>
+
+      <div class="ggb-card" data-ggb="Vqt3dwtG" data-title="Binomial Products using the Area Model" data-author="Joshua Harnwell" data-h="520">
+        <p>Adjust the binomial factors and observe how the four regions of the area model combine into a simplified quadratic expression.</p>
+      </div>
+
+      <div data-quiz="q10-4"></div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <span>&larr; <a href="../s1-ch09-areas-volumes-1/index.html">Chapter 9: Areas and Volumes (I)</a></span>
+    <span><a href="../s1-ch11-angles-related-to-lines/index.html">Chapter 11: Angles related to Lines</a> &rarr;</span>
+  </div>
+</footer>
+<div id="mx-errors" role="alert" hidden></div>
+
+<script>
+/* =====================================================================
+   F2 MATH INTERACTIVE — SHARED TOOLKIT "MX" v1
+   Keep this <script> block IDENTICAL in every chapter (copy verbatim).
+   RULES: no template literals, no literal dollar sign anywhere.
+   ===================================================================== */
+(function(){
+'use strict';
+var MX = window.MX = {};
+MX.errors = [];
+function showErr(msg){
+  MX.errors.push(msg);
+  var b = document.getElementById('mx-errors');
+  if (b){ b.hidden = false; b.textContent = 'Script error: ' + MX.errors.join(' | '); }
+}
+MX.reportError = showErr;
+window.addEventListener('error', function(e){ showErr(String(e.message || e)); });
+
+/* ---- DOM helpers ---- */
+MX.q = function(s, r){ return (r || document).querySelector(s); };
+MX.qa = function(s, r){ return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
+MX.el = function(tag, attrs, html){
+  var e = document.createElement(tag);
+  if (attrs){ for (var k in attrs){ if (k === 'class') e.className = attrs[k]; else e.setAttribute(k, attrs[k]); } }
+  if (html != null) e.innerHTML = html;
+  return e;
+};
+MX.NS = 'http://www.w3.org/2000/svg';
+MX.svg = function(tag, attrs, parent){
+  var e = document.createElementNS(MX.NS, tag);
+  if (attrs){ for (var k in attrs) e.setAttribute(k, attrs[k]); }
+  if (parent) parent.appendChild(e);
+  return e;
+};
+MX.attr = function(e, attrs){ for (var k in attrs) e.setAttribute(k, attrs[k]); return e; };
+MX.clear = function(e){ while (e.firstChild) e.removeChild(e.firstChild); return e; };
+
+/* ---- number helpers (output HTML strings) ---- */
+MX.clamp = function(x, a, b){ return Math.max(a, Math.min(b, x)); };
+MX.round = function(x, dp){ var p = Math.pow(10, dp || 0); return Math.round(x * p) / p; };
+MX.gcd = function(a, b){ a = Math.abs(a); b = Math.abs(b); while (b){ var t = b; b = a % b; a = t; } return a; };
+MX.lcm = function(a, b){ return Math.abs(a * b) / MX.gcd(a, b); };
+/* MX.num(x, dp): rounds to dp (default 2), drops trailing zeros, uses &minus; */
+MX.num = function(x, dp){
+  if (dp == null) dp = 2;
+  var r = MX.round(x, dp);
+  if (r === 0) return '0';
+  var s = String(Math.abs(r));
+  return (r < 0 ? '&minus;' : '') + s;
+};
+/* MX.fixed(x, dp): fixed decimals, uses &minus; */
+MX.fixed = function(x, dp){
+  var s = Math.abs(x).toFixed(dp);
+  return (x < 0 && Number(s) !== 0 ? '&minus;' : '') + s;
+};
+MX.frac = function(n, d){ return '<span class="frac"><span>' + n + '</span><span>' + d + '</span></span>'; };
+MX.sqrt = function(x){ return '<span class="sqrt">&radic;<span>' + x + '</span></span>'; };
+MX.v = function(name){ return '<i>' + name + '</i>'; };
+/* signed term for building expressions: MX.signed(-3) -> " &minus; 3", MX.signed(3) -> " + 3" */
+MX.signed = function(x, dp){ return (x < 0 ? ' &minus; ' : ' + ') + MX.num(Math.abs(x), dp); };
+
+/* ---- geometry helpers ---- */
+MX.rad = function(d){ return d * Math.PI / 180; };
+MX.deg = function(r){ return r * 180 / Math.PI; };
+MX.dist = function(a, b){ return Math.hypot(a.x - b.x, a.y - b.y); };
+MX.mid = function(a, b){ return { x: (a.x + b.x) / 2, y: (a.y + b.y) / 2 }; };
+/* angle ABC (at vertex B) in degrees, 0..180 */
+MX.angle = function(A, B, C){
+  var v1x = A.x - B.x, v1y = A.y - B.y, v2x = C.x - B.x, v2y = C.y - B.y;
+  var c = (v1x * v2x + v1y * v2y) / (Math.hypot(v1x, v1y) * Math.hypot(v2x, v2y) || 1);
+  return MX.deg(Math.acos(MX.clamp(c, -1, 1)));
+};
+/* SVG path for an angle arc at B between rays BA and BC, radius r */
+MX.arcPath = function(A, B, C, r){
+  var a1 = Math.atan2(A.y - B.y, A.x - B.x), a2 = Math.atan2(C.y - B.y, C.x - B.x);
+  var d = a2 - a1; while (d <= -Math.PI) d += 2 * Math.PI; while (d > Math.PI) d -= 2 * Math.PI;
+  var p1 = { x: B.x + r * Math.cos(a1), y: B.y + r * Math.sin(a1) };
+  var p2 = { x: B.x + r * Math.cos(a1 + d), y: B.y + r * Math.sin(a1 + d) };
+  return 'M' + B.x + ' ' + B.y + ' L' + p1.x + ' ' + p1.y + ' A' + r + ' ' + r + ' 0 0 ' + (d > 0 ? 1 : 0) + ' ' + p2.x + ' ' + p2.y + ' Z';
+};
+/* point on the angle bisector at B, distance r (for placing angle labels) */
+MX.bisectorPoint = function(A, B, C, r){
+  var a1 = Math.atan2(A.y - B.y, A.x - B.x), a2 = Math.atan2(C.y - B.y, C.x - B.x);
+  var d = a2 - a1; while (d <= -Math.PI) d += 2 * Math.PI; while (d > Math.PI) d -= 2 * Math.PI;
+  var m = a1 + d / 2;
+  return { x: B.x + r * Math.cos(m), y: B.y + r * Math.sin(m) };
+};
+
+/* ---- pointer / dragging ---- */
+MX.pointer = function(svg, evt){
+  var pt = svg.createSVGPoint(); pt.x = evt.clientX; pt.y = evt.clientY;
+  var m = svg.getScreenCTM(); if (!m) return { x: 0, y: 0 };
+  var p = pt.matrixTransform(m.inverse());
+  return { x: p.x, y: p.y };
+};
+/* MX.draggable(svg, element, { onMove: function(x,y){}, constrain: function(x,y){ return {x:..,y:..}; }, onEnd: fn }) */
+MX.draggable = function(svg, el, opts){
+  var active = false;
+  el.classList.add('drag'); el.style.touchAction = 'none';
+  el.addEventListener('pointerdown', function(e){ active = true; el.classList.add('dragging'); try { el.setPointerCapture(e.pointerId); } catch (err) {} e.preventDefault(); });
+  el.addEventListener('pointermove', function(e){
+    if (!active) return;
+    var p = MX.pointer(svg, e);
+    if (opts.constrain){ var c = opts.constrain(p.x, p.y); if (c) p = c; }
+    opts.onMove(p.x, p.y);
+  });
+  function end(){ if (active){ active = false; el.classList.remove('dragging'); if (opts.onEnd) opts.onEnd(); } }
+  el.addEventListener('pointerup', end); el.addEventListener('pointercancel', end);
+};
+
+/* ---- sliders ----
+   MX.slider(parentOrSelector, {label, min, max, step, value, format: fn(v)->html, onInput: fn(v)})
+   Calls onInput once immediately (unless silent:true). Returns the <input>. */
+MX.slider = function(parent, o){
+  var p = typeof parent === 'string' ? MX.q(parent) : parent;
+  var wrap = MX.el('label', { 'class': 'slider' });
+  wrap.appendChild(MX.el('span', { 'class': 'sl-lab' }, o.label || ''));
+  var inp = MX.el('input', { type: 'range', min: o.min, max: o.max, step: o.step || 1, value: o.value });
+  var out = MX.el('output', { 'class': 'sl-val' });
+  wrap.appendChild(inp); wrap.appendChild(out); p.appendChild(wrap);
+  function showVal(){ var v = parseFloat(inp.value); out.innerHTML = o.format ? o.format(v) : String(v); }
+  function upd(){ showVal(); if (o.onInput) o.onInput(parseFloat(inp.value)); }
+  inp.addEventListener('input', upd);
+  inp.refresh = upd;
+  showVal();
+  if (!o.silent && o.onInput) o.onInput(parseFloat(inp.value));
+  return inp;
+};
+
+/* ---- storage & progress ---- */
+var store = (function(){ try { var k = '__mx'; localStorage.setItem(k, k); localStorage.removeItem(k); return localStorage; } catch (e) { return null; } })();
+MX.store = store;
+MX.chapter = document.body.getAttribute('data-chapter') || 'unknown';
+var KEY = 'f2math:' + MX.chapter;
+var prog = { done: {} };
+try { if (store){ var saved = JSON.parse(store.getItem(KEY) || 'null'); if (saved && saved.done) prog.done = saved.done; } } catch (e) {}
+function updateProgress(){
+  var items = MX.qa('.q-item');
+  var n = 0;
+  items.forEach(function(it){ if (prog.done[it.getAttribute('data-qid')]){ n++; it.classList.add('done'); } });
+  var pill = document.getElementById('mx-prog');
+  if (pill) pill.textContent = 'Quick checks: ' + n + '/' + items.length;
+  if (store){ try { store.setItem(KEY, JSON.stringify({ done: prog.done, count: n, total: items.length, updated: Date.now() })); } catch (e) {} }
+}
+MX.markDone = function(qid){ prog.done[qid] = 1; updateProgress(); };
+
+/* ---- quick-check quiz ----
+   MX.quiz('q1-2a', [ item, ... ])  renders into <div data-quiz="q1-2a"></div>
+   item (multiple choice): { level:1|2, question_html, options:[html,...], answer: index, solution_html }
+   item (numeric):         { level, question_html, answer: number | [numbers], tol: 0.01, unit_html, solution_html }
+   item (short text):      { level, question_html, accept: ['3:4', ...], solution_html }   (compared ignoring spaces/case)
+   Numeric answers accept decimals, negatives and fractions such as 3/4 or -5/2. */
+function parseNum(s){
+  s = String(s).replace(/\s+/g, '').replace(/\u2212/g, '-');
+  if (s === '') return NaN;
+  if (s.indexOf('/') > 0){ var p = s.split('/'); if (p.length === 2) return parseFloat(p[0]) / parseFloat(p[1]); return NaN; }
+  return Number(s);
+}
+MX.parseNum = parseNum;
+function norm(s){ return String(s).toLowerCase().replace(/\s+/g, '').replace(/\u2212/g, '-'); }
+MX.quiz = function(id, items){
+  var box = MX.q('[data-quiz="' + id + '"]');
+  if (!box){ showErr('Quiz container missing: ' + id); return; }
+  box.classList.add('quiz');
+  box.appendChild(MX.el('div', { 'class': 'quiz-head' }, '&#10003; Quick Check'));
+  items.forEach(function(it, i){
+    var qid = id + '-' + (i + 1);
+    var card = MX.el('div', { 'class': 'q-item', 'data-qid': qid });
+    var lv = it.level ? '<span class="lv lv' + it.level + '">Level ' + it.level + '</span>' : '';
+    card.innerHTML = '<div class="q-top"><span class="q-no">Q' + (i + 1) + '</span>' + lv + '</div><div class="q-text">' + it.question_html + '</div>';
+    var fb = MX.el('div', { 'class': 'q-fb', 'aria-live': 'polite' }); fb.hidden = true;
+    var sol = MX.el('div', { 'class': 'q-sol' }, '<b>Solution</b><div>' + (it.solution_html || '') + '</div>'); sol.hidden = true;
+    var showBtn = MX.el('button', { 'class': 'btn ghost sm q-show', type: 'button' }, 'Show solution'); showBtn.hidden = true;
+    showBtn.addEventListener('click', function(){ sol.hidden = false; showBtn.hidden = true; });
+    function win(){ card.classList.add('answered'); fb.hidden = false; fb.className = 'q-fb ok'; fb.innerHTML = '&#10004; Correct!'; sol.hidden = false; showBtn.hidden = true; MX.markDone(qid); }
+    function lose(msg){ fb.hidden = false; fb.className = 'q-fb bad'; fb.innerHTML = msg || '&#10008; Not quite &mdash; try again.'; if (sol.hidden) showBtn.hidden = false; }
+    if (it.options){
+      var opts = MX.el('div', { 'class': 'q-opts' });
+      it.options.forEach(function(o, j){
+        var b = MX.el('button', { 'class': 'q-opt', type: 'button' }, '<span class="q-letter">' + String.fromCharCode(65 + j) + '</span><span>' + o + '</span>');
+        b.addEventListener('click', function(){
+          if (card.classList.contains('answered')) return;
+          if (j === it.answer){ b.classList.add('right'); MX.qa('.q-opt', opts).forEach(function(x){ x.disabled = true; }); win(); }
+          else { b.classList.add('wrong'); b.disabled = true; lose(); }
+        });
+        opts.appendChild(b);
+      });
+      card.appendChild(opts);
+    } else {
+      var row = MX.el('div', { 'class': 'q-input' });
+      var inp = MX.el('input', { type: 'text', inputmode: it.accept ? 'text' : 'decimal', placeholder: 'Your answer', 'aria-label': 'Answer' });
+      var chk = MX.el('button', { 'class': 'btn sm', type: 'button' }, 'Check');
+      row.appendChild(inp);
+      if (it.unit_html) row.appendChild(MX.el('span', null, it.unit_html));
+      row.appendChild(chk);
+      card.appendChild(row);
+      var check = function(){
+        if (card.classList.contains('answered')) return;
+        var ok = false;
+        if (it.accept){ var u = norm(inp.value); ok = it.accept.some(function(a){ return norm(a) === u; }); }
+        else {
+          var v = parseNum(inp.value);
+          if (isNaN(v)){ lose('Please enter a number (decimals or fractions like 3/4).'); return; }
+          var tol = it.tol != null ? it.tol : 1e-6;
+          var ans = [].concat(it.answer);
+          ok = ans.some(function(a){ return Math.abs(v - a) <= tol; });
+        }
+        if (ok){ inp.disabled = true; chk.disabled = true; win(); } else lose();
+      };
+      chk.addEventListener('click', check);
+      inp.addEventListener('keydown', function(e){ if (e.key === 'Enter' && !e.isComposing && e.keyCode !== 229){ e.preventDefault(); check(); } });
+    }
+    card.appendChild(fb); card.appendChild(showBtn); card.appendChild(sol);
+    box.appendChild(card);
+  });
+};
+
+/* ---- GeoGebra sample cards (lazy-loaded; page works fully offline without them) ----
+   <div class="ggb-card" data-ggb="MATERIAL_ID" data-w="1000" data-h="690" data-title="..." data-author="..."><p>Task...</p></div> */
+MX.ggbInit = function(){
+  MX.qa('.ggb-card[data-ggb]').forEach(function(c){
+    if (c.getAttribute('data-ready')) return;
+    c.setAttribute('data-ready', '1');
+    var id = c.getAttribute('data-ggb');
+    var title = c.getAttribute('data-title') || 'GeoGebra applet';
+    var author = c.getAttribute('data-author');
+    var rawW = parseInt(c.getAttribute('data-w') || '0', 10);
+    var nh = parseInt(c.getAttribute('data-h') || '520', 10);
+    var stb = c.getAttribute('data-stb') === '1';
+    var ai = c.getAttribute('data-ai') === '1';
+    var mb = c.getAttribute('data-mb') === '1';
+    var sri = c.getAttribute('data-sri') !== '0';
+    var sdz = c.getAttribute('data-sdz') !== '0';
+    var url = 'https://www.geogebra.org/m/' + id;
+    var task = c.innerHTML;
+    c.innerHTML = '<div class="ggb-head"><span class="ggb-badge">GeoGebra</span><b></b>' + (author ? '<span class="ggb-by"></span>' : '') + '</div>' +
+      '<div class="ggb-task">' + task + '</div>' +
+      '<div class="ggb-actions"><button class="btn ggb-load" type="button">&#9654; Load applet here</button>' +
+      '<a class="btn ghost" target="_blank" rel="noopener">Open on geogebra.org &#8599;</a><span class="ggb-note">Requires internet</span></div>' +
+      '<div class="ggb-frame" hidden></div><div class="ggb-scale-note" hidden></div>';
+    c.querySelector('.ggb-head b').textContent = title;
+    if (author) c.querySelector('.ggb-by').textContent = 'by ' + author;
+    c.querySelector('a.btn').setAttribute('href', url);
+    c.querySelector('.ggb-load').addEventListener('click', function(){
+      var f = c.querySelector('.ggb-frame');
+      var note = c.querySelector('.ggb-scale-note');
+      f.hidden = false;
+      var availW = Math.max(260, Math.floor((c.clientWidth || 720) - 34));
+      var nw = rawW > 0 ? rawW : Math.max(850, Math.min(1000, availW));
+      var extraH = (stb ? 54 : 0) + (ai ? 46 : 0) + (mb ? 40 : 0);
+      var totalH = nh + extraH;
+      var src = 'https://www.geogebra.org/material/iframe/id/' + id + '/width/' + nw + '/height/' + totalH +
+        '/border/888888/sfsb/true/smb/' + (mb ? 'true' : 'false') +
+        '/stb/' + (stb ? 'true' : 'false') + '/stbh/false' +
+        '/ai/' + (ai ? 'true' : 'false') + '/asb/false' +
+        '/sri/' + (sri ? 'true' : 'false') + '/rc/false/ld/false' +
+        '/sdz/' + (sdz ? 'true' : 'false') + '/ctl/false';
+      MX.clear(f);
+      var fr = MX.el('iframe', { src: src, width: nw, height: totalH, allowfullscreen: '', title: title, loading: 'lazy' });
+      fr.style.width = nw + 'px';
+      fr.style.height = totalH + 'px';
+      f.appendChild(fr);
+      function fit(){
+        if (f.hidden || !fr.parentNode) return;
+        var cur = Math.max(260, Math.floor((c.clientWidth || nw) - 34));
+        var sc = Math.min(1, cur / nw);
+        f.style.width = Math.round(nw * sc) + 'px';
+        f.style.height = Math.round(totalH * sc) + 'px';
+        fr.style.transform = sc < 0.999 ? 'scale(' + sc.toFixed(4) + ')' : 'none';
+        if (note){
+          if (sc < 0.65){
+            note.hidden = false;
+            note.textContent = 'Scaled to ' + Math.round(sc * 100) + '% to show full figure \u2014 use Fullscreen or Open on geogebra.org for larger controls.';
+          } else {
+            note.hidden = true;
+          }
+        }
+      }
+      c._mxFit = fit;
+      fit();
+      if (!c._mxFitWired){
+        c._mxFitWired = true;
+        if (window.ResizeObserver){
+          var ro = new ResizeObserver(function(){ if (c._mxFit) c._mxFit(); });
+          ro.observe(c);
+        } else {
+          var rt = null;
+          window.addEventListener('resize', function(){ clearTimeout(rt); rt = setTimeout(function(){ if (c._mxFit) c._mxFit(); }, 120); });
+        }
+      }
+      this.innerHTML = '&#8635; Reload applet';
+    });
+  });
+};
+
+/* ---- section nav with scroll-spy (native CSS scroll-target-group + IO fallback) ---- */
+MX.navInit = function(){
+  var nav = document.getElementById('secnav-in'); if (!nav) return;
+  var secs = MX.qa('main section.sec[id]');
+  var links = {};
+  secs.forEach(function(s){ var a = MX.el('a', { href: '#' + s.id }); a.textContent = s.getAttribute('data-nav') || s.id; nav.appendChild(a); links[s.id] = a; });
+  if (window.CSS && CSS.supports && CSS.supports('scroll-target-group: auto')) return;
+  if (!('IntersectionObserver' in window)) return;
+  var io = new IntersectionObserver(function(ents){
+    ents.forEach(function(en){
+      if (en.isIntersecting){
+        MX.qa('a', nav).forEach(function(a){ a.classList.remove('on'); });
+        var a = links[en.target.id]; if (a){ a.classList.add('on'); if (a.scrollIntoView && nav.scrollWidth > nav.clientWidth) nav.scrollLeft = a.offsetLeft - 40; }
+      }
+    });
+  }, { rootMargin: '-30% 0px -60% 0px' });
+  secs.forEach(function(s){ io.observe(s); });
+};
+
+/* ---- font size (projector mode, respects OS root font scale via %) ---- */
+function fontInit(){
+  var pct = 100;
+  try { if (store && store.getItem('f2math:fsPct')) pct = parseFloat(store.getItem('f2math:fsPct')) || 100; } catch (e) {}
+  function apply(){ document.documentElement.style.fontSize = pct + '%'; }
+  apply();
+  MX.qa('[data-fs]').forEach(function(b){
+    b.addEventListener('click', function(){
+      pct = MX.clamp(pct + 12.5 * parseInt(b.getAttribute('data-fs'), 10), 75, 175); apply();
+      try { if (store) store.setItem('f2math:fsPct', String(pct)); } catch (e) {}
+    });
+  });
+}
+
+/* ---- theme toggle (syncs meta[name="color-scheme"] and localStorage) ---- */
+function themeInit(){
+  var btn = document.getElementById('mx-theme');
+  var meta = MX.q('meta[name="color-scheme"]');
+  if (!btn || !meta) return;
+  var modes = ['light dark', 'light', 'dark'];
+  var labels = { 'light dark': 'Theme: Auto', 'light': 'Theme: Light', 'dark': 'Theme: Dark' };
+  var cur = meta.getAttribute('content') || 'light dark';
+  if (modes.indexOf(cur) < 0) cur = 'light dark';
+  function apply(){
+    meta.setAttribute('content', cur);
+    btn.textContent = labels[cur];
+  }
+  apply();
+  btn.addEventListener('click', function(){
+    cur = modes[(modes.indexOf(cur) + 1) % modes.length];
+    apply();
+    try { if (store){ if (cur === 'light dark') store.removeItem('f2math:theme'); else store.setItem('f2math:theme', cur); } } catch (e) {}
+  });
+}
+
+MX.navInit();
+fontInit();
+themeInit();
+document.addEventListener('DOMContentLoaded', function(){
+  MX.ggbInit();
+  updateProgress();
+  document.body.setAttribute('data-mx-ready', '1');
+});
+})();
+</script>
+
+<script>
+/* =====================================================================
+   CHAPTER SCRIPT — activities and quizzes for Chapter 10.
+   Wrap each activity in its own function so one failure does not break the rest.
+   ===================================================================== */
+(function(){
+'use strict';
+
+function segGroup(el, items, initialId, onPick){
+  var btns = [];
+  items.forEach(function(it){
+    var b = MX.el('button', { type: 'button', 'class': it.id === initialId ? 'on' : '' }, it.html);
+    b.addEventListener('click', function(){
+      btns.forEach(function(x){ x.classList.remove('on'); });
+      b.classList.add('on');
+      onPick(it);
+    });
+    btns.push(b);
+    el.appendChild(b);
+  });
+}
+
+function svgText(parent, x, y, txt, attrs){
+  var a = { x: x, y: y };
+  if (attrs){ for (var k in attrs) a[k] = attrs[k]; }
+  var t = MX.svg('text', a, parent);
+  t.textContent = txt;
+  return t;
+}
+
+function fmtTerm(c, varHtml, isFirst){
+  if (c === 0) return '';
+  var sgn = c < 0 ? (isFirst ? '&minus;' : ' &minus; ') : (isFirst ? '' : ' + ');
+  var absC = Math.abs(c);
+  var coef = (absC === 1 && varHtml) ? '' : String(absC);
+  return sgn + coef + (varHtml || '');
+}
+
+function fmtTermPlain(c, vStr, isFirst){
+  if (c === 0) return '';
+  var sgn = c < 0 ? (isFirst ? '\u2212' : ' \u2212 ') : (isFirst ? '' : ' + ');
+  var absC = Math.abs(c);
+  var coef = (absC === 1 && vStr) ? '' : String(absC);
+  return sgn + coef + (vStr || '');
+}
+
+function fmtPolyHtml(terms){
+  var out = '', first = true;
+  terms.forEach(function(t){
+    if (t.c === 0) return;
+    out += fmtTerm(t.c, t.vHtml, first);
+    first = false;
+  });
+  return out || '0';
+}
+
+function fmtMonoHtml(c, deg, v){
+  var vh = deg === 0 ? '' : (deg === 1 ? '<i>' + v + '</i>' : '<i>' + v + '</i><sup>' + deg + '</sup>');
+  return fmtTerm(c, vh, true) || '0';
+}
+
+function fmtMonoSvg(c, deg, v){
+  if (c === 0) return '0';
+  var supMap = { 2: '\u00B2', 3: '\u00B3', 4: '\u2074' };
+  var vs = deg === 0 ? '' : (deg === 1 ? v : v + (supMap[deg] || '^' + deg));
+  return fmtTermPlain(c, vs, true);
+}
+
+/* ---------- Exploration 10.1A: a^m x a^n = a^(m+n) ---------- */
+function ex101a(){
+  var svg = document.getElementById('ex101a-svg');
+  var baseRow = document.getElementById('ex101a-base');
+  var ctl = document.getElementById('ex101a-ctl');
+  var out = document.getElementById('ex101a-out');
+  var layer = MX.svg('g', {}, svg);
+
+  var bases = [
+    { id: 'a', html: '<i>a</i>', svg: 'a', isVar: true, num: null },
+    { id: 'x', html: '<i>x</i>', svg: 'x', isVar: true, num: null },
+    { id: '2', html: '2', svg: '2', isVar: false, num: 2 },
+    { id: '3', html: '3', svg: '3', isVar: false, num: 3 },
+    { id: 'm2', html: '&minus;2', svg: '(\u22122)', isVar: false, num: -2 }
+  ];
+  var base = bases[0], m = 3, n = 2;
+
+  function drawChip(cx, cy, w, h, txt, fill, stroke, textCol){
+    MX.svg('rect', { x: cx - w / 2, y: cy - h / 2, width: w, height: h, rx: 6, fill: fill, stroke: stroke, 'stroke-width': 1.5 }, layer);
+    svgText(layer, cx, cy + 5, txt, { 'text-anchor': 'middle', 'font-size': w < 30 ? '12' : '14', 'font-weight': '700', 'font-style': base.isVar ? 'italic' : 'normal', 'font-family': base.isVar ? 'Times New Roman, serif' : 'Segoe UI, sans-serif', fill: textCol });
+  }
+
+  function draw(){
+    MX.clear(layer);
+    var total = m + n;
+    var chipW = base.id === 'm2' ? 36 : 30;
+    var gap1 = 10;
+    // Top row: Group 1 (m chips) x Group 2 (n chips)
+    var w1 = m * chipW + (m - 1) * gap1 + 16;
+    var w2 = n * chipW + (n - 1) * gap1 + 16;
+    var maxW = w1 + w2 + 34;
+    var scaleTop = maxW > 560 ? 560 / maxW : 1;
+    var cwT = Math.floor(chipW * scaleTop);
+    var gT = Math.max(4, Math.floor(gap1 * scaleTop));
+    var box1W = m * cwT + (m - 1) * gT + 14;
+    var box2W = n * cwT + (n - 1) * gT + 14;
+    var startX = (600 - (box1W + box2W + 30)) / 2;
+
+    svgText(layer, startX + box1W / 2, 22, m + (m === 1 ? ' factor' : ' factors'), { 'text-anchor': 'middle', 'font-size': '12', 'font-weight': '700', fill: '#1d4ed8' });
+    MX.svg('rect', { x: startX, y: 30, width: box1W, height: 52, rx: 10, fill: '#eff6ff', stroke: '#2563eb', 'stroke-width': 1.8 }, layer);
+    var i, cx;
+    for (i = 0; i < m; i++){
+      cx = startX + 7 + cwT / 2 + i * (cwT + gT);
+      drawChip(cx, 56, cwT, 30, base.svg, '#dbeafe', '#3b82f6', '#1e3a8a');
+      if (i < m - 1 && gT >= 7) svgText(layer, cx + cwT / 2 + gT / 2, 60, '\u00D7', { 'text-anchor': 'middle', 'font-size': '12', fill: '#64748b' });
+    }
+
+    svgText(layer, startX + box1W + 15, 62, '\u00D7', { 'text-anchor': 'middle', 'font-size': '20', 'font-weight': '700', fill: '#1e293b' });
+
+    var x2 = startX + box1W + 30;
+    svgText(layer, x2 + box2W / 2, 22, n + (n === 1 ? ' factor' : ' factors'), { 'text-anchor': 'middle', 'font-size': '12', 'font-weight': '700', fill: '#b91c1c' });
+    MX.svg('rect', { x: x2, y: 30, width: box2W, height: 52, rx: 10, fill: '#fef2f2', stroke: '#dc2626', 'stroke-width': 1.8 }, layer);
+    for (i = 0; i < n; i++){
+      cx = x2 + 7 + cwT / 2 + i * (cwT + gT);
+      drawChip(cx, 56, cwT, 30, base.svg, '#fee2e2', '#ef4444', '#7f1d1d');
+      if (i < n - 1 && gT >= 7) svgText(layer, cx + cwT / 2 + gT / 2, 60, '\u00D7', { 'text-anchor': 'middle', 'font-size': '12', fill: '#64748b' });
+    }
+
+    // Down arrow
+    MX.svg('path', { d: 'M300 92 L300 120 M292 113 L300 123 L308 113', fill: 'none', stroke: '#6366f1', 'stroke-width': 2.5, 'stroke-linecap': 'round', 'stroke-linejoin': 'round' }, layer);
+    svgText(layer, 316, 112, 'Combine all factors of the same base', { 'font-size': '12', 'font-weight': '600', fill: '#4338ca' });
+
+    // Bottom row: m + n chips
+    var cwB = Math.min(34, Math.floor((540 - (total - 1) * 6) / total));
+    var gB = Math.max(4, Math.min(10, Math.floor((540 - total * cwB) / Math.max(1, total - 1))));
+    var botW = total * cwB + (total - 1) * gB + 20;
+    var bx = (600 - botW) / 2;
+    MX.svg('rect', { x: bx, y: 132, width: botW, height: 64, rx: 12, fill: '#f5f3ff', stroke: '#6366f1', 'stroke-width': 2 }, layer);
+    for (i = 0; i < total; i++){
+      cx = bx + 10 + cwB / 2 + i * (cwB + gB);
+      var isFirst = i < m;
+      drawChip(cx, 164, cwB, 34, base.svg, isFirst ? '#dbeafe' : '#fee2e2', isFirst ? '#3b82f6' : '#ef4444', isFirst ? '#1e3a8a' : '#7f1d1d');
+      if (i < total - 1 && gB >= 6) svgText(layer, cx + cwB / 2 + gB / 2, 168, '\u00D7', { 'text-anchor': 'middle', 'font-size': '11', fill: '#64748b' });
+    }
+    svgText(layer, 300, 222, 'Total = ' + m + ' + ' + n + ' = ' + total + ' factors multiplied together', { 'text-anchor': 'middle', 'font-size': '14', 'font-weight': '700', fill: '#4338ca' });
+
+    var bDisp = base.id === 'm2' ? '(&minus;2)' : base.html;
+    var html = '<p class="math" style="margin:0 0 4px">' +
+      '<span class="hl1">' + bDisp + '<sup>' + m + '</sup></span> &times; ' +
+      '<span class="hl2">' + bDisp + '<sup>' + n + '</sup></span> = ' +
+      bDisp + '<sup>' + m + ' + ' + n + '</sup> = <b>' + bDisp + '<sup>' + total + '</sup></b></p>';
+    if (base.num !== null){
+      var v1 = Math.pow(base.num, m), v2 = Math.pow(base.num, n), vSum = Math.pow(base.num, total);
+      html += '<p style="margin:4px 0;font-size:.92rem">Numerical check: <span class="math">' + MX.num(v1, 0) + ' &times; ' + MX.num(v2, 0) + ' = ' + MX.num(vSum, 0) + '</span></p>';
+    }
+    html += '<p style="margin:4px 0 0;font-size:.86rem;color:var(--muted)">Remember: add indices (<span class="math">' + m + ' + ' + n + ' = ' + total + '</span>), do NOT multiply (<span class="math">' + (m * n) + '</span>).</p>';
+    out.innerHTML = html;
+  }
+
+  segGroup(baseRow, bases, base.id, function(it){ base = it; draw(); });
+  var sm = MX.slider(ctl, { label: '<i>m</i> =', min: 1, max: 6, step: 1, value: m, silent: true, onInput: function(v){ m = v; draw(); } });
+  var sn = MX.slider(ctl, { label: '<i>n</i> =', min: 1, max: 6, step: 1, value: n, silent: true, onInput: function(v){ n = v; draw(); } });
+  sm.refresh();
+  sn.refresh();
+}
+
+/* ---------- Exploration 10.1B: a^m / a^n = a^(m-n) ---------- */
+function ex101b(){
+  var svg = document.getElementById('ex101b-svg');
+  var baseRow = document.getElementById('ex101b-base');
+  var ctl = document.getElementById('ex101b-ctl');
+  var out = document.getElementById('ex101b-out');
+  var layer = MX.svg('g', {}, svg);
+
+  var bases = [
+    { id: 'a', html: '<i>a</i>', svg: 'a', isVar: true, num: null },
+    { id: 'x', html: '<i>x</i>', svg: 'x', isVar: true, num: null },
+    { id: '2', html: '2', svg: '2', isVar: false, num: 2 },
+    { id: '5', html: '5', svg: '5', isVar: false, num: 5 }
+  ];
+  var base = bases[0], m = 5, n = 2;
+
+  function draw(){
+    MX.clear(layer);
+    var maxCnt = Math.max(m, n);
+    var cw = Math.min(40, Math.floor((480 - (maxCnt - 1) * 14) / maxCnt));
+    var gap = 14;
+    var rowW = maxCnt * cw + (maxCnt - 1) * gap;
+    var leftX = (600 - rowW) / 2;
+    var cancel = Math.min(m, n);
+
+    svgText(layer, 300, 26, 'Numerator: ' + m + (m === 1 ? ' factor' : ' factors') + '     |     Denominator: ' + n + (n === 1 ? ' factor' : ' factors'), { 'text-anchor': 'middle', 'font-size': '13', 'font-weight': '600', fill: '#475569' });
+
+    // Fraction bar
+    MX.svg('line', { x1: leftX - 18, y1: 118, x2: leftX + rowW + 18, y2: 118, stroke: '#1e293b', 'stroke-width': 2.5 }, layer);
+
+    var i, cx;
+    for (i = 0; i < m; i++){
+      cx = leftX + cw / 2 + i * (cw + gap);
+      var isCanc = i < cancel;
+      MX.svg('rect', { x: cx - cw / 2, y: 56, width: cw, height: 34, rx: 7, fill: isCanc ? '#f1f5f9' : '#dbeafe', stroke: isCanc ? '#94a3b8' : '#2563eb', 'stroke-width': isCanc ? 1.3 : 2 }, layer);
+      svgText(layer, cx, 78, base.svg, { 'text-anchor': 'middle', 'font-size': '15', 'font-weight': '700', 'font-style': base.isVar ? 'italic' : 'normal', 'font-family': base.isVar ? 'Times New Roman, serif' : 'Segoe UI, sans-serif', fill: isCanc ? '#64748b' : '#1e3a8a' });
+      if (i < m - 1) svgText(layer, cx + cw / 2 + gap / 2, 78, '\u00D7', { 'text-anchor': 'middle', 'font-size': '13', fill: '#64748b' });
+    }
+
+    for (i = 0; i < n; i++){
+      cx = leftX + cw / 2 + i * (cw + gap);
+      var isCancB = i < cancel;
+      MX.svg('rect', { x: cx - cw / 2, y: 142, width: cw, height: 34, rx: 7, fill: isCancB ? '#f1f5f9' : '#fee2e2', stroke: isCancB ? '#94a3b8' : '#dc2626', 'stroke-width': isCancB ? 1.3 : 2 }, layer);
+      svgText(layer, cx, 164, base.svg, { 'text-anchor': 'middle', 'font-size': '15', 'font-weight': '700', 'font-style': base.isVar ? 'italic' : 'normal', 'font-family': base.isVar ? 'Times New Roman, serif' : 'Segoe UI, sans-serif', fill: isCancB ? '#64748b' : '#7f1d1d' });
+      if (i < n - 1) svgText(layer, cx + cw / 2 + gap / 2, 164, '\u00D7', { 'text-anchor': 'middle', 'font-size': '13', fill: '#64748b' });
+    }
+
+    // Green cancellation slashes on matching pairs
+    for (i = 0; i < cancel; i++){
+      cx = leftX + cw / 2 + i * (cw + gap);
+      MX.svg('line', { x1: cx - cw / 2 + 4, y1: 93, x2: cx + cw / 2 - 4, y2: 53, stroke: '#16a34a', 'stroke-width': 2.2 }, layer);
+      MX.svg('line', { x1: cx - cw / 2 + 4, y1: 179, x2: cx + cw / 2 - 4, y2: 139, stroke: '#16a34a', 'stroke-width': 2.2 }, layer);
+    }
+
+    var statusMsg, badgeCls = 'badge-ok';
+    if (m > n){
+      statusMsg = cancel + ' pair(s) cancel out \u2192 ' + (m - n) + ' factor(s) remain on top';
+    } else if (m === n){
+      statusMsg = 'All ' + cancel + ' pair(s) cancel out \u2192 result is 1';
+      badgeCls = 'badge-warn';
+    } else {
+      statusMsg = cancel + ' pair(s) cancel out \u2192 ' + (n - m) + ' factor(s) remain in denominator';
+      badgeCls = 'badge-warn';
+    }
+    svgText(layer, 300, 218, statusMsg, { 'text-anchor': 'middle', 'font-size': '14', 'font-weight': '700', fill: m > n ? '#15803d' : '#b45309' });
+
+    var bDisp = base.html;
+    var resHtml;
+    if (m > n){
+      var diff = m - n;
+      resHtml = diff === 1 ? bDisp : (bDisp + '<sup>' + diff + '</sup>');
+    } else if (m === n){
+      resHtml = '1';
+    } else {
+      var d2 = n - m;
+      resHtml = MX.frac('1', d2 === 1 ? bDisp : (bDisp + '<sup>' + d2 + '</sup>'));
+    }
+
+    var html = '<p class="math" style="margin:0 0 6px">' + MX.frac(bDisp + '<sup>' + m + '</sup>', bDisp + '<sup>' + n + '</sup>') + ' = <b>' + resHtml + '</b></p>';
+    html += '<p style="margin:4px 0"><span class="' + badgeCls + '">' + (m > n ? 'S1 case: m &gt; n' : (m === n ? 'Special case: m = n' : 'Note: m &lt; n (beyond S1)')) + '</span></p>';
+    if (base.num !== null){
+      var topV = Math.pow(base.num, m), botV = Math.pow(base.num, n);
+      html += '<p style="margin:4px 0 0;font-size:.9rem">Numerical check: <span class="math">' + topV + ' &divide; ' + botV + ' = ' + (m >= n ? String(topV / botV) : MX.frac(1, Math.pow(base.num, n - m))) + '</span></p>';
+    }
+    out.innerHTML = html;
+  }
+
+  segGroup(baseRow, bases, base.id, function(it){ base = it; draw(); });
+  var sm = MX.slider(ctl, { label: '<i>m</i> =', min: 2, max: 7, step: 1, value: m, silent: true, onInput: function(v){ m = v; draw(); } });
+  var sn = MX.slider(ctl, { label: '<i>n</i> =', min: 1, max: 6, step: 1, value: n, silent: true, onInput: function(v){ n = v; draw(); } });
+  sm.refresh();
+  sn.refresh();
+}
+
+/* ---------- Exploration 10.2A: Polynomial Anatomy & Order ---------- */
+function ex102a(){
+  var svg = document.getElementById('ex102a-svg');
+  var preRow = document.getElementById('ex102a-presets');
+  var ordRow = document.getElementById('ex102a-order');
+  var out = document.getElementById('ex102a-out');
+  var layer = MX.svg('g', {}, svg);
+
+  var presets = [
+    { id: 'p1', html: '4<i>x</i><sup>3</sup> &minus; 2<i>x</i> + 7 &minus; <i>x</i><sup>2</sup>', v: 'x',
+      terms: [
+        { c: 4, p: 3, d: 3, vh: '<i>x</i><sup>3</sup>', vs: 'x\u00B3', vTxt: 'x\u00B3' },
+        { c: -2, p: 1, d: 1, vh: '<i>x</i>', vs: 'x', vTxt: 'x\u00B9' },
+        { c: 7, p: 0, d: 0, vh: '', vs: '', vTxt: 'constant' },
+        { c: -1, p: 2, d: 2, vh: '<i>x</i><sup>2</sup>', vs: 'x\u00B2', vTxt: 'x\u00B2' }
+      ]
+    },
+    { id: 'p2', html: '&minus;5<i>y</i><sup>2</sup> + 3<i>y</i><sup>4</sup> + 1 &minus; 2<i>y</i>', v: 'y',
+      terms: [
+        { c: -5, p: 2, d: 2, vh: '<i>y</i><sup>2</sup>', vs: 'y\u00B2', vTxt: 'y\u00B2' },
+        { c: 3, p: 4, d: 4, vh: '<i>y</i><sup>4</sup>', vs: 'y\u2074', vTxt: 'y\u2074' },
+        { c: 1, p: 0, d: 0, vh: '', vs: '', vTxt: 'constant' },
+        { c: -2, p: 1, d: 1, vh: '<i>y</i>', vs: 'y', vTxt: 'y\u00B9' }
+      ]
+    },
+    { id: 'p3', html: '6 &minus; <i>x</i> + 3<i>x</i><sup>4</sup> &minus; 2<i>x</i><sup>2</sup>', v: 'x',
+      terms: [
+        { c: 6, p: 0, d: 0, vh: '', vs: '', vTxt: 'constant' },
+        { c: -1, p: 1, d: 1, vh: '<i>x</i>', vs: 'x', vTxt: 'x\u00B9' },
+        { c: 3, p: 4, d: 4, vh: '<i>x</i><sup>4</sup>', vs: 'x\u2074', vTxt: 'x\u2074' },
+        { c: -2, p: 2, d: 2, vh: '<i>x</i><sup>2</sup>', vs: 'x\u00B2', vTxt: 'x\u00B2' }
+      ]
+    },
+    { id: 'p4', html: '3<i>a</i><sup>2</sup><i>b</i> &minus; 5<i>ab</i><sup>2</sup> + 2<i>a</i><sup>3</sup> &minus; 7', v: 'a',
+      terms: [
+        { c: 3, p: 2, d: 3, vh: '<i>a</i><sup>2</sup><i>b</i>', vs: 'a\u00B2b', vTxt: 'a\u00B2b' },
+        { c: -5, p: 1, d: 3, vh: '<i>ab</i><sup>2</sup>', vs: 'ab\u00B2', vTxt: 'ab\u00B2' },
+        { c: 2, p: 3, d: 3, vh: '<i>a</i><sup>3</sup>', vs: 'a\u00B3', vTxt: 'a\u00B3' },
+        { c: -7, p: 0, d: 0, vh: '', vs: '', vTxt: 'constant' }
+      ]
+    }
+  ];
+
+  var orders = [
+    { id: 'given', html: 'As given' },
+    { id: 'desc', html: 'Descending powers' },
+    { id: 'asc', html: 'Ascending powers' }
+  ];
+
+  var curP = presets[0], curOrd = 'given';
+  var palette = [
+    { bg: '#f8fafc', br: '#94a3b8', ink: '#334155' },
+    { bg: '#eff6ff', br: '#3b82f6', ink: '#1d4ed8' },
+    { bg: '#ecfdf5', br: '#10b981', ink: '#047857' },
+    { bg: '#fefce8', br: '#eab308', ink: '#a16207' },
+    { bg: '#f5f3ff', br: '#8b5cf6', ink: '#6d28d9' }
+  ];
+
+  function draw(){
+    MX.clear(layer);
+    var list = curP.terms.slice();
+    if (curOrd === 'desc') list.sort(function(a, b){ return b.p - a.p; });
+    else if (curOrd === 'asc') list.sort(function(a, b){ return a.p - b.p; });
+
+    // Top expression banner
+    var exprSvg = '';
+    list.forEach(function(t, idx){ exprSvg += fmtTermPlain(t.c, t.vs, idx === 0); });
+    MX.svg('rect', { x: 20, y: 12, width: 560, height: 38, rx: 10, fill: '#eef2ff', stroke: '#c7d2fe', 'stroke-width': 1.5 }, layer);
+    svgText(layer, 300, 36, exprSvg, { 'text-anchor': 'middle', 'font-size': '18', 'font-weight': '700', 'font-family': 'Cambria Math, Times New Roman, serif', fill: '#312e81' });
+
+    var maxDeg = 0, constVal = 0;
+    list.forEach(function(t){ if (t.d > maxDeg) maxDeg = t.d; if (t.p === 0 && t.d === 0) constVal = t.c; });
+
+    var cw = 130, gap = 14, sx = (600 - (4 * cw + 3 * gap)) / 2;
+    list.forEach(function(t, i){
+      var x = sx + i * (cw + gap), y = 66, h = 138;
+      var col = palette[Math.min(4, t.p)];
+      MX.svg('rect', { x: x, y: y, width: cw, height: h, rx: 10, fill: col.bg, stroke: col.br, 'stroke-width': 1.8 }, layer);
+      var role = t.d === maxDeg ? 'Highest deg' : (t.d === 0 ? 'Constant' : 'Term ' + (i + 1));
+      svgText(layer, x + cw / 2, y + 18, role, { 'text-anchor': 'middle', 'font-size': '11', 'font-weight': '700', fill: col.ink });
+      var termStr = (t.c < 0 ? '\u2212' : '+') + ((Math.abs(t.c) === 1 && t.vs) ? '' : Math.abs(t.c)) + t.vs;
+      svgText(layer, x + cw / 2, y + 52, termStr, { 'text-anchor': 'middle', 'font-size': '20', 'font-weight': '700', 'font-family': 'Cambria Math, Times New Roman, serif', fill: '#0f172a' });
+      MX.svg('line', { x1: x + 12, y1: y + 66, x2: x + cw - 12, y2: y + 66, stroke: col.br, 'stroke-opacity': 0.4, 'stroke-width': 1 }, layer);
+      svgText(layer, x + cw / 2, y + 86, 'Coeff: ' + (t.c < 0 ? '\u2212' + Math.abs(t.c) : t.c), { 'text-anchor': 'middle', 'font-size': '12.5', 'font-weight': '600', fill: '#334155' });
+      svgText(layer, x + cw / 2, y + 105, 'Part: ' + t.vTxt, { 'text-anchor': 'middle', 'font-size': '12', fill: '#475569' });
+      svgText(layer, x + cw / 2, y + 124, 'Term degree: ' + t.d, { 'text-anchor': 'middle', 'font-size': '12', 'font-weight': '700', fill: col.ink });
+    });
+
+    svgText(layer, 300, 228, 'Order: ' + (curOrd === 'given' ? 'As given' : (curOrd === 'desc' ? 'Descending powers of ' + curP.v : 'Ascending powers of ' + curP.v)) + '   |   Polynomial degree = ' + maxDeg, { 'text-anchor': 'middle', 'font-size': '13', 'font-weight': '700', fill: '#4338ca' });
+
+    var arrangedHtml = '';
+    list.forEach(function(t, idx){ arrangedHtml += fmtTerm(t.c, t.vh, idx === 0); });
+    var maxP = 0;
+    list.forEach(function(t){ if (t.p > maxP) maxP = t.p; });
+    var missing = [];
+    for (var k = maxP; k >= 1; k--){
+      var found = list.some(function(t){ return t.p === k; });
+      if (!found) missing.push('<i>' + curP.v + '</i>' + (k > 1 ? '<sup>' + k + '</sup>' : ''));
+    }
+    out.innerHTML = '<p class="math" style="margin:0 0 6px"><b>' + arrangedHtml + '</b></p>' +
+      '<table><tr><td>Number of terms</td><th>' + list.length + '</th></tr>' +
+      '<tr><td>Degree of polynomial</td><th>' + maxDeg + '</th></tr>' +
+      '<tr><td>Constant term</td><th>' + MX.num(constVal, 0) + '</th></tr>' +
+      (missing.length ? '<tr><td>Missing power (coeff 0)</td><th>' + missing.join(', ') + '</th></tr>' : '') +
+      '</table>';
+  }
+
+  segGroup(preRow, presets, curP.id, function(it){ curP = it; draw(); });
+  segGroup(ordRow, orders, curOrd, function(it){ curOrd = it.id; draw(); });
+  draw();
+}
+
+/* ---------- Exploration 10.2B: Polynomial Value Evaluator ---------- */
+function ex102d(){
+  var svg = document.getElementById('ex102d-svg');
+  var preRow = document.getElementById('ex102d-presets');
+  var ctl = document.getElementById('ex102d-ctl');
+  var out = document.getElementById('ex102d-out');
+  var layer = MX.svg('g', {}, svg);
+
+  var presets = [
+    { id: 'e1', html: '2<i>x</i><sup>2</sup> &minus; 3<i>x</i> + 5',
+      terms: [ { c: 2, p: 2, lbl: '2x\u00B2' }, { c: -3, p: 1, lbl: '\u22123x' }, { c: 5, p: 0, lbl: '+5' } ] },
+    { id: 'e2', html: '&minus;<i>x</i><sup>2</sup> + 4<i>x</i> &minus; 1',
+      terms: [ { c: -1, p: 2, lbl: '\u2212x\u00B2' }, { c: 4, p: 1, lbl: '+4x' }, { c: -1, p: 0, lbl: '\u22121' } ] },
+    { id: 'e3', html: '<i>x</i><sup>3</sup> &minus; 2<i>x</i><sup>2</sup> &minus; <i>x</i> + 4',
+      terms: [ { c: 1, p: 3, lbl: 'x\u00B3' }, { c: -2, p: 2, lbl: '\u22122x\u00B2' }, { c: -1, p: 1, lbl: '\u2212x' }, { c: 4, p: 0, lbl: '+4' } ] }
+  ];
+  var cur = presets[0], xVal = -2;
+
+  function draw(){
+    MX.clear(layer);
+    var vals = cur.terms.map(function(t){ return t.c * Math.pow(xVal, t.p); });
+    var total = vals.reduce(function(a, b){ return a + b; }, 0);
+    var allBars = vals.concat([total]);
+    var maxAbs = 10;
+    allBars.forEach(function(v){ if (Math.abs(v) > maxAbs) maxAbs = Math.abs(v); });
+
+    var zeroY = 132, maxH = 88;
+    MX.svg('line', { x1: 35, y1: zeroY, x2: 565, y2: zeroY, stroke: '#64748b', 'stroke-width': 1.5 }, layer);
+    svgText(layer, 25, zeroY + 4, '0', { 'text-anchor': 'end', 'font-size': '12', fill: '#64748b' });
+
+    var nBars = allBars.length;
+    var bw = 66, gap = 34;
+    var totalW = nBars * bw + (nBars - 1) * gap;
+    var sx = (600 - totalW) / 2;
+
+    allBars.forEach(function(v, i){
+      var isTotal = i === nBars - 1;
+      var x = sx + i * (bw + gap);
+      var h = Math.round(Math.abs(v) / maxAbs * maxH);
+      var y = v >= 0 ? zeroY - h : zeroY;
+      var fill = isTotal ? '#6366f1' : (v >= 0 ? '#3b82f6' : '#ef4444');
+      if (isTotal){
+        MX.svg('line', { x1: x - gap / 2, y1: 24, x2: x - gap / 2, y2: 232, stroke: '#cbd5e1', 'stroke-dasharray': '4 4', 'stroke-width': 1.5 }, layer);
+      }
+      if (h > 0){
+        MX.svg('rect', { x: x, y: y, width: bw, height: h, rx: 6, fill: fill, 'fill-opacity': isTotal ? 0.9 : 0.8 }, layer);
+      } else {
+        MX.svg('line', { x1: x, y1: zeroY, x2: x + bw, y2: zeroY, stroke: fill, 'stroke-width': 3 }, layer);
+      }
+      var vTxt = (v < 0 ? '\u2212' : (v > 0 && !isTotal ? '+' : '')) + Math.abs(v);
+      var valY = v >= 0 ? (zeroY - h - 8) : (zeroY + h + 16);
+      svgText(layer, x + bw / 2, valY, vTxt, { 'text-anchor': 'middle', 'font-size': '14', 'font-weight': '700', fill: isTotal ? '#4338ca' : (v >= 0 ? '#1d4ed8' : '#b91c1c') });
+      var cap = isTotal ? 'Total P(x)' : cur.terms[i].lbl;
+      svgText(layer, x + bw / 2, 238, cap, { 'text-anchor': 'middle', 'font-size': '13', 'font-weight': isTotal ? '700' : '600', fill: '#1e293b' });
+    });
+
+    svgText(layer, 300, 18, 'Substituting x = ' + (xVal < 0 ? '\u2212' + Math.abs(xVal) : xVal), { 'text-anchor': 'middle', 'font-size': '13', 'font-weight': '700', fill: '#475569' });
+
+    var xDisp = xVal < 0 ? '(&minus;' + Math.abs(xVal) + ')' : String(xVal);
+    var subStep = '', valStep = '';
+    cur.terms.forEach(function(t, idx){
+      var sgn = t.c < 0 ? (idx === 0 ? '&minus;' : ' &minus; ') : (idx === 0 ? '' : ' + ');
+      var ac = Math.abs(t.c);
+      var cStr = (ac === 1 && t.p > 0) ? '' : String(ac);
+      var xPart = t.p === 0 ? '' : (t.p === 1 ? xDisp : xDisp + '<sup>' + t.p + '</sup>');
+      subStep += sgn + cStr + xPart;
+      var v = vals[idx];
+      valStep += (v < 0 ? (idx === 0 ? '&minus;' : ' &minus; ') : (idx === 0 ? '' : ' + ')) + Math.abs(v);
+    });
+
+    out.innerHTML = '<p style="margin:0 0 4px"><b>Polynomial:</b> <span class="math">' + cur.html + '</span></p>' +
+      '<p style="margin:4px 0"><b>Substitute:</b> <span class="math">' + subStep + '</span></p>' +
+      '<p style="margin:4px 0"><b>Evaluate:</b> <span class="math">' + valStep + ' = <b>' + MX.num(total, 0) + '</b></span></p>';
+  }
+
+  segGroup(preRow, presets, cur.id, function(it){ cur = it; draw(); });
+  var sx = MX.slider(ctl, { label: '<i>x</i> =', min: -4, max: 4, step: 1, value: xVal, silent: true, format: function(v){ return MX.num(v, 0); }, onInput: function(v){ xVal = v; draw(); } });
+  sx.refresh();
+}
+
+/* ---------- Exploration 10.3: Bracket Remover & Algebra Tiles ---------- */
+function ex103(){
+  var svg = document.getElementById('ex103-svg');
+  var opRow = document.getElementById('ex103-op');
+  var preRow = document.getElementById('ex103-presets');
+  var stepRow = document.getElementById('ex103-step');
+  var out = document.getElementById('ex103-out');
+  var layer = MX.svg('g', {}, svg);
+
+  var ops = [
+    { id: 'add', html: 'Addition (+)' },
+    { id: 'sub', html: 'Subtraction (&minus;)' }
+  ];
+  var presets = [
+    { id: 'a1', html: '(2<i>x</i><sup>2</sup> + 3<i>x</i> &minus; 1) and (<i>x</i><sup>2</sup> &minus; 2<i>x</i> + 3)', P: [2, 3, -1], Q: [1, -2, 3] },
+    { id: 'a2', html: '(<i>x</i><sup>2</sup> &minus; 2<i>x</i> + 4) and (2<i>x</i><sup>2</sup> + <i>x</i> &minus; 2)', P: [1, -2, 4], Q: [2, 1, -2] },
+    { id: 'a3', html: '(3<i>x</i><sup>2</sup> &minus; <i>x</i> &minus; 2) and (<i>x</i><sup>2</sup> &minus; 3<i>x</i> + 1)', P: [3, -1, -2], Q: [1, -3, 1] }
+  ];
+  var steps = [
+    { id: 1, html: '1. With brackets' },
+    { id: 2, html: '2. Remove brackets' },
+    { id: 3, html: '3. Cancel zero pairs' }
+  ];
+
+  var op = 'sub', cur = presets[0], step = 3;
+
+  function polyArrHtml(arr){
+    return fmtPolyHtml([
+      { c: arr[0], vHtml: '<i>x</i><sup>2</sup>' },
+      { c: arr[1], vHtml: '<i>x</i>' },
+      { c: arr[2], vHtml: '' }
+    ]);
+  }
+
+  function drawTile(x, y, type, sign){
+    var fill = sign > 0 ? (type === 0 ? '#dbeafe' : (type === 1 ? '#dcfce7' : '#fef3c7')) : '#fee2e2';
+    var stroke = sign > 0 ? (type === 0 ? '#2563eb' : (type === 1 ? '#16a34a' : '#d97706')) : '#dc2626';
+    var txtCol = sign > 0 ? (type === 0 ? '#1e3a8a' : (type === 1 ? '#14532d' : '#92400e')) : '#991b1b';
+    var lbl = (sign > 0 ? '+' : '\u2212') + (type === 0 ? 'x\u00B2' : (type === 1 ? 'x' : '1'));
+    var w = type === 0 ? 34 : (type === 1 ? 34 : 20);
+    var h = type === 0 ? 34 : (type === 1 ? 16 : 20);
+    var attrs = { x: x, y: y, width: w, height: h, rx: 4, fill: fill, stroke: stroke, 'stroke-width': 1.6 };
+    if (sign < 0) attrs['stroke-dasharray'] = '3 2';
+    MX.svg('rect', attrs, layer);
+    svgText(layer, x + w / 2, y + h / 2 + 4, lbl, { 'text-anchor': 'middle', 'font-size': type === 2 ? '10' : '11.5', 'font-weight': '700', fill: txtCol });
+    return { w: w, h: h };
+  }
+
+  function draw(){
+    MX.clear(layer);
+    var Q2 = op === 'sub' ? cur.Q.map(function(v){ return -v; }) : cur.Q.slice();
+    var R = [cur.P[0] + Q2[0], cur.P[1] + Q2[1], cur.P[2] + Q2[2]];
+    var colX = [50, 235, 420], colW = 150;
+    var colTitle = ['x\u00B2 tiles', 'x tiles', '1 tiles'];
+
+    // Column headers
+    for (var c = 0; c < 3; c++){
+      MX.svg('rect', { x: colX[c], y: 12, width: colW, height: 254, rx: 10, fill: '#f8fafc', stroke: '#e2e8f0', 'stroke-width': 1.4 }, layer);
+      svgText(layer, colX[c] + colW / 2, 30, colTitle[c], { 'text-anchor': 'middle', 'font-size': '12.5', 'font-weight': '700', fill: '#475569' });
+    }
+
+    if (step < 3){
+      // Top tray: P
+      svgText(layer, 26, 78, 'P', { 'text-anchor': 'middle', 'font-size': '14', 'font-weight': '700', fill: '#1d4ed8' });
+      // Operator
+      var opSym = step === 1 ? (op === 'sub' ? '\u2212' : '+') : (op === 'sub' ? 'flip!' : '+');
+      svgText(layer, 26, 134, opSym, { 'text-anchor': 'middle', 'font-size': step === 1 ? '20' : '12', 'font-weight': '700', fill: op === 'sub' ? '#dc2626' : '#16a34a' });
+      // Bottom tray: Q (or Q2 after step 2)
+      svgText(layer, 26, 184, step === 1 ? 'Q' : (op === 'sub' ? '\u2212Q' : '+Q'), { 'text-anchor': 'middle', 'font-size': '13', 'font-weight': '700', fill: op === 'sub' && step === 2 ? '#dc2626' : '#334155' });
+      MX.svg('line', { x1: 42, y1: 132, x2: 576, y2: 132, stroke: '#cbd5e1', 'stroke-dasharray': '4 4', 'stroke-width': 1.2 }, layer);
+
+      var qShow = step === 1 ? cur.Q : Q2;
+      for (c = 0; c < 3; c++){
+        var pCnt = cur.P[c], qCnt = qShow[c];
+        var i;
+        for (i = 0; i < Math.abs(pCnt); i++){
+          drawTile(colX[c] + 10 + i * 36, c === 0 ? 58 : (c === 1 ? 66 : 64), c, pCnt > 0 ? 1 : -1);
+        }
+        for (i = 0; i < Math.abs(qCnt); i++){
+          drawTile(colX[c] + 10 + i * 36, c === 0 ? 160 : (c === 1 ? 168 : 166), c, qCnt > 0 ? 1 : -1);
+        }
+      }
+      svgText(layer, 310, 246, step === 1 ? 'Step 1: Inspect tiles inside both brackets' : (op === 'sub' ? 'Step 2: Subtraction flips every tile of the 2nd polynomial!' : 'Step 2: Brackets removed (all signs stay the same)'), { 'text-anchor': 'middle', 'font-size': '12.5', 'font-weight': '700', fill: '#4338ca' });
+    } else {
+      // Step 3: Pair + and - tiles horizontally and slash zero pairs!
+      svgText(layer, 26, 78, '+', { 'text-anchor': 'middle', 'font-size': '16', 'font-weight': '700', fill: '#2563eb' });
+      svgText(layer, 26, 148, '\u2212', { 'text-anchor': 'middle', 'font-size': '16', 'font-weight': '700', fill: '#dc2626' });
+      svgText(layer, 26, 224, 'Net', { 'text-anchor': 'middle', 'font-size': '12', 'font-weight': '700', fill: '#4338ca' });
+
+      for (c = 0; c < 3; c++){
+        var pos = (cur.P[c] > 0 ? cur.P[c] : 0) + (Q2[c] > 0 ? Q2[c] : 0);
+        var neg = (cur.P[c] < 0 ? -cur.P[c] : 0) + (Q2[c] < 0 ? -Q2[c] : 0);
+        var pairs = Math.min(pos, neg);
+        var k, tx;
+        for (k = 0; k < pos; k++){
+          tx = colX[c] + 8 + (k % 3) * 38;
+          var ty = 50 + Math.floor(k / 3) * 36;
+          drawTile(tx, ty, c, 1);
+        }
+        for (k = 0; k < neg; k++){
+          tx = colX[c] + 8 + (k % 3) * 38;
+          var ty2 = 122 + Math.floor(k / 3) * 36;
+          drawTile(tx, ty2, c, -1);
+        }
+        for (k = 0; k < pairs; k++){
+          tx = colX[c] + 6 + (k % 3) * 38;
+          MX.svg('rect', { x: tx, y: 46 + Math.floor(k / 3) * 36, width: 38, height: 112, rx: 8, fill: 'none', stroke: '#94a3b8', 'stroke-dasharray': '3 3', 'stroke-width': 1.4 }, layer);
+          MX.svg('line', { x1: tx + 3, y1: 154, x2: tx + 35, y2: 50, stroke: '#16a34a', 'stroke-width': 2 }, layer);
+        }
+        var net = R[c];
+        var netTxt = net === 0 ? '0' : fmtMonoSvg(net, 2 - c, 'x');
+        svgText(layer, colX[c] + colW / 2, 228, netTxt, { 'text-anchor': 'middle', 'font-size': '15', 'font-weight': '700', fill: net === 0 ? '#64748b' : '#4338ca' });
+      }
+      svgText(layer, 310, 255, 'Step 3: Each (+ , \u2212) zero pair cancels; count the remaining tiles!', { 'text-anchor': 'middle', 'font-size': '12.5', 'font-weight': '700', fill: '#15803d' });
+    }
+
+    // Build horizontal + vertical readout
+    var pHtml = polyArrHtml(cur.P), qHtml = polyArrHtml(cur.Q);
+    var qFlat = '';
+    [ { c: Q2[0], vh: '<i>x</i><sup>2</sup>' }, { c: Q2[1], vh: '<i>x</i>' }, { c: Q2[2], vh: '' } ].forEach(function(t){
+      if (t.c !== 0) qFlat += fmtTerm(t.c, t.vh, false);
+    });
+    var rHtml = polyArrHtml(R);
+    var signOp = op === 'sub' ? '&minus;' : '+';
+
+    function vcTerm(c, vh){
+      if (c === 0) return '0';
+      return (c < 0 ? '&minus;' : '+') + ((Math.abs(c) === 1 && vh) ? '' : Math.abs(c)) + vh;
+    }
+
+    out.innerHTML = '<p style="margin:0 0 4px"><b>Horizontal:</b></p>' +
+      '<p class="math" style="margin:2px 0">(' + pHtml + ') ' + signOp + ' (' + qHtml + ')</p>' +
+      '<p class="math" style="margin:2px 0">= ' + pHtml + qFlat + '</p>' +
+      '<p class="math" style="margin:2px 0 8px">= <b>' + rHtml + '</b></p>' +
+      '<p style="margin:4px 0 2px"><b>Vertical alignment:</b></p>' +
+      '<div class="vert-calc">' +
+      '<div class="vc-row"><span></span><span>' + vcTerm(cur.P[0], '<i>x</i><sup>2</sup>') + '</span><span>' + vcTerm(cur.P[1], '<i>x</i>') + '</span><span>' + vcTerm(cur.P[2], '') + '</span></div>' +
+      '<div class="vc-row"><span>' + signOp + ')</span><span>' + vcTerm(cur.Q[0], '<i>x</i><sup>2</sup>') + '</span><span>' + vcTerm(cur.Q[1], '<i>x</i>') + '</span><span>' + vcTerm(cur.Q[2], '') + '</span></div>' +
+      '<div class="vc-row vc-line"><span></span><span>' + vcTerm(R[0], '<i>x</i><sup>2</sup>') + '</span><span>' + vcTerm(R[1], '<i>x</i>') + '</span><span>' + vcTerm(R[2], '') + '</span></div>' +
+      '</div>';
+  }
+
+  segGroup(opRow, ops, op, function(it){ op = it.id; draw(); });
+  segGroup(preRow, presets, cur.id, function(it){ cur = it; draw(); });
+  segGroup(stepRow, steps, step, function(it){ step = it.id; draw(); });
+  draw();
+}
+
+/* ---------- Exploration 10.4A: Monomial x Polynomial Area Grid ---------- */
+function ex104a(){
+  var svg = document.getElementById('ex104a-svg');
+  var monoRow = document.getElementById('ex104a-mono');
+  var ctl = document.getElementById('ex104a-ctl');
+  var out = document.getElementById('ex104a-out');
+  var layer = MX.svg('g', {}, svg);
+
+  var monos = [
+    { id: 'm1', html: '2', c: 2, deg: 0 },
+    { id: 'm2', html: '3<i>x</i>', c: 3, deg: 1 },
+    { id: 'm3', html: '&minus;2<i>x</i>', c: -2, deg: 1 },
+    { id: 'm4', html: '4<i>x</i><sup>2</sup>', c: 4, deg: 2 }
+  ];
+  var mono = monos[2], a = 2, b = 3, c = -4;
+
+  function draw(){
+    MX.clear(layer);
+    var cols = [
+      { coef: a, deg: 2 },
+      { coef: b, deg: 1 },
+      { coef: c, deg: 0 }
+    ];
+    var gx = 124, gy = 60, cw = 142, ch = 104;
+    var mSvg = fmtMonoSvg(mono.c, mono.deg, 'x');
+
+    // Left monomial factor pill
+    MX.svg('rect', { x: 24, y: gy + 24, width: 84, height: 56, rx: 10, fill: '#eef2ff', stroke: '#6366f1', 'stroke-width': 2 }, layer);
+    svgText(layer, 66, gy + 58, mSvg, { 'text-anchor': 'middle', 'font-size': '19', 'font-weight': '700', 'font-family': 'Cambria Math, Times New Roman, serif', fill: '#312e81' });
+
+    var prods = [];
+    cols.forEach(function(col, i){
+      var x = gx + i * cw;
+      var colTop = fmtMonoSvg(col.coef, col.deg, 'x');
+      svgText(layer, x + cw / 2, gy - 14, colTop, { 'text-anchor': 'middle', 'font-size': '16', 'font-weight': '700', 'font-family': 'Cambria Math, Times New Roman, serif', fill: '#1e293b' });
+
+      var pCoef = mono.c * col.coef;
+      var pDeg = pCoef === 0 ? 0 : mono.deg + col.deg;
+      prods.push({ c: pCoef, deg: pDeg });
+
+      var fill = pCoef === 0 ? '#f1f5f9' : (pCoef > 0 ? '#dbeafe' : '#fee2e2');
+      var stroke = pCoef === 0 ? '#94a3b8' : (pCoef > 0 ? '#2563eb' : '#dc2626');
+      var txtCol = pCoef === 0 ? '#64748b' : (pCoef > 0 ? '#1e3a8a' : '#991b1b');
+      MX.svg('rect', { x: x, y: gy, width: cw, height: ch, fill: fill, stroke: stroke, 'stroke-width': 2 }, layer);
+      var multTxt = '(' + mSvg + ')(' + colTop + ')';
+      svgText(layer, x + cw / 2, gy + 36, multTxt, { 'text-anchor': 'middle', 'font-size': '13', fill: '#475569', 'font-family': 'Cambria Math, Times New Roman, serif' });
+      var prodTxt = fmtMonoSvg(pCoef, pDeg, 'x');
+      svgText(layer, x + cw / 2, gy + 74, prodTxt, { 'text-anchor': 'middle', 'font-size': '20', 'font-weight': '700', fill: txtCol, 'font-family': 'Cambria Math, Times New Roman, serif' });
+    });
+
+    var resSvg = '';
+    var first = true;
+    prods.forEach(function(p){
+      if (p.c === 0) return;
+      var supMap = { 2: '\u00B2', 3: '\u00B3', 4: '\u2074' };
+      var vs = p.deg === 0 ? '' : (p.deg === 1 ? 'x' : 'x' + (supMap[p.deg] || '^' + p.deg));
+      resSvg += fmtTermPlain(p.c, vs, first);
+      first = false;
+    });
+    svgText(layer, 336, 206, 'Expanded sum = ' + (resSvg || '0'), { 'text-anchor': 'middle', 'font-size': '16', 'font-weight': '700', 'font-family': 'Cambria Math, Times New Roman, serif', fill: '#4338ca' });
+
+    var polyHtml = fmtPolyHtml([
+      { c: a, vHtml: '<i>x</i><sup>2</sup>' },
+      { c: b, vHtml: '<i>x</i>' },
+      { c: c, vHtml: '' }
+    ]);
+    var stepHtml = '', resHtml = '';
+    first = true;
+    prods.forEach(function(p, idx){
+      var termH = fmtMonoHtml(cols[idx].coef, cols[idx].deg, 'x');
+      if (idx > 0) stepHtml += ' + ';
+      stepHtml += '(' + mono.html + ')(' + termH + ')';
+      if (p.c !== 0){
+        var vh = p.deg === 0 ? '' : (p.deg === 1 ? '<i>x</i>' : '<i>x</i><sup>' + p.deg + '</sup>');
+        resHtml += fmtTerm(p.c, vh, first);
+        first = false;
+      }
+    });
+    out.innerHTML = '<p class="math" style="margin:0 0 4px">(' + mono.html + ')(' + polyHtml + ')</p>' +
+      '<p class="math" style="margin:4px 0">= ' + stepHtml + '</p>' +
+      '<p class="math" style="margin:4px 0 0">= <b>' + (resHtml || '0') + '</b></p>';
+  }
+
+  segGroup(monoRow, monos, mono.id, function(it){ mono = it; draw(); });
+  var sa = MX.slider(ctl, { label: 'coeff of <i>x</i><sup>2</sup> =', min: -3, max: 4, step: 1, value: a, silent: true, format: function(v){ return MX.num(v, 0); }, onInput: function(v){ a = v; draw(); } });
+  var sb = MX.slider(ctl, { label: 'coeff of <i>x</i> =', min: -5, max: 5, step: 1, value: b, silent: true, format: function(v){ return MX.num(v, 0); }, onInput: function(v){ b = v; draw(); } });
+  var sc = MX.slider(ctl, { label: 'constant =', min: -5, max: 5, step: 1, value: c, silent: true, format: function(v){ return MX.num(v, 0); }, onInput: function(v){ c = v; draw(); } });
+  sa.refresh(); sb.refresh(); sc.refresh();
+}
+
+/* ---------- Exploration 10.4B: Area-Grid Box Multiplier (2x2 & 2x3) ---------- */
+function ex104b(){
+  var svg = document.getElementById('ex104b-svg');
+  var modeRow = document.getElementById('ex104b-mode');
+  var ctl = document.getElementById('ex104b-ctl');
+  var out = document.getElementById('ex104b-out');
+  var layer = MX.svg('g', {}, svg);
+
+  var modes = [
+    { id: '2x2', html: 'Binomial &times; Binomial (2&times;2)' },
+    { id: '2x3', html: 'Binomial &times; Trinomial (2&times;3)' }
+  ];
+  var mode = '2x2';
+  var v22 = { a: 2, b: -3, c: 1, d: 5 };
+  var v23 = { b: 2, c: 1, d: -3, e: 4 };
+
+  var degColors = {
+    3: { bg: '#ede9fe', br: '#7c3aed', ink: '#5b21b6' },
+    2: { bg: '#dbeafe', br: '#2563eb', ink: '#1e3a8a' },
+    1: { bg: '#fef3c7', br: '#d97706', ink: '#92400e' },
+    0: { bg: '#dcfce7', br: '#16a34a', ink: '#14532d' }
+  };
+
+  function buildControls(){
+    MX.clear(ctl);
+    if (mode === '2x2'){
+      var s1 = MX.slider(ctl, { label: '<i>a</i> (1st <i>x</i>) =', min: 1, max: 3, step: 1, value: v22.a, silent: true, onInput: function(v){ v22.a = v; draw(); } });
+      var s2 = MX.slider(ctl, { label: '<i>b</i> (1st const) =', min: -4, max: 4, step: 1, value: v22.b, silent: true, format: function(v){ return MX.num(v, 0); }, onInput: function(v){ v22.b = v; draw(); } });
+      var s3 = MX.slider(ctl, { label: '<i>c</i> (2nd <i>x</i>) =', min: 1, max: 3, step: 1, value: v22.c, silent: true, onInput: function(v){ v22.c = v; draw(); } });
+      var s4 = MX.slider(ctl, { label: '<i>d</i> (2nd const) =', min: -4, max: 4, step: 1, value: v22.d, silent: true, format: function(v){ return MX.num(v, 0); }, onInput: function(v){ v22.d = v; draw(); } });
+      s1.refresh(); s2.refresh(); s3.refresh(); s4.refresh();
+    } else {
+      var t1 = MX.slider(ctl, { label: '<i>b</i> in (<i>x</i> + <i>b</i>) =', min: -4, max: 4, step: 1, value: v23.b, silent: true, format: function(v){ return MX.num(v, 0); }, onInput: function(v){ v23.b = v; draw(); } });
+      var t2 = MX.slider(ctl, { label: '<i>c</i> (<i>x</i><sup>2</sup>) =', min: 1, max: 2, step: 1, value: v23.c, silent: true, onInput: function(v){ v23.c = v; draw(); } });
+      var t3 = MX.slider(ctl, { label: '<i>d</i> (<i>x</i>) =', min: -4, max: 4, step: 1, value: v23.d, silent: true, format: function(v){ return MX.num(v, 0); }, onInput: function(v){ v23.d = v; draw(); } });
+      var t4 = MX.slider(ctl, { label: '<i>e</i> (const) =', min: -4, max: 4, step: 1, value: v23.e, silent: true, format: function(v){ return MX.num(v, 0); }, onInput: function(v){ v23.e = v; draw(); } });
+      t1.refresh(); t2.refresh(); t3.refresh(); t4.refresh();
+    }
+  }
+
+  function draw(){
+    MX.clear(layer);
+    var rows, cols;
+    if (mode === '2x2'){
+      rows = [ { c: v22.a, deg: 1 }, { c: v22.b, deg: 0 } ];
+      cols = [ { c: v22.c, deg: 1 }, { c: v22.d, deg: 0 } ];
+    } else {
+      rows = [ { c: 1, deg: 1 }, { c: v23.b, deg: 0 } ];
+      cols = [ { c: v23.c, deg: 2 }, { c: v23.d, deg: 1 }, { c: v23.e, deg: 0 } ];
+    }
+
+    var nCols = cols.length;
+    var cw = nCols === 2 ? 185 : 140;
+    var ch = 76;
+    var gx = nCols === 2 ? 140 : 120;
+    var gy = 54;
+
+    cols.forEach(function(col, j){
+      svgText(layer, gx + j * cw + cw / 2, gy - 14, fmtMonoSvg(col.c, col.deg, 'x'), { 'text-anchor': 'middle', 'font-size': '16', 'font-weight': '700', 'font-family': 'Cambria Math, Times New Roman, serif', fill: '#1e293b' });
+    });
+
+    var degTotals = { 3: 0, 2: 0, 1: 0, 0: 0 };
+    var allTermsHtml = '', firstTerm = true;
+
+    rows.forEach(function(row, i){
+      var y = gy + i * ch;
+      svgText(layer, gx - 18, y + ch / 2 + 6, fmtMonoSvg(row.c, row.deg, 'x'), { 'text-anchor': 'end', 'font-size': '16', 'font-weight': '700', 'font-family': 'Cambria Math, Times New Roman, serif', fill: '#1e293b' });
+
+      cols.forEach(function(col, j){
+        var x = gx + j * cw;
+        var pc = row.c * col.c;
+        var pd = pc === 0 ? 0 : row.deg + col.deg;
+        degTotals[pd] += pc;
+
+        var st = pc === 0 ? { bg: '#f1f5f9', br: '#94a3b8', ink: '#64748b' } : degColors[pd];
+        MX.svg('rect', { x: x, y: y, width: cw, height: ch, fill: st.bg, stroke: st.br, 'stroke-width': 2 }, layer);
+        svgText(layer, x + cw / 2, y + 26, '(' + fmtMonoSvg(row.c, row.deg, 'x') + ')(' + fmtMonoSvg(col.c, col.deg, 'x') + ')', { 'text-anchor': 'middle', 'font-size': '12', fill: '#475569', 'font-family': 'Cambria Math, Times New Roman, serif' });
+        svgText(layer, x + cw / 2, y + 54, fmtMonoSvg(pc, pd, 'x'), { 'text-anchor': 'middle', 'font-size': '19', 'font-weight': '700', fill: st.ink, 'font-family': 'Cambria Math, Times New Roman, serif' });
+
+        if (pc !== 0){
+          var vh = pd === 0 ? '' : (pd === 1 ? '<i>x</i>' : '<i>x</i><sup>' + pd + '</sup>');
+          allTermsHtml += fmtTerm(pc, vh, firstTerm);
+          firstTerm = false;
+        }
+      });
+    });
+
+    svgText(layer, 300, 236, 'Cells with the same colour are LIKE TERMS (same power of x) \u2014 add them together!', { 'text-anchor': 'middle', 'font-size': '12.5', 'font-weight': '700', fill: '#4338ca' });
+
+    var r1Html = fmtPolyHtml(rows.map(function(r){ return { c: r.c, vHtml: r.deg === 0 ? '' : (r.deg === 1 ? '<i>x</i>' : '<i>x</i><sup>' + r.deg + '</sup>') }; }));
+    var r2Html = fmtPolyHtml(cols.map(function(col){ return { c: col.c, vHtml: col.deg === 0 ? '' : (col.deg === 1 ? '<i>x</i>' : '<i>x</i><sup>' + col.deg + '</sup>') }; }));
+    var simpHtml = fmtPolyHtml([
+      { c: degTotals[3], vHtml: '<i>x</i><sup>3</sup>' },
+      { c: degTotals[2], vHtml: '<i>x</i><sup>2</sup>' },
+      { c: degTotals[1], vHtml: '<i>x</i>' },
+      { c: degTotals[0], vHtml: '' }
+    ]);
+
+    out.innerHTML = '<p class="math" style="margin:0 0 4px">(' + r1Html + ')(' + r2Html + ')</p>' +
+      '<p class="math" style="margin:4px 0">= ' + (allTermsHtml || '0') + '</p>' +
+      '<p class="math" style="margin:4px 0 0">= <b>' + simpHtml + '</b></p>';
+  }
+
+  segGroup(modeRow, modes, mode, function(it){ mode = it.id; buildControls(); });
+  buildControls();
+}
+
+/* ---------- Quick checks (4 sections x 4 items = 16 items) ---------- */
+function quizzes(){
+  MX.quiz('q10-1', [
+    { level: 1,
+      question_html: 'Simplify <span class="math"><i>x</i><sup>4</sup> &times; <i>x</i><sup>5</sup></span>.',
+      options: [
+        '<span class="math"><i>x</i><sup>9</sup></span>',
+        '<span class="math"><i>x</i><sup>20</sup></span>',
+        '<span class="math">2<i>x</i><sup>9</sup></span>',
+        '<span class="math"><i>x</i></span>'
+      ],
+      answer: 0,
+      solution_html: 'By <span class="math"><i>a</i><sup><i>m</i></sup> &times; <i>a</i><sup><i>n</i></sup> = <i>a</i><sup><i>m</i> + <i>n</i></sup></span>, <span class="math"><i>x</i><sup>4</sup> &times; <i>x</i><sup>5</sup> = <i>x</i><sup>4 + 5</sup> = <i>x</i><sup>9</sup></span>.' },
+    { level: 1,
+      question_html: 'Simplify <span class="math"><span class="frac"><span>3<sup>8</sup></span><span>3<sup>5</sup></span></span></span> and give your answer as a single number.',
+      answer: 27,
+      solution_html: '<span class="math"><span class="frac"><span>3<sup>8</sup></span><span>3<sup>5</sup></span></span> = 3<sup>8 &minus; 5</sup> = 3<sup>3</sup> = 3 &times; 3 &times; 3 = 27</span>.' },
+    { level: 2,
+      question_html: 'Simplify <span class="math">3<i>a</i><sup>2</sup><i>b</i><sup>4</sup> &times; 4<i>a</i><sup>3</sup><i>b</i></span>.',
+      options: [
+        '<span class="math">12<i>a</i><sup>5</sup><i>b</i><sup>5</sup></span>',
+        '<span class="math">12<i>a</i><sup>6</sup><i>b</i><sup>4</sup></span>',
+        '<span class="math">7<i>a</i><sup>5</sup><i>b</i><sup>5</sup></span>',
+        '<span class="math">12<i>a</i><sup>5</sup><i>b</i><sup>4</sup></span>'
+      ],
+      answer: 0,
+      solution_html: 'Multiply coefficients and add indices for each base (noting <span class="math"><i>b</i> = <i>b</i><sup>1</sup></span>): <span class="math">(3 &times; 4)(<i>a</i><sup>2 + 3</sup>)(<i>b</i><sup>4 + 1</sup>) = 12<i>a</i><sup>5</sup><i>b</i><sup>5</sup></span>.' },
+    { level: 2,
+      question_html: 'If <span class="math"><span class="frac"><span>5<sup><i>k</i></sup> &times; 5<sup>4</sup></span><span>5<sup>2</sup></span></span> = 5<sup>9</sup></span>, find the value of <span class="math"><i>k</i></span>.',
+      answer: 7,
+      solution_html: '<span class="math">5<sup><i>k</i> + 4 &minus; 2</sup> = 5<sup><i>k</i> + 2</sup> = 5<sup>9</sup></span>, so <span class="math"><i>k</i> + 2 = 9</span>, which gives <span class="math"><i>k</i> = 7</span>.' }
+  ]);
+
+  MX.quiz('q10-2', [
+    { level: 1,
+      question_html: 'For the polynomial <span class="math">5<i>x</i><sup>3</sup> &minus; 7<i>x</i><sup>2</sup> + 2<i>x</i> &minus; 9</span>, what are its degree and the coefficient of <span class="math"><i>x</i><sup>2</sup></span> respectively?',
+      options: [
+        'Degree 3, coefficient &minus;7',
+        'Degree 3, coefficient 7',
+        'Degree 6, coefficient &minus;7',
+        'Degree 4, coefficient 2'
+      ],
+      answer: 0,
+      solution_html: 'The highest power of <span class="math"><i>x</i></span> is <span class="math">3</span> (from <span class="math">5<i>x</i><sup>3</sup></span>), so the degree is 3. The <span class="math"><i>x</i><sup>2</sup></span> term is <span class="math">&minus;7<i>x</i><sup>2</sup></span>, so its coefficient is <span class="math">&minus;7</span>.' },
+    { level: 1,
+      question_html: 'Arrange <span class="math">4<i>x</i> &minus; 3<i>x</i><sup>3</sup> + 8 + <i>x</i><sup>2</sup></span> in <b>descending powers</b> of <span class="math"><i>x</i></span>.',
+      options: [
+        '<span class="math">&minus;3<i>x</i><sup>3</sup> + <i>x</i><sup>2</sup> + 4<i>x</i> + 8</span>',
+        '<span class="math">8 + 4<i>x</i> + <i>x</i><sup>2</sup> &minus; 3<i>x</i><sup>3</sup></span>',
+        '<span class="math">3<i>x</i><sup>3</sup> + <i>x</i><sup>2</sup> + 4<i>x</i> + 8</span>',
+        '<span class="math">&minus;3<i>x</i><sup>3</sup> + 4<i>x</i> + <i>x</i><sup>2</sup> + 8</span>'
+      ],
+      answer: 0,
+      solution_html: 'Order from <span class="math"><i>x</i><sup>3</sup></span> down to constant term, keeping each sign attached to its term: <span class="math">&minus;3<i>x</i><sup>3</sup> + <i>x</i><sup>2</sup> + 4<i>x</i> + 8</span>.' },
+    { level: 2,
+      question_html: 'Simplify <span class="math">3<i>x</i><sup>2</sup> &minus; 5<i>x</i> + 4 &minus; <i>x</i><sup>2</sup> + 2<i>x</i> &minus; 7</span>, then find its value when <span class="math"><i>x</i> = &minus;2</span>.',
+      answer: 11,
+      solution_html: 'First collect like terms: <span class="math">(3 &minus; 1)<i>x</i><sup>2</sup> + (&minus;5 + 2)<i>x</i> + (4 &minus; 7) = 2<i>x</i><sup>2</sup> &minus; 3<i>x</i> &minus; 3</span>. When <span class="math"><i>x</i> = &minus;2</span>: <span class="math">2(&minus;2)<sup>2</sup> &minus; 3(&minus;2) &minus; 3 = 8 + 6 &minus; 3 = 11</span>.' },
+    { level: 2,
+      question_html: 'What is the degree of the polynomial <span class="math">4<i>x</i><sup>2</sup><i>y</i> &minus; 5<i>x</i><sup>3</sup><i>y</i><sup>2</sup> + 7<i>y</i><sup>4</sup> &minus; 1</span>?',
+      options: ['5', '4', '3', '12'],
+      answer: 0,
+      solution_html: 'Find the degree of each term: <span class="math">4<i>x</i><sup>2</sup><i>y</i></span> has <span class="math">2 + 1 = 3</span>; <span class="math">&minus;5<i>x</i><sup>3</sup><i>y</i><sup>2</sup></span> has <span class="math">3 + 2 = 5</span>; <span class="math">7<i>y</i><sup>4</sup></span> has <span class="math">4</span>; <span class="math">&minus;1</span> has <span class="math">0</span>. The highest is <span class="math">5</span>.' }
+  ]);
+
+  MX.quiz('q10-3', [
+    { level: 1,
+      question_html: 'Simplify <span class="math">(3<i>x</i><sup>2</sup> + 2<i>x</i> &minus; 5) + (<i>x</i><sup>2</sup> &minus; 6<i>x</i> + 1)</span>.',
+      options: [
+        '<span class="math">4<i>x</i><sup>2</sup> &minus; 4<i>x</i> &minus; 4</span>',
+        '<span class="math">4<i>x</i><sup>2</sup> + 8<i>x</i> &minus; 4</span>',
+        '<span class="math">3<i>x</i><sup>2</sup> &minus; 4<i>x</i> &minus; 4</span>',
+        '<span class="math">4<i>x</i><sup>2</sup> &minus; 4<i>x</i> &minus; 6</span>'
+      ],
+      answer: 0,
+      solution_html: '<span class="math">(3<i>x</i><sup>2</sup> + <i>x</i><sup>2</sup>) + (2<i>x</i> &minus; 6<i>x</i>) + (&minus;5 + 1) = 4<i>x</i><sup>2</sup> &minus; 4<i>x</i> &minus; 4</span>.' },
+    { level: 1,
+      question_html: 'Simplify <span class="math">(5<i>x</i> &minus; 3) &minus; (2<i>x</i> &minus; 7)</span>.',
+      options: [
+        '<span class="math">3<i>x</i> + 4</span>',
+        '<span class="math">3<i>x</i> &minus; 10</span>',
+        '<span class="math">3<i>x</i> &minus; 4</span>',
+        '<span class="math">7<i>x</i> &minus; 10</span>'
+      ],
+      answer: 0,
+      solution_html: 'Reverse all signs in the second bracket: <span class="math">5<i>x</i> &minus; 3 &minus; 2<i>x</i> + 7 = 3<i>x</i> + 4</span>.' },
+    { level: 2,
+      question_html: 'Subtract <span class="math">2<i>y</i><sup>2</sup> &minus; 3<i>y</i> + 5</span> from <span class="math">6<i>y</i><sup>2</sup> + <i>y</i> &minus; 4</span>.',
+      options: [
+        '<span class="math">4<i>y</i><sup>2</sup> + 4<i>y</i> &minus; 9</span>',
+        '<span class="math">&minus;4<i>y</i><sup>2</sup> &minus; 4<i>y</i> + 9</span>',
+        '<span class="math">4<i>y</i><sup>2</sup> &minus; 2<i>y</i> + 1</span>',
+        '<span class="math">4<i>y</i><sup>2</sup> &minus; 2<i>y</i> &minus; 9</span>'
+      ],
+      answer: 0,
+      solution_html: '<span class="math">(6<i>y</i><sup>2</sup> + <i>y</i> &minus; 4) &minus; (2<i>y</i><sup>2</sup> &minus; 3<i>y</i> + 5) = 6<i>y</i><sup>2</sup> + <i>y</i> &minus; 4 &minus; 2<i>y</i><sup>2</sup> + 3<i>y</i> &minus; 5 = 4<i>y</i><sup>2</sup> + 4<i>y</i> &minus; 9</span>.' },
+    { level: 2,
+      question_html: 'A rectangle has length <span class="math">(3<i>x</i> + 4) cm</span> and width <span class="math">(2<i>x</i> &minus; 1) cm</span>. Find its perimeter in cm when <span class="math"><i>x</i> = 5</span>.',
+      answer: 56, unit_html: 'cm',
+      solution_html: 'Perimeter <span class="math">= 2[(3<i>x</i> + 4) + (2<i>x</i> &minus; 1)] = 2(5<i>x</i> + 3) = 10<i>x</i> + 6</span>. Substituting <span class="math"><i>x</i> = 5</span> gives <span class="math">10(5) + 6 = 56 cm</span>.' }
+  ]);
+
+  MX.quiz('q10-4', [
+    { level: 1,
+      question_html: 'Expand <span class="math">&minus;3<i>x</i>(2<i>x</i> &minus; 5)</span>.',
+      options: [
+        '<span class="math">&minus;6<i>x</i><sup>2</sup> + 15<i>x</i></span>',
+        '<span class="math">&minus;6<i>x</i><sup>2</sup> &minus; 15<i>x</i></span>',
+        '<span class="math">&minus;6<i>x</i> + 15</span>',
+        '<span class="math">6<i>x</i><sup>2</sup> &minus; 15<i>x</i></span>'
+      ],
+      answer: 0,
+      solution_html: '<span class="math">(&minus;3<i>x</i>)(2<i>x</i>) + (&minus;3<i>x</i>)(&minus;5) = &minus;6<i>x</i><sup>2</sup> + 15<i>x</i></span>.' },
+    { level: 1,
+      question_html: 'Expand and simplify <span class="math">(<i>x</i> + 4)(<i>x</i> &minus; 3)</span>.',
+      options: [
+        '<span class="math"><i>x</i><sup>2</sup> + <i>x</i> &minus; 12</span>',
+        '<span class="math"><i>x</i><sup>2</sup> &minus; <i>x</i> &minus; 12</span>',
+        '<span class="math"><i>x</i><sup>2</sup> &minus; 12</span>',
+        '<span class="math"><i>x</i><sup>2</sup> + 7<i>x</i> &minus; 12</span>'
+      ],
+      answer: 0,
+      solution_html: '<span class="math">(<i>x</i> + 4)(<i>x</i> &minus; 3) = <i>x</i><sup>2</sup> &minus; 3<i>x</i> + 4<i>x</i> &minus; 12 = <i>x</i><sup>2</sup> + <i>x</i> &minus; 12</span>.' },
+    { level: 2,
+      question_html: 'When <span class="math">(2<i>x</i> &minus; 3)(3<i>x</i> + 5)</span> is expanded and simplified into <span class="math"><i>Ax</i><sup>2</sup> + <i>Bx</i> + <i>C</i></span>, find the value of <span class="math"><i>B</i></span>.',
+      answer: 1,
+      solution_html: '<span class="math">(2<i>x</i> &minus; 3)(3<i>x</i> + 5) = 6<i>x</i><sup>2</sup> + 10<i>x</i> &minus; 9<i>x</i> &minus; 15 = 6<i>x</i><sup>2</sup> + <i>x</i> &minus; 15</span>, so the coefficient of <span class="math"><i>x</i></span> is <span class="math"><i>B</i> = 1</span>.' },
+    { level: 2,
+      question_html: 'Expand and simplify <span class="math">(<i>x</i> &minus; 2)(<i>x</i><sup>2</sup> + 3<i>x</i> &minus; 4)</span>.',
+      options: [
+        '<span class="math"><i>x</i><sup>3</sup> + <i>x</i><sup>2</sup> &minus; 10<i>x</i> + 8</span>',
+        '<span class="math"><i>x</i><sup>3</sup> + 5<i>x</i><sup>2</sup> &minus; 10<i>x</i> + 8</span>',
+        '<span class="math"><i>x</i><sup>3</sup> + <i>x</i><sup>2</sup> + 2<i>x</i> + 8</span>',
+        '<span class="math"><i>x</i><sup>3</sup> &minus; <i>x</i><sup>2</sup> &minus; 10<i>x</i> &minus; 8</span>'
+      ],
+      answer: 0,
+      solution_html: '<span class="math"><i>x</i>(<i>x</i><sup>2</sup> + 3<i>x</i> &minus; 4) &minus; 2(<i>x</i><sup>2</sup> + 3<i>x</i> &minus; 4) = <i>x</i><sup>3</sup> + 3<i>x</i><sup>2</sup> &minus; 4<i>x</i> &minus; 2<i>x</i><sup>2</sup> &minus; 6<i>x</i> + 8 = <i>x</i><sup>3</sup> + <i>x</i><sup>2</sup> &minus; 10<i>x</i> + 8</span>.' }
+  ]);
+}
+
+[ex101a, ex101b, ex102a, ex102d, ex103, ex104a, ex104b, quizzes].forEach(function(f){ try { f(); } catch (e) { MX.reportError(f.name + ': ' + e.message); } });
+})();
+</script>
+</body>
+</html>

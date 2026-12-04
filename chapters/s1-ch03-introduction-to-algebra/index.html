@@ -1,0 +1,2054 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<script>(function(){try{var t=localStorage.getItem('f2math:theme');if(t==='light'||t==='dark'){document.querySelector('meta[name="color-scheme"]').content=t;}}catch(e){}})();</script>
+<title>Chapter 3 – Introduction to Algebra | F1 Mathematics Interactive</title>
+<meta name="description" content="Secondary 1 Chapter 3: Introduction to Algebra — algebraic language, formulas and substitution, sequences and general term.">
+<style>
+/* =====================================================================
+   F2 MATH INTERACTIVE — SHARED DESIGN SYSTEM v1
+   Keep this <style> block IDENTICAL in every chapter (copy verbatim).
+   Chapter-specific CSS goes in a SECOND <style> block below it.
+   ===================================================================== */
+:root{
+  color-scheme:light dark;
+  accent-color:var(--explore);
+  --bg:#f5f7fb;--bg:light-dark(#f5f7fb,#0b1120);
+  --card:#ffffff;--card:light-dark(#ffffff,#131c31);
+  --surface:#ffffff;--surface:light-dark(#ffffff,#1a243b);
+  --surface-2:#f8fafc;--surface-2:light-dark(#f8fafc,#162033);
+  --ink:#1e293b;--ink:light-dark(#1e293b,#e2e8f0);
+  --muted:#64748b;--muted:light-dark(#64748b,#94a3b8);
+  --line:#e2e8f0;--line:light-dark(#e2e8f0,#293548);
+  --border-strong:#cbd5e1;--border-strong:light-dark(#cbd5e1,#3b4a64);
+  --nav-bg:rgba(255,255,255,.96);--nav-bg:light-dark(rgba(255,255,255,.96),rgba(19,28,49,.94));
+  --brand:#2563eb;--brand:light-dark(#2563eb,#60a5fa);
+  --brand-ink:#1e40af;--brand-ink:light-dark(#1e40af,#93c5fd);
+  --tint:#eff6ff;--tint:light-dark(#eff6ff,#172554);
+  --ok:#15803d;--ok:light-dark(#15803d,#4ade80);
+  --ok-bg:#dcfce7;--ok-bg:light-dark(#dcfce7,#14532d);
+  --bad:#b91c1c;--bad:light-dark(#b91c1c,#f87171);
+  --bad-bg:#fee2e2;--bad-bg:light-dark(#fee2e2,#450a0a);
+  --warn:#b45309;--warn:light-dark(#b45309,#fbbf24);
+  --warn-bg:#fef3c7;--warn-bg:light-dark(#fef3c7,#451a03);
+  --explore:#7c3aed;--explore:light-dark(#7c3aed,#a78bfa);
+  --explore-btn:#7c3aed;--explore-btn:light-dark(#7c3aed,#6d28d9);
+  --explore-bg:#f5f3ff;--explore-bg:light-dark(#f5f3ff,#1e1635);
+  --explore-border:#ddd6fe;--explore-border:light-dark(#ddd6fe,#4c1d95);
+  --think-border:#e9d5ff;--think-border:light-dark(#e9d5ff,#5b21b6);
+  --ggb:#0f766e;--ggb:light-dark(#0f766e,#2dd4bf);
+  --ggb-bg:#f0fdfa;--ggb-bg:light-dark(#f0fdfa,#0d2b2a);
+  --ggb-border:#99f6e4;--ggb-border:light-dark(#99f6e4,#115e59);
+  --lv1-bg:#e0f2fe;--lv1-bg:light-dark(#e0f2fe,#0c4a6e);
+  --lv1-ink:#075985;--lv1-ink:light-dark(#075985,#bae6fd);
+  --lv2-bg:#fae8ff;--lv2-bg:light-dark(#fae8ff,#581c87);
+  --lv2-ink:#86198f;--lv2-ink:light-dark(#86198f,#f5d0fe);
+  --c1:#2563eb;--c2:#dc2626;--c3:#16a34a;--c4:#d97706;--c5:#7c3aed;--c6:#0891b2;
+  --ch:#2563eb;--ch2:#7c3aed;
+  --radius:14px;
+  --shadow:0 1px 2px rgba(15,23,42,.06),0 6px 20px rgba(15,23,42,.06);
+  --shadow:light-dark(0 1px 2px rgba(15,23,42,.06),0 6px 20px rgba(15,23,42,.06),0 1px 3px rgba(0,0,0,.45),0 8px 24px rgba(0,0,0,.4));
+}
+:root:has(> head > meta[name="color-scheme"][content="dark"]){color-scheme:dark}
+:root:has(> head > meta[name="color-scheme"][content="light"]){color-scheme:light}
+*{box-sizing:border-box}
+html{scroll-padding-top:70px;font-size:100%}
+@media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+body{margin:0;font-family:"Segoe UI",system-ui,-apple-system,"Noto Sans TC","Microsoft JhengHei",sans-serif;background:var(--bg);color:var(--ink);line-height:1.65}
+a{color:var(--brand)}
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible,[tabindex]:focus-visible{outline:2.5px solid var(--brand);outline-offset:2px}
+.skip-link{position:fixed;left:-9999px;top:8px;z-index:100;background:var(--brand);color:#fff;padding:8px 14px;border-radius:10px;text-decoration:none;font-weight:600}
+.skip-link:focus-visible{left:12px}
+.wrap{max-width:1080px;margin:0 auto;padding:0 18px}
+h1,h2,h3,h4{line-height:1.3;margin:0 0 .5em}
+h1,h2,h3{text-wrap:balance}
+p{margin:.5em 0}
+.hero .lead,.obj,.concept p,.explore .task,.think{text-wrap:pretty}
+/* ---------- top bar & hero ---------- */
+.top{background:#0f172a;color:#e2e8f0;font-size:.85rem}
+.top-in{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:44px;flex-wrap:wrap;padding:6px 0}
+.top a{color:#e2e8f0;text-decoration:none}
+.top a:hover{text-decoration:underline}
+.tools{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.prog-pill{background:rgba(255,255,255,.12);border-radius:999px;padding:2px 10px;white-space:nowrap}
+.hero{background:linear-gradient(135deg,var(--ch),var(--ch2));color:#fff;padding:34px 0 30px}
+.hero .kicker{opacity:.85;font-size:.85rem;letter-spacing:.04em;text-transform:uppercase;margin:0}
+.hero h1{font-size:2rem;margin:.2em 0 .3em}
+.hero .zh{font-weight:500;opacity:.85;font-size:.75em;margin-left:.4em}
+.hero .lead{max-width:760px;opacity:.95}
+.objectives{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.25);border-radius:var(--radius);padding:12px 18px;margin-top:16px}
+.objectives h3{font-size:1rem;margin:0 0 .3em}
+.objectives ul{margin:0;padding-left:1.2em}
+/* ---------- section nav ---------- */
+.secnav{position:sticky;top:0;z-index:20;background:var(--nav-bg);backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
+.secnav .wrap{display:flex;gap:6px;overflow-x:auto;padding-top:8px;padding-bottom:8px;scrollbar-width:thin}
+#secnav-in{scroll-target-group:auto}
+.secnav a{flex:0 0 auto;text-decoration:none;color:var(--muted);font-size:.85rem;padding:5px 12px;border-radius:999px;border:1px solid var(--line);background:var(--surface);white-space:nowrap}
+.secnav a:hover{color:var(--ink);border-color:var(--border-strong)}
+.secnav a:is(:target-current,.on){background:var(--ch);border-color:var(--ch);color:#fff}
+/* ---------- sections ---------- */
+main{padding:22px 0 40px}
+.sec{background:var(--card);border-radius:var(--radius);box-shadow:var(--shadow);padding:24px 26px;margin:0 0 26px}
+main>.sec:not(:first-child){content-visibility:auto;contain-intrinsic-size:auto 48rem}
+.sec-head{display:flex;align-items:center;gap:12px;border-bottom:2px solid var(--line);padding-bottom:10px;margin-bottom:12px}
+.sec-no{background:var(--ch);color:#fff;font-weight:700;border-radius:10px;padding:4px 10px;font-size:1.05rem}
+.sec-head h2{margin:0;font-size:1.45rem}
+.obj{color:var(--muted);font-size:.92rem;margin-top:0}
+.sub{margin-top:22px}
+.sub>h3{font-size:1.15rem;display:flex;align-items:center;gap:8px}
+.tag{display:inline-grid;place-items:center;width:1.7em;height:1.7em;border-radius:8px;background:var(--tint);color:var(--brand-ink);font-size:.85em}
+/* ---------- content boxes ---------- */
+.concept{background:var(--tint);border-left:5px solid var(--brand);border-radius:10px;padding:12px 16px;margin:12px 0}
+.concept h4{color:var(--brand-ink);margin:0 0 .3em;font-size:1rem}
+.concept h4::before{content:"\1F4A1  "}
+.note{background:var(--warn-bg);border-left:5px solid var(--warn);border-radius:10px;padding:10px 16px;margin:12px 0;font-size:.95rem}
+.example{border:1px dashed var(--border-strong);border-radius:10px;padding:12px 16px;margin:12px 0}
+.example h4{margin:0 0 .3em;font-size:1rem}
+.explore{container-type:inline-size;background:var(--explore-bg);border:1px solid var(--explore-border);border-radius:var(--radius);padding:16px 18px;margin:16px 0}
+.explore>h4{color:var(--explore);margin:0 0 .3em;font-size:1.05rem}
+.explore>h4::before{content:"\1F50D  "}
+.explore .task{margin-top:0}
+.think{background:var(--surface);border-radius:10px;padding:8px 12px;border:1px solid var(--think-border);font-size:.95rem}
+.think::before{content:"\1F914  Think: ";font-weight:600;color:var(--explore)}
+.stage{margin:12px 0;display:flex;flex-wrap:wrap;gap:14px;align-items:flex-start}
+.stage svg,.stage canvas{width:100%;max-width:640px;height:auto;background:#ffffff;color:#1e293b;border:1px solid var(--line);border-radius:10px;touch-action:none;user-select:none;-webkit-user-select:none}
+.stage .side{flex:1 1 220px;min-width:200px}
+@container (max-width:560px){.stage{flex-direction:column}.stage .side{width:100%}}
+.controls{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;margin:10px 0}
+.slider{display:flex;align-items:center;gap:8px;font-size:.95rem}
+.sl-lab{white-space:nowrap}
+.slider input[type=range]{width:145px;max-width:100%;accent-color:var(--explore)}
+.sl-val{min-width:3.2em;font-weight:600;font-variant-numeric:tabular-nums;white-space:nowrap}
+.readout{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:10px 14px;font-variant-numeric:tabular-nums;margin:8px 0}
+.readout table{border-collapse:collapse}
+.readout td,.readout th{padding:3px 10px;border-bottom:1px solid var(--line);text-align:left}
+.btn{font:inherit;font-size:.9rem;cursor:pointer;border:1px solid var(--brand);background:var(--brand);color:#fff;border-radius:9px;padding:6px 14px;text-decoration:none;display:inline-flex;align-items:center;gap:6px}
+.btn:hover{filter:brightness(1.08)}
+.btn.ghost{background:var(--surface);color:var(--brand)}
+.btn.sm{padding:2px 9px;font-size:.8rem}
+.top .btn.ghost{background:transparent;color:#e2e8f0;border-color:#475569}
+input[type=number],input[type=text],select{font:inherit;padding:5px 8px;border:1px solid var(--border-strong);border-radius:8px;background:var(--surface);color:var(--ink)}
+input[type=number]{width:7em}
+.ok-text{color:var(--ok);font-weight:600}.bad-text{color:var(--bad);font-weight:600}
+.pill{display:inline-block;padding:1px 9px;border-radius:999px;background:var(--tint);color:var(--brand-ink);font-size:.82rem}
+details.hint{margin:8px 0;background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:6px 12px}
+details.hint summary{cursor:pointer;font-weight:600;color:var(--brand-ink)}
+@media (prefers-reduced-motion:no-preference){
+  details.hint::details-content{interpolate-size:allow-keywords;block-size:0;overflow:clip;transition:block-size .22s ease,content-visibility .22s allow-discrete}
+  details.hint[open]::details-content{block-size:auto}
+}
+table.data{border-collapse:collapse;margin:8px 0;background:var(--surface)}
+table.data th,table.data td{border:1px solid var(--border-strong);padding:4px 10px;text-align:center}
+table.data th{background:var(--surface-2)}
+/* ---------- SVG drawing conventions ---------- */
+.handle{fill:var(--brand);stroke:#fff;stroke-width:2.5;cursor:grab;filter:drop-shadow(0 1px 2px rgba(0,0,0,.35))}
+.handle:hover{fill:var(--brand-ink)}
+.handle.dragging{cursor:grabbing}
+.lbl{font:600 15px "Times New Roman",serif;font-style:italic;fill:#1e293b;pointer-events:none}
+.lbl-s{font:13px "Segoe UI",sans-serif;fill:#64748b;pointer-events:none}
+.gridline{stroke:#eef2f7;stroke-width:1}
+.axis{stroke:#94a3b8;stroke-width:1.3}
+/* ---------- PURE HTML MATH TYPOGRAPHY ---------- */
+.math{font-family:"Cambria Math","Cambria","Times New Roman",serif;font-size:1.06em;white-space:nowrap}
+.math i,i.v{font-family:"Times New Roman",serif;font-style:italic}
+.eq{display:block;text-align:center;margin:.7em 0;font-family:"Cambria Math","Cambria","Times New Roman",serif;font-size:1.12em;line-height:2}
+.frac{display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;margin:0 .12em;line-height:1.2;font-size:.95em}
+.frac>span{display:block;padding:0 .25em;text-align:center}
+.frac>span:first-child{border-bottom:1.5px solid currentColor}
+.sqrt{white-space:nowrap}
+.sqrt>span{border-top:1.5px solid currentColor;padding:0 .12em;margin-left:.05em}
+.box{display:inline-block;min-width:1.6em;border:1.5px dashed var(--border-strong);border-radius:4px;text-align:center;padding:0 .2em}
+.hl1{color:var(--c1);font-weight:600}.hl2{color:var(--c2);font-weight:600}.hl3{color:var(--c3);font-weight:600}.hl4{color:var(--c4);font-weight:600}
+/* ---------- GeoGebra cards ---------- */
+.ggb-card{background:var(--ggb-bg);border:1px solid var(--ggb-border);border-radius:var(--radius);padding:14px 16px;margin:16px 0}
+.ggb-head{display:flex;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:4px}
+.ggb-badge{background:var(--ggb);color:#fff;font-size:.72rem;font-weight:700;letter-spacing:.04em;border-radius:6px;padding:2px 7px;text-transform:uppercase}
+.ggb-by{color:var(--muted);font-size:.85rem}
+.ggb-task{font-size:.95rem}
+.ggb-actions{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:8px}
+.ggb-card .btn{background:var(--ggb);border-color:var(--ggb);color:#fff}
+.ggb-card .btn.ghost{background:var(--surface);color:var(--ggb)}
+.ggb-note{color:var(--muted);font-size:.8rem}
+.ggb-frame{margin-top:12px;overflow:hidden;background:#ffffff;border:1px solid var(--line);border-radius:10px;position:relative;max-width:100%}
+.ggb-frame iframe{display:block;border:0;max-width:none;transform-origin:0 0}
+.ggb-scale-note{font-size:.78rem;color:var(--muted);margin-top:6px}
+/* ---------- Quick-check quiz ---------- */
+.quiz{border:1px solid var(--line);border-radius:var(--radius);padding:14px 16px;margin:18px 0;background:var(--surface-2)}
+.quiz-head{font-weight:700;color:var(--ok);margin-bottom:6px}
+.q-item{border-top:1px solid var(--line);padding:12px 0}
+.q-item:first-of-type{border-top:0}
+.q-top{display:flex;gap:8px;align-items:center;margin-bottom:4px}
+.q-no{font-weight:700;color:var(--muted)}
+.lv{font-size:.72rem;font-weight:700;border-radius:6px;padding:1px 7px}
+.lv1{background:var(--lv1-bg);color:var(--lv1-ink)}.lv2{background:var(--lv2-bg);color:var(--lv2-ink)}
+.q-item.done .q-no::after{content:" \2714";color:var(--ok)}
+.q-opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:8px;margin-top:8px}
+.q-opt{font:inherit;text-align:left;display:flex;gap:8px;align-items:center;background:var(--surface);border:1.5px solid var(--border-strong);border-radius:10px;padding:8px 12px;cursor:pointer;color:var(--ink)}
+.q-opt:hover:not(:disabled){border-color:var(--brand)}
+.q-opt:disabled{cursor:default}
+.q-letter{font-weight:700;color:var(--muted)}
+.q-opt.right{border-color:var(--ok);background:var(--ok-bg)}
+.q-opt.wrong{border-color:var(--bad);background:var(--bad-bg);opacity:.8}
+.q-input{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:8px}
+.q-fb{margin-top:8px;font-weight:600}
+.q-fb.ok{color:var(--ok)}.q-fb.bad{color:var(--bad)}
+.q-sol{margin-top:8px;background:var(--surface);border-left:4px solid var(--ok);border-radius:8px;padding:8px 12px;font-size:.95rem}
+.q-show{margin-left:4px}
+/* ---------- footer ---------- */
+.foot{border-top:1px solid var(--line);background:var(--card);padding:18px 0;font-size:.9rem}
+.foot .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
+#mx-errors{position:fixed;bottom:10px;left:10px;right:10px;background:var(--bad);color:#fff;padding:8px 12px;border-radius:8px;font:13px monospace;z-index:99}
+@media (max-width:640px){.sec{padding:18px 14px}.hero h1{font-size:1.55rem}.slider input[type=range]{width:130px}}
+@media print{.secnav,.top,.ggb-actions,.foot,.skip-link{display:none}.sec{box-shadow:none;border:1px solid #ccc;break-inside:avoid-page;content-visibility:visible}.hero{color:#000;background:none}}
+</style>
+<style>
+/* ---- Chapter-specific CSS ---- */
+.btn-group{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
+.btn.chip{background:var(--surface);color:var(--ink);border:1.5px solid var(--border-strong);border-radius:999px;padding:4px 12px;font-size:.85rem}
+.btn.chip:hover{border-color:var(--ch);color:var(--ch)}
+.btn.chip.on{background:var(--ch);border-color:var(--ch);color:#fff}
+.ex-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px;margin-top:8px}
+.ex-col{background:var(--surface-2);border:1px solid var(--line);border-radius:10px;padding:10px 14px}
+.rule-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:10px;margin:10px 0}
+.r-card{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:9px 12px;font-size:.93rem}
+.r-card b{display:block;font-size:.84rem;color:var(--muted);margin-bottom:2px}
+.seq-strip{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0}
+.seq-cell{min-width:46px;padding:4px 8px;border-radius:8px;border:1px solid var(--border-strong);background:var(--surface);text-align:center;font-size:.86rem}
+.seq-cell.cur{border-color:var(--ch);background:var(--tint);font-weight:700}
+.seq-cell small{display:block;font-size:.72rem;color:var(--muted)}
+</style>
+</head>
+<body data-chapter="s1-ch03-introduction-to-algebra" style="--ch:#ec4899;--ch2:#be185d">
+<a class="skip-link" href="#main-content">Skip to main content</a>
+
+<header class="top">
+  <div class="wrap top-in">
+    <a href="../../index.html#s1">&larr; S1 Math Hub 總目錄</a>
+    <div class="tools">
+      <span class="prog-pill" id="mx-prog">Quick checks: 0/0</span>
+      <button class="btn ghost sm" type="button" data-fs="-1" title="Smaller text" aria-label="Decrease text size">A&minus;</button>
+      <button class="btn ghost sm" type="button" data-fs="1" title="Larger text (projector)" aria-label="Increase text size">A+</button>
+      <button class="btn ghost sm" type="button" id="mx-theme" title="Switch theme (Auto / Light / Dark)" aria-label="Switch color theme">Theme: Auto</button>
+    </div>
+  </div>
+</header>
+
+<div class="hero">
+  <div class="wrap">
+    <p class="kicker">Secondary 1 &middot; Book 1A &middot; Chapter 3</p>
+    <h1>Introduction to Algebra <span class="zh">代數簡介</span></h1>
+    <p class="lead">Step from arithmetic into algebra: use letters to represent unknown values, write and simplify algebraic expressions, evaluate real-world formulas by substitution, and explore number sequences using a given general term.</p>
+    <div class="objectives">
+      <h3>Learning objectives</h3>
+      <ul>
+        <li>Use letters to represent unknown quantities, apply index notation, and translate between word phrases and algebraic expressions.</li>
+        <li>Simplify algebraic expressions by collecting like terms (<span class="math"><i>ax</i> + <i>bx</i></span>, <span class="math"><i>ax</i> &minus; <i>bx</i></span>).</li>
+        <li>Substitute numerical values into geometric and everyday formulas to calculate unknowns.</li>
+        <li>Recognise common number sequences (even, odd, square, triangular) and find specific terms from a <b>given</b> general term <span class="math"><i>T</i><sub><i>n</i></sub></span>.</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<nav class="secnav" aria-label="Chapter sections"><div class="wrap" id="secnav-in"></div></nav>
+
+<main class="wrap" id="main-content" tabindex="-1">
+
+  <!-- ==================== SECTION 3.1 ==================== -->
+  <section class="sec" id="s3-1" data-nav="3.1 Algebraic Language">
+    <div class="sec-head"><span class="sec-no">3.1</span><h2>Algebraic Language</h2></div>
+    <p class="obj">Objective: Represent unknown numbers with letters, write algebraic expressions from word phrases using standard notation, and simplify expressions by collecting like terms.</p>
+
+    <!-- 3.1 A -->
+    <div class="sub" id="s3-1a">
+      <h3><span class="tag">A</span> Using Letters to Represent Unknown Values</h3>
+
+      <div class="concept">
+        <h4>Key idea &mdash; From arithmetic to algebra &amp; index notation</h4>
+        <p>In <b>arithmetic</b>, we calculate with known numbers such as <span class="math">3 + 5 = 8</span>. In <b>algebra</b>, we use letters (called <b>variables</b> or <b>unknowns</b>, such as <span class="math"><i>x</i>, <i>y</i>, <i>a</i>, <i>n</i></span>) to represent numbers that are unknown or can vary.</p>
+        <p>Compare <b>repeated addition</b> with <b>repeated multiplication (index notation)</b>:</p>
+        <div class="rule-grid">
+          <div class="r-card"><b>Repeated addition &rarr; coefficient</b><span class="math"><i>a</i> + <i>a</i> = 2<i>a</i></span><br><span class="math"><i>a</i> + <i>a</i> + <i>a</i> = 3<i>a</i></span></div>
+          <div class="r-card"><b>Repeated multiplication &rarr; index</b><span class="math"><i>a</i> &times; <i>a</i> = <i>a</i><sup>2</sup></span> (read &ldquo;<span class="math"><i>a</i></span> squared&rdquo;)<br><span class="math"><i>a</i> &times; <i>a</i> &times; <i>a</i> = <i>a</i><sup>3</sup></span> (read &ldquo;<span class="math"><i>a</i></span> cubed&rdquo;)</div>
+          <div class="r-card"><b>Index parts</b>In <span class="math"><i>a</i><sup><i>n</i></sup></span>, <span class="math"><i>a</i></span> is the <b>base</b> and <span class="math"><i>n</i></span> is the <b>index</b> (or exponent). Note <span class="math"><i>a</i><sup>1</sup> = <i>a</i></span>.</div>
+        </div>
+      </div>
+
+      <div class="note">
+        <b>Common mistake alert!</b> Do not confuse <span class="math">2<i>a</i></span> with <span class="math"><i>a</i><sup>2</sup></span>. When <span class="math"><i>a</i> = 5</span>, <span class="math">2<i>a</i> = 5 + 5 = 10</span>, whereas <span class="math"><i>a</i><sup>2</sup> = 5 &times; 5 = 25</span>!
+      </div>
+
+      <div class="explore">
+        <h4>Exploration 3.1A &nbsp;Repeated Addition vs Index Notation</h4>
+        <p class="task">Adjust the base <span class="math"><i>a</i></span> and the count <span class="math"><i>n</i></span> to compare <span class="math"><i>n</i> &times; <i>a</i></span> (adding <span class="math"><i>a</i></span>, <span class="math"><i>n</i></span> times) against <span class="math"><i>a</i><sup><i>n</i></sup></span> (multiplying <span class="math"><i>a</i></span>, <span class="math"><i>n</i></span> times).</p>
+        <div class="stage">
+          <svg id="ex31a-svg" viewBox="0 0 600 240" aria-label="Repeated addition versus repeated multiplication"></svg>
+          <div class="side">
+            <div class="readout" id="ex31a-out"></div>
+            <div class="controls" id="ex31a-ctl"></div>
+          </div>
+        </div>
+        <p class="think">For which values of <span class="math"><i>a</i></span> and <span class="math"><i>n</i></span> (with <span class="math"><i>a</i> &ge; 2</span>, <span class="math"><i>n</i> &ge; 1</span>) are <span class="math"><i>n</i> &times; <i>a</i></span> and <span class="math"><i>a</i><sup><i>n</i></sup></span> actually equal? Why does <span class="math"><i>a</i><sup><i>n</i></sup></span> grow so much faster afterwards?</p>
+      </div>
+
+      <div class="example">
+        <h4>Worked Example 3.1</h4>
+        <p>Write each expression in simplest algebraic or index notation:</p>
+        <div class="ex-grid">
+          <div class="ex-col">
+            <p><b>(a)</b> <span class="math"><i>p</i> + <i>p</i> + <i>p</i> + <i>p</i></span></p>
+            <p><span class="math">= 4<i>p</i></span> &nbsp; <span class="pill">4 copies added</span></p>
+          </div>
+          <div class="ex-col">
+            <p><b>(b)</b> <span class="math"><i>m</i> &times; <i>m</i> &times; <i>m</i> &times; <i>m</i> &times; <i>m</i></span></p>
+            <p><span class="math">= <i>m</i><sup>5</sup></span> &nbsp; <span class="pill">5 factors multiplied</span></p>
+          </div>
+          <div class="ex-col">
+            <p><b>(c)</b> <span class="math">2 &times; <i>x</i> &times; <i>x</i> &times; <i>y</i> &times; <i>y</i> &times; <i>y</i></span></p>
+            <p><span class="math">= 2<i>x</i><sup>2</sup><i>y</i><sup>3</sup></span></p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 3.1 B -->
+    <div class="sub" id="s3-1b">
+      <h3><span class="tag">B</span> Algebraic Expressions</h3>
+
+      <div class="concept">
+        <h4>Key idea &mdash; Standard algebraic notation &amp; word translation</h4>
+        <p>An <b>algebraic expression</b> combines numbers, letters and operation signs (such as <span class="math">3<i>x</i> + 5</span> or <span class="math"><span class="frac"><span><i>a</i> + <i>b</i></span><span>2</span></span></span>). Always follow these standard conventions:</p>
+        <ul>
+          <li><b>Omit the &ldquo;&times;&rdquo; sign</b> between a number and a letter or between letters, and write the <b>number first</b>: <span class="math"><i>x</i> &times; 4 = 4<i>x</i></span>, <span class="math"><i>a</i> &times; <i>b</i> = <i>ab</i></span>.</li>
+          <li><b>Omit the coefficient 1</b>: <span class="math">1 &times; <i>x</i> = <i>x</i></span>, and <span class="math">&minus;1 &times; <i>x</i> = &minus;<i>x</i></span>.</li>
+          <li><b>Write division as a fraction</b> (never leave &ldquo;&divide;&rdquo; in a final algebraic expression): <span class="math"><i>a</i> &divide; <i>b</i> = <span class="frac"><span><i>a</i></span><span><i>b</i></span></span></span> (<span class="math"><i>b</i> &ne; 0</span>).</li>
+          <li><b>Watch word order carefully</b>: &ldquo;subtract 4 from <span class="math"><i>x</i></span>&rdquo; means <span class="math"><i>x</i> &minus; 4</span>, whereas &ldquo;subtract <span class="math"><i>x</i></span> from 4&rdquo; means <span class="math">4 &minus; <i>x</i></span>!</li>
+        </ul>
+      </div>
+
+      <div class="explore">
+        <h4>Exploration 3.1B &nbsp;Word-Phrase to Algebraic Expression Builder</h4>
+        <p class="task">Select a word phrase to trace the 2-step algebraic pipeline, test a value of <span class="math"><i>x</i></span>, and toggle the common-mistake comparison to see why operation order matters.</p>
+        <div class="btn-group" id="ex31b-presets" aria-label="Word phrase presets"></div>
+        <div class="stage">
+          <svg id="ex31b-svg" viewBox="0 0 600 220" aria-label="Word phrase to algebraic expression pipeline"></svg>
+          <div class="side">
+            <div class="readout" id="ex31b-out"></div>
+            <div class="controls" id="ex31b-ctl"></div>
+          </div>
+        </div>
+        <p class="think">Compare &ldquo;add 5 to 3 times <span class="math"><i>x</i></span>&rdquo; with &ldquo;multiply the sum of <span class="math"><i>x</i></span> and 5 by 3&rdquo;. Which phrase requires brackets, and how can testing <span class="math"><i>x</i> = 2</span> tell them apart?</p>
+      </div>
+
+      <div class="example">
+        <h4>Worked Example 3.2</h4>
+        <p>Represent each word phrase or situation with an algebraic expression:</p>
+        <div class="ex-grid">
+          <div class="ex-col">
+            <p><b>(a)</b> Subtract 7 from the product of 5 and <span class="math"><i>y</i></span>.</p>
+            <p>Product of 5 and <span class="math"><i>y</i></span> = <span class="math">5<i>y</i></span></p>
+            <p>Answer: <span class="math">5<i>y</i> &minus; 7</span></p>
+          </div>
+          <div class="ex-col">
+            <p><b>(b)</b> Divide the sum of <span class="math"><i>p</i></span> and <span class="math"><i>q</i></span> by 4.</p>
+            <p>Sum of <span class="math"><i>p</i></span> and <span class="math"><i>q</i></span> = <span class="math"><i>p</i> + <i>q</i></span></p>
+            <p>Answer: <span class="math"><span class="frac"><span><i>p</i> + <i>q</i></span><span>4</span></span></span></p>
+          </div>
+          <div class="ex-col">
+            <p><b>(c)</b> A notebook costs <span class="math">HK&#36;<i>x</i></span> and a pen costs <span class="math">HK&#36;8</span>. Find the total cost of 3 notebooks and 2 pens.</p>
+            <p>Answer: <span class="math">HK&#36;(3<i>x</i> + 16)</span></p>
+          </div>
+        </div>
+      </div>
+
+      <div class="ggb-card" data-ggb="g82wNuXT" data-title="Verbal to Algebraic: Translating" data-author="Tim Brzezinski" data-h="500">
+        <p>Practise translating verbal phrases into algebraic expressions and check your notation.</p>
+      </div>
+
+      <div class="ggb-card" data-ggb="CeguU3yc" data-title="Algebraic Expression Matching 配對代數式" data-author="Alex CHIK" data-h="500">
+        <p>Match each word description with the correct algebraic expression.</p>
+      </div>
+    </div>
+
+    <!-- 3.1 C -->
+    <div class="sub" id="s3-1c">
+      <h3><span class="tag">C</span> Simplification of Algebraic Expressions</h3>
+
+      <div class="concept">
+        <h4>Key idea &mdash; Like terms and collecting like terms</h4>
+        <p>In <span class="math">4<i>x</i> &minus; 7<i>y</i> + 9</span>, the parts <span class="math">4<i>x</i></span>, <span class="math">&minus;7<i>y</i></span> and <span class="math">9</span> are called <b>terms</b> (<span class="math">9</span> is the <b>constant term</b>).</p>
+        <p><b>Like terms</b> have the <b>exact same variable part</b> (same letters and same powers), such as <span class="math">5<i>x</i></span> and <span class="math">&minus;2<i>x</i></span>, or <span class="math">3<i>a</i><sup>2</sup></span> and <span class="math">7<i>a</i><sup>2</sup></span>. Terms such as <span class="math">4<i>x</i></span> and <span class="math">4<i>y</i></span> (or <span class="math">2<i>x</i></span> and <span class="math">2<i>x</i><sup>2</sup></span>) are <b>unlike terms</b> and cannot be combined by addition or subtraction.</p>
+        <p class="eq"><i>ax</i> + <i>bx</i> = (<i>a</i> + <i>b</i>)<i>x</i> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; <i>ax</i> &minus; <i>bx</i> = (<i>a</i> &minus; <i>b</i>)<i>x</i></p>
+        <p>For multiplication and division of single terms: multiply/divide the numbers first, e.g. <span class="math">3 &times; 4<i>x</i> = 12<i>x</i></span> and <span class="math">10<i>y</i> &divide; 2 = 5<i>y</i></span>.</p>
+      </div>
+
+      <div class="explore">
+        <h4>Exploration 3.1C &nbsp;Algebra-Tile Like-Terms Combiner</h4>
+        <p class="task">Pick a preset expression or add/remove tiles (<span class="math">+<i>x</i>, &minus;<i>x</i>, +<i>y</i>, &minus;<i>y</i>, +1, &minus;1</span>). Click <b>Group &amp; Cancel Zero Pairs</b> to see how opposite tiles cancel out and like tiles combine.</p>
+        <div class="btn-group" id="ex31c-presets" aria-label="Choose expression preset"></div>
+        <div class="stage">
+          <svg id="ex31c-svg" viewBox="0 0 600 250" aria-label="Algebra tiles like terms visualizer"></svg>
+          <div class="side">
+            <div class="readout" id="ex31c-out"></div>
+            <div class="controls" id="ex31c-ctl"></div>
+          </div>
+        </div>
+        <p class="think">Why can an <span class="math"><i>x</i></span>-tile and a <span class="math"><i>y</i></span>-tile never cancel or merge into one tile, whereas <span class="math">+<i>x</i></span> and <span class="math">&minus;<i>x</i></span> always add up to <span class="math">0</span>?</p>
+      </div>
+
+      <div class="example">
+        <h4>Worked Example 3.3</h4>
+        <p>Simplify the following expressions:</p>
+        <div class="ex-grid">
+          <div class="ex-col">
+            <p><b>(a)</b> <span class="math">5<i>x</i> + 3<i>x</i> &minus; 2<i>x</i></span></p>
+            <p><span class="math">= (5 + 3 &minus; 2)<i>x</i> = 6<i>x</i></span></p>
+          </div>
+          <div class="ex-col">
+            <p><b>(b)</b> <span class="math">4<i>a</i> + 3<i>b</i> &minus; 7<i>a</i> + 5<i>b</i> &minus; 2</span></p>
+            <p><span class="math">= (4<i>a</i> &minus; 7<i>a</i>) + (3<i>b</i> + 5<i>b</i>) &minus; 2</span></p>
+            <p><span class="math">= &minus;3<i>a</i> + 8<i>b</i> &minus; 2</span></p>
+          </div>
+          <div class="ex-col">
+            <p><b>(c)</b> <span class="math">4 &times; 3<i>m</i> &minus; 10<i>m</i> &divide; 2</span></p>
+            <p><span class="math">= 12<i>m</i> &minus; 5<i>m</i> = 7<i>m</i></span></p>
+          </div>
+        </div>
+      </div>
+
+      <div class="ggb-card" data-ggb="gAdXguwp" data-title="Simplifying Algebraic Expressions: Formative Assessment" data-author="Tim Brzezinski" data-h="500">
+        <p>Test yourself on collecting like terms and simplifying algebraic expressions.</p>
+      </div>
+
+      <div data-quiz="q3-1"></div>
+    </div>
+  </section>
+
+  <!-- ==================== SECTION 3.2 ==================== -->
+  <section class="sec" id="s3-2" data-nav="3.2 Formulas &amp; Substitution">
+    <div class="sec-head"><span class="sec-no">3.2</span><h2>Formulas and Method of Substitution</h2></div>
+    <p class="obj">Objective: Recognise common geometric and real-life formulas and use the method of substitution to find the value of an unknown.</p>
+
+    <div class="concept">
+      <h4>Key idea &mdash; Common formulas &amp; the method of substitution</h4>
+      <p>A <b>formula</b> is an equation that expresses a mathematical rule connecting two or more quantities. The variable standing alone on the left is called the <b>subject</b> of the formula.</p>
+      <div class="rule-grid">
+        <div class="r-card"><b>Rectangle perimeter</b><span class="math"><i>P</i> = 2(<i>l</i> + <i>w</i>)</span></div>
+        <div class="r-card"><b>Rectangle area</b><span class="math"><i>A</i> = <i>lw</i></span></div>
+        <div class="r-card"><b>Triangle area</b><span class="math"><i>A</i> = <span class="frac"><span>1</span><span>2</span></span><i>bh</i></span></div>
+        <div class="r-card"><b>Trapezium area</b><span class="math"><i>A</i> = <span class="frac"><span>1</span><span>2</span></span>(<i>a</i> + <i>b</i>)<i>h</i></span></div>
+        <div class="r-card"><b>Average speed &amp; distance</b><span class="math"><i>v</i> = <span class="frac"><span><i>d</i></span><span><i>t</i></span></span></span> &nbsp; / &nbsp; <span class="math"><i>d</i> = <i>vt</i></span></div>
+      </div>
+      <p><b>Method of substitution:</b> Replace each letter with its given number, keep brackets around negative numbers (and around substituted numbers in products), and evaluate using the order of operations.</p>
+    </div>
+
+    <div class="note">
+      <b>Negative number alert!</b> When substituting <span class="math"><i>x</i> = &minus;3</span> into <span class="math"><i>x</i><sup>2</sup></span>, always write brackets: <span class="math">(&minus;3)<sup>2</sup> = (&minus;3) &times; (&minus;3) = 9</span>, NOT <span class="math">&minus;3<sup>2</sup> = &minus;9</span>! Also check that all quantities use consistent units (e.g. km and hours, or cm and cm).
+    </div>
+
+    <div class="explore">
+      <h4>Exploration 3.2 &nbsp;Live Formula Substitution Visualizer</h4>
+      <p class="task">Switch between four classic formulas and drag the sliders to see both the scaled geometric/motion diagram and the step-by-step substitution update live.</p>
+      <div class="btn-group" id="ex32-presets" aria-label="Choose formula"></div>
+      <div class="stage">
+        <svg id="ex32-svg" viewBox="0 0 600 260" aria-label="Live formula substitution diagram"></svg>
+        <div class="side">
+          <div class="readout" id="ex32-out"></div>
+          <div class="controls" id="ex32-ctl"></div>
+        </div>
+      </div>
+      <p class="think">In the trapezium formula <span class="math"><i>A</i> = <span class="frac"><span>1</span><span>2</span></span>(<i>a</i> + <i>b</i>)<i>h</i></span>, what happens when you set <span class="math"><i>a</i> = <i>b</i></span>? Why does the formula turn into the rectangle area formula <span class="math"><i>bh</i></span>?</p>
+    </div>
+
+    <div class="example">
+      <h4>Worked Example 3.4</h4>
+      <div class="ex-grid">
+        <div class="ex-col">
+          <p><b>(a) Trapezium area:</b> Find the area <span class="math"><i>A</i></span> of a trapezium with parallel sides <span class="math"><i>a</i> = 6</span> cm, <span class="math"><i>b</i> = 10</span> cm and height <span class="math"><i>h</i> = 5</span> cm.</p>
+          <p><span class="math"><i>A</i> = <span class="frac"><span>1</span><span>2</span></span>(<i>a</i> + <i>b</i>)<i>h</i></span></p>
+          <p><span class="math">= <span class="frac"><span>1</span><span>2</span></span>(6 + 10)(5)</span></p>
+          <p><span class="math">= <span class="frac"><span>1</span><span>2</span></span> &times; 16 &times; 5 = 40</span> cm<sup>2</sup></p>
+        </div>
+        <div class="ex-col">
+          <p><b>(b) Negative substitution:</b> Given <span class="math"><i>y</i> = 2<i>x</i><sup>2</sup> &minus; 5<i>x</i> + 1</span>, find <span class="math"><i>y</i></span> when <span class="math"><i>x</i> = &minus;2</span>.</p>
+          <p><span class="math"><i>y</i> = 2(&minus;2)<sup>2</sup> &minus; 5(&minus;2) + 1</span></p>
+          <p><span class="math">= 2(4) + 10 + 1</span></p>
+          <p><span class="math">= 8 + 10 + 1 = 19</span></p>
+        </div>
+      </div>
+    </div>
+
+    <div class="ggb-card" data-ggb="f2atk6yn" data-title="Using Substitution to Evaluate Expressions" data-author="GeoGebra Content Team" data-h="500">
+      <p>Use the interactive applet to practise substituting positive and negative integers into algebraic expressions.</p>
+    </div>
+
+    <div class="ggb-card" data-ggb="MJf6f9Vg" data-title="Practice on algebraic substitution with answers" data-author="Mr_Stewart_Maths / N.Andringa" data-h="500">
+      <p>Generate fresh substitution questions and check your step-by-step answers immediately.</p>
+    </div>
+
+    <div class="ggb-card" data-ggb="ZfGJvQ8K" data-title="Discover the Area Formula for a Triangle" data-author="Sara Eilers" data-h="500">
+      <p>Explore visually why the area of any triangle is half the product of its base and corresponding height.</p>
+    </div>
+
+    <div data-quiz="q3-2"></div>
+  </section>
+
+  <!-- ==================== SECTION 3.3 ==================== -->
+  <section class="sec" id="s3-3" data-nav="3.3 Sequences">
+    <div class="sec-head"><span class="sec-no">3.3</span><h2>Sequences</h2></div>
+    <p class="obj">Objective: Recognise number patterns and common sequences, and use a given general term <span class="math"><i>T</i><sub><i>n</i></sub></span> to calculate specific terms.</p>
+
+    <!-- 3.3 A -->
+    <div class="sub" id="s3-3a">
+      <h3><span class="tag">A</span> Introduction to Sequences</h3>
+
+      <div class="concept">
+        <h4>Key idea &mdash; Sequences, terms &amp; pattern rules</h4>
+        <p>A <b>sequence</b> is an ordered list of numbers arranged according to a definite pattern or rule. Each number in the sequence is called a <b>term</b>.</p>
+        <p>We denote the 1st term by <span class="math"><i>T</i><sub>1</sub></span>, the 2nd term by <span class="math"><i>T</i><sub>2</sub></span>, the 3rd term by <span class="math"><i>T</i><sub>3</sub></span>, and the <span class="math"><i>n</i></span>-th term by <span class="math"><i>T</i><sub><i>n</i></sub></span>.</p>
+        <p>To predict the next term, examine how consecutive terms change &mdash; for example, adding a constant difference (<span class="math">+3</span> each time), multiplying by a constant ratio (<span class="math">&times;2</span> each time), or counting new sticks/dots added to a geometric figure.</p>
+      </div>
+
+      <div class="explore">
+        <h4>Exploration 3.3A &nbsp;Matchstick &amp; Dot Pattern Stepper</h4>
+        <p class="task">Choose a geometric pattern and step Figure <span class="math"><i>n</i></span> from 1 to 6. Newly added sticks or dots are highlighted in pink so you can spot the constant growth rule.</p>
+        <div class="btn-group" id="ex33a-presets" aria-label="Choose geometric pattern"></div>
+        <div class="stage">
+          <svg id="ex33a-svg" viewBox="0 0 600 215" aria-label="Matchstick and dot sequence stepper"></svg>
+          <div class="side">
+            <div class="readout" id="ex33a-out"></div>
+            <div class="controls" id="ex33a-ctl"></div>
+          </div>
+        </div>
+        <p class="think">In the matchstick squares pattern, why does the first square need 4 sticks while every extra square only adds 3 new sticks?</p>
+      </div>
+
+      <div class="example">
+        <h4>Worked Example 3.5</h4>
+        <p>State the pattern and write down the next two terms of each sequence:</p>
+        <div class="ex-grid">
+          <div class="ex-col">
+            <p><b>(a)</b> <span class="math">5, 9, 13, 17, &hellip;</span></p>
+            <p>Each term is <span class="math">4</span> more than the previous term.</p>
+            <p>Next two terms: <span class="math">17 + 4 = 21</span>, <span class="math">21 + 4 = 25</span>.</p>
+          </div>
+          <div class="ex-col">
+            <p><b>(b)</b> <span class="math">2, 6, 18, 54, &hellip;</span></p>
+            <p>Each term is <span class="math">3</span> times the previous term.</p>
+            <p>Next two terms: <span class="math">54 &times; 3 = 162</span>, <span class="math">162 &times; 3 = 486</span>.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 3.3 B -->
+    <div class="sub" id="s3-3b">
+      <h3><span class="tag">B</span> Some Common Sequences</h3>
+
+      <div class="concept">
+        <h4>Key idea &mdash; Four classic number sequences</h4>
+        <div class="rule-grid">
+          <div class="r-card"><b>Even numbers</b><span class="math">2, 4, 6, 8, 10, &hellip;</span><br><span class="math"><i>T</i><sub><i>n</i></sub> = 2<i>n</i></span></div>
+          <div class="r-card"><b>Odd numbers</b><span class="math">1, 3, 5, 7, 9, &hellip;</span><br><span class="math"><i>T</i><sub><i>n</i></sub> = 2<i>n</i> &minus; 1</span></div>
+          <div class="r-card"><b>Square numbers</b><span class="math">1, 4, 9, 16, 25, &hellip;</span><br><span class="math"><i>T</i><sub><i>n</i></sub> = <i>n</i><sup>2</sup></span></div>
+          <div class="r-card"><b>Triangular numbers</b><span class="math">1, 3, 6, 10, 15, &hellip;</span><br><span class="math"><i>T</i><sub><i>n</i></sub> = <span class="frac"><span><i>n</i>(<i>n</i> + 1)</span><span>2</span></span></span></div>
+        </div>
+      </div>
+
+      <div class="explore">
+        <h4>Exploration 3.3B &nbsp;Common Sequences Dot Geometry Explorer</h4>
+        <p class="task">Switch between Even, Odd, Square and Triangular numbers and vary <span class="math"><i>n</i></span>. Use the visual hint button to uncover the geometry behind <span class="math"><i>n</i><sup>2</sup></span> and <span class="math"><span class="frac"><span><i>n</i>(<i>n</i> + 1)</span><span>2</span></span></span>.</p>
+        <div class="btn-group" id="ex33b-presets" aria-label="Choose sequence type"></div>
+        <div class="stage">
+          <svg id="ex33b-svg" viewBox="0 0 600 250" aria-label="Common sequences dot geometry"></svg>
+          <div class="side">
+            <div class="readout" id="ex33b-out"></div>
+            <div class="controls" id="ex33b-ctl"></div>
+          </div>
+        </div>
+        <p class="think">Look at the Triangular numbers with the second copy turned on: two identical triangles form an <span class="math"><i>n</i> &times; (<i>n</i> + 1)</span> rectangle. How does this explain the factor <span class="math"><span class="frac"><span>1</span><span>2</span></span></span> in <span class="math"><span class="frac"><span><i>n</i>(<i>n</i> + 1)</span><span>2</span></span></span>?</p>
+      </div>
+
+      <div class="example">
+        <h4>Worked Example 3.6</h4>
+        <div class="ex-grid">
+          <div class="ex-col">
+            <p><b>(a)</b> Find the 9th square number.</p>
+            <p><span class="math"><i>T</i><sub>9</sub> = 9<sup>2</sup> = 81</span></p>
+          </div>
+          <div class="ex-col">
+            <p><b>(b)</b> Find the 8th triangular number and verify that the 7th + 8th triangular numbers equal the 8th square number.</p>
+            <p><span class="math"><i>T</i><sub>7</sub> = <span class="frac"><span>7 &times; 8</span><span>2</span></span> = 28</span>, &nbsp; <span class="math"><i>T</i><sub>8</sub> = <span class="frac"><span>8 &times; 9</span><span>2</span></span> = 36</span></p>
+            <p><span class="math">28 + 36 = 64 = 8<sup>2</sup></span> &#10004;</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="ggb-card" data-ggb="csjEnKsw" data-title="Triangular Number 三角形數" data-author="Alex CHIK" data-h="500">
+        <p>Investigate how triangular numbers build up layer by layer and relate to rectangular arrays.</p>
+      </div>
+
+      <div class="ggb-card" data-ggb="a42aqazt" data-title="Triangular vs square numbers" data-author="Vincent Pantaloni" data-h="500">
+        <p>Visualise how two consecutive triangular numbers fit together to form a square number.</p>
+      </div>
+    </div>
+
+    <!-- 3.3 C -->
+    <div class="sub" id="s3-3c">
+      <h3><span class="tag">C</span> General Term of a Sequence</h3>
+
+      <div class="concept">
+        <h4>Key idea &mdash; Finding terms from a given general term <span class="math"><i>T</i><sub><i>n</i></sub></span></h4>
+        <p>The <b>general term</b> <span class="math"><i>T</i><sub><i>n</i></sub></span> is a formula in terms of the position number <span class="math"><i>n</i></span> (<span class="math"><i>n</i> = 1, 2, 3, &hellip;</span>) that generates any term of the sequence directly.</p>
+        <p>Think of <span class="math"><i>T</i><sub><i>n</i></sub></span> as an <b>input-output number machine</b> (a preliminary idea of a function): put the position <span class="math"><i>n</i></span> in, substitute <span class="math"><i>n</i></span> into the formula, and the term <span class="math"><i>T</i><sub><i>n</i></sub></span> comes out!</p>
+      </div>
+
+      <div class="note">
+        <b>HK Curriculum Focus:</b> At Secondary 1, the focus is on <b>substituting values of <span class="math"><i>n</i></span> into a given general term <span class="math"><i>T</i><sub><i>n</i></sub></span></b> to find specific terms (such as <span class="math"><i>T</i><sub>1</sub>, <i>T</i><sub>5</sub>, <i>T</i><sub>20</sub></span>). Deriving the general term formula of an arbitrary sequence is <i>not</i> required.
+      </div>
+
+      <div class="explore">
+        <h4>Exploration 3.3C &nbsp;Input-Output Number Machine (<span class="math"><i>n</i> &rarr; <i>T</i><sub><i>n</i></sub></span>)</h4>
+        <p class="task">Choose a given general term formula <span class="math"><i>T</i><sub><i>n</i></sub></span> and feed different position numbers <span class="math"><i>n</i></span> into the machine to watch the substitution and output sequence.</p>
+        <div class="btn-group" id="ex33c-presets" aria-label="Choose general term rule"></div>
+        <div class="stage">
+          <svg id="ex33c-svg" viewBox="0 0 600 220" aria-label="Input output number machine"></svg>
+          <div class="side">
+            <div class="readout" id="ex33c-out"></div>
+            <div class="controls" id="ex33c-ctl"></div>
+          </div>
+        </div>
+        <p class="think">Look at <span class="math"><i>T</i><sub><i>n</i></sub> = 50 &minus; 4<i>n</i></span>. For which input <span class="math"><i>n</i></span> does the output first drop below <span class="math">0</span>? Look at <span class="math"><i>T</i><sub><i>n</i></sub> = (&minus;1)<sup><i>n</i></sup> &times; <i>n</i></span>: why do the signs alternate?</p>
+      </div>
+
+      <div class="example">
+        <h4>Worked Example 3.7</h4>
+        <div class="ex-grid">
+          <div class="ex-col">
+            <p><b>(a)</b> Given <span class="math"><i>T</i><sub><i>n</i></sub> = 4<i>n</i> &minus; 5</span>, find <span class="math"><i>T</i><sub>1</sub></span>, <span class="math"><i>T</i><sub>5</sub></span> and <span class="math"><i>T</i><sub>12</sub></span>.</p>
+            <p><span class="math"><i>T</i><sub>1</sub> = 4(1) &minus; 5 = &minus;1</span></p>
+            <p><span class="math"><i>T</i><sub>5</sub> = 4(5) &minus; 5 = 15</span></p>
+            <p><span class="math"><i>T</i><sub>12</sub> = 4(12) &minus; 5 = 43</span></p>
+          </div>
+          <div class="ex-col">
+            <p><b>(b)</b> Given <span class="math"><i>T</i><sub><i>n</i></sub> = <i>n</i><sup>2</sup> + 2<i>n</i></span>, find <span class="math"><i>T</i><sub>3</sub> + <i>T</i><sub>4</sub></span>.</p>
+            <p><span class="math"><i>T</i><sub>3</sub> = 3<sup>2</sup> + 2(3) = 9 + 6 = 15</span></p>
+            <p><span class="math"><i>T</i><sub>4</sub> = 4<sup>2</sup> + 2(4) = 16 + 8 = 24</span></p>
+            <p><span class="math"><i>T</i><sub>3</sub> + <i>T</i><sub>4</sub> = 15 + 24 = 39</span></p>
+          </div>
+        </div>
+      </div>
+
+      <div class="ggb-card" data-ggb="e4d3pzae" data-title="Number-generating Machine (數字機器)" data-author="Alex CHIK" data-h="500">
+        <p>Experiment with the number-generating machine to see how an algebraic rule turns each input into a sequence term.</p>
+      </div>
+
+      <div data-quiz="q3-3"></div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <span>&larr; <a href="../s1-ch02-directed-numbers/index.html">Chapter 2: Directed Numbers and the Number Line</a></span>
+    <span><a href="../s1-ch04-linear-equations-one-unknown/index.html">Chapter 4: Linear Equations in One Unknown</a> &rarr;</span>
+  </div>
+</footer>
+<div id="mx-errors" role="alert" hidden></div>
+
+<script>
+/* =====================================================================
+   F2 MATH INTERACTIVE — SHARED TOOLKIT "MX" v1
+   Keep this <script> block IDENTICAL in every chapter (copy verbatim).
+   RULES: no template literals, no literal dollar sign anywhere.
+   ===================================================================== */
+(function(){
+'use strict';
+var MX = window.MX = {};
+MX.errors = [];
+function showErr(msg){
+  MX.errors.push(msg);
+  var b = document.getElementById('mx-errors');
+  if (b){ b.hidden = false; b.textContent = 'Script error: ' + MX.errors.join(' | '); }
+}
+MX.reportError = showErr;
+window.addEventListener('error', function(e){ showErr(String(e.message || e)); });
+
+/* ---- DOM helpers ---- */
+MX.q = function(s, r){ return (r || document).querySelector(s); };
+MX.qa = function(s, r){ return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
+MX.el = function(tag, attrs, html){
+  var e = document.createElement(tag);
+  if (attrs){ for (var k in attrs){ if (k === 'class') e.className = attrs[k]; else e.setAttribute(k, attrs[k]); } }
+  if (html != null) e.innerHTML = html;
+  return e;
+};
+MX.NS = 'http://www.w3.org/2000/svg';
+MX.svg = function(tag, attrs, parent){
+  var e = document.createElementNS(MX.NS, tag);
+  if (attrs){ for (var k in attrs) e.setAttribute(k, attrs[k]); }
+  if (parent) parent.appendChild(e);
+  return e;
+};
+MX.attr = function(e, attrs){ for (var k in attrs) e.setAttribute(k, attrs[k]); return e; };
+MX.clear = function(e){ while (e.firstChild) e.removeChild(e.firstChild); return e; };
+
+/* ---- number helpers (output HTML strings) ---- */
+MX.clamp = function(x, a, b){ return Math.max(a, Math.min(b, x)); };
+MX.round = function(x, dp){ var p = Math.pow(10, dp || 0); return Math.round(x * p) / p; };
+MX.gcd = function(a, b){ a = Math.abs(a); b = Math.abs(b); while (b){ var t = b; b = a % b; a = t; } return a; };
+MX.lcm = function(a, b){ return Math.abs(a * b) / MX.gcd(a, b); };
+/* MX.num(x, dp): rounds to dp (default 2), drops trailing zeros, uses &minus; */
+MX.num = function(x, dp){
+  if (dp == null) dp = 2;
+  var r = MX.round(x, dp);
+  if (r === 0) return '0';
+  var s = String(Math.abs(r));
+  return (r < 0 ? '&minus;' : '') + s;
+};
+/* MX.fixed(x, dp): fixed decimals, uses &minus; */
+MX.fixed = function(x, dp){
+  var s = Math.abs(x).toFixed(dp);
+  return (x < 0 && Number(s) !== 0 ? '&minus;' : '') + s;
+};
+MX.frac = function(n, d){ return '<span class="frac"><span>' + n + '</span><span>' + d + '</span></span>'; };
+MX.sqrt = function(x){ return '<span class="sqrt">&radic;<span>' + x + '</span></span>'; };
+MX.v = function(name){ return '<i>' + name + '</i>'; };
+/* signed term for building expressions: MX.signed(-3) -> " &minus; 3", MX.signed(3) -> " + 3" */
+MX.signed = function(x, dp){ return (x < 0 ? ' &minus; ' : ' + ') + MX.num(Math.abs(x), dp); };
+
+/* ---- geometry helpers ---- */
+MX.rad = function(d){ return d * Math.PI / 180; };
+MX.deg = function(r){ return r * 180 / Math.PI; };
+MX.dist = function(a, b){ return Math.hypot(a.x - b.x, a.y - b.y); };
+MX.mid = function(a, b){ return { x: (a.x + b.x) / 2, y: (a.y + b.y) / 2 }; };
+/* angle ABC (at vertex B) in degrees, 0..180 */
+MX.angle = function(A, B, C){
+  var v1x = A.x - B.x, v1y = A.y - B.y, v2x = C.x - B.x, v2y = C.y - B.y;
+  var c = (v1x * v2x + v1y * v2y) / (Math.hypot(v1x, v1y) * Math.hypot(v2x, v2y) || 1);
+  return MX.deg(Math.acos(MX.clamp(c, -1, 1)));
+};
+/* SVG path for an angle arc at B between rays BA and BC, radius r */
+MX.arcPath = function(A, B, C, r){
+  var a1 = Math.atan2(A.y - B.y, A.x - B.x), a2 = Math.atan2(C.y - B.y, C.x - B.x);
+  var d = a2 - a1; while (d <= -Math.PI) d += 2 * Math.PI; while (d > Math.PI) d -= 2 * Math.PI;
+  var p1 = { x: B.x + r * Math.cos(a1), y: B.y + r * Math.sin(a1) };
+  var p2 = { x: B.x + r * Math.cos(a1 + d), y: B.y + r * Math.sin(a1 + d) };
+  return 'M' + B.x + ' ' + B.y + ' L' + p1.x + ' ' + p1.y + ' A' + r + ' ' + r + ' 0 0 ' + (d > 0 ? 1 : 0) + ' ' + p2.x + ' ' + p2.y + ' Z';
+};
+/* point on the angle bisector at B, distance r (for placing angle labels) */
+MX.bisectorPoint = function(A, B, C, r){
+  var a1 = Math.atan2(A.y - B.y, A.x - B.x), a2 = Math.atan2(C.y - B.y, C.x - B.x);
+  var d = a2 - a1; while (d <= -Math.PI) d += 2 * Math.PI; while (d > Math.PI) d -= 2 * Math.PI;
+  var m = a1 + d / 2;
+  return { x: B.x + r * Math.cos(m), y: B.y + r * Math.sin(m) };
+};
+
+/* ---- pointer / dragging ---- */
+MX.pointer = function(svg, evt){
+  var pt = svg.createSVGPoint(); pt.x = evt.clientX; pt.y = evt.clientY;
+  var m = svg.getScreenCTM(); if (!m) return { x: 0, y: 0 };
+  var p = pt.matrixTransform(m.inverse());
+  return { x: p.x, y: p.y };
+};
+/* MX.draggable(svg, element, { onMove: function(x,y){}, constrain: function(x,y){ return {x:..,y:..}; }, onEnd: fn }) */
+MX.draggable = function(svg, el, opts){
+  var active = false;
+  el.classList.add('drag'); el.style.touchAction = 'none';
+  el.addEventListener('pointerdown', function(e){ active = true; el.classList.add('dragging'); try { el.setPointerCapture(e.pointerId); } catch (err) {} e.preventDefault(); });
+  el.addEventListener('pointermove', function(e){
+    if (!active) return;
+    var p = MX.pointer(svg, e);
+    if (opts.constrain){ var c = opts.constrain(p.x, p.y); if (c) p = c; }
+    opts.onMove(p.x, p.y);
+  });
+  function end(){ if (active){ active = false; el.classList.remove('dragging'); if (opts.onEnd) opts.onEnd(); } }
+  el.addEventListener('pointerup', end); el.addEventListener('pointercancel', end);
+};
+
+/* ---- sliders ----
+   MX.slider(parentOrSelector, {label, min, max, step, value, format: fn(v)->html, onInput: fn(v)})
+   Calls onInput once immediately (unless silent:true). Returns the <input>. */
+MX.slider = function(parent, o){
+  var p = typeof parent === 'string' ? MX.q(parent) : parent;
+  var wrap = MX.el('label', { 'class': 'slider' });
+  wrap.appendChild(MX.el('span', { 'class': 'sl-lab' }, o.label || ''));
+  var inp = MX.el('input', { type: 'range', min: o.min, max: o.max, step: o.step || 1, value: o.value });
+  var out = MX.el('output', { 'class': 'sl-val' });
+  wrap.appendChild(inp); wrap.appendChild(out); p.appendChild(wrap);
+  function showVal(){ var v = parseFloat(inp.value); out.innerHTML = o.format ? o.format(v) : String(v); }
+  function upd(){ showVal(); if (o.onInput) o.onInput(parseFloat(inp.value)); }
+  inp.addEventListener('input', upd);
+  inp.refresh = upd;
+  showVal();
+  if (!o.silent && o.onInput) o.onInput(parseFloat(inp.value));
+  return inp;
+};
+
+/* ---- storage & progress ---- */
+var store = (function(){ try { var k = '__mx'; localStorage.setItem(k, k); localStorage.removeItem(k); return localStorage; } catch (e) { return null; } })();
+MX.store = store;
+MX.chapter = document.body.getAttribute('data-chapter') || 'unknown';
+var KEY = 'f2math:' + MX.chapter;
+var prog = { done: {} };
+try { if (store){ var saved = JSON.parse(store.getItem(KEY) || 'null'); if (saved && saved.done) prog.done = saved.done; } } catch (e) {}
+function updateProgress(){
+  var items = MX.qa('.q-item');
+  var n = 0;
+  items.forEach(function(it){ if (prog.done[it.getAttribute('data-qid')]){ n++; it.classList.add('done'); } });
+  var pill = document.getElementById('mx-prog');
+  if (pill) pill.textContent = 'Quick checks: ' + n + '/' + items.length;
+  if (store){ try { store.setItem(KEY, JSON.stringify({ done: prog.done, count: n, total: items.length, updated: Date.now() })); } catch (e) {} }
+}
+MX.markDone = function(qid){ prog.done[qid] = 1; updateProgress(); };
+
+/* ---- quick-check quiz ----
+   MX.quiz('q1-2a', [ item, ... ])  renders into <div data-quiz="q1-2a"></div>
+   item (multiple choice): { level:1|2, question_html, options:[html,...], answer: index, solution_html }
+   item (numeric):         { level, question_html, answer: number | [numbers], tol: 0.01, unit_html, solution_html }
+   item (short text):      { level, question_html, accept: ['3:4', ...], solution_html }   (compared ignoring spaces/case)
+   Numeric answers accept decimals, negatives and fractions such as 3/4 or -5/2. */
+function parseNum(s){
+  s = String(s).replace(/\s+/g, '').replace(/\u2212/g, '-');
+  if (s === '') return NaN;
+  if (s.indexOf('/') > 0){ var p = s.split('/'); if (p.length === 2) return parseFloat(p[0]) / parseFloat(p[1]); return NaN; }
+  return Number(s);
+}
+MX.parseNum = parseNum;
+function norm(s){ return String(s).toLowerCase().replace(/\s+/g, '').replace(/\u2212/g, '-'); }
+MX.quiz = function(id, items){
+  var box = MX.q('[data-quiz="' + id + '"]');
+  if (!box){ showErr('Quiz container missing: ' + id); return; }
+  box.classList.add('quiz');
+  box.appendChild(MX.el('div', { 'class': 'quiz-head' }, '&#10003; Quick Check'));
+  items.forEach(function(it, i){
+    var qid = id + '-' + (i + 1);
+    var card = MX.el('div', { 'class': 'q-item', 'data-qid': qid });
+    var lv = it.level ? '<span class="lv lv' + it.level + '">Level ' + it.level + '</span>' : '';
+    card.innerHTML = '<div class="q-top"><span class="q-no">Q' + (i + 1) + '</span>' + lv + '</div><div class="q-text">' + it.question_html + '</div>';
+    var fb = MX.el('div', { 'class': 'q-fb', 'aria-live': 'polite' }); fb.hidden = true;
+    var sol = MX.el('div', { 'class': 'q-sol' }, '<b>Solution</b><div>' + (it.solution_html || '') + '</div>'); sol.hidden = true;
+    var showBtn = MX.el('button', { 'class': 'btn ghost sm q-show', type: 'button' }, 'Show solution'); showBtn.hidden = true;
+    showBtn.addEventListener('click', function(){ sol.hidden = false; showBtn.hidden = true; });
+    function win(){ card.classList.add('answered'); fb.hidden = false; fb.className = 'q-fb ok'; fb.innerHTML = '&#10004; Correct!'; sol.hidden = false; showBtn.hidden = true; MX.markDone(qid); }
+    function lose(msg){ fb.hidden = false; fb.className = 'q-fb bad'; fb.innerHTML = msg || '&#10008; Not quite &mdash; try again.'; if (sol.hidden) showBtn.hidden = false; }
+    if (it.options){
+      var opts = MX.el('div', { 'class': 'q-opts' });
+      it.options.forEach(function(o, j){
+        var b = MX.el('button', { 'class': 'q-opt', type: 'button' }, '<span class="q-letter">' + String.fromCharCode(65 + j) + '</span><span>' + o + '</span>');
+        b.addEventListener('click', function(){
+          if (card.classList.contains('answered')) return;
+          if (j === it.answer){ b.classList.add('right'); MX.qa('.q-opt', opts).forEach(function(x){ x.disabled = true; }); win(); }
+          else { b.classList.add('wrong'); b.disabled = true; lose(); }
+        });
+        opts.appendChild(b);
+      });
+      card.appendChild(opts);
+    } else {
+      var row = MX.el('div', { 'class': 'q-input' });
+      var inp = MX.el('input', { type: 'text', inputmode: it.accept ? 'text' : 'decimal', placeholder: 'Your answer', 'aria-label': 'Answer' });
+      var chk = MX.el('button', { 'class': 'btn sm', type: 'button' }, 'Check');
+      row.appendChild(inp);
+      if (it.unit_html) row.appendChild(MX.el('span', null, it.unit_html));
+      row.appendChild(chk);
+      card.appendChild(row);
+      var check = function(){
+        if (card.classList.contains('answered')) return;
+        var ok = false;
+        if (it.accept){ var u = norm(inp.value); ok = it.accept.some(function(a){ return norm(a) === u; }); }
+        else {
+          var v = parseNum(inp.value);
+          if (isNaN(v)){ lose('Please enter a number (decimals or fractions like 3/4).'); return; }
+          var tol = it.tol != null ? it.tol : 1e-6;
+          var ans = [].concat(it.answer);
+          ok = ans.some(function(a){ return Math.abs(v - a) <= tol; });
+        }
+        if (ok){ inp.disabled = true; chk.disabled = true; win(); } else lose();
+      };
+      chk.addEventListener('click', check);
+      inp.addEventListener('keydown', function(e){ if (e.key === 'Enter' && !e.isComposing && e.keyCode !== 229){ e.preventDefault(); check(); } });
+    }
+    card.appendChild(fb); card.appendChild(showBtn); card.appendChild(sol);
+    box.appendChild(card);
+  });
+};
+
+/* ---- GeoGebra sample cards (lazy-loaded; page works fully offline without them) ----
+   <div class="ggb-card" data-ggb="MATERIAL_ID" data-w="1000" data-h="690" data-title="..." data-author="..."><p>Task...</p></div> */
+MX.ggbInit = function(){
+  MX.qa('.ggb-card[data-ggb]').forEach(function(c){
+    if (c.getAttribute('data-ready')) return;
+    c.setAttribute('data-ready', '1');
+    var id = c.getAttribute('data-ggb');
+    var title = c.getAttribute('data-title') || 'GeoGebra applet';
+    var author = c.getAttribute('data-author');
+    var rawW = parseInt(c.getAttribute('data-w') || '0', 10);
+    var nh = parseInt(c.getAttribute('data-h') || '520', 10);
+    var stb = c.getAttribute('data-stb') === '1';
+    var ai = c.getAttribute('data-ai') === '1';
+    var mb = c.getAttribute('data-mb') === '1';
+    var sri = c.getAttribute('data-sri') !== '0';
+    var sdz = c.getAttribute('data-sdz') !== '0';
+    var url = 'https://www.geogebra.org/m/' + id;
+    var task = c.innerHTML;
+    c.innerHTML = '<div class="ggb-head"><span class="ggb-badge">GeoGebra</span><b></b>' + (author ? '<span class="ggb-by"></span>' : '') + '</div>' +
+      '<div class="ggb-task">' + task + '</div>' +
+      '<div class="ggb-actions"><button class="btn ggb-load" type="button">&#9654; Load applet here</button>' +
+      '<a class="btn ghost" target="_blank" rel="noopener">Open on geogebra.org &#8599;</a><span class="ggb-note">Requires internet</span></div>' +
+      '<div class="ggb-frame" hidden></div><div class="ggb-scale-note" hidden></div>';
+    c.querySelector('.ggb-head b').textContent = title;
+    if (author) c.querySelector('.ggb-by').textContent = 'by ' + author;
+    c.querySelector('a.btn').setAttribute('href', url);
+    c.querySelector('.ggb-load').addEventListener('click', function(){
+      var f = c.querySelector('.ggb-frame');
+      var note = c.querySelector('.ggb-scale-note');
+      f.hidden = false;
+      var availW = Math.max(260, Math.floor((c.clientWidth || 720) - 34));
+      var nw = rawW > 0 ? rawW : Math.max(850, Math.min(1000, availW));
+      var extraH = (stb ? 54 : 0) + (ai ? 46 : 0) + (mb ? 40 : 0);
+      var totalH = nh + extraH;
+      var src = 'https://www.geogebra.org/material/iframe/id/' + id + '/width/' + nw + '/height/' + totalH +
+        '/border/888888/sfsb/true/smb/' + (mb ? 'true' : 'false') +
+        '/stb/' + (stb ? 'true' : 'false') + '/stbh/false' +
+        '/ai/' + (ai ? 'true' : 'false') + '/asb/false' +
+        '/sri/' + (sri ? 'true' : 'false') + '/rc/false/ld/false' +
+        '/sdz/' + (sdz ? 'true' : 'false') + '/ctl/false';
+      MX.clear(f);
+      var fr = MX.el('iframe', { src: src, width: nw, height: totalH, allowfullscreen: '', title: title, loading: 'lazy' });
+      fr.style.width = nw + 'px';
+      fr.style.height = totalH + 'px';
+      f.appendChild(fr);
+      function fit(){
+        if (f.hidden || !fr.parentNode) return;
+        var cur = Math.max(260, Math.floor((c.clientWidth || nw) - 34));
+        var sc = Math.min(1, cur / nw);
+        f.style.width = Math.round(nw * sc) + 'px';
+        f.style.height = Math.round(totalH * sc) + 'px';
+        fr.style.transform = sc < 0.999 ? 'scale(' + sc.toFixed(4) + ')' : 'none';
+        if (note){
+          if (sc < 0.65){
+            note.hidden = false;
+            note.textContent = 'Scaled to ' + Math.round(sc * 100) + '% to show full figure \u2014 use Fullscreen or Open on geogebra.org for larger controls.';
+          } else {
+            note.hidden = true;
+          }
+        }
+      }
+      c._mxFit = fit;
+      fit();
+      if (!c._mxFitWired){
+        c._mxFitWired = true;
+        if (window.ResizeObserver){
+          var ro = new ResizeObserver(function(){ if (c._mxFit) c._mxFit(); });
+          ro.observe(c);
+        } else {
+          var rt = null;
+          window.addEventListener('resize', function(){ clearTimeout(rt); rt = setTimeout(function(){ if (c._mxFit) c._mxFit(); }, 120); });
+        }
+      }
+      this.innerHTML = '&#8635; Reload applet';
+    });
+  });
+};
+
+/* ---- section nav with scroll-spy (native CSS scroll-target-group + IO fallback) ---- */
+MX.navInit = function(){
+  var nav = document.getElementById('secnav-in'); if (!nav) return;
+  var secs = MX.qa('main section.sec[id]');
+  var links = {};
+  secs.forEach(function(s){ var a = MX.el('a', { href: '#' + s.id }); a.textContent = s.getAttribute('data-nav') || s.id; nav.appendChild(a); links[s.id] = a; });
+  if (window.CSS && CSS.supports && CSS.supports('scroll-target-group: auto')) return;
+  if (!('IntersectionObserver' in window)) return;
+  var io = new IntersectionObserver(function(ents){
+    ents.forEach(function(en){
+      if (en.isIntersecting){
+        MX.qa('a', nav).forEach(function(a){ a.classList.remove('on'); });
+        var a = links[en.target.id]; if (a){ a.classList.add('on'); if (a.scrollIntoView && nav.scrollWidth > nav.clientWidth) nav.scrollLeft = a.offsetLeft - 40; }
+      }
+    });
+  }, { rootMargin: '-30% 0px -60% 0px' });
+  secs.forEach(function(s){ io.observe(s); });
+};
+
+/* ---- font size (projector mode, respects OS root font scale via %) ---- */
+function fontInit(){
+  var pct = 100;
+  try { if (store && store.getItem('f2math:fsPct')) pct = parseFloat(store.getItem('f2math:fsPct')) || 100; } catch (e) {}
+  function apply(){ document.documentElement.style.fontSize = pct + '%'; }
+  apply();
+  MX.qa('[data-fs]').forEach(function(b){
+    b.addEventListener('click', function(){
+      pct = MX.clamp(pct + 12.5 * parseInt(b.getAttribute('data-fs'), 10), 75, 175); apply();
+      try { if (store) store.setItem('f2math:fsPct', String(pct)); } catch (e) {}
+    });
+  });
+}
+
+/* ---- theme toggle (syncs meta[name="color-scheme"] and localStorage) ---- */
+function themeInit(){
+  var btn = document.getElementById('mx-theme');
+  var meta = MX.q('meta[name="color-scheme"]');
+  if (!btn || !meta) return;
+  var modes = ['light dark', 'light', 'dark'];
+  var labels = { 'light dark': 'Theme: Auto', 'light': 'Theme: Light', 'dark': 'Theme: Dark' };
+  var cur = meta.getAttribute('content') || 'light dark';
+  if (modes.indexOf(cur) < 0) cur = 'light dark';
+  function apply(){
+    meta.setAttribute('content', cur);
+    btn.textContent = labels[cur];
+  }
+  apply();
+  btn.addEventListener('click', function(){
+    cur = modes[(modes.indexOf(cur) + 1) % modes.length];
+    apply();
+    try { if (store){ if (cur === 'light dark') store.removeItem('f2math:theme'); else store.setItem('f2math:theme', cur); } } catch (e) {}
+  });
+}
+
+MX.navInit();
+fontInit();
+themeInit();
+document.addEventListener('DOMContentLoaded', function(){
+  MX.ggbInit();
+  updateProgress();
+  document.body.setAttribute('data-mx-ready', '1');
+});
+})();
+</script>
+
+<script>
+/* =====================================================================
+   CHAPTER SCRIPT — activities and quizzes for this chapter.
+   Wrap each activity in its own function so one failure does not break the rest.
+   ===================================================================== */
+(function(){
+'use strict';
+
+function svgTxt(parent, x, y, txt, attrs){
+  var t = MX.svg('text', attrs || {}, parent);
+  t.setAttribute('x', x);
+  t.setAttribute('y', y);
+  t.textContent = txt;
+  return t;
+}
+
+/* ---------- Exploration 3.1A: Repeated Addition vs Index Notation ---------- */
+function ex31a(){
+  var svg = document.getElementById('ex31a-svg');
+  var out = document.getElementById('ex31a-out');
+  var ctl = document.getElementById('ex31a-ctl');
+  var gLeft = MX.svg('g', null, svg);
+  var gRight = MX.svg('g', null, svg);
+  MX.svg('line', { x1: 300, y1: 14, x2: 300, y2: 226, stroke: '#cbd5e1', 'stroke-width': 1.5, 'stroke-dasharray': '5 4' }, svg);
+
+  var a = 3, n = 3;
+
+  function draw(){
+    MX.clear(gLeft);
+    MX.clear(gRight);
+    var sumVal = n * a;
+    var powVal = Math.pow(a, n);
+
+    svgTxt(gLeft, 150, 24, 'Repeated Addition: ' + n + ' x ' + a, { 'text-anchor': 'middle', 'font-size': 14, 'font-weight': 700, fill: '#2563eb' });
+    svgTxt(gRight, 450, 24, 'Index Notation: ' + a + '^' + n, { 'text-anchor': 'middle', 'font-size': 14, 'font-weight': 700, fill: '#be185d' });
+
+    /* Left: n bars of length a */
+    var maxBarW = 240;
+    var unitW = Math.min(18, maxBarW / Math.max(1, n * a));
+    var startX = 150 - (n * a * unitW) / 2;
+    var i, j, k;
+    for (i = 0; i < n; i++){
+      var bx = startX + i * a * unitW;
+      MX.svg('rect', { x: bx + 1, y: 74, width: Math.max(4, a * unitW - 2), height: 34, rx: 4, fill: '#dbeafe', stroke: '#2563eb', 'stroke-width': 1.5 }, gLeft);
+      for (j = 1; j < a; j++){
+        MX.svg('line', { x1: bx + j * unitW, y1: 74, x2: bx + j * unitW, y2: 108, stroke: '#93c5fd', 'stroke-width': 1 }, gLeft);
+      }
+      svgTxt(gLeft, bx + (a * unitW) / 2, 96, String(a), { 'text-anchor': 'middle', 'font-size': 12, 'font-weight': 700, fill: '#1e40af' });
+    }
+    svgTxt(gLeft, 150, 140, 'Total length = ' + sumVal + ' units', { 'text-anchor': 'middle', 'font-size': 13, fill: '#1e293b' });
+
+    /* Right: visual representation of a^n */
+    if (n === 1){
+      var u1 = Math.min(26, 220 / a);
+      var x1 = 450 - (a * u1) / 2;
+      for (i = 0; i < a; i++){
+        MX.svg('rect', { x: x1 + i * u1, y: 76, width: u1 - 2, height: 30, rx: 3, fill: '#fce7f3', stroke: '#ec4899', 'stroke-width': 1.5 }, gRight);
+      }
+      svgTxt(gRight, 450, 134, a + ' = ' + powVal, { 'text-anchor': 'middle', 'font-size': 13, fill: '#1e293b' });
+    } else if (n === 2){
+      var cell = Math.min(24, 130 / a);
+      var gx = 450 - (a * cell) / 2, gy = 48;
+      for (i = 0; i < a; i++){
+        for (j = 0; j < a; j++){
+          MX.svg('rect', { x: gx + j * cell, y: gy + i * cell, width: cell - 1.5, height: cell - 1.5, rx: 2, fill: '#fce7f3', stroke: '#ec4899', 'stroke-width': 1.2 }, gRight);
+        }
+      }
+      svgTxt(gRight, 450, gy + a * cell + 20, a + ' x ' + a + ' grid = ' + powVal + ' squares', { 'text-anchor': 'middle', 'font-size': 13, fill: '#1e293b' });
+    } else if (n === 3){
+      var c3 = Math.min(13, 72 / a);
+      var gap = 10;
+      var gridW = a * c3;
+      var totalW = a * gridW + (a - 1) * gap;
+      var sx = 450 - totalW / 2, sy = 62;
+      for (k = 0; k < a; k++){
+        var ox = sx + k * (gridW + gap);
+        for (i = 0; i < a; i++){
+          for (j = 0; j < a; j++){
+            MX.svg('rect', { x: ox + j * c3, y: sy + i * c3, width: c3 - 1, height: c3 - 1, rx: 1.5, fill: '#fbcfe8', stroke: '#db2777', 'stroke-width': 1 }, gRight);
+          }
+        }
+      }
+      svgTxt(gRight, 450, sy + gridW + 24, a + ' layers of (' + a + ' x ' + a + ') = ' + powVal + ' cubes', { 'text-anchor': 'middle', 'font-size': 13, fill: '#1e293b' });
+    } else {
+      /* n = 4 or 5: multiplicative power tower bars */
+      var rowY = 48;
+      for (k = 1; k <= n; k++){
+        var val = Math.pow(a, k);
+        var fracW = Math.max(12, Math.round(210 * (val / powVal)));
+        MX.svg('rect', { x: 345, y: rowY, width: fracW, height: 22, rx: 4, fill: k === n ? '#ec4899' : '#fbcfe8', stroke: '#be185d', 'stroke-width': 1.2 }, gRight);
+        svgTxt(gRight, 340, rowY + 15, a + '^' + k, { 'text-anchor': 'end', 'font-size': 11, 'font-weight': 700, fill: '#9d174d' });
+        svgTxt(gRight, 352 + fracW, rowY + 15, String(val), { 'text-anchor': 'start', 'font-size': 11, 'font-weight': 700, fill: '#1e293b' });
+        rowY += 32;
+      }
+    }
+
+    var addTerms = [], mulTerms = [];
+    for (i = 0; i < n; i++){ addTerms.push(String(a)); mulTerms.push(String(a)); }
+    var eqNote = (sumVal === powVal)
+      ? '<span class="ok-text">Here ' + n + '<i>a</i> and <i>a</i><sup>' + n + '</sup> happen to be equal (' + sumVal + ')!</span>'
+      : 'Notice <span class="hl1">' + sumVal + '</span> &ne; <span class="hl2">' + powVal + '</span>!';
+
+    out.innerHTML = '<table>' +
+      '<tr><th>Addition</th><td>' + addTerms.join(' + ') + ' = <b>' + n + ' &times; ' + a + '</b> = <span class="hl1">' + sumVal + '</span></td></tr>' +
+      '<tr><th>Index</th><td>' + mulTerms.join(' &times; ') + ' = <b>' + a + '<sup>' + n + '</sup></b> = <span class="hl2">' + powVal + '</span></td></tr>' +
+      '<tr><th>Compare</th><td>' + eqNote + '</td></tr>' +
+      '</table>';
+  }
+
+  MX.slider(ctl, { label: 'Base <i>a</i>', min: 2, max: 6, step: 1, value: a, silent: true, onInput: function(v){ a = v; draw(); } });
+  MX.slider(ctl, { label: 'Count <i>n</i>', min: 1, max: 5, step: 1, value: n, silent: true, onInput: function(v){ n = v; draw(); } });
+  draw();
+}
+
+/* ---------- Exploration 3.1B: Word-Phrase to Algebraic Expression Builder ---------- */
+function ex31b(){
+  var presetsEl = document.getElementById('ex31b-presets');
+  var svg = document.getElementById('ex31b-svg');
+  var out = document.getElementById('ex31b-out');
+  var ctl = document.getElementById('ex31b-ctl');
+  var gMain = MX.svg('g', null, svg);
+
+  var cases = [
+    {
+      name: 'Add 5 to 3 times x',
+      phrase: 'Add 5 to 3 times <i>x</i>',
+      step1Label: 'Multiply by 3',
+      step1Expr: '3<i>x</i>',
+      step1Svg: '3x',
+      step2Label: 'Add 5',
+      finalHtml: '3<i>x</i> + 5',
+      finalSvg: '3x + 5',
+      trapHtml: '3(<i>x</i> + 5)',
+      trapNote: 'brackets multiply 5 by 3 too!',
+      fn1: function(x){ return 3 * x; },
+      fn2: function(x){ return 3 * x + 5; },
+      fnTrap: function(x){ return 3 * (x + 5); }
+    },
+    {
+      name: '3 times sum of x and 5',
+      phrase: 'Multiply the sum of <i>x</i> and 5 by 3',
+      step1Label: 'Add 5 first',
+      step1Expr: '<i>x</i> + 5',
+      step1Svg: 'x + 5',
+      step2Label: 'Multiply by 3',
+      finalHtml: '3(<i>x</i> + 5)',
+      finalSvg: '3(x + 5)',
+      trapHtml: '3<i>x</i> + 5',
+      trapNote: 'missing brackets only multiplies x by 3!',
+      fn1: function(x){ return x + 5; },
+      fn2: function(x){ return 3 * (x + 5); },
+      fnTrap: function(x){ return 3 * x + 5; }
+    },
+    {
+      name: 'Subtract 4 from x',
+      phrase: 'Subtract 4 from <i>x</i>',
+      step1Label: 'Start with x',
+      step1Expr: '<i>x</i>',
+      step1Svg: 'x',
+      step2Label: 'Take away 4',
+      finalHtml: '<i>x</i> &minus; 4',
+      finalSvg: 'x - 4',
+      trapHtml: '4 &minus; <i>x</i>',
+      trapNote: 'reversed subtraction flips the sign!',
+      fn1: function(x){ return x; },
+      fn2: function(x){ return x - 4; },
+      fnTrap: function(x){ return 4 - x; }
+    },
+    {
+      name: 'Subtract x from 10',
+      phrase: 'Subtract <i>x</i> from 10',
+      step1Label: 'Start with 10',
+      step1Expr: '10',
+      step1Svg: '10',
+      step2Label: 'Take away x',
+      finalHtml: '10 &minus; <i>x</i>',
+      finalSvg: '10 - x',
+      trapHtml: '<i>x</i> &minus; 10',
+      trapNote: '"from 10" means 10 comes first!',
+      fn1: function(x){ return 10; },
+      fn2: function(x){ return 10 - x; },
+      fnTrap: function(x){ return x - 10; }
+    },
+    {
+      name: 'Divide (x + 6) by 2',
+      phrase: 'Divide the sum of <i>x</i> and 6 by 2',
+      step1Label: 'Sum of x and 6',
+      step1Expr: '<i>x</i> + 6',
+      step1Svg: 'x + 6',
+      step2Label: 'Divide by 2',
+      finalHtml: '<span class="frac"><span><i>x</i> + 6</span><span>2</span></span>',
+      finalSvg: '(x + 6) / 2',
+      trapHtml: '<i>x</i> + <span class="frac"><span>6</span><span>2</span></span>',
+      trapNote: 'the whole sum (x + 6) must be over 2!',
+      fn1: function(x){ return x + 6; },
+      fn2: function(x){ return (x + 6) / 2; },
+      fnTrap: function(x){ return x + 3; }
+    },
+    {
+      name: '4 pens HK&#36;x + HK&#36;6 ruler',
+      phrase: 'Cost of 4 pens at HK&#36;<i>x</i> each and 1 ruler at HK&#36;6',
+      step1Label: '4 pens at HK' + String.fromCharCode(36) + 'x',
+      step1Expr: '4<i>x</i>',
+      step1Svg: '4x',
+      step2Label: 'Add HK' + String.fromCharCode(36) + '6 ruler',
+      finalHtml: 'HK&#36;(4<i>x</i> + 6)',
+      finalSvg: '4x + 6',
+      trapHtml: '4 + <i>x</i> + 6',
+      trapNote: '4 pens each HK' + String.fromCharCode(36) + 'x is 4 x x, not 4 + x!',
+      fn1: function(x){ return 4 * x; },
+      fn2: function(x){ return 4 * x + 6; },
+      fnTrap: function(x){ return 4 + x + 6; }
+    }
+  ];
+
+  var curIdx = 0, xVal = 4, showTrap = false;
+  var chipBtns = [];
+
+  cases.forEach(function(c, idx){
+    var b = MX.el('button', { 'class': 'btn chip' + (idx === 0 ? ' on' : ''), type: 'button' }, c.name);
+    b.addEventListener('click', function(){
+      curIdx = idx;
+      chipBtns.forEach(function(x, j){ x.classList.toggle('on', j === idx); });
+      draw();
+    });
+    chipBtns.push(b);
+    presetsEl.appendChild(b);
+  });
+
+  function draw(){
+    MX.clear(gMain);
+    var c = cases[curIdx];
+    var v1 = c.fn1(xVal), v2 = c.fn2(xVal), vt = c.fnTrap(xVal);
+
+    svgTxt(gMain, 300, 24, 'Algebraic Pipeline (testing x = ' + xVal + ')', { 'text-anchor': 'middle', 'font-size': 14, 'font-weight': 700, fill: '#1e293b' });
+
+    /* 3 boxes: Input -> Step 1 -> Step 2 */
+    var boxes = [
+      { x: 25, w: 120, title: 'Input', top: 'x = ' + xVal, sub: 'variable x', bg: '#eff6ff', bd: '#2563eb' },
+      { x: 205, w: 155, title: 'Step 1', top: c.step1Svg, sub: c.step1Label + ' -> ' + MX.round(v1, 2), bg: '#f5f3ff', bd: '#7c3aed' },
+      { x: 420, w: 155, title: 'Final Result', top: c.finalSvg, sub: c.step2Label + ' -> ' + MX.round(v2, 2), bg: '#fce7f3', bd: '#be185d' }
+    ];
+
+    boxes.forEach(function(bx, idx){
+      MX.svg('rect', { x: bx.x, y: 44, width: bx.w, height: 96, rx: 10, fill: bx.bg, stroke: bx.bd, 'stroke-width': 2 }, gMain);
+      svgTxt(gMain, bx.x + bx.w / 2, 64, bx.title, { 'text-anchor': 'middle', 'font-size': 11, 'font-weight': 700, fill: bx.bd });
+      svgTxt(gMain, bx.x + bx.w / 2, 95, bx.top, { 'text-anchor': 'middle', 'font-size': 17, 'font-weight': 700, fill: '#1e293b' });
+      svgTxt(gMain, bx.x + bx.w / 2, 124, bx.sub, { 'text-anchor': 'middle', 'font-size': 11.5, fill: '#475569' });
+      if (idx < 2){
+        var ax1 = bx.x + bx.w + 4;
+        var ax2 = boxes[idx + 1].x - 4;
+        MX.svg('line', { x1: ax1, y1: 92, x2: ax2 - 7, y2: 92, stroke: '#64748b', 'stroke-width': 2.5 }, gMain);
+        MX.svg('polygon', { points: ax2 + ',92 ' + (ax2 - 9) + ',86 ' + (ax2 - 9) + ',98', fill: '#64748b' }, gMain);
+      }
+    });
+
+    if (showTrap){
+      MX.svg('rect', { x: 25, y: 158, width: 550, height: 48, rx: 8, fill: '#fee2e2', stroke: '#dc2626', 'stroke-width': 1.5 }, gMain);
+      svgTxt(gMain, 300, 178, 'Common Mistake Check: At x = ' + xVal + ', true value = ' + MX.round(v2, 2) + ', mistake value = ' + MX.round(vt, 2), { 'text-anchor': 'middle', 'font-size': 13, 'font-weight': 700, fill: '#b91c1c' });
+      svgTxt(gMain, 300, 196, 'Why wrong: ' + c.trapNote, { 'text-anchor': 'middle', 'font-size': 12, fill: '#7f1d1d' });
+    } else {
+      MX.svg('rect', { x: 25, y: 158, width: 550, height: 48, rx: 8, fill: '#f8fafc', stroke: '#cbd5e1', 'stroke-width': 1.2 }, gMain);
+      svgTxt(gMain, 300, 187, 'Click "Compare common mistake" to test why operation order and brackets matter.', { 'text-anchor': 'middle', 'font-size': 12.5, fill: '#64748b' });
+    }
+
+    out.innerHTML = '<p><b>Phrase:</b> ' + c.phrase + '</p>' +
+      '<p><b>Algebraic expression:</b> <span class="math hl2">' + c.finalHtml + '</span></p>' +
+      '<p>When <span class="math"><i>x</i> = ' + xVal + '</span>, value = <b>' + MX.num(v2, 2) + '</b>' +
+      (showTrap ? '<br><span class="bad-text">Common trap:</span> <span class="math">' + c.trapHtml + '</span> gives <b>' + MX.num(vt, 2) + '</b>' : '') + '</p>';
+  }
+
+  MX.slider(ctl, { label: 'Test <i>x</i>', min: 1, max: 10, step: 1, value: xVal, silent: true, onInput: function(v){ xVal = v; draw(); } });
+  var trapBtn = MX.el('button', { 'class': 'btn ghost sm', type: 'button' }, 'Compare common mistake');
+  trapBtn.addEventListener('click', function(){
+    showTrap = !showTrap;
+    trapBtn.textContent = showTrap ? 'Hide common mistake' : 'Compare common mistake';
+    draw();
+  });
+  ctl.appendChild(trapBtn);
+  draw();
+}
+
+/* ---------- Exploration 3.1C: Algebra-Tile Like-Terms Combiner ---------- */
+function ex31c(){
+  var presetsEl = document.getElementById('ex31c-presets');
+  var svg = document.getElementById('ex31c-svg');
+  var out = document.getElementById('ex31c-out');
+  var ctl = document.getElementById('ex31c-ctl');
+  var gTiles = MX.svg('g', null, svg);
+
+  /* Tiles list: array of 'x+', 'x-', 'y+', 'y-', '1+', '1-' */
+  var presets = [
+    { name: '3x + 2x', tiles: ['x+', 'x+', 'x+', 'x+', 'x+'] },
+    { name: '5x - 2x + 3', tiles: ['x+', 'x+', 'x+', 'x+', 'x+', 'x-', 'x-', '1+', '1+', '1+'] },
+    { name: '4x + 2y - x + 3y', tiles: ['x+', 'x+', 'x+', 'x+', 'y+', 'y+', 'x-', 'y+', 'y+', 'y+'] },
+    { name: '3x - 5x + 2y - y + 4 - 1', tiles: ['x+', 'x+', 'x+', 'x-', 'x-', 'x-', 'x-', 'x-', 'y+', 'y+', 'y-', '1+', '1+', '1+', '1+', '1-'] }
+  ];
+
+  var tiles = presets[1].tiles.slice();
+  var grouped = false;
+  var xVal = 3, yVal = 2;
+  var chipBtns = [];
+
+  function loadPreset(idx){
+    tiles = presets[idx].tiles.slice();
+    chipBtns.forEach(function(b, j){ b.classList.toggle('on', j === idx); });
+    draw();
+  }
+
+  presets.forEach(function(p, idx){
+    var b = MX.el('button', { 'class': 'btn chip' + (idx === 1 ? ' on' : ''), type: 'button' }, p.name);
+    b.addEventListener('click', function(){ loadPreset(idx); });
+    chipBtns.push(b);
+    presetsEl.appendChild(b);
+  });
+
+  function drawTile(parent, x, y, type, faded){
+    var op = faded ? 0.28 : 1;
+    var isPos = type.charAt(1) === '+';
+    var kind = type.charAt(0);
+    var w = kind === 'x' ? 46 : (kind === 'y' ? 32 : 24);
+    var h = 24;
+    var fill = kind === 'x' ? (isPos ? '#dbeafe' : '#fee2e2') : (kind === 'y' ? (isPos ? '#dcfce7' : '#ffedd5') : (isPos ? '#fef9c3' : '#fce7f3'));
+    var stroke = kind === 'x' ? (isPos ? '#2563eb' : '#dc2626') : (kind === 'y' ? (isPos ? '#16a34a' : '#ea580c') : (isPos ? '#ca8a04' : '#be185d'));
+    var g = MX.svg('g', { opacity: op }, parent);
+    MX.svg('rect', { x: x, y: y, width: w, height: h, rx: 4, fill: fill, stroke: stroke, 'stroke-width': 1.5 }, g);
+    var lbl = (isPos ? '+' : '-') + kind;
+    svgTxt(g, x + w / 2, y + 16, lbl, { 'text-anchor': 'middle', 'font-size': 12, 'font-weight': 700, fill: stroke });
+    if (faded){
+      MX.svg('line', { x1: x + 2, y1: y + h - 2, x2: x + w - 2, y2: y + 2, stroke: '#64748b', 'stroke-width': 1.8 }, g);
+    }
+    return w;
+  }
+
+  function formatRaw(arr){
+    if (!arr.length) return '0';
+    var parts = [];
+    arr.forEach(function(t, i){
+      var sign = t.charAt(1);
+      var k = t.charAt(0);
+      var sym = k === '1' ? '1' : '<i>' + k + '</i>';
+      if (i === 0) parts.push((sign === '-' ? '&minus;' : '') + sym);
+      else parts.push((sign === '-' ? ' &minus; ' : ' + ') + sym);
+    });
+    return parts.join('');
+  }
+
+  function formatSimplified(cx, cy, c1){
+    var terms = [];
+    function pushTerm(coeff, vHtml){
+      if (coeff === 0) return;
+      var abs = Math.abs(coeff);
+      var body = vHtml ? ((abs === 1 ? '' : String(abs)) + vHtml) : String(abs);
+      if (terms.length === 0){
+        terms.push((coeff < 0 ? '&minus;' : '') + body);
+      } else {
+        terms.push((coeff < 0 ? ' &minus; ' : ' + ') + body);
+      }
+    }
+    pushTerm(cx, '<i>x</i>');
+    pushTerm(cy, '<i>y</i>');
+    pushTerm(c1, '');
+    return terms.length ? terms.join('') : '0';
+  }
+
+  function draw(){
+    MX.clear(gTiles);
+    var count = { 'x+': 0, 'x-': 0, 'y+': 0, 'y-': 0, '1+': 0, '1-': 0 };
+    tiles.forEach(function(t){ count[t]++; });
+    var netX = count['x+'] - count['x-'];
+    var netY = count['y+'] - count['y-'];
+    var net1 = count['1+'] - count['1-'];
+
+    if (!grouped){
+      svgTxt(gTiles, 20, 24, 'Raw Expression Tiles (click "Group & Cancel Zero Pairs" to simplify)', { 'font-size': 13, 'font-weight': 700, fill: '#1e293b' });
+      var cx = 20, cy = 42;
+      tiles.forEach(function(t){
+        var tw = t.charAt(0) === 'x' ? 46 : (t.charAt(0) === 'y' ? 32 : 24);
+        if (cx + tw > 580){ cx = 20; cy += 34; }
+        drawTile(gTiles, cx, cy, t, false);
+        cx += tw + 8;
+      });
+      if (!tiles.length) svgTxt(gTiles, 300, 120, 'No tiles yet — add tiles using the buttons!', { 'text-anchor': 'middle', 'font-size': 13, fill: '#64748b' });
+    } else {
+      svgTxt(gTiles, 20, 24, 'Like Terms Grouped & Zero Pairs Cancelled', { 'font-size': 13, 'font-weight': 700, fill: '#be185d' });
+      var rows = [
+        { label: 'x-terms:', pos: 'x+', neg: 'x-', y: 44 },
+        { label: 'y-terms:', pos: 'y+', neg: 'y-', y: 112 },
+        { label: 'Constants:', pos: '1+', neg: '1-', y: 180 }
+      ];
+      rows.forEach(function(r){
+        svgTxt(gTiles, 20, r.y + 16, r.label, { 'font-size': 12.5, 'font-weight': 700, fill: '#475569' });
+        var pCount = count[r.pos], nCount = count[r.neg];
+        var pairs = Math.min(pCount, nCount);
+        var px = 98, i;
+        /* draw remaining positive or negative first, then zero pairs */
+        for (i = 0; i < pCount - pairs; i++){
+          var w1 = drawTile(gTiles, px, r.y, r.pos, false);
+          px += w1 + 6;
+        }
+        for (i = 0; i < nCount - pairs; i++){
+          var w2 = drawTile(gTiles, px, r.y, r.neg, false);
+          px += w2 + 6;
+        }
+        if (pairs > 0){
+          px += 10;
+          for (i = 0; i < pairs; i++){
+            var wp = drawTile(gTiles, px, r.y, r.pos, true);
+            drawTile(gTiles, px, r.y + 28, r.neg, true);
+            px += wp + 6;
+          }
+        }
+        if (pCount === 0 && nCount === 0){
+          svgTxt(gTiles, 102, r.y + 16, '(none)', { 'font-size': 12, fill: '#94a3b8' });
+        }
+      });
+    }
+
+    var totalVal = netX * xVal + netY * yVal + net1;
+    out.innerHTML = '<p><b>Tiles (' + tiles.length + '):</b> <span class="math">' + formatRaw(tiles) + '</span></p>' +
+      '<p><b>Simplified:</b> <span class="math hl2">' + formatSimplified(netX, netY, net1) + '</span></p>' +
+      '<p>Check at <span class="math"><i>x</i> = ' + xVal + ', <i>y</i> = ' + yVal + '</span>: value = <b>' + MX.num(totalVal, 0) + '</b></p>';
+  }
+
+  var toggleBtn = MX.el('button', { 'class': 'btn sm', type: 'button' }, 'Group & Cancel Zero Pairs');
+  toggleBtn.addEventListener('click', function(){
+    grouped = !grouped;
+    toggleBtn.textContent = grouped ? 'Show Raw Order' : 'Group & Cancel Zero Pairs';
+    draw();
+  });
+  ctl.appendChild(toggleBtn);
+
+  var addRow = MX.el('div', { 'class': 'btn-group' });
+  ['x+', 'x-', 'y+', 'y-', '1+', '1-'].forEach(function(t){
+    var b = MX.el('button', { 'class': 'btn ghost sm', type: 'button' }, '+' + (t.charAt(1) === '+' ? '' : '-') + t.charAt(0));
+    b.addEventListener('click', function(){
+      if (tiles.length < 24){ tiles.push(t); draw(); }
+    });
+    addRow.appendChild(b);
+  });
+  var clrBtn = MX.el('button', { 'class': 'btn ghost sm', type: 'button' }, 'Clear');
+  clrBtn.addEventListener('click', function(){ tiles = []; draw(); });
+  addRow.appendChild(clrBtn);
+  ctl.appendChild(addRow);
+
+  MX.slider(ctl, { label: 'Check <i>x</i>', min: 1, max: 5, step: 1, value: xVal, silent: true, onInput: function(v){ xVal = v; draw(); } });
+  MX.slider(ctl, { label: 'Check <i>y</i>', min: 1, max: 5, step: 1, value: yVal, silent: true, onInput: function(v){ yVal = v; draw(); } });
+  draw();
+}
+
+/* ---------- Exploration 3.2: Live Formula Substitution Visualizer ---------- */
+function ex32(){
+  var presetsEl = document.getElementById('ex32-presets');
+  var svg = document.getElementById('ex32-svg');
+  var out = document.getElementById('ex32-out');
+  var ctl = document.getElementById('ex32-ctl');
+  var gFig = MX.svg('g', null, svg);
+
+  var mode = 'rect';
+  var state = {
+    rect: { l: 7, w: 4 },
+    tri: { b: 8, h: 5 },
+    trap: { a: 4, b: 9, h: 5 },
+    speed: { v: 60, t: 3 }
+  };
+
+  var modes = [
+    { id: 'rect', label: 'Rectangle (A = lw, P = 2(l + w))' },
+    { id: 'tri', label: 'Triangle (A = 1/2 bh)' },
+    { id: 'trap', label: 'Trapezium (A = 1/2 (a + b)h)' },
+    { id: 'speed', label: 'Speed & Distance (d = vt)' }
+  ];
+  var chipBtns = [];
+
+  function draw(){
+    MX.clear(gFig);
+    var s = state[mode];
+    if (mode === 'rect'){
+      var unit = 22;
+      var rw = s.l * unit, rh = s.w * unit;
+      var x0 = 300 - rw / 2, y0 = 128 - rh / 2;
+      MX.svg('rect', { x: x0, y: y0, width: rw, height: rh, fill: '#dbeafe', stroke: '#1d4ed8', 'stroke-width': 2.5 }, gFig);
+      var i, j;
+      for (i = 1; i < s.l; i++){
+        MX.svg('line', { x1: x0 + i * unit, y1: y0, x2: x0 + i * unit, y2: y0 + rh, stroke: '#93c5fd', 'stroke-width': 1 }, gFig);
+      }
+      for (j = 1; j < s.w; j++){
+        MX.svg('line', { x1: x0, y1: y0 + j * unit, x2: x0 + rw, y2: y0 + j * unit, stroke: '#93c5fd', 'stroke-width': 1 }, gFig);
+      }
+      svgTxt(gFig, 300, y0 + rh + 22, 'l = ' + s.l + ' cm', { 'text-anchor': 'middle', 'font-size': 14, 'font-weight': 700, fill: '#2563eb' });
+      svgTxt(gFig, x0 - 12, y0 + rh / 2 + 5, 'w = ' + s.w + ' cm', { 'text-anchor': 'end', 'font-size': 14, 'font-weight': 700, fill: '#dc2626' });
+      svgTxt(gFig, 300, 26, 'Unit squares inside = ' + s.l + ' x ' + s.w + ' = ' + (s.l * s.w), { 'text-anchor': 'middle', 'font-size': 13, fill: '#1e293b' });
+
+      var areaR = s.l * s.w, perR = 2 * (s.l + s.w);
+      out.innerHTML = '<p><b>Area:</b> <span class="math"><i>A</i> = <i>l</i><i>w</i> = <span class="hl1">' + s.l + '</span> &times; <span class="hl2">' + s.w + '</span> = <b>' + areaR + '</b> cm<sup>2</sup></span></p>' +
+        '<p><b>Perimeter:</b> <span class="math"><i>P</i> = 2(<i>l</i> + <i>w</i>) = 2(<span class="hl1">' + s.l + '</span> + <span class="hl2">' + s.w + '</span>) = <b>' + perR + '</b> cm</span></p>';
+    } else if (mode === 'tri'){
+      var unitT = 22;
+      var bw = s.b * unitT, hh = s.h * unitT;
+      var tx0 = 300 - bw / 2, ty0 = 215;
+      var apexX = tx0 + bw * 0.38, apexY = ty0 - hh;
+      /* bounding rectangle dashed to show 1/2 bh */
+      MX.svg('rect', { x: tx0, y: apexY, width: bw, height: hh, fill: '#f8fafc', stroke: '#94a3b8', 'stroke-width': 1.2, 'stroke-dasharray': '5 4' }, gFig);
+      MX.svg('polygon', { points: tx0 + ',' + ty0 + ' ' + (tx0 + bw) + ',' + ty0 + ' ' + apexX + ',' + apexY, fill: '#fce7f3', stroke: '#be185d', 'stroke-width': 2.5 }, gFig);
+      MX.svg('line', { x1: apexX, y1: apexY, x2: apexX, y2: ty0, stroke: '#16a34a', 'stroke-width': 2, 'stroke-dasharray': '4 3' }, gFig);
+      MX.svg('rect', { x: apexX, y: ty0 - 10, width: 10, height: 10, fill: 'none', stroke: '#16a34a', 'stroke-width': 1.5 }, gFig);
+      svgTxt(gFig, 300, ty0 + 22, 'b = ' + s.b + ' cm', { 'text-anchor': 'middle', 'font-size': 14, 'font-weight': 700, fill: '#2563eb' });
+      svgTxt(gFig, apexX + 10, apexY + hh / 2 + 4, 'h = ' + s.h + ' cm', { 'text-anchor': 'start', 'font-size': 13, 'font-weight': 700, fill: '#16a34a' });
+      svgTxt(gFig, 300, 24, 'Triangle covers half of the b x h dashed rectangle', { 'text-anchor': 'middle', 'font-size': 13, fill: '#1e293b' });
+
+      var areaT = 0.5 * s.b * s.h;
+      out.innerHTML = '<p><b>Formula:</b> <span class="math"><i>A</i> = <span class="frac"><span>1</span><span>2</span></span><i>bh</i></span></p>' +
+        '<p><b>Substitute:</b> <span class="math"><i>A</i> = <span class="frac"><span>1</span><span>2</span></span> &times; <span class="hl1">' + s.b + '</span> &times; <span class="hl3">' + s.h + '</span> = <b>' + MX.num(areaT, 1) + '</b> cm<sup>2</sup></span></p>';
+    } else if (mode === 'trap'){
+      var unitZ = 22;
+      var topW = s.a * unitZ, botW = s.b * unitZ, th = s.h * unitZ;
+      var maxW = Math.max(topW, botW);
+      var bx1 = 300 - botW / 2, bx2 = 300 + botW / 2, by = 215;
+      var ax1 = 300 - topW / 2, ax2 = 300 + topW / 2, ay = by - th;
+      MX.svg('polygon', { points: ax1 + ',' + ay + ' ' + ax2 + ',' + ay + ' ' + bx2 + ',' + by + ' ' + bx1 + ',' + by, fill: '#f3e8ff', stroke: '#7c3aed', 'stroke-width': 2.5 }, gFig);
+      var hx = Math.min(ax1, bx1) + maxW * 0.28;
+      if (hx < ax1) hx = ax1;
+      MX.svg('line', { x1: hx, y1: ay, x2: hx, y2: by, stroke: '#16a34a', 'stroke-width': 2, 'stroke-dasharray': '4 3' }, gFig);
+      MX.svg('rect', { x: hx, y: by - 10, width: 10, height: 10, fill: 'none', stroke: '#16a34a', 'stroke-width': 1.5 }, gFig);
+      svgTxt(gFig, 300, ay - 10, 'a = ' + s.a + ' cm', { 'text-anchor': 'middle', 'font-size': 13.5, 'font-weight': 700, fill: '#2563eb' });
+      svgTxt(gFig, 300, by + 22, 'b = ' + s.b + ' cm', { 'text-anchor': 'middle', 'font-size': 13.5, 'font-weight': 700, fill: '#dc2626' });
+      svgTxt(gFig, hx + 8, ay + th / 2 + 4, 'h = ' + s.h + ' cm', { 'text-anchor': 'start', 'font-size': 13, 'font-weight': 700, fill: '#16a34a' });
+
+      var areaZ = 0.5 * (s.a + s.b) * s.h;
+      out.innerHTML = '<p><b>Formula:</b> <span class="math"><i>A</i> = <span class="frac"><span>1</span><span>2</span></span>(<i>a</i> + <i>b</i>)<i>h</i></span></p>' +
+        '<p><b>Substitute:</b> <span class="math"><i>A</i> = <span class="frac"><span>1</span><span>2</span></span>(<span class="hl1">' + s.a + '</span> + <span class="hl2">' + s.b + '</span>)(<span class="hl3">' + s.h + '</span>)</span></p>' +
+        '<p><span class="math">= <span class="frac"><span>1</span><span>2</span></span> &times; ' + (s.a + s.b) + ' &times; ' + s.h + ' = <b>' + MX.num(areaZ, 1) + '</b> cm<sup>2</sup></span></p>';
+    } else {
+      var dist = s.v * s.t;
+      var maxDist = 600;
+      var lineX1 = 50, lineX2 = 550, lineY = 145;
+      MX.svg('line', { x1: lineX1, y1: lineY, x2: lineX2, y2: lineY, stroke: '#94a3b8', 'stroke-width': 3 }, gFig);
+      var covW = (dist / maxDist) * (lineX2 - lineX1);
+      MX.svg('line', { x1: lineX1, y1: lineY, x2: lineX1 + covW, y2: lineY, stroke: '#ec4899', 'stroke-width': 5 }, gFig);
+      var hr;
+      for (hr = 0; hr <= Math.floor(s.t); hr++){
+        var hx2 = lineX1 + ((hr * s.v) / maxDist) * (lineX2 - lineX1);
+        MX.svg('circle', { cx: hx2, cy: lineY, r: 4, fill: '#be185d' }, gFig);
+        svgTxt(gFig, hx2, lineY + 22, hr + 'h', { 'text-anchor': 'middle', 'font-size': 11, fill: '#475569' });
+      }
+      /* car marker */
+      MX.svg('rect', { x: lineX1 + covW - 18, y: lineY - 34, width: 36, height: 20, rx: 6, fill: '#2563eb' }, gFig);
+      MX.svg('circle', { cx: lineX1 + covW - 10, cy: lineY - 13, r: 4.5, fill: '#1e293b' }, gFig);
+      MX.svg('circle', { cx: lineX1 + covW + 10, cy: lineY - 13, r: 4.5, fill: '#1e293b' }, gFig);
+      svgTxt(gFig, lineX1 + covW, lineY - 44, dist + ' km', { 'text-anchor': 'middle', 'font-size': 13, 'font-weight': 700, fill: '#be185d' });
+      svgTxt(gFig, 300, 34, 'Constant speed v = ' + s.v + ' km/h for t = ' + s.t + ' h', { 'text-anchor': 'middle', 'font-size': 14, 'font-weight': 700, fill: '#1e293b' });
+
+      out.innerHTML = '<p><b>Distance formula:</b> <span class="math"><i>d</i> = <i>vt</i> = <span class="hl1">' + s.v + '</span> &times; <span class="hl2">' + s.t + '</span> = <b>' + MX.num(dist, 1) + '</b> km</span></p>' +
+        '<p><b>Check speed:</b> <span class="math"><i>v</i> = <span class="frac"><span><i>d</i></span><span><i>t</i></span></span> = <span class="frac"><span>' + MX.num(dist, 1) + '</span><span>' + s.t + '</span></span> = ' + s.v + '</span> km/h</p>';
+    }
+  }
+
+  function buildControls(){
+    MX.clear(ctl);
+    var s = state[mode];
+    if (mode === 'rect'){
+      MX.slider(ctl, { label: 'Length <i>l</i>', min: 2, max: 12, step: 1, value: s.l, silent: true, onInput: function(v){ s.l = v; draw(); } });
+      MX.slider(ctl, { label: 'Width <i>w</i>', min: 1, max: 7, step: 1, value: s.w, silent: true, onInput: function(v){ s.w = v; draw(); } });
+    } else if (mode === 'tri'){
+      MX.slider(ctl, { label: 'Base <i>b</i>', min: 2, max: 12, step: 1, value: s.b, silent: true, onInput: function(v){ s.b = v; draw(); } });
+      MX.slider(ctl, { label: 'Height <i>h</i>', min: 2, max: 8, step: 1, value: s.h, silent: true, onInput: function(v){ s.h = v; draw(); } });
+    } else if (mode === 'trap'){
+      MX.slider(ctl, { label: 'Top <i>a</i>', min: 2, max: 10, step: 1, value: s.a, silent: true, onInput: function(v){ s.a = v; draw(); } });
+      MX.slider(ctl, { label: 'Bottom <i>b</i>', min: 2, max: 12, step: 1, value: s.b, silent: true, onInput: function(v){ s.b = v; draw(); } });
+      MX.slider(ctl, { label: 'Height <i>h</i>', min: 2, max: 7, step: 1, value: s.h, silent: true, onInput: function(v){ s.h = v; draw(); } });
+    } else {
+      MX.slider(ctl, { label: 'Speed <i>v</i>', min: 20, max: 100, step: 10, value: s.v, format: function(v){ return v + ' km/h'; }, silent: true, onInput: function(v){ s.v = v; draw(); } });
+      MX.slider(ctl, { label: 'Time <i>t</i>', min: 1, max: 6, step: 0.5, value: s.t, format: function(v){ return v + ' h'; }, silent: true, onInput: function(v){ s.t = v; draw(); } });
+    }
+    draw();
+  }
+
+  modes.forEach(function(m, idx){
+    var b = MX.el('button', { 'class': 'btn chip' + (idx === 0 ? ' on' : ''), type: 'button' }, m.label);
+    b.addEventListener('click', function(){
+      mode = m.id;
+      chipBtns.forEach(function(x, j){ x.classList.toggle('on', j === idx); });
+      buildControls();
+    });
+    chipBtns.push(b);
+    presetsEl.appendChild(b);
+  });
+
+  buildControls();
+}
+
+/* ---------- Exploration 3.3A: Matchstick & Dot Pattern Stepper ---------- */
+function ex33a(){
+  var presetsEl = document.getElementById('ex33a-presets');
+  var svg = document.getElementById('ex33a-svg');
+  var out = document.getElementById('ex33a-out');
+  var ctl = document.getElementById('ex33a-ctl');
+  var gPat = MX.svg('g', null, svg);
+
+  var patterns = [
+    {
+      id: 'squares',
+      name: 'Matchstick Squares (+3)',
+      rule: 'Start with 4 sticks, add 3 sticks for each extra square',
+      term: function(k){ return 3 * k + 1; },
+      diff: '+3'
+    },
+    {
+      id: 'triangles',
+      name: 'Matchstick Triangles (+2)',
+      rule: 'Start with 3 sticks, add 2 sticks for each extra triangle',
+      term: function(k){ return 2 * k + 1; },
+      diff: '+2'
+    },
+    {
+      id: 'cross',
+      name: 'Growing Cross Dots (+4)',
+      rule: '1 centre dot, add 1 dot to each of the 4 arms (+4 per step)',
+      term: function(k){ return 4 * k - 3; },
+      diff: '+4'
+    }
+  ];
+
+  var curIdx = 0, n = 3;
+  var chipBtns = [];
+
+  function drawStick(x1, y1, x2, y2, isNew){
+    MX.svg('line', {
+      x1: x1, y1: y1, x2: x2, y2: y2,
+      stroke: isNew ? '#ec4899' : '#1e293b',
+      'stroke-width': isNew ? 4.5 : 3.5,
+      'stroke-linecap': 'round'
+    }, gPat);
+    MX.svg('circle', { cx: x1, cy: y1, r: 3.5, fill: isNew ? '#be185d' : '#64748b' }, gPat);
+    MX.svg('circle', { cx: x2, cy: y2, r: 3.5, fill: isNew ? '#be185d' : '#64748b' }, gPat);
+  }
+
+  function draw(){
+    MX.clear(gPat);
+    var p = patterns[curIdx];
+    svgTxt(gPat, 300, 22, 'Figure ' + n + ' (' + p.name + ')', { 'text-anchor': 'middle', 'font-size': 14, 'font-weight': 700, fill: '#1e293b' });
+
+    var i;
+    if (p.id === 'squares'){
+      var sz = Math.min(68, 460 / n);
+      var sx = 300 - (n * sz) / 2, sy = 115 - sz / 2;
+      for (i = 0; i < n; i++){
+        var x = sx + i * sz;
+        var isNew = (n > 1 && i === n - 1);
+        if (i === 0) drawStick(x, sy, x, sy + sz, false);
+        drawStick(x, sy, x + sz, sy, isNew);
+        drawStick(x + sz, sy, x + sz, sy + sz, isNew);
+        drawStick(x, sy + sz, x + sz, sy + sz, isNew);
+      }
+      svgTxt(gPat, 300, 195, n + (n === 1 ? ' square uses ' : ' squares use ') + p.term(n) + ' matchsticks', { 'text-anchor': 'middle', 'font-size': 13, fill: '#475569' });
+    } else if (p.id === 'triangles'){
+      var side = Math.min(72, 480 / ((n + 1) * 0.55));
+      var ht = side * 0.866;
+      var totalW = (n + 1) * side * 0.5;
+      var tx0 = 300 - totalW / 2, tyBot = 152, tyTop = tyBot - ht;
+      for (i = 0; i < n; i++){
+        var isNewT = (n > 1 && i === n - 1);
+        var xA = tx0 + i * (side * 0.5);
+        var xB = xA + side;
+        var xC = xA + side * 0.5;
+        if (i % 2 === 0){
+          if (i === 0) drawStick(xA, tyBot, xC, tyTop, false);
+          drawStick(xA, tyBot, xB, tyBot, isNewT);
+          drawStick(xC, tyTop, xB, tyBot, isNewT);
+        } else {
+          drawStick(xA, tyTop, xB, tyTop, isNewT);
+          drawStick(xC, tyBot, xB, tyTop, isNewT);
+        }
+      }
+      svgTxt(gPat, 300, 195, n + (n === 1 ? ' triangle uses ' : ' triangles use ') + p.term(n) + ' matchsticks', { 'text-anchor': 'middle', 'font-size': 13, fill: '#475569' });
+    } else {
+      var step = 16;
+      var cx = 300, cy = 112;
+      MX.svg('circle', { cx: cx, cy: cy, r: 6, fill: '#2563eb' }, gPat);
+      for (i = 1; i < n; i++){
+        var isNewD = (i === n - 1);
+        var col = isNewD ? '#ec4899' : '#2563eb';
+        MX.svg('circle', { cx: cx + i * step, cy: cy, r: 6, fill: col }, gPat);
+        MX.svg('circle', { cx: cx - i * step, cy: cy, r: 6, fill: col }, gPat);
+        MX.svg('circle', { cx: cx, cy: cy + i * step, r: 6, fill: col }, gPat);
+        MX.svg('circle', { cx: cx, cy: cy - i * step, r: 6, fill: col }, gPat);
+      }
+      svgTxt(gPat, 300, 198, 'Step ' + n + ' has ' + p.term(n) + ' dots', { 'text-anchor': 'middle', 'font-size': 13, fill: '#475569' });
+    }
+
+    var strip = '<div class="seq-strip">';
+    for (i = 1; i <= 6; i++){
+      var cls = 'seq-cell' + (i === n ? ' cur' : '');
+      var val = i <= n ? p.term(i) : '?';
+      strip += '<div class="' + cls + '"><small><i>T</i><sub>' + i + '</sub></small>' + val + '</div>';
+    }
+    strip += '</div>';
+    out.innerHTML = '<p><b>Rule:</b> ' + p.rule + ' (<span class="hl2">' + p.diff + '</span> each step)</p>' + strip +
+      '<p>Figure ' + n + ' = <b>' + p.term(n) + '</b>. Next term = ' + p.term(n) + ' ' + p.diff + ' = <b>' + p.term(n + 1) + '</b>.</p>';
+  }
+
+  patterns.forEach(function(p, idx){
+    var b = MX.el('button', { 'class': 'btn chip' + (idx === 0 ? ' on' : ''), type: 'button' }, p.name);
+    b.addEventListener('click', function(){
+      curIdx = idx;
+      chipBtns.forEach(function(x, j){ x.classList.toggle('on', j === idx); });
+      draw();
+    });
+    chipBtns.push(b);
+    presetsEl.appendChild(b);
+  });
+
+  var sl = MX.slider(ctl, { label: 'Figure <i>n</i>', min: 1, max: 6, step: 1, value: n, silent: true, onInput: function(v){ n = v; draw(); } });
+  var nextBtn = MX.el('button', { 'class': 'btn ghost sm', type: 'button' }, 'Next figure (+1)');
+  nextBtn.addEventListener('click', function(){ n = n < 6 ? n + 1 : 1; sl.value = n; sl.refresh(); });
+  ctl.appendChild(nextBtn);
+  draw();
+}
+
+/* ---------- Exploration 3.3B: Common Sequences Dot Geometry Explorer ---------- */
+function ex33b(){
+  var presetsEl = document.getElementById('ex33b-presets');
+  var svg = document.getElementById('ex33b-svg');
+  var out = document.getElementById('ex33b-out');
+  var ctl = document.getElementById('ex33b-ctl');
+  var gDots = MX.svg('g', null, svg);
+
+  var types = [
+    { id: 'even', name: 'Even Numbers (2n)' },
+    { id: 'odd', name: 'Odd Numbers (2n - 1)' },
+    { id: 'square', name: 'Square Numbers (n^2)' },
+    { id: 'tri', name: 'Triangular Numbers (n(n+1)/2)' }
+  ];
+  var curType = 'tri';
+  var n = 4;
+  var showHint = true;
+  var chipBtns = [];
+
+  function draw(){
+    MX.clear(gDots);
+    var i, j, r = 8.5, sp = 24;
+    var val = 0, formulaHtml = '', noteHtml = '';
+
+    if (curType === 'even'){
+      val = 2 * n;
+      formulaHtml = '<i>T</i><sub><i>n</i></sub> = 2<i>n</i>';
+      svgTxt(gDots, 300, 24, 'Even Number T_' + n + ' = 2 x ' + n + ' = ' + val, { 'text-anchor': 'middle', 'font-size': 14, 'font-weight': 700, fill: '#2563eb' });
+      var x0 = 300 - ((n - 1) * sp) / 2, y0 = 108;
+      for (j = 0; j < n; j++){
+        if (showHint){
+          MX.svg('rect', { x: x0 + j * sp - 11, y: y0 - 11, width: 22, height: sp + 22, rx: 10, fill: '#eff6ff', stroke: '#93c5fd', 'stroke-width': 1.2 }, gDots);
+        }
+        MX.svg('circle', { cx: x0 + j * sp, cy: y0, r: r, fill: '#2563eb' }, gDots);
+        MX.svg('circle', { cx: x0 + j * sp, cy: y0 + sp, r: r, fill: '#2563eb' }, gDots);
+      }
+      noteHtml = 'Arranged as <b>' + n + ' pairs</b> of dots.';
+    } else if (curType === 'odd'){
+      val = 2 * n - 1;
+      formulaHtml = '<i>T</i><sub><i>n</i></sub> = 2<i>n</i> &minus; 1';
+      svgTxt(gDots, 300, 24, 'Odd Number T_' + n + ' = 2(' + n + ') - 1 = ' + val, { 'text-anchor': 'middle', 'font-size': 14, 'font-weight': 700, fill: '#7c3aed' });
+      var ox0 = 300 - ((n - 1) * sp) / 2, oy0 = 108;
+      for (j = 0; j < n; j++){
+        MX.svg('circle', { cx: ox0 + j * sp, cy: oy0, r: r, fill: '#7c3aed' }, gDots);
+        if (j < n - 1){
+          MX.svg('circle', { cx: ox0 + j * sp, cy: oy0 + sp, r: r, fill: '#7c3aed' }, gDots);
+        } else if (showHint){
+          MX.svg('circle', { cx: ox0 + j * sp, cy: oy0 + sp, r: r, fill: 'none', stroke: '#cbd5e1', 'stroke-width': 2, 'stroke-dasharray': '3 2' }, gDots);
+        }
+      }
+      noteHtml = 'One dot short of the even number ' + (2 * n) + '.';
+    } else if (curType === 'square'){
+      val = n * n;
+      formulaHtml = '<i>T</i><sub><i>n</i></sub> = <i>n</i><sup>2</sup>';
+      svgTxt(gDots, 300, 24, 'Square Number T_' + n + ' = ' + n + '^2 = ' + val, { 'text-anchor': 'middle', 'font-size': 14, 'font-weight': 700, fill: '#16a34a' });
+      var spS = Math.min(24, 175 / Math.max(1, n));
+      var sx0 = 300 - ((n - 1) * spS) / 2, sy0 = 132 - ((n - 1) * spS) / 2;
+      var pal = ['#2563eb', '#16a34a', '#d97706', '#ec4899', '#7c3aed', '#0891b2', '#dc2626', '#0f766e'];
+      var odds = [];
+      for (i = 0; i < n; i++){
+        odds.push(2 * i + 1);
+        for (j = 0; j < n; j++){
+          var layer = Math.max(i, j);
+          var col = showHint ? pal[layer % pal.length] : '#16a34a';
+          MX.svg('circle', { cx: sx0 + j * spS, cy: sy0 + i * spS, r: Math.min(8, spS * 0.36), fill: col }, gDots);
+        }
+      }
+      noteHtml = showHint ? 'Sum of first ' + n + ' odd numbers: ' + odds.join(' + ') + ' = <b>' + val + '</b>.' : n + ' rows &times; ' + n + ' columns.';
+    } else {
+      val = n * (n + 1) / 2;
+      formulaHtml = '<i>T</i><sub><i>n</i></sub> = <span class="frac"><span><i>n</i>(<i>n</i> + 1)</span><span>2</span></span>';
+      svgTxt(gDots, 300, 24, 'Triangular Number T_' + n + ' = ' + n + '(' + (n + 1) + ')/2 = ' + val, { 'text-anchor': 'middle', 'font-size': 14, 'font-weight': 700, fill: '#be185d' });
+      var spT = Math.min(24, 175 / Math.max(1, n));
+      var cols = showHint ? n + 1 : n;
+      var tx0 = 300 - ((cols - 1) * spT) / 2;
+      var ty0 = 134 - ((n - 1) * spT) / 2;
+      if (showHint){
+        MX.svg('rect', { x: tx0 - spT * 0.55, y: ty0 - spT * 0.55, width: cols * spT + spT * 0.1, height: n * spT + spT * 0.1, rx: 8, fill: '#f8fafc', stroke: '#cbd5e1', 'stroke-width': 1.5, 'stroke-dasharray': '5 4' }, gDots);
+      }
+      for (i = 0; i < n; i++){
+        for (j = 0; j <= i; j++){
+          MX.svg('circle', { cx: tx0 + j * spT, cy: ty0 + i * spT, r: Math.min(8, spT * 0.36), fill: '#2563eb' }, gDots);
+        }
+        if (showHint){
+          for (j = i + 1; j <= n; j++){
+            MX.svg('circle', { cx: tx0 + j * spT, cy: ty0 + i * spT, r: Math.min(8, spT * 0.36), fill: '#fbcfe8', stroke: '#ec4899', 'stroke-width': 1.5 }, gDots);
+          }
+        }
+      }
+      noteHtml = showHint
+        ? 'Two copies form a <b>' + n + ' &times; ' + (n + 1) + '</b> rectangle (' + (n * (n + 1)) + ' dots), so one triangle has half = <b>' + val + '</b>.'
+        : '1 + 2 + &hellip; + ' + n + ' = <b>' + val + '</b>.';
+    }
+
+    var seq = [];
+    for (i = 1; i <= n; i++){
+      var t = curType === 'even' ? 2 * i : (curType === 'odd' ? 2 * i - 1 : (curType === 'square' ? i * i : i * (i + 1) / 2));
+      seq.push(i === n ? '<b class="hl2">' + t + '</b>' : String(t));
+    }
+    out.innerHTML = '<p><b>Formula:</b> <span class="math">' + formulaHtml + '</span></p>' +
+      '<p><b>Sequence:</b> ' + seq.join(', ') + ', &hellip;</p>' +
+      '<p>' + noteHtml + '</p>';
+  }
+
+  types.forEach(function(tp, idx){
+    var b = MX.el('button', { 'class': 'btn chip' + (idx === 3 ? ' on' : ''), type: 'button' }, tp.name);
+    b.addEventListener('click', function(){
+      curType = tp.id;
+      chipBtns.forEach(function(x, j){ x.classList.toggle('on', j === idx); });
+      draw();
+    });
+    chipBtns.push(b);
+    presetsEl.appendChild(b);
+  });
+
+  MX.slider(ctl, { label: 'Term <i>n</i>', min: 1, max: 8, step: 1, value: n, silent: true, onInput: function(v){ n = v; draw(); } });
+  var hintBtn = MX.el('button', { 'class': 'btn ghost sm', type: 'button' }, 'Hide visual insight');
+  hintBtn.addEventListener('click', function(){
+    showHint = !showHint;
+    hintBtn.textContent = showHint ? 'Hide visual insight' : 'Show visual insight';
+    draw();
+  });
+  ctl.appendChild(hintBtn);
+  draw();
+}
+
+/* ---------- Exploration 3.3C: Input-Output Number Machine (n -> T_n) ---------- */
+function ex33c(){
+  var presetsEl = document.getElementById('ex33c-presets');
+  var svg = document.getElementById('ex33c-svg');
+  var out = document.getElementById('ex33c-out');
+  var ctl = document.getElementById('ex33c-ctl');
+  var gMac = MX.svg('g', null, svg);
+
+  var rules = [
+    {
+      label: 'Tn = 3n + 2',
+      html: '<i>T</i><sub><i>n</i></sub> = 3<i>n</i> + 2',
+      fn: function(k){ return 3 * k + 2; },
+      subTxt: function(k){ return '3(' + k + ') + 2 = ' + (3 * k) + ' + 2'; }
+    },
+    {
+      label: 'Tn = 50 - 4n',
+      html: '<i>T</i><sub><i>n</i></sub> = 50 &minus; 4<i>n</i>',
+      fn: function(k){ return 50 - 4 * k; },
+      subTxt: function(k){ return '50 - 4(' + k + ') = 50 - ' + (4 * k); }
+    },
+    {
+      label: 'Tn = n^2 + 1',
+      html: '<i>T</i><sub><i>n</i></sub> = <i>n</i><sup>2</sup> + 1',
+      fn: function(k){ return k * k + 1; },
+      subTxt: function(k){ return k + '^2 + 1 = ' + (k * k) + ' + 1'; }
+    },
+    {
+      label: 'Tn = n(n + 1) / 2',
+      html: '<i>T</i><sub><i>n</i></sub> = <span class="frac"><span><i>n</i>(<i>n</i> + 1)</span><span>2</span></span>',
+      fn: function(k){ return k * (k + 1) / 2; },
+      subTxt: function(k){ return k + '(' + (k + 1) + ') / 2 = ' + (k * (k + 1)) + ' / 2'; }
+    },
+    {
+      label: 'Tn = (-1)^n x n',
+      html: '<i>T</i><sub><i>n</i></sub> = (&minus;1)<sup><i>n</i></sup> &times; <i>n</i>',
+      fn: function(k){ return (k % 2 === 0 ? 1 : -1) * k; },
+      subTxt: function(k){ return '(-1)^' + k + ' x ' + k + ' = ' + (k % 2 === 0 ? 1 : -1) + ' x ' + k; }
+    }
+  ];
+
+  var curIdx = 0, n = 4;
+  var chipBtns = [];
+
+  function draw(){
+    MX.clear(gMac);
+    var r = rules[curIdx];
+    var val = r.fn(n);
+
+    /* Input pill + arrow */
+    MX.svg('rect', { x: 24, y: 76, width: 108, height: 68, rx: 12, fill: '#eff6ff', stroke: '#2563eb', 'stroke-width': 2 }, gMac);
+    svgTxt(gMac, 78, 98, 'INPUT (n)', { 'text-anchor': 'middle', 'font-size': 11, 'font-weight': 700, fill: '#2563eb' });
+    svgTxt(gMac, 78, 127, 'n = ' + n, { 'text-anchor': 'middle', 'font-size': 20, 'font-weight': 700, fill: '#1e293b' });
+
+    MX.svg('line', { x1: 136, y1: 110, x2: 174, y2: 110, stroke: '#64748b', 'stroke-width': 3 }, gMac);
+    MX.svg('polygon', { points: '182,110 172,103 172,117', fill: '#64748b' }, gMac);
+
+    /* Machine body */
+    MX.svg('rect', { x: 186, y: 36, width: 228, height: 148, rx: 16, fill: '#fdf2f8', stroke: '#be185d', 'stroke-width': 2.5 }, gMac);
+    MX.svg('rect', { x: 202, y: 48, width: 196, height: 32, rx: 8, fill: '#be185d' }, gMac);
+    svgTxt(gMac, 300, 69, 'RULE: ' + r.label, { 'text-anchor': 'middle', 'font-size': 13.5, 'font-weight': 700, fill: '#ffffff' });
+    svgTxt(gMac, 300, 114, 'Substitute n = ' + n + ':', { 'text-anchor': 'middle', 'font-size': 12.5, fill: '#831843' });
+    svgTxt(gMac, 300, 146, r.subTxt(n), { 'text-anchor': 'middle', 'font-size': 15.5, 'font-weight': 700, fill: '#1e293b' });
+
+    MX.svg('line', { x1: 418, y1: 110, x2: 456, y2: 110, stroke: '#64748b', 'stroke-width': 3 }, gMac);
+    MX.svg('polygon', { points: '464,110 454,103 454,117', fill: '#64748b' }, gMac);
+
+    /* Output pill */
+    MX.svg('rect', { x: 468, y: 76, width: 108, height: 68, rx: 12, fill: '#dcfce7', stroke: '#15803d', 'stroke-width': 2 }, gMac);
+    svgTxt(gMac, 522, 98, 'OUTPUT (T_' + n + ')', { 'text-anchor': 'middle', 'font-size': 11, 'font-weight': 700, fill: '#15803d' });
+    svgTxt(gMac, 522, 128, String(val), { 'text-anchor': 'middle', 'font-size': 22, 'font-weight': 700, fill: '#14532d' });
+
+    /* Sequence strip */
+    var strip = '<div class="seq-strip">';
+    var k;
+    for (k = 1; k <= 6; k++){
+      strip += '<div class="seq-cell' + (k === n ? ' cur' : '') + '"><small><i>T</i><sub>' + k + '</sub></small>' + MX.num(r.fn(k), 0) + '</div>';
+    }
+    if (n > 6){
+      strip += '<div class="seq-cell cur"><small><i>T</i><sub>' + n + '</sub></small>' + MX.num(val, 0) + '</div>';
+    }
+    strip += '</div>';
+
+    out.innerHTML = '<p><b>Given general term:</b> <span class="math">' + r.html + '</span></p>' +
+      '<p><b>Output:</b> <span class="math"><i>T</i><sub>' + n + '</sub> = <b class="hl2">' + MX.num(val, 0) + '</b></span></p>' + strip;
+  }
+
+  rules.forEach(function(r, idx){
+    var b = MX.el('button', { 'class': 'btn chip' + (idx === 0 ? ' on' : ''), type: 'button' }, r.label);
+    b.addEventListener('click', function(){
+      curIdx = idx;
+      chipBtns.forEach(function(x, j){ x.classList.toggle('on', j === idx); });
+      draw();
+    });
+    chipBtns.push(b);
+    presetsEl.appendChild(b);
+  });
+
+  MX.slider(ctl, { label: 'Input <i>n</i>', min: 1, max: 15, step: 1, value: n, silent: true, onInput: function(v){ n = v; draw(); } });
+  draw();
+}
+
+/* ---------- Quick checks ---------- */
+function quizzes(){
+  MX.quiz('q3-1', [
+    { level: 1,
+      question_html: 'Which of the following is equal to <span class="math"><i>a</i> &times; <i>a</i> &times; <i>a</i> + <i>b</i> &times; 4</span>?',
+      options: [
+        '<span class="math">3<i>a</i> + 4<i>b</i></span>',
+        '<span class="math"><i>a</i><sup>3</sup> + 4<i>b</i></span>',
+        '<span class="math"><i>a</i><sup>3</sup> + <i>b</i><sup>4</sup></span>',
+        '<span class="math">4<i>a</i><sup>3</sup><i>b</i></span>'
+      ],
+      answer: 1,
+      solution_html: 'Repeated multiplication <span class="math"><i>a</i> &times; <i>a</i> &times; <i>a</i> = <i>a</i><sup>3</sup></span>, and <span class="math"><i>b</i> &times; 4 = 4<i>b</i></span>, so the expression is <span class="math"><i>a</i><sup>3</sup> + 4<i>b</i></span>.' },
+    { level: 1,
+      question_html: 'Represent &ldquo;subtract 5 from 3 times <span class="math"><i>x</i></span>&rdquo; by an algebraic expression.',
+      options: [
+        '<span class="math">5 &minus; 3<i>x</i></span>',
+        '<span class="math">3(<i>x</i> &minus; 5)</span>',
+        '<span class="math">3<i>x</i> &minus; 5</span>',
+        '<span class="math">3<i>x</i> + 5</span>'
+      ],
+      answer: 2,
+      solution_html: '3 times <span class="math"><i>x</i></span> is <span class="math">3<i>x</i></span>. Subtracting 5 from <span class="math">3<i>x</i></span> gives <span class="math">3<i>x</i> &minus; 5</span>.' },
+    { level: 2,
+      question_html: 'Simplify <span class="math">7<i>x</i> &minus; 3<i>y</i> &minus; 2<i>x</i> + 8<i>y</i> &minus; 4</span>.',
+      options: [
+        '<span class="math">5<i>x</i> + 5<i>y</i> &minus; 4</span>',
+        '<span class="math">9<i>x</i> + 5<i>y</i> &minus; 4</span>',
+        '<span class="math">5<i>x</i> &minus; 11<i>y</i> &minus; 4</span>',
+        '<span class="math">6<i>xy</i></span>'
+      ],
+      answer: 0,
+      solution_html: 'Group like terms: <span class="math">(7<i>x</i> &minus; 2<i>x</i>) + (&minus;3<i>y</i> + 8<i>y</i>) &minus; 4 = 5<i>x</i> + 5<i>y</i> &minus; 4</span>.' },
+    { level: 2,
+      question_html: 'A box contains <span class="math"><i>x</i></span> red pens and <span class="math">2<i>x</i></span> blue pens. John adds 5 red pens and gives away 4 blue pens. If the total number of pens now is <span class="math"><i>kx</i> + 1</span>, find the value of <span class="math"><i>k</i></span>.',
+      answer: 3,
+      solution_html: 'Total pens = <span class="math"><i>x</i> + 2<i>x</i> + 5 &minus; 4 = 3<i>x</i> + 1</span>. Comparing with <span class="math"><i>kx</i> + 1</span>, we get <span class="math"><i>k</i> = 3</span>.' }
+  ]);
+
+  MX.quiz('q3-2', [
+    { level: 1,
+      question_html: 'Given the perimeter formula <span class="math"><i>P</i> = 2(<i>l</i> + <i>w</i>)</span>, find <span class="math"><i>P</i></span> when <span class="math"><i>l</i> = 9</span> and <span class="math"><i>w</i> = 4</span>.',
+      answer: 26,
+      solution_html: '<span class="math"><i>P</i> = 2(9 + 4) = 2 &times; 13 = 26</span>.' },
+    { level: 1,
+      question_html: 'The area of a trapezium is <span class="math"><i>A</i> = <span class="frac"><span>1</span><span>2</span></span>(<i>a</i> + <i>b</i>)<i>h</i></span>. Find <span class="math"><i>A</i></span> when <span class="math"><i>a</i> = 5</span> cm, <span class="math"><i>b</i> = 9</span> cm and <span class="math"><i>h</i> = 6</span> cm.',
+      answer: 42, unit_html: 'cm<sup>2</sup>',
+      solution_html: '<span class="math"><i>A</i> = <span class="frac"><span>1</span><span>2</span></span>(5 + 9)(6) = <span class="frac"><span>1</span><span>2</span></span> &times; 14 &times; 6 = 42</span> cm<sup>2</sup>.' },
+    { level: 2,
+      question_html: 'Given <span class="math"><i>y</i> = <i>x</i><sup>2</sup> &minus; 3<i>x</i> + 2</span>, find the value of <span class="math"><i>y</i></span> when <span class="math"><i>x</i> = &minus;2</span>.',
+      answer: 12,
+      solution_html: 'Substitute <span class="math"><i>x</i> = &minus;2</span> with brackets: <span class="math"><i>y</i> = (&minus;2)<sup>2</sup> &minus; 3(&minus;2) + 2 = 4 + 6 + 2 = 12</span>.' },
+    { level: 2,
+      question_html: 'The taxi fare <span class="math">HK&#36;<i>F</i></span> for a trip of <span class="math"><i>d</i></span> km (<span class="math"><i>d</i> &ge; 2</span>) is given by <span class="math"><i>F</i> = 29 + 9(<i>d</i> &minus; 2)</span>. Find the fare for a <span class="math">7</span> km trip.',
+      options: ['HK&#36;65', 'HK&#36;74', 'HK&#36;83', 'HK&#36;92'],
+      answer: 1,
+      solution_html: 'Substitute <span class="math"><i>d</i> = 7</span>: <span class="math"><i>F</i> = 29 + 9(7 &minus; 2) = 29 + 9 &times; 5 = 29 + 45 = 74</span>, so the fare is HK&#36;74.' }
+  ]);
+
+  MX.quiz('q3-3', [
+    { level: 1,
+      question_html: 'Find the next term of the sequence: <span class="math">3, 7, 11, 15, 19, &hellip;</span>',
+      answer: 23,
+      solution_html: 'Each term increases by <span class="math">4</span>, so the next term is <span class="math">19 + 4 = 23</span>.' },
+    { level: 1,
+      question_html: 'What is the 7th triangular number?',
+      answer: 28,
+      solution_html: 'The <span class="math"><i>n</i></span>-th triangular number is <span class="math"><span class="frac"><span><i>n</i>(<i>n</i> + 1)</span><span>2</span></span></span>. For <span class="math"><i>n</i> = 7</span>: <span class="math"><span class="frac"><span>7 &times; 8</span><span>2</span></span> = 28</span>.' },
+    { level: 2,
+      question_html: 'The general term of a sequence is <span class="math"><i>T</i><sub><i>n</i></sub> = <i>n</i><sup>2</sup> &minus; 3<i>n</i></span>. Find the 6th term <span class="math"><i>T</i><sub>6</sub></span>.',
+      answer: 18,
+      solution_html: 'Substitute <span class="math"><i>n</i> = 6</span>: <span class="math"><i>T</i><sub>6</sub> = 6<sup>2</sup> &minus; 3(6) = 36 &minus; 18 = 18</span>.' },
+    { level: 2,
+      question_html: 'The general term of a sequence is <span class="math"><i>T</i><sub><i>n</i></sub> = 25 &minus; 4<i>n</i></span>. Which of the following is the <b>first negative term</b> in the sequence?',
+      options: ['&minus;1', '&minus;3', '&minus;4', '&minus;7'],
+      answer: 1,
+      solution_html: 'When <span class="math"><i>n</i> = 6</span>, <span class="math"><i>T</i><sub>6</sub> = 25 &minus; 24 = 1</span>. When <span class="math"><i>n</i> = 7</span>, <span class="math"><i>T</i><sub>7</sub> = 25 &minus; 28 = &minus;3</span>, which is the first negative term.' }
+  ]);
+}
+
+[ex31a, ex31b, ex31c, ex32, ex33a, ex33b, ex33c, quizzes].forEach(function(f){ try { f(); } catch (e) { MX.reportError(f.name + ': ' + e.message); } });
+})();
+</script>
+</body>
+</html>

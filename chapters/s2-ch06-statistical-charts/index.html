@@ -35,6 +35,7 @@
   --warn:#b45309;--warn:light-dark(#b45309,#fbbf24);
   --warn-bg:#fef3c7;--warn-bg:light-dark(#fef3c7,#451a03);
   --explore:#7c3aed;--explore:light-dark(#7c3aed,#a78bfa);
+  --explore-btn:#7c3aed;--explore-btn:light-dark(#7c3aed,#6d28d9);
   --explore-bg:#f5f3ff;--explore-bg:light-dark(#f5f3ff,#1e1635);
   --explore-border:#ddd6fe;--explore-border:light-dark(#ddd6fe,#4c1d95);
   --think-border:#e9d5ff;--think-border:light-dark(#e9d5ff,#5b21b6);
@@ -118,8 +119,9 @@ main>.sec:not(:first-child){content-visibility:auto;contain-intrinsic-size:auto 
 @container (max-width:560px){.stage{flex-direction:column}.stage .side{width:100%}}
 .controls{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;margin:10px 0}
 .slider{display:flex;align-items:center;gap:8px;font-size:.95rem}
-.slider input[type=range]{width:170px;accent-color:var(--explore)}
-.sl-val{min-width:3.2em;font-weight:600;font-variant-numeric:tabular-nums}
+.sl-lab{white-space:nowrap}
+.slider input[type=range]{width:145px;max-width:100%;accent-color:var(--explore)}
+.sl-val{min-width:3.2em;font-weight:600;font-variant-numeric:tabular-nums;white-space:nowrap}
 .readout{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:10px 14px;font-variant-numeric:tabular-nums;margin:8px 0}
 .readout table{border-collapse:collapse}
 .readout td,.readout th{padding:3px 10px;border-bottom:1px solid var(--line);text-align:left}
@@ -170,8 +172,9 @@ table.data th{background:var(--surface-2)}
 .ggb-card .btn{background:var(--ggb);border-color:var(--ggb);color:#fff}
 .ggb-card .btn.ghost{background:var(--surface);color:var(--ggb)}
 .ggb-note{color:var(--muted);font-size:.8rem}
-.ggb-frame{margin-top:12px;overflow:auto;background:#ffffff;border-radius:10px}
-.ggb-frame iframe{display:block;border:0;max-width:100%}
+.ggb-frame{margin-top:12px;overflow:hidden;background:#ffffff;border:1px solid var(--line);border-radius:10px;position:relative;max-width:100%}
+.ggb-frame iframe{display:block;border:0;max-width:none;transform-origin:0 0}
+.ggb-scale-note{font-size:.78rem;color:var(--muted);margin-top:6px}
 /* ---------- Quick-check quiz ---------- */
 .quiz{border:1px solid var(--line);border-radius:var(--radius);padding:14px 16px;margin:18px 0;background:var(--surface-2)}
 .quiz-head{font-weight:700;color:var(--ok);margin-bottom:6px}
@@ -204,7 +207,7 @@ table.data th{background:var(--surface-2)}
 <style>
 /* ---- Chapter-specific CSS ---- */
 .seg-btns{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
-.btn.active{background:var(--ch);border-color:var(--ch);color:#fff}
+.btn.active{background:var(--ch2);border-color:var(--ch2);color:#fff}
 .chk-row{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;margin:6px 0;font-size:.92rem}
 .chk-row label{display:inline-flex;align-items:center;gap:5px;cursor:pointer}
 .compare-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px;margin:10px 0}
@@ -296,15 +299,26 @@ table.data th{background:var(--surface-2)}
       <div class="example">
         <h4>Worked Example 6.1A</h4>
         <p>The masses of parcels (measured to the nearest <span class="math">0.1</span> kg) are grouped into class intervals <span class="math">2.0 &ndash; 2.4</span>, <span class="math">2.5 &ndash; 2.9</span>, <span class="math">3.0 &ndash; 3.4</span>, &hellip; For the class interval <span class="math">2.5 &ndash; 2.9</span> kg, find its (a) class limits, (b) class boundaries, (c) class mark, and (d) class width.</p>
-        <p><b>Solution:</b></p>
-        <p>(a) Lower class limit = <span class="math">2.5</span> kg, &nbsp;Upper class limit = <span class="math">2.9</span> kg.</p>
-        <p>(b) Lower class boundary = <span class="math"><span class="frac"><span>2.4 + 2.5</span><span>2</span></span> = 2.45</span> kg, &nbsp;Upper class boundary = <span class="math"><span class="frac"><span>2.9 + 3.0</span><span>2</span></span> = 2.95</span> kg.</p>
-        <p>(c) Class mark = <span class="math"><span class="frac"><span>2.5 + 2.9</span><span>2</span></span> = 2.7</span> kg.</p>
-        <p>(d) Class width = <span class="math">2.95 &minus; 2.45 = 0.5</span> kg.</p>
+        <details class="hint">
+          <summary>Show step-by-step solution</summary>
+          <p>(a) Lower class limit = <span class="math">2.5</span> kg, &nbsp;Upper class limit = <span class="math">2.9</span> kg.</p>
+          <p>(b) Lower class boundary = <span class="math"><span class="frac"><span>2.4 + 2.5</span><span>2</span></span> = 2.45</span> kg, &nbsp;Upper class boundary = <span class="math"><span class="frac"><span>2.9 + 3.0</span><span>2</span></span> = 2.95</span> kg.</p>
+          <p>(c) Class mark = <span class="math"><span class="frac"><span>2.5 + 2.9</span><span>2</span></span> = 2.7</span> kg.</p>
+          <p>(d) Class width = <span class="math">2.95 &minus; 2.45 = 0.5</span> kg.</p>
+        </details>
       </div>
 
-      <div class="ggb-card" data-ggb="c7jfrk37" data-title="Class Limits vs Class Boundaries" data-author="GeoGebra" data-h="500">
-        <p>Explore how rounding continuous measurements produces class limits and why class boundaries eliminate gaps between adjacent intervals.</p>
+      <div class="explore" id="card-app61a">
+        <h4>Exploration 6.1A-II &nbsp;Continuous Data Binning &amp; Class Boundary Sorter</h4>
+        <p class="task">Test how continuous measurements near class borders behave. Toggle between <b>Exact Continuous Scale</b> and <b>Nearest-Integer Rounding View</b>, drag the datum <i>x</i> slider, or click a boundary trap value (<code>49.4</code>, <code>49.5</code>, <code>49.6</code>, <code>59.5</code>) to compare nominal class limits with true class boundaries.</p>
+        <div class="stage">
+          <svg id="app61a" viewBox="0 0 600 330" aria-label="Continuous data binning and class boundary sorter"></svg>
+          <div class="side">
+            <div class="controls" id="app61a-ctl"></div>
+            <div class="readout" id="app61a-out"></div>
+          </div>
+        </div>
+        <p class="think">Why does <code>49.5</code> fall into the red dead gap between nominal limits <code>40&ndash;49</code> and <code>50&ndash;59</code>, yet snap cleanly into Class 2 (<code>49.5&ndash;59.5</code>) under true class boundaries? What does the solid dot (<span class="math">&le;</span>) vs. hollow circle (<span class="math">&lt;</span>) rule guarantee at every boundary?</p>
       </div>
 
       <div data-quiz="q6-1a"></div>
@@ -362,17 +376,15 @@ table.data th{background:var(--surface-2)}
         <svg id="svg-ex61b" class="ex-fig" viewBox="0 0 500 260" aria-label="Histogram of 50 parcel masses"></svg>
         <p>(a) Find the modal class (in class boundaries) and its class mark.</p>
         <p>(b) How many parcels weigh <span class="math">2.5</span> kg or more? Express this as a percentage of all parcels.</p>
-        <p><b>Solution:</b></p>
-        <p>(a) The tallest bar has frequency <span class="math">18</span>, so the <b>modal class</b> is <span class="math">2.5 kg &ndash; 3.5 kg</span> (class boundaries). Its class mark is <span class="math"><span class="frac"><span>2.5 + 3.5</span><span>2</span></span> = 3.0</span> kg.</p>
-        <p>(b) Number of parcels weighing <span class="math">2.5</span> kg or more = <span class="math">18 + 8 + 4 = 30</span>. Percentage = <span class="math"><span class="frac"><span>30</span><span>50</span></span> &times; 100% = 60%</span>.</p>
+        <details class="hint">
+          <summary>Show step-by-step solution</summary>
+          <p>(a) The tallest bar has frequency <span class="math">18</span>, so the <b>modal class</b> is <span class="math">2.5 kg &ndash; 3.5 kg</span> (class boundaries). Its class mark is <span class="math"><span class="frac"><span>2.5 + 3.5</span><span>2</span></span> = 3.0</span> kg.</p>
+          <p>(b) Number of parcels weighing <span class="math">2.5</span> kg or more = <span class="math">18 + 8 + 4 = 30</span>. Percentage = <span class="math"><span class="frac"><span>30</span><span>50</span></span> &times; 100% = 60%</span>.</p>
+        </details>
       </div>
 
-      <div class="ggb-card" data-ggb="GEYnaGPY" data-title="Drawing Histograms" data-author="Anthony Or" data-h="500">
+      <div class="ggb-card" data-ggb="GEYnaGPY" data-w="980" data-h="600" data-stb="1" data-title="Drawing Histograms" data-author="Anthony Or">
         <p>Practise constructing a histogram from a grouped frequency table and check how class boundaries align with the bars.</p>
-      </div>
-
-      <div class="ggb-card" data-ggb="se6k7v6k" data-title="Changing Class Width in a Histogram" data-author="cemccourseware" data-h="500">
-        <p>Adjust the class width of a histogram and observe how choosing intervals that are too wide or too narrow hides or fragments the distribution.</p>
       </div>
 
       <div data-quiz="q6-1b"></div>
@@ -416,12 +428,14 @@ table.data th{background:var(--surface-2)}
         <p>A frequency table for weekly exercise time (hours) has classes with class marks <span class="math">1.5, 2.5, 3.5, 4.5</span> and frequencies <span class="math">5, 14, 13, 8</span> respectively.</p>
         <p>(a) State the coordinates of the two extra endpoints needed to close the frequency polygon.</p>
         <p>(b) Find the total number of people surveyed.</p>
-        <p><b>Solution:</b></p>
-        <p>(a) The class width is <span class="math">2.5 &minus; 1.5 = 1.0</span> h. Subtracting <span class="math">1.0</span> from the first class mark gives <span class="math">0.5</span>; adding <span class="math">1.0</span> to the last gives <span class="math">5.5</span>. Thus the two extra endpoints are <span class="math">(0.5, 0)</span> and <span class="math">(5.5, 0)</span>.</p>
-        <p>(b) Total frequency = <span class="math">5 + 14 + 13 + 8 = 40</span>.</p>
+        <details class="hint">
+          <summary>Show step-by-step solution</summary>
+          <p>(a) The class width is <span class="math">2.5 &minus; 1.5 = 1.0</span> h. Subtracting <span class="math">1.0</span> from the first class mark gives <span class="math">0.5</span>; adding <span class="math">1.0</span> to the last gives <span class="math">5.5</span>. Thus the two extra endpoints are <span class="math">(0.5, 0)</span> and <span class="math">(5.5, 0)</span>.</p>
+          <p>(b) Total frequency = <span class="math">5 + 14 + 13 + 8 = 40</span>.</p>
+        </details>
       </div>
 
-      <div class="ggb-card" data-ggb="svXGUEDJ" data-title="From Histograms to Frequency Polygons" data-author="Anthony Or" data-h="500">
+      <div class="ggb-card" data-ggb="svXGUEDJ" data-w="985" data-h="600" data-stb="1" data-title="From Histograms to Frequency Polygons" data-author="Anthony Or">
         <p>Observe step by step how joining the midpoints of histogram bars and extending to empty classes forms a frequency polygon with the same area.</p>
       </div>
     </div>
@@ -452,7 +466,7 @@ table.data th{background:var(--surface-2)}
         <p class="think">As the number of classes increases from 5 to 25, what happens to the straight segments of the frequency polygon? Why does a long right tail pull the mean higher than the median?</p>
       </div>
 
-      <div class="ggb-card" data-ggb="Z9rKvgj6" data-title="Skewed Distribution, Mean and Median" data-author="Casper Buisman" data-h="500">
+      <div class="ggb-card" data-ggb="Z9rKvgj6" data-w="1082" data-h="294" data-title="Skewed Distribution, Mean and Median" data-author="Casper Buisman">
         <p>Explore how changing the skewness of a distribution shifts the mean relative to the median.</p>
       </div>
 
@@ -500,17 +514,15 @@ table.data th{background:var(--surface-2)}
         </table>
         <p>(a) How many customers waited between <span class="math">10.5</span> min and <span class="math">15.5</span> min?</p>
         <p>(b) How many customers waited <span class="math">15.5</span> min or more?</p>
-        <p><b>Solution:</b></p>
-        <p>(a) Frequency of class <span class="math">10.5 &ndash; 15.5</span> = <span class="math">39 &minus; 18 = 21</span> customers.</p>
-        <p>(b) Number waiting <span class="math">15.5</span> min or more = <span class="math">60 &minus; 39 = 21</span> customers.</p>
+        <details class="hint">
+          <summary>Show step-by-step solution</summary>
+          <p>(a) Frequency of class <span class="math">10.5 &ndash; 15.5</span> = <span class="math">39 &minus; 18 = 21</span> customers.</p>
+          <p>(b) Number waiting <span class="math">15.5</span> min or more = <span class="math">60 &minus; 39 = 21</span> customers.</p>
+        </details>
       </div>
 
-      <div class="ggb-card" data-ggb="qdRYHfvC" data-title="Cumulative Frequency Polygon" data-author="Anthony Or" data-h="500">
+      <div class="ggb-card" data-ggb="qdRYHfvC" data-w="890" data-h="640" data-stb="1" data-title="Cumulative Frequency Polygon" data-author="Anthony Or">
         <p>Investigate how a frequency distribution table converts into a cumulative frequency polygon plotted against upper class boundaries.</p>
-      </div>
-
-      <div class="ggb-card" data-ggb="uNkxDWP5" data-title="Cumulative Frequency Properties" data-author="Mark Dabbs" data-h="500">
-        <p>Explore how changing the shape of a frequency distribution alters the steepness and shape of its cumulative frequency graph.</p>
       </div>
 
       <div data-quiz="q6-3a"></div>
@@ -534,9 +546,15 @@ table.data th{background:var(--surface-2)}
         <p>In a cumulative frequency curve for <span class="math">100</span> students&rsquo; test marks, the curve rises from <span class="math">24</span> at <span class="math">50</span> marks to <span class="math">68</span> at <span class="math">60</span> marks, and from <span class="math">68</span> at <span class="math">60</span> marks to <span class="math">82</span> at <span class="math">70</span> marks.</p>
         <p>(a) Which interval (<span class="math">50 &ndash; 60</span> or <span class="math">60 &ndash; 70</span>) has the steeper slope and greater frequency?</p>
         <p>(b) If the passing mark is <span class="math">50</span>, how many students passed?</p>
-        <p><b>Solution:</b></p>
-        <p>(a) In <span class="math">50 &ndash; 60</span>, the curve rises by <span class="math">68 &minus; 24 = 44</span> students; in <span class="math">60 &ndash; 70</span>, it rises by <span class="math">82 &minus; 68 = 14</span> students. Thus <span class="math">50 &ndash; 60</span> is steeper and has the greater frequency (<span class="math">44</span>).</p>
-        <p>(b) <span class="math">24</span> students scored less than <span class="math">50</span>, so <span class="math">100 &minus; 24 = 76</span> students passed.</p>
+        <details class="hint">
+          <summary>Show step-by-step solution</summary>
+          <p>(a) In <span class="math">50 &ndash; 60</span>, the curve rises by <span class="math">68 &minus; 24 = 44</span> students; in <span class="math">60 &ndash; 70</span>, it rises by <span class="math">82 &minus; 68 = 14</span> students. Thus <span class="math">50 &ndash; 60</span> is steeper and has the greater frequency (<span class="math">44</span>).</p>
+          <p>(b) <span class="math">24</span> students scored less than <span class="math">50</span>, so <span class="math">100 &minus; 24 = 76</span> students passed.</p>
+        </details>
+      </div>
+
+      <div class="ggb-card" data-ggb="uNkxDWP5" data-w="1072" data-h="905" data-title="Cumulative Frequency Properties" data-author="Mark Dabbs">
+        <p>Explore how changing the shape of a frequency distribution alters the steepness and shape of its cumulative frequency curve.</p>
       </div>
     </div>
 
@@ -557,7 +575,7 @@ table.data th{background:var(--surface-2)}
 
       <div class="explore">
         <h4>Exploration 6.3C &nbsp;Draggable Percentile &amp; Quartile Crosshair</h4>
-        <p class="task">Drag the blue handle along the cumulative frequency curve (for <span class="math"><i>n</i> = 80</span> students&rsquo; exam scores), or use the <b>Percentile</b> slider and quick-jump buttons (<span class="math"><i>Q</i><sub>1</sub></span>, Median <span class="math"><i>Q</i><sub>2</sub></span>, <span class="math"><i>Q</i><sub>3</sub></span>, <span class="math"><i>P</i><sub>90</sub></span>). Watch how the crosshair connects cumulative frequency, cumulative percentage, and the aligned box-plot summary below.</p>
+        <p class="task">Drag the blue handle along the cumulative frequency curve (for <span class="math"><i>n</i> = 80</span> students&rsquo; exam scores), or use the <b>Percentile</b> slider and quick-jump buttons (<span class="math"><i>Q</i><sub>1</sub></span>, Median <span class="math"><i>Q</i><sub>2</sub></span>, <span class="math"><i>Q</i><sub>3</sub></span>, <span class="math"><i>P</i><sub>90</sub></span>). Watch how the crosshair connects cumulative frequency, cumulative percentage, and the aligned <b>S4 Preview (Box-and-Whisker Plot)</b> summary bar below (reading <span class="math"><i>Q</i><sub>1</sub> / <i>Q</i><sub>2</sub> / <i>Q</i><sub>3</sub></span> from the ogive is S2; box plots are an S4 extension preview).</p>
         <div class="stage">
           <svg id="ex63c" viewBox="0 0 600 380" aria-label="Interactive cumulative frequency curve with draggable quartile crosshair"></svg>
           <div class="side">
@@ -574,17 +592,15 @@ table.data th{background:var(--surface-2)}
         <svg id="svg-ex63c" class="ex-fig" viewBox="0 0 500 280" aria-label="Cumulative frequency curve of 120 runners"></svg>
         <p>(a) Find the lower quartile <span class="math"><i>Q</i><sub>1</sub></span>, median <span class="math"><i>Q</i><sub>2</sub></span>, upper quartile <span class="math"><i>Q</i><sub>3</sub></span> and interquartile range.</p>
         <p>(b) If the fastest <span class="math">10%</span> of runners receive a gold badge, what is the maximum finishing time needed to win a gold badge?</p>
-        <p><b>Solution:</b></p>
-        <p>(a) Total frequency <span class="math"><i>n</i> = 120</span>.<br>
-        At <span class="math">0.25 &times; 120 = 30</span>: <span class="math"><i>Q</i><sub>1</sub> = 25</span> min.<br>
-        At <span class="math">0.50 &times; 120 = 60</span>: <span class="math"><i>Q</i><sub>2</sub> = 30</span> min.<br>
-        At <span class="math">0.75 &times; 120 = 90</span>: <span class="math"><i>Q</i><sub>3</sub> = 35</span> min.<br>
-        Interquartile range = <span class="math">35 &minus; 25 = 10</span> min.</p>
-        <p>(b) The fastest <span class="math">10%</span> have the shortest times (bottom <span class="math">10%</span>), corresponding to <span class="math"><i>P</i><sub>10</sub></span> at cumulative frequency <span class="math">0.10 &times; 120 = 12</span>. Reading from the curve, <span class="math"><i>P</i><sub>10</sub> = 20</span> min. So a runner must finish in <span class="math">20</span> min or less.</p>
-      </div>
-
-      <div class="ggb-card" data-ggb="Um4hruNu" data-title="Cumulative frequency graph and box plot" data-author="GeoGebra" data-h="500">
-        <p>See how <span class="math"><i>Q</i><sub>1</sub></span>, median and <span class="math"><i>Q</i><sub>3</sub></span> read from a cumulative frequency graph directly determine a box-and-whisker diagram.</p>
+        <details class="hint">
+          <summary>Show step-by-step solution</summary>
+          <p>(a) Total frequency <span class="math"><i>n</i> = 120</span>.<br>
+          At <span class="math">0.25 &times; 120 = 30</span>: <span class="math"><i>Q</i><sub>1</sub> = 25</span> min.<br>
+          At <span class="math">0.50 &times; 120 = 60</span>: <span class="math"><i>Q</i><sub>2</sub> = 30</span> min.<br>
+          At <span class="math">0.75 &times; 120 = 90</span>: <span class="math"><i>Q</i><sub>3</sub> = 35</span> min.<br>
+          Interquartile range = <span class="math">35 &minus; 25 = 10</span> min.</p>
+          <p>(b) The fastest <span class="math">10%</span> have the shortest times (bottom <span class="math">10%</span>), corresponding to <span class="math"><i>P</i><sub>10</sub></span> at cumulative frequency <span class="math">0.10 &times; 120 = 12</span>. Reading from the curve, <span class="math"><i>P</i><sub>10</sub> = 20</span> min. So a runner must finish in <span class="math">20</span> min or less.</p>
+        </details>
       </div>
 
       <div data-quiz="q6-3c"></div>
@@ -629,14 +645,16 @@ table.data th{background:var(--surface-2)}
       <p>(a) Showing the monthly rainfall in Hong Kong from January to December.</p>
       <p>(b) Comparing the distributions of Mathematics scores of Class 2A and Class 2B on the same axes.</p>
       <p>(c) Finding the 80th percentile of <span class="math">300</span> candidates&rsquo; fitness scores.</p>
-      <p><b>Solution:</b></p>
-      <p>(a) <b>Broken-line graph</b>, because it clearly shows changes and seasonal trends over time.</p>
-      <p>(b) <b>Frequency polygons</b> on the same set of axes, because overlapping lines do not obscure each other like solid histogram bars would.</p>
-      <p>(c) <b>Cumulative frequency curve (or polygon)</b>, because percentiles and quartiles can be read directly from cumulative frequency.</p>
+      <details class="hint">
+        <summary>Show step-by-step solution</summary>
+        <p>(a) <b>Broken-line graph</b>, because it clearly shows changes and seasonal trends over time.</p>
+        <p>(b) <b>Frequency polygons</b> on the same set of axes, because overlapping lines do not obscure each other like solid histogram bars would.</p>
+        <p>(c) <b>Cumulative frequency curve (or polygon)</b>, because percentiles and quartiles can be read directly from cumulative frequency.</p>
+      </details>
     </div>
 
-    <div class="ggb-card" data-ggb="jB6YDhnq" data-title="Comparing Pie Charts and Bar Graphs" data-author="GeoGebra" data-h="500">
-      <p>Compare how the same categorical dataset looks in a pie chart versus a bar graph, and notice which makes exact counts vs. part-to-whole proportions easier to judge.</p>
+    <div class="ggb-card" data-ggb="nPf3r8vG" data-w="963" data-h="560" data-title="Pie Chart 圓形圖" data-author="Alex CHIK (gMath)">
+      <p>Revise how sector angles represent proportions of a whole in a <b>pie chart</b>, and compare when a pie chart is more suitable than a bar chart (comparing exact category frequencies) or a histogram (showing grouped continuous data).</p>
     </div>
 
     <div data-quiz="q6-4"></div>
@@ -676,12 +694,14 @@ table.data th{background:var(--surface-2)}
       <svg id="svg-ex65" class="ex-fig" viewBox="0 0 460 220" aria-label="Truncated bar chart example"></svg>
       <p>(a) On the chart, how many times as tall does Brand X&rsquo;s bar appear compared with Brand Y&rsquo;s bar?</p>
       <p>(b) What is the true ratio of Brand X&rsquo;s score to Brand Y&rsquo;s score?</p>
-      <p><b>Solution:</b></p>
-      <p>(a) Drawn height of Brand X = <span class="math">84 &minus; 76 = 8</span> units; drawn height of Brand Y = <span class="math">80 &minus; 76 = 4</span> units. Brand X&rsquo;s bar appears <span class="math"><span class="frac"><span>8</span><span>4</span></span> = 2</span> times as tall!</p>
-      <p>(b) True ratio = <span class="math"><span class="frac"><span>84</span><span>80</span></span> = 1.05</span> (Brand X is actually only <span class="math">5%</span> higher than Brand Y relative to Brand Y&rsquo;s score).</p>
+      <details class="hint">
+        <summary>Show step-by-step solution</summary>
+        <p>(a) Drawn height of Brand X = <span class="math">84 &minus; 76 = 8</span> units; drawn height of Brand Y = <span class="math">80 &minus; 76 = 4</span> units. Brand X&rsquo;s bar appears <span class="math"><span class="frac"><span>8</span><span>4</span></span> = 2</span> times as tall!</p>
+        <p>(b) True ratio = <span class="math"><span class="frac"><span>84</span><span>80</span></span> = 1.05</span> (Brand X is actually only <span class="math">5%</span> higher than Brand Y relative to Brand Y&rsquo;s score).</p>
+      </details>
     </div>
 
-    <div class="ggb-card" data-ggb="u5qbmgfm" data-title="Bad &quot;Histograms&quot;" data-author="David Gurney" data-h="500">
+    <div class="ggb-card" data-ggb="u5qbmgfm" data-w="758" data-h="848" data-title="Bad &quot;Histograms&quot;" data-author="David Gurney">
       <p>Examine examples of poorly constructed histograms and observe how unequal class widths or inappropriate scales distort the data.</p>
     </div>
 
@@ -818,10 +838,12 @@ MX.slider = function(parent, o){
   var inp = MX.el('input', { type: 'range', min: o.min, max: o.max, step: o.step || 1, value: o.value });
   var out = MX.el('output', { 'class': 'sl-val' });
   wrap.appendChild(inp); wrap.appendChild(out); p.appendChild(wrap);
-  function upd(){ var v = parseFloat(inp.value); out.innerHTML = o.format ? o.format(v) : String(v); if (o.onInput) o.onInput(v); }
+  function showVal(){ var v = parseFloat(inp.value); out.innerHTML = o.format ? o.format(v) : String(v); }
+  function upd(){ showVal(); if (o.onInput) o.onInput(parseFloat(inp.value)); }
   inp.addEventListener('input', upd);
   inp.refresh = upd;
-  if (!o.silent) upd();
+  showVal();
+  if (!o.silent && o.onInput) o.onInput(parseFloat(inp.value));
   return inp;
 };
 
@@ -914,7 +936,7 @@ MX.quiz = function(id, items){
 };
 
 /* ---- GeoGebra sample cards (lazy-loaded; page works fully offline without them) ----
-   <div class="ggb-card" data-ggb="MATERIAL_ID" data-title="..." data-author="..." data-h="520"><p>Task...</p></div> */
+   <div class="ggb-card" data-ggb="MATERIAL_ID" data-w="1000" data-h="690" data-title="..." data-author="..."><p>Task...</p></div> */
 MX.ggbInit = function(){
   MX.qa('.ggb-card[data-ggb]').forEach(function(c){
     if (c.getAttribute('data-ready')) return;
@@ -922,26 +944,70 @@ MX.ggbInit = function(){
     var id = c.getAttribute('data-ggb');
     var title = c.getAttribute('data-title') || 'GeoGebra applet';
     var author = c.getAttribute('data-author');
-    var h = parseInt(c.getAttribute('data-h') || '520', 10);
+    var rawW = parseInt(c.getAttribute('data-w') || '0', 10);
+    var nh = parseInt(c.getAttribute('data-h') || '520', 10);
+    var stb = c.getAttribute('data-stb') === '1';
+    var ai = c.getAttribute('data-ai') === '1';
+    var mb = c.getAttribute('data-mb') === '1';
+    var sri = c.getAttribute('data-sri') !== '0';
+    var sdz = c.getAttribute('data-sdz') !== '0';
     var url = 'https://www.geogebra.org/m/' + id;
     var task = c.innerHTML;
     c.innerHTML = '<div class="ggb-head"><span class="ggb-badge">GeoGebra</span><b></b>' + (author ? '<span class="ggb-by"></span>' : '') + '</div>' +
       '<div class="ggb-task">' + task + '</div>' +
       '<div class="ggb-actions"><button class="btn ggb-load" type="button">&#9654; Load applet here</button>' +
       '<a class="btn ghost" target="_blank" rel="noopener">Open on geogebra.org &#8599;</a><span class="ggb-note">Requires internet</span></div>' +
-      '<div class="ggb-frame" hidden></div>';
+      '<div class="ggb-frame" hidden></div><div class="ggb-scale-note" hidden></div>';
     c.querySelector('.ggb-head b').textContent = title;
     if (author) c.querySelector('.ggb-by').textContent = 'by ' + author;
     c.querySelector('a.btn').setAttribute('href', url);
     c.querySelector('.ggb-load').addEventListener('click', function(){
       var f = c.querySelector('.ggb-frame');
+      var note = c.querySelector('.ggb-scale-note');
       f.hidden = false;
-      var w = Math.max(300, Math.min(1000, Math.round(c.clientWidth - 34)));
-      var src = 'https://www.geogebra.org/material/iframe/id/' + id + '/width/' + w + '/height/' + h +
-        '/border/888888/sfsb/true/smb/false/stb/false/stbh/false/ai/false/asb/false/sri/false/rc/false/ld/false/sdz/false/ctl/false';
+      var availW = Math.max(260, Math.floor((c.clientWidth || 720) - 34));
+      var nw = rawW > 0 ? rawW : Math.max(850, Math.min(1000, availW));
+      var extraH = (stb ? 54 : 0) + (ai ? 46 : 0) + (mb ? 40 : 0);
+      var totalH = nh + extraH;
+      var src = 'https://www.geogebra.org/material/iframe/id/' + id + '/width/' + nw + '/height/' + totalH +
+        '/border/888888/sfsb/true/smb/' + (mb ? 'true' : 'false') +
+        '/stb/' + (stb ? 'true' : 'false') + '/stbh/false' +
+        '/ai/' + (ai ? 'true' : 'false') + '/asb/false' +
+        '/sri/' + (sri ? 'true' : 'false') + '/rc/false/ld/false' +
+        '/sdz/' + (sdz ? 'true' : 'false') + '/ctl/false';
       MX.clear(f);
-      var fr = MX.el('iframe', { src: src, width: w, height: h, allowfullscreen: '', title: title, loading: 'lazy' });
+      var fr = MX.el('iframe', { src: src, width: nw, height: totalH, allowfullscreen: '', title: title, loading: 'lazy' });
+      fr.style.width = nw + 'px';
+      fr.style.height = totalH + 'px';
       f.appendChild(fr);
+      function fit(){
+        if (f.hidden || !fr.parentNode) return;
+        var cur = Math.max(260, Math.floor((c.clientWidth || nw) - 34));
+        var sc = Math.min(1, cur / nw);
+        f.style.width = Math.round(nw * sc) + 'px';
+        f.style.height = Math.round(totalH * sc) + 'px';
+        fr.style.transform = sc < 0.999 ? 'scale(' + sc.toFixed(4) + ')' : 'none';
+        if (note){
+          if (sc < 0.65){
+            note.hidden = false;
+            note.textContent = 'Scaled to ' + Math.round(sc * 100) + '% to show full figure \u2014 use Fullscreen or Open on geogebra.org for larger controls.';
+          } else {
+            note.hidden = true;
+          }
+        }
+      }
+      c._mxFit = fit;
+      fit();
+      if (!c._mxFitWired){
+        c._mxFitWired = true;
+        if (window.ResizeObserver){
+          var ro = new ResizeObserver(function(){ if (c._mxFit) c._mxFit(); });
+          ro.observe(c);
+        } else {
+          var rt = null;
+          window.addEventListener('resize', function(){ clearTimeout(rt); rt = setTimeout(function(){ if (c._mxFit) c._mxFit(); }, 120); });
+        }
+      }
       this.innerHTML = '&#8635; Reload applet';
     });
   });
@@ -1171,6 +1237,274 @@ function ex61a(){
     draw();
   });
   ctl.appendChild(toggleBtn);
+  draw();
+}
+
+/* ---------- Exploration 6.1A-II: Continuous Data Binning & Class Boundary Sorter ---------- */
+function app61a(){
+  var svg = document.getElementById('app61a');
+  var out = document.getElementById('app61a-out');
+  var ctl = document.getElementById('app61a-ctl');
+  var xRaw = 49.5;
+  var viewMode = 'exact'; /* 'exact' or 'round' */
+
+  var classes = [
+    { idx: 0, name: 'Class 1', lo: 40, hi: 49, lb: 39.5, ub: 49.5, mark: 44.5, width: 10, fill: '#ccfbf1', stroke: '#0f766e', railY: 236 },
+    { idx: 1, name: 'Class 2', lo: 50, hi: 59, lb: 49.5, ub: 59.5, mark: 54.5, width: 10, fill: '#dbeafe', stroke: '#2563eb', railY: 250 },
+    { idx: 2, name: 'Class 3', lo: 60, hi: 69, lb: 59.5, ub: 69.5, mark: 64.5, width: 10, fill: '#ede9fe', stroke: '#7c3aed', railY: 236 }
+  ];
+
+  var modeWrap = MX.el('div', { 'class': 'seg-btns' });
+  var btnExact = MX.el('button', { 'class': 'btn ghost sm active', type: 'button' }, 'Exact Continuous Scale');
+  var btnRound = MX.el('button', { 'class': 'btn ghost sm', type: 'button' }, 'Nearest-Integer Rounding View');
+  modeWrap.appendChild(btnExact);
+  modeWrap.appendChild(btnRound);
+  ctl.appendChild(modeWrap);
+
+  var trapWrap = MX.el('div', { 'class': 'seg-btns' });
+  trapWrap.appendChild(MX.el('span', { 'style': 'font-size:.82rem;color:var(--muted);align-self:center;margin-right:2px' }, 'Traps:'));
+  var trapVals = [49.4, 49.5, 49.6, 59.5];
+  var trapBtns = trapVals.map(function(val){
+    var b = MX.el('button', { 'class': 'btn ghost sm', type: 'button' }, MX.fixed(val, 1));
+    trapWrap.appendChild(b);
+    return { val: val, btn: b };
+  });
+
+  var xSlider = MX.slider(ctl, {
+    label: 'Datum <i>x</i>:', min: 39.0, max: 69.9, step: 0.1, value: 49.5, silent: true,
+    format: function(v){ return MX.fixed(MX.round(v, 1), 1); },
+    onInput: function(v){
+      xRaw = MX.round(v, 1);
+      syncUI();
+      draw();
+    }
+  });
+  ctl.appendChild(trapWrap);
+
+  function syncUI(){
+    btnExact.className = 'btn ghost sm' + (viewMode === 'exact' ? ' active' : '');
+    btnRound.className = 'btn ghost sm' + (viewMode === 'round' ? ' active' : '');
+    trapBtns.forEach(function(tb){
+      tb.btn.className = 'btn ghost sm' + (Math.abs(xRaw - tb.val) < 1e-6 ? ' active' : '');
+    });
+  }
+
+  btnExact.addEventListener('click', function(){ viewMode = 'exact'; syncUI(); draw(); });
+  btnRound.addEventListener('click', function(){ viewMode = 'round'; syncUI(); draw(); });
+  trapBtns.forEach(function(tb){
+    tb.btn.addEventListener('click', function(){
+      xRaw = tb.val;
+      xSlider.value = tb.val;
+      xSlider.refresh();
+    });
+  });
+
+  function findTrueClass(v){
+    for (var i = 0; i < classes.length; i++){
+      if (v >= classes[i].lb && v < classes[i].ub) return classes[i];
+    }
+    return null;
+  }
+
+  function findNominalClass(v){
+    for (var i = 0; i < classes.length; i++){
+      if (v >= classes[i].lo && v <= classes[i].hi) return classes[i];
+    }
+    return null;
+  }
+
+  function draw(){
+    MX.clear(svg);
+    var L = 36, R = 576, xMin = 38, xMax = 71;
+    function sx(v){ return L + (v - xMin) / (xMax - xMin) * (R - L); }
+
+    var xVal = MX.round(xRaw, 1);
+    var rounded = Math.round(xVal);
+    var trueCls = findTrueClass(xVal);
+    var nomExactCls = findNominalClass(xVal);
+    var nomRoundCls = findNominalClass(rounded);
+    var inDeadGap = (xVal > 49 && xVal < 50) || (xVal > 59 && xVal < 60);
+
+    var t1Top = 66, t1H = 36, t1Axis = 107;
+    var t2Top = 180, t2H = 44, t2Axis = 266;
+    var pxRaw = sx(xVal);
+
+    /* ---- Track 1: Nominal Class Limits ---- */
+    sTxt(svg, L, 42, 'Track 1: Nominal Class Limits (40\u201349, 50\u201359, 60\u201369)', {
+      'font-size': 11.5, 'font-weight': 700, fill: '#334155',
+      'paint-order': 'stroke', stroke: '#ffffff', 'stroke-width': 3
+    });
+    if (viewMode === 'round'){
+      sTxt(svg, R, 42, 'Rounding: [39.5, 49.5) \u2192 40\u201349', {
+        'text-anchor': 'end', 'font-size': 9.8, 'font-weight': 600, fill: '#15803d'
+      });
+    }
+
+    classes.forEach(function(c){
+      var x1 = sx(c.lo), x2 = sx(c.hi);
+      var isHit = viewMode === 'exact' ? (nomExactCls === c) : (nomRoundCls === c);
+      sRect(svg, x1, t1Top, x2 - x1, t1H, {
+        fill: c.fill, 'fill-opacity': isHit ? 0.75 : 0.35,
+        stroke: c.stroke, 'stroke-width': isHit ? 2.2 : 1.2, 'stroke-dasharray': '4,3'
+      });
+      sTxt(svg, (x1 + x2) / 2, t1Top + 22, c.lo + ' \u2013 ' + c.hi, {
+        'text-anchor': 'middle', 'font-size': 12, 'font-weight': 700, fill: '#1e293b'
+      });
+    });
+
+    /* Red dead gaps: 49 < x < 50 and 59 < x < 60 */
+    [[49, 50, true], [59, 60, false]].forEach(function(g){
+      var gx1 = sx(g[0]), gx2 = sx(g[1]), gmx = (gx1 + gx2) / 2;
+      sRect(svg, gx1, t1Top, gx2 - gx1, t1H, {
+        fill: '#fecaca', 'fill-opacity': 0.85, stroke: '#dc2626', 'stroke-width': 1.4
+      });
+      var badgeW = g[2] ? 88 : 34;
+      sRect(svg, gmx - badgeW / 2, 48, badgeW, 14, {
+        rx: 3, fill: '#fee2e2', stroke: '#dc2626', 'stroke-width': 1
+      });
+      sTxt(svg, gmx, 58, g[2] ? '1-unit dead gap' : 'Gap', {
+        'text-anchor': 'middle', 'font-size': 9.2, 'font-weight': 700, fill: '#b91c1c'
+      });
+    });
+
+    sLine(svg, L, t1Axis, R, t1Axis, { stroke: '#334155', 'stroke-width': 1.4 });
+    [40, 49, 50, 59, 60, 69].forEach(function(v){
+      var px = sx(v);
+      var isStagger = (v === 50 || v === 60);
+      sLine(svg, px, t1Axis - 3, px, isStagger ? t1Axis + 12 : t1Axis + 4, { stroke: '#334155', 'stroke-width': 1.2 });
+      var anchor = (v === 49 || v === 59) ? 'end' : (isStagger ? 'start' : 'middle');
+      var dx = (v === 49 || v === 59) ? -3 : (isStagger ? 3 : 0);
+      var ty = isStagger ? t1Axis + 22 : t1Axis + 13;
+      sTxt(svg, px + dx, ty, String(v), { 'text-anchor': anchor, 'font-size': 9.5, fill: '#334155' });
+    });
+
+    /* ---- Datum vertical guide (starts at t1Top, sits behind Track 2 title halo) ---- */
+    sLine(svg, pxRaw, t1Top, pxRaw, t2Axis + 2, {
+      stroke: '#2563eb', 'stroke-width': 1.6, 'stroke-dasharray': '4,3'
+    });
+
+    /* ---- Track 2: True Class Boundaries ---- */
+    sTxt(svg, L, 169, 'Track 2: True Class Boundaries (39.5\u201349.5, 49.5\u201359.5, 59.5\u201369.5) \u2014 Zero Gaps!', {
+      'font-size': 11.5, 'font-weight': 700, fill: '#0f766e',
+      'paint-order': 'stroke', stroke: '#ffffff', 'stroke-width': 4
+    });
+
+    classes.forEach(function(c){
+      var x1 = sx(c.lb), x2 = sx(c.ub);
+      var isHit = trueCls === c;
+      sRect(svg, x1, t2Top, x2 - x1, t2H, {
+        fill: c.fill, 'fill-opacity': isHit ? 0.85 : 0.4,
+        stroke: c.stroke, 'stroke-width': isHit ? 2.5 : 1.2
+      });
+      sTxt(svg, (x1 + x2) / 2, t2Top + 18, c.name, {
+        'text-anchor': 'middle', 'font-size': 11.5, 'font-weight': 700, fill: '#0f172a'
+      });
+      sTxt(svg, (x1 + x2) / 2, t2Top + 34, '[' + c.lb + ', ' + c.ub + ')', {
+        'text-anchor': 'middle', 'font-size': 10.5, fill: '#334155'
+      });
+
+      /* Half-open capture rule rail [lb, ub): solid dot at lb, hollow circle at ub */
+      sLine(svg, x1, c.railY, x2, c.railY, { stroke: c.stroke, 'stroke-width': isHit ? 2.6 : 1.6 });
+      sCirc(svg, x1, c.railY, 4.5, { fill: c.stroke, stroke: '#ffffff', 'stroke-width': 1 });
+      sCirc(svg, x2, c.railY, 4.5, { fill: '#ffffff', stroke: c.stroke, 'stroke-width': 2 });
+
+      /* Class mark diamond on axis */
+      var mx = sx(c.mark);
+      MX.svg('polygon', {
+        points: mx + ',' + (t2Axis - 5) + ' ' + (mx + 5) + ',' + t2Axis + ' ' + mx + ',' + (t2Axis + 5) + ' ' + (mx - 5) + ',' + t2Axis,
+        fill: '#d97706'
+      }, svg);
+      sTxt(svg, mx, t2Axis + 29, 'Mark ' + c.mark, {
+        'text-anchor': 'middle', 'font-size': 9.8, 'font-weight': 600, fill: '#b45309'
+      });
+    });
+
+    sLine(svg, L, t2Axis, R, t2Axis, { stroke: '#334155', 'stroke-width': 1.5 });
+    [39.5, 49.5, 59.5, 69.5].forEach(function(bv){
+      var bx = sx(bv);
+      sLine(svg, bx, t2Top, bx, t2Axis + 5, { stroke: '#64748b', 'stroke-width': 1, 'stroke-dasharray': '3,3' });
+      sLine(svg, bx, t2Axis - 4, bx, t2Axis + 5, { stroke: '#0f172a', 'stroke-width': 1.4 });
+      sTxt(svg, bx, t2Axis + 15, String(bv), { 'text-anchor': 'middle', 'font-size': 10.5, 'font-weight': 700, fill: '#0f172a' });
+    });
+
+    /* Top track datum indicator */
+    if (viewMode === 'exact'){
+      var topCol = inDeadGap || !nomExactCls ? '#dc2626' : '#0f766e';
+      sCirc(svg, pxRaw, t1Top + t1H / 2, 6, { fill: topCol, stroke: '#ffffff', 'stroke-width': 1.8 });
+      if (inDeadGap){
+        var msg = (xVal > 49 && xVal < 50) ? 'Lost in gap! (49 < x < 50)' : 'Lost in gap! (59 < x < 60)';
+        var gapBoxX = MX.clamp(pxRaw - 74, L, R - 148);
+        sRect(svg, gapBoxX, 136, 148, 17, { rx: 4, fill: '#fee2e2', stroke: '#dc2626', 'stroke-width': 1.2 });
+        sTxt(svg, gapBoxX + 74, 148, msg, { 'text-anchor': 'middle', 'font-size': 10, 'font-weight': 700, fill: '#b91c1c' });
+      }
+    } else {
+      var pxRound = sx(rounded);
+      sCirc(svg, pxRaw, t1Top + 11, 4.5, { fill: '#64748b', stroke: '#ffffff', 'stroke-width': 1.2 });
+      sCirc(svg, pxRound, t1Top + 26, 6, { fill: nomRoundCls ? '#0f766e' : '#dc2626', stroke: '#ffffff', 'stroke-width': 1.8 });
+      sLine(svg, pxRaw, t1Top + 15, pxRound, t1Top + 22, { stroke: '#0f766e', 'stroke-width': 1.6 });
+      var rx = MX.clamp((pxRaw + pxRound) / 2 - 52, L, R - 104);
+      sRect(svg, rx, 136, 104, 17, { rx: 4, fill: '#dcfce7', stroke: '#15803d', 'stroke-width': 1.2 });
+      sTxt(svg, rx + 52, 148, 'Rounds to ' + rounded, { 'text-anchor': 'middle', 'font-size': 10, 'font-weight': 700, fill: '#15803d' });
+    }
+
+    /* Bottom track datum indicator & top x-value pill */
+    var botY = trueCls ? trueCls.railY : t2Top + t2H / 2;
+    sCirc(svg, pxRaw, botY, 6.5, { fill: trueCls ? '#2563eb' : '#dc2626', stroke: '#ffffff', 'stroke-width': 2 });
+    var pillX = MX.clamp(pxRaw - 36, L, R - 72);
+    sRect(svg, pillX, 6, 72, 16, { rx: 4, fill: '#2563eb' });
+    sTxt(svg, pillX + 36, 17.5, 'x = ' + MX.fixed(xVal, 1), {
+      'text-anchor': 'middle', 'font-size': 10.5, 'font-weight': 700, fill: '#ffffff'
+    });
+
+    if (Math.abs(xVal - 49.5) < 1e-6 || Math.abs(xVal - 59.5) < 1e-6){
+      var snapCls = Math.abs(xVal - 49.5) < 1e-6 ? 'Class 2' : 'Class 3';
+      var sxBox = MX.clamp(pxRaw + 10, L, R - 134);
+      sRect(svg, sxBox, botY - 9, 124, 18, { rx: 4, fill: '#eff6ff', stroke: '#2563eb', 'stroke-width': 1.2 });
+      sTxt(svg, sxBox + 62, botY + 3.5, 'Snaps into ' + snapCls + '!', {
+        'text-anchor': 'middle', 'font-size': 10, 'font-weight': 700, fill: '#1e40af'
+      });
+    }
+
+    /* Footer legend */
+    sTxt(svg, (L + R) / 2, 318, 'Solid dot (\u25CF) = included (lb \u2264 x)   |   Hollow circle (\u25CB) = excluded (x < ub)   |   Orange diamond = Class mark', {
+      'text-anchor': 'middle', 'font-size': 10, fill: '#475569'
+    });
+
+    /* ---- Side Readout ---- */
+    var nomText = '';
+    if (viewMode === 'exact'){
+      if (inDeadGap) nomText = '<span class="bad-text">In dead gap!</span> (no nominal class)';
+      else if (nomExactCls) nomText = nomExactCls.lo + ' &ndash; ' + nomExactCls.hi;
+      else nomText = '<span class="bad-text">Outside 40 &ndash; 69</span>';
+    } else {
+      nomText = nomRoundCls ? (nomRoundCls.lo + ' &ndash; ' + nomRoundCls.hi + ' (via ' + rounded + ')') : '<span class="bad-text">Outside 40 &ndash; 69 (' + rounded + ')</span>';
+    }
+
+    var assignedText = trueCls
+      ? '<b>' + trueCls.name + '</b> (' + trueCls.lo + ' &ndash; ' + trueCls.hi + ')'
+      : (xVal < 39.5 ? '<span class="bad-text">Below Class 1 (&lt; 39.5)</span>' : '<span class="bad-text">Above Class 3 (&ge; 69.5)</span>');
+
+    var boundText = trueCls
+      ? ('Lower: <b>' + trueCls.lb + '</b>, &nbsp;Upper: <b>' + trueCls.ub + '</b> &nbsp;(' + trueCls.lb + ' &le; <i>x</i> &lt; ' + trueCls.ub + ')')
+      : '39.5 &ndash; 49.5 / 49.5 &ndash; 59.5 / 59.5 &ndash; 69.5';
+
+    var markText = trueCls
+      ? ('<b>' + trueCls.mark + '</b> <span style="color:var(--muted);font-size:.85em">(44.5 / 54.5 / 64.5)</span>')
+      : '44.5 / 54.5 / 64.5';
+
+    out.innerHTML =
+      '<table>' +
+      '<tr><th>Raw datum <i>x</i></th><td><b>' + MX.fixed(xVal, 1) + '</b></td></tr>' +
+      '<tr><th>Rounded integer</th><td><b>' + rounded + '</b></td></tr>' +
+      '<tr><th>Nominal limits</th><td>' + nomText + '</td></tr>' +
+      '<tr><th>Assigned class</th><td>' + assignedText + '</td></tr>' +
+      '<tr><th>Class boundaries</th><td>' + boundText + '</td></tr>' +
+      '<tr><th>Class width</th><td><b>10</b></td></tr>' +
+      '<tr><th>Class mark</th><td>' + markText + '</td></tr>' +
+      '</table>';
+  }
+
+  syncUI();
   draw();
 }
 
@@ -1774,9 +2108,9 @@ function ex63c(){
   }
   sTxt(bgLayer, (L + R) / 2, 314, 'Exam mark', { 'text-anchor': 'middle', 'font-size': 11.5, fill: '#475569' });
 
-  /* Aligned box-plot strip at y = 342 */
-  var by = 346;
-  sTxt(bgLayer, L - 8, by + 4, 'Box plot', { 'text-anchor': 'end', 'font-size': 10.5, fill: '#475569' });
+  /* Aligned box-plot strip at y = 348 */
+  var by = 348;
+  sTxt(bgLayer, L, by - 16, 'S4 Preview (Box-and-Whisker Plot)', { 'text-anchor': 'start', 'font-size': 10.5, 'font-weight': 700, fill: '#475569' });
   sLine(bgLayer, sx(20), by, sx(50), by, { stroke: '#475569', 'stroke-width': 2 });
   sLine(bgLayer, sx(70), by, sx(100), by, { stroke: '#475569', 'stroke-width': 2 });
   sLine(bgLayer, sx(20), by - 7, sx(20), by + 7, { stroke: '#475569', 'stroke-width': 2 });
@@ -2492,7 +2826,7 @@ function quizzes(){
   ]);
 }
 
-[ex61a, ex61b, ex62a, ex62b, ex63a, ex63c, ex64, ex65, staticCharts, quizzes].forEach(function(f){ try { f(); } catch (e) { MX.reportError(f.name + ': ' + e.message); } });
+[ex61a, app61a, ex61b, ex62a, ex62b, ex63a, ex63c, ex64, ex65, staticCharts, quizzes].forEach(function(f){ try { f(); } catch (e) { MX.reportError(f.name + ': ' + e.message); } });
 })();
 </script>
 </body>

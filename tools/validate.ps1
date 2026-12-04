@@ -4,7 +4,8 @@
 #   powershell -ExecutionPolicy Bypass -File tools/validate.ps1 -Only s2-ch04   # one chapter (prefix match)
 #   ... -Browser    also loads each page in headless Edge and reports runtime script errors
 #   ... -CheckGgb   also verifies every GeoGebra material ID against api.geogebra.org (needs internet)
-param([string]$Only = '', [switch]$Browser, [switch]$CheckGgb)
+#   ... -StrictGgb  with -CheckGgb: fail on visibility!=O, type=book, or G_count!=1
+param([string]$Only = '', [switch]$Browser, [switch]$CheckGgb, [switch]$StrictGgb)
 
 $ErrorActionPreference = 'Stop'
 $root = Split-Path -Parent $PSScriptRoot
@@ -134,6 +135,13 @@ if ($CheckGgb) {
       $r = Invoke-WebRequest -UseBasicParsing -Uri "https://api.geogebra.org/v1.0/materials/$g" -TimeoutSec 20
       $j = $r.Content | ConvertFrom-Json
       if ($j.deleted) { $allPass = $false; Write-Output "DEAD  $g (deleted)  in $($ggbAll[$g] -join ',')" }
+      elseif ($StrictGgb) {
+        $gCnt = (@($j.elements | Where-Object { $_.type -eq 'G' })).Count
+        if ($j.visibility -ne 'O') { $allPass = $false; Write-Output "FAIL  $g (vis=$($j.visibility), type=$($j.type))  in $($ggbAll[$g] -join ',')" }
+        elseif ($j.type -eq 'book') { $allPass = $false; Write-Output "FAIL  $g (unembeddable type=book)  in $($ggbAll[$g] -join ',')" }
+        elseif ($gCnt -ne 1) { $allPass = $false; Write-Output "FAIL  $g (G_count=$gCnt != 1)  in $($ggbAll[$g] -join ',')" }
+        else { Write-Output "OK    $g  '$($j.title)'  [$($ggbAll[$g] -join ',')]" }
+      }
       else { Write-Output "OK    $g  '$($j.title)'  [$($ggbAll[$g] -join ',')]" }
     } catch { $allPass = $false; Write-Output "DEAD  $g  ($($_.Exception.Message))  in $($ggbAll[$g] -join ',')" }
   }

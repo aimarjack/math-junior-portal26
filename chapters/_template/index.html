@@ -35,6 +35,7 @@
   --warn:#b45309;--warn:light-dark(#b45309,#fbbf24);
   --warn-bg:#fef3c7;--warn-bg:light-dark(#fef3c7,#451a03);
   --explore:#7c3aed;--explore:light-dark(#7c3aed,#a78bfa);
+  --explore-btn:#7c3aed;--explore-btn:light-dark(#7c3aed,#6d28d9);
   --explore-bg:#f5f3ff;--explore-bg:light-dark(#f5f3ff,#1e1635);
   --explore-border:#ddd6fe;--explore-border:light-dark(#ddd6fe,#4c1d95);
   --think-border:#e9d5ff;--think-border:light-dark(#e9d5ff,#5b21b6);
@@ -118,8 +119,9 @@ main>.sec:not(:first-child){content-visibility:auto;contain-intrinsic-size:auto 
 @container (max-width:560px){.stage{flex-direction:column}.stage .side{width:100%}}
 .controls{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;margin:10px 0}
 .slider{display:flex;align-items:center;gap:8px;font-size:.95rem}
-.slider input[type=range]{width:170px;accent-color:var(--explore)}
-.sl-val{min-width:3.2em;font-weight:600;font-variant-numeric:tabular-nums}
+.sl-lab{white-space:nowrap}
+.slider input[type=range]{width:145px;max-width:100%;accent-color:var(--explore)}
+.sl-val{min-width:3.2em;font-weight:600;font-variant-numeric:tabular-nums;white-space:nowrap}
 .readout{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:10px 14px;font-variant-numeric:tabular-nums;margin:8px 0}
 .readout table{border-collapse:collapse}
 .readout td,.readout th{padding:3px 10px;border-bottom:1px solid var(--line);text-align:left}
@@ -170,8 +172,9 @@ table.data th{background:var(--surface-2)}
 .ggb-card .btn{background:var(--ggb);border-color:var(--ggb);color:#fff}
 .ggb-card .btn.ghost{background:var(--surface);color:var(--ggb)}
 .ggb-note{color:var(--muted);font-size:.8rem}
-.ggb-frame{margin-top:12px;overflow:auto;background:#ffffff;border-radius:10px}
-.ggb-frame iframe{display:block;border:0;max-width:100%}
+.ggb-frame{margin-top:12px;overflow:hidden;background:#ffffff;border:1px solid var(--line);border-radius:10px;position:relative;max-width:100%}
+.ggb-frame iframe{display:block;border:0;max-width:none;transform-origin:0 0}
+.ggb-scale-note{font-size:.78rem;color:var(--muted);margin-top:6px}
 /* ---------- Quick-check quiz ---------- */
 .quiz{border:1px solid var(--line);border-radius:var(--radius);padding:14px 16px;margin:18px 0;background:var(--surface-2)}
 .quiz-head{font-weight:700;color:var(--ok);margin-bottom:6px}
@@ -264,7 +267,7 @@ table.data th{background:var(--surface-2)}
         <p class="think">Does the sum ever change? Why can a triangle not have two obtuse angles?</p>
       </div>
 
-      <div class="ggb-card" data-ggb="dQ9DGJFm" data-title="Exterior Angle Theorem for Triangles" data-author="GeoGebra Materials" data-h="520">
+      <div class="ggb-card" data-ggb="dQ9DGJFm" data-w="1024" data-h="631" data-title="Exterior Angle Theorem for Triangles" data-author="GeoGebra Materials">
         <p>Drag the vertices and compare the exterior angle with the sum of the two interior opposite angles.</p>
       </div>
 
@@ -402,10 +405,12 @@ MX.slider = function(parent, o){
   var inp = MX.el('input', { type: 'range', min: o.min, max: o.max, step: o.step || 1, value: o.value });
   var out = MX.el('output', { 'class': 'sl-val' });
   wrap.appendChild(inp); wrap.appendChild(out); p.appendChild(wrap);
-  function upd(){ var v = parseFloat(inp.value); out.innerHTML = o.format ? o.format(v) : String(v); if (o.onInput) o.onInput(v); }
+  function showVal(){ var v = parseFloat(inp.value); out.innerHTML = o.format ? o.format(v) : String(v); }
+  function upd(){ showVal(); if (o.onInput) o.onInput(parseFloat(inp.value)); }
   inp.addEventListener('input', upd);
   inp.refresh = upd;
-  if (!o.silent) upd();
+  showVal();
+  if (!o.silent && o.onInput) o.onInput(parseFloat(inp.value));
   return inp;
 };
 
@@ -498,7 +503,7 @@ MX.quiz = function(id, items){
 };
 
 /* ---- GeoGebra sample cards (lazy-loaded; page works fully offline without them) ----
-   <div class="ggb-card" data-ggb="MATERIAL_ID" data-title="..." data-author="..." data-h="520"><p>Task...</p></div> */
+   <div class="ggb-card" data-ggb="MATERIAL_ID" data-w="1000" data-h="690" data-title="..." data-author="..."><p>Task...</p></div> */
 MX.ggbInit = function(){
   MX.qa('.ggb-card[data-ggb]').forEach(function(c){
     if (c.getAttribute('data-ready')) return;
@@ -506,26 +511,70 @@ MX.ggbInit = function(){
     var id = c.getAttribute('data-ggb');
     var title = c.getAttribute('data-title') || 'GeoGebra applet';
     var author = c.getAttribute('data-author');
-    var h = parseInt(c.getAttribute('data-h') || '520', 10);
+    var rawW = parseInt(c.getAttribute('data-w') || '0', 10);
+    var nh = parseInt(c.getAttribute('data-h') || '520', 10);
+    var stb = c.getAttribute('data-stb') === '1';
+    var ai = c.getAttribute('data-ai') === '1';
+    var mb = c.getAttribute('data-mb') === '1';
+    var sri = c.getAttribute('data-sri') !== '0';
+    var sdz = c.getAttribute('data-sdz') !== '0';
     var url = 'https://www.geogebra.org/m/' + id;
     var task = c.innerHTML;
     c.innerHTML = '<div class="ggb-head"><span class="ggb-badge">GeoGebra</span><b></b>' + (author ? '<span class="ggb-by"></span>' : '') + '</div>' +
       '<div class="ggb-task">' + task + '</div>' +
       '<div class="ggb-actions"><button class="btn ggb-load" type="button">&#9654; Load applet here</button>' +
       '<a class="btn ghost" target="_blank" rel="noopener">Open on geogebra.org &#8599;</a><span class="ggb-note">Requires internet</span></div>' +
-      '<div class="ggb-frame" hidden></div>';
+      '<div class="ggb-frame" hidden></div><div class="ggb-scale-note" hidden></div>';
     c.querySelector('.ggb-head b').textContent = title;
     if (author) c.querySelector('.ggb-by').textContent = 'by ' + author;
     c.querySelector('a.btn').setAttribute('href', url);
     c.querySelector('.ggb-load').addEventListener('click', function(){
       var f = c.querySelector('.ggb-frame');
+      var note = c.querySelector('.ggb-scale-note');
       f.hidden = false;
-      var w = Math.max(300, Math.min(1000, Math.round(c.clientWidth - 34)));
-      var src = 'https://www.geogebra.org/material/iframe/id/' + id + '/width/' + w + '/height/' + h +
-        '/border/888888/sfsb/true/smb/false/stb/false/stbh/false/ai/false/asb/false/sri/false/rc/false/ld/false/sdz/false/ctl/false';
+      var availW = Math.max(260, Math.floor((c.clientWidth || 720) - 34));
+      var nw = rawW > 0 ? rawW : Math.max(850, Math.min(1000, availW));
+      var extraH = (stb ? 54 : 0) + (ai ? 46 : 0) + (mb ? 40 : 0);
+      var totalH = nh + extraH;
+      var src = 'https://www.geogebra.org/material/iframe/id/' + id + '/width/' + nw + '/height/' + totalH +
+        '/border/888888/sfsb/true/smb/' + (mb ? 'true' : 'false') +
+        '/stb/' + (stb ? 'true' : 'false') + '/stbh/false' +
+        '/ai/' + (ai ? 'true' : 'false') + '/asb/false' +
+        '/sri/' + (sri ? 'true' : 'false') + '/rc/false/ld/false' +
+        '/sdz/' + (sdz ? 'true' : 'false') + '/ctl/false';
       MX.clear(f);
-      var fr = MX.el('iframe', { src: src, width: w, height: h, allowfullscreen: '', title: title, loading: 'lazy' });
+      var fr = MX.el('iframe', { src: src, width: nw, height: totalH, allowfullscreen: '', title: title, loading: 'lazy' });
+      fr.style.width = nw + 'px';
+      fr.style.height = totalH + 'px';
       f.appendChild(fr);
+      function fit(){
+        if (f.hidden || !fr.parentNode) return;
+        var cur = Math.max(260, Math.floor((c.clientWidth || nw) - 34));
+        var sc = Math.min(1, cur / nw);
+        f.style.width = Math.round(nw * sc) + 'px';
+        f.style.height = Math.round(totalH * sc) + 'px';
+        fr.style.transform = sc < 0.999 ? 'scale(' + sc.toFixed(4) + ')' : 'none';
+        if (note){
+          if (sc < 0.65){
+            note.hidden = false;
+            note.textContent = 'Scaled to ' + Math.round(sc * 100) + '% to show full figure \u2014 use Fullscreen or Open on geogebra.org for larger controls.';
+          } else {
+            note.hidden = true;
+          }
+        }
+      }
+      c._mxFit = fit;
+      fit();
+      if (!c._mxFitWired){
+        c._mxFitWired = true;
+        if (window.ResizeObserver){
+          var ro = new ResizeObserver(function(){ if (c._mxFit) c._mxFit(); });
+          ro.observe(c);
+        } else {
+          var rt = null;
+          window.addEventListener('resize', function(){ clearTimeout(rt); rt = setTimeout(function(){ if (c._mxFit) c._mxFit(); }, 120); });
+        }
+      }
       this.innerHTML = '&#8635; Reload applet';
     });
   });

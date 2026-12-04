@@ -35,6 +35,7 @@
   --warn:#b45309;--warn:light-dark(#b45309,#fbbf24);
   --warn-bg:#fef3c7;--warn-bg:light-dark(#fef3c7,#451a03);
   --explore:#7c3aed;--explore:light-dark(#7c3aed,#a78bfa);
+  --explore-btn:#7c3aed;--explore-btn:light-dark(#7c3aed,#6d28d9);
   --explore-bg:#f5f3ff;--explore-bg:light-dark(#f5f3ff,#1e1635);
   --explore-border:#ddd6fe;--explore-border:light-dark(#ddd6fe,#4c1d95);
   --think-border:#e9d5ff;--think-border:light-dark(#e9d5ff,#5b21b6);
@@ -118,8 +119,9 @@ main>.sec:not(:first-child){content-visibility:auto;contain-intrinsic-size:auto 
 @container (max-width:560px){.stage{flex-direction:column}.stage .side{width:100%}}
 .controls{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;margin:10px 0}
 .slider{display:flex;align-items:center;gap:8px;font-size:.95rem}
-.slider input[type=range]{width:170px;accent-color:var(--explore)}
-.sl-val{min-width:3.2em;font-weight:600;font-variant-numeric:tabular-nums}
+.sl-lab{white-space:nowrap}
+.slider input[type=range]{width:145px;max-width:100%;accent-color:var(--explore)}
+.sl-val{min-width:3.2em;font-weight:600;font-variant-numeric:tabular-nums;white-space:nowrap}
 .readout{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:10px 14px;font-variant-numeric:tabular-nums;margin:8px 0}
 .readout table{border-collapse:collapse}
 .readout td,.readout th{padding:3px 10px;border-bottom:1px solid var(--line);text-align:left}
@@ -170,8 +172,9 @@ table.data th{background:var(--surface-2)}
 .ggb-card .btn{background:var(--ggb);border-color:var(--ggb);color:#fff}
 .ggb-card .btn.ghost{background:var(--surface);color:var(--ggb)}
 .ggb-note{color:var(--muted);font-size:.8rem}
-.ggb-frame{margin-top:12px;overflow:auto;background:#ffffff;border-radius:10px}
-.ggb-frame iframe{display:block;border:0;max-width:100%}
+.ggb-frame{margin-top:12px;overflow:hidden;background:#ffffff;border:1px solid var(--line);border-radius:10px;position:relative;max-width:100%}
+.ggb-frame iframe{display:block;border:0;max-width:none;transform-origin:0 0}
+.ggb-scale-note{font-size:.78rem;color:var(--muted);margin-top:6px}
 /* ---------- Quick-check quiz ---------- */
 .quiz{border:1px solid var(--line);border-radius:var(--radius);padding:14px 16px;margin:18px 0;background:var(--surface-2)}
 .quiz-head{font-weight:700;color:var(--ok);margin-bottom:6px}
@@ -204,7 +207,7 @@ table.data th{background:var(--surface-2)}
 <style>
 /* ---- Chapter-specific CSS (optional) ---- */
 .preset-row{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
-.btn.active{background:var(--explore);border-color:var(--explore);color:#fff}
+.btn.active{background:var(--explore-btn);border-color:var(--explore-btn);color:#fff}
 .proof-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px;margin:12px 0}
 .proof-card{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:12px 14px}
 .proof-card h4{margin:0 0 6px;font-size:.98rem;color:var(--brand-ink)}
@@ -212,6 +215,8 @@ table.data th{background:var(--surface-2)}
 .steps li{margin:4px 0}
 .overline{text-decoration:overline}
 .proof-svg{width:100%;max-width:300px;height:auto;display:block;margin:8px auto;background:#ffffff;border:1px solid var(--line);border-radius:8px}
+.exact-badge{display:inline-block;padding:2px 8px;border-radius:999px;background:var(--ok-bg);color:var(--ok);font-size:.78rem;font-weight:700}
+.parity-summary{margin-top:8px;padding:7px 10px;border-radius:8px;background:var(--surface-2);border:1px solid var(--line);font-size:.84rem;line-height:1.45}
 </style>
 </head>
 <body data-chapter="s2-ch10-pythagoras-irrational-numbers" style="--ch:#ef4444;--ch2:#b91c1c">
@@ -296,11 +301,11 @@ table.data th{background:var(--surface-2)}
         </ol>
       </div>
 
-      <div class="ggb-card" data-ggb="mc5dghrn" data-title="Estimating Square Roots with Area Models" data-author="GeoGebra Content Team" data-h="500">
-        <p>Build squares with given areas on the grid and estimate their side lengths between consecutive integers.</p>
+      <div class="ggb-card" data-ggb="rktf92kR" data-w="960" data-h="360" data-title="Quiz on Estimation of Values of Surds 估算根式的值：測驗" data-author="Alex CHIK (gMath)">
+        <p>Practise estimating the value of <span class="math"><span class="sqrt">&radic;<span><i>n</i></span></span></span> by sandwiching <i>n</i> between two consecutive perfect squares and consecutive integers.</p>
       </div>
 
-      <div class="ggb-card" data-ggb="MrgS4a38" data-title="Square root - one or two answers?" data-author="Ben Sparks" data-h="480">
+      <div class="ggb-card" data-ggb="MrgS4a38" data-w="1366" data-h="558" data-title="Square root - one or two answers?" data-author="Ben Sparks">
         <p>Compare solving <span class="math"><i>x</i><sup>2</sup> = <i>a</i></span> with taking the principal root <span class="math"><span class="sqrt">&radic;<span><i>a</i></span></span></span>.</p>
       </div>
     </div>
@@ -347,8 +352,17 @@ table.data th{background:var(--surface-2)}
         </ol>
       </div>
 
-      <div class="ggb-card" data-ggb="byudb9an" data-title="Cube Roots: IM 8.8.13" data-author="Illustrative Mathematics" data-h="480">
-        <p>Connect cube volumes with cube roots on a number line, including negative values.</p>
+      <div class="explore" id="card-app101b">
+        <h4>Exploration 10.1B-II &nbsp;Cube Root &amp; 3-D Volume Cube Explorer</h4>
+        <p class="task">Slide the volume <i>V</i> (or pick a preset) to inspect the 3-D cube of side <span class="math"><i>s</i> = <sup>3</sup><span class="sqrt">&radic;<span><i>V</i></span></span></span> and contrast odd-index cube roots with even-index square roots for negative numbers.</p>
+        <div class="stage">
+          <svg id="app101b" viewBox="0 0 600 320" aria-label="Cube root and 3-D volume cube explorer"></svg>
+          <div class="side">
+            <div class="readout" id="app101b-out"></div>
+            <div class="controls" id="app101b-ctl"></div>
+          </div>
+        </div>
+        <p class="think">Why does <span class="math"><sup>3</sup><span class="sqrt">&radic;<span>&minus;27</span></span></span> equal <span class="math">&minus;3</span>, whereas <span class="math"><span class="sqrt">&radic;<span>&minus;27</span></span></span> is not a real number?</p>
       </div>
 
       <div data-quiz="q10-1"></div>
@@ -394,7 +408,7 @@ table.data th{background:var(--surface-2)}
         </ol>
       </div>
 
-      <div class="ggb-card" data-ggb="pf6qqf8j" data-title="Pythagorean Animation" data-author="GeoGebra Content Team" data-h="500">
+      <div class="ggb-card" data-ggb="pf6qqf8j" data-w="800" data-h="500" data-title="Pythagorean Animation" data-author="GeoGebra Content Team">
         <p>Watch the water/area animation demonstrate how <span class="math"><i>a</i><sup>2</sup> + <i>b</i><sup>2</sup></span> fills <span class="math"><i>c</i><sup>2</sup></span>.</p>
       </div>
     </div>
@@ -434,12 +448,12 @@ table.data th{background:var(--surface-2)}
         <p class="think">Why is the central uncovered region in the left figure guaranteed to be a <i>square</i> (all angles 90&deg;), not just a rhombus? Adjust the ratio of <i>a</i> and <i>b</i> &mdash; does the proof still hold?</p>
       </div>
 
-      <div class="ggb-card" data-ggb="gx5sckah" data-title="Behold! Bhaskara's Proof" data-author="GeoGebra Materials Team" data-h="500">
+      <div class="ggb-card" data-ggb="gx5sckah" data-w="1280" data-h="546" data-title="Behold! Bhaskara's Proof" data-author="GeoGebra Materials Team">
         <p>Drag the dissection pieces in Bhaskara&rsquo;s proof to verify that the four triangles plus the small square cover <span class="math"><i>c</i><sup>2</sup></span>.</p>
       </div>
 
-      <div class="ggb-card" data-ggb="fs8mpmrj" data-title="Garfield's Trapezium Proof of Pythagoras' Theorem" data-author="Andrew Zartmann" data-h="500">
-        <p>Adjust the legs <i>a</i> and <i>b</i> of Garfield&rsquo;s trapezium and verify that the central angle is 90&deg;.</p>
+      <div class="ggb-card" data-ggb="Put4grkr" data-w="960" data-h="660" data-title="Proof of Pythagoras Theorem (1) 畢氏定理的証明(1)" data-author="Alex CHIK (gMath)">
+        <p>Explore the geometric dissection proof of <span class="math"><i>a</i><sup>2</sup> + <i>b</i><sup>2</sup> = <i>c</i><sup>2</sup></span> by rearranging the triangles and squares.</p>
       </div>
 
       <div data-quiz="q10-2"></div>
@@ -489,12 +503,12 @@ table.data th{background:var(--surface-2)}
       </ol>
     </div>
 
-    <div class="ggb-card" data-ggb="thcnDyW5" data-title="Converse of Pythagoras' Theorem: Acute, Right, Obtuse" data-author="Matt James &amp; Jerel L. Welker" data-h="500">
-      <p>Move the vertices or side sliders to compare <span class="math"><i>a</i><sup>2</sup> + <i>b</i><sup>2</sup></span> and <span class="math"><i>c</i><sup>2</sup></span> across acute, right and obtuse triangles.</p>
+    <div class="ggb-card" data-ggb="afratzrb" data-w="1000" data-h="690" data-title="Pythagoras Theorem and its Converse 畢氏定理及其逆定理" data-author="Alex CHIK (gMath)">
+      <p>Compare Pythagoras&rsquo; Theorem and its converse across right-angled and non-right-angled triangles by checking whether <span class="math"><i>a</i><sup>2</sup> + <i>b</i><sup>2</sup> = <i>c</i><sup>2</sup></span>.</p>
     </div>
 
-    <div class="ggb-card" data-ggb="ajCnkcF8" data-title="Pythagorean Triples" data-author="StudyForge Interactives" data-h="480">
-      <p>Generate integer Pythagorean triples and check how scaling a triple preserves the right angle.</p>
+    <div class="ggb-card" data-ggb="svJwJ04J" data-w="960" data-h="660" data-title="Pythagorean Triples 畢氏數組" data-author="Alex CHIK (gMath)">
+      <p>Explore integer Pythagorean triples <span class="math">(<i>a</i>, <i>b</i>, <i>c</i>)</span> satisfying <span class="math"><i>a</i><sup>2</sup> + <i>b</i><sup>2</sup> = <i>c</i><sup>2</sup></span> and see how scaling preserves right angles.</p>
     </div>
 
     <div data-quiz="q10-3"></div>
@@ -551,11 +565,11 @@ table.data th{background:var(--surface-2)}
       </ol>
     </div>
 
-    <div class="ggb-card" data-ggb="VfUDPUZ5" data-title="Ladder against the wall" data-author="GeoGebra Materials Team" data-h="500">
+    <div class="ggb-card" data-ggb="VfUDPUZ5" data-w="500" data-h="400" data-title="Ladder against the wall" data-author="GeoGebra Materials Team">
       <p>Slide the ladder along the wall and floor and compare the vertical drop with the horizontal slip.</p>
     </div>
 
-    <div class="ggb-card" data-ggb="cnttdck4" data-title="Distance Between Two Points (Pythagorean Theorem)" data-author="Tamara Willis" data-h="500">
+    <div class="ggb-card" data-ggb="cnttdck4" data-w="698" data-h="603" data-title="Distance Between Two Points (Pythagorean Theorem)" data-author="Tamara Willis">
       <p>Drag two points on the coordinate plane and check how the right triangle produces the distance formula.</p>
     </div>
 
@@ -611,7 +625,7 @@ table.data th{background:var(--surface-2)}
         <p class="think">Look at the decimals of <span class="math"><span class="frac"><span>2</span><span>3</span></span></span> and <span class="math">&minus;<span class="frac"><span>5</span><span>7</span></span></span> versus <span class="math"><span class="sqrt">&radic;<span>2</span></span></span> and <span class="math">&pi;</span>. How can a decimal go on forever and still be rational?</p>
       </div>
 
-      <div class="ggb-card" data-ggb="UipIJcvQ" data-title="Patterns in decimals (rational / recurring / irrational)" data-author="Michael Borcherds" data-h="480">
+      <div class="ggb-card" data-ggb="UipIJcvQ" data-w="813" data-h="443" data-title="Patterns in decimals (rational / recurring / irrational)" data-author="Michael Borcherds">
         <p>Inspect long decimal expansions of fractions and surds to see repeating blocks versus non-repeating digits.</p>
       </div>
     </div>
@@ -653,11 +667,20 @@ table.data th{background:var(--surface-2)}
         </ol>
       </div>
 
-      <div class="ggb-card" data-ggb="tfzxkmfa" data-title="Spiral of Theodorus" data-author="Zawierucha &amp; Mike Londino" data-h="500">
-        <p>Step through the Spiral of Theodorus and observe how each hypotenuse becomes the leg of the next triangle.</p>
+      <div class="explore" id="card-app105c">
+        <h4>Exploration 10.5C-II &nbsp;Interactive Spiral of Theodorus &amp; Surd Compass Transfer</h4>
+        <p class="task">Step through the target surd index <i>k</i> (from <span class="math"><span class="sqrt">&radic;<span>2</span></span></span> to <span class="math"><span class="sqrt">&radic;<span>17</span></span></span>) and toggle <b>Compass Transfer</b> to drop the hypotenuse <span class="math"><span class="sqrt">&radic;<span><i>k</i></span></span></span> onto the number line.</p>
+        <div class="stage">
+          <svg id="app105c" viewBox="0 0 600 320" aria-label="Interactive Spiral of Theodorus and surd compass transfer"></svg>
+          <div class="side">
+            <div class="readout" id="app105c-out"></div>
+            <div class="controls" id="app105c-ctl"></div>
+          </div>
+        </div>
+        <p class="think">For which values of <i>k</i> between 2 and 17 does the compass transfer arc land exactly on a rational integer mark on the number line?</p>
       </div>
 
-      <div class="ggb-card" data-ggb="du2t9m6p" data-title="root 2 on the number line" data-author="anjali tulsiani" data-h="460">
+      <div class="ggb-card" data-ggb="du2t9m6p" data-w="1366" data-h="555" data-title="root 2 on the number line" data-author="anjali tulsiani">
         <p>Use the compass arc on the unit square to locate <span class="math"><span class="sqrt">&radic;<span>2</span></span></span> accurately on the number line.</p>
       </div>
 
@@ -688,6 +711,10 @@ table.data th{background:var(--surface-2)}
         <h4>Removing Surds from the Denominator</h4>
         <p>To <b>rationalize the denominator</b> of <span class="math"><span class="frac"><span><i>a</i></span><span><span class="sqrt">&radic;<span><i>b</i></span></span></span></span></span> (<span class="math"><i>b</i> &gt; 0</span>), multiply both numerator and denominator by <span class="math"><span class="sqrt">&radic;<span><i>b</i></span></span></span> (which equals multiplying by 1):</p>
         <p class="eq"><span class="frac"><span><i>a</i></span><span><span class="sqrt">&radic;<span><i>b</i></span></span></span></span> = <span class="frac"><span><i>a</i> &times; <span class="sqrt">&radic;<span><i>b</i></span></span></span><span><span class="sqrt">&radic;<span><i>b</i></span></span> &times; <span class="sqrt">&radic;<span><i>b</i></span></span></span></span> = <span class="frac"><span><i>a</i><span class="sqrt">&radic;<span><i>b</i></span></span></span><span><i>b</i></span></span></p>
+      </div>
+
+      <div class="ggb-card" data-ggb="xczrbqcy" data-w="800" data-h="600" data-ai="1" data-mb="1" data-title="rationalising denominator" data-author="GeoGebra">
+        <p>Work through denominator rationalization problems with step-by-step checks.</p>
       </div>
     </div>
 
@@ -742,15 +769,11 @@ table.data th{background:var(--surface-2)}
         </ol>
       </div>
 
-      <div class="ggb-card" data-ggb="wwHUJqgg" data-title="Test Yourself: Simplifying Surds" data-author="GeoGebra" data-h="480">
-        <p>Practise extracting the largest square factor to write surds in simplest form.</p>
+      <div class="ggb-card" data-ggb="Nez4MSfU" data-w="1000" data-h="460" data-title="Simplification of Surds 化簡根式" data-author="Alex CHIK (gMath)">
+        <p>Practise simplifying quadratic surds into simplest form <span class="math"><i>k</i><span class="sqrt">&radic;<span><i>m</i></span></span></span> by extracting the largest square factor.</p>
       </div>
 
-      <div class="ggb-card" data-ggb="xczrbqcy" data-title="rationalising denominator" data-author="GeoGebra" data-h="480">
-        <p>Work through denominator rationalization problems with step-by-step checks.</p>
-      </div>
-
-      <div class="ggb-card" data-ggb="yj4h6fxd" data-title="Simplifying Surds" data-author="Mr Hui" data-h="480">
+      <div class="ggb-card" data-ggb="yj4h6fxd" data-w="1366" data-h="569" data-title="Simplifying Surds" data-author="Mr Hui">
         <p>Explore addition, subtraction and multiplication of quadratic surds interactively.</p>
       </div>
 
@@ -888,10 +911,12 @@ MX.slider = function(parent, o){
   var inp = MX.el('input', { type: 'range', min: o.min, max: o.max, step: o.step || 1, value: o.value });
   var out = MX.el('output', { 'class': 'sl-val' });
   wrap.appendChild(inp); wrap.appendChild(out); p.appendChild(wrap);
-  function upd(){ var v = parseFloat(inp.value); out.innerHTML = o.format ? o.format(v) : String(v); if (o.onInput) o.onInput(v); }
+  function showVal(){ var v = parseFloat(inp.value); out.innerHTML = o.format ? o.format(v) : String(v); }
+  function upd(){ showVal(); if (o.onInput) o.onInput(parseFloat(inp.value)); }
   inp.addEventListener('input', upd);
   inp.refresh = upd;
-  if (!o.silent) upd();
+  showVal();
+  if (!o.silent && o.onInput) o.onInput(parseFloat(inp.value));
   return inp;
 };
 
@@ -984,7 +1009,7 @@ MX.quiz = function(id, items){
 };
 
 /* ---- GeoGebra sample cards (lazy-loaded; page works fully offline without them) ----
-   <div class="ggb-card" data-ggb="MATERIAL_ID" data-title="..." data-author="..." data-h="520"><p>Task...</p></div> */
+   <div class="ggb-card" data-ggb="MATERIAL_ID" data-w="1000" data-h="690" data-title="..." data-author="..."><p>Task...</p></div> */
 MX.ggbInit = function(){
   MX.qa('.ggb-card[data-ggb]').forEach(function(c){
     if (c.getAttribute('data-ready')) return;
@@ -992,26 +1017,70 @@ MX.ggbInit = function(){
     var id = c.getAttribute('data-ggb');
     var title = c.getAttribute('data-title') || 'GeoGebra applet';
     var author = c.getAttribute('data-author');
-    var h = parseInt(c.getAttribute('data-h') || '520', 10);
+    var rawW = parseInt(c.getAttribute('data-w') || '0', 10);
+    var nh = parseInt(c.getAttribute('data-h') || '520', 10);
+    var stb = c.getAttribute('data-stb') === '1';
+    var ai = c.getAttribute('data-ai') === '1';
+    var mb = c.getAttribute('data-mb') === '1';
+    var sri = c.getAttribute('data-sri') !== '0';
+    var sdz = c.getAttribute('data-sdz') !== '0';
     var url = 'https://www.geogebra.org/m/' + id;
     var task = c.innerHTML;
     c.innerHTML = '<div class="ggb-head"><span class="ggb-badge">GeoGebra</span><b></b>' + (author ? '<span class="ggb-by"></span>' : '') + '</div>' +
       '<div class="ggb-task">' + task + '</div>' +
       '<div class="ggb-actions"><button class="btn ggb-load" type="button">&#9654; Load applet here</button>' +
       '<a class="btn ghost" target="_blank" rel="noopener">Open on geogebra.org &#8599;</a><span class="ggb-note">Requires internet</span></div>' +
-      '<div class="ggb-frame" hidden></div>';
+      '<div class="ggb-frame" hidden></div><div class="ggb-scale-note" hidden></div>';
     c.querySelector('.ggb-head b').textContent = title;
     if (author) c.querySelector('.ggb-by').textContent = 'by ' + author;
     c.querySelector('a.btn').setAttribute('href', url);
     c.querySelector('.ggb-load').addEventListener('click', function(){
       var f = c.querySelector('.ggb-frame');
+      var note = c.querySelector('.ggb-scale-note');
       f.hidden = false;
-      var w = Math.max(300, Math.min(1000, Math.round(c.clientWidth - 34)));
-      var src = 'https://www.geogebra.org/material/iframe/id/' + id + '/width/' + w + '/height/' + h +
-        '/border/888888/sfsb/true/smb/false/stb/false/stbh/false/ai/false/asb/false/sri/false/rc/false/ld/false/sdz/false/ctl/false';
+      var availW = Math.max(260, Math.floor((c.clientWidth || 720) - 34));
+      var nw = rawW > 0 ? rawW : Math.max(850, Math.min(1000, availW));
+      var extraH = (stb ? 54 : 0) + (ai ? 46 : 0) + (mb ? 40 : 0);
+      var totalH = nh + extraH;
+      var src = 'https://www.geogebra.org/material/iframe/id/' + id + '/width/' + nw + '/height/' + totalH +
+        '/border/888888/sfsb/true/smb/' + (mb ? 'true' : 'false') +
+        '/stb/' + (stb ? 'true' : 'false') + '/stbh/false' +
+        '/ai/' + (ai ? 'true' : 'false') + '/asb/false' +
+        '/sri/' + (sri ? 'true' : 'false') + '/rc/false/ld/false' +
+        '/sdz/' + (sdz ? 'true' : 'false') + '/ctl/false';
       MX.clear(f);
-      var fr = MX.el('iframe', { src: src, width: w, height: h, allowfullscreen: '', title: title, loading: 'lazy' });
+      var fr = MX.el('iframe', { src: src, width: nw, height: totalH, allowfullscreen: '', title: title, loading: 'lazy' });
+      fr.style.width = nw + 'px';
+      fr.style.height = totalH + 'px';
       f.appendChild(fr);
+      function fit(){
+        if (f.hidden || !fr.parentNode) return;
+        var cur = Math.max(260, Math.floor((c.clientWidth || nw) - 34));
+        var sc = Math.min(1, cur / nw);
+        f.style.width = Math.round(nw * sc) + 'px';
+        f.style.height = Math.round(totalH * sc) + 'px';
+        fr.style.transform = sc < 0.999 ? 'scale(' + sc.toFixed(4) + ')' : 'none';
+        if (note){
+          if (sc < 0.65){
+            note.hidden = false;
+            note.textContent = 'Scaled to ' + Math.round(sc * 100) + '% to show full figure \u2014 use Fullscreen or Open on geogebra.org for larger controls.';
+          } else {
+            note.hidden = true;
+          }
+        }
+      }
+      c._mxFit = fit;
+      fit();
+      if (!c._mxFitWired){
+        c._mxFitWired = true;
+        if (window.ResizeObserver){
+          var ro = new ResizeObserver(function(){ if (c._mxFit) c._mxFit(); });
+          ro.observe(c);
+        } else {
+          var rt = null;
+          window.addEventListener('resize', function(){ clearTimeout(rt); rt = setTimeout(function(){ if (c._mxFit) c._mxFit(); }, 120); });
+        }
+      }
       this.innerHTML = '&#8635; Reload applet';
     });
   });
@@ -1333,6 +1402,198 @@ function ex101b(){
       '</table>';
   }
   draw();
+}
+
+/* ---------- Exploration 10.1B-II: Cube Root & 3-D Volume Cube Explorer ---------- */
+function app101b(){
+  var svg = document.getElementById('app101b');
+  var out = document.getElementById('app101b-out');
+  var ctl = document.getElementById('app101b-ctl');
+  if (!svg || !out || !ctl) return;
+
+  var V = -27;
+  var presets = [-27, -8, -1, 8, 27, 64, 125, 10];
+  var presetBtns = [];
+
+  function cbrtVal(x){
+    return x < 0 ? -Math.pow(-x, 1 / 3) : Math.pow(x, 1 / 3);
+  }
+  function svgSignNum(x){
+    return (x < 0 ? '\u2212' : '') + Math.abs(x);
+  }
+
+  var sl = MX.slider(ctl, {
+    label: 'Volume <i>V</i>', min: -64, max: 125, step: 1, value: V, silent: true,
+    format: function(v){ return MX.num(v, 0); },
+    onInput: function(v){ V = v; syncBtns(); draw(); }
+  });
+
+  var pRow = MX.el('div', { 'class': 'preset-row' });
+  presets.forEach(function(val){
+    var b = MX.el('button', { 'class': 'btn ghost sm', type: 'button' }, MX.num(val, 0));
+    b.addEventListener('click', function(){ sl.value = val; sl.refresh(); });
+    presetBtns.push({ val: val, el: b });
+    pRow.appendChild(b);
+  });
+  ctl.appendChild(pRow);
+
+  function syncBtns(){
+    presetBtns.forEach(function(item){
+      item.el.classList.toggle('active', item.val === V);
+    });
+  }
+
+  function draw(){
+    MX.clear(svg);
+    var rInt = Math.round(cbrtVal(V));
+    var isExactCube = (rInt * rInt * rInt === V);
+    var s = isExactCube ? rInt : cbrtVal(V);
+    var absS = Math.abs(s);
+    var sSvg = isExactCube ? svgSignNum(rInt) : (s < 0 ? '\u2212' : '') + Math.abs(s).toFixed(4);
+    var sShort = isExactCube ? svgSignNum(rInt) : (s < 0 ? '\u2212' : '') + Math.abs(s).toFixed(2);
+    var vSvg = svgSignNum(V);
+    var vParen = V < 0 ? '(' + vSvg + ')' : vSvg;
+
+    /* Left SVG pane: Isometric 3-D cube */
+    MX.svg('rect', { x: 10, y: 12, width: 294, height: 296, rx: 10, fill: '#f8fafc', stroke: '#e2e8f0', 'stroke-width': 1.2 }, svg);
+    var lTitle = MX.svg('text', { x: 157, y: 34, 'text-anchor': 'middle', fill: '#1e293b', style: 'font:700 13.5px "Segoe UI",sans-serif' }, svg);
+    lTitle.textContent = '3-D Volume Cube (V = s\u00B3)';
+
+    var cx = 152, cy = 160;
+    if (V === 0){
+      MX.svg('circle', { cx: cx, cy: cy, r: 7, fill: '#64748b', stroke: '#fff', 'stroke-width': 2 }, svg);
+      var z1 = MX.svg('text', { x: cx, y: cy - 18, 'text-anchor': 'middle', fill: '#334155', style: 'font:700 14px "Segoe UI",sans-serif' }, svg);
+      z1.textContent = 'V = 0  \u21D2  s = \u221B0 = 0';
+      var z2 = MX.svg('text', { x: cx, y: cy + 26, 'text-anchor': 'middle', fill: '#64748b', style: 'font:12.5px "Segoe UI",sans-serif' }, svg);
+      z2.textContent = 'Zero-volume point cube';
+    } else {
+      var L = 17.5 * absS;
+      var dx = L * 0.866, dy = L * 0.5;
+      var p0 = { x: cx, y: cy };
+      var pTop = { x: cx, y: cy - L };
+      var pTL = { x: cx - dx, y: cy - dy };
+      var pTR = { x: cx + dx, y: cy - dy };
+      var pBL = { x: cx - dx, y: cy + dy };
+      var pBR = { x: cx + dx, y: cy + dy };
+      var pBot = { x: cx, y: cy + L };
+
+      var isNeg = (V < 0);
+      var strokeCol = isNeg ? '#7c3aed' : '#1d4ed8';
+      var strokeDash = isNeg ? '5 3' : 'none';
+      var op = isNeg ? 0.78 : 0.94;
+      var cTop = isNeg ? '#f3e8ff' : '#dbeafe';
+      var cLeft = isNeg ? '#e9d5ff' : '#93c5fd';
+      var cRight = isNeg ? '#d8b4fe' : '#60a5fa';
+
+      if (isNeg){
+        var negTag = MX.svg('text', { x: 157, y: 52, 'text-anchor': 'middle', fill: '#6d28d9', style: 'font:600 11.5px "Segoe UI",sans-serif' }, svg);
+        negTag.textContent = 'Signed cube (V < 0, dashed negative orientation)';
+      }
+
+      function poly(pts, fillCol){
+        var sPts = pts.map(function(p){ return p.x.toFixed(1) + ',' + p.y.toFixed(1); }).join(' ');
+        MX.svg('polygon', {
+          points: sPts, fill: fillCol, 'fill-opacity': op,
+          stroke: strokeCol, 'stroke-width': 1.8, 'stroke-dasharray': strokeDash, 'stroke-linejoin': 'round'
+        }, svg);
+      }
+      poly([pTop, pTR, p0, pTL], cTop);
+      poly([pTL, p0, pBot, pBL], cLeft);
+      poly([p0, pTR, pBR, pBot], cRight);
+
+      /* Side s label along right vertical edge */
+      var sideLbl = MX.svg('text', {
+        x: pTR.x + 8, y: (pTR.y + pBR.y) / 2 + 4,
+        'text-anchor': 'start', fill: isNeg ? '#5b21b6' : '#1e40af',
+        style: 'font:700 12.5px "Segoe UI",sans-serif'
+      }, svg);
+      sideLbl.textContent = 's = ' + sShort;
+
+      var capLbl = MX.svg('text', {
+        x: 157, y: 292, 'text-anchor': 'middle', fill: '#1e293b',
+        style: 'font:600 13px "Segoe UI",sans-serif'
+      }, svg);
+      capLbl.textContent = 'V = s\u00B3 = ' + vSvg + '   (|s| = ' + absS.toFixed(isExactCube ? 0 : 2) + ')';
+    }
+
+    /* Right SVG pane: Sign & Parity Contrast Box */
+    /* Box 1: Cube Root (Odd index n = 3) */
+    var cFill = V < 0 ? '#f5f3ff' : '#eff6ff';
+    var cStroke = V < 0 ? '#7c3aed' : '#2563eb';
+    MX.svg('rect', { x: 316, y: 12, width: 274, height: 140, rx: 10, fill: cFill, stroke: cStroke, 'stroke-width': 1.6 }, svg);
+    var ch1 = MX.svg('text', { x: 330, y: 34, fill: V < 0 ? '#5b21b6' : '#1e40af', style: 'font:700 13px "Segoe UI",sans-serif' }, svg);
+    ch1.textContent = 'Cube Root \u221BV  (Odd index n = 3)';
+    var cv1 = MX.svg('text', { x: 330, y: 66, fill: '#0f172a', style: 'font:700 18px "Segoe UI",sans-serif' }, svg);
+    cv1.textContent = '\u221B' + vParen + (isExactCube ? ' = ' : ' \u2248 ') + sSvg;
+    var cs1 = MX.svg('text', { x: 330, y: 94, fill: '#15803d', style: 'font:700 12px "Segoe UI",sans-serif' }, svg);
+    cs1.textContent = 'ALWAYS REAL \u2014 same sign as V';
+    var ce1 = MX.svg('text', { x: 330, y: 120, fill: '#475569', style: 'font:12.5px "Segoe UI",sans-serif' }, svg);
+    ce1.textContent = 'Check: (' + sShort + ')\u00B3 ' + (isExactCube ? '= ' : '\u2248 ') + vSvg;
+    var cn1 = MX.svg('text', { x: 330, y: 140, fill: '#64748b', style: 'font:11.5px "Segoe UI",sans-serif' }, svg);
+    cn1.textContent = 'Odd power preserves minus sign.';
+
+    /* Box 2: Square Root (Even index n = 2) */
+    var isNegV = (V < 0);
+    var sqFill = isNegV ? '#fef2f2' : '#f0fdf4';
+    var sqStroke = isNegV ? '#dc2626' : '#16a34a';
+    MX.svg('rect', { x: 316, y: 166, width: 274, height: 142, rx: 10, fill: sqFill, stroke: sqStroke, 'stroke-width': 1.6 }, svg);
+    var sh1 = MX.svg('text', { x: 330, y: 188, fill: isNegV ? '#b91c1c' : '#15803d', style: 'font:700 13px "Segoe UI",sans-serif' }, svg);
+    sh1.textContent = 'Square Roots (x\u00B2 = V, Even n = 2)';
+
+    if (isNegV){
+      var svBad = MX.svg('text', { x: 330, y: 220, fill: '#b91c1c', style: 'font:700 17px "Segoe UI",sans-serif' }, svg);
+      svBad.textContent = '\u221A' + vParen + '  \u2192  Not real!';
+      var ssBad = MX.svg('text', { x: 330, y: 248, fill: '#991b1b', style: 'font:700 12px "Segoe UI",sans-serif' }, svg);
+      ssBad.textContent = 'WARNING: 0 real roots when V < 0';
+      var seBad = MX.svg('text', { x: 330, y: 274, fill: '#7f1d1d', style: 'font:12.5px "Segoe UI",sans-serif' }, svg);
+      seBad.textContent = 'For any real x, x\u00B2 \u2265 0 (cannot equal ' + vSvg + ').';
+    } else if (V === 0){
+      var sv0 = MX.svg('text', { x: 330, y: 220, fill: '#0f172a', style: 'font:700 18px "Segoe UI",sans-serif' }, svg);
+      sv0.textContent = '\u221A0 = 0';
+      var ss0 = MX.svg('text', { x: 330, y: 248, fill: '#15803d', style: 'font:700 12px "Segoe UI",sans-serif' }, svg);
+      ss0.textContent = '1 REAL ROOT (zero)';
+      var se0 = MX.svg('text', { x: 330, y: 274, fill: '#475569', style: 'font:12.5px "Segoe UI",sans-serif' }, svg);
+      se0.textContent = '0\u00B2 = 0 (only non-negative root).';
+    } else {
+      var sqR = Math.sqrt(V);
+      var sqInt = Math.round(sqR);
+      var isSq = (sqInt * sqInt === V);
+      var sqStr = isSq ? String(sqInt) : sqR.toFixed(4);
+      var svOk = MX.svg('text', { x: 330, y: 220, fill: '#0f172a', style: 'font:700 17.5px "Segoe UI",sans-serif' }, svg);
+      svOk.textContent = '\u00B1\u221A' + V + (isSq ? ' = ' : ' \u2248 ') + '\u00B1' + sqStr;
+      var ssOk = MX.svg('text', { x: 330, y: 248, fill: '#15803d', style: 'font:700 12px "Segoe UI",sans-serif' }, svg);
+      ssOk.textContent = '2 REAL ROOTS (\u00B1 opposite signs)';
+      var seOk = MX.svg('text', { x: 330, y: 274, fill: '#475569', style: 'font:12.5px "Segoe UI",sans-serif' }, svg);
+      seOk.textContent = '(\u00B1' + (isSq ? sqInt : sqR.toFixed(2)) + ')\u00B2 ' + (isSq ? '= ' : '\u2248 ') + V;
+    }
+
+    /* Side Readout */
+    var cubeValHtml = isExactCube
+      ? '<b>' + MX.num(rInt, 0) + '</b> <span class="exact-badge">Exact integer root</span>'
+      : '&approx; <b>' + MX.fixed(s, 4) + '</b>';
+    var sqValHtml;
+    if (V < 0){
+      sqValHtml = '<span class="bad-text">Not real</span> (no real <i>x</i> has <i>x</i><sup>2</sup> &lt; 0)';
+    } else if (V === 0){
+      sqValHtml = '<b>0</b> <span class="exact-badge">Exact integer root</span>';
+    } else {
+      var sqR2 = Math.sqrt(V), sqI2 = Math.round(sqR2), isSq2 = (sqI2 * sqI2 === V);
+      sqValHtml = isSq2
+        ? '<b>&plusmn;' + sqI2 + '</b> (principal ' + sqI2 + ')'
+        : '&plusmn;' + MX.sqrt(V) + ' &approx; <b>&plusmn;' + sqR2.toFixed(4) + '</b>';
+    }
+    var vDisp = MX.num(V, 0);
+    out.innerHTML = '<table>' +
+      '<tr><td>Volume <i>V</i></td><td><b>' + vDisp + '</b></td></tr>' +
+      '<tr><td>Cube root <sup>3</sup><span class="sqrt">&radic;<span>' + vDisp + '</span></span></td><td>' + cubeValHtml + '</td></tr>' +
+      '<tr><td>Square roots (<i>x</i><sup>2</sup> = <i>V</i>)</td><td>' + sqValHtml + '</td></tr>' +
+      '</table>' +
+      '<div class="parity-summary">' +
+      '<b><i>n</i>th-root parity:</b> <b>Odd <i>n</i></b> (3, 5, &hellip;) gives <b>1 real root</b> with the same sign as <i>V</i>. ' +
+      '<b>Even <i>n</i></b> (2, 4, &hellip;) gives <b>2 roots</b> (&plusmn;) if <i>V</i> &gt; 0, <b>1</b> if <i>V</i> = 0, and <b>not real</b> if <i>V</i> &lt; 0.' +
+      '</div>';
+  }
+  sl.refresh();
 }
 
 /* ---------- Exploration 10.2A: Live Area Squares on a Right Triangle ---------- */
@@ -2063,6 +2324,214 @@ function ex105b(){
   draw();
 }
 
+/* ---------- Exploration 10.5C-II: Interactive Spiral of Theodorus & Surd Compass Transfer ---------- */
+function app105c(){
+  var svg = document.getElementById('app105c');
+  var out = document.getElementById('app105c-out');
+  var ctl = document.getElementById('app105c-ctl');
+  if (!svg || !out || !ctl) return;
+
+  var k = 5;
+  var showCompass = true;
+
+  var sl = MX.slider(ctl, {
+    label: 'Target surd <i>k</i>', min: 2, max: 17, step: 1, value: k, silent: true,
+    format: function(v){ return MX.sqrt(v); },
+    onInput: function(v){ k = v; draw(); }
+  });
+
+  var btnRow = MX.el('div', { 'class': 'preset-row' });
+  var prevBtn = MX.el('button', { 'class': 'btn ghost sm', type: 'button' }, 'Step &minus;');
+  var nextBtn = MX.el('button', { 'class': 'btn ghost sm', type: 'button' }, 'Step +');
+  var compBtn = MX.el('button', { 'class': 'btn ghost sm active', type: 'button' }, 'Compass Transfer');
+
+  prevBtn.addEventListener('click', function(){
+    if (k > 2){ sl.value = k - 1; sl.refresh(); }
+  });
+  nextBtn.addEventListener('click', function(){
+    if (k < 17){ sl.value = k + 1; sl.refresh(); }
+  });
+  compBtn.addEventListener('click', function(){
+    showCompass = !showCompass;
+    compBtn.classList.toggle('active', showCompass);
+    draw();
+  });
+  btnRow.appendChild(prevBtn);
+  btnRow.appendChild(nextBtn);
+  btnRow.appendChild(compBtn);
+  ctl.appendChild(btnRow);
+
+  function draw(){
+    MX.clear(svg);
+    prevBtn.disabled = (k <= 2);
+    nextBtn.disabled = (k >= 17);
+
+    /* Divider */
+    MX.svg('line', { x1: 294, y1: 14, x2: 294, y2: 306, stroke: '#e2e8f0', 'stroke-width': 1.5 }, svg);
+
+    /* Left pane: Spiral of Theodorus up to k (k - 1 right triangles) */
+    var cx = 132, cy = 146, u = 27;
+    var spTitle = MX.svg('text', { x: 147, y: 26, 'text-anchor': 'middle', fill: '#1e293b', style: 'font:700 13px "Segoe UI",sans-serif' }, svg);
+    spTitle.textContent = 'Spiral of Theodorus (up to \u221A' + k + ')';
+
+    var V = [{ x: 0, y: 0 }, { x: 1, y: 0 }];
+    for (var m = 1; m < k; m++){
+      var prev = V[m];
+      var len = Math.hypot(prev.x, prev.y);
+      var px = -prev.y / len, py = prev.x / len;
+      V.push({ x: prev.x + px, y: prev.y + py });
+    }
+
+    for (var i = 1; i < k; i++){
+      var p1 = V[i], p2 = V[i + 1];
+      var isActive = (i === k - 1);
+      MX.svg('polygon', {
+        points: cx + ',' + cy + ' ' + (cx + p1.x * u).toFixed(1) + ',' + (cy - p1.y * u).toFixed(1) + ' ' + (cx + p2.x * u).toFixed(1) + ',' + (cy - p2.y * u).toFixed(1),
+        fill: isActive ? '#fee2e2' : '#eff6ff',
+        'fill-opacity': isActive ? 0.92 : 0.78,
+        stroke: isActive ? '#dc2626' : '#2563eb',
+        'stroke-width': isActive ? 2.2 : 1.15,
+        'stroke-linejoin': 'round'
+      }, svg);
+    }
+
+    /* Right-angle square at V[k-1] of active triangle */
+    var A = V[k - 1], B = V[k];
+    var aSvg = { x: cx + A.x * u, y: cy - A.y * u };
+    var bSvg = { x: cx + B.x * u, y: cy - B.y * u };
+    var oSvg = { x: cx, y: cy };
+    var toO = { x: oSvg.x - aSvg.x, y: oSvg.y - aSvg.y };
+    var dO = Math.hypot(toO.x, toO.y) || 1;
+    var uO = { x: toO.x / dO, y: toO.y / dO };
+    var toB = { x: bSvg.x - aSvg.x, y: bSvg.y - aSvg.y };
+    var dB = Math.hypot(toB.x, toB.y) || 1;
+    var uB = { x: toB.x / dB, y: toB.y / dB };
+    var sq = 7.5;
+    var sq1 = { x: aSvg.x + uO.x * sq, y: aSvg.y + uO.y * sq };
+    var sq2 = { x: sq1.x + uB.x * sq, y: sq1.y + uB.y * sq };
+    var sq3 = { x: aSvg.x + uB.x * sq, y: aSvg.y + uB.y * sq };
+    MX.svg('polyline', {
+      points: sq1.x.toFixed(1) + ',' + sq1.y.toFixed(1) + ' ' + sq2.x.toFixed(1) + ',' + sq2.y.toFixed(1) + ' ' + sq3.x.toFixed(1) + ',' + sq3.y.toFixed(1),
+      fill: 'none', stroke: '#dc2626', 'stroke-width': 1.3
+    }, svg);
+
+    /* Initial leg label 1 */
+    var lInit = MX.svg('text', {
+      x: cx + u * 0.5, y: k >= 16 ? cy - 7 : cy + 14,
+      'text-anchor': 'middle', fill: '#475569',
+      style: 'font:600 11.5px "Segoe UI",sans-serif;paint-order:stroke;stroke:#ffffff;stroke-width:3px;stroke-linejoin:round'
+    }, svg);
+    lInit.textContent = '1';
+
+    /* Outer perpendicular leg label '1' outside active leg */
+    var legMid = { x: (aSvg.x + bSvg.x) / 2, y: (aSvg.y + bSvg.y) / 2 };
+    var outDir = { x: legMid.x - cx, y: legMid.y - cy };
+    var outLen = Math.hypot(outDir.x, outDir.y) || 1;
+    var lLeg1 = MX.svg('text', {
+      x: (legMid.x + (outDir.x / outLen) * 13).toFixed(1),
+      y: (legMid.y + (outDir.y / outLen) * 13 + 4).toFixed(1),
+      'text-anchor': 'middle', fill: '#b91c1c', style: 'font:700 11.5px "Segoe UI",sans-serif'
+    }, svg);
+    lLeg1.textContent = '1';
+
+    /* Active hypotenuse sqrt(k) label */
+    var hypMid = { x: (cx + bSvg.x) / 2, y: (cy + bSvg.y) / 2 };
+    var hLbl = MX.svg('text', {
+      x: (hypMid.x - uB.x * 12).toFixed(1),
+      y: (hypMid.y - uB.y * 12 + 4).toFixed(1),
+      'text-anchor': 'middle', fill: '#b91c1c',
+      style: 'font:700 12.5px "Segoe UI",sans-serif;paint-order:stroke;stroke:#ffffff;stroke-width:3px;stroke-linejoin:round'
+    }, svg);
+    hLbl.textContent = '\u221A' + k;
+
+    /* Right pane: Number Line (0 to 4.5) & Compass Transfer */
+    var nlTitle = MX.svg('text', { x: 446, y: 26, 'text-anchor': 'middle', fill: '#1e293b', style: 'font:700 13px "Segoe UI",sans-serif' }, svg);
+    nlTitle.textContent = 'Number Line (0 to 4.5) & Compass Transfer';
+
+    var hyp = Math.sqrt(k);
+    var base = Math.sqrt(k - 1);
+    var rInt = Math.round(hyp);
+    var isInt = (rInt * rInt === k);
+
+    /* Inductive formula card in upper-right */
+    MX.svg('rect', {
+      x: 310, y: 42, width: 276, height: 68, rx: 8,
+      fill: isInt ? '#f0fdf4' : '#f8fafc', stroke: isInt ? '#16a34a' : '#cbd5e1', 'stroke-width': 1.3
+    }, svg);
+    var fLine1 = MX.svg('text', { x: 448, y: 66, 'text-anchor': 'middle', fill: '#1e293b', style: 'font:600 13px "Segoe UI",sans-serif' }, svg);
+    fLine1.textContent = (k === 2 ? '1\u00B2' : '(\u221A' + (k - 1) + ')\u00B2') + ' + 1\u00B2 = ' + k + '   \u21D2   Hypotenuse = \u221A' + k;
+    var fLine2 = MX.svg('text', { x: 448, y: 92, 'text-anchor': 'middle', fill: isInt ? '#15803d' : '#b91c1c', style: 'font:700 13.5px "Segoe UI",sans-serif' }, svg);
+    fLine2.textContent = isInt
+      ? '\u221A' + k + ' = ' + rInt + '  (exact rational integer!)'
+      : '\u221A' + k + ' \u2248 ' + hyp.toFixed(4) + '  (irrational)';
+
+    /* Number line 0 to 4.5 */
+    var ox = 322, oy = 250, u2 = 54;
+    MX.svg('line', { x1: ox - 8, y1: oy, x2: ox + 4.5 * u2 + 10, y2: oy, stroke: '#334155', 'stroke-width': 2 }, svg);
+    for (var tick = 0; tick <= 4; tick++){
+      var tx = ox + tick * u2;
+      MX.svg('line', { x1: tx, y1: oy - 6, x2: tx, y2: oy + 6, stroke: '#334155', 'stroke-width': 1.6 }, svg);
+      var tLbl = MX.svg('text', { x: tx, y: oy + 22, 'text-anchor': 'middle', 'class': 'lbl-s' }, svg);
+      tLbl.textContent = String(tick);
+    }
+    var txHalf = ox + 4.5 * u2;
+    MX.svg('line', { x1: txHalf, y1: oy - 4, x2: txHalf, y2: oy + 4, stroke: '#64748b', 'stroke-width': 1.2 }, svg);
+    var t45 = MX.svg('text', { x: txHalf, y: oy + 22, 'text-anchor': 'middle', 'class': 'lbl-s' }, svg);
+    t45.textContent = '4.5';
+
+    var dropX = ox + hyp * u2;
+    if (showCompass){
+      var bx = ox + base * u2;
+      var ty = oy - u2;
+      MX.svg('polygon', {
+        points: ox + ',' + oy + ' ' + bx.toFixed(1) + ',' + oy + ' ' + bx.toFixed(1) + ',' + ty,
+        fill: '#ede9fe', 'fill-opacity': 0.72, stroke: '#7c3aed', 'stroke-width': 1.8
+      }, svg);
+      MX.svg('polyline', {
+        points: (bx - 8).toFixed(1) + ',' + oy + ' ' + (bx - 8).toFixed(1) + ',' + (oy - 8) + ' ' + bx.toFixed(1) + ',' + (oy - 8),
+        fill: 'none', stroke: '#475569', 'stroke-width': 1.2
+      }, svg);
+      var rArc = hyp * u2;
+      MX.svg('path', {
+        d: 'M' + bx.toFixed(1) + ' ' + ty + ' A' + rArc.toFixed(1) + ' ' + rArc.toFixed(1) + ' 0 0 1 ' + dropX.toFixed(1) + ' ' + oy,
+        fill: 'none', stroke: '#dc2626', 'stroke-width': 2.2, 'stroke-dasharray': '5 4'
+      }, svg);
+      var bTxt = MX.svg('text', { x: (ox + bx) / 2, y: oy + 38, 'text-anchor': 'middle', fill: '#6d28d9', style: 'font:600 11.5px "Segoe UI",sans-serif' }, svg);
+      bTxt.textContent = 'base = ' + (k === 2 ? '1' : '\u221A' + (k - 1));
+      var l1Txt = MX.svg('text', {
+        x: (bx - 10).toFixed(1), y: ((oy + ty) / 2 + 4).toFixed(1),
+        'text-anchor': 'end', fill: '#6d28d9',
+        style: 'font:600 11.5px "Segoe UI",sans-serif;paint-order:stroke;stroke:#ffffff;stroke-width:3px;stroke-linejoin:round'
+      }, svg);
+      l1Txt.textContent = '1';
+    }
+
+    MX.svg('circle', {
+      cx: dropX, cy: oy, r: 6,
+      fill: isInt ? '#16a34a' : '#dc2626', stroke: '#fff', 'stroke-width': 2
+    }, svg);
+    var dLbl = MX.svg('text', {
+      x: Math.min(dropX, 540), y: oy - (showCompass ? 64 : 16),
+      'text-anchor': 'middle', fill: isInt ? '#15803d' : '#b91c1c',
+      style: 'font:700 12.5px "Segoe UI",sans-serif'
+    }, svg);
+    dLbl.textContent = '\u221A' + k + (isInt ? ' = ' + rInt : ' \u2248 ' + hyp.toFixed(3));
+
+    /* Side Readout */
+    var valHtml = isInt
+      ? '<span class="ok-text">' + rInt + '</span> <span class="exact-badge">Exact integer!</span>'
+      : '&approx; <b>' + hyp.toFixed(4) + '</b> (irrational)';
+    var baseLblHtml = (k === 2) ? '1' : MX.sqrt(k - 1);
+    var indSqHtml = (k === 2) ? '1<sup>2</sup>' : '(' + MX.sqrt(k - 1) + ')<sup>2</sup>';
+    out.innerHTML = '<table>' +
+      '<tr><td>Triangle step</td><td>#' + (k - 1) + ' (legs ' + baseLblHtml + ' and 1)</td></tr>' +
+      '<tr><td>Inductive step</td><td>' + indSqHtml + ' + 1<sup>2</sup> = ' + k + ' &rArr; ' + MX.sqrt(k) + '</td></tr>' +
+      '<tr><td>Position on line</td><td>' + MX.sqrt(k) + ' ' + (isInt ? '= ' : '') + valHtml + '</td></tr>' +
+      '</table>';
+  }
+  sl.refresh();
+}
+
 /* ---------- Exploration 10.6: Surd Simplifier, Rationalizer & Combiner ---------- */
 function ex106(){
   var svg = document.getElementById('ex106');
@@ -2359,7 +2828,7 @@ function quizzes(){
   ]);
 }
 
-[ex101a, ex101b, ex102a, ex102b, ex103, ex104a, ex104b, ex105a, ex105b, ex106, quizzes].forEach(function(f){
+[ex101a, ex101b, app101b, ex102a, ex102b, ex103, ex104a, ex104b, ex105a, ex105b, app105c, ex106, quizzes].forEach(function(f){
   try { f(); } catch (e) { MX.reportError(f.name + ': ' + e.message); }
 });
 })();

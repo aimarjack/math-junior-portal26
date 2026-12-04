@@ -35,6 +35,7 @@
   --warn:#b45309;--warn:light-dark(#b45309,#fbbf24);
   --warn-bg:#fef3c7;--warn-bg:light-dark(#fef3c7,#451a03);
   --explore:#7c3aed;--explore:light-dark(#7c3aed,#a78bfa);
+  --explore-btn:#7c3aed;--explore-btn:light-dark(#7c3aed,#6d28d9);
   --explore-bg:#f5f3ff;--explore-bg:light-dark(#f5f3ff,#1e1635);
   --explore-border:#ddd6fe;--explore-border:light-dark(#ddd6fe,#4c1d95);
   --think-border:#e9d5ff;--think-border:light-dark(#e9d5ff,#5b21b6);
@@ -118,8 +119,9 @@ main>.sec:not(:first-child){content-visibility:auto;contain-intrinsic-size:auto 
 @container (max-width:560px){.stage{flex-direction:column}.stage .side{width:100%}}
 .controls{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;margin:10px 0}
 .slider{display:flex;align-items:center;gap:8px;font-size:.95rem}
-.slider input[type=range]{width:170px;accent-color:var(--explore)}
-.sl-val{min-width:3.2em;font-weight:600;font-variant-numeric:tabular-nums}
+.sl-lab{white-space:nowrap}
+.slider input[type=range]{width:145px;max-width:100%;accent-color:var(--explore)}
+.sl-val{min-width:3.2em;font-weight:600;font-variant-numeric:tabular-nums;white-space:nowrap}
 .readout{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:10px 14px;font-variant-numeric:tabular-nums;margin:8px 0}
 .readout table{border-collapse:collapse}
 .readout td,.readout th{padding:3px 10px;border-bottom:1px solid var(--line);text-align:left}
@@ -170,8 +172,9 @@ table.data th{background:var(--surface-2)}
 .ggb-card .btn{background:var(--ggb);border-color:var(--ggb);color:#fff}
 .ggb-card .btn.ghost{background:var(--surface);color:var(--ggb)}
 .ggb-note{color:var(--muted);font-size:.8rem}
-.ggb-frame{margin-top:12px;overflow:auto;background:#ffffff;border-radius:10px}
-.ggb-frame iframe{display:block;border:0;max-width:100%}
+.ggb-frame{margin-top:12px;overflow:hidden;background:#ffffff;border:1px solid var(--line);border-radius:10px;position:relative;max-width:100%}
+.ggb-frame iframe{display:block;border:0;max-width:none;transform-origin:0 0}
+.ggb-scale-note{font-size:.78rem;color:var(--muted);margin-top:6px}
 /* ---------- Quick-check quiz ---------- */
 .quiz{border:1px solid var(--line);border-radius:var(--radius);padding:14px 16px;margin:18px 0;background:var(--surface-2)}
 .quiz-head{font-weight:700;color:var(--ok);margin-bottom:6px}
@@ -204,7 +207,11 @@ table.data th{background:var(--surface-2)}
 <style>
 /* ---- Chapter-specific CSS ---- */
 .btn-grp{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
-.btn.active{background:var(--explore);border-color:var(--explore);color:#fff}
+.btn.active{background:var(--explore-btn);border-color:var(--explore-btn);color:#fff}
+.app13-calc{font-size:.9rem;line-height:1.7}
+.app13-calc .step{padding:5px 0;border-bottom:1px solid var(--line)}
+.app13-calc .step:last-child{border-bottom:0}
+.app13-calc .muted{color:var(--muted);white-space:nowrap;font-size:.86em}
 .ctl-label{font-size:.85rem;font-weight:600;color:var(--muted);margin-right:4px}
 .verdict{border-radius:10px;padding:8px 12px;margin-top:8px;font-size:.92rem;font-weight:600;border:1px solid var(--line);background:var(--surface)}
 .verdict.ok{background:var(--ok-bg);color:var(--ok);border-color:var(--ok)}
@@ -285,12 +292,12 @@ table.data th{background:var(--surface-2)}
       </details>
     </div>
 
-    <div class="ggb-card" data-ggb="w7jwbjc8" data-title="Measuring Length with a Centimeter Ruler" data-author="Tim Brzezinski &amp; Anthony Or" data-h="500">
+    <div class="ggb-card" data-ggb="w7jwbjc8" data-w="801" data-h="534" data-stb="1" data-title="Measuring Length with a Centimeter Ruler" data-author="Tim Brzezinski &amp; Anthony Or">
       <p>Practice reading lengths on a centimetre ruler and observe how the position of an object aligns with scale marks.</p>
     </div>
 
-    <div class="ggb-card" data-ggb="kqqs9phw" data-title="Scale Intervals and Degree of Accuracy" data-author="GeoGebra Content Team" data-h="500">
-      <p>Compare different scale intervals on measuring instruments and see how a finer scale interval improves accuracy.</p>
+    <div class="ggb-card" data-ggb="vfxkad8c" data-w="1000" data-h="690" data-title="Errors in Measurement 量度的誤差" data-author="Alex CHIK (gMath)">
+      <p>Read the measuring instrument, inspect its scale interval, and test how scale precision relates to measurement errors.</p>
     </div>
 
     <div data-quiz="q1-1"></div>
@@ -335,8 +342,8 @@ table.data th{background:var(--surface-2)}
         </details>
       </div>
 
-      <div class="ggb-card" data-ggb="bsq57h5b" data-title="Calculating Absolute, Relative, and Percent Error" data-author="GeoGebra Content Team" data-h="500">
-        <p>Enter or adjust measured and actual values to see how absolute error is calculated step by step.</p>
+      <div class="ggb-card" data-ggb="bsq57h5b" data-w="800" data-h="500" data-title="Calculating Absolute, Relative, and Percent Error" data-author="GeoGebra Content Team">
+        <p>Focus strictly on the <b>Absolute Error</b> = |Measured &minus; Actual| here (note: US applets define relative/percent error using the actual value, whereas HK F2 uses the measured value &mdash; covered in Section 1.3).</p>
       </div>
 
       <div data-quiz="q1-2a"></div>
@@ -409,12 +416,12 @@ table.data th{background:var(--surface-2)}
         </details>
       </div>
 
-      <div class="ggb-card" data-ggb="sZN7kF7J" data-title="Errors in Measurement" data-author="Anthony Or" data-h="520">
+      <div class="ggb-card" data-ggb="sZN7kF7J" data-w="1010" data-h="600" data-title="Errors in Measurement" data-author="Anthony Or">
         <p>Explore how different measuring tools lead to different maximum absolute errors and error intervals.</p>
       </div>
 
-      <div class="ggb-card" data-ggb="HSy3NRFa" data-title="Maximum Absolute Error and Error Interval" data-author="Eric Chiu" data-h="520">
-        <p>Adjust the measured value and scale interval to visualize the lower limit, upper limit, and range of the actual value.</p>
+      <div class="ggb-card" data-ggb="GM6xKP3a" data-w="1000" data-h="690" data-title="量度的誤差 Errors in Measurement" data-author="Alex CHIK (gMath)">
+        <p>Adjust the measurement and scale interval to determine the maximum absolute error, lower limit, and upper limit of the actual value.</p>
       </div>
 
       <div data-quiz="q1-2b"></div>
@@ -484,12 +491,17 @@ table.data th{background:var(--surface-2)}
       </details>
     </div>
 
-    <div class="ggb-card" data-ggb="mK7QT7cy" data-title="Relative Error" data-author="Tom Owsiak" data-h="500">
-      <p>Investigate how relative error compares the size of an error against the measured or actual quantity.</p>
-    </div>
-
-    <div class="ggb-card" data-ggb="ejusjkj8" data-title="Percent Error: IM 7.4.14" data-author="Illustrative Mathematics" data-h="520">
-      <p>Work through interactive scenarios calculating percent error and interpreting what percent error tells us about precision.</p>
+    <div class="explore" id="card-app13">
+      <h4>Exploration 1.3B &nbsp;HK Relative &amp; Percentage Error Lab</h4>
+      <p class="task">Choose a measuring instrument and adjust the <b>Measured value</b> slider to compute the HK F2 maximum absolute error, relative error (using the <b>measured value</b> as denominator), and percentage error step by step. Switch to <b>Reverse Mode</b> to solve for maximum absolute error and scale interval from a target percentage error.</p>
+      <div class="stage">
+        <svg id="app13" viewBox="0 0 600 320" aria-label="HK Relative and Percentage Error Lab"></svg>
+        <div class="side">
+          <div class="controls" id="app13-ctl"></div>
+          <div class="readout" id="app13-out"></div>
+        </div>
+      </div>
+      <p class="think">In <b>Forward Mode</b>, keep the <span class="math">0.1 cm</span> ruler selected and slide the measured value from <span class="math">2 cm</span> up to <span class="math">30 cm</span>. Why does the percentage error drop dramatically even though the maximum absolute error stays fixed at <span class="math">0.05 cm</span>?</p>
     </div>
 
     <div data-quiz="q1-3"></div>
@@ -625,10 +637,12 @@ MX.slider = function(parent, o){
   var inp = MX.el('input', { type: 'range', min: o.min, max: o.max, step: o.step || 1, value: o.value });
   var out = MX.el('output', { 'class': 'sl-val' });
   wrap.appendChild(inp); wrap.appendChild(out); p.appendChild(wrap);
-  function upd(){ var v = parseFloat(inp.value); out.innerHTML = o.format ? o.format(v) : String(v); if (o.onInput) o.onInput(v); }
+  function showVal(){ var v = parseFloat(inp.value); out.innerHTML = o.format ? o.format(v) : String(v); }
+  function upd(){ showVal(); if (o.onInput) o.onInput(parseFloat(inp.value)); }
   inp.addEventListener('input', upd);
   inp.refresh = upd;
-  if (!o.silent) upd();
+  showVal();
+  if (!o.silent && o.onInput) o.onInput(parseFloat(inp.value));
   return inp;
 };
 
@@ -721,7 +735,7 @@ MX.quiz = function(id, items){
 };
 
 /* ---- GeoGebra sample cards (lazy-loaded; page works fully offline without them) ----
-   <div class="ggb-card" data-ggb="MATERIAL_ID" data-title="..." data-author="..." data-h="520"><p>Task...</p></div> */
+   <div class="ggb-card" data-ggb="MATERIAL_ID" data-w="1000" data-h="690" data-title="..." data-author="..."><p>Task...</p></div> */
 MX.ggbInit = function(){
   MX.qa('.ggb-card[data-ggb]').forEach(function(c){
     if (c.getAttribute('data-ready')) return;
@@ -729,26 +743,70 @@ MX.ggbInit = function(){
     var id = c.getAttribute('data-ggb');
     var title = c.getAttribute('data-title') || 'GeoGebra applet';
     var author = c.getAttribute('data-author');
-    var h = parseInt(c.getAttribute('data-h') || '520', 10);
+    var rawW = parseInt(c.getAttribute('data-w') || '0', 10);
+    var nh = parseInt(c.getAttribute('data-h') || '520', 10);
+    var stb = c.getAttribute('data-stb') === '1';
+    var ai = c.getAttribute('data-ai') === '1';
+    var mb = c.getAttribute('data-mb') === '1';
+    var sri = c.getAttribute('data-sri') !== '0';
+    var sdz = c.getAttribute('data-sdz') !== '0';
     var url = 'https://www.geogebra.org/m/' + id;
     var task = c.innerHTML;
     c.innerHTML = '<div class="ggb-head"><span class="ggb-badge">GeoGebra</span><b></b>' + (author ? '<span class="ggb-by"></span>' : '') + '</div>' +
       '<div class="ggb-task">' + task + '</div>' +
       '<div class="ggb-actions"><button class="btn ggb-load" type="button">&#9654; Load applet here</button>' +
       '<a class="btn ghost" target="_blank" rel="noopener">Open on geogebra.org &#8599;</a><span class="ggb-note">Requires internet</span></div>' +
-      '<div class="ggb-frame" hidden></div>';
+      '<div class="ggb-frame" hidden></div><div class="ggb-scale-note" hidden></div>';
     c.querySelector('.ggb-head b').textContent = title;
     if (author) c.querySelector('.ggb-by').textContent = 'by ' + author;
     c.querySelector('a.btn').setAttribute('href', url);
     c.querySelector('.ggb-load').addEventListener('click', function(){
       var f = c.querySelector('.ggb-frame');
+      var note = c.querySelector('.ggb-scale-note');
       f.hidden = false;
-      var w = Math.max(300, Math.min(1000, Math.round(c.clientWidth - 34)));
-      var src = 'https://www.geogebra.org/material/iframe/id/' + id + '/width/' + w + '/height/' + h +
-        '/border/888888/sfsb/true/smb/false/stb/false/stbh/false/ai/false/asb/false/sri/false/rc/false/ld/false/sdz/false/ctl/false';
+      var availW = Math.max(260, Math.floor((c.clientWidth || 720) - 34));
+      var nw = rawW > 0 ? rawW : Math.max(850, Math.min(1000, availW));
+      var extraH = (stb ? 54 : 0) + (ai ? 46 : 0) + (mb ? 40 : 0);
+      var totalH = nh + extraH;
+      var src = 'https://www.geogebra.org/material/iframe/id/' + id + '/width/' + nw + '/height/' + totalH +
+        '/border/888888/sfsb/true/smb/' + (mb ? 'true' : 'false') +
+        '/stb/' + (stb ? 'true' : 'false') + '/stbh/false' +
+        '/ai/' + (ai ? 'true' : 'false') + '/asb/false' +
+        '/sri/' + (sri ? 'true' : 'false') + '/rc/false/ld/false' +
+        '/sdz/' + (sdz ? 'true' : 'false') + '/ctl/false';
       MX.clear(f);
-      var fr = MX.el('iframe', { src: src, width: w, height: h, allowfullscreen: '', title: title, loading: 'lazy' });
+      var fr = MX.el('iframe', { src: src, width: nw, height: totalH, allowfullscreen: '', title: title, loading: 'lazy' });
+      fr.style.width = nw + 'px';
+      fr.style.height = totalH + 'px';
       f.appendChild(fr);
+      function fit(){
+        if (f.hidden || !fr.parentNode) return;
+        var cur = Math.max(260, Math.floor((c.clientWidth || nw) - 34));
+        var sc = Math.min(1, cur / nw);
+        f.style.width = Math.round(nw * sc) + 'px';
+        f.style.height = Math.round(totalH * sc) + 'px';
+        fr.style.transform = sc < 0.999 ? 'scale(' + sc.toFixed(4) + ')' : 'none';
+        if (note){
+          if (sc < 0.65){
+            note.hidden = false;
+            note.textContent = 'Scaled to ' + Math.round(sc * 100) + '% to show full figure \u2014 use Fullscreen or Open on geogebra.org for larger controls.';
+          } else {
+            note.hidden = true;
+          }
+        }
+      }
+      c._mxFit = fit;
+      fit();
+      if (!c._mxFitWired){
+        c._mxFitWired = true;
+        if (window.ResizeObserver){
+          var ro = new ResizeObserver(function(){ if (c._mxFit) c._mxFit(); });
+          ro.observe(c);
+        } else {
+          var rt = null;
+          window.addEventListener('resize', function(){ clearTimeout(rt); rt = setTimeout(function(){ if (c._mxFit) c._mxFit(); }, 120); });
+        }
+      }
       this.innerHTML = '&#8635; Reload applet';
     });
   });
@@ -1376,6 +1434,320 @@ function ex13(){
   draw();
 }
 
+/* ---------- Exploration 1.3B: HK Relative & Percentage Error Lab ---------- */
+function app13(){
+  var svg = document.getElementById('app13');
+  var out = document.getElementById('app13-out');
+  var ctl = document.getElementById('app13-ctl');
+  if (!svg || !out || !ctl) return;
+
+  var instruments = [
+    { id: 'ruler', btn: '0.1 cm ruler', title: 'Ruler (0.1 cm)', unit: 'cm', interval: 0.1, minM: 1, maxM: 50, stepM: 0.5, defM: 5, dpM: 1, dpE: 2, cmpM: 25 },
+    { id: 'scale', btn: '5 g kitchen scale', title: 'Kitchen scale (5 g)', unit: 'g', interval: 5, minM: 25, maxM: 1000, stepM: 25, defM: 250, dpM: 0, dpE: 1, cmpM: 800 },
+    { id: 'watch', btn: '1 s stopwatch', title: 'Stopwatch (1 s)', unit: 's', interval: 1, minM: 5, maxM: 120, stepM: 1, defM: 20, dpM: 0, dpE: 1, cmpM: 100 },
+    { id: 'therm', btn: '0.5&deg;C thermometer', title: 'Thermometer (0.5\u00B0C)', unit: '\u00B0C', interval: 0.5, minM: 5, maxM: 100, stepM: 0.5, defM: 25, dpM: 1, dpE: 2, cmpM: 80 }
+  ];
+
+  var mode = 'forward';
+  var instIdx = 0;
+  var measured = instruments[0].defM;
+  var targetPct = 2.0;
+
+  /* --- Build SVG structure BEFORE MX.slider --- */
+  MX.svg('rect', { x: 10, y: 8, width: 580, height: 304, rx: 12, fill: '#f8fafc', stroke: '#cbd5e1' }, svg);
+
+  var hdrLeft = MX.svg('text', { x: 24, y: 31, 'font-size': 13.5, 'font-weight': 700, fill: '#1e293b' }, svg);
+  var hdrRight = MX.svg('text', { x: 576, y: 31, 'text-anchor': 'end', 'font-size': 11.5, 'font-weight': 600, fill: '#6d28d9' }, svg);
+
+  /* Panel 1: Error bar & tolerance band */
+  MX.svg('rect', { x: 22, y: 42, width: 556, height: 134, rx: 9, fill: '#ffffff', stroke: '#e2e8f0' }, svg);
+  var p1Title = MX.svg('text', { x: 34, y: 60, 'font-size': 12.5, 'font-weight': 700, fill: '#1e293b' }, svg);
+  var p1Sub = MX.svg('text', { x: 566, y: 60, 'text-anchor': 'end', 'font-size': 12, 'font-weight': 700, fill: '#15803d' }, svg);
+
+  var axisY = 125;
+  var xM = 300;
+  var bandRect = MX.svg('rect', { y: 99, height: 26, rx: 3, fill: '#dcfce7', stroke: '#16a34a', 'stroke-width': 1.5 }, svg);
+  MX.svg('line', { x1: 48, y1: axisY, x2: 552, y2: axisY, stroke: '#475569', 'stroke-width': 2 }, svg);
+
+  /* Error arms above band */
+  var errArmL = MX.svg('line', { y1: 91, y2: 91, stroke: '#dc2626', 'stroke-width': 2.2 }, svg);
+  var errArmR = MX.svg('line', { y1: 91, y2: 91, stroke: '#dc2626', 'stroke-width': 2.2 }, svg);
+  var errTickL = MX.svg('line', { y1: 87, y2: 95, stroke: '#dc2626', 'stroke-width': 2 }, svg);
+  var errTickM = MX.svg('line', { x1: xM, x2: xM, y1: 87, y2: 99, stroke: '#2563eb', 'stroke-width': 2 }, svg);
+  var errTickR = MX.svg('line', { y1: 87, y2: 95, stroke: '#dc2626', 'stroke-width': 2 }, svg);
+  var errLblL = MX.svg('text', { y: 81, 'text-anchor': 'middle', 'font-size': 11.5, 'font-weight': 700, fill: '#dc2626' }, svg);
+  var errLblR = MX.svg('text', { y: 81, 'text-anchor': 'middle', 'font-size': 11.5, 'font-weight': 700, fill: '#dc2626' }, svg);
+
+  /* Boundary dots & labels */
+  var dotLow = MX.svg('circle', { cy: axisY, r: 6, fill: '#16a34a', stroke: '#14532d', 'stroke-width': 1.5 }, svg);
+  var dotUpp = MX.svg('circle', { cy: axisY, r: 6, fill: '#ffffff', stroke: '#16a34a', 'stroke-width': 2.5 }, svg);
+  var stemM = MX.svg('line', { x1: xM, x2: xM, y1: axisY, y2: 151, stroke: '#2563eb', 'stroke-width': 2 }, svg);
+  var dotM = MX.svg('circle', { cx: xM, cy: axisY, r: 6, fill: '#2563eb', stroke: '#ffffff', 'stroke-width': 2 }, svg);
+  var lblLow = MX.svg('text', { y: 143, 'text-anchor': 'middle', 'font-size': 11.5, 'font-weight': 700, fill: '#15803d' }, svg);
+  var lblUpp = MX.svg('text', { y: 143, 'text-anchor': 'middle', 'font-size': 11.5, 'font-weight': 700, fill: '#15803d' }, svg);
+  var lblM = MX.svg('text', { x: xM, y: 166, 'text-anchor': 'middle', 'font-size': 12.5, 'font-weight': 700, fill: '#1e40af' }, svg);
+
+  /* Panel 2: Comparison / Reverse flow */
+  MX.svg('rect', { x: 22, y: 184, width: 556, height: 118, rx: 9, fill: '#ffffff', stroke: '#e2e8f0' }, svg);
+
+  var fwdG = MX.svg('g', {}, svg);
+  var fwdTitle = MX.svg('text', { x: 34, y: 203, 'font-size': 12.5, 'font-weight': 700, fill: '#1e293b' }, fwdG);
+  fwdTitle.textContent = 'Same Instrument, Larger Measured Value \u2192 Smaller Percentage Error';
+  var fwdLbl1 = MX.svg('text', { x: 34, y: 226, 'font-size': 12, 'font-weight': 600, fill: '#1e293b' }, fwdG);
+  MX.svg('rect', { x: 292, y: 214, width: 184, height: 16, rx: 4, fill: '#e2e8f0' }, fwdG);
+  var fwdBar1 = MX.svg('rect', { x: 292, y: 214, height: 16, rx: 4, fill: '#7c3aed' }, fwdG);
+  var fwdPct1 = MX.svg('text', { x: 484, y: 226, 'font-size': 12, 'font-weight': 700, fill: '#6d28d9' }, fwdG);
+
+  var fwdLbl2 = MX.svg('text', { x: 34, y: 258, 'font-size': 12, 'font-weight': 600, fill: '#1e293b' }, fwdG);
+  MX.svg('rect', { x: 292, y: 246, width: 184, height: 16, rx: 4, fill: '#e2e8f0' }, fwdG);
+  var fwdBar2 = MX.svg('rect', { x: 292, y: 246, height: 16, rx: 4, fill: '#16a34a' }, fwdG);
+  var fwdPct2 = MX.svg('text', { x: 484, y: 258, 'font-size': 12, 'font-weight': 700, fill: '#15803d' }, fwdG);
+
+  var fwdNote = MX.svg('text', { x: 34, y: 288, 'font-size': 12, 'font-weight': 700, fill: '#15803d' }, fwdG);
+
+  var revG = MX.svg('g', {}, svg);
+  var revTitle = MX.svg('text', { x: 34, y: 203, 'font-size': 12.5, 'font-weight': 700, fill: '#1e293b' }, revG);
+  revTitle.textContent = 'Reverse Calculation Flow: Solving from Percentage Error';
+
+  MX.svg('rect', { x: 34, y: 213, width: 154, height: 56, rx: 7, fill: '#eff6ff', stroke: '#93c5fd' }, revG);
+  var revB1H = MX.svg('text', { x: 111, y: 230, 'text-anchor': 'middle', 'font-size': 11, 'font-weight': 700, fill: '#1e40af' }, revG);
+  revB1H.textContent = '1. Given Values';
+  var revB1A = MX.svg('text', { x: 111, y: 247, 'text-anchor': 'middle', 'font-size': 11.5, 'font-weight': 600, fill: '#1e293b' }, revG);
+  var revB1B = MX.svg('text', { x: 111, y: 262, 'text-anchor': 'middle', 'font-size': 11.5, 'font-weight': 600, fill: '#1e293b' }, revG);
+
+  var arr1 = MX.svg('text', { x: 203, y: 246, 'text-anchor': 'middle', 'font-size': 16, 'font-weight': 700, fill: '#64748b' }, revG);
+  arr1.textContent = '\u2192';
+
+  MX.svg('rect', { x: 218, y: 213, width: 164, height: 56, rx: 7, fill: '#f5f3ff', stroke: '#c4b5fd' }, revG);
+  var revB2H = MX.svg('text', { x: 300, y: 230, 'text-anchor': 'middle', 'font-size': 11, 'font-weight': 700, fill: '#6d28d9' }, revG);
+  revB2H.textContent = '2. Max Abs Error';
+  var revB2A = MX.svg('text', { x: 300, y: 247, 'text-anchor': 'middle', 'font-size': 11, fill: '#475569' }, revG);
+  revB2A.textContent = 'M \u00D7 % Error';
+  var revB2B = MX.svg('text', { x: 300, y: 263, 'text-anchor': 'middle', 'font-size': 12, 'font-weight': 700, fill: '#6d28d9' }, revG);
+
+  var arr2 = MX.svg('text', { x: 397, y: 246, 'text-anchor': 'middle', 'font-size': 16, 'font-weight': 700, fill: '#64748b' }, revG);
+  arr2.textContent = '\u2192';
+
+  MX.svg('rect', { x: 412, y: 213, width: 154, height: 56, rx: 7, fill: '#dcfce7', stroke: '#86efac' }, revG);
+  var revB3H = MX.svg('text', { x: 489, y: 230, 'text-anchor': 'middle', 'font-size': 11, 'font-weight': 700, fill: '#15803d' }, revG);
+  revB3H.textContent = '3. Scale Interval';
+  var revB3A = MX.svg('text', { x: 489, y: 247, 'text-anchor': 'middle', 'font-size': 11, fill: '#475569' }, revG);
+  revB3A.textContent = '2 \u00D7 Max Abs Error';
+  var revB3B = MX.svg('text', { x: 489, y: 263, 'text-anchor': 'middle', 'font-size': 12, 'font-weight': 700, fill: '#15803d' }, revG);
+
+  var revNote = MX.svg('text', { x: 300, y: 290, 'text-anchor': 'middle', 'font-size': 12, 'font-weight': 700, fill: '#15803d' }, revG);
+
+  function simpFrac(num, den){
+    var n = Math.round(num * 1000), d = Math.round(den * 1000);
+    var g = MX.gcd(n, d) || 1;
+    return MX.frac(n / g, d / g);
+  }
+
+  function draw(){
+    var inst = instruments[instIdx];
+    var eMax, pctErr, relErr, lower, upper, scaleInt;
+    var dpE, dpM = inst.dpM;
+
+    if (mode === 'forward'){
+      eMax = MX.round(0.5 * inst.interval, 4);
+      relErr = eMax / measured;
+      pctErr = relErr * 100;
+      scaleInt = inst.interval;
+      dpE = inst.dpE;
+      hdrLeft.textContent = 'Forward Mode: ' + inst.title;
+      hdrRight.textContent = 'HK F2: Rel. Error = Max Abs Error \u00F7 Measured';
+      p1Title.textContent = 'Error Bar & Tolerance Range (Lower \u2264 Actual < Upper)';
+      fwdG.style.display = '';
+      revG.style.display = 'none';
+    } else {
+      pctErr = targetPct;
+      relErr = pctErr / 100;
+      eMax = MX.round(measured * relErr, 4);
+      scaleInt = MX.round(2 * eMax, 4);
+      dpE = 4;
+      hdrLeft.textContent = 'Reverse Mode: Solve from % Error (' + inst.unit + ')';
+      hdrRight.textContent = 'HK F2: Max Abs Error = Measured \u00D7 % Error';
+      p1Title.textContent = 'Implied Tolerance Band from ' + MX.num(pctErr, 2) + '% Error';
+      fwdG.style.display = 'none';
+      revG.style.display = '';
+    }
+
+    lower = MX.round(measured - eMax, 4);
+    upper = MX.round(measured + eMax, 4);
+
+    var halfBand = MX.clamp(55 + pctErr * 8, 88, 160);
+    var xL = xM - halfBand;
+    var xU = xM + halfBand;
+
+    MX.attr(bandRect, { x: xL, width: xU - xL });
+    MX.attr(errArmL, { x1: xL, x2: xM - 3 });
+    MX.attr(errArmR, { x1: xM + 3, x2: xU });
+    MX.attr(errTickL, { x1: xL, x2: xL });
+    MX.attr(errTickR, { x1: xU, x2: xU });
+    MX.attr(errLblL, { x: (xL + xM) / 2 });
+    MX.attr(errLblR, { x: (xM + xU) / 2 });
+    var errDp = (eMax >= 10) ? Math.min(dpE, 2) : dpE;
+    errLblL.textContent = '\u2212' + MX.num(eMax, errDp) + ' ' + inst.unit;
+    errLblR.textContent = '+' + MX.num(eMax, errDp) + ' ' + inst.unit;
+
+    MX.attr(dotLow, { cx: xL });
+    MX.attr(dotUpp, { cx: xU });
+    MX.attr(lblLow, { x: Math.min(xL, 230) });
+    MX.attr(lblUpp, { x: Math.max(xU, 370) });
+    lblLow.textContent = 'Lower: ' + MX.num(lower, dpE);
+    lblUpp.textContent = 'Upper: ' + MX.num(upper, dpE);
+    lblM.textContent = 'Measured M = ' + MX.num(measured, dpM) + ' ' + inst.unit;
+    p1Sub.textContent = MX.num(lower, dpE) + ' \u2264 Actual < ' + MX.num(upper, dpE) + ' ' + inst.unit;
+
+    if (mode === 'forward'){
+      var otherM = (measured < inst.cmpM) ? inst.cmpM : inst.minM;
+      if (Math.abs(otherM - measured) < 1e-6) otherM = inst.minM;
+      var smallM = Math.min(measured, otherM);
+      var bigM = Math.max(measured, otherM);
+      var pctSmall = (eMax / smallM) * 100;
+      var pctBig = (eMax / bigM) * 100;
+      var maxBarPct = Math.max(pctSmall, 2);
+      var ratio = MX.round(bigM / smallM, 1);
+
+      var curTagSmall = (smallM === measured) ? ' [You]' : '';
+      var curTagBig = (bigM === measured) ? ' [You]' : '';
+      fwdLbl1.textContent = 'Smaller: M = ' + MX.num(smallM, dpM) + ' ' + inst.unit + curTagSmall;
+      fwdLbl2.textContent = 'Larger: M = ' + MX.num(bigM, dpM) + ' ' + inst.unit + curTagBig;
+      MX.attr(fwdBar1, { width: Math.max(5, Math.round(184 * pctSmall / maxBarPct)) });
+      MX.attr(fwdBar2, { width: Math.max(5, Math.round(184 * pctBig / maxBarPct)) });
+      fwdPct1.textContent = MX.num(pctSmall, 2) + '%';
+      fwdPct2.textContent = MX.num(pctBig, 2) + '%';
+      fwdNote.textContent = 'Same max abs error (\u00B1' + MX.num(eMax, dpE) + ' ' + inst.unit + '): ' + MX.num(ratio, 1) + '\u00D7 larger M \u2192 ' + MX.num(ratio, 1) + '\u00D7 smaller % error!';
+
+      var relExact = Math.abs(relErr - MX.round(relErr, 4)) < 1e-12;
+      var pctExact = Math.abs(pctErr - MX.round(pctErr, 2)) < 1e-12;
+      var relSign = relExact ? '=' : '&asymp;';
+      var pctSign = pctExact ? '=' : '&asymp;';
+
+      out.innerHTML = '<div class="app13-calc">' +
+        '<div class="step"><b>1. Max abs error</b> = ' + MX.frac(1, 2) + ' &times; ' + MX.num(scaleInt, 2) + ' = <b>' + MX.num(eMax, dpE) + ' ' + inst.unit + '</b></div>' +
+        '<div class="step"><b>2. Relative error</b> = ' + MX.frac(MX.num(eMax, dpE), MX.num(measured, dpM)) + ' = ' + simpFrac(eMax, measured) + ' ' + relSign + ' <b>' + MX.num(relErr, 4) + '</b> <span class="muted">(no unit)</span></div>' +
+        '<div class="step"><b>3. Percentage error</b> ' + pctSign + ' ' + MX.num(relErr, 4) + ' &times; 100% = <b class="hl1">' + MX.num(pctErr, 2) + '%</b></div>' +
+        '<div class="step"><b>4. Error interval</b>: <b class="hl3">' + MX.num(lower, dpE) + ' &le; Actual &lt; ' + MX.num(upper, dpE) + ' ' + inst.unit + '</b></div>' +
+        '</div>' +
+        '<div class="verdict ok">Comparing with the same ' + inst.title + ': at <b>' + MX.num(smallM, dpM) + ' ' + inst.unit + '</b>, error is <b>' + MX.num(pctSmall, 2) + '%</b>; at <b>' + MX.num(bigM, dpM) + ' ' + inst.unit + '</b>, it drops to <b>' + MX.num(pctBig, 2) + '%</b>.</div>';
+    } else {
+      revB1A.textContent = 'M = ' + MX.num(measured, dpM) + ' ' + inst.unit;
+      revB1B.textContent = '% Error = ' + MX.num(pctErr, 2) + '%';
+      revB2B.textContent = '= ' + MX.num(eMax, 4) + ' ' + inst.unit;
+      revB3B.textContent = '= ' + MX.num(scaleInt, 4) + ' ' + inst.unit;
+      revNote.textContent = 'Range of actual value: ' + MX.num(lower, 4) + ' \u2264 Actual < ' + MX.num(upper, 4) + ' ' + inst.unit;
+
+      out.innerHTML = '<div class="app13-calc">' +
+        '<div class="step"><b>Given</b>: Measured = <b>' + MX.num(measured, dpM) + ' ' + inst.unit + '</b>, &nbsp;% Error = <b>' + MX.num(pctErr, 2) + '%</b></div>' +
+        '<div class="step"><b>1. Max abs error</b> = ' + MX.num(measured, dpM) + ' &times; ' + MX.num(pctErr, 2) + '% = <b>' + MX.num(eMax, 4) + ' ' + inst.unit + '</b></div>' +
+        '<div class="step"><b>2. Scale interval</b> = 2 &times; ' + MX.num(eMax, 4) + ' = <b>' + MX.num(scaleInt, 4) + ' ' + inst.unit + '</b></div>' +
+        '<div class="step"><b>3. Error interval</b>: <b class="hl3">' + MX.num(lower, 4) + ' &le; Actual &lt; ' + MX.num(upper, 4) + ' ' + inst.unit + '</b></div>' +
+        '</div>' +
+        '<div class="verdict ok">Since ' + MX.frac('Max abs error', 'Measured') + ' &times; 100% = ' + MX.num(pctErr, 2) + '%, reversing gives Max abs error = Measured &times; ' + MX.num(relErr, 4) + ' = <b>' + MX.num(eMax, 4) + ' ' + inst.unit + '</b>.</div>';
+    }
+  }
+
+  /* --- Controls --- */
+  var modeGrp = MX.el('div', { 'class': 'btn-grp' });
+  modeGrp.appendChild(MX.el('span', { 'class': 'ctl-label' }, 'Mode:'));
+  var btnFwd = MX.el('button', { 'class': 'btn ghost sm active', type: 'button' }, 'Forward Mode');
+  var btnRev = MX.el('button', { 'class': 'btn ghost sm', type: 'button' }, 'Reverse Mode (from % Error)');
+  modeGrp.appendChild(btnFwd);
+  modeGrp.appendChild(btnRev);
+  ctl.appendChild(modeGrp);
+
+  var instGrp = MX.el('div', { 'class': 'btn-grp' });
+  instGrp.appendChild(MX.el('span', { 'class': 'ctl-label' }, 'Instrument:'));
+  var instBtns = [];
+  instruments.forEach(function(inst, idx){
+    var b = MX.el('button', { 'class': 'btn ghost sm' + (idx === instIdx ? ' active' : ''), type: 'button' }, inst.btn);
+    b.addEventListener('click', function(){
+      instIdx = idx;
+      instBtns.forEach(function(x){ x.classList.remove('active'); });
+      b.classList.add('active');
+      measured = inst.defM;
+      slMeas.min = inst.minM;
+      slMeas.max = inst.maxM;
+      slMeas.step = inst.stepM;
+      slMeas.value = measured;
+      slMeas.refresh();
+    });
+    instBtns.push(b);
+    instGrp.appendChild(b);
+  });
+  ctl.appendChild(instGrp);
+
+  var slMeas = MX.slider(ctl, {
+    label: 'Measured <i>M</i>:',
+    min: instruments[0].minM,
+    max: instruments[0].maxM,
+    step: instruments[0].stepM,
+    value: measured,
+    silent: true,
+    format: function(v){
+      var inst = instruments[instIdx];
+      return MX.num(v, inst.dpM) + ' ' + (inst.id === 'therm' ? '&deg;C' : inst.unit);
+    },
+    onInput: function(v){ measured = v; draw(); }
+  });
+
+  var revCtlWrap = MX.el('div', {});
+  var slPct = MX.slider(revCtlWrap, {
+    label: 'Target % error:',
+    min: 0.5,
+    max: 10.0,
+    step: 0.5,
+    value: targetPct,
+    silent: true,
+    format: function(v){ return MX.num(v, 1) + '%'; },
+    onInput: function(v){ targetPct = v; draw(); }
+  });
+
+  var revPresetGrp = MX.el('div', { 'class': 'btn-grp' });
+  revPresetGrp.appendChild(MX.el('span', { 'class': 'ctl-label' }, 'Challenge presets:'));
+  [
+    { lbl: '25 cm, 2%', idx: 0, m: 25, pct: 2 },
+    { lbl: '250 g, 1%', idx: 1, m: 250, pct: 1 },
+    { lbl: '20 s, 2.5%', idx: 2, m: 20, pct: 2.5 },
+    { lbl: '50&deg;C, 0.5%', idx: 3, m: 50, pct: 0.5 }
+  ].forEach(function(p){
+    var b = MX.el('button', { 'class': 'btn ghost sm', type: 'button' }, p.lbl);
+    b.addEventListener('click', function(){
+      instIdx = p.idx;
+      var inst = instruments[instIdx];
+      instBtns.forEach(function(x, i){ x.classList.toggle('active', i === instIdx); });
+      measured = p.m;
+      targetPct = p.pct;
+      slMeas.min = inst.minM;
+      slMeas.max = inst.maxM;
+      slMeas.step = inst.stepM;
+      slMeas.value = measured;
+      slPct.value = targetPct;
+      slMeas.refresh();
+      slPct.refresh();
+    });
+    revPresetGrp.appendChild(b);
+  });
+  revCtlWrap.appendChild(revPresetGrp);
+  ctl.appendChild(revCtlWrap);
+
+  function setMode(m){
+    mode = m;
+    btnFwd.classList.toggle('active', m === 'forward');
+    btnRev.classList.toggle('active', m === 'reverse');
+    revCtlWrap.style.display = (m === 'reverse') ? '' : 'none';
+    draw();
+  }
+
+  btnFwd.addEventListener('click', function(){ setMode('forward'); });
+  btnRev.addEventListener('click', function(){ setMode('reverse'); });
+
+  slMeas.refresh();
+  slPct.refresh();
+  setMode('forward');
+}
+
 /* ---------- Quick checks ---------- */
 function quizzes(){
   MX.quiz('q1-1', [
@@ -1480,7 +1852,7 @@ function quizzes(){
   ]);
 }
 
-[ex11, ex12a, ex12b, ex13, quizzes].forEach(function(f){ try { f(); } catch (e) { MX.reportError(f.name + ': ' + e.message); } });
+[ex11, ex12a, ex12b, ex13, app13, quizzes].forEach(function(f){ try { f(); } catch (e) { MX.reportError(f.name + ': ' + e.message); } });
 })();
 </script>
 </body>

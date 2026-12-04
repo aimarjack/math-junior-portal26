@@ -35,6 +35,7 @@
   --warn:#b45309;--warn:light-dark(#b45309,#fbbf24);
   --warn-bg:#fef3c7;--warn-bg:light-dark(#fef3c7,#451a03);
   --explore:#7c3aed;--explore:light-dark(#7c3aed,#a78bfa);
+  --explore-btn:#7c3aed;--explore-btn:light-dark(#7c3aed,#6d28d9);
   --explore-bg:#f5f3ff;--explore-bg:light-dark(#f5f3ff,#1e1635);
   --explore-border:#ddd6fe;--explore-border:light-dark(#ddd6fe,#4c1d95);
   --think-border:#e9d5ff;--think-border:light-dark(#e9d5ff,#5b21b6);
@@ -118,8 +119,9 @@ main>.sec:not(:first-child){content-visibility:auto;contain-intrinsic-size:auto 
 @container (max-width:560px){.stage{flex-direction:column}.stage .side{width:100%}}
 .controls{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;margin:10px 0}
 .slider{display:flex;align-items:center;gap:8px;font-size:.95rem}
-.slider input[type=range]{width:170px;accent-color:var(--explore)}
-.sl-val{min-width:3.2em;font-weight:600;font-variant-numeric:tabular-nums}
+.sl-lab{white-space:nowrap}
+.slider input[type=range]{width:145px;max-width:100%;accent-color:var(--explore)}
+.sl-val{min-width:3.2em;font-weight:600;font-variant-numeric:tabular-nums;white-space:nowrap}
 .readout{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:10px 14px;font-variant-numeric:tabular-nums;margin:8px 0}
 .readout table{border-collapse:collapse}
 .readout td,.readout th{padding:3px 10px;border-bottom:1px solid var(--line);text-align:left}
@@ -170,8 +172,9 @@ table.data th{background:var(--surface-2)}
 .ggb-card .btn{background:var(--ggb);border-color:var(--ggb);color:#fff}
 .ggb-card .btn.ghost{background:var(--surface);color:var(--ggb)}
 .ggb-note{color:var(--muted);font-size:.8rem}
-.ggb-frame{margin-top:12px;overflow:auto;background:#ffffff;border-radius:10px}
-.ggb-frame iframe{display:block;border:0;max-width:100%}
+.ggb-frame{margin-top:12px;overflow:hidden;background:#ffffff;border:1px solid var(--line);border-radius:10px;position:relative;max-width:100%}
+.ggb-frame iframe{display:block;border:0;max-width:none;transform-origin:0 0}
+.ggb-scale-note{font-size:.78rem;color:var(--muted);margin-top:6px}
 /* ---------- Quick-check quiz ---------- */
 .quiz{border:1px solid var(--line);border-radius:var(--radius);padding:14px 16px;margin:18px 0;background:var(--surface-2)}
 .quiz-head{font-weight:700;color:var(--ok);margin-bottom:6px}
@@ -212,9 +215,11 @@ table.data th{background:var(--surface-2)}
 .badge-ok{display:inline-block;padding:3px 10px;border-radius:8px;background:var(--ok-bg);color:var(--ok);font-weight:700;font-size:.88rem}
 .badge-bad{display:inline-block;padding:3px 10px;border-radius:8px;background:var(--bad-bg);color:var(--bad);font-weight:700;font-size:.88rem}
 .mode-bar{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
-.mode-btn.active{background:var(--explore);border-color:var(--explore);color:#fff}
+.mode-btn.active{background:var(--explore-btn);border-color:var(--explore-btn);color:#fff}
+#card-app42b .btn.active{background:var(--explore-btn);border-color:var(--explore-btn);color:#fff}
 .tick-lbl{font:700 13px "Segoe UI",sans-serif;fill:#1e293b;pointer-events:none}
 .ang-lbl{font:600 13px "Segoe UI",sans-serif;pointer-events:none}
+#app42b .ang-lbl,#app42b .tick-lbl,#app42b .lbl-s{paint-order:stroke;stroke:#ffffff;stroke-width:3px;stroke-linejoin:round}
 </style>
 </head>
 <body data-chapter="s2-ch04-angles-rectilinear-figures" style="--ch:#f97316;--ch2:#c2410c">
@@ -265,7 +270,7 @@ table.data th{background:var(--surface-2)}
         <h4>Angle Sum of a Triangle</h4>
         <p>In any <span class="math">&#9651;<i>ABC</i></span>, the sum of its three interior angles is always <span class="math">180&deg;</span>:</p>
         <p class="eq"><span class="hl1">&ang;<i>A</i></span> + <span class="hl2">&ang;<i>B</i></span> + <span class="hl3">&ang;<i>C</i></span> = 180&deg; <span class="reason">(&ang; sum of &#9651;)</span></p>
-        <p>By drawing a line through <i>C</i> parallel to <i>AB</i>, the alternate angles equal <span class="math">&ang;<i>A</i></span> and <span class="math">&ang;<i>B</i></span>, so all three angles together form a straight line (<span class="math">180&deg;</span>).</p>
+        <p><b>Proof idea:</b> Draw a straight line <i>DCE</i> through <i>C</i> parallel to <i>BA</i> (so ray <i>CE</i> &parallel; <i>BA</i> and ray <i>CD</i> &parallel; <i>AB</i>). Then <span class="math">&ang;<i>BCE</i> = &ang;<i>B</i></span> <span class="reason">(alt. &ang;s, <i>CE</i> &parallel; <i>BA</i>)</span> and <span class="math">&ang;<i>ACD</i> = &ang;<i>A</i></span> <span class="reason">(alt. &ang;s, <i>CD</i> &parallel; <i>AB</i>)</span>, so all three angles together form a straight line (<span class="math">180&deg;</span>) <span class="reason">(adj. &ang;s on st. line)</span>.</p>
       </div>
 
       <div class="explore">
@@ -286,12 +291,15 @@ table.data th{background:var(--surface-2)}
         <div class="ex-grid">
           <div>
             <p>In the figure, find the unknown <i>x</i>.</p>
-            <ol class="proof-steps">
-              <li><span class="math">(2<i>x</i> + 10&deg;) + <i>x</i> + 50&deg; = 180&deg;</span> <span class="reason">(&ang; sum of &#9651;)</span></li>
-              <li><span class="math">3<i>x</i> + 60&deg; = 180&deg;</span></li>
-              <li><span class="math">3<i>x</i> = 120&deg;</span></li>
-              <li><span class="math"><b><i>x</i> = 40&deg;</b></span></li>
-            </ol>
+            <details class="hint">
+              <summary>Show step-by-step solution</summary>
+              <ol class="proof-steps">
+                <li><span class="math">(2<i>x</i> + 10&deg;) + <i>x</i> + 50&deg; = 180&deg;</span> <span class="reason">(&ang; sum of &#9651;)</span></li>
+                <li><span class="math">3<i>x</i> + 60&deg; = 180&deg;</span></li>
+                <li><span class="math">3<i>x</i> = 120&deg;</span></li>
+                <li><span class="math"><b><i>x</i> = 40&deg;</b></span></li>
+              </ol>
+            </details>
           </div>
           <svg class="ex-fig" viewBox="0 0 280 185" aria-label="Triangle ABC with angles 2x+10, x, and 50 degrees">
             <polygon points="45,150 235,150 105,35" fill="#fff7ed" stroke="#1e293b" stroke-width="2"/>
@@ -308,7 +316,7 @@ table.data th{background:var(--surface-2)}
         </div>
       </div>
 
-      <div class="ggb-card" data-ggb="JpQuvnfD" data-title="Sum of Angles of a Triangle is 180°" data-author="Linda Fahlberg-Stojanovska" data-h="520">
+      <div class="ggb-card" data-ggb="JpQuvnfD" data-w="639" data-h="429" data-title="Sum of Angles of a Triangle is 180°" data-author="Linda Fahlberg-Stojanovska">
         <p>Move the sliders or vertices in this GeoGebra applet to see the three interior angles come together along a straight line.</p>
       </div>
 
@@ -322,7 +330,7 @@ table.data th{background:var(--surface-2)}
         <h4>Exterior Angle Theorem</h4>
         <p>When side <i>BC</i> of <span class="math">&#9651;<i>ABC</i></span> is produced to <i>D</i>, <span class="math">&ang;<i>ACD</i></span> is called an <b>exterior angle</b> of the triangle, and <span class="math">&ang;<i>A</i></span> and <span class="math">&ang;<i>B</i></span> are its two <b>interior opposite angles</b>.</p>
         <p class="eq"><span class="hl4">&ang;<i>ACD</i></span> = <span class="hl1">&ang;<i>A</i></span> + <span class="hl2">&ang;<i>B</i></span> <span class="reason">(ext. &ang; of &#9651;)</span></p>
-        <p>Notice that an exterior angle of a triangle is always greater than either of its interior opposite angles.</p>
+        <p><b>Proof idea:</b> Draw ray <i>CE</i> parallel to <i>BA</i> to split <span class="math">&ang;<i>ACD</i></span> into two parts: <span class="math">&ang;<i>ACE</i> = &ang;<i>A</i></span> <span class="reason">(alt. &ang;s, <i>CE</i> &parallel; <i>BA</i>)</span> and <span class="math">&ang;<i>ECD</i> = &ang;<i>B</i></span> <span class="reason">(corr. &ang;s, <i>CE</i> &parallel; <i>BA</i>)</span>. Adding them gives <span class="math">&ang;<i>ACD</i> = &ang;<i>A</i> + &ang;<i>B</i></span>, so an exterior angle is always greater than either of its interior opposite angles.</p>
       </div>
 
       <div class="explore">
@@ -343,11 +351,14 @@ table.data th{background:var(--surface-2)}
         <div class="ex-grid">
           <div>
             <p>In the figure, <i>BC</i> is produced to <i>D</i>. Find <i>x</i>.</p>
-            <ol class="proof-steps">
-              <li><span class="math">&ang;<i>A</i> + &ang;<i>B</i> = &ang;<i>ACD</i></span> <span class="reason">(ext. &ang; of &#9651;)</span></li>
-              <li><span class="math">65&deg; + <i>x</i> = 118&deg;</span></li>
-              <li><span class="math"><b><i>x</i> = 53&deg;</b></span></li>
-            </ol>
+            <details class="hint">
+              <summary>Show step-by-step solution</summary>
+              <ol class="proof-steps">
+                <li><span class="math">&ang;<i>A</i> + &ang;<i>B</i> = &ang;<i>ACD</i></span> <span class="reason">(ext. &ang; of &#9651;)</span></li>
+                <li><span class="math">65&deg; + <i>x</i> = 118&deg;</span></li>
+                <li><span class="math"><b><i>x</i> = 53&deg;</b></span></li>
+              </ol>
+            </details>
           </div>
           <svg class="ex-fig" viewBox="0 0 300 185" aria-label="Triangle ABC with BC produced to D">
             <polygon points="100,38 42,148 195,148" fill="#fff7ed" stroke="#1e293b" stroke-width="2"/>
@@ -366,12 +377,12 @@ table.data th{background:var(--surface-2)}
         </div>
       </div>
 
-      <div class="ggb-card" data-ggb="dQ9DGJFm" data-title="Exterior Angle Theorem for Triangles" data-author="GeoGebra Materials" data-h="520">
+      <div class="ggb-card" data-ggb="dQ9DGJFm" data-w="1024" data-h="631" data-title="Exterior Angle Theorem for Triangles" data-author="GeoGebra Materials">
         <p>Drag the vertices and animate the angles to verify that the exterior angle equals the sum of the two interior opposite angles.</p>
       </div>
 
-      <div class="ggb-card" data-ggb="wPURDXR6" data-title="Exterior Angle of a Triangle" data-author="Anthony DiLaura" data-h="520">
-        <p>Experiment with exterior angles at different vertices of the triangle.</p>
+      <div class="ggb-card" data-ggb="xWeRXYkt" data-w="960" data-h="560" data-title="Interior &amp; Exterior Angles of Triangles 三角形內角和及外角" data-author="Alex CHIK (gMath)">
+        <p>Explore both the interior angle sum (<span class="math">180&deg;</span>) and the exterior angle theorem (<span class="math">&ang;<i>ACD</i> = &ang;<i>A</i> + &ang;<i>B</i></span>) of a triangle in one interactive figure.</p>
       </div>
 
       <div data-quiz="q4-1b"></div>
@@ -416,12 +427,15 @@ table.data th{background:var(--surface-2)}
         <div class="ex-grid">
           <div>
             <p>In the figure, <span class="math">&#9651;<i>PQR</i></span> is an equilateral triangle. <i>QR</i> is produced to <i>S</i> such that <span class="math"><i>PR</i> = <i>RS</i></span>. Find <span class="math">&ang;<i>S</i></span>.</p>
-            <ol class="proof-steps">
-              <li><span class="math">&ang;<i>PRQ</i> = 60&deg;</span> <span class="reason">(prop. of equil. &#9651;)</span></li>
-              <li>In <span class="math">&#9651;<i>PRS</i></span>, since <span class="math"><i>PR</i> = <i>RS</i></span>, <span class="math">&ang;<i>RPS</i> = &ang;<i>S</i></span> <span class="reason">(base &ang;s, isos. &#9651;)</span></li>
-              <li><span class="math">&ang;<i>RPS</i> + &ang;<i>S</i> = &ang;<i>PRQ</i></span> <span class="reason">(ext. &ang; of &#9651;)</span></li>
-              <li><span class="math">2&ang;<i>S</i> = 60&deg; &rArr; <b>&ang;<i>S</i> = 30&deg;</b></span></li>
-            </ol>
+            <details class="hint">
+              <summary>Show step-by-step solution</summary>
+              <ol class="proof-steps">
+                <li><span class="math">&ang;<i>PRQ</i> = 60&deg;</span> <span class="reason">(prop. of equil. &#9651;)</span></li>
+                <li>In <span class="math">&#9651;<i>PRS</i></span>, since <span class="math"><i>PR</i> = <i>RS</i></span>, <span class="math">&ang;<i>RPS</i> = &ang;<i>S</i></span> <span class="reason">(base &ang;s, isos. &#9651;)</span></li>
+                <li><span class="math">&ang;<i>RPS</i> + &ang;<i>S</i> = &ang;<i>PRQ</i></span> <span class="reason">(ext. &ang; of &#9651;)</span></li>
+                <li><span class="math">2&ang;<i>S</i> = 60&deg; &rArr; <b>&ang;<i>S</i> = 30&deg;</b></span></li>
+              </ol>
+            </details>
           </div>
           <svg class="ex-fig" viewBox="0 0 300 185" aria-label="Equilateral triangle PQR with QR produced to S and PR = RS">
             <polygon points="95,38 35,148 155,148" fill="#fff7ed" stroke="#1e293b" stroke-width="2"/>
@@ -442,12 +456,8 @@ table.data th{background:var(--surface-2)}
         </div>
       </div>
 
-      <div class="ggb-card" data-ggb="spYNeRjM" data-title="Isosceles Triangle (Properties)" data-author="GeoGebra" data-h="520">
+      <div class="ggb-card" data-ggb="spYNeRjM" data-w="1273" data-h="665" data-title="Isosceles Triangle (Properties)" data-author="GeoGebra">
         <p>Explore how equal sides force equal opposite angles in an isosceles triangle.</p>
-      </div>
-
-      <div class="ggb-card" data-ggb="enpfr8qx" data-title="Triangle with Two 60-Degree Angles?" data-author="Tim Brzezinski" data-h="520">
-        <p>Investigate what happens whenever two angles of a triangle are both 60&deg;.</p>
       </div>
 
       <div data-quiz="q4-2a"></div>
@@ -481,12 +491,15 @@ table.data th{background:var(--surface-2)}
         <div class="ex-grid">
           <div>
             <p>In the figure, <i>BC</i> is produced to <i>D</i>. Given <span class="math">&ang;<i>B</i> = 38&deg;</span>, <span class="math">&ang;<i>ACD</i> = 76&deg;</span> and <span class="math"><i>AC</i> = 8 cm</span>, find the length of <i>BC</i>.</p>
-            <ol class="proof-steps">
-              <li><span class="math">&ang;<i>A</i> + &ang;<i>B</i> = &ang;<i>ACD</i></span> <span class="reason">(ext. &ang; of &#9651;)</span></li>
-              <li><span class="math">&ang;<i>A</i> + 38&deg; = 76&deg; &rArr; &ang;<i>A</i> = 38&deg;</span></li>
-              <li>Since <span class="math">&ang;<i>A</i> = &ang;<i>B</i> = 38&deg;</span>, <span class="math"><i>BC</i> = <i>AC</i></span> <span class="reason">(sides opp. equal &ang;s)</span></li>
-              <li>Therefore, <span class="math"><b><i>BC</i> = 8 cm</b></span>.</li>
-            </ol>
+            <details class="hint">
+              <summary>Show step-by-step solution</summary>
+              <ol class="proof-steps">
+                <li><span class="math">&ang;<i>A</i> + &ang;<i>B</i> = &ang;<i>ACD</i></span> <span class="reason">(ext. &ang; of &#9651;)</span></li>
+                <li><span class="math">&ang;<i>A</i> + 38&deg; = 76&deg; &rArr; &ang;<i>A</i> = 38&deg;</span></li>
+                <li>Since <span class="math">&ang;<i>A</i> = &ang;<i>B</i> = 38&deg;</span>, <span class="math"><i>BC</i> = <i>AC</i></span> <span class="reason">(sides opp. equal &ang;s)</span></li>
+                <li>Therefore, <span class="math"><b><i>BC</i> = 8 cm</b></span>.</li>
+              </ol>
+            </details>
           </div>
           <svg class="ex-fig" viewBox="0 0 300 185" aria-label="Triangle ABC with angle B = 38, exterior angle ACD = 76, AC = 8 cm">
             <polygon points="160,42 38,148 195,148" fill="#fff7ed" stroke="#1e293b" stroke-width="2"/>
@@ -504,8 +517,21 @@ table.data th{background:var(--surface-2)}
         </div>
       </div>
 
-      <div class="ggb-card" data-ggb="mzFtSxVC" data-title="Converse of Isosceles Triangle Theorem" data-author="Tim Brzezinski" data-h="520">
-        <p>Adjust the base angles and check whether the sides opposite equal angles are always equal.</p>
+      <div class="explore" id="card-app42b">
+        <h4>Exploration 4.2B-II &nbsp;Converse of Isosceles Triangle Discovery Lab</h4>
+        <p class="task">Set base angles <span class="math">&ang;<i>B</i></span> and <span class="math">&ang;<i>C</i></span> independently from <span class="math">20&deg;</span> to <span class="math">80&deg;</span> or use the quick presets. Compare the live horizontal bars for <span class="math"><i>AC</i></span> and <span class="math"><i>AB</i></span> to verify the converse condition.</p>
+        <div class="stage">
+          <svg id="app42b" viewBox="0 0 600 320" aria-label="Converse of isosceles triangle discovery lab"></svg>
+          <div class="side">
+            <div class="readout" id="app42b-out"></div>
+            <div class="controls" id="app42b-ctl"></div>
+          </div>
+        </div>
+        <p class="think">What happens to the comparison bars and tick marks whenever <span class="math">&ang;<i>B</i> = &ang;<i>C</i></span>? And what special triangle appears when both equal <span class="math">60&deg;</span>?</p>
+      </div>
+
+      <div class="ggb-card" data-ggb="enpfr8qx" data-w="771" data-h="482" data-stb="1" data-title="Triangle with Two 60-Degree Angles?" data-author="Tim Brzezinski">
+        <p>Investigate what happens whenever two angles of a triangle are both 60&deg; &mdash; test the converse for equilateral and isosceles triangles.</p>
       </div>
 
       <div data-quiz="q4-2b"></div>
@@ -553,13 +579,19 @@ table.data th{background:var(--surface-2)}
         <div class="ex-grid">
           <div>
             <p><b>(a)</b> Find <i>x</i> in the pentagon shown.</p>
-            <ol class="proof-steps">
-              <li>Sum of int. &ang;s = <span class="math">(5 &minus; 2) &times; 180&deg; = 540&deg;</span> <span class="reason">(&ang; sum of polygon)</span></li>
-              <li><span class="math">100&deg; + 115&deg; + 95&deg; + 120&deg; + <i>x</i> = 540&deg;</span></li>
-              <li><span class="math">430&deg; + <i>x</i> = 540&deg; &rArr; <b><i>x</i> = 110&deg;</b></span></li>
-            </ol>
+            <details class="hint">
+              <summary>Show step-by-step solution</summary>
+              <ol class="proof-steps">
+                <li>Sum of int. &ang;s = <span class="math">(5 &minus; 2) &times; 180&deg; = 540&deg;</span> <span class="reason">(&ang; sum of polygon)</span></li>
+                <li><span class="math">100&deg; + 115&deg; + 95&deg; + 120&deg; + <i>x</i> = 540&deg;</span></li>
+                <li><span class="math">430&deg; + <i>x</i> = 540&deg; &rArr; <b><i>x</i> = 110&deg;</b></span></li>
+              </ol>
+            </details>
             <p><b>(b)</b> Each interior angle of a regular polygon is <span class="math">140&deg;</span>. Find the number of sides <i>n</i>.</p>
-            <p class="eq"><span class="frac"><span>(<i>n</i> &minus; 2) &times; 180&deg;</span><span><i>n</i></span></span> = 140&deg; &rArr; 180<i>n</i> &minus; 360 = 140<i>n</i> &rArr; 40<i>n</i> = 360 &rArr; <b><i>n</i> = 9</b></p>
+            <details class="hint">
+              <summary>Show step-by-step solution</summary>
+              <p class="eq"><span class="frac"><span>(<i>n</i> &minus; 2) &times; 180&deg;</span><span><i>n</i></span></span> = 140&deg; &rArr; 180<i>n</i> &minus; 360 = 140<i>n</i> &rArr; 40<i>n</i> = 360 &rArr; <b><i>n</i> = 9</b></p>
+            </details>
           </div>
           <svg class="ex-fig" viewBox="0 0 260 205" aria-label="Irregular pentagon with interior angles 100, 115, 95, 120 and x">
             <polygon points="130,24 226,80 198,178 65,178 36,88" fill="#fff7ed" stroke="#1e293b" stroke-width="2"/>
@@ -572,11 +604,11 @@ table.data th{background:var(--surface-2)}
         </div>
       </div>
 
-      <div class="ggb-card" data-ggb="qzDJMMzv" data-title="The interior angle sum of a polygon" data-author="GeoGebra" data-h="520">
+      <div class="ggb-card" data-ggb="qzDJMMzv" data-w="960" data-h="387" data-title="The interior angle sum of a polygon" data-author="GeoGebra">
         <p>Change the number of sides and observe how diagonals from one vertex split the polygon into triangles.</p>
       </div>
 
-      <div class="ggb-card" data-ggb="mbg3ZPGm" data-title="Interior Angles in a Regular Polygon" data-author="justin.brennan &amp; Irina Boyadzhiev" data-h="520">
+      <div class="ggb-card" data-ggb="mbg3ZPGm" data-w="799" data-h="494" data-title="Interior Angles in a Regular Polygon" data-author="justin.brennan &amp; Irina Boyadzhiev">
         <p>Explore the interior angle sum and each interior angle for regular polygons.</p>
       </div>
 
@@ -612,15 +644,21 @@ table.data th{background:var(--surface-2)}
         <div class="ex-grid">
           <div>
             <p><b>(a)</b> In the convex quadrilateral shown, find <i>y</i>.</p>
-            <ol class="proof-steps">
-              <li><span class="math">85&deg; + 105&deg; + 92&deg; + <i>y</i> = 360&deg;</span> <span class="reason">(sum of ext. &ang;s of polygon)</span></li>
-              <li><span class="math">282&deg; + <i>y</i> = 360&deg; &rArr; <b><i>y</i> = 78&deg;</b></span></li>
-            </ol>
+            <details class="hint">
+              <summary>Show step-by-step solution</summary>
+              <ol class="proof-steps">
+                <li><span class="math">85&deg; + 105&deg; + 92&deg; + <i>y</i> = 360&deg;</span> <span class="reason">(sum of ext. &ang;s of polygon)</span></li>
+                <li><span class="math">282&deg; + <i>y</i> = 360&deg; &rArr; <b><i>y</i> = 78&deg;</b></span></li>
+              </ol>
+            </details>
             <p><b>(b)</b> Each interior angle of a regular polygon is <span class="math">150&deg;</span>. Find <i>n</i> using exterior angles.</p>
-            <ol class="proof-steps">
-              <li>Each exterior angle = <span class="math">180&deg; &minus; 150&deg; = 30&deg;</span> <span class="reason">(adj. &ang;s on st. line)</span></li>
-              <li><span class="math"><i>n</i> = <span class="frac"><span>360&deg;</span><span>30&deg;</span></span> = <b>12</b></span> <span class="reason">(sum of ext. &ang;s of polygon)</span></li>
-            </ol>
+            <details class="hint">
+              <summary>Show step-by-step solution</summary>
+              <ol class="proof-steps">
+                <li>Each exterior angle = <span class="math">180&deg; &minus; 150&deg; = 30&deg;</span> <span class="reason">(adj. &ang;s on st. line)</span></li>
+                <li><span class="math"><i>n</i> = <span class="frac"><span>360&deg;</span><span>30&deg;</span></span> = <b>12</b></span> <span class="reason">(sum of ext. &ang;s of polygon)</span></li>
+              </ol>
+            </details>
           </div>
           <svg class="ex-fig" viewBox="0 0 280 205" aria-label="Convex quadrilateral with exterior angles 85, 105, 92 and y">
             <polygon points="85,55 185,52 208,142 75,148" fill="#fff7ed" stroke="#1e293b" stroke-width="2"/>
@@ -637,8 +675,8 @@ table.data th{background:var(--surface-2)}
         </div>
       </div>
 
-      <div class="ggb-card" data-ggb="Ry59ysbj" data-title="Sum of Exterior Angle of Polygon" data-author="GeoGebra" data-h="520">
-        <p>Drag the slider to shrink the polygon and watch all exterior angles fit together around a single point.</p>
+      <div class="ggb-card" data-ggb="BPxrVvzE" data-w="879" data-h="551" data-title="Exterior Angles of Polygons 多邊形外角和" data-author="Alex CHIK / gMath (gmath.hk)">
+        <p>Shrink the polygon down until all exterior angles meet at one point and sum to <span class="math">360&deg;</span>.</p>
       </div>
 
       <div data-quiz="q4-3b"></div>
@@ -687,12 +725,18 @@ table.data th{background:var(--surface-2)}
         <div class="ex-grid">
           <div>
             <p><b>(a)</b> Explain why a regular pentagon cannot tessellate a plane by itself.</p>
-            <ol class="proof-steps">
-              <li>Each interior angle of a regular pentagon = <span class="frac"><span>(5 &minus; 2) &times; 180&deg;</span><span>5</span></span> = <span class="math">108&deg;</span>.</li>
-              <li>Since <span class="frac"><span>360&deg;</span><span>108&deg;</span></span> = <span class="math">3<span class="frac"><span>1</span><span>3</span></span></span> is <b>not an integer</b> (3 pentagons cover <span class="math">324&deg;</span> leaving a <span class="math">36&deg;</span> gap, while 4 overlap), a regular pentagon <b>cannot tessellate</b>.</li>
-            </ol>
+            <details class="hint">
+              <summary>Show step-by-step solution</summary>
+              <ol class="proof-steps">
+                <li>Each interior angle of a regular pentagon = <span class="frac"><span>(5 &minus; 2) &times; 180&deg;</span><span>5</span></span> = <span class="math">108&deg;</span>.</li>
+                <li>Since <span class="frac"><span>360&deg;</span><span>108&deg;</span></span> = <span class="math">3<span class="frac"><span>1</span><span>3</span></span></span> is <b>not an integer</b> (3 pentagons cover <span class="math">324&deg;</span> leaving a <span class="math">36&deg;</span> gap, while 4 overlap), a regular pentagon <b>cannot tessellate</b>.</li>
+              </ol>
+            </details>
             <p><b>(b)</b> Can two regular octagons and one square meet around a vertex to tessellate?</p>
-            <p>Interior angle of regular octagon = <span class="math">135&deg;</span>. <span class="math">135&deg; + 135&deg; + 90&deg; = 360&deg;</span>. <b>Yes</b>, they fit with no gap or overlap!</p>
+            <details class="hint">
+              <summary>Show step-by-step solution</summary>
+              <p>Interior angle of regular octagon = <span class="math">135&deg;</span>. <span class="math">135&deg; + 135&deg; + 90&deg; = 360&deg;</span>. <b>Yes</b>, they fit with no gap or overlap!</p>
+            </details>
           </div>
           <svg class="ex-fig" viewBox="0 0 240 200" aria-label="Three regular pentagons around a point leaving a 36 degree gap">
             <g transform="translate(120,108)">
@@ -711,11 +755,11 @@ table.data th{background:var(--surface-2)}
         </div>
       </div>
 
-      <div class="ggb-card" data-ggb="NeHbWPWn" data-title="Tessellation with Regular Polygons" data-author="GeoGebra" data-h="520">
+      <div class="ggb-card" data-ggb="NeHbWPWn" data-w="800" data-h="540" data-stb="1" data-title="Tessellation with Regular Polygons" data-author="GeoGebra">
         <p>Test regular polygons and combinations of regular polygons around a vertex to see which patterns tessellate.</p>
       </div>
 
-      <div class="ggb-card" data-ggb="bBPqsKqs" data-title="Tessellation of a quadrilateral" data-author="GeoGebra" data-h="520">
+      <div class="ggb-card" data-ggb="bBPqsKqs" data-w="1040" data-h="582" data-stb="1" data-title="Tessellation of a quadrilateral" data-author="GeoGebra">
         <p>Drag the vertices of the quadrilateral and watch how rotated copies tile the entire plane without gaps.</p>
       </div>
 
@@ -853,10 +897,12 @@ MX.slider = function(parent, o){
   var inp = MX.el('input', { type: 'range', min: o.min, max: o.max, step: o.step || 1, value: o.value });
   var out = MX.el('output', { 'class': 'sl-val' });
   wrap.appendChild(inp); wrap.appendChild(out); p.appendChild(wrap);
-  function upd(){ var v = parseFloat(inp.value); out.innerHTML = o.format ? o.format(v) : String(v); if (o.onInput) o.onInput(v); }
+  function showVal(){ var v = parseFloat(inp.value); out.innerHTML = o.format ? o.format(v) : String(v); }
+  function upd(){ showVal(); if (o.onInput) o.onInput(parseFloat(inp.value)); }
   inp.addEventListener('input', upd);
   inp.refresh = upd;
-  if (!o.silent) upd();
+  showVal();
+  if (!o.silent && o.onInput) o.onInput(parseFloat(inp.value));
   return inp;
 };
 
@@ -949,7 +995,7 @@ MX.quiz = function(id, items){
 };
 
 /* ---- GeoGebra sample cards (lazy-loaded; page works fully offline without them) ----
-   <div class="ggb-card" data-ggb="MATERIAL_ID" data-title="..." data-author="..." data-h="520"><p>Task...</p></div> */
+   <div class="ggb-card" data-ggb="MATERIAL_ID" data-w="1000" data-h="690" data-title="..." data-author="..."><p>Task...</p></div> */
 MX.ggbInit = function(){
   MX.qa('.ggb-card[data-ggb]').forEach(function(c){
     if (c.getAttribute('data-ready')) return;
@@ -957,26 +1003,70 @@ MX.ggbInit = function(){
     var id = c.getAttribute('data-ggb');
     var title = c.getAttribute('data-title') || 'GeoGebra applet';
     var author = c.getAttribute('data-author');
-    var h = parseInt(c.getAttribute('data-h') || '520', 10);
+    var rawW = parseInt(c.getAttribute('data-w') || '0', 10);
+    var nh = parseInt(c.getAttribute('data-h') || '520', 10);
+    var stb = c.getAttribute('data-stb') === '1';
+    var ai = c.getAttribute('data-ai') === '1';
+    var mb = c.getAttribute('data-mb') === '1';
+    var sri = c.getAttribute('data-sri') !== '0';
+    var sdz = c.getAttribute('data-sdz') !== '0';
     var url = 'https://www.geogebra.org/m/' + id;
     var task = c.innerHTML;
     c.innerHTML = '<div class="ggb-head"><span class="ggb-badge">GeoGebra</span><b></b>' + (author ? '<span class="ggb-by"></span>' : '') + '</div>' +
       '<div class="ggb-task">' + task + '</div>' +
       '<div class="ggb-actions"><button class="btn ggb-load" type="button">&#9654; Load applet here</button>' +
       '<a class="btn ghost" target="_blank" rel="noopener">Open on geogebra.org &#8599;</a><span class="ggb-note">Requires internet</span></div>' +
-      '<div class="ggb-frame" hidden></div>';
+      '<div class="ggb-frame" hidden></div><div class="ggb-scale-note" hidden></div>';
     c.querySelector('.ggb-head b').textContent = title;
     if (author) c.querySelector('.ggb-by').textContent = 'by ' + author;
     c.querySelector('a.btn').setAttribute('href', url);
     c.querySelector('.ggb-load').addEventListener('click', function(){
       var f = c.querySelector('.ggb-frame');
+      var note = c.querySelector('.ggb-scale-note');
       f.hidden = false;
-      var w = Math.max(300, Math.min(1000, Math.round(c.clientWidth - 34)));
-      var src = 'https://www.geogebra.org/material/iframe/id/' + id + '/width/' + w + '/height/' + h +
-        '/border/888888/sfsb/true/smb/false/stb/false/stbh/false/ai/false/asb/false/sri/false/rc/false/ld/false/sdz/false/ctl/false';
+      var availW = Math.max(260, Math.floor((c.clientWidth || 720) - 34));
+      var nw = rawW > 0 ? rawW : Math.max(850, Math.min(1000, availW));
+      var extraH = (stb ? 54 : 0) + (ai ? 46 : 0) + (mb ? 40 : 0);
+      var totalH = nh + extraH;
+      var src = 'https://www.geogebra.org/material/iframe/id/' + id + '/width/' + nw + '/height/' + totalH +
+        '/border/888888/sfsb/true/smb/' + (mb ? 'true' : 'false') +
+        '/stb/' + (stb ? 'true' : 'false') + '/stbh/false' +
+        '/ai/' + (ai ? 'true' : 'false') + '/asb/false' +
+        '/sri/' + (sri ? 'true' : 'false') + '/rc/false/ld/false' +
+        '/sdz/' + (sdz ? 'true' : 'false') + '/ctl/false';
       MX.clear(f);
-      var fr = MX.el('iframe', { src: src, width: w, height: h, allowfullscreen: '', title: title, loading: 'lazy' });
+      var fr = MX.el('iframe', { src: src, width: nw, height: totalH, allowfullscreen: '', title: title, loading: 'lazy' });
+      fr.style.width = nw + 'px';
+      fr.style.height = totalH + 'px';
       f.appendChild(fr);
+      function fit(){
+        if (f.hidden || !fr.parentNode) return;
+        var cur = Math.max(260, Math.floor((c.clientWidth || nw) - 34));
+        var sc = Math.min(1, cur / nw);
+        f.style.width = Math.round(nw * sc) + 'px';
+        f.style.height = Math.round(totalH * sc) + 'px';
+        fr.style.transform = sc < 0.999 ? 'scale(' + sc.toFixed(4) + ')' : 'none';
+        if (note){
+          if (sc < 0.65){
+            note.hidden = false;
+            note.textContent = 'Scaled to ' + Math.round(sc * 100) + '% to show full figure \u2014 use Fullscreen or Open on geogebra.org for larger controls.';
+          } else {
+            note.hidden = true;
+          }
+        }
+      }
+      c._mxFit = fit;
+      fit();
+      if (!c._mxFitWired){
+        c._mxFitWired = true;
+        if (window.ResizeObserver){
+          var ro = new ResizeObserver(function(){ if (c._mxFit) c._mxFit(); });
+          ro.observe(c);
+        } else {
+          var rt = null;
+          window.addEventListener('resize', function(){ clearTimeout(rt); rt = setTimeout(function(){ if (c._mxFit) c._mxFit(); }, 120); });
+        }
+      }
       this.innerHTML = '&#8635; Reload applet';
     });
   });
@@ -1511,6 +1601,195 @@ function ex42b(){
   var btnEq = MX.el('button', { 'class': 'btn ghost sm', type: 'button' }, 'Set both to 60&deg;');
   btnEq.addEventListener('click', function(){ slB.value = 60; slB.refresh(); slC.value = 60; slC.refresh(); });
   ctl.appendChild(btnMatch); ctl.appendChild(btnEq);
+}
+
+/* ---------- Exploration 4.2B (Discovery Lab): app42b ---------- */
+function app42b(){
+  var svg = document.getElementById('app42b');
+  if (!svg) return;
+  var out = document.getElementById('app42b-out');
+  var ctl = document.getElementById('app42b-ctl');
+  var angB = 45, angC = 65;
+  var midX = 170, baseY = 266, BC_UNITS = 10;
+
+  /* Triangle SVG elements (created before MX.slider) */
+  var poly = MX.svg('polygon', { fill: '#fff7ed', stroke: '#1e293b', 'stroke-width': 2.2 }, svg);
+  var arcA = MX.svg('path', { fill: '#d97706', 'fill-opacity': 0.20, stroke: '#d97706', 'stroke-width': 1.4 }, svg);
+  var arcB = MX.svg('path', { fill: '#2563eb', 'fill-opacity': 0.24, stroke: '#2563eb', 'stroke-width': 1.6 }, svg);
+  var arcC = MX.svg('path', { fill: '#dc2626', 'fill-opacity': 0.24, stroke: '#dc2626', 'stroke-width': 1.6 }, svg);
+  var tickGroup = MX.svg('g', {}, svg);
+
+  var dotA = MX.svg('circle', { r: 4.5, fill: '#1e293b' }, svg);
+  var lblA = MX.svg('text', { 'class': 'lbl', 'text-anchor': 'middle' }, svg); lblA.textContent = 'A';
+  var lblB = MX.svg('text', { 'class': 'lbl' }, svg); lblB.textContent = 'B';
+  var lblC = MX.svg('text', { 'class': 'lbl' }, svg); lblC.textContent = 'C';
+
+  var lblAngA = MX.svg('text', { 'class': 'ang-lbl', fill: '#b45309', 'text-anchor': 'middle' }, svg);
+  var lblAngB = MX.svg('text', { 'class': 'ang-lbl', fill: '#1e40af', 'text-anchor': 'middle' }, svg);
+  var lblAngC = MX.svg('text', { 'class': 'ang-lbl', fill: '#b91c1c', 'text-anchor': 'middle' }, svg);
+
+  var lblAB = MX.svg('text', { 'class': 'tick-lbl', 'text-anchor': 'end' }, svg);
+  var lblAC = MX.svg('text', { 'class': 'tick-lbl', 'text-anchor': 'start' }, svg);
+  var lblBC = MX.svg('text', { 'class': 'lbl-s', 'text-anchor': 'middle' }, svg);
+
+  /* Side-by-side horizontal length comparison panel */
+  MX.svg('rect', { x: 362, y: 20, width: 224, height: 280, rx: 12, fill: '#f8fafc', stroke: '#e2e8f0', 'stroke-width': 1.5 }, svg);
+  var hdr = MX.svg('text', { x: 474, y: 44, 'text-anchor': 'middle', 'font-size': 14, 'font-weight': 700, fill: '#1e293b' }, svg);
+  hdr.textContent = 'Side Length Comparison';
+  var sub = MX.svg('text', { x: 474, y: 63, 'text-anchor': 'middle', 'font-size': 12, fill: '#64748b' }, svg);
+  sub.textContent = 'Base BC = 10.00 units (fixed)';
+
+  var abCap = MX.svg('text', { x: 378, y: 95, 'font-size': 13, 'font-weight': 600, fill: '#b91c1c' }, svg);
+  abCap.textContent = 'AB (opp. \u2220C)';
+  var abValTxt = MX.svg('text', { x: 570, y: 95, 'text-anchor': 'end', 'font-size': 13, 'font-weight': 700, fill: '#1e293b' }, svg);
+  MX.svg('rect', { x: 378, y: 103, width: 192, height: 22, rx: 6, fill: '#e2e8f0' }, svg);
+  var barAB = MX.svg('rect', { x: 378, y: 103, width: 80, height: 22, rx: 6, fill: '#dc2626' }, svg);
+
+  var acCap = MX.svg('text', { x: 378, y: 151, 'font-size': 13, 'font-weight': 600, fill: '#1e40af' }, svg);
+  acCap.textContent = 'AC (opp. \u2220B)';
+  var acValTxt = MX.svg('text', { x: 570, y: 151, 'text-anchor': 'end', 'font-size': 13, 'font-weight': 700, fill: '#1e293b' }, svg);
+  MX.svg('rect', { x: 378, y: 159, width: 192, height: 22, rx: 6, fill: '#e2e8f0' }, svg);
+  var barAC = MX.svg('rect', { x: 378, y: 159, width: 80, height: 22, rx: 6, fill: '#2563eb' }, svg);
+
+  var pillBox = MX.svg('rect', { x: 376, y: 204, width: 196, height: 68, rx: 10, fill: '#fff7ed', stroke: '#d97706', 'stroke-width': 1.5 }, svg);
+  var pillLine1 = MX.svg('text', { x: 474, y: 230, 'text-anchor': 'middle', 'font-size': 14, 'font-weight': 700, fill: '#b45309' }, svg);
+  var pillLine2 = MX.svg('text', { x: 474, y: 252, 'text-anchor': 'middle', 'font-size': 12, 'font-weight': 600, fill: '#475569' }, svg);
+
+  function draw(){
+    var angA = 180 - angB - angC;
+    var radB = MX.rad(angB), radC = MX.rad(angC), radA = MX.rad(angA);
+    var uAB = BC_UNITS * Math.sin(radC) / Math.sin(radA);
+    var uAC = BC_UNITS * Math.sin(radB) / Math.sin(radA);
+    var uH = uAB * Math.sin(radB);
+
+    var pxPerUnit = Math.min(16, 212 / Math.max(uH, 0.5));
+    var bcPx = BC_UNITS * pxPerUnit;
+    var B = { x: midX - bcPx / 2, y: baseY };
+    var C = { x: midX + bcPx / 2, y: baseY };
+    var lenABpx = uAB * pxPerUnit;
+    var A = { x: B.x + lenABpx * Math.cos(radB), y: B.y - lenABpx * Math.sin(radB) };
+    var lenACpx = MX.dist(A, C);
+
+    var isIso = Math.abs(angB - angC) < 0.5;
+    var isEquil = Math.abs(angB - 60) < 0.5 && Math.abs(angC - 60) < 0.5;
+
+    poly.setAttribute('points', A.x + ',' + A.y + ' ' + B.x + ',' + B.y + ' ' + C.x + ',' + C.y);
+    poly.setAttribute('fill', isIso ? '#dcfce7' : '#fff7ed');
+    MX.attr(dotA, { cx: A.x, cy: A.y });
+
+    var rArcA = Math.max(10, Math.min(24, 0.30 * (baseY - A.y), 0.28 * Math.min(lenABpx, lenACpx)));
+    var rArcB = Math.max(10, Math.min(22, 0.22 * Math.min(lenABpx, bcPx)));
+    var rArcC = Math.max(10, Math.min(22, 0.22 * Math.min(lenACpx, bcPx)));
+    arcA.setAttribute('d', MX.arcPath(B, A, C, rArcA));
+    arcB.setAttribute('d', MX.arcPath(C, B, A, rArcB));
+    arcC.setAttribute('d', MX.arcPath(A, C, B, rArcC));
+
+    var triHeightPx = baseY - A.y;
+    var rLblA = Math.min(34, 0.42 * triHeightPx);
+    var rLblB = Math.min(36, 0.32 * Math.min(lenABpx, bcPx));
+    var rLblC = Math.min(36, 0.32 * Math.min(lenACpx, bcPx));
+    var pA = MX.bisectorPoint(B, A, C, rLblA);
+    var pB = MX.bisectorPoint(C, B, A, rLblB);
+    var pC = MX.bisectorPoint(A, C, B, rLblC);
+    MX.attr(lblAngA, { x: pA.x, y: Math.min(pA.y + 4, baseY - 12) }); lblAngA.textContent = MX.num(angA, 1) + '\u00B0';
+    MX.attr(lblAngB, { x: pB.x, y: Math.min(pB.y + 4, baseY - 2) }); lblAngB.textContent = MX.num(angB, 1) + '\u00B0';
+    MX.attr(lblAngC, { x: pC.x, y: Math.min(pC.y + 4, baseY - 2) }); lblAngC.textContent = MX.num(angC, 1) + '\u00B0';
+
+    MX.attr(lblA, { x: A.x, y: A.y - 12 });
+    MX.attr(lblB, { x: B.x - 18, y: B.y + 18 });
+    MX.attr(lblC, { x: C.x + 10, y: C.y + 18 });
+    MX.attr(lblBC, { x: midX, y: baseY + 20 });
+    lblBC.textContent = 'BC = 10.00';
+
+    var mAB = MX.mid(A, B), abDx = B.x - A.x, abDy = B.y - A.y, abL = Math.hypot(abDx, abDy) || 1;
+    var abNx = -abDy / abL, abNy = abDx / abL;
+    MX.attr(lblAB, { x: mAB.x + abNx * 14, y: mAB.y + abNy * 14 + 4, fill: isIso ? '#15803d' : '#b91c1c' });
+    lblAB.textContent = 'AB = ' + MX.fixed(uAB, 2);
+
+    var mAC = MX.mid(A, C), acDx = C.x - A.x, acDy = C.y - A.y, acL = Math.hypot(acDx, acDy) || 1;
+    var acNx = acDy / acL, acNy = -acDx / acL;
+    var acX = Math.min(mAC.x + acNx * 14, 290);
+    MX.attr(lblAC, { x: acX, y: mAC.y + acNy * 14 + 4, fill: isIso ? '#15803d' : '#1e40af' });
+    lblAC.textContent = 'AC = ' + MX.fixed(uAC, 2);
+
+    MX.clear(tickGroup);
+    if (isIso){
+      drawTicks(tickGroup, A, B, 1, '#15803d');
+      drawTicks(tickGroup, A, C, 1, '#15803d');
+      if (isEquil) drawTicks(tickGroup, B, C, 1, '#15803d');
+    }
+
+    var maxRef = Math.max(14, uAB, uAC);
+    var wAB = MX.clamp((uAB / maxRef) * 192, 6, 192);
+    var wAC = MX.clamp((uAC / maxRef) * 192, 6, 192);
+    MX.attr(barAB, { width: wAB, fill: isIso ? '#16a34a' : '#dc2626' });
+    MX.attr(barAC, { width: wAC, fill: isIso ? '#16a34a' : '#2563eb' });
+    abCap.setAttribute('fill', isIso ? '#15803d' : '#b91c1c');
+    acCap.setAttribute('fill', isIso ? '#15803d' : '#1e40af');
+    abValTxt.textContent = MX.fixed(uAB, 2);
+    acValTxt.textContent = MX.fixed(uAC, 2);
+
+    if (isEquil){
+      MX.attr(pillBox, { fill: '#dcfce7', stroke: '#16a34a' });
+      MX.attr(pillLine1, { fill: '#15803d' }); pillLine1.textContent = 'Equilateral \u25B3 (AB = AC = BC)';
+      MX.attr(pillLine2, { fill: '#15803d' }); pillLine2.textContent = '(sides opp. equal \u2220s)';
+    } else if (isIso){
+      MX.attr(pillBox, { fill: '#dcfce7', stroke: '#16a34a' });
+      MX.attr(pillLine1, { fill: '#15803d' }); pillLine1.textContent = 'AB = AC (Isosceles \u25B3)';
+      MX.attr(pillLine2, { fill: '#15803d' }); pillLine2.textContent = '(sides opp. equal \u2220s)';
+    } else {
+      MX.attr(pillBox, { fill: '#fff7ed', stroke: '#d97706' });
+      MX.attr(pillLine1, { fill: '#b45309' }); pillLine1.textContent = 'AB \u2260 AC';
+      MX.attr(pillLine2, { fill: '#475569' }); pillLine2.textContent = 'longer side opp. larger \u2220';
+    }
+
+    var statusHtml = isEquil
+      ? '<span class="badge-ok">Equilateral &#9651;</span> <span class="badge-ok">(sides opp. equal &ang;s)</span>'
+      : (isIso
+          ? '<span class="badge-ok"><i>AB</i> = <i>AC</i> (sides opp. equal &ang;s)</span>'
+          : '<span style="color:var(--muted);font-size:.9rem"><i>AB</i> &ne; <i>AC</i> (longer side opposite larger angle)</span>');
+
+    out.innerHTML = '<table>' +
+      '<tr><td class="hl1">&ang;<i>B</i></td><td>' + MX.num(angB, 1) + '&deg;</td><td><i>AC</i> = ' + MX.fixed(uAC, 2) + '</td></tr>' +
+      '<tr><td class="hl2">&ang;<i>C</i></td><td>' + MX.num(angC, 1) + '&deg;</td><td><i>AB</i> = ' + MX.fixed(uAB, 2) + '</td></tr>' +
+      '<tr><td colspan="3"><i>BC</i> = 10.00 units, &ang;<i>A</i> = ' + MX.num(angA, 1) + '&deg;</td></tr>' +
+      '</table>' +
+      '<div style="margin-top:8px">' + statusHtml + '</div>';
+
+    var is55 = Math.abs(angB - 55) < 0.5 && Math.abs(angC - 55) < 0.5;
+    var isSc = Math.abs(angB - 45) < 0.5 && Math.abs(angC - 65) < 0.5;
+    btn55.classList.toggle('active', is55);
+    btnSc.classList.toggle('active', isSc);
+    btnEq.classList.toggle('active', isEquil);
+    btnSnap.classList.toggle('active', isIso && !is55 && !isEquil);
+  }
+
+  var slB = MX.slider(ctl, {
+    label: '&ang;<i>B</i>', min: 20, max: 80, step: 1, value: 45, silent: true,
+    format: function(v){ return v + '&deg;'; },
+    onInput: function(v){ angB = v; draw(); }
+  });
+  var slC = MX.slider(ctl, {
+    label: '&ang;<i>C</i>', min: 20, max: 80, step: 1, value: 65, silent: true,
+    format: function(v){ return v + '&deg;'; },
+    onInput: function(v){ angC = v; draw(); }
+  });
+
+  var btn55 = MX.el('button', { 'class': 'btn ghost sm', type: 'button' }, '&ang;B = &ang;C = 55&deg;');
+  btn55.addEventListener('click', function(){ slB.value = 55; slC.value = 55; slB.refresh(); slC.refresh(); });
+  var btnSc = MX.el('button', { 'class': 'btn ghost sm', type: 'button' }, 'Scalene (45&deg;, 65&deg;)');
+  btnSc.addEventListener('click', function(){ slB.value = 45; slC.value = 65; slB.refresh(); slC.refresh(); });
+  var btnEq = MX.el('button', { 'class': 'btn ghost sm', type: 'button' }, 'Equilateral (60&deg;, 60&deg;)');
+  btnEq.addEventListener('click', function(){ slB.value = 60; slC.value = 60; slB.refresh(); slC.refresh(); });
+  var btnSnap = MX.el('button', { 'class': 'btn ghost sm', type: 'button' }, 'Snap &ang;C &rarr; &ang;B');
+  btnSnap.addEventListener('click', function(){ slC.value = angB; slC.refresh(); });
+  ctl.appendChild(btn55);
+  ctl.appendChild(btnSc);
+  ctl.appendChild(btnEq);
+  ctl.appendChild(btnSnap);
+
+  slB.refresh();
+  slC.refresh();
 }
 
 /* ---------- Exploration 4.3A: Polygon Triangulation & Vertex Drag ---------- */
@@ -2214,7 +2493,7 @@ function quizzes(){
   ]);
 }
 
-[ex41a, ex41b, ex42a, ex42b, ex43a, ex43b, ex44, quizzes].forEach(function(f){
+[ex41a, ex41b, ex42a, ex42b, app42b, ex43a, ex43b, ex44, quizzes].forEach(function(f){
   try { f(); } catch (e) { MX.reportError(f.name + ': ' + e.message); }
 });
 })();

@@ -35,6 +35,7 @@
   --warn:#b45309;--warn:light-dark(#b45309,#fbbf24);
   --warn-bg:#fef3c7;--warn-bg:light-dark(#fef3c7,#451a03);
   --explore:#7c3aed;--explore:light-dark(#7c3aed,#a78bfa);
+  --explore-btn:#7c3aed;--explore-btn:light-dark(#7c3aed,#6d28d9);
   --explore-bg:#f5f3ff;--explore-bg:light-dark(#f5f3ff,#1e1635);
   --explore-border:#ddd6fe;--explore-border:light-dark(#ddd6fe,#4c1d95);
   --think-border:#e9d5ff;--think-border:light-dark(#e9d5ff,#5b21b6);
@@ -118,8 +119,9 @@ main>.sec:not(:first-child){content-visibility:auto;contain-intrinsic-size:auto 
 @container (max-width:560px){.stage{flex-direction:column}.stage .side{width:100%}}
 .controls{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;margin:10px 0}
 .slider{display:flex;align-items:center;gap:8px;font-size:.95rem}
-.slider input[type=range]{width:170px;accent-color:var(--explore)}
-.sl-val{min-width:3.2em;font-weight:600;font-variant-numeric:tabular-nums}
+.sl-lab{white-space:nowrap}
+.slider input[type=range]{width:145px;max-width:100%;accent-color:var(--explore)}
+.sl-val{min-width:3.2em;font-weight:600;font-variant-numeric:tabular-nums;white-space:nowrap}
 .readout{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:10px 14px;font-variant-numeric:tabular-nums;margin:8px 0}
 .readout table{border-collapse:collapse}
 .readout td,.readout th{padding:3px 10px;border-bottom:1px solid var(--line);text-align:left}
@@ -170,8 +172,9 @@ table.data th{background:var(--surface-2)}
 .ggb-card .btn{background:var(--ggb);border-color:var(--ggb);color:#fff}
 .ggb-card .btn.ghost{background:var(--surface);color:var(--ggb)}
 .ggb-note{color:var(--muted);font-size:.8rem}
-.ggb-frame{margin-top:12px;overflow:auto;background:#ffffff;border-radius:10px}
-.ggb-frame iframe{display:block;border:0;max-width:100%}
+.ggb-frame{margin-top:12px;overflow:hidden;background:#ffffff;border:1px solid var(--line);border-radius:10px;position:relative;max-width:100%}
+.ggb-frame iframe{display:block;border:0;max-width:none;transform-origin:0 0}
+.ggb-scale-note{font-size:.78rem;color:var(--muted);margin-top:6px}
 /* ---------- Quick-check quiz ---------- */
 .quiz{border:1px solid var(--line);border-radius:var(--radius);padding:14px 16px;margin:18px 0;background:var(--surface-2)}
 .quiz-head{font-weight:700;color:var(--ok);margin-bottom:6px}
@@ -206,7 +209,10 @@ table.data th{background:var(--surface-2)}
 .seg{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0}
 .seg button{font:inherit;font-size:.85rem;cursor:pointer;border:1px solid var(--border-strong);background:var(--surface);color:var(--ink);border-radius:8px;padding:4px 10px}
 .seg button:hover{border-color:var(--explore)}
-.seg button.on{background:var(--explore);border-color:var(--explore);color:#fff;font-weight:600}
+.seg button.on{background:var(--explore-btn);border-color:var(--explore-btn);color:#fff;font-weight:600}
+.smart-row{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:4px 0;font-size:.86rem}
+.smart-row .btn{background:var(--surface);color:var(--explore);border-color:var(--explore-border)}
+.smart-row .btn.on{background:var(--explore-btn);color:#fff;border-color:var(--explore-btn)}
 .badge-ok,.badge-bad,.badge-warn{display:inline-block;padding:2px 9px;border-radius:999px;font-weight:700;font-size:.84rem;margin:4px 0}
 .badge-ok{background:var(--ok-bg);color:var(--ok)}
 .badge-bad{background:var(--bad-bg);color:var(--bad)}
@@ -299,28 +305,28 @@ table.data th{background:var(--surface-2)}
       <div class="example">
         <h4>Example 1 &nbsp;Proving an identity</h4>
         <p>Prove that <span class="math">3(2<i>x</i> &minus; 1) + 5 = 6<i>x</i> + 2</span> is an identity.</p>
+        <details class="hint"><summary>Show step-by-step solution</summary>
         <div class="step-box">
           <p><span class="hl1">L.H.S.</span> = <span class="math">3(2<i>x</i> &minus; 1) + 5 = 6<i>x</i> &minus; 3 + 5 = 6<i>x</i> + 2</span></p>
           <p><span class="hl2">R.H.S.</span> = <span class="math">6<i>x</i> + 2</span></p>
           <p>Since L.H.S. = R.H.S. for all values of <span class="math"><i>x</i></span>, <span class="math">3(2<i>x</i> &minus; 1) + 5 &equiv; 6<i>x</i> + 2</span> is an identity.</p>
         </div>
+        </details>
       </div>
 
       <div class="example">
         <h4>Example 2 &nbsp;Disproving an identity by counterexample</h4>
         <p>Determine whether <span class="math">(<i>x</i> + 2)<sup>2</sup> = <i>x</i><sup>2</sup> + 4</span> is an identity.</p>
+        <details class="hint"><summary>Show step-by-step solution</summary>
         <div class="step-box">
           <p>Try <span class="math"><i>x</i> = 1</span>:</p>
           <p><span class="hl1">L.H.S.</span> = <span class="math">(1 + 2)<sup>2</sup> = 3<sup>2</sup> = 9</span> &nbsp;&nbsp;&nbsp; <span class="hl2">R.H.S.</span> = <span class="math">1<sup>2</sup> + 4 = 5</span></p>
           <p>Since L.H.S. &ne; R.H.S. when <span class="math"><i>x</i> = 1</span>, it is <b>not</b> an identity (it is an equation satisfied only by <span class="math"><i>x</i> = 0</span>).</p>
         </div>
+        </details>
       </div>
 
-      <div class="ggb-card" data-ggb="CeguU3yc" data-title="Equations vs Identities" data-author="Alex CHIK" data-h="500">
-        <p>Test values of <span class="math"><i>x</i></span> and compare expressions that match at one point against expressions that match everywhere.</p>
-      </div>
-
-      <div class="ggb-card" data-ggb="GBrJFxj2" data-title="Equations &amp; Identities 方程與恆等式" data-author="Form 2 Maths Book" data-h="500">
+      <div class="ggb-card" data-ggb="GBrJFxj2" data-w="960" data-h="660" data-title="Equations &amp; Identities 方程與恆等式" data-author="Form 2 Maths Book">
         <p>Explore how algebraic equivalence translates to coinciding lines or curves on the coordinate plane.</p>
       </div>
 
@@ -356,15 +362,18 @@ table.data th{background:var(--surface-2)}
       <div class="example">
         <h4>Example 1 &nbsp;Comparing coefficients</h4>
         <p>If <span class="math"><i>Ax</i><sup>2</sup> + 3<i>x</i> &minus; 5 &equiv; 2<i>x</i><sup>2</sup> + (<i>B</i> + 1)<i>x</i> &minus; 5</span>, find <span class="math"><i>A</i></span> and <span class="math"><i>B</i></span>.</p>
+        <details class="hint"><summary>Show step-by-step solution</summary>
         <div class="step-box">
           <p>Comparing the coefficients of <span class="math"><i>x</i><sup>2</sup></span>: &nbsp;<span class="math"><i>A</i> = 2</span></p>
           <p>Comparing the coefficients of <span class="math"><i>x</i></span>: &nbsp;<span class="math">3 = <i>B</i> + 1 &rArr; <i>B</i> = 2</span></p>
         </div>
+        </details>
       </div>
 
       <div class="example">
         <h4>Example 2 &nbsp;Comparing both methods</h4>
         <p>Given that <span class="math"><i>p</i>(<i>x</i> + 1) + <i>q</i>(<i>x</i> &minus; 2) &equiv; 7<i>x</i> &minus; 2</span>, find the constants <span class="math"><i>p</i></span> and <span class="math"><i>q</i></span>.</p>
+        <details class="hint"><summary>Show step-by-step solution</summary>
         <div class="step-box">
           <p><b>Method 1 (Comparing coefficients):</b></p>
           <p><span class="math">L.H.S. = <i>px</i> + <i>p</i> + <i>qx</i> &minus; 2<i>q</i> = (<i>p</i> + <i>q</i>)<i>x</i> + (<i>p</i> &minus; 2<i>q</i>)</span></p>
@@ -374,10 +383,22 @@ table.data th{background:var(--surface-2)}
           <p>Put <span class="math"><i>x</i> = 2</span>: &nbsp;<span class="math"><i>p</i>(3) + <i>q</i>(0) = 7(2) &minus; 2 &rArr; 3<i>p</i> = 12 &rArr; <i>p</i> = 4</span>.</p>
           <p>Put <span class="math"><i>x</i> = &minus;1</span>: &nbsp;<span class="math"><i>p</i>(0) + <i>q</i>(&minus;3) = 7(&minus;1) &minus; 2 &rArr; &minus;3<i>q</i> = &minus;9 &rArr; <i>q</i> = 3</span>.</p>
         </div>
+        </details>
       </div>
 
-      <div class="ggb-card" data-ggb="p65n9fux" data-title="Equality of Polynomials" data-author="Gabriel Cheow" data-h="500">
-        <p>Experiment with matching polynomial coefficients and see how two polynomial expressions become identical.</p>
+      <div class="explore" id="card-app21b">
+        <h4>Exploration 2.1B-II &nbsp;Identity Unknowns Solver: Comparing Coefficients vs Smart Substitution</h4>
+        <p class="task">Choose a classic F2 identity problem and switch between <b>Method 1 (Comparing Coefficients)</b> and <b>Method 2 (Smart Substitution)</b>. Adjust the unknown sliders until both curves coincide everywhere.</p>
+        <div class="seg" id="app21b-presets" role="group" aria-label="Identity unknowns solver presets"></div>
+        <div class="seg" id="app21b-method" role="group" aria-label="Solution method toggle"></div>
+        <div class="stage">
+          <svg id="app21b" viewBox="0 0 600 320" aria-label="Dual-curve graph comparing LHS and RHS expressions"></svg>
+          <div class="side">
+            <div class="controls" id="app21b-ctl"></div>
+            <div class="readout" id="app21b-out"></div>
+          </div>
+        </div>
+        <p class="think">Why does substituting a value like <span class="math"><i>x</i> = 1</span>, <span class="math"><i>x</i> = &minus;2</span>, or <span class="math"><i>x</i> = 3</span> immediately simplify the equation for the unknowns?</p>
       </div>
 
       <div data-quiz="q2-1b"></div>
@@ -417,27 +438,31 @@ table.data th{background:var(--surface-2)}
       <div class="example">
         <h4>Example 1 &nbsp;Expanding using difference of two squares</h4>
         <p>Expand (a) <span class="math">(3<i>x</i> + 4<i>y</i>)(3<i>x</i> &minus; 4<i>y</i>)</span> &nbsp; and &nbsp; (b) <span class="math">(&minus;2<i>a</i> + 5<i>b</i>)(&minus;2<i>a</i> &minus; 5<i>b</i>)</span>.</p>
+        <details class="hint"><summary>Show step-by-step solution</summary>
         <div class="step-box">
           <p>(a) <span class="math">(3<i>x</i> + 4<i>y</i>)(3<i>x</i> &minus; 4<i>y</i>) = (3<i>x</i>)<sup>2</sup> &minus; (4<i>y</i>)<sup>2</sup> = 9<i>x</i><sup>2</sup> &minus; 16<i>y</i><sup>2</sup></span></p>
           <p>(b) Take <span class="math"><i>a</i>-term = &minus;2<i>a</i></span> and <span class="math"><i>b</i>-term = 5<i>b</i></span>:</p>
           <p><span class="math">(&minus;2<i>a</i> + 5<i>b</i>)(&minus;2<i>a</i> &minus; 5<i>b</i>) = (&minus;2<i>a</i>)<sup>2</sup> &minus; (5<i>b</i>)<sup>2</sup> = 4<i>a</i><sup>2</sup> &minus; 25<i>b</i><sup>2</sup></span></p>
         </div>
+        </details>
       </div>
 
       <div class="example">
         <h4>Example 2 &nbsp;Mental arithmetic without a calculator</h4>
         <p>Evaluate (a) <span class="math">98 &times; 102</span> &nbsp; and &nbsp; (b) <span class="math">50.5 &times; 49.5</span>.</p>
+        <details class="hint"><summary>Show step-by-step solution</summary>
         <div class="step-box">
           <p>(a) <span class="math">98 &times; 102 = (100 &minus; 2)(100 + 2) = 100<sup>2</sup> &minus; 2<sup>2</sup> = 10000 &minus; 4 = 9996</span></p>
           <p>(b) <span class="math">50.5 &times; 49.5 = (50 + 0.5)(50 &minus; 0.5) = 50<sup>2</sup> &minus; 0.5<sup>2</sup> = 2500 &minus; 0.25 = 2499.75</span></p>
         </div>
+        </details>
       </div>
 
-      <div class="ggb-card" data-ggb="P5CGdcpZ" data-title="Difference of Two Squares" data-author="Mark Dabbs" data-h="500">
-        <p>Adjust <span class="math"><i>a</i></span> and <span class="math"><i>b</i></span> and animate the dissection turning <span class="math"><i>a</i><sup>2</sup> &minus; <i>b</i><sup>2</sup></span> into <span class="math">(<i>a</i> + <i>b</i>)(<i>a</i> &minus; <i>b</i>)</span>.</p>
+      <div class="ggb-card" data-ggb="gKTyPvVE" data-w="960" data-h="660" data-title="Difference of Two Squares 平方差 (1)" data-author="Alex CHIK (gMath)">
+        <p>Explore removing a <span class="math"><i>b</i> &times; <i>b</i></span> square from an <span class="math"><i>a</i> &times; <i>a</i></span> square and rearranging the remaining region into <span class="math">(<i>a</i> + <i>b</i>)(<i>a</i> &minus; <i>b</i>)</span>.</p>
       </div>
 
-      <div class="ggb-card" data-ggb="SAfeuJjY" data-title="Difference of two squares" data-author="smcemath / Alexander Lau" data-h="500">
+      <div class="ggb-card" data-ggb="SAfeuJjY" data-w="1016" data-h="612" data-title="Difference of two squares" data-author="smcemath / Alexander Lau">
         <p>Explore another interactive area-splitting demonstration of the Difference of Two Squares identity.</p>
       </div>
 
@@ -475,28 +500,32 @@ table.data th{background:var(--surface-2)}
       <div class="example">
         <h4>Example 1 &nbsp;Expanding perfect squares</h4>
         <p>Expand (a) <span class="math">(2<i>x</i> + 5)<sup>2</sup></span> &nbsp; (b) <span class="math">(4<i>m</i> &minus; 3<i>n</i>)<sup>2</sup></span> &nbsp; (c) <span class="math">(&minus;<i>x</i> &minus; 3<i>y</i>)<sup>2</sup></span>.</p>
+        <details class="hint"><summary>Show step-by-step solution</summary>
         <div class="step-box">
           <p>(a) <span class="math">(2<i>x</i> + 5)<sup>2</sup> = (2<i>x</i>)<sup>2</sup> + 2(2<i>x</i>)(5) + 5<sup>2</sup> = 4<i>x</i><sup>2</sup> + 20<i>x</i> + 25</span></p>
           <p>(b) <span class="math">(4<i>m</i> &minus; 3<i>n</i>)<sup>2</sup> = (4<i>m</i>)<sup>2</sup> &minus; 2(4<i>m</i>)(3<i>n</i>) + (3<i>n</i>)<sup>2</sup> = 16<i>m</i><sup>2</sup> &minus; 24<i>mn</i> + 9<i>n</i><sup>2</sup></span></p>
           <p>(c) Since <span class="math">(&minus;<i>x</i> &minus; 3<i>y</i>)<sup>2</sup> = [&minus;(<i>x</i> + 3<i>y</i>)]<sup>2</sup> = (<i>x</i> + 3<i>y</i>)<sup>2</sup></span>, we get <span class="math"><i>x</i><sup>2</sup> + 6<i>xy</i> + 9<i>y</i><sup>2</sup></span>.</p>
         </div>
+        </details>
       </div>
 
       <div class="example">
         <h4>Example 2 &nbsp;Mental arithmetic with perfect squares</h4>
         <p>Evaluate (a) <span class="math">103<sup>2</sup></span> &nbsp; and &nbsp; (b) <span class="math">198<sup>2</sup></span> without a calculator.</p>
+        <details class="hint"><summary>Show step-by-step solution</summary>
         <div class="step-box">
           <p>(a) <span class="math">103<sup>2</sup> = (100 + 3)<sup>2</sup> = 100<sup>2</sup> + 2(100)(3) + 3<sup>2</sup> = 10000 + 600 + 9 = 10609</span></p>
           <p>(b) <span class="math">198<sup>2</sup> = (200 &minus; 2)<sup>2</sup> = 200<sup>2</sup> &minus; 2(200)(2) + 2<sup>2</sup> = 40000 &minus; 800 + 4 = 39204</span></p>
         </div>
+        </details>
       </div>
 
-      <div class="ggb-card" data-ggb="p2drb7a4" data-title="Perfect Square (a+b)^2 Area Proof" data-author="Ronan Downes &amp; Ramaswamy Kodam" data-h="500">
-        <p>Drag the sliders to see how the square of side <span class="math"><i>a</i> + <i>b</i></span> splits into <span class="math"><i>a</i><sup>2</sup></span>, two <span class="math"><i>ab</i></span> rectangles, and <span class="math"><i>b</i><sup>2</sup></span>.</p>
+      <div class="ggb-card" data-ggb="yCBRd6E3" data-w="960" data-h="660" data-title="Sum of Squares &amp; Perfect Square 平方和與完全平方" data-author="Alex CHIK (gMath)">
+        <p>Test why <span class="math">(<i>a</i> + <i>b</i>)<sup>2</sup> &ne; <i>a</i><sup>2</sup> + <i>b</i><sup>2</sup></span> and see the two missing <span class="math"><i>ab</i></span> rectangles.</p>
       </div>
 
-      <div class="ggb-card" data-ggb="sacfu2hc" data-title="Perfect Square (a-b)^2 Area Proof" data-author="chu2005" data-h="500">
-        <p>Explore the geometric dissection for <span class="math">(<i>a</i> &minus; <i>b</i>)<sup>2</sup> = <i>a</i><sup>2</sup> &minus; 2<i>ab</i> + <i>b</i><sup>2</sup></span>.</p>
+      <div class="ggb-card" data-ggb="P5WvpktS" data-w="560" data-h="560" data-title="Magical Squaring 兩位數平方速算" data-author="Alex CHIK (gMath)">
+        <p>Apply <span class="math">(<i>a</i> + <i>b</i>)<sup>2</sup></span> and <span class="math">(<i>a</i> &minus; <i>b</i>)<sup>2</sup></span> to rapid mental squaring such as <span class="math">103<sup>2</sup></span> and <span class="math">98<sup>2</sup></span>.</p>
       </div>
 
       <div data-quiz="q2-2b"></div>
@@ -540,23 +569,27 @@ table.data th{background:var(--surface-2)}
       <div class="example">
         <h4>Example 1 &nbsp;Monomial common factor</h4>
         <p>Factorize <span class="math">8<i>x</i><sup>3</sup><i>y</i> &minus; 12<i>x</i><sup>2</sup><i>y</i><sup>2</sup></span>.</p>
+        <details class="hint"><summary>Show step-by-step solution</summary>
         <div class="step-box">
           <p>H.C.F. of 8 and 12 is 4; lowest power of <span class="math"><i>x</i></span> is <span class="math"><i>x</i><sup>2</sup></span>; lowest power of <span class="math"><i>y</i></span> is <span class="math"><i>y</i></span>. So H.C.F. = <span class="math">4<i>x</i><sup>2</sup><i>y</i></span>.</p>
           <p><span class="math">8<i>x</i><sup>3</sup><i>y</i> &minus; 12<i>x</i><sup>2</sup><i>y</i><sup>2</sup> = 4<i>x</i><sup>2</sup><i>y</i>(2<i>x</i> &minus; 3<i>y</i>)</span></p>
         </div>
+        </details>
       </div>
 
       <div class="example">
         <h4>Example 2 &nbsp;Common binomial with sign flip</h4>
         <p>Factorize <span class="math">3<i>a</i>(<i>x</i> &minus; <i>y</i>) + 2<i>b</i>(<i>y</i> &minus; <i>x</i>)</span>.</p>
+        <details class="hint"><summary>Show step-by-step solution</summary>
         <div class="step-box">
           <p>Rewrite <span class="math">(<i>y</i> &minus; <i>x</i>) = &minus;(<i>x</i> &minus; <i>y</i>)</span>:</p>
           <p><span class="math">3<i>a</i>(<i>x</i> &minus; <i>y</i>) + 2<i>b</i>(<i>y</i> &minus; <i>x</i>) = 3<i>a</i>(<i>x</i> &minus; <i>y</i>) &minus; 2<i>b</i>(<i>x</i> &minus; <i>y</i>) = (3<i>a</i> &minus; 2<i>b</i>)(<i>x</i> &minus; <i>y</i>)</span></p>
         </div>
+        </details>
       </div>
 
-      <div class="ggb-card" data-ggb="amvy7z4q" data-title="Algebra Tiles: Common Factors" data-author="Tim Brzezinski" data-h="500">
-        <p>Use virtual algebra tiles to build rectangles and read off common factors as side lengths.</p>
+      <div class="ggb-card" data-ggb="uHURCsMS" data-w="960" data-h="660" data-title="Expansion &amp; Factorization 展開與因式分解" data-author="Alex CHIK (gMath)">
+        <p>Connect polynomial expansion with taking out common factors as reverse algebraic operations.</p>
       </div>
 
       <div data-quiz="q2-3a"></div>
@@ -598,22 +631,26 @@ table.data th{background:var(--surface-2)}
       <div class="example">
         <h4>Example 1 &nbsp;Direct grouping with negative signs</h4>
         <p>Factorize <span class="math">6<i>xy</i> &minus; 9<i>x</i> &minus; 4<i>y</i> + 6</span>.</p>
+        <details class="hint"><summary>Show step-by-step solution</summary>
         <div class="step-box">
           <p><span class="math">6<i>xy</i> &minus; 9<i>x</i> &minus; 4<i>y</i> + 6 = 3<i>x</i>(2<i>y</i> &minus; 3) &minus; 2(2<i>y</i> &minus; 3) = (3<i>x</i> &minus; 2)(2<i>y</i> &minus; 3)</span></p>
         </div>
+        </details>
       </div>
 
       <div class="example">
         <h4>Example 2 &nbsp;Rearranging before grouping</h4>
         <p>Factorize <span class="math"><i>px</i> &minus; <i>qy</i> + <i>qx</i> &minus; <i>py</i></span>.</p>
+        <details class="hint"><summary>Show step-by-step solution</summary>
         <div class="step-box">
           <p>Group terms with <span class="math"><i>x</i></span> and terms with <span class="math"><i>y</i></span>:</p>
           <p><span class="math">(<i>px</i> + <i>qx</i>) &minus; (<i>py</i> + <i>qy</i>) = <i>x</i>(<i>p</i> + <i>q</i>) &minus; <i>y</i>(<i>p</i> + <i>q</i>) = (<i>x</i> &minus; <i>y</i>)(<i>p</i> + <i>q</i>)</span></p>
         </div>
+        </details>
       </div>
 
-      <div class="ggb-card" data-ggb="m3fuzstt" data-title="Factorization by grouping" data-author="Pedro Arraiza" data-h="500">
-        <p>Practise pairing four terms into two groups and extracting the shared binomial factor.</p>
+      <div class="ggb-card" data-ggb="m3fuzstt" data-w="1504" data-h="808" data-title="Factorization by grouping" data-author="Pedro Arraiza">
+        <p>Practise pairing four terms into two groups and extracting the shared binomial factor. <em>Tip: on phones or small tablets, click Open on geogebra.org for full-size input boxes.</em></p>
       </div>
 
       <div data-quiz="q2-3b"></div>
@@ -651,24 +688,32 @@ table.data th{background:var(--surface-2)}
       <div class="example">
         <h4>Example 1 &nbsp;Direct identity factorization</h4>
         <p>Factorize (a) <span class="math">25<i>x</i><sup>2</sup> &minus; 49<i>y</i><sup>2</sup></span> &nbsp; and &nbsp; (b) <span class="math">9<i>m</i><sup>2</sup> + 24<i>mn</i> + 16<i>n</i><sup>2</sup></span>.</p>
+        <details class="hint"><summary>Show step-by-step solution</summary>
         <div class="step-box">
           <p>(a) <span class="math">25<i>x</i><sup>2</sup> &minus; 49<i>y</i><sup>2</sup> = (5<i>x</i>)<sup>2</sup> &minus; (7<i>y</i>)<sup>2</sup> = (5<i>x</i> + 7<i>y</i>)(5<i>x</i> &minus; 7<i>y</i>)</span></p>
           <p>(b) <span class="math">9<i>m</i><sup>2</sup> + 24<i>mn</i> + 16<i>n</i><sup>2</sup> = (3<i>m</i>)<sup>2</sup> + 2(3<i>m</i>)(4<i>n</i>) + (4<i>n</i>)<sup>2</sup> = (3<i>m</i> + 4<i>n</i>)<sup>2</sup></span></p>
         </div>
+        </details>
       </div>
 
       <div class="example">
         <h4>Example 2 &nbsp;Multi-step factorization</h4>
         <p>Factorize completely: (a) <span class="math">3<i>x</i><sup>2</sup> &minus; 27</span> &nbsp; (b) <span class="math">16<i>a</i><sup>4</sup> &minus; 1</span> &nbsp; (c) <span class="math"><i>x</i><sup>2</sup> &minus; <i>y</i><sup>2</sup> + 4<i>x</i> &minus; 4<i>y</i></span>.</p>
+        <details class="hint"><summary>Show step-by-step solution</summary>
         <div class="step-box">
           <p>(a) Common factor first: <span class="math">3<i>x</i><sup>2</sup> &minus; 27 = 3(<i>x</i><sup>2</sup> &minus; 9) = 3(<i>x</i> + 3)(<i>x</i> &minus; 3)</span></p>
           <p>(b) Repeated difference of squares: <span class="math">16<i>a</i><sup>4</sup> &minus; 1 = (4<i>a</i><sup>2</sup>)<sup>2</sup> &minus; 1<sup>2</sup> = (4<i>a</i><sup>2</sup> + 1)(4<i>a</i><sup>2</sup> &minus; 1) = (4<i>a</i><sup>2</sup> + 1)(2<i>a</i> + 1)(2<i>a</i> &minus; 1)</span></p>
           <p>(c) Grouping + identity: <span class="math">(<i>x</i><sup>2</sup> &minus; <i>y</i><sup>2</sup>) + (4<i>x</i> &minus; 4<i>y</i>) = (<i>x</i> + <i>y</i>)(<i>x</i> &minus; <i>y</i>) + 4(<i>x</i> &minus; <i>y</i>) = (<i>x</i> &minus; <i>y</i>)(<i>x</i> + <i>y</i> + 4)</span></p>
         </div>
+        </details>
       </div>
 
-      <div class="ggb-card" data-ggb="netmc96k" data-title="Factoring a Difference of Two Squares and Perfect Squares" data-author="Audrey McLaren &amp; Steve Phelps" data-h="520">
-        <p>Practise recognizing and factoring difference of two squares and perfect square trinomials interactively.</p>
+      <div class="ggb-card" data-ggb="sxzdzbym" data-w="1000" data-h="690" data-title="Quiz on Factorization of Difference of Squares | 平方差的因式分解：測驗" data-author="Alex CHIK (gMath)">
+        <p>Practise factorizing polynomials using the Difference of Two Squares identity with randomized questions.</p>
+      </div>
+
+      <div class="ggb-card" data-ggb="nkaqatqt" data-w="1050" data-h="560" data-title="Quiz on Factorization of Quadratic Polynomials (Table Method) (Limited to Perfect Squares)" data-author="Alex CHIK (gMath)">
+        <p>Practise factorizing perfect square trinomials <span class="math"><i>a</i><sup>2</sup> &plusmn; 2<i>ab</i> + <i>b</i><sup>2</sup></span> using the table method.</p>
       </div>
 
       <div data-quiz="q2-3c"></div>
@@ -805,10 +850,12 @@ MX.slider = function(parent, o){
   var inp = MX.el('input', { type: 'range', min: o.min, max: o.max, step: o.step || 1, value: o.value });
   var out = MX.el('output', { 'class': 'sl-val' });
   wrap.appendChild(inp); wrap.appendChild(out); p.appendChild(wrap);
-  function upd(){ var v = parseFloat(inp.value); out.innerHTML = o.format ? o.format(v) : String(v); if (o.onInput) o.onInput(v); }
+  function showVal(){ var v = parseFloat(inp.value); out.innerHTML = o.format ? o.format(v) : String(v); }
+  function upd(){ showVal(); if (o.onInput) o.onInput(parseFloat(inp.value)); }
   inp.addEventListener('input', upd);
   inp.refresh = upd;
-  if (!o.silent) upd();
+  showVal();
+  if (!o.silent && o.onInput) o.onInput(parseFloat(inp.value));
   return inp;
 };
 
@@ -901,7 +948,7 @@ MX.quiz = function(id, items){
 };
 
 /* ---- GeoGebra sample cards (lazy-loaded; page works fully offline without them) ----
-   <div class="ggb-card" data-ggb="MATERIAL_ID" data-title="..." data-author="..." data-h="520"><p>Task...</p></div> */
+   <div class="ggb-card" data-ggb="MATERIAL_ID" data-w="1000" data-h="690" data-title="..." data-author="..."><p>Task...</p></div> */
 MX.ggbInit = function(){
   MX.qa('.ggb-card[data-ggb]').forEach(function(c){
     if (c.getAttribute('data-ready')) return;
@@ -909,26 +956,70 @@ MX.ggbInit = function(){
     var id = c.getAttribute('data-ggb');
     var title = c.getAttribute('data-title') || 'GeoGebra applet';
     var author = c.getAttribute('data-author');
-    var h = parseInt(c.getAttribute('data-h') || '520', 10);
+    var rawW = parseInt(c.getAttribute('data-w') || '0', 10);
+    var nh = parseInt(c.getAttribute('data-h') || '520', 10);
+    var stb = c.getAttribute('data-stb') === '1';
+    var ai = c.getAttribute('data-ai') === '1';
+    var mb = c.getAttribute('data-mb') === '1';
+    var sri = c.getAttribute('data-sri') !== '0';
+    var sdz = c.getAttribute('data-sdz') !== '0';
     var url = 'https://www.geogebra.org/m/' + id;
     var task = c.innerHTML;
     c.innerHTML = '<div class="ggb-head"><span class="ggb-badge">GeoGebra</span><b></b>' + (author ? '<span class="ggb-by"></span>' : '') + '</div>' +
       '<div class="ggb-task">' + task + '</div>' +
       '<div class="ggb-actions"><button class="btn ggb-load" type="button">&#9654; Load applet here</button>' +
       '<a class="btn ghost" target="_blank" rel="noopener">Open on geogebra.org &#8599;</a><span class="ggb-note">Requires internet</span></div>' +
-      '<div class="ggb-frame" hidden></div>';
+      '<div class="ggb-frame" hidden></div><div class="ggb-scale-note" hidden></div>';
     c.querySelector('.ggb-head b').textContent = title;
     if (author) c.querySelector('.ggb-by').textContent = 'by ' + author;
     c.querySelector('a.btn').setAttribute('href', url);
     c.querySelector('.ggb-load').addEventListener('click', function(){
       var f = c.querySelector('.ggb-frame');
+      var note = c.querySelector('.ggb-scale-note');
       f.hidden = false;
-      var w = Math.max(300, Math.min(1000, Math.round(c.clientWidth - 34)));
-      var src = 'https://www.geogebra.org/material/iframe/id/' + id + '/width/' + w + '/height/' + h +
-        '/border/888888/sfsb/true/smb/false/stb/false/stbh/false/ai/false/asb/false/sri/false/rc/false/ld/false/sdz/false/ctl/false';
+      var availW = Math.max(260, Math.floor((c.clientWidth || 720) - 34));
+      var nw = rawW > 0 ? rawW : Math.max(850, Math.min(1000, availW));
+      var extraH = (stb ? 54 : 0) + (ai ? 46 : 0) + (mb ? 40 : 0);
+      var totalH = nh + extraH;
+      var src = 'https://www.geogebra.org/material/iframe/id/' + id + '/width/' + nw + '/height/' + totalH +
+        '/border/888888/sfsb/true/smb/' + (mb ? 'true' : 'false') +
+        '/stb/' + (stb ? 'true' : 'false') + '/stbh/false' +
+        '/ai/' + (ai ? 'true' : 'false') + '/asb/false' +
+        '/sri/' + (sri ? 'true' : 'false') + '/rc/false/ld/false' +
+        '/sdz/' + (sdz ? 'true' : 'false') + '/ctl/false';
       MX.clear(f);
-      var fr = MX.el('iframe', { src: src, width: w, height: h, allowfullscreen: '', title: title, loading: 'lazy' });
+      var fr = MX.el('iframe', { src: src, width: nw, height: totalH, allowfullscreen: '', title: title, loading: 'lazy' });
+      fr.style.width = nw + 'px';
+      fr.style.height = totalH + 'px';
       f.appendChild(fr);
+      function fit(){
+        if (f.hidden || !fr.parentNode) return;
+        var cur = Math.max(260, Math.floor((c.clientWidth || nw) - 34));
+        var sc = Math.min(1, cur / nw);
+        f.style.width = Math.round(nw * sc) + 'px';
+        f.style.height = Math.round(totalH * sc) + 'px';
+        fr.style.transform = sc < 0.999 ? 'scale(' + sc.toFixed(4) + ')' : 'none';
+        if (note){
+          if (sc < 0.65){
+            note.hidden = false;
+            note.textContent = 'Scaled to ' + Math.round(sc * 100) + '% to show full figure \u2014 use Fullscreen or Open on geogebra.org for larger controls.';
+          } else {
+            note.hidden = true;
+          }
+        }
+      }
+      c._mxFit = fit;
+      fit();
+      if (!c._mxFitWired){
+        c._mxFitWired = true;
+        if (window.ResizeObserver){
+          var ro = new ResizeObserver(function(){ if (c._mxFit) c._mxFit(); });
+          ro.observe(c);
+        } else {
+          var rt = null;
+          window.addEventListener('resize', function(){ clearTimeout(rt); rt = setTimeout(function(){ if (c._mxFit) c._mxFit(); }, 120); });
+        }
+      }
       this.innerHTML = '&#8635; Reload applet';
     });
   });
@@ -1294,6 +1385,410 @@ function ex21b(){
     presetBox.appendChild(b);
   });
 
+  draw();
+}
+
+/* ---------- Exploration 2.1B-II: Identity Unknowns Solver ---------- */
+function app21b(){
+  var svg = document.getElementById('app21b');
+  var presetBox = document.getElementById('app21b-presets');
+  var methodBox = document.getElementById('app21b-method');
+  var ctl = document.getElementById('app21b-ctl');
+  var out = document.getElementById('app21b-out');
+  if (!svg || !presetBox || !methodBox || !ctl || !out) return;
+
+  function fmtPoly(c2, c1, c0){
+    var parts = [];
+    if (c2 !== 0){
+      parts.push((c2 === 1 ? '' : (c2 === -1 ? '&minus;' : MX.num(c2))) + '<i>x</i><sup>2</sup>');
+    }
+    if (c1 !== 0){
+      var ac1 = Math.abs(c1);
+      var c1Body = (ac1 === 1 ? '' : MX.num(ac1)) + '<i>x</i>';
+      if (!parts.length) parts.push((c1 < 0 ? '&minus;' : '') + c1Body);
+      else parts.push((c1 < 0 ? ' &minus; ' : ' + ') + c1Body);
+    }
+    if (c0 !== 0 || !parts.length){
+      if (!parts.length) parts.push(MX.num(c0));
+      else parts.push(MX.signed(c0));
+    }
+    return parts.join('');
+  }
+
+  function rowHtml(termHtml, lVal, rVal){
+    var ok = lVal === rVal;
+    return '<tr><td style="white-space:nowrap;min-width:6.2em">' + termHtml + '</td><td class="hl1">' + MX.num(lVal) + '</td><td class="hl4">' + MX.num(rVal) + '</td><td>' +
+      (ok ? '<span class="ok-text">=</span>' : '<span class="bad-text">&ne;</span>') + '</td></tr>';
+  }
+
+  var presets = [
+    {
+      label: '(x + a)(x + b) \u2261 x\u00B2 + 5x + 6',
+      eqHtml: '(<i>x</i> + <i>a</i>)(<i>x</i> + <i>b</i>) &equiv; <i>x</i><sup>2</sup> + 5<i>x</i> + 6',
+      params: [
+        { key: 'a', label: '<i>a</i> =', min: -4, max: 6, step: 1, init: 1 },
+        { key: 'b', label: '<i>b</i> =', min: -4, max: 6, step: 1, init: 4 }
+      ],
+      solve: { a: 2, b: 3 },
+      xMin: -5, xMax: 3, yMin: -4, yMax: 22,
+      smartX: [
+        { x: 0, tip: 'eliminates x terms (ab = 6)' },
+        { x: -2, tip: 'makes R.H.S. = 0' },
+        { x: -3, tip: 'makes R.H.S. = 0' },
+        { x: 1, tip: 'gives (1+a)(1+b) = 12' }
+      ],
+      initTestX: -2,
+      lhs: function(x, st){ return (x + st.a) * (x + st.b); },
+      rhs: function(x){ return x * x + 5 * x + 6; },
+      isMatch: function(st){ return st.a + st.b === 5 && st.a * st.b === 6; },
+      method1Html: function(st, matched){
+        var c1 = st.a + st.b, c0 = st.a * st.b;
+        var hint = matched
+          ? '<p style="margin:5px 0 0;font-size:.85rem;color:var(--ok);font-weight:600">Solved! Equating coefficients: <span class="math"><i>a</i> + <i>b</i> = 5</span> and <span class="math"><i>ab</i> = 6</span> gives <span class="math">{<i>a</i>, <i>b</i>} = {2, 3}</span>.</p>'
+          : '<p style="margin:5px 0 0;font-size:.85rem;color:var(--muted)">Equate coefficients: <span class="math"><i>a</i> + <i>b</i> = 5</span> and <span class="math"><i>ab</i> = 6</span>. Adjust sliders <span class="math"><i>a</i></span> and <span class="math"><i>b</i></span> until both hold!</p>';
+        return '<div style="margin:4px 0;font-size:.9rem">' +
+          '<b>Expand L.H.S.:</b> <span class="math">(<i>x</i> + <i>a</i>)(<i>x</i> + <i>b</i>) = <i>x</i><sup>2</sup> + (<i>a</i> + <i>b</i>)<i>x</i> + <i>ab</i></span><br>' +
+          '<span class="hl1">Current L.H.S.</span> = <span class="math">' + fmtPoly(1, c1, c0) + '</span><br>' +
+          '<span class="hl4">Target R.H.S.</span> = <span class="math"><i>x</i><sup>2</sup> + 5<i>x</i> + 6</span></div>' +
+          '<table><tr><th>Term</th><th>L.H.S.</th><th>R.H.S.</th><th>Match?</th></tr>' +
+          rowHtml('<i>x</i><sup>2</sup>', 1, 1) +
+          rowHtml('<i>x</i> (<i>a</i> + <i>b</i>)', c1, 5) +
+          rowHtml('Const (<i>ab</i>)', c0, 6) + '</table>' + hint;
+      },
+      method2Html: function(st, tx){
+        var yL = (tx + st.a) * (tx + st.b);
+        var yR = tx * tx + 5 * tx + 6;
+        var extra = '';
+        if (tx === 0) extra = 'Smart choice! <span class="math"><i>x</i> = 0</span> gives <span class="math"><i>ab</i> = 6</span> directly.';
+        else if (tx === -2 || tx === -3) extra = 'Smart choice! At <span class="math"><i>x</i> = ' + MX.num(tx) + '</span>, R.H.S. = 0, so one factor must be 0.';
+        else extra = 'Try <span class="math"><i>x</i> = 0</span>, <span class="math"><i>x</i> = &minus;2</span>, or <span class="math"><i>x</i> = &minus;3</span> to simplify quickly.';
+        return '<div style="margin:4px 0;font-size:.9rem">' +
+          '<b>Substitute <span class="math"><i>x</i> = ' + MX.num(tx) + '</span>:</b><br>' +
+          '<span class="hl1">L.H.S.</span> = <span class="math">(' + MX.num(tx) + MX.signed(st.a) + ')(' + MX.num(tx) + MX.signed(st.b) + ') = <b>' + MX.num(yL) + '</b></span><br>' +
+          '<span class="hl4">R.H.S.</span> = <span class="math">(' + MX.num(tx) + ')<sup>2</sup> + 5(' + MX.num(tx) + ') + 6 = <b>' + MX.num(yR) + '</b></span></div>' +
+          '<div style="margin:4px 0">' + (yL === yR
+            ? '<span class="badge-ok">Equal at <i>x</i> = ' + MX.num(tx) + '</span>'
+            : '<span class="badge-bad">Not equal at <i>x</i> = ' + MX.num(tx) + '</span>') + '</div>' +
+          '<p style="margin:5px 0 0;font-size:.85rem;color:var(--muted)">' + extra + '</p>';
+      }
+    },
+    {
+      label: 'A(x \u2212 1) + B(x + 2) \u2261 5x + 1',
+      eqHtml: '<i>A</i>(<i>x</i> &minus; 1) + <i>B</i>(<i>x</i> + 2) &equiv; 5<i>x</i> + 1',
+      params: [
+        { key: 'A', label: '<i>A</i> =', min: -3, max: 6, step: 1, init: 1 },
+        { key: 'B', label: '<i>B</i> =', min: -3, max: 6, step: 1, init: 1 }
+      ],
+      solve: { A: 3, B: 2 },
+      xMin: -4, xMax: 4, yMin: -18, yMax: 22,
+      smartX: [
+        { x: 1, tip: 'eliminates A (3B = 6)' },
+        { x: -2, tip: 'eliminates B (-3A = -9)' },
+        { x: 0, tip: 'gives -A + 2B = 1' }
+      ],
+      initTestX: 1,
+      lhs: function(x, st){ return st.A * (x - 1) + st.B * (x + 2); },
+      rhs: function(x){ return 5 * x + 1; },
+      isMatch: function(st){ return st.A === 3 && st.B === 2; },
+      method1Html: function(st, matched){
+        var c1 = st.A + st.B, c0 = -st.A + 2 * st.B;
+        var hint = matched
+          ? '<p style="margin:5px 0 0;font-size:.85rem;color:var(--ok);font-weight:600">Solved! Solving <span class="math"><i>A</i> + <i>B</i> = 5</span> and <span class="math">&minus;<i>A</i> + 2<i>B</i> = 1</span> gives <span class="math">3<i>B</i> = 6 &rArr; <i>B</i> = 2, <i>A</i> = 3</span>.</p>'
+          : '<p style="margin:5px 0 0;font-size:.85rem;color:var(--muted)">Equate coefficients: <span class="math"><i>A</i> + <i>B</i> = 5</span> and <span class="math">&minus;<i>A</i> + 2<i>B</i> = 1</span>. Adjust sliders <span class="math"><i>A</i></span> and <span class="math"><i>B</i></span> until both hold!</p>';
+        return '<div style="margin:4px 0;font-size:.9rem">' +
+          '<b>Expand L.H.S.:</b> <span class="math">(<i>A</i> + <i>B</i>)<i>x</i> + (&minus;<i>A</i> + 2<i>B</i>)</span><br>' +
+          '<span class="hl1">Current L.H.S.</span> = <span class="math">' + fmtPoly(0, c1, c0) + '</span><br>' +
+          '<span class="hl4">Target R.H.S.</span> = <span class="math">5<i>x</i> + 1</span></div>' +
+          '<table><tr><th>Term</th><th>L.H.S.</th><th>R.H.S.</th><th>Match?</th></tr>' +
+          rowHtml('<i>x</i> (<i>A</i> + <i>B</i>)', c1, 5) +
+          rowHtml('Const (&minus;<i>A</i> + 2<i>B</i>)', c0, 1) + '</table>' + hint;
+      },
+      method2Html: function(st, tx){
+        var yL = st.A * (tx - 1) + st.B * (tx + 2);
+        var yR = 5 * tx + 1;
+        var extra = '';
+        if (tx === 1) extra = 'Smart choice! <span class="math"><i>x</i> = 1</span> makes <span class="math">(<i>x</i> &minus; 1) = 0</span>, eliminating <span class="math"><i>A</i></span>: <span class="math">3<i>B</i> = 6 &rArr; <i>B</i> = 2</span>.';
+        else if (tx === -2) extra = 'Smart choice! <span class="math"><i>x</i> = &minus;2</span> makes <span class="math">(<i>x</i> + 2) = 0</span>, eliminating <span class="math"><i>B</i></span>: <span class="math">&minus;3<i>A</i> = &minus;9 &rArr; <i>A</i> = 3</span>.';
+        else extra = 'Try <span class="math"><i>x</i> = 1</span> or <span class="math"><i>x</i> = &minus;2</span> to eliminate one unknown immediately.';
+        return '<div style="margin:4px 0;font-size:.9rem">' +
+          '<b>Substitute <span class="math"><i>x</i> = ' + MX.num(tx) + '</span>:</b><br>' +
+          '<span class="hl1">L.H.S.</span> = <span class="math">' + MX.num(st.A) + '(' + MX.num(tx - 1) + ') + ' + MX.num(st.B) + '(' + MX.num(tx + 2) + ') = <b>' + MX.num(yL) + '</b></span><br>' +
+          '<span class="hl4">R.H.S.</span> = <span class="math">5(' + MX.num(tx) + ') + 1 = <b>' + MX.num(yR) + '</b></span></div>' +
+          '<div style="margin:4px 0">' + (yL === yR
+            ? '<span class="badge-ok">Equal at <i>x</i> = ' + MX.num(tx) + '</span>'
+            : '<span class="badge-bad">Not equal at <i>x</i> = ' + MX.num(tx) + '</span>') + '</div>' +
+          '<p style="margin:5px 0 0;font-size:.85rem;color:var(--muted)">' + extra + '</p>';
+      }
+    },
+    {
+      label: 'Ax\u00B2 + Bx + C \u2261 2(x \u2212 3)\u00B2 + 1',
+      eqHtml: '<i>Ax</i><sup>2</sup> + <i>Bx</i> + <i>C</i> &equiv; 2(<i>x</i> &minus; 3)<sup>2</sup> + 1',
+      params: [
+        { key: 'A', label: '<i>A</i> =', min: -1, max: 5, step: 1, init: 1 },
+        { key: 'B', label: '<i>B</i> =', min: -16, max: 2, step: 1, init: -8 },
+        { key: 'C', label: '<i>C</i> =', min: 0, max: 24, step: 1, init: 12 }
+      ],
+      solve: { A: 2, B: -12, C: 19 },
+      xMin: -1, xMax: 6, yMin: -4, yMax: 28,
+      smartX: [
+        { x: 0, tip: 'isolates C = 19' },
+        { x: 3, tip: 'makes (x - 3) = 0' },
+        { x: 1, tip: 'gives A + B + C = 9' },
+        { x: 2, tip: 'gives 4A + 2B + C = 3' }
+      ],
+      initTestX: 3,
+      lhs: function(x, st){ return st.A * x * x + st.B * x + st.C; },
+      rhs: function(x){ return 2 * (x - 3) * (x - 3) + 1; },
+      isMatch: function(st){ return st.A === 2 && st.B === -12 && st.C === 19; },
+      method1Html: function(st, matched){
+        var hint = matched
+          ? '<p style="margin:5px 0 0;font-size:.85rem;color:var(--ok);font-weight:600">Solved! Comparing coefficients directly gives <span class="math"><i>A</i> = 2, <i>B</i> = &minus;12, <i>C</i> = 19</span>.</p>'
+          : '<p style="margin:5px 0 0;font-size:.85rem;color:var(--muted)">Equate the coefficients of <span class="math"><i>x</i><sup>2</sup></span>, <span class="math"><i>x</i></span>, and the constant term between L.H.S. and expanded R.H.S. Adjust sliders <span class="math"><i>A</i></span>, <span class="math"><i>B</i></span>, and <span class="math"><i>C</i></span> until all three match!</p>';
+        return '<div style="margin:4px 0;font-size:.9rem">' +
+          '<b>Expand R.H.S.:</b> <span class="math">2(<i>x</i><sup>2</sup> &minus; 6<i>x</i> + 9) + 1 = 2<i>x</i><sup>2</sup> &minus; 12<i>x</i> + 19</span><br>' +
+          '<span class="hl1">Current L.H.S.</span> = <span class="math">' + fmtPoly(st.A, st.B, st.C) + '</span><br>' +
+          '<span class="hl4">Target R.H.S.</span> = <span class="math">2<i>x</i><sup>2</sup> &minus; 12<i>x</i> + 19</span></div>' +
+          '<table><tr><th>Term</th><th>L.H.S.</th><th>R.H.S.</th><th>Match?</th></tr>' +
+          rowHtml('<i>x</i><sup>2</sup> (<i>A</i>)', st.A, 2) +
+          rowHtml('<i>x</i> (<i>B</i>)', st.B, -12) +
+          rowHtml('Const (<i>C</i>)', st.C, 19) + '</table>' + hint;
+      },
+      method2Html: function(st, tx){
+        var yL = st.A * tx * tx + st.B * tx + st.C;
+        var yR = 2 * (tx - 3) * (tx - 3) + 1;
+        var extra = '';
+        if (tx === 0) extra = 'Smart choice! <span class="math"><i>x</i> = 0</span> removes <span class="math"><i>A</i></span> and <span class="math"><i>B</i></span>, giving <span class="math"><i>C</i> = 19</span>.';
+        else if (tx === 3) extra = 'Smart choice! <span class="math"><i>x</i> = 3</span> makes <span class="math">(<i>x</i> &minus; 3)<sup>2</sup> = 0</span>, giving <span class="math">9<i>A</i> + 3<i>B</i> + <i>C</i> = 1</span>.';
+        else extra = 'Put <span class="math"><i>x</i> = 0</span> for <span class="math"><i>C</i> = 19</span>, then use <span class="math"><i>x</i> = 3</span> and <span class="math"><i>x</i> = 1</span> to find <span class="math"><i>A</i>, <i>B</i></span>.';
+        return '<div style="margin:4px 0;font-size:.9rem">' +
+          '<b>Substitute <span class="math"><i>x</i> = ' + MX.num(tx) + '</span>:</b><br>' +
+          '<span class="hl1">L.H.S.</span> = <span class="math">' + MX.num(st.A) + '(' + MX.num(tx) + ')<sup>2</sup>' + MX.signed(st.B) + '(' + MX.num(tx) + ')' + MX.signed(st.C) + ' = <b>' + MX.num(yL) + '</b></span><br>' +
+          '<span class="hl4">R.H.S.</span> = <span class="math">2(' + MX.num(tx) + ' &minus; 3)<sup>2</sup> + 1 = <b>' + MX.num(yR) + '</b></span></div>' +
+          '<div style="margin:4px 0">' + (yL === yR
+            ? '<span class="badge-ok">Equal at <i>x</i> = ' + MX.num(tx) + '</span>'
+            : '<span class="badge-bad">Not equal at <i>x</i> = ' + MX.num(tx) + '</span>') + '</div>' +
+          '<p style="margin:5px 0 0;font-size:.85rem;color:var(--muted)">' + extra + '</p>';
+      }
+    }
+  ];
+
+  var curIdx = 0;
+  var method = 'cmp'; /* 'cmp' or 'sub' */
+  var state = {};
+  var testX = 0;
+  var paramSliders = {};
+  var testSlider = null;
+
+  function resetState(){
+    var p = presets[curIdx], i;
+    state = {};
+    for (i = 0; i < p.params.length; i++){
+      state[p.params[i].key] = p.params[i].init;
+    }
+    testX = p.initTestX;
+  }
+
+  function draw(){
+    var p = presets[curIdx];
+    var matched = p.isMatch(state);
+    MX.clear(svg);
+
+    var padL = 48, padR = 20, padT = 40, padB = 34;
+    var W = 600 - padL - padR, H = 320 - padT - padB;
+    var xMin = p.xMin, xMax = p.xMax, yMin = p.yMin, yMax = p.yMax;
+    function sx(x){ return padL + (x - xMin) / (xMax - xMin) * W; }
+    function sy(y){ return padT + (yMax - y) / (yMax - yMin) * H; }
+
+    /* Clip path for curves */
+    var defs = MX.svg('defs', {}, svg);
+    var clip = MX.svg('clipPath', { id: 'app21b-clip' }, defs);
+    MX.svg('rect', { x: padL, y: padT, width: W, height: H }, clip);
+
+    /* Grid and axes */
+    for (var gx = Math.ceil(xMin); gx <= Math.floor(xMax); gx++){
+      var xx = sx(gx);
+      MX.svg('line', { x1: xx, y1: padT, x2: xx, y2: padT + H, 'class': gx === 0 ? 'axis' : 'gridline' }, svg);
+      svgTxt(svg, xx, padT + H + 16, String(gx), { 'class': 'lbl-s', 'text-anchor': 'middle' });
+    }
+    var stepY = (yMax - yMin) > 30 ? 5 : 4;
+    for (var gy = Math.ceil(yMin / stepY) * stepY; gy <= yMax; gy += stepY){
+      var yy = sy(gy);
+      MX.svg('line', { x1: padL, y1: yy, x2: padL + W, y2: yy, 'class': gy === 0 ? 'axis' : 'gridline' }, svg);
+      svgTxt(svg, padL - 8, yy + 4, String(gy), { 'class': 'lbl-s', 'text-anchor': 'end' });
+    }
+    svgTxt(svg, padL + W + 8, MX.clamp(sy(0) + 4, padT + 12, padT + H), 'x', { 'class': 'lbl' });
+    if (xMin <= 0 && xMax >= 0) svgTxt(svg, sx(0) + 8, padT + 12, 'y', { 'class': 'lbl' });
+
+    /* Smart substitution vertical marker in Method 2 */
+    if (method === 'sub'){
+      var vx = sx(testX);
+      MX.svg('line', { x1: vx, y1: padT, x2: vx, y2: padT + H, stroke: '#7c3aed', 'stroke-width': 1.6, 'stroke-dasharray': '4 3' }, svg);
+    }
+
+    /* Curves */
+    var ptsL = [], ptsR = [], i;
+    for (i = 0; i <= 100; i++){
+      var xv = xMin + (xMax - xMin) * (i / 100);
+      var yLv = MX.clamp(sy(p.lhs(xv, state)), -2000, 2000);
+      var yRv = MX.clamp(sy(p.rhs(xv)), -2000, 2000);
+      ptsL.push(sx(xv).toFixed(1) + ',' + yLv.toFixed(1));
+      ptsR.push(sx(xv).toFixed(1) + ',' + yRv.toFixed(1));
+    }
+
+    if (matched){
+      MX.svg('polyline', { fill: 'none', stroke: '#16a34a', 'stroke-width': 4.5, 'stroke-linecap': 'round', 'clip-path': 'url(#app21b-clip)', points: ptsL.join(' ') }, svg);
+    } else {
+      MX.svg('polyline', { fill: 'none', stroke: '#2563eb', 'stroke-width': 3.5, 'clip-path': 'url(#app21b-clip)', points: ptsL.join(' ') }, svg);
+      MX.svg('polyline', { fill: 'none', stroke: '#ea580c', 'stroke-width': 2.8, 'stroke-dasharray': '8 5', 'clip-path': 'url(#app21b-clip)', points: ptsR.join(' ') }, svg);
+    }
+
+    /* Points in Method 2 */
+    if (method === 'sub'){
+      var tvx = sx(testX);
+      var valL = p.lhs(testX, state), valR = p.rhs(testX);
+      var cyL = sy(valL), cyR = sy(valR);
+      var ptEq = Math.abs(valL - valR) < 1e-9;
+      if (cyL >= padT - 4 && cyL <= padT + H + 4){
+        if (ptEq) MX.svg('circle', { cx: tvx, cy: cyL, r: 9.5, fill: '#16a34a', 'fill-opacity': 0.22, stroke: '#16a34a', 'stroke-width': 2 }, svg);
+        MX.svg('circle', { cx: tvx, cy: cyL, r: 5.5, fill: matched ? '#16a34a' : '#2563eb', stroke: '#fff', 'stroke-width': 1.8 }, svg);
+      }
+      if (!matched && cyR >= padT - 4 && cyR <= padT + H + 4){
+        MX.svg('circle', { cx: tvx, cy: cyR, r: 4.5, fill: '#ea580c', stroke: '#fff', 'stroke-width': 1.5 }, svg);
+      }
+      svgTxt(svg, MX.clamp(tvx, padL + 26, padL + W - 26), padT + H - 6, 'x = ' + testX, { 'class': 'lbl-s', 'text-anchor': 'middle', style: 'fill:#6d28d9;font-weight:700' });
+    }
+
+    /* Top legend & verification badge */
+    MX.svg('rect', { x: 12, y: 6, width: 390, height: 26, rx: 7, fill: '#f8fafc', stroke: '#e2e8f0' }, svg);
+    if (matched){
+      MX.svg('line', { x1: 24, y1: 19, x2: 52, y2: 19, stroke: '#16a34a', 'stroke-width': 4 }, svg);
+      svgTxt(svg, 60, 23, 'L.H.S. & R.H.S. coincide everywhere!', { 'class': 'lbl-s', style: 'fill:#15803d;font-weight:700' });
+    } else {
+      MX.svg('line', { x1: 24, y1: 19, x2: 50, y2: 19, stroke: '#2563eb', 'stroke-width': 3.5 }, svg);
+      svgTxt(svg, 56, 23, 'y = L.H.S.', { 'class': 'lbl-s', style: 'fill:#1e40af;font-weight:700' });
+      MX.svg('line', { x1: 145, y1: 19, x2: 171, y2: 19, stroke: '#ea580c', 'stroke-width': 2.8, 'stroke-dasharray': '7 4' }, svg);
+      svgTxt(svg, 177, 23, 'y = R.H.S.', { 'class': 'lbl-s', style: 'fill:#c2410c;font-weight:700' });
+    }
+
+    MX.svg('rect', {
+      x: 414, y: 6, width: 174, height: 26, rx: 13,
+      fill: matched ? '#dcfce7' : '#fee2e2',
+      stroke: matched ? '#16a34a' : '#fca5a5'
+    }, svg);
+    svgTxt(svg, 501, 23, matched ? '\u2261 Identity Verified!' : 'Curves do not coincide', {
+      'class': 'lbl-s', 'text-anchor': 'middle',
+      style: 'fill:' + (matched ? '#15803d' : '#b91c1c') + ';font-weight:700'
+    });
+
+    /* Side readout */
+    var badge = matched
+      ? '<span class="badge-ok">&equiv; Identity Verified!</span>'
+      : '<span class="badge-bad">Not yet identical &mdash; adjust unknowns</span>';
+    out.innerHTML = '<div><span class="math"><b>' + p.eqHtml + '</b></span></div>' +
+      '<div style="margin:4px 0">' + badge + '</div>' +
+      (method === 'cmp' ? p.method1Html(state, matched) : p.method2Html(state, testX));
+  }
+
+  function buildControls(){
+    var p = presets[curIdx];
+    MX.clear(ctl);
+    paramSliders = {};
+    testSlider = null;
+
+    p.params.forEach(function(pm){
+      var sl = MX.slider(ctl, {
+        label: pm.label, min: pm.min, max: pm.max, step: pm.step, value: state[pm.key],
+        format: function(v){ return MX.num(v); },
+        onInput: function(v){ state[pm.key] = v; draw(); },
+        silent: true
+      });
+      paramSliders[pm.key] = sl;
+    });
+
+    if (method === 'sub'){
+      testSlider = MX.slider(ctl, {
+        label: 'Test <i>x</i> =', min: p.xMin, max: p.xMax, step: 1, value: testX,
+        format: function(v){ return MX.num(v); },
+        onInput: function(v){
+          testX = v;
+          MX.qa('.smart-row .btn', ctl).forEach(function(b){
+            b.classList.toggle('on', parseInt(b.getAttribute('data-sx'), 10) === testX);
+          });
+          draw();
+        },
+        silent: true
+      });
+      var sRow = MX.el('div', { 'class': 'smart-row' }, '<span>Smart <i>x</i>:</span>');
+      p.smartX.forEach(function(sxObj){
+        var sb = MX.el('button', {
+          type: 'button',
+          'class': 'btn sm' + (sxObj.x === testX ? ' on' : ''),
+          'data-sx': String(sxObj.x),
+          title: sxObj.tip
+        }, '<i>x</i> = ' + MX.num(sxObj.x));
+        sb.addEventListener('click', function(){
+          testX = sxObj.x;
+          testSlider.value = testX;
+          testSlider.refresh();
+        });
+        sRow.appendChild(sb);
+      });
+      ctl.appendChild(sRow);
+    }
+
+    var btnRow = MX.el('div', { 'class': 'controls', style: 'margin:4px 0' });
+    var btnSolve = MX.el('button', { 'class': 'btn sm', type: 'button' }, 'Match Identity');
+    btnSolve.addEventListener('click', function(){
+      var k;
+      for (k in p.solve){
+        if (Object.prototype.hasOwnProperty.call(p.solve, k)){
+          state[k] = p.solve[k];
+          if (paramSliders[k]){ paramSliders[k].value = state[k]; paramSliders[k].refresh(); }
+        }
+      }
+      draw();
+    });
+    var btnReset = MX.el('button', { 'class': 'btn ghost sm', type: 'button' }, 'Reset');
+    btnReset.addEventListener('click', function(){
+      resetState();
+      buildControls();
+      draw();
+    });
+    btnRow.appendChild(btnSolve);
+    btnRow.appendChild(btnReset);
+    ctl.appendChild(btnRow);
+  }
+
+  presets.forEach(function(pr, idx){
+    var b = MX.el('button', { type: 'button', 'class': idx === 0 ? 'on' : '' }, pr.label);
+    b.addEventListener('click', function(){
+      curIdx = idx;
+      MX.qa('button', presetBox).forEach(function(x){ x.classList.remove('on'); });
+      b.classList.add('on');
+      resetState();
+      buildControls();
+      draw();
+    });
+    presetBox.appendChild(b);
+  });
+
+  [
+    { id: 'cmp', label: 'Method 1: Comparing Coefficients' },
+    { id: 'sub', label: 'Method 2: Smart Substitution' }
+  ].forEach(function(m, idx){
+    var b = MX.el('button', { type: 'button', 'class': idx === 0 ? 'on' : '' }, m.label);
+    b.addEventListener('click', function(){
+      method = m.id;
+      MX.qa('button', methodBox).forEach(function(x){ x.classList.remove('on'); });
+      b.classList.add('on');
+      buildControls();
+      draw();
+    });
+    methodBox.appendChild(b);
+  });
+
+  resetState();
+  buildControls();
   draw();
 }
 
@@ -1963,7 +2458,7 @@ function quizzes(){
       answer: 0,
       solution_html: 'H.C.F. = <span class="math">6<i>ab</i></span>, so <span class="math">12<i>a</i><sup>2</sup><i>b</i> &minus; 18<i>ab</i><sup>2</sup> = 6<i>ab</i>(2<i>a</i> &minus; 3<i>b</i>)</span>.' },
     { level: 1,
-      question_html: 'Factorize <span class="math">5<i>x</i> &minus; 15<i>y</i></span>.',
+      question_html: 'Factorize <span class="math">5<i>x</i> &minus; 15<i>y</i></span>. <span style="color:var(--muted);font-size:.88rem">(enter without <code>*</code>, e.g. <code>2(a-3b)</code>)</span>',
       accept: ['5(x-3y)'],
       solution_html: 'Take out the common factor 5: <span class="math">5(<i>x</i> &minus; 3<i>y</i>)</span>.' },
     { level: 2,
@@ -2043,7 +2538,7 @@ function quizzes(){
       answer: 1,
       solution_html: '<span class="math">(7<i>x</i>)<sup>2</sup> &minus; (4<i>y</i>)<sup>2</sup> = (7<i>x</i> + 4<i>y</i>)(7<i>x</i> &minus; 4<i>y</i>)</span>.' },
     { level: 1,
-      question_html: 'Factorize <span class="math"><i>x</i><sup>2</sup> &minus; 81</span>.',
+      question_html: 'Factorize <span class="math"><i>x</i><sup>2</sup> &minus; 81</span>. <span style="color:var(--muted);font-size:.88rem">(enter without <code>*</code>, e.g. <code>(x+4)(x-4)</code>)</span>',
       accept: ['(x+9)(x-9)', '(x-9)(x+9)'],
       solution_html: '<span class="math"><i>x</i><sup>2</sup> &minus; 9<sup>2</sup> = (<i>x</i> + 9)(<i>x</i> &minus; 9)</span>.' },
     { level: 2,
@@ -2069,7 +2564,7 @@ function quizzes(){
   ]);
 }
 
-[ex21a, ex21b, ex22a, ex22b, ex23a, ex23b, ex23c, quizzes].forEach(function(f){
+[ex21a, ex21b, app21b, ex22a, ex22b, ex23a, ex23b, ex23c, quizzes].forEach(function(f){
   try { f(); } catch (e) { MX.reportError(f.name + ': ' + e.message); }
 });
 })();

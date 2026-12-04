@@ -35,6 +35,7 @@
   --warn:#b45309;--warn:light-dark(#b45309,#fbbf24);
   --warn-bg:#fef3c7;--warn-bg:light-dark(#fef3c7,#451a03);
   --explore:#7c3aed;--explore:light-dark(#7c3aed,#a78bfa);
+  --explore-btn:#7c3aed;--explore-btn:light-dark(#7c3aed,#6d28d9);
   --explore-bg:#f5f3ff;--explore-bg:light-dark(#f5f3ff,#1e1635);
   --explore-border:#ddd6fe;--explore-border:light-dark(#ddd6fe,#4c1d95);
   --think-border:#e9d5ff;--think-border:light-dark(#e9d5ff,#5b21b6);
@@ -118,8 +119,9 @@ main>.sec:not(:first-child){content-visibility:auto;contain-intrinsic-size:auto 
 @container (max-width:560px){.stage{flex-direction:column}.stage .side{width:100%}}
 .controls{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;margin:10px 0}
 .slider{display:flex;align-items:center;gap:8px;font-size:.95rem}
-.slider input[type=range]{width:170px;accent-color:var(--explore)}
-.sl-val{min-width:3.2em;font-weight:600;font-variant-numeric:tabular-nums}
+.sl-lab{white-space:nowrap}
+.slider input[type=range]{width:145px;max-width:100%;accent-color:var(--explore)}
+.sl-val{min-width:3.2em;font-weight:600;font-variant-numeric:tabular-nums;white-space:nowrap}
 .readout{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:10px 14px;font-variant-numeric:tabular-nums;margin:8px 0}
 .readout table{border-collapse:collapse}
 .readout td,.readout th{padding:3px 10px;border-bottom:1px solid var(--line);text-align:left}
@@ -170,8 +172,9 @@ table.data th{background:var(--surface-2)}
 .ggb-card .btn{background:var(--ggb);border-color:var(--ggb);color:#fff}
 .ggb-card .btn.ghost{background:var(--surface);color:var(--ggb)}
 .ggb-note{color:var(--muted);font-size:.8rem}
-.ggb-frame{margin-top:12px;overflow:auto;background:#ffffff;border-radius:10px}
-.ggb-frame iframe{display:block;border:0;max-width:100%}
+.ggb-frame{margin-top:12px;overflow:hidden;background:#ffffff;border:1px solid var(--line);border-radius:10px;position:relative;max-width:100%}
+.ggb-frame iframe{display:block;border:0;max-width:none;transform-origin:0 0}
+.ggb-scale-note{font-size:.78rem;color:var(--muted);margin-top:6px}
 /* ---------- Quick-check quiz ---------- */
 .quiz{border:1px solid var(--line);border-radius:var(--radius);padding:14px 16px;margin:18px 0;background:var(--surface-2)}
 .quiz-head{font-weight:700;color:var(--ok);margin-bottom:6px}
@@ -208,7 +211,14 @@ table.data th{background:var(--surface-2)}
 .sys-brace{font-size:2.45em;line-height:1;font-weight:300;color:var(--muted);font-family:"Times New Roman",serif;user-select:none}
 .sys-lines{display:flex;flex-direction:column;gap:3px;font-family:"Cambria Math","Cambria","Times New Roman",serif;font-size:1.1em}
 .btn-row{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
-.btn.active{background:var(--explore);border-color:var(--explore);color:#fff}
+.btn.active{background:var(--explore-btn);border-color:var(--explore-btn);color:#fff}
+.btn.xs{padding:2px 7px;font-size:.78rem}
+.tov-table{width:100%;border-collapse:collapse;margin:6px 0;font-size:.88rem}
+.tov-table th,.tov-table td{padding:4px 6px;border-bottom:1px solid var(--line);text-align:center}
+.tov-table tr.plotted{background:var(--tint)}
+.tov-table tr.offgrid{opacity:.68}
+.legend-row{display:flex;flex-wrap:wrap;gap:10px;font-size:.84rem;margin:4px 0}
+.legend-dot{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:4px;vertical-align:middle}
 .badge-ok{display:inline-block;padding:2px 9px;border-radius:999px;background:var(--ok-bg);color:var(--ok);font-size:.82rem;font-weight:700}
 .badge-bad{display:inline-block;padding:2px 9px;border-radius:999px;background:var(--bad-bg);color:var(--bad);font-size:.82rem;font-weight:700}
 .badge-warn{display:inline-block;padding:2px 9px;border-radius:999px;background:var(--warn-bg);color:var(--warn);font-size:.82rem;font-weight:700}
@@ -289,7 +299,7 @@ table.data th{background:var(--surface-2)}
         </ol>
       </div>
 
-      <div class="ggb-card" data-ggb="b6GvF2en" data-title="Role of a, b and c in general equation of a line ax+by+c=0" data-author="Mathguru" data-h="480">
+      <div class="ggb-card" data-ggb="b6GvF2en" data-w="600" data-h="400" data-title="Role of a, b and c in general equation of a line ax+by+c=0" data-author="Mathguru">
         <p>Adjust the sliders for <span class="math"><i>a</i></span>, <span class="math"><i>b</i></span> and <span class="math"><i>c</i></span> in <span class="math"><i>ax</i> + <i>by</i> + <i>c</i> = 0</span>. Observe what happens when <span class="math"><i>a</i> = 0</span> or <span class="math"><i>b</i> = 0</span>.</p>
       </div>
     </div>
@@ -316,8 +326,20 @@ table.data th{background:var(--surface-2)}
         </table>
       </div>
 
-      <div class="ggb-card" data-ggb="vHeRqsrz" data-title="Table of Points for a Linear Equation" data-author="Dave Johnston / GreenMaths" data-h="480">
-        <p>Explore how each <span class="math">(<i>x</i>, <i>y</i>)</span> row in the table of values produces a point on the coordinate plane.</p>
+      <div class="explore" id="card-app91b">
+        <h4>Exploration 9.1B &nbsp;Linear Equation Table-of-Values &amp; Plotting Lab</h4>
+        <p class="task">Adjust <span class="math"><i>a</i>, <i>b</i>, <i>c</i></span> (or pick a preset), plot ordered pairs from the live table one by one, draw the straight line through them, and test an off-line distractor point.</p>
+        <div class="btn-row" id="app91b-pre"></div>
+        <div class="controls" id="app91b-ctl"></div>
+        <div class="btn-row" id="app91b-actions"></div>
+        <div class="stage">
+          <svg id="app91b" viewBox="0 0 600 320" aria-label="Interactive table of values and point-plotting coordinate plane"></svg>
+          <div class="side">
+            <div class="readout" id="app91b-table"></div>
+            <div class="readout" id="app91b-out"></div>
+          </div>
+        </div>
+        <p class="think">Why do all 5 plotted pairs from the table lie on a single straight line, whereas the distractor point <span class="math"><i>D</i></span> lies off the line?</p>
       </div>
     </div>
 
@@ -360,10 +382,6 @@ table.data th{background:var(--surface-2)}
         </ul>
       </div>
 
-      <div class="ggb-card" data-ggb="M2wgERbB" data-title="Linear Equations &amp; Points" data-author="GreenMaths" data-h="480">
-        <p>Plot points and verify directly on GeoGebra whether they lie on the straight line of the given linear equation.</p>
-      </div>
-
       <div data-quiz="q9-1"></div>
     </div>
   </section>
@@ -393,8 +411,8 @@ table.data th{background:var(--surface-2)}
         </ul>
       </div>
 
-      <div class="ggb-card" data-ggb="UC8m9zkS" data-title="Simultaneous Linear Equations 聯立二元一次方程" data-author="Alex CHIK / Cristina Masotta" data-h="500">
-        <p>Compare the graphs of the two equations and observe the special meaning of the point shared by both lines.</p>
+      <div class="ggb-card" data-ggb="GRKKVEP6" data-w="1000" data-h="690" data-title="Simultaneous Linear Equations 聯立二元一次方程" data-author="Alex CHIK (gMath)">
+        <p>Compare the graphs of the two linear equations (<span class="zh">聯立二元一次方程</span>) and observe how the point shared by both lines satisfies both equations simultaneously.</p>
       </div>
     </div>
 
@@ -428,8 +446,8 @@ table.data th{background:var(--surface-2)}
            3. The two straight lines intersect at <span class="math">(2, 2)</span>. Hence the solution is <span class="math"><b><i>x</i> = 2, <i>y</i> = 2</b></span>.</p>
       </div>
 
-      <div class="ggb-card" data-ggb="DtcsHYgS" data-title="Solving Simultaneous Linear Equations Graphically" data-author="David Smith" data-h="500">
-        <p>Move the sliders to build different pairs of linear equations and read off their point of intersection.</p>
+      <div class="ggb-card" data-ggb="mtccszrn" data-w="1000" data-h="690" data-title="Simultaneous Linear Equations: Graphical Method 聯立二元一次方程：圖解法" data-author="Alex CHIK (gMath)">
+        <p>Explore the two straight-line graphs (<span class="zh">圖解法</span>), read the coordinates of their intersection point graphically, and verify that this point satisfies both equations.</p>
       </div>
     </div>
 
@@ -454,8 +472,8 @@ table.data th{background:var(--surface-2)}
         <p class="think">At <span class="math">1&times;</span> zoom, could you tell the difference between <span class="math"><i>x</i> = 2.1</span> and the exact fraction? Why do we need algebraic methods in Section 9.3?</p>
       </div>
 
-      <div class="ggb-card" data-ggb="Rz6KMDFk" data-title="Graphical and Algebraic System of Equations Solver" data-author="GeoGebra Community" data-h="500">
-        <p>Compare the graphical intersection estimate with the exact algebraic solution for any system you enter.</p>
+      <div class="ggb-card" data-ggb="Rz6KMDFk" data-w="1382" data-h="647" data-title="Graphical and Algebraic System of Equations Solver" data-author="GeoGebra Community">
+        <p>Compare the graphical intersection estimate with the exact algebraic solution for any system you enter. <i>(Tablet tip: if controls look small, use Fullscreen or <b>Open on geogebra.org</b>.)</i></p>
       </div>
 
       <div data-quiz="q9-2"></div>
@@ -500,8 +518,8 @@ table.data th{background:var(--surface-2)}
         <p class="think">Why is it important to put brackets around the substituted expression when multiplying by a coefficient or subtracting?</p>
       </div>
 
-      <div class="ggb-card" data-ggb="D9eaNgSQ" data-title="Solving Systems of Equations by Substitution" data-author="GeoGebra Community" data-h="500">
-        <p>Practise generating and checking step-by-step substitution solutions on GeoGebra.</p>
+      <div class="ggb-card" data-ggb="D9eaNgSQ" data-w="1456" data-h="706" data-title="Solving Systems of Equations by Substitution" data-author="GeoGebra Community">
+        <p>Practise generating and checking step-by-step substitution solutions on GeoGebra. <i>(Tablet tip: if controls look small, use Fullscreen or <b>Open on geogebra.org</b>.)</i></p>
       </div>
 
       <div data-quiz="q9-3a"></div>
@@ -539,7 +557,7 @@ table.data th{background:var(--surface-2)}
         <p class="think">How do you decide quickly whether to <b>add</b> or <b>subtract</b> two equations once a coefficient is matched?</p>
       </div>
 
-      <div class="ggb-card" data-ggb="MXa3HKy3" data-title="Simultaneous Equations: Elimination" data-author="Darren Green &amp; David T." data-h="500">
+      <div class="ggb-card" data-ggb="MXa3HKy3" data-w="1000" data-h="630" data-title="Simultaneous Equations: Elimination" data-author="Darren Green &amp; David T.">
         <p>Scale the equations to match coefficients and verify how elimination produces the exact intersection.</p>
       </div>
 
@@ -594,7 +612,7 @@ table.data th{background:var(--surface-2)}
         </ul>
       </div>
 
-      <div class="ggb-card" data-ggb="yFrWprjR" data-title="Types of solutions to systems of linear equations" data-author="Thomas Gebbie" data-h="500">
+      <div class="ggb-card" data-ggb="yFrWprjR" data-w="553" data-h="546" data-title="Types of solutions to systems of linear equations" data-author="Thomas Gebbie">
         <p>Change the equations on GeoGebra to observe unique, zero, and infinitely many solutions geometrically.</p>
       </div>
 
@@ -673,11 +691,21 @@ table.data th{background:var(--surface-2)}
       </div>
     </div>
 
-    <div class="ggb-card" data-ggb="gmejebzs" data-title="Word Problems by Graphing Systems" data-author="GeoGebra Community" data-h="500">
-      <p>Model word problems as two straight-line graphs and find the break-even or target intersection point.</p>
+    <div class="explore" id="card-app94">
+      <h4>Exploration 9.4B &nbsp;HK Real-Life Break-Even &amp; Simultaneous Word Problem Grapher</h4>
+      <p class="task">Switch between three Hong Kong daily-life scenarios, adjust the linear cost/revenue sliders, and inspect the <b>break-even intersection</b> and shaded comparison regions.</p>
+      <div class="btn-row" id="app94-pre"></div>
+      <div class="controls" id="app94-ctl"></div>
+      <div class="stage">
+        <svg id="app94" viewBox="0 0 600 320" aria-label="First-quadrant break-even graph for Hong Kong simultaneous equation scenarios"></svg>
+        <div class="side">
+          <div class="readout" id="app94-out"></div>
+        </div>
+      </div>
+      <p class="think">How does the slope (rate per ride, per GB, or per ticket) determine which option is better to the left and right of the break-even point?</p>
     </div>
 
-    <div class="ggb-card" data-ggb="gQjngES4" data-title="Mixtures and Solutions" data-author="rpal" data-h="500">
+    <div class="ggb-card" data-ggb="gQjngES4" data-w="1366" data-h="631" data-title="Mixtures and Solutions" data-author="rpal">
       <p>Explore how mixing two concentrations or prices produces a weighted average between the two components.</p>
     </div>
 
@@ -814,10 +842,12 @@ MX.slider = function(parent, o){
   var inp = MX.el('input', { type: 'range', min: o.min, max: o.max, step: o.step || 1, value: o.value });
   var out = MX.el('output', { 'class': 'sl-val' });
   wrap.appendChild(inp); wrap.appendChild(out); p.appendChild(wrap);
-  function upd(){ var v = parseFloat(inp.value); out.innerHTML = o.format ? o.format(v) : String(v); if (o.onInput) o.onInput(v); }
+  function showVal(){ var v = parseFloat(inp.value); out.innerHTML = o.format ? o.format(v) : String(v); }
+  function upd(){ showVal(); if (o.onInput) o.onInput(parseFloat(inp.value)); }
   inp.addEventListener('input', upd);
   inp.refresh = upd;
-  if (!o.silent) upd();
+  showVal();
+  if (!o.silent && o.onInput) o.onInput(parseFloat(inp.value));
   return inp;
 };
 
@@ -910,7 +940,7 @@ MX.quiz = function(id, items){
 };
 
 /* ---- GeoGebra sample cards (lazy-loaded; page works fully offline without them) ----
-   <div class="ggb-card" data-ggb="MATERIAL_ID" data-title="..." data-author="..." data-h="520"><p>Task...</p></div> */
+   <div class="ggb-card" data-ggb="MATERIAL_ID" data-w="1000" data-h="690" data-title="..." data-author="..."><p>Task...</p></div> */
 MX.ggbInit = function(){
   MX.qa('.ggb-card[data-ggb]').forEach(function(c){
     if (c.getAttribute('data-ready')) return;
@@ -918,26 +948,70 @@ MX.ggbInit = function(){
     var id = c.getAttribute('data-ggb');
     var title = c.getAttribute('data-title') || 'GeoGebra applet';
     var author = c.getAttribute('data-author');
-    var h = parseInt(c.getAttribute('data-h') || '520', 10);
+    var rawW = parseInt(c.getAttribute('data-w') || '0', 10);
+    var nh = parseInt(c.getAttribute('data-h') || '520', 10);
+    var stb = c.getAttribute('data-stb') === '1';
+    var ai = c.getAttribute('data-ai') === '1';
+    var mb = c.getAttribute('data-mb') === '1';
+    var sri = c.getAttribute('data-sri') !== '0';
+    var sdz = c.getAttribute('data-sdz') !== '0';
     var url = 'https://www.geogebra.org/m/' + id;
     var task = c.innerHTML;
     c.innerHTML = '<div class="ggb-head"><span class="ggb-badge">GeoGebra</span><b></b>' + (author ? '<span class="ggb-by"></span>' : '') + '</div>' +
       '<div class="ggb-task">' + task + '</div>' +
       '<div class="ggb-actions"><button class="btn ggb-load" type="button">&#9654; Load applet here</button>' +
       '<a class="btn ghost" target="_blank" rel="noopener">Open on geogebra.org &#8599;</a><span class="ggb-note">Requires internet</span></div>' +
-      '<div class="ggb-frame" hidden></div>';
+      '<div class="ggb-frame" hidden></div><div class="ggb-scale-note" hidden></div>';
     c.querySelector('.ggb-head b').textContent = title;
     if (author) c.querySelector('.ggb-by').textContent = 'by ' + author;
     c.querySelector('a.btn').setAttribute('href', url);
     c.querySelector('.ggb-load').addEventListener('click', function(){
       var f = c.querySelector('.ggb-frame');
+      var note = c.querySelector('.ggb-scale-note');
       f.hidden = false;
-      var w = Math.max(300, Math.min(1000, Math.round(c.clientWidth - 34)));
-      var src = 'https://www.geogebra.org/material/iframe/id/' + id + '/width/' + w + '/height/' + h +
-        '/border/888888/sfsb/true/smb/false/stb/false/stbh/false/ai/false/asb/false/sri/false/rc/false/ld/false/sdz/false/ctl/false';
+      var availW = Math.max(260, Math.floor((c.clientWidth || 720) - 34));
+      var nw = rawW > 0 ? rawW : Math.max(850, Math.min(1000, availW));
+      var extraH = (stb ? 54 : 0) + (ai ? 46 : 0) + (mb ? 40 : 0);
+      var totalH = nh + extraH;
+      var src = 'https://www.geogebra.org/material/iframe/id/' + id + '/width/' + nw + '/height/' + totalH +
+        '/border/888888/sfsb/true/smb/' + (mb ? 'true' : 'false') +
+        '/stb/' + (stb ? 'true' : 'false') + '/stbh/false' +
+        '/ai/' + (ai ? 'true' : 'false') + '/asb/false' +
+        '/sri/' + (sri ? 'true' : 'false') + '/rc/false/ld/false' +
+        '/sdz/' + (sdz ? 'true' : 'false') + '/ctl/false';
       MX.clear(f);
-      var fr = MX.el('iframe', { src: src, width: w, height: h, allowfullscreen: '', title: title, loading: 'lazy' });
+      var fr = MX.el('iframe', { src: src, width: nw, height: totalH, allowfullscreen: '', title: title, loading: 'lazy' });
+      fr.style.width = nw + 'px';
+      fr.style.height = totalH + 'px';
       f.appendChild(fr);
+      function fit(){
+        if (f.hidden || !fr.parentNode) return;
+        var cur = Math.max(260, Math.floor((c.clientWidth || nw) - 34));
+        var sc = Math.min(1, cur / nw);
+        f.style.width = Math.round(nw * sc) + 'px';
+        f.style.height = Math.round(totalH * sc) + 'px';
+        fr.style.transform = sc < 0.999 ? 'scale(' + sc.toFixed(4) + ')' : 'none';
+        if (note){
+          if (sc < 0.65){
+            note.hidden = false;
+            note.textContent = 'Scaled to ' + Math.round(sc * 100) + '% to show full figure \u2014 use Fullscreen or Open on geogebra.org for larger controls.';
+          } else {
+            note.hidden = true;
+          }
+        }
+      }
+      c._mxFit = fit;
+      fit();
+      if (!c._mxFitWired){
+        c._mxFitWired = true;
+        if (window.ResizeObserver){
+          var ro = new ResizeObserver(function(){ if (c._mxFit) c._mxFit(); });
+          ro.observe(c);
+        } else {
+          var rt = null;
+          window.addEventListener('resize', function(){ clearTimeout(rt); rt = setTimeout(function(){ if (c._mxFit) c._mxFit(); }, 120); });
+        }
+      }
       this.innerHTML = '&#8635; Reload applet';
     });
   });
@@ -1863,6 +1937,617 @@ function ex94(){
   draw();
 }
 
+/* ---------- Exploration 9.1B: Table-of-Values & Plotting Lab ---------- */
+function app91b(){
+  var svg = document.getElementById('app91b');
+  var preBox = document.getElementById('app91b-pre');
+  var ctlBox = document.getElementById('app91b-ctl');
+  var actBox = document.getElementById('app91b-actions');
+  var tabBox = document.getElementById('app91b-table');
+  var outBox = document.getElementById('app91b-out');
+
+  var W = 600, H = 320, padL = 36, padR = 26, padT = 22, padB = 26;
+  var xmin = -8.7, xmax = 8.7, ymin = -8.7, ymax = 8.7;
+  var gridMax = 8;
+  var plane = makePlane(svg, { w: W, h: H, xmin: xmin, xmax: xmax, ymin: ymin, ymax: ymax, step: 1, labelStep: 2, padL: padL, padR: padR, padT: padT, padB: padB });
+  var lineEl = MX.svg('line', { stroke: '#2563eb', 'stroke-width': 2.8, 'stroke-linecap': 'round', display: 'none' }, plane.gLine);
+  var ptsLayer = MX.svg('g', null, plane.gFg);
+
+  var st = { a: 2, b: 1, c: -4, plotted: [true, false, true, false, false], showLine: false, showDistractor: false, lineHint: false };
+
+  var presets = [
+    { label: '2<i>x</i> + <i>y</i> &minus; 4 = 0', a: 2, b: 1, c: -4 },
+    { label: '<i>x</i> &minus; 2<i>y</i> + 2 = 0', a: 1, b: -2, c: 2 },
+    { label: '<i>y</i> = 3', a: 0, b: 1, c: -3 },
+    { label: '<i>x</i> = &minus;2', a: 1, b: 0, c: 2 }
+  ];
+
+  var sA, sB, sC;
+  presets.forEach(function(pr){
+    var b = MX.el('button', { 'class': 'btn ghost sm', type: 'button' }, pr.label);
+    b.addEventListener('click', function(){
+      st.a = pr.a; st.b = pr.b; st.c = pr.c;
+      st.plotted = [true, false, true, false, false];
+      st.showLine = false;
+      st.showDistractor = false;
+      st.lineHint = false;
+      sA.value = st.a; sB.value = st.b; sC.value = st.c;
+      sA.refresh(); sB.refresh(); sC.refresh();
+      draw();
+    });
+    preBox.appendChild(b);
+  });
+
+  sA = MX.slider(ctlBox, {
+    label: '<i>a</i> =', min: -4, max: 4, step: 1, value: st.a, silent: true,
+    format: function(v){ return MX.num(v, 0); },
+    onInput: function(v){
+      st.a = v;
+      st.lineHint = false;
+      if (st.a === 0 && st.b === 0){ st.b = 1; sB.value = 1; sB.refresh(); return; }
+      draw();
+    }
+  });
+  sB = MX.slider(ctlBox, {
+    label: '<i>b</i> =', min: -4, max: 4, step: 1, value: st.b, silent: true,
+    format: function(v){ return MX.num(v, 0); },
+    onInput: function(v){
+      st.b = v;
+      st.lineHint = false;
+      if (st.a === 0 && st.b === 0){ st.a = 1; sA.value = 1; sA.refresh(); return; }
+      draw();
+    }
+  });
+  sC = MX.slider(ctlBox, {
+    label: '<i>c</i> =', min: -8, max: 8, step: 1, value: st.c, silent: true,
+    format: function(v){ return MX.num(v, 0); },
+    onInput: function(v){ st.c = v; st.lineHint = false; draw(); }
+  });
+
+  var bPlotAll = MX.el('button', { 'class': 'btn ghost sm', type: 'button' }, 'Plot All Points');
+  var bClear = MX.el('button', { 'class': 'btn ghost sm', type: 'button' }, 'Clear Points');
+  var bLine = MX.el('button', { 'class': 'btn ghost sm', type: 'button' }, 'Draw Line Through Points');
+  var bDist = MX.el('button', { 'class': 'btn ghost sm', type: 'button' }, 'Test Off-Line Distractor Point');
+
+  bPlotAll.addEventListener('click', function(){
+    st.plotted = [true, true, true, true, true];
+    st.lineHint = false;
+    draw();
+  });
+  bClear.addEventListener('click', function(){
+    st.plotted = [false, false, false, false, false];
+    st.showLine = false;
+    st.lineHint = false;
+    draw();
+  });
+  bLine.addEventListener('click', function(){
+    var plottedCount = st.plotted.filter(Boolean).length;
+    if (!st.showLine && plottedCount === 0){
+      st.lineHint = true;
+      draw();
+      return;
+    }
+    st.lineHint = false;
+    st.showLine = !st.showLine;
+    draw();
+  });
+  bDist.addEventListener('click', function(){
+    st.showDistractor = !st.showDistractor;
+    st.lineHint = false;
+    draw();
+  });
+
+  [bPlotAll, bClear, bLine, bDist].forEach(function(b){ actBox.appendChild(b); });
+
+  function svgNumStr(val){
+    var r = MX.round(val, 2);
+    if (r === 0) return '0';
+    return (r < 0 ? '\u2212' : '') + String(Math.abs(r));
+  }
+
+  function getRows(){
+    var vals = [-2, -1, 0, 1, 2];
+    var rows = [];
+    if (st.b !== 0){
+      vals.forEach(function(xv){
+        rows.push({ x: xv, y: (-st.c - st.a * xv) / st.b });
+      });
+    } else {
+      var xConst = -st.c / st.a;
+      vals.forEach(function(yv){
+        rows.push({ x: xConst, y: yv });
+      });
+    }
+    return rows;
+  }
+
+  function pickDistractor(rows){
+    var cands = [[2, 3], [-3, 2], [3, -2], [-2, -3], [4, 1], [-4, -1], [1, -4], [-1, 4], [0, 0], [3, 3], [-3, -3], [1, 1]];
+    var norm = Math.hypot(st.a, st.b) || 1;
+    var best = { x: 2, y: 3, score: -1 };
+    cands.forEach(function(pt){
+      var lhs = st.a * pt[0] + st.b * pt[1] + st.c;
+      var dist = Math.abs(lhs) / norm;
+      var sameAsRow = rows.some(function(r){ return Math.abs(r.x - pt[0]) < 0.4 && Math.abs(r.y - pt[1]) < 0.4; });
+      if (Math.abs(lhs) > 0.25 && !sameAsRow){
+        var sc = Math.min(dist, 3.5);
+        if (sc > best.score){ best = { x: pt[0], y: pt[1], score: sc }; }
+      }
+    });
+    return { x: best.x, y: best.y };
+  }
+
+  function placeLabel(px, py, txt, color, placed, idx, isVert){
+    var w = txt.length * 6.5 + 8;
+    var h = 14;
+    var cands;
+    if (isVert){
+      cands = idx % 2 === 0
+        ? [{ dx: 10, dy: 4, anc: 'start' }, { dx: -10, dy: 4, anc: 'end' }, { dx: 12, dy: -10, anc: 'start' }, { dx: -12, dy: 16, anc: 'end' }]
+        : [{ dx: -10, dy: 4, anc: 'end' }, { dx: 10, dy: 4, anc: 'start' }, { dx: -12, dy: -10, anc: 'end' }, { dx: 12, dy: 16, anc: 'start' }];
+    } else {
+      cands = idx % 2 === 0
+        ? [{ dx: 0, dy: -11, anc: 'middle' }, { dx: 8, dy: -10, anc: 'start' }, { dx: -8, dy: -10, anc: 'end' }, { dx: 0, dy: 19, anc: 'middle' }, { dx: 10, dy: 18, anc: 'start' }, { dx: -10, dy: 18, anc: 'end' }]
+        : [{ dx: 0, dy: 19, anc: 'middle' }, { dx: 8, dy: 18, anc: 'start' }, { dx: -8, dy: 18, anc: 'end' }, { dx: 0, dy: -11, anc: 'middle' }, { dx: 10, dy: -10, anc: 'start' }, { dx: -10, dy: -10, anc: 'end' }];
+    }
+    var chosen = null;
+    for (var i = 0; i < cands.length; i++){
+      var c = cands[i];
+      var tx = px + c.dx, ty = py + c.dy;
+      var x1 = c.anc === 'start' ? tx : (c.anc === 'end' ? tx - w : tx - w / 2);
+      var x2 = x1 + w;
+      var y1 = ty - h + 2, y2 = ty + 2;
+      if (x1 < padL + 2 || x2 > W - padR - 2 || y1 < padT + 2 || y2 > H - padB - 2) continue;
+      var clash = placed.some(function(b){ return !(x2 < b.x1 - 2 || x1 > b.x2 + 2 || y2 < b.y1 - 2 || y1 > b.y2 + 2); });
+      if (!clash){ chosen = { tx: tx, ty: ty, anc: c.anc, box: { x1: x1, y1: y1, x2: x2, y2: y2 } }; break; }
+    }
+    if (!chosen){
+      var fb = cands[0];
+      var fx = MX.clamp(px + fb.dx, padL + w / 2 + 2, W - padR - w / 2 - 2);
+      var fy = MX.clamp(py + fb.dy, padT + h, H - padB - 2);
+      chosen = { tx: fx, ty: fy, anc: fb.anc, box: { x1: fx - w / 2, y1: fy - h, x2: fx + w / 2, y2: fy } };
+    }
+    placed.push(chosen.box);
+    var t = MX.svg('text', {
+      x: chosen.tx, y: chosen.ty, 'text-anchor': chosen.anc,
+      fill: color, 'font-size': 11.5, 'font-weight': 700,
+      'font-family': '"Segoe UI", sans-serif',
+      stroke: '#ffffff', 'stroke-width': 3.5, 'paint-order': 'stroke'
+    }, ptsLayer);
+    t.textContent = txt;
+  }
+
+  function draw(){
+    MX.clear(ptsLayer);
+    bLine.classList.toggle('active', st.showLine);
+    bLine.textContent = st.showLine ? 'Hide Straight Line' : 'Draw Line Through Points';
+    bDist.classList.toggle('active', st.showDistractor);
+
+    var seg = clipLine(st.a, st.b, st.c, xmin, xmax, ymin, ymax);
+    if (st.showLine && seg){
+      var p1 = plane.toPx(seg[0].x, seg[0].y), p2 = plane.toPx(seg[1].x, seg[1].y);
+      MX.attr(lineEl, { x1: p1.x, y1: p1.y, x2: p2.x, y2: p2.y, display: '' });
+    } else {
+      MX.attr(lineEl, { display: 'none' });
+    }
+
+    var rows = getRows();
+    var placed = [];
+    var plottedList = [];
+
+    rows.forEach(function(r, idx){
+      var inView = r.x >= -gridMax - 1e-6 && r.x <= gridMax + 1e-6 && r.y >= -gridMax - 1e-6 && r.y <= gridMax + 1e-6;
+      if (st.plotted[idx]){
+        plottedList.push({ idx: idx + 1, x: r.x, y: r.y, inView: inView });
+        if (inView){
+          var sp = plane.toPx(r.x, r.y);
+          MX.svg('circle', { cx: sp.x, cy: sp.y, r: 5.5, fill: '#2563eb', stroke: '#ffffff', 'stroke-width': 2 }, ptsLayer);
+          placeLabel(sp.x, sp.y, '(' + svgNumStr(r.x) + ', ' + svgNumStr(r.y) + ')', '#1e40af', placed, idx, st.b === 0);
+        }
+      }
+    });
+
+    var distPt = pickDistractor(rows);
+    if (st.showDistractor){
+      var dp = plane.toPx(distPt.x, distPt.y);
+      MX.svg('circle', { cx: dp.x, cy: dp.y, r: 6, fill: '#dc2626', stroke: '#ffffff', 'stroke-width': 2 }, ptsLayer);
+      MX.svg('line', { x1: dp.x - 4, y1: dp.y - 4, x2: dp.x + 4, y2: dp.y + 4, stroke: '#ffffff', 'stroke-width': 1.8 }, ptsLayer);
+      MX.svg('line', { x1: dp.x - 4, y1: dp.y + 4, x2: dp.x + 4, y2: dp.y - 4, stroke: '#ffffff', 'stroke-width': 1.8 }, ptsLayer);
+      placeLabel(dp.x, dp.y, 'D(' + svgNumStr(distPt.x) + ', ' + svgNumStr(distPt.y) + ')', '#b91c1c', placed, 9, false);
+    }
+
+    /* Render Table of Values with clickable Plot buttons */
+    MX.clear(tabBox);
+    tabBox.appendChild(MX.el('div', null, '<b>Table of Values</b> (' + (st.b === 0 ? 'choose <i>y</i>' : 'choose <i>x</i>') + '):'));
+    var tbl = MX.el('table', { 'class': 'tov-table' });
+    var thead = MX.el('tr', null, '<th>Pt</th><th><i>x</i></th><th><i>y</i></th><th>Action</th>');
+    tbl.appendChild(thead);
+    rows.forEach(function(r, idx){
+      var inView = r.x >= -gridMax - 1e-6 && r.x <= gridMax + 1e-6 && r.y >= -gridMax - 1e-6 && r.y <= gridMax + 1e-6;
+      var tr = MX.el('tr', { 'class': (st.plotted[idx] ? 'plotted' : '') + (inView ? '' : ' offgrid') });
+      tr.appendChild(MX.el('td', null, String(idx + 1)));
+      tr.appendChild(MX.el('td', null, MX.num(r.x, 2)));
+      tr.appendChild(MX.el('td', null, MX.num(r.y, 2) + (inView ? '' : ' <small>(off)</small>')));
+      var tdBtn = MX.el('td', null);
+      var btn = MX.el('button', { 'class': 'btn ghost xs' + (st.plotted[idx] ? ' active' : ''), type: 'button' }, st.plotted[idx] ? 'Plotted &#10003;' : 'Plot Pt ' + (idx + 1));
+      btn.addEventListener('click', function(){
+        st.plotted[idx] = !st.plotted[idx];
+        st.lineHint = false;
+        if (!st.plotted.some(Boolean)) st.showLine = false;
+        draw();
+      });
+      tdBtn.appendChild(btn);
+      tr.appendChild(tdBtn);
+      tbl.appendChild(tr);
+    });
+    tabBox.appendChild(tbl);
+
+    /* Render algebraic verification readout */
+    var html = '<div><b>Equation:</b> <span class="math">' + fmtGen(st.a, st.b, st.c) + '</span></div>' +
+      '<hr style="border:0;border-top:1px solid var(--line);margin:6px 0">';
+    if (plottedList.length === 0){
+      if (st.lineHint){
+        html += '<div style="color:#b45309;font-weight:600">Plot at least two points from the Table of Values first to verify collinearity!</div>';
+      } else {
+        html += '<div>Click any <b>Plot Pt</b> button above to plot ordered pairs.</div>';
+      }
+    } else {
+      var showList = plottedList.slice(0, 3);
+      showList.forEach(function(pt){
+        var lhs = st.a * pt.x + st.b * pt.y + st.c;
+        if (Math.abs(lhs) < 1e-6) lhs = 0;
+        html += '<div>Pt ' + pt.idx + ' <span class="math">(' + MX.num(pt.x, 2) + ', ' + MX.num(pt.y, 2) + ')</span>: ' +
+          '<span class="math">LHS = ' + MX.num(lhs, 2) + '</span> <span class="badge-ok">On line</span></div>';
+      });
+      if (plottedList.length > 3){
+        html += '<div style="font-size:.85rem;color:var(--muted)">+ ' + (plottedList.length - 3) + ' more plotted point(s) also satisfy LHS = 0.</div>';
+      }
+    }
+    if (st.showDistractor){
+      var dLhs = st.a * distPt.x + st.b * distPt.y + st.c;
+      html += '<div style="margin-top:6px">Distractor <span class="math"><i>D</i>(' + MX.num(distPt.x, 0) + ', ' + MX.num(distPt.y, 0) + ')</span>: ' +
+        '<span class="math">LHS = (' + MX.num(st.a, 0) + ')(' + MX.num(distPt.x, 0) + ') + (' + MX.num(st.b, 0) + ')(' + MX.num(distPt.y, 0) + ') + (' + MX.num(st.c, 0) + ') = <b>' + MX.num(dLhs, 0) + '</b></span> ' +
+        '<span class="badge-bad">&ne; 0 (Off line!)</span></div>';
+    }
+    outBox.innerHTML = html;
+  }
+
+  sA.refresh(); sB.refresh(); sC.refresh();
+  draw();
+}
+
+/* ---------- Exploration 9.4B: HK Real-Life Break-Even Grapher ---------- */
+function app94(){
+  var svg = document.getElementById('app94');
+  var preBox = document.getElementById('app94-pre');
+  var ctlBox = document.getElementById('app94-ctl');
+  var outBox = document.getElementById('app94-out');
+
+  var hkd = 'HK\u0024';
+  var W = 600, H = 320, padL = 62, padR = 26, padT = 26, padB = 42;
+  var pw = W - padL - padR, ph = H - padT - padB;
+
+  function fmtHKD(val){
+    if (Math.abs(val - Math.round(val)) < 1e-6){
+      var r = Math.round(val);
+      return (r < 0 ? '\u2212' : '') + hkd + String(Math.abs(r));
+    }
+    var s = Math.abs(val).toFixed(2);
+    return (val < 0 && Number(s) !== 0 ? '\u2212' : '') + hkd + s;
+  }
+
+  var scenarios = [
+    {
+      label: 'Octopus: Single vs Pass',
+      xAxis: 'Rides per month (x)',
+      yAxis: 'Cost (' + hkd + ')',
+      xUnit: 'rides',
+      l1Name: 'Single Trips',
+      l2Name: 'Monthly Pass',
+      leftText: 'Single cheaper',
+      rightText: 'Pass cheaper',
+      leftFill: 'rgba(37, 99, 235, 0.12)',
+      rightFill: 'rgba(22, 163, 74, 0.14)',
+      minXMax: 80,
+      params: { m1: 12, b1: 0, m2: 2, b2: 480 },
+      sliders: [
+        { key: 'm1', label: 'Single fare:', min: 8, max: 18, step: 1, fmt: function(v){ return hkd + MX.num(v, 0); } },
+        { key: 'b2', label: 'Monthly pass:', min: 400, max: 600, step: 20, fmt: function(v){ return hkd + MX.num(v, 0); } },
+        { key: 'm2', label: 'Pass co-pay:', min: 0, max: 4, step: 1, fmt: function(v){ return hkd + MX.num(v, 0); } }
+      ],
+      decide: function(xStar, yStar){
+        return '<li>Below <b>' + MX.num(xStar, 2) + ' rides</b>: Single trips cost less.</li>' +
+          '<li>Above <b>' + MX.num(xStar, 2) + ' rides</b>: Monthly Pass saves money (break-even at <b>' + fmtHKD(yStar) + '</b>).</li>';
+      }
+    },
+    {
+      label: 'Mobile Data Plans',
+      xAxis: 'Extra data (GB)',
+      yAxis: 'Bill (' + hkd + ')',
+      xUnit: 'GB',
+      l1Name: 'Plan A',
+      l2Name: 'Plan B',
+      leftText: 'Plan A cheaper',
+      rightText: 'Plan B cheaper',
+      leftFill: 'rgba(37, 99, 235, 0.12)',
+      rightFill: 'rgba(22, 163, 74, 0.14)',
+      minXMax: 20,
+      params: { m1: 20, b1: 80, m2: 10, b2: 180 },
+      sliders: [
+        { key: 'b1', label: 'Plan A fee:', min: 60, max: 120, step: 10, fmt: function(v){ return hkd + MX.num(v, 0); } },
+        { key: 'm1', label: 'Plan A /GB:', min: 14, max: 30, step: 2, fmt: function(v){ return hkd + MX.num(v, 0); } },
+        { key: 'b2', label: 'Plan B fee:', min: 140, max: 240, step: 10, fmt: function(v){ return hkd + MX.num(v, 0); } },
+        { key: 'm2', label: 'Plan B /GB:', min: 2, max: 12, step: 2, fmt: function(v){ return hkd + MX.num(v, 0); } }
+      ],
+      decide: function(xStar, yStar){
+        return '<li>Under <b>' + MX.num(xStar, 2) + ' GB</b> extra: Choose <b>Plan A</b>.</li>' +
+          '<li>Over <b>' + MX.num(xStar, 2) + ' GB</b> extra: Choose <b>Plan B</b> (equal at <b>' + fmtHKD(yStar) + '</b>).</li>';
+      }
+    },
+    {
+      label: 'School Charity Concert',
+      xAxis: 'Tickets sold (x)',
+      yAxis: 'Amount (' + hkd + ')',
+      xUnit: 'tickets',
+      l1Name: 'Revenue',
+      l2Name: 'Total Cost',
+      leftText: 'Loss',
+      rightText: 'Profit',
+      leftFill: 'rgba(220, 38, 38, 0.12)',
+      rightFill: 'rgba(22, 163, 74, 0.14)',
+      minXMax: 250,
+      params: { m1: 60, b1: 0, m2: 20, b2: 4000 },
+      sliders: [
+        { key: 'm1', label: 'Ticket price:', min: 40, max: 100, step: 5, fmt: function(v){ return hkd + MX.num(v, 0); } },
+        { key: 'b2', label: 'Hall fixed cost:', min: 2000, max: 6000, step: 500, fmt: function(v){ return hkd + MX.num(v, 0); } },
+        { key: 'm2', label: 'Cost / ticket:', min: 10, max: 30, step: 5, fmt: function(v){ return hkd + MX.num(v, 0); } }
+      ],
+      decide: function(xStar, yStar){
+        return '<li>Sell fewer than <b>' + MX.num(xStar, 2) + ' tickets</b>: Concert runs at a <b>loss</b>.</li>' +
+          '<li>Sell more than <b>' + MX.num(xStar, 2) + ' tickets</b>: Concert makes a <b>profit</b> (break-even at <b>' + fmtHKD(yStar) + '</b>).</li>';
+      }
+    }
+  ];
+
+  var st = { idx: 0, vals: { m1: 12, b1: 0, m2: 2, b2: 480 } };
+  var scBtns = [];
+  scenarios.forEach(function(sc, i){
+    var b = MX.el('button', { 'class': 'btn ghost sm' + (i === 0 ? ' active' : ''), type: 'button' }, sc.label);
+    b.addEventListener('click', function(){
+      st.idx = i;
+      st.vals = { m1: sc.params.m1, b1: sc.params.b1, m2: sc.params.m2, b2: sc.params.b2 };
+      scBtns.forEach(function(x){ x.classList.remove('active'); });
+      b.classList.add('active');
+      rebuildSliders();
+      draw();
+    });
+    scBtns.push(b);
+    preBox.appendChild(b);
+  });
+
+  function niceStep(maxVal, targetCount){
+    var raw = maxVal / (targetCount || 5);
+    var steps = [1, 2, 5, 10, 20, 25, 50, 100, 200, 250, 500, 1000, 2000, 2500, 5000];
+    for (var i = 0; i < steps.length; i++){
+      if (steps[i] >= raw) return steps[i];
+    }
+    return Math.ceil(raw / 5000) * 5000;
+  }
+
+  function rebuildSliders(){
+    MX.clear(ctlBox);
+    var sc = scenarios[st.idx];
+    var created = [];
+    sc.sliders.forEach(function(sd){
+      var inp = MX.slider(ctlBox, {
+        label: sd.label, min: sd.min, max: sd.max, step: sd.step,
+        value: st.vals[sd.key], silent: true, format: sd.fmt,
+        onInput: function(v){ st.vals[sd.key] = v; draw(); }
+      });
+      created.push(inp);
+    });
+    created.forEach(function(inp){ inp.refresh(); });
+  }
+
+  function fmtLinear(m, b){
+    if (b === 0) return '<i>y</i> = ' + MX.num(m, 0) + '<i>x</i>';
+    return '<i>y</i> = ' + MX.num(m, 0) + '<i>x</i> + ' + MX.num(b, 0);
+  }
+
+  function exactFracHtml(num, den){
+    var g = MX.gcd(Math.round(num), Math.round(den)) || 1;
+    var n = Math.round(num) / g, d = Math.round(den) / g;
+    if (d < 0){ n = -n; d = -d; }
+    if (d === 1) return '<b>' + MX.num(n, 0) + '</b>';
+    return '<b>' + MX.frac(MX.num(n, 0), MX.num(d, 0)) + '</b> (&approx; ' + MX.num(num / den, 2) + ')';
+  }
+
+  function draw(){
+    var sc = scenarios[st.idx];
+    var m1 = st.vals.m1, b1 = st.vals.b1, m2 = st.vals.m2, b2 = st.vals.b2;
+    var isParallel = Math.abs(m1 - m2) < 1e-9;
+    var xStar = isParallel ? 0 : (b2 - b1) / (m1 - m2);
+    var yStar = isParallel ? 0 : m1 * xStar + b1;
+
+    var xmaxRaw = isParallel ? sc.minXMax : Math.max(sc.minXMax, Math.ceil(Math.max(0, xStar) * 1.45));
+    var xStep = niceStep(xmaxRaw, 5);
+    var xmax = Math.ceil(xmaxRaw / xStep) * xStep;
+
+    var yMaxEnd = isParallel
+      ? Math.max(m1 * xmax + b1, m2 * xmax + b2, b1 * 1.25, b2 * 1.25, 10)
+      : Math.max(m1 * xmax + b1, m2 * xmax + b2, yStar * 1.25);
+    var yStep = niceStep(yMaxEnd, 5);
+    var ymax = Math.ceil(yMaxEnd / yStep) * yStep;
+
+    function toPx(x, y){
+      return {
+        x: padL + (x / xmax) * pw,
+        y: padT + (1 - y / ymax) * ph
+      };
+    }
+
+    MX.clear(svg);
+    var defs = MX.svg('defs', null, svg);
+    var clip = MX.svg('clipPath', { id: 'app94-clip' }, defs);
+    MX.svg('rect', { x: padL, y: padT, width: pw, height: ph }, clip);
+
+    var gGrid = MX.svg('g', null, svg);
+    var gPlot = MX.svg('g', { 'clip-path': 'url(#app94-clip)' }, svg);
+    var gFg = MX.svg('g', null, svg);
+
+    /* Gridlines & ticks */
+    for (var gx = 0; gx <= xmax + 1e-6; gx += xStep){
+      var px = toPx(gx, 0).x;
+      MX.svg('line', { x1: px, y1: padT, x2: px, y2: padT + ph, 'class': gx === 0 ? 'axis' : 'gridline' }, gGrid);
+      var tx = MX.svg('text', { x: px, y: padT + ph + 15, 'text-anchor': 'middle', 'class': 'lbl-s', 'font-size': 11 }, gGrid);
+      tx.textContent = String(Math.round(gx));
+    }
+    for (var gy = 0; gy <= ymax + 1e-6; gy += yStep){
+      var py = toPx(0, gy).y;
+      MX.svg('line', { x1: padL, y1: py, x2: padL + pw, y2: py, 'class': gy === 0 ? 'axis' : 'gridline' }, gGrid);
+      var ty = MX.svg('text', { x: padL - 7, y: py + 4, 'text-anchor': 'end', 'class': 'lbl-s', 'font-size': 11 }, gGrid);
+      ty.textContent = String(Math.round(gy));
+    }
+    MX.svg('rect', { x: padL, y: padT, width: pw, height: ph, fill: 'none', stroke: '#cbd5e1', 'stroke-width': 1 }, gGrid);
+
+    var axX = MX.svg('text', { x: padL + pw / 2, y: H - 6, 'text-anchor': 'middle', 'class': 'lbl-s', 'font-size': 12, fill: '#334155', 'font-weight': 600 }, gGrid);
+    axX.textContent = sc.xAxis;
+    var axY = MX.svg('text', { x: padL + 4, y: padT - 8, 'text-anchor': 'start', 'class': 'lbl-s', 'font-size': 12, fill: '#334155', 'font-weight': 600 }, gGrid);
+    axY.textContent = sc.yAxis;
+
+    /* Shaded comparison regions */
+    if (isParallel){
+      if (Math.abs(b1 - b2) > 1e-9){
+        var pP0 = toPx(0, b1), pP1 = toPx(xmax, m1 * xmax + b1), pP2 = toPx(xmax, m2 * xmax + b2), pP3 = toPx(0, b2);
+        MX.svg('polygon', {
+          points: pP0.x + ',' + pP0.y + ' ' + pP1.x + ',' + pP1.y + ' ' + pP2.x + ',' + pP2.y + ' ' + pP3.x + ',' + pP3.y,
+          fill: b1 < b2 ? sc.leftFill : sc.rightFill
+        }, gPlot);
+      }
+    } else {
+      if (xStar > 0){
+        var xMid = Math.min(xStar, xmax);
+        var pL0 = toPx(0, b1), pL1 = toPx(xMid, m1 * xMid + b1), pL2 = toPx(xMid, m2 * xMid + b2), pL3 = toPx(0, b2);
+        MX.svg('polygon', {
+          points: pL0.x + ',' + pL0.y + ' ' + pL1.x + ',' + pL1.y + ' ' + pL2.x + ',' + pL2.y + ' ' + pL3.x + ',' + pL3.y,
+          fill: sc.leftFill
+        }, gPlot);
+      }
+      if (xStar < xmax){
+        var xRightStart = Math.max(0, xStar);
+        var yRightStart1 = m1 * xRightStart + b1, yRightStart2 = m2 * xRightStart + b2;
+        var pR0 = toPx(xRightStart, yRightStart1), pR1 = toPx(xmax, m1 * xmax + b1), pR2 = toPx(xmax, m2 * xmax + b2), pR3 = toPx(xRightStart, yRightStart2);
+        MX.svg('polygon', {
+          points: pR0.x + ',' + pR0.y + ' ' + pR1.x + ',' + pR1.y + ' ' + pR2.x + ',' + pR2.y + ' ' + pR3.x + ',' + pR3.y,
+          fill: sc.rightFill
+        }, gPlot);
+      }
+    }
+
+    /* Two linear model lines */
+    var a0 = toPx(0, b1), a1 = toPx(xmax, m1 * xmax + b1);
+    var b0 = toPx(0, b2), b1p = toPx(xmax, m2 * xmax + b2);
+    MX.svg('line', { x1: a0.x, y1: a0.y, x2: a1.x, y2: a1.y, stroke: '#2563eb', 'stroke-width': 2.8 }, gPlot);
+    MX.svg('line', { x1: b0.x, y1: b0.y, x2: b1p.x, y2: b1p.y, stroke: '#dc2626', 'stroke-width': 2.8 }, gPlot);
+
+    /* Break-even drop lines & marker (when lines intersect) */
+    if (!isParallel && xStar >= 0){
+      var be = toPx(xStar, yStar);
+      var beX0 = toPx(xStar, 0), beY0 = toPx(0, yStar);
+      MX.svg('line', { x1: be.x, y1: be.y, x2: beX0.x, y2: beX0.y, stroke: '#7c3aed', 'stroke-width': 1.6, 'stroke-dasharray': '5 4' }, gFg);
+      MX.svg('line', { x1: be.x, y1: be.y, x2: beY0.x, y2: beY0.y, stroke: '#7c3aed', 'stroke-width': 1.6, 'stroke-dasharray': '5 4' }, gFg);
+      MX.svg('circle', { cx: be.x, cy: be.y, r: 6, fill: '#7c3aed', stroke: '#ffffff', 'stroke-width': 2 }, gFg);
+
+      /* Non-overlapping BE label */
+      var xBeVal = MX.round(xStar, 2);
+      var xBeStr = (xBeVal < 0 ? '\u2212' : '') + String(Math.abs(xBeVal));
+      var beTxt = 'BE(' + xBeStr + ', ' + fmtHKD(yStar) + ')';
+      var beAnchor = be.x > W - padR - 120 ? 'end' : 'start';
+      var beTx = beAnchor === 'end' ? be.x - 10 : be.x + 10;
+      var beTy = be.y < padT + 26 ? be.y + 18 : be.y - 10;
+      var beLbl = MX.svg('text', {
+        x: beTx, y: beTy, 'text-anchor': beAnchor,
+        fill: '#5b21b6', 'font-size': 11.5, 'font-weight': 700,
+        'font-family': '"Segoe UI", sans-serif',
+        stroke: '#ffffff', 'stroke-width': 3.5, 'paint-order': 'stroke'
+      }, gFg);
+      beLbl.textContent = beTxt;
+
+      /* Subtle region labels when regions are wide enough */
+      if (be.x - padL > 95){
+        var lxMid = xStar * 0.42;
+        var lyMid = ((m1 * lxMid + b1) + (m2 * lxMid + b2)) / 2;
+        var lp = toPx(lxMid, lyMid);
+        var rl = MX.svg('text', {
+          x: lp.x, y: MX.clamp(lp.y + 4, padT + 14, padT + ph - 8),
+          'text-anchor': 'middle', fill: '#334155', 'font-size': 10.5, 'font-weight': 600,
+          'font-family': '"Segoe UI", sans-serif', stroke: '#ffffff', 'stroke-width': 3, 'paint-order': 'stroke'
+        }, gFg);
+        rl.textContent = sc.leftText;
+      }
+      if (padL + pw - be.x > 95){
+        var rxMid = xStar + (xmax - xStar) * 0.52;
+        var ryMid = ((m1 * rxMid + b1) + (m2 * rxMid + b2)) / 2;
+        var rp = toPx(rxMid, ryMid);
+        var rr = MX.svg('text', {
+          x: rp.x, y: MX.clamp(rp.y + 4, padT + 14, padT + ph - 8),
+          'text-anchor': 'middle', fill: '#15803d', 'font-size': 10.5, 'font-weight': 600,
+          'font-family': '"Segoe UI", sans-serif', stroke: '#ffffff', 'stroke-width': 3, 'paint-order': 'stroke'
+        }, gFg);
+        rr.textContent = sc.rightText;
+      }
+    }
+
+    /* Line labels placed near x = 0.88 * xmax, separated cleanly */
+    var xl = xmax * 0.88;
+    var p1L = toPx(xl, m1 * xl + b1);
+    var p2L = toPx(xl, m2 * xl + b2);
+    var y1Lab = MX.clamp(p1L.y - 8, padT + 14, padT + ph - 26);
+    var y2Lab = MX.clamp(p2L.y + 16, padT + 28, padT + ph - 8);
+    if (Math.abs(y1Lab - y2Lab) < 16){
+      y1Lab = Math.min(y1Lab, y2Lab) - 8;
+      y2Lab = y1Lab + 18;
+    }
+    var t1 = MX.svg('text', {
+      x: p1L.x, y: y1Lab, 'text-anchor': 'end', fill: '#1d4ed8', 'font-size': 11.5, 'font-weight': 700,
+      'font-family': '"Segoe UI", sans-serif', stroke: '#ffffff', 'stroke-width': 3.5, 'paint-order': 'stroke'
+    }, gFg);
+    t1.textContent = sc.l1Name;
+    var t2 = MX.svg('text', {
+      x: p2L.x, y: y2Lab, 'text-anchor': 'end', fill: '#b91c1c', 'font-size': 11.5, 'font-weight': 700,
+      'font-family': '"Segoe UI", sans-serif', stroke: '#ffffff', 'stroke-width': 3.5, 'paint-order': 'stroke'
+    }, gFg);
+    t2.textContent = sc.l2Name;
+
+    /* Side algebraic readout */
+    if (isParallel){
+      var sameLine = Math.abs(b1 - b2) < 1e-9;
+      var parMsg = sameLine
+        ? 'Coincident lines \u2014 both options have the exact same cost.'
+        : (b1 < b2 ? sc.l1Name + ' is always lower.' : sc.l2Name + ' is always lower.');
+      outBox.innerHTML =
+        '<div><span class="hl1">' + sc.l1Name + ':</span> <span class="math">' + fmtLinear(m1, b1) + '</span></div>' +
+        '<div><span class="hl2">' + sc.l2Name + ':</span> <span class="math">' + fmtLinear(m2, b2) + '</span></div>' +
+        '<hr style="border:0;border-top:1px solid var(--line);margin:6px 0">' +
+        '<div><span class="badge-bad">Parallel \u2014 no break-even point</span></div>' +
+        '<div style="margin-top:6px;font-size:.9rem">' + parMsg + '</div>';
+      return;
+    }
+
+    outBox.innerHTML =
+      '<div><span class="hl1">' + sc.l1Name + ':</span> <span class="math">' + fmtLinear(m1, b1) + '</span></div>' +
+      '<div><span class="hl2">' + sc.l2Name + ':</span> <span class="math">' + fmtLinear(m2, b2) + '</span></div>' +
+      '<hr style="border:0;border-top:1px solid var(--line);margin:6px 0">' +
+      '<div><b>Break-Even Solution:</b></div>' +
+      '<div><span class="math"><i>x</i>* = ' + exactFracHtml(b2 - b1, m1 - m2) + ' ' + sc.xUnit + '</span></div>' +
+      '<div><span class="math"><i>y</i>* = <b>' + fmtHKD(yStar) + '</b></span></div>' +
+      '<ul style="margin:6px 0 0;padding-left:1.15em;font-size:.9rem">' + sc.decide(xStar, yStar) + '</ul>';
+  }
+
+  rebuildSliders();
+  draw();
+}
+
 /* ---------- Quick checks ---------- */
 function quizzes(){
   MX.quiz('q9-1', [
@@ -2004,7 +2689,7 @@ function quizzes(){
   ]);
 }
 
-[ex91, ex92b, ex92c, ex93a, ex93b, ex93c, ex94, quizzes].forEach(function(f){
+[ex91, app91b, ex92b, ex92c, ex93a, ex93b, ex93c, ex94, app94, quizzes].forEach(function(f){
   try { f(); } catch (e) { MX.reportError((f.name || 'activity') + ': ' + e.message); }
 });
 })();

@@ -1,0 +1,2015 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<script>(function(){try{var t=localStorage.getItem('f2math:theme');if(t==='light'||t==='dark'){document.querySelector('meta[name="color-scheme"]').content=t;}}catch(e){}})();</script>
+<title>Chapter 2 – Directed Numbers and the Number Line | F1 Mathematics Interactive</title>
+<meta name="description" content="Interactive Secondary 1 Mathematics Chapter 2: Directed Numbers and the Number Line (有向數及數線). Explore positive and negative numbers, the number line, addition, subtraction, multiplication, division and mixed operations.">
+<style>
+/* =====================================================================
+   F2 MATH INTERACTIVE — SHARED DESIGN SYSTEM v1
+   Keep this <style> block IDENTICAL in every chapter (copy verbatim).
+   Chapter-specific CSS goes in a SECOND <style> block below it.
+   ===================================================================== */
+:root{
+  color-scheme:light dark;
+  accent-color:var(--explore);
+  --bg:#f5f7fb;--bg:light-dark(#f5f7fb,#0b1120);
+  --card:#ffffff;--card:light-dark(#ffffff,#131c31);
+  --surface:#ffffff;--surface:light-dark(#ffffff,#1a243b);
+  --surface-2:#f8fafc;--surface-2:light-dark(#f8fafc,#162033);
+  --ink:#1e293b;--ink:light-dark(#1e293b,#e2e8f0);
+  --muted:#64748b;--muted:light-dark(#64748b,#94a3b8);
+  --line:#e2e8f0;--line:light-dark(#e2e8f0,#293548);
+  --border-strong:#cbd5e1;--border-strong:light-dark(#cbd5e1,#3b4a64);
+  --nav-bg:rgba(255,255,255,.96);--nav-bg:light-dark(rgba(255,255,255,.96),rgba(19,28,49,.94));
+  --brand:#2563eb;--brand:light-dark(#2563eb,#60a5fa);
+  --brand-ink:#1e40af;--brand-ink:light-dark(#1e40af,#93c5fd);
+  --tint:#eff6ff;--tint:light-dark(#eff6ff,#172554);
+  --ok:#15803d;--ok:light-dark(#15803d,#4ade80);
+  --ok-bg:#dcfce7;--ok-bg:light-dark(#dcfce7,#14532d);
+  --bad:#b91c1c;--bad:light-dark(#b91c1c,#f87171);
+  --bad-bg:#fee2e2;--bad-bg:light-dark(#fee2e2,#450a0a);
+  --warn:#b45309;--warn:light-dark(#b45309,#fbbf24);
+  --warn-bg:#fef3c7;--warn-bg:light-dark(#fef3c7,#451a03);
+  --explore:#7c3aed;--explore:light-dark(#7c3aed,#a78bfa);
+  --explore-btn:#7c3aed;--explore-btn:light-dark(#7c3aed,#6d28d9);
+  --explore-bg:#f5f3ff;--explore-bg:light-dark(#f5f3ff,#1e1635);
+  --explore-border:#ddd6fe;--explore-border:light-dark(#ddd6fe,#4c1d95);
+  --think-border:#e9d5ff;--think-border:light-dark(#e9d5ff,#5b21b6);
+  --ggb:#0f766e;--ggb:light-dark(#0f766e,#2dd4bf);
+  --ggb-bg:#f0fdfa;--ggb-bg:light-dark(#f0fdfa,#0d2b2a);
+  --ggb-border:#99f6e4;--ggb-border:light-dark(#99f6e4,#115e59);
+  --lv1-bg:#e0f2fe;--lv1-bg:light-dark(#e0f2fe,#0c4a6e);
+  --lv1-ink:#075985;--lv1-ink:light-dark(#075985,#bae6fd);
+  --lv2-bg:#fae8ff;--lv2-bg:light-dark(#fae8ff,#581c87);
+  --lv2-ink:#86198f;--lv2-ink:light-dark(#86198f,#f5d0fe);
+  --c1:#2563eb;--c2:#dc2626;--c3:#16a34a;--c4:#d97706;--c5:#7c3aed;--c6:#0891b2;
+  --ch:#2563eb;--ch2:#7c3aed;
+  --radius:14px;
+  --shadow:0 1px 2px rgba(15,23,42,.06),0 6px 20px rgba(15,23,42,.06);
+  --shadow:light-dark(0 1px 2px rgba(15,23,42,.06),0 6px 20px rgba(15,23,42,.06),0 1px 3px rgba(0,0,0,.45),0 8px 24px rgba(0,0,0,.4));
+}
+:root:has(> head > meta[name="color-scheme"][content="dark"]){color-scheme:dark}
+:root:has(> head > meta[name="color-scheme"][content="light"]){color-scheme:light}
+*{box-sizing:border-box}
+html{scroll-padding-top:70px;font-size:100%}
+@media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+body{margin:0;font-family:"Segoe UI",system-ui,-apple-system,"Noto Sans TC","Microsoft JhengHei",sans-serif;background:var(--bg);color:var(--ink);line-height:1.65}
+a{color:var(--brand)}
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible,[tabindex]:focus-visible{outline:2.5px solid var(--brand);outline-offset:2px}
+.skip-link{position:fixed;left:-9999px;top:8px;z-index:100;background:var(--brand);color:#fff;padding:8px 14px;border-radius:10px;text-decoration:none;font-weight:600}
+.skip-link:focus-visible{left:12px}
+.wrap{max-width:1080px;margin:0 auto;padding:0 18px}
+h1,h2,h3,h4{line-height:1.3;margin:0 0 .5em}
+h1,h2,h3{text-wrap:balance}
+p{margin:.5em 0}
+.hero .lead,.obj,.concept p,.explore .task,.think{text-wrap:pretty}
+/* ---------- top bar & hero ---------- */
+.top{background:#0f172a;color:#e2e8f0;font-size:.85rem}
+.top-in{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:44px;flex-wrap:wrap;padding:6px 0}
+.top a{color:#e2e8f0;text-decoration:none}
+.top a:hover{text-decoration:underline}
+.tools{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.prog-pill{background:rgba(255,255,255,.12);border-radius:999px;padding:2px 10px;white-space:nowrap}
+.hero{background:linear-gradient(135deg,var(--ch),var(--ch2));color:#fff;padding:34px 0 30px}
+.hero .kicker{opacity:.85;font-size:.85rem;letter-spacing:.04em;text-transform:uppercase;margin:0}
+.hero h1{font-size:2rem;margin:.2em 0 .3em}
+.hero .zh{font-weight:500;opacity:.85;font-size:.75em;margin-left:.4em}
+.hero .lead{max-width:760px;opacity:.95}
+.objectives{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.25);border-radius:var(--radius);padding:12px 18px;margin-top:16px}
+.objectives h3{font-size:1rem;margin:0 0 .3em}
+.objectives ul{margin:0;padding-left:1.2em}
+/* ---------- section nav ---------- */
+.secnav{position:sticky;top:0;z-index:20;background:var(--nav-bg);backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
+.secnav .wrap{display:flex;gap:6px;overflow-x:auto;padding-top:8px;padding-bottom:8px;scrollbar-width:thin}
+#secnav-in{scroll-target-group:auto}
+.secnav a{flex:0 0 auto;text-decoration:none;color:var(--muted);font-size:.85rem;padding:5px 12px;border-radius:999px;border:1px solid var(--line);background:var(--surface);white-space:nowrap}
+.secnav a:hover{color:var(--ink);border-color:var(--border-strong)}
+.secnav a:is(:target-current,.on){background:var(--ch);border-color:var(--ch);color:#fff}
+/* ---------- sections ---------- */
+main{padding:22px 0 40px}
+.sec{background:var(--card);border-radius:var(--radius);box-shadow:var(--shadow);padding:24px 26px;margin:0 0 26px}
+main>.sec:not(:first-child){content-visibility:auto;contain-intrinsic-size:auto 48rem}
+.sec-head{display:flex;align-items:center;gap:12px;border-bottom:2px solid var(--line);padding-bottom:10px;margin-bottom:12px}
+.sec-no{background:var(--ch);color:#fff;font-weight:700;border-radius:10px;padding:4px 10px;font-size:1.05rem}
+.sec-head h2{margin:0;font-size:1.45rem}
+.obj{color:var(--muted);font-size:.92rem;margin-top:0}
+.sub{margin-top:22px}
+.sub>h3{font-size:1.15rem;display:flex;align-items:center;gap:8px}
+.tag{display:inline-grid;place-items:center;width:1.7em;height:1.7em;border-radius:8px;background:var(--tint);color:var(--brand-ink);font-size:.85em}
+/* ---------- content boxes ---------- */
+.concept{background:var(--tint);border-left:5px solid var(--brand);border-radius:10px;padding:12px 16px;margin:12px 0}
+.concept h4{color:var(--brand-ink);margin:0 0 .3em;font-size:1rem}
+.concept h4::before{content:"\1F4A1  "}
+.note{background:var(--warn-bg);border-left:5px solid var(--warn);border-radius:10px;padding:10px 16px;margin:12px 0;font-size:.95rem}
+.example{border:1px dashed var(--border-strong);border-radius:10px;padding:12px 16px;margin:12px 0}
+.example h4{margin:0 0 .3em;font-size:1rem}
+.explore{container-type:inline-size;background:var(--explore-bg);border:1px solid var(--explore-border);border-radius:var(--radius);padding:16px 18px;margin:16px 0}
+.explore>h4{color:var(--explore);margin:0 0 .3em;font-size:1.05rem}
+.explore>h4::before{content:"\1F50D  "}
+.explore .task{margin-top:0}
+.think{background:var(--surface);border-radius:10px;padding:8px 12px;border:1px solid var(--think-border);font-size:.95rem}
+.think::before{content:"\1F914  Think: ";font-weight:600;color:var(--explore)}
+.stage{margin:12px 0;display:flex;flex-wrap:wrap;gap:14px;align-items:flex-start}
+.stage svg,.stage canvas{width:100%;max-width:640px;height:auto;background:#ffffff;color:#1e293b;border:1px solid var(--line);border-radius:10px;touch-action:none;user-select:none;-webkit-user-select:none}
+.stage .side{flex:1 1 220px;min-width:200px}
+@container (max-width:560px){.stage{flex-direction:column}.stage .side{width:100%}}
+.controls{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;margin:10px 0}
+.slider{display:flex;align-items:center;gap:8px;font-size:.95rem}
+.sl-lab{white-space:nowrap}
+.slider input[type=range]{width:145px;max-width:100%;accent-color:var(--explore)}
+.sl-val{min-width:3.2em;font-weight:600;font-variant-numeric:tabular-nums;white-space:nowrap}
+.readout{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:10px 14px;font-variant-numeric:tabular-nums;margin:8px 0}
+.readout table{border-collapse:collapse}
+.readout td,.readout th{padding:3px 10px;border-bottom:1px solid var(--line);text-align:left}
+.btn{font:inherit;font-size:.9rem;cursor:pointer;border:1px solid var(--brand);background:var(--brand);color:#fff;border-radius:9px;padding:6px 14px;text-decoration:none;display:inline-flex;align-items:center;gap:6px}
+.btn:hover{filter:brightness(1.08)}
+.btn.ghost{background:var(--surface);color:var(--brand)}
+.btn.sm{padding:2px 9px;font-size:.8rem}
+.top .btn.ghost{background:transparent;color:#e2e8f0;border-color:#475569}
+input[type=number],input[type=text],select{font:inherit;padding:5px 8px;border:1px solid var(--border-strong);border-radius:8px;background:var(--surface);color:var(--ink)}
+input[type=number]{width:7em}
+.ok-text{color:var(--ok);font-weight:600}.bad-text{color:var(--bad);font-weight:600}
+.pill{display:inline-block;padding:1px 9px;border-radius:999px;background:var(--tint);color:var(--brand-ink);font-size:.82rem}
+details.hint{margin:8px 0;background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:6px 12px}
+details.hint summary{cursor:pointer;font-weight:600;color:var(--brand-ink)}
+@media (prefers-reduced-motion:no-preference){
+  details.hint::details-content{interpolate-size:allow-keywords;block-size:0;overflow:clip;transition:block-size .22s ease,content-visibility .22s allow-discrete}
+  details.hint[open]::details-content{block-size:auto}
+}
+table.data{border-collapse:collapse;margin:8px 0;background:var(--surface)}
+table.data th,table.data td{border:1px solid var(--border-strong);padding:4px 10px;text-align:center}
+table.data th{background:var(--surface-2)}
+/* ---------- SVG drawing conventions ---------- */
+.handle{fill:var(--brand);stroke:#fff;stroke-width:2.5;cursor:grab;filter:drop-shadow(0 1px 2px rgba(0,0,0,.35))}
+.handle:hover{fill:var(--brand-ink)}
+.handle.dragging{cursor:grabbing}
+.lbl{font:600 15px "Times New Roman",serif;font-style:italic;fill:#1e293b;pointer-events:none}
+.lbl-s{font:13px "Segoe UI",sans-serif;fill:#64748b;pointer-events:none}
+.gridline{stroke:#eef2f7;stroke-width:1}
+.axis{stroke:#94a3b8;stroke-width:1.3}
+/* ---------- PURE HTML MATH TYPOGRAPHY ---------- */
+.math{font-family:"Cambria Math","Cambria","Times New Roman",serif;font-size:1.06em;white-space:nowrap}
+.math i,i.v{font-family:"Times New Roman",serif;font-style:italic}
+.eq{display:block;text-align:center;margin:.7em 0;font-family:"Cambria Math","Cambria","Times New Roman",serif;font-size:1.12em;line-height:2}
+.frac{display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;margin:0 .12em;line-height:1.2;font-size:.95em}
+.frac>span{display:block;padding:0 .25em;text-align:center}
+.frac>span:first-child{border-bottom:1.5px solid currentColor}
+.sqrt{white-space:nowrap}
+.sqrt>span{border-top:1.5px solid currentColor;padding:0 .12em;margin-left:.05em}
+.box{display:inline-block;min-width:1.6em;border:1.5px dashed var(--border-strong);border-radius:4px;text-align:center;padding:0 .2em}
+.hl1{color:var(--c1);font-weight:600}.hl2{color:var(--c2);font-weight:600}.hl3{color:var(--c3);font-weight:600}.hl4{color:var(--c4);font-weight:600}
+/* ---------- GeoGebra cards ---------- */
+.ggb-card{background:var(--ggb-bg);border:1px solid var(--ggb-border);border-radius:var(--radius);padding:14px 16px;margin:16px 0}
+.ggb-head{display:flex;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:4px}
+.ggb-badge{background:var(--ggb);color:#fff;font-size:.72rem;font-weight:700;letter-spacing:.04em;border-radius:6px;padding:2px 7px;text-transform:uppercase}
+.ggb-by{color:var(--muted);font-size:.85rem}
+.ggb-task{font-size:.95rem}
+.ggb-actions{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:8px}
+.ggb-card .btn{background:var(--ggb);border-color:var(--ggb);color:#fff}
+.ggb-card .btn.ghost{background:var(--surface);color:var(--ggb)}
+.ggb-note{color:var(--muted);font-size:.8rem}
+.ggb-frame{margin-top:12px;overflow:hidden;background:#ffffff;border:1px solid var(--line);border-radius:10px;position:relative;max-width:100%}
+.ggb-frame iframe{display:block;border:0;max-width:none;transform-origin:0 0}
+.ggb-scale-note{font-size:.78rem;color:var(--muted);margin-top:6px}
+/* ---------- Quick-check quiz ---------- */
+.quiz{border:1px solid var(--line);border-radius:var(--radius);padding:14px 16px;margin:18px 0;background:var(--surface-2)}
+.quiz-head{font-weight:700;color:var(--ok);margin-bottom:6px}
+.q-item{border-top:1px solid var(--line);padding:12px 0}
+.q-item:first-of-type{border-top:0}
+.q-top{display:flex;gap:8px;align-items:center;margin-bottom:4px}
+.q-no{font-weight:700;color:var(--muted)}
+.lv{font-size:.72rem;font-weight:700;border-radius:6px;padding:1px 7px}
+.lv1{background:var(--lv1-bg);color:var(--lv1-ink)}.lv2{background:var(--lv2-bg);color:var(--lv2-ink)}
+.q-item.done .q-no::after{content:" \2714";color:var(--ok)}
+.q-opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:8px;margin-top:8px}
+.q-opt{font:inherit;text-align:left;display:flex;gap:8px;align-items:center;background:var(--surface);border:1.5px solid var(--border-strong);border-radius:10px;padding:8px 12px;cursor:pointer;color:var(--ink)}
+.q-opt:hover:not(:disabled){border-color:var(--brand)}
+.q-opt:disabled{cursor:default}
+.q-letter{font-weight:700;color:var(--muted)}
+.q-opt.right{border-color:var(--ok);background:var(--ok-bg)}
+.q-opt.wrong{border-color:var(--bad);background:var(--bad-bg);opacity:.8}
+.q-input{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:8px}
+.q-fb{margin-top:8px;font-weight:600}
+.q-fb.ok{color:var(--ok)}.q-fb.bad{color:var(--bad)}
+.q-sol{margin-top:8px;background:var(--surface);border-left:4px solid var(--ok);border-radius:8px;padding:8px 12px;font-size:.95rem}
+.q-show{margin-left:4px}
+/* ---------- footer ---------- */
+.foot{border-top:1px solid var(--line);background:var(--card);padding:18px 0;font-size:.9rem}
+.foot .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
+#mx-errors{position:fixed;bottom:10px;left:10px;right:10px;background:var(--bad);color:#fff;padding:8px 12px;border-radius:8px;font:13px monospace;z-index:99}
+@media (max-width:640px){.sec{padding:18px 14px}.hero h1{font-size:1.55rem}.slider input[type=range]{width:130px}}
+@media print{.secnav,.top,.ggb-actions,.foot,.skip-link{display:none}.sec{box-shadow:none;border:1px solid #ccc;break-inside:avoid-page;content-visibility:visible}.hero{color:#000;background:none}}
+</style>
+<style>
+/* ---- Chapter-specific CSS ---- */
+.btn-grp{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.btn.active{background:var(--explore);border-color:var(--explore);color:#fff}
+.ctl-label{font-size:.85rem;font-weight:600;color:var(--muted);margin-right:4px}
+.pos-pill{display:inline-block;padding:1px 8px;border-radius:999px;background:var(--tint);color:var(--brand-ink);font-weight:700;font-variant-numeric:tabular-nums}
+.neg-pill{display:inline-block;padding:1px 8px;border-radius:999px;background:var(--bad-bg);color:var(--bad);font-weight:700;font-variant-numeric:tabular-nums}
+.zero-pill{display:inline-block;padding:1px 8px;border-radius:999px;background:var(--surface-2);color:var(--muted);border:1px solid var(--line);font-weight:700}
+.verdict{border-radius:10px;padding:8px 12px;margin-top:8px;font-size:.92rem;font-weight:600;border:1px solid var(--line);background:var(--surface)}
+.verdict.ok{background:var(--ok-bg);color:var(--ok);border-color:var(--ok)}
+.verdict.warn{background:var(--warn-bg);color:var(--warn);border-color:var(--warn)}
+.verdict.bad{background:var(--bad-bg);color:var(--bad);border-color:var(--bad)}
+.sign-grid{width:100%;border-collapse:collapse;margin:8px 0;background:var(--surface);font-size:.95rem}
+.sign-grid th,.sign-grid td{border:1px solid var(--border-strong);padding:6px 10px;text-align:center}
+.sign-grid th{background:var(--surface-2)}
+.step-list{display:flex;flex-direction:column;gap:8px;margin-top:10px}
+.step-row{background:var(--surface);border:1px solid var(--line);border-left:4px solid var(--border-strong);border-radius:8px;padding:8px 12px;font-size:.95rem}
+.step-row.cur{border-left-color:var(--explore);background:var(--tint)}
+.step-row.done-step{border-left-color:var(--ok)}
+.step-tag{display:inline-block;font-size:.75rem;font-weight:700;text-transform:uppercase;letter-spacing:.03em;padding:1px 7px;border-radius:6px;background:var(--surface-2);color:var(--muted);margin-right:8px}
+.step-row.cur .step-tag{background:var(--explore);color:#fff}
+.step-row.done-step .step-tag{background:var(--ok-bg);color:var(--ok)}
+.ex-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:10px;margin:8px 0}
+.ex-col{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:10px 12px}
+.ex-col h5{margin:0 0 6px;font-size:.92rem;color:var(--brand-ink)}
+</style>
+</head>
+<body data-chapter="s1-ch02-directed-numbers" style="--ch:#8b5cf6;--ch2:#6d28d9">
+<a class="skip-link" href="#main-content">Skip to main content</a>
+
+<header class="top">
+  <div class="wrap top-in">
+    <a href="../../index.html#s1">&larr; S1 Math Hub 總目錄</a>
+    <div class="tools">
+      <span class="prog-pill" id="mx-prog">Quick checks: 0/0</span>
+      <button class="btn ghost sm" type="button" data-fs="-1" title="Smaller text" aria-label="Decrease text size">A&minus;</button>
+      <button class="btn ghost sm" type="button" data-fs="1" title="Larger text (projector)" aria-label="Increase text size">A+</button>
+      <button class="btn ghost sm" type="button" id="mx-theme" title="Switch theme (Auto / Light / Dark)" aria-label="Switch color theme">Theme: Auto</button>
+    </div>
+  </div>
+</header>
+
+<div class="hero">
+  <div class="wrap">
+    <p class="kicker">Secondary 1 &middot; Book 1A &middot; Chapter 2</p>
+    <h1>Directed Numbers and the Number Line <span class="zh">有向數及數線</span></h1>
+    <p class="lead">Numbers do not stop at zero. Discover how positive and negative numbers describe opposite real-life quantities, how the number line orders and connects them, and how to add, subtract, multiply, and divide directed numbers accurately.</p>
+    <div class="objectives">
+      <h3>Learning objectives</h3>
+      <ul>
+        <li>Understand the meaning of positive numbers, negative numbers, and <span class="math">0</span> in daily-life contexts.</li>
+        <li>Represent and compare directed numbers on a number line using <span class="math">&gt;</span> and <span class="math">&lt;</span>.</li>
+        <li>Perform addition and subtraction of directed numbers using the number line and by removing brackets.</li>
+        <li>Perform multiplication, division, and mixed arithmetic operations with directed numbers, and solve real-life problems.</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<nav class="secnav" aria-label="Chapter sections"><div class="wrap" id="secnav-in"></div></nav>
+
+<main class="wrap" id="main-content" tabindex="-1">
+
+  <!-- ==================== SECTION 2.1 ==================== -->
+  <section class="sec" id="s2-1" data-nav="2.1 Directed Numbers">
+    <div class="sec-head"><span class="sec-no">2.1</span><h2>Concepts of Directed Numbers</h2></div>
+    <p class="obj">Objective: Use positive and negative numbers to represent quantities with opposite directions or meanings, compare their values, and locate them on a number line.</p>
+
+    <div class="sub" id="s2-1a">
+      <h3><span class="tag">A</span> Positive Numbers and Negative Numbers</h3>
+
+      <div class="concept">
+        <h4>Key ideas: Directed numbers and opposite meanings</h4>
+        <p>Many quantities in daily life have two <b>opposite</b> directions relative to a reference level (represented by <span class="math">0</span>):</p>
+        <table class="sign-grid">
+          <tr><th>Context</th><th>Reference (<span class="math">0</span>)</th><th>Positive (<span class="math">+</span>)</th><th>Negative (<span class="math">&minus;</span>)</th></tr>
+          <tr><td>Temperature</td><td><span class="math">0 &deg;C</span> (freezing point)</td><td>Above <span class="math">0 &deg;C</span>, e.g. <span class="math">+12 &deg;C</span></td><td>Below <span class="math">0 &deg;C</span>, e.g. <span class="math">&minus;5 &deg;C</span></td></tr>
+          <tr><td>Altitude</td><td>Sea level (<span class="math">0 m</span>)</td><td>Above sea level, e.g. <span class="math">+450 m</span></td><td>Below sea level, e.g. <span class="math">&minus;80 m</span></td></tr>
+          <tr><td>Profit / Loss</td><td>Break-even (<span class="math">HK&#36;0</span>)</td><td>Profit, e.g. <span class="math">+HK&#36;200</span></td><td>Loss, e.g. <span class="math">&minus;HK&#36;150</span></td></tr>
+          <tr><td>Lift floors</td><td>Ground floor (<span class="math">0</span> or G/F)</td><td>Above ground, e.g. <span class="math">+6</span> (6/F)</td><td>Basement, e.g. <span class="math">&minus;2</span> (B2)</td></tr>
+        </table>
+        <p>Numbers with a <span class="math">+</span> sign are <b>positive numbers</b> (the <span class="math">+</span> sign may be omitted, e.g. <span class="math">+7 = 7</span>). Numbers with a <span class="math">&minus;</span> sign are <b>negative numbers</b> (the <span class="math">&minus;</span> sign cannot be omitted, e.g. <span class="math">&minus;7</span>). Together they are called <b>directed numbers</b>. Note that <span class="math">0</span> is <b>neither positive nor negative</b>.</p>
+      </div>
+
+      <div class="explore">
+        <h4>Exploration 2.1A &nbsp;Real-Life Directed Numbers</h4>
+        <p class="task">Switch between <b>Temperature</b>, <b>Altitude</b>, and <b>Profit / Loss</b>. Drag the round handle directly on the vertical scale or adjust the slider to see how positive, zero, and negative numbers describe real situations.</p>
+        <div class="stage">
+          <svg id="ex21a" viewBox="0 0 600 280" aria-label="Interactive real-life directed numbers model"></svg>
+          <div class="side">
+            <div class="controls" id="ex21a-ctl"></div>
+            <div class="readout" id="ex21a-out"></div>
+          </div>
+        </div>
+        <p class="think">Look at <span class="math">+8</span> and <span class="math">&minus;8</span> in each context. How are they similar, and how are they different? What does <span class="math">0</span> mean in each case?</p>
+      </div>
+
+      <div class="example">
+        <h4>Worked Example 2.1A</h4>
+        <p><b>(a)</b> Suppose <span class="math">+HK&#36;120</span> represents a profit of <span class="math">HK&#36;120</span>. Use a directed number to represent a loss of <span class="math">HK&#36;85</span>.</p>
+        <p><b>(b)</b> Suppose <span class="math">+200 m</span> represents <span class="math">200 m</span> above sea level. What does <span class="math">&minus;45 m</span> represent?</p>
+        <p><b>(c)</b> Write down the opposite number of <span class="math">&minus;14</span> and the opposite number of <span class="math">+6.5</span>.</p>
+        <details class="hint">
+          <summary>Show solution</summary>
+          <p><b>(a)</b> A loss is opposite to a profit, so a loss of <span class="math">HK&#36;85</span> is represented by <span class="math">&minus;HK&#36;85</span>.</p>
+          <p><b>(b)</b> <span class="math">&minus;45 m</span> represents <span class="math">45 m</span> below sea level.</p>
+          <p><b>(c)</b> The opposite of <span class="math">&minus;14</span> is <span class="math">+14</span> (or <span class="math">14</span>); the opposite of <span class="math">+6.5</span> is <span class="math">&minus;6.5</span>.</p>
+        </details>
+      </div>
+
+      <div class="ggb-card" data-ggb="JPSJZYuS" data-title="Thermometer - Positive and Negative Numbers" data-author="GeoGebra Team, IM 6–8 Math" data-h="500">
+        <p>Adjust the thermometer temperature above and below <span class="math">0 &deg;C</span> and relate temperature changes to positive and negative numbers.</p>
+      </div>
+
+      <div class="ggb-card" data-ggb="k6j6pdbw" data-title="Integers Representing Height" data-author="GeoGebra Content Team" data-h="500">
+        <p>Explore heights above sea level (positive integers) and depths below sea level (negative integers).</p>
+      </div>
+    </div>
+
+    <div class="sub" id="s2-1b">
+      <h3><span class="tag">B</span> Comparison of Values of Directed Numbers</h3>
+
+      <div class="concept">
+        <h4>Comparing directed numbers (<span class="math">&gt;</span> and <span class="math">&lt;</span>)</h4>
+        <ul>
+          <li>Any positive number is greater than <span class="math">0</span>, and <span class="math">0</span> is greater than any negative number:
+            <span class="math">positive &gt; 0 &gt; negative</span>.</li>
+          <li>When comparing <b>two negative numbers</b>, the one with the <b>larger numerical part</b> (further below <span class="math">0</span>) is actually <b>smaller</b>. For example, <span class="math">&minus;10 &deg;C</span> is colder than <span class="math">&minus;3 &deg;C</span>, so <span class="math">&minus;10 &lt; &minus;3</span>.</li>
+        </ul>
+        <p class="eq"><span class="math">5 &gt; 0</span>, &nbsp;&nbsp; <span class="math">0 &gt; &minus;2</span>, &nbsp;&nbsp; <span class="math">&minus;2 &gt; &minus;9</span>, &nbsp;&nbsp; <span class="math">&minus;15 &lt; &minus;4</span></p>
+      </div>
+
+      <div class="example">
+        <h4>Worked Example 2.1B</h4>
+        <p><b>(a)</b> Fill in each box with <span class="math">&gt;</span> or <span class="math">&lt;</span>: &nbsp; (i) <span class="math">&minus;7 <span class="box">&nbsp;</span> &minus;3</span> &nbsp;&nbsp; (ii) <span class="math">0 <span class="box">&nbsp;</span> &minus;11</span> &nbsp;&nbsp; (iii) <span class="math">&minus;2.4 <span class="box">&nbsp;</span> &minus;2.9</span></p>
+        <p><b>(b)</b> Arrange <span class="math">&minus;5</span>, <span class="math">3</span>, <span class="math">&minus;1.5</span>, <span class="math">0</span>, <span class="math">&minus;8</span> in ascending order (from smallest to largest).</p>
+        <details class="hint">
+          <summary>Show solution</summary>
+          <p><b>(a)</b> (i) <span class="math">&minus;7 &lt; &minus;3</span> &nbsp;&nbsp; (ii) <span class="math">0 &gt; &minus;11</span> &nbsp;&nbsp; (iii) <span class="math">&minus;2.4 &gt; &minus;2.9</span> (since <span class="math">2.4 &lt; 2.9</span>, so <span class="math">&minus;2.4</span> is warmer / higher than <span class="math">&minus;2.9</span>).</p>
+          <p><b>(b)</b> Ascending order: <span class="math">&minus;8 &lt; &minus;5 &lt; &minus;1.5 &lt; 0 &lt; 3</span>.</p>
+        </details>
+      </div>
+    </div>
+
+    <div class="sub" id="s2-1c">
+      <h3><span class="tag">C</span> The Number Line</h3>
+
+      <div class="concept">
+        <h4>The number line</h4>
+        <p>A <b>number line</b> is a straight line with:</p>
+        <ul>
+          <li>an <b>origin</b> representing <span class="math">0</span>,</li>
+          <li>an arrow showing the <b>positive direction</b> (usually to the right on a horizontal line, or upwards on a vertical line), and</li>
+          <li>equal spacings representing the <b>unit length</b> (<span class="math">1</span> unit).</li>
+        </ul>
+        <p>On a horizontal number line, numbers increase from left to right: <b>a number on the right is always greater than a number on the left</b>. Opposite numbers (such as <span class="math">+4</span> and <span class="math">&minus;4</span>) lie at the <b>same distance</b> from <span class="math">0</span> on opposite sides.</p>
+      </div>
+
+      <div class="explore">
+        <h4>Exploration 2.1C &nbsp;Points <i>A</i> and <i>B</i> on the Number Line</h4>
+        <p class="task">Drag the blue point <i>A</i> and the red point <i>B</i> along the number line. Toggle <b>Show opposite of <i>A</i></b> or switch between integer and half-unit steps.</p>
+        <div class="stage">
+          <svg id="ex21c" viewBox="0 0 600 230" aria-label="Draggable points A and B on a number line"></svg>
+          <div class="side">
+            <div class="controls" id="ex21c-ctl"></div>
+            <div class="readout" id="ex21c-out"></div>
+          </div>
+        </div>
+        <p class="think">Place both <i>A</i> and <i>B</i> to the left of <span class="math">0</span>. As you drag <i>A</i> further to the left, does its distance from <span class="math">0</span> increase or decrease? What happens to its value?</p>
+      </div>
+
+      <div class="example">
+        <h4>Worked Example 2.1C</h4>
+        <p>On a horizontal number line, point <i>X</i> is <span class="math">6</span> units to the left of <span class="math">0</span>, and point <i>Y</i> is <span class="math">4</span> units to the right of <span class="math">0</span>.</p>
+        <p><b>(a)</b> Write down the directed numbers represented by <i>X</i> and <i>Y</i>.</p>
+        <p><b>(b)</b> Find the distance between <i>X</i> and <i>Y</i> on the number line.</p>
+        <details class="hint">
+          <summary>Show solution</summary>
+          <p><b>(a)</b> <i>X</i> represents <span class="math">&minus;6</span> and <i>Y</i> represents <span class="math">+4</span>.</p>
+          <p><b>(b)</b> From <span class="math">&minus;6</span> to <span class="math">0</span> is <span class="math">6</span> units, and from <span class="math">0</span> to <span class="math">+4</span> is <span class="math">4</span> units, so the distance is <span class="math">6 + 4 = 10</span> units.</p>
+        </details>
+      </div>
+
+      <div class="ggb-card" data-ggb="gs55abzy" data-title="Comparing Integers" data-author="GeoGebra Content Team" data-h="500">
+        <p>Place integers on the number line and compare their values using <span class="math">&lt;</span> and <span class="math">&gt;</span>.</p>
+      </div>
+
+      <div data-quiz="q2-1"></div>
+    </div>
+  </section>
+
+  <!-- ==================== SECTION 2.2 ==================== -->
+  <section class="sec" id="s2-2" data-nav="2.2 Add &amp; Subtract">
+    <div class="sec-head"><span class="sec-no">2.2</span><h2>Addition and Subtraction of Directed Numbers</h2></div>
+    <p class="obj">Objective: Add and subtract directed numbers using movements on a number line and by applying the bracket-removal rules.</p>
+
+    <div class="sub" id="s2-2a">
+      <h3><span class="tag">A</span> By Using the Number Line</h3>
+
+      <div class="concept">
+        <h4>Moving right or left on a horizontal number line</h4>
+        <p>To calculate <span class="math"><i>a</i> + <i>b</i></span> or <span class="math"><i>a</i> &minus; <i>b</i></span>, start at <span class="math"><i>a</i></span> and move as follows (for any positive number <span class="math"><i>k</i> &gt; 0</span>):</p>
+        <div class="ex-grid">
+          <div class="ex-col">
+            <h5>Addition</h5>
+            <p><span class="math">+(+<i>k</i>)</span> &rarr; move <b>right</b> by <span class="math"><i>k</i></span> units (value increases)</p>
+            <p><span class="math">+(&minus;<i>k</i>)</span> &rarr; move <b>left</b> by <span class="math"><i>k</i></span> units (value decreases)</p>
+          </div>
+          <div class="ex-col">
+            <h5>Subtraction</h5>
+            <p><span class="math">&minus;(+<i>k</i>)</span> &rarr; move <b>left</b> by <span class="math"><i>k</i></span> units (value decreases)</p>
+            <p><span class="math">&minus;(&minus;<i>k</i>)</span> &rarr; move <b>right</b> by <span class="math"><i>k</i></span> units (value increases)</p>
+          </div>
+        </div>
+        <p class="note">Think of a <b>lift</b>: adding a positive or subtracting a negative takes you <b>up</b>; adding a negative or subtracting a positive takes you <b>down</b>.</p>
+      </div>
+
+      <div class="explore">
+        <h4>Exploration 2.2A &nbsp;Vector Jumps on the Number Line</h4>
+        <p class="task">Choose the starting number <span class="math"><i>a</i></span>, the operation (<span class="math">+</span> or <span class="math">&minus;</span>), and the second number <span class="math"><i>b</i></span> (or click one of the 4 sign presets). Watch the jump arrow move right (green) or left (red).</p>
+        <div class="stage">
+          <svg id="ex22a" viewBox="0 0 600 245" aria-label="Number line vector jump for addition and subtraction"></svg>
+          <div class="side">
+            <div class="controls" id="ex22a-ctl"></div>
+            <div class="readout" id="ex22a-out"></div>
+          </div>
+        </div>
+        <p class="think">Compare <span class="math">(&minus;2) + (+5)</span> with <span class="math">(&minus;2) &minus; (&minus;5)</span>. Why do both give the exact same jump on the number line?</p>
+      </div>
+
+      <div class="example">
+        <h4>Worked Example 2.2A</h4>
+        <p><b>(a)</b> Evaluate <span class="math">(&minus;4) + (&minus;3)</span> using the number line.</p>
+        <p><b>(b)</b> A lift starts on floor <span class="math">B2</span> (<span class="math">&minus;2</span>), goes up <span class="math">7</span> floors, and then goes down <span class="math">3</span> floors. On which floor does it stop?</p>
+        <details class="hint">
+          <summary>Show solution</summary>
+          <p><b>(a)</b> Start at <span class="math">&minus;4</span>. Adding <span class="math">&minus;3</span> means moving <span class="math">3</span> units to the left, landing on <span class="math">&minus;7</span>. Thus <span class="math">(&minus;4) + (&minus;3) = &minus;7</span>.</p>
+          <p><b>(b)</b> Final floor = <span class="math">(&minus;2) + (+7) &minus; (+3) = 5 &minus; 3 = +2</span>. The lift stops on the <b>2nd floor (2/F)</b>.</p>
+        </details>
+      </div>
+
+      <div class="ggb-card" data-ggb="tbshycjq" data-title="Number Line tool / 數線工具" data-author="現代中學數學 Modern Secondary Mathematics" data-h="500">
+        <p>Use the number line tool to model addition and subtraction of directed numbers with directed arrows.</p>
+      </div>
+
+      <div class="ggb-card" data-ggb="kb4aegbg" data-title="有向數的減法 (Subtraction of Directed Numbers)" data-author="Patrick Chung" data-h="500">
+        <p>Visualise subtraction of positive and negative numbers on the number line, especially subtracting a negative number.</p>
+      </div>
+    </div>
+
+    <div class="sub" id="s2-2b">
+      <h3><span class="tag">B</span> By Removing Brackets</h3>
+
+      <div class="concept">
+        <h4>Rules for removing brackets</h4>
+        <p>Instead of drawing a number line every time, we can remove brackets using these four rules (for any positive number <span class="math"><i>a</i></span>):</p>
+        <table class="sign-grid">
+          <tr><th>Expression</th><th>Rule</th><th>Sign summary</th><th>Example</th></tr>
+          <tr><td><span class="math">+(+<i>a</i>)</span></td><td><span class="math">+<i>a</i></span></td><td>Same signs &rarr; <span class="pos-pill">+</span></td><td><span class="math">3 + (+5) = 3 + 5 = 8</span></td></tr>
+          <tr><td><span class="math">&minus;(&minus;<i>a</i>)</span></td><td><span class="math">+<i>a</i></span></td><td>Same signs &rarr; <span class="pos-pill">+</span></td><td><span class="math">3 &minus; (&minus;5) = 3 + 5 = 8</span></td></tr>
+          <tr><td><span class="math">+(&minus;<i>a</i>)</span></td><td><span class="math">&minus;<i>a</i></span></td><td>Different signs &rarr; <span class="neg-pill">&minus;</span></td><td><span class="math">3 + (&minus;5) = 3 &minus; 5 = &minus;2</span></td></tr>
+          <tr><td><span class="math">&minus;(+<i>a</i>)</span></td><td><span class="math">&minus;<i>a</i></span></td><td>Different signs &rarr; <span class="neg-pill">&minus;</span></td><td><span class="math">3 &minus; (+5) = 3 &minus; 5 = &minus;2</span></td></tr>
+        </table>
+        <p>Notice that the first number in front (e.g. <span class="math">(&minus;4)</span>) simply drops its brackets to become <span class="math">&minus;4</span>.</p>
+      </div>
+
+      <div class="explore">
+        <h4>Exploration 2.2B &nbsp;Bracket-Removal &amp; Zero-Pair Chip Lab</h4>
+        <p class="task">Set <span class="math"><i>a</i></span>, the operation, and <span class="math"><i>b</i></span>. See how removing brackets turns the expression into <span class="pos-pill">+1</span> (blue) and <span class="neg-pill">&minus;1</span> (red) chips, and watch each <b>zero pair</b> <span class="math">(+1) + (&minus;1) = 0</span> cancel out!</p>
+        <div class="stage">
+          <svg id="ex22b" viewBox="0 0 600 220" aria-label="Bracket removal and zero-pair chips diagram"></svg>
+          <div class="side">
+            <div class="controls" id="ex22b-ctl"></div>
+            <div class="readout" id="ex22b-out"></div>
+          </div>
+        </div>
+        <p class="think">Suppose you have <span class="math">(&minus;3) &minus; (&minus;5)</span>. After removing brackets, why do <span class="math">3</span> red chips and <span class="math">3</span> blue chips cancel out, leaving <span class="math">2</span> blue chips?</p>
+      </div>
+
+      <div class="example">
+        <h4>Worked Example 2.2B</h4>
+        <p>Evaluate each of the following by removing brackets:</p>
+        <p><b>(a)</b> <span class="math">(&minus;12) &minus; (&minus;7) + (&minus;9)</span> &nbsp;&nbsp;&nbsp; <b>(b)</b> <span class="math">(&minus;3.5) + (+6.2) &minus; (+4.7)</span> &nbsp;&nbsp;&nbsp; <b>(c)</b> <span class="math">(&minus;<span class="frac"><span>1</span><span>2</span></span>) &minus; (&minus;<span class="frac"><span>3</span><span>4</span></span>)</span></p>
+        <details class="hint">
+          <summary>Show solution</summary>
+          <p><b>(a)</b> <span class="math">(&minus;12) &minus; (&minus;7) + (&minus;9) = &minus;12 + 7 &minus; 9 = &minus;5 &minus; 9 = &minus;14</span></p>
+          <p><b>(b)</b> <span class="math">(&minus;3.5) + (+6.2) &minus; (+4.7) = &minus;3.5 + 6.2 &minus; 4.7 = 2.7 &minus; 4.7 = &minus;2</span></p>
+          <p><b>(c)</b> <span class="math">(&minus;<span class="frac"><span>1</span><span>2</span></span>) &minus; (&minus;<span class="frac"><span>3</span><span>4</span></span>) = &minus;<span class="frac"><span>2</span><span>4</span></span> + <span class="frac"><span>3</span><span>4</span></span> = <span class="frac"><span>1</span><span>4</span></span></span></p>
+        </details>
+      </div>
+
+      <div class="ggb-card" data-ggb="gM93vQ72" data-title="Subtracting Negatives" data-author="GreenMaths" data-h="500">
+        <p>Practise subtracting negative numbers and test your understanding of why <span class="math">&minus;(&minus;<i>a</i>) = +<i>a</i></span>.</p>
+      </div>
+
+      <div data-quiz="q2-2"></div>
+    </div>
+  </section>
+
+  <!-- ==================== SECTION 2.3 ==================== -->
+  <section class="sec" id="s2-3" data-nav="2.3 Multiply &amp; Divide">
+    <div class="sec-head"><span class="sec-no">2.3</span><h2>Multiplication and Division of Directed Numbers</h2></div>
+    <p class="obj">Objective: Apply the sign rules for multiplication and division of directed numbers, including expressions with three or more factors.</p>
+
+    <div class="sub" id="s2-3a">
+      <h3><span class="tag">A</span> Multiplication of Directed Numbers</h3>
+
+      <div class="concept">
+        <h4>Sign rules for multiplication</h4>
+        <p>For any two positive numbers <span class="math"><i>a</i></span> and <span class="math"><i>b</i></span>:</p>
+        <table class="sign-grid">
+          <tr><th>Sign combination</th><th>Rule</th><th>Product sign</th><th>Example</th></tr>
+          <tr><td><span class="math">(+) &times; (+)</span></td><td><span class="math">(+<i>a</i>) &times; (+<i>b</i>) = +(<i>ab</i>)</span></td><td><span class="pos-pill">Positive (+)</span></td><td><span class="math">(+4) &times; (+3) = 12</span></td></tr>
+          <tr><td><span class="math">(&minus;) &times; (&minus;)</span></td><td><span class="math">(&minus;<i>a</i>) &times; (&minus;<i>b</i>) = +(<i>ab</i>)</span></td><td><span class="pos-pill">Positive (+)</span></td><td><span class="math">(&minus;4) &times; (&minus;3) = 12</span></td></tr>
+          <tr><td><span class="math">(+) &times; (&minus;)</span></td><td><span class="math">(+<i>a</i>) &times; (&minus;<i>b</i>) = &minus;(<i>ab</i>)</span></td><td><span class="neg-pill">Negative (&minus;)</span></td><td><span class="math">(+4) &times; (&minus;3) = &minus;12</span></td></tr>
+          <tr><td><span class="math">(&minus;) &times; (+)</span></td><td><span class="math">(&minus;<i>a</i>) &times; (+<i>b</i>) = &minus;(<i>ab</i>)</span></td><td><span class="neg-pill">Negative (&minus;)</span></td><td><span class="math">(&minus;4) &times; (+3) = &minus;12</span></td></tr>
+        </table>
+        <p>Also, multiplying any directed number by <span class="math">0</span> gives <span class="math">0</span>. When multiplying <b>several non-zero numbers</b>: an <b>even</b> number of negative signs gives a <b>positive</b> product, while an <b>odd</b> number of negative signs gives a <b>negative</b> product.</p>
+      </div>
+
+      <div class="explore">
+        <h4>Exploration 2.3A &nbsp;Why Does <span class="math">(&minus;) &times; (&minus;) = (+)</span>?</h4>
+        <p class="task">Adjust velocity <span class="math"><i>v</i></span> (<span class="math">+</span> East, <span class="math">&minus;</span> West) and time <span class="math"><i>t</i></span> (<span class="math">+</span> after now, <span class="math">&minus;</span> before now). A car passes <span class="math">0 m</span> right now. Switch to <b>Pattern Table</b> to see how the multiplication pattern stays consistent.</p>
+        <div class="stage">
+          <svg id="ex23a" viewBox="0 0 600 245" aria-label="Velocity-time and sign-pattern multiplication explorer"></svg>
+          <div class="side">
+            <div class="controls" id="ex23a-ctl"></div>
+            <div class="readout" id="ex23a-out"></div>
+          </div>
+        </div>
+        <p class="think">Suppose the car is travelling West at <span class="math">&minus;4 m/s</span> and passes <span class="math">0</span> right now. Where was it <span class="math">3 s</span> ago (<span class="math"><i>t</i> = &minus;3</span>)? How does this explain <span class="math">(&minus;4) &times; (&minus;3) = +12</span>?</p>
+      </div>
+
+      <div class="example">
+        <h4>Worked Example 2.3A</h4>
+        <p>Evaluate each of the following:</p>
+        <p><b>(a)</b> <span class="math">(&minus;8) &times; (+5)</span> &nbsp;&nbsp;&nbsp; <b>(b)</b> <span class="math">(&minus;3) &times; (&minus;4) &times; (&minus;2)</span> &nbsp;&nbsp;&nbsp; <b>(c)</b> <span class="math">(&minus;<span class="frac"><span>3</span><span>4</span></span>) &times; (&minus;<span class="frac"><span>8</span><span>9</span></span>)</span></p>
+        <details class="hint">
+          <summary>Show solution</summary>
+          <p><b>(a)</b> Unlike signs give negative: <span class="math">(&minus;8) &times; (+5) = &minus;(8 &times; 5) = &minus;40</span>.</p>
+          <p><b>(b)</b> There are <span class="math">3</span> (odd) negative signs, so the product is negative: <span class="math">&minus;(3 &times; 4 &times; 2) = &minus;24</span>.</p>
+          <p><b>(c)</b> Like signs give positive: <span class="math">+(<span class="frac"><span>3</span><span>4</span></span> &times; <span class="frac"><span>8</span><span>9</span></span>) = <span class="frac"><span>2</span><span>3</span></span></span>.</p>
+        </details>
+      </div>
+
+      <div class="ggb-card" data-ggb="rfanwjvy" data-title="Multiplication of Directed Numbers (有向數的乘法)" data-author="現代中學數學 Modern Secondary Mathematics" data-h="500">
+        <p>Explore the sign rules for multiplying directed numbers using interactive examples and patterns.</p>
+      </div>
+
+      <div class="ggb-card" data-ggb="hdk7cq4q" data-title="Multiplying integers (Positive or negative)" data-author="Lew W. S., Ricardo García Mesa" data-h="500">
+        <p>Visualise why multiplying two integers gives a positive or negative result by testing different pairs of signs.</p>
+      </div>
+    </div>
+
+    <div class="sub" id="s2-3b">
+      <h3><span class="tag">B</span> Division of Directed Numbers</h3>
+
+      <div class="concept">
+        <h4>Sign rules for division</h4>
+        <p>Division follows the <b>exact same sign rules</b> as multiplication (for <span class="math"><i>b</i> &ne; 0</span>):</p>
+        <div class="ex-grid">
+          <div class="ex-col">
+            <h5>Like signs &rarr; Positive (<span class="math">+</span>)</h5>
+            <p><span class="math">(+<i>a</i>) &divide; (+<i>b</i>) = +(<span class="frac"><span><i>a</i></span><span><i>b</i></span></span>)</span></p>
+            <p><span class="math">(&minus;<i>a</i>) &divide; (&minus;<i>b</i>) = +(<span class="frac"><span><i>a</i></span><span><i>b</i></span></span>)</span></p>
+          </div>
+          <div class="ex-col">
+            <h5>Unlike signs &rarr; Negative (<span class="math">&minus;</span>)</h5>
+            <p><span class="math">(+<i>a</i>) &divide; (&minus;<i>b</i>) = &minus;(<span class="frac"><span><i>a</i></span><span><i>b</i></span></span>)</span></p>
+            <p><span class="math">(&minus;<i>a</i>) &divide; (+<i>b</i>) = &minus;(<span class="frac"><span><i>a</i></span><span><i>b</i></span></span>)</span></p>
+          </div>
+        </div>
+        <p>Note: <span class="math">0 &divide; <i>a</i> = 0</span> (for <span class="math"><i>a</i> &ne; 0</span>), while <b>division by <span class="math">0</span> is undefined</b>. In fraction form: <span class="math"><span class="frac"><span>&minus;<i>a</i></span><span><i>b</i></span></span> = <span class="frac"><span><i>a</i></span><span>&minus;<i>b</i></span></span> = &minus;<span class="frac"><span><i>a</i></span><span><i>b</i></span></span></span> and <span class="math"><span class="frac"><span>&minus;<i>a</i></span><span>&minus;<i>b</i></span></span> = <span class="frac"><span><i>a</i></span><span><i>b</i></span></span></span>.</p>
+      </div>
+
+      <div class="example">
+        <h4>Worked Example 2.3B</h4>
+        <p>Evaluate each of the following:</p>
+        <p><b>(a)</b> <span class="math">(&minus;42) &divide; (&minus;6)</span> &nbsp;&nbsp;&nbsp; <b>(b)</b> <span class="math"><span class="frac"><span>+36</span><span>&minus;9</span></span></span> &nbsp;&nbsp;&nbsp; <b>(c)</b> <span class="math">(&minus;<span class="frac"><span>2</span><span>5</span></span>) &divide; (<span class="frac"><span>4</span><span>15</span></span>)</span></p>
+        <details class="hint">
+          <summary>Show solution</summary>
+          <p><b>(a)</b> Like signs give positive: <span class="math">(&minus;42) &divide; (&minus;6) = +(42 &divide; 6) = 7</span>.</p>
+          <p><b>(b)</b> Unlike signs give negative: <span class="math"><span class="frac"><span>+36</span><span>&minus;9</span></span> = &minus;(36 &divide; 9) = &minus;4</span>.</p>
+          <p><b>(c)</b> Convert division to multiplication by reciprocal: <span class="math">(&minus;<span class="frac"><span>2</span><span>5</span></span>) &times; (<span class="frac"><span>15</span><span>4</span></span>) = &minus;<span class="frac"><span>3</span><span>2</span></span></span>.</p>
+        </details>
+      </div>
+
+      <div class="ggb-card" data-ggb="mw4t589k" data-title="Multiplying and Dividing Integers" data-author="Mr. Reilly" data-h="500">
+        <p>Test yourself on both multiplication and division of positive and negative integers and verify the sign rules.</p>
+      </div>
+
+      <div data-quiz="q2-3"></div>
+    </div>
+  </section>
+
+  <!-- ==================== SECTION 2.4 ==================== -->
+  <section class="sec" id="s2-4" data-nav="2.4 Mixed Operations">
+    <div class="sec-head"><span class="sec-no">2.4</span><h2>Mixed Arithmetic Operations of Directed Numbers</h2></div>
+    <p class="obj">Objective: Follow the order of operations accurately in expressions involving directed numbers and apply them to real-life problems.</p>
+
+    <div class="sub" id="s2-4a">
+      <h3><span class="tag">A</span> Order of Operations</h3>
+
+      <div class="concept">
+        <h4>Order of operations with directed numbers</h4>
+        <ol>
+          <li><b>Brackets first</b>: simplify expressions inside round brackets <span class="math">( &nbsp; )</span>, then square brackets <span class="math">[ &nbsp; ]</span>.</li>
+          <li><b>Multiplication and division</b>: work from <b>left to right</b>.</li>
+          <li><b>Addition and subtraction</b>: work from <b>left to right</b> (after removing brackets if needed).</li>
+        </ol>
+        <p class="note"><b>Common trap!</b> In <span class="math">8 &minus; 2 &times; (&minus;3)</span>, do <b>not</b> compute <span class="math">8 &minus; 2</span> first! Multiply <span class="math">2 &times; (&minus;3) = &minus;6</span> first, giving <span class="math">8 &minus; (&minus;6) = 8 + 6 = 14</span>. Also remember that a <b>fraction bar</b> acts like brackets around the numerator and denominator.</p>
+      </div>
+
+      <div class="explore">
+        <h4>Exploration 2.4 &nbsp;Step-by-Step Mixed Operations Evaluator</h4>
+        <p class="task">Choose a preset expression (or switch to <b>Custom Builder</b>) and click <b>Next step</b> to watch which rule applies at each stage, along with a warning against the most common mistake.</p>
+        <div class="stage">
+          <svg id="ex24" viewBox="0 0 600 175" aria-label="Order of operations step-by-step pipeline"></svg>
+          <div class="side">
+            <div class="controls" id="ex24-ctl"></div>
+            <div class="readout" id="ex24-out"></div>
+          </div>
+        </div>
+        <div class="step-list" id="ex24-steps"></div>
+        <p class="think">Look at the preset <span class="math">8 &minus; 2 &times; (&minus;3)</span> and <span class="math">(&minus;12) &divide; (&minus;4 + 2) &times; 3</span>. In the second expression, why must we add <span class="math">&minus;4 + 2</span> before dividing, and then divide before multiplying by <span class="math">3</span>?</p>
+      </div>
+
+      <div class="example">
+        <h4>Worked Example 2.4A</h4>
+        <p>Evaluate each of the following:</p>
+        <p><b>(a)</b> <span class="math">(&minus;5) &times; [6 &minus; (&minus;2)] + (&minus;16) &divide; 4</span> &nbsp;&nbsp;&nbsp; <b>(b)</b> <span class="math"><span class="frac"><span>(&minus;3) &times; 8 + 6</span><span>&minus;2 &minus; 4</span></span></span></p>
+        <details class="hint">
+          <summary>Show solution</summary>
+          <p><b>(a)</b> Brackets first: <span class="math">6 &minus; (&minus;2) = 6 + 2 = 8</span>.</p>
+          <p>Next multiply and divide: <span class="math">(&minus;5) &times; 8 = &minus;40</span> and <span class="math">(&minus;16) &divide; 4 = &minus;4</span>.</p>
+          <p>Finally add: <span class="math">&minus;40 + (&minus;4) = &minus;44</span>.</p>
+          <p><b>(b)</b> Evaluate numerator and denominator separately: numerator <span class="math">= &minus;24 + 6 = &minus;18</span>; denominator <span class="math">= &minus;6</span>.</p>
+          <p>Divide: <span class="math"><span class="frac"><span>&minus;18</span><span>&minus;6</span></span> = 3</span>.</p>
+        </details>
+      </div>
+    </div>
+
+    <div class="sub" id="s2-4b">
+      <h3><span class="tag">B</span> Real-Life Applications</h3>
+
+      <div class="concept">
+        <h4>Solving word problems with directed numbers</h4>
+        <p>To solve real-life problems involving gains, losses, temperature shifts, or scoring rules:</p>
+        <ul>
+          <li>Assign <span class="math">+</span> and <span class="math">&minus;</span> clearly to opposite quantities.</li>
+          <li>Write a <b>single clear directed-number expression</b> combining the rates and counts.</li>
+          <li>Apply the order of operations carefully and include the correct unit (e.g. <span class="math">HK&#36;</span>, <span class="math">&deg;C</span>, <span class="math">marks</span>).</li>
+        </ul>
+      </div>
+
+      <div class="example">
+        <h4>Worked Example 2.4B</h4>
+        <p>A convenience store sells two items over a weekend: it makes a profit of <span class="math">HK&#36;18</span> on each box of snacks and suffers a loss of <span class="math">HK&#36;12</span> on each bottle of clearance juice. If the store sells <span class="math">15</span> boxes of snacks and <span class="math">24</span> bottles of clearance juice, find its overall profit or loss.</p>
+        <details class="hint">
+          <summary>Show solution</summary>
+          <p>Let profit be positive (<span class="math">+</span>) and loss be negative (<span class="math">&minus;</span>).</p>
+          <p>Overall result = <span class="math">15 &times; (+18) + 24 &times; (&minus;12) = 270 &minus; 288 = &minus;18</span> (<span class="math">HK&#36;</span>).</p>
+          <p>Since the result is negative, the store suffers an overall <b>loss of <span class="math">HK&#36;18</span></b>.</p>
+        </details>
+      </div>
+
+      <div class="ggb-card" data-ggb="dNQVZVuc" data-title="Practise: negative numbers, mixed operations" data-author="Visuell matematik" data-h="500">
+        <p>Generate and practise mixed-operation questions with negative numbers to build speed and accuracy.</p>
+      </div>
+
+      <div class="ggb-card" data-ggb="q2PPX4uS" data-title="Order of Operations" data-author="Katie" data-h="500">
+        <p>Practise applying the correct order of operations step by step with signed numbers and brackets.</p>
+      </div>
+
+      <div data-quiz="q2-4"></div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <span>&larr; <a href="../s1-ch01-basic-mathematics/index.html">Chapter 1: Basic Mathematics</a></span>
+    <span><a href="../s1-ch03-introduction-to-algebra/index.html">Chapter 3: Introduction to Algebra</a> &rarr;</span>
+  </div>
+</footer>
+<div id="mx-errors" role="alert" hidden></div>
+
+<script>
+/* =====================================================================
+   F2 MATH INTERACTIVE — SHARED TOOLKIT "MX" v1
+   Keep this <script> block IDENTICAL in every chapter (copy verbatim).
+   RULES: no template literals, no literal dollar sign anywhere.
+   ===================================================================== */
+(function(){
+'use strict';
+var MX = window.MX = {};
+MX.errors = [];
+function showErr(msg){
+  MX.errors.push(msg);
+  var b = document.getElementById('mx-errors');
+  if (b){ b.hidden = false; b.textContent = 'Script error: ' + MX.errors.join(' | '); }
+}
+MX.reportError = showErr;
+window.addEventListener('error', function(e){ showErr(String(e.message || e)); });
+
+/* ---- DOM helpers ---- */
+MX.q = function(s, r){ return (r || document).querySelector(s); };
+MX.qa = function(s, r){ return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
+MX.el = function(tag, attrs, html){
+  var e = document.createElement(tag);
+  if (attrs){ for (var k in attrs){ if (k === 'class') e.className = attrs[k]; else e.setAttribute(k, attrs[k]); } }
+  if (html != null) e.innerHTML = html;
+  return e;
+};
+MX.NS = 'http://www.w3.org/2000/svg';
+MX.svg = function(tag, attrs, parent){
+  var e = document.createElementNS(MX.NS, tag);
+  if (attrs){ for (var k in attrs) e.setAttribute(k, attrs[k]); }
+  if (parent) parent.appendChild(e);
+  return e;
+};
+MX.attr = function(e, attrs){ for (var k in attrs) e.setAttribute(k, attrs[k]); return e; };
+MX.clear = function(e){ while (e.firstChild) e.removeChild(e.firstChild); return e; };
+
+/* ---- number helpers (output HTML strings) ---- */
+MX.clamp = function(x, a, b){ return Math.max(a, Math.min(b, x)); };
+MX.round = function(x, dp){ var p = Math.pow(10, dp || 0); return Math.round(x * p) / p; };
+MX.gcd = function(a, b){ a = Math.abs(a); b = Math.abs(b); while (b){ var t = b; b = a % b; a = t; } return a; };
+MX.lcm = function(a, b){ return Math.abs(a * b) / MX.gcd(a, b); };
+/* MX.num(x, dp): rounds to dp (default 2), drops trailing zeros, uses &minus; */
+MX.num = function(x, dp){
+  if (dp == null) dp = 2;
+  var r = MX.round(x, dp);
+  if (r === 0) return '0';
+  var s = String(Math.abs(r));
+  return (r < 0 ? '&minus;' : '') + s;
+};
+/* MX.fixed(x, dp): fixed decimals, uses &minus; */
+MX.fixed = function(x, dp){
+  var s = Math.abs(x).toFixed(dp);
+  return (x < 0 && Number(s) !== 0 ? '&minus;' : '') + s;
+};
+MX.frac = function(n, d){ return '<span class="frac"><span>' + n + '</span><span>' + d + '</span></span>'; };
+MX.sqrt = function(x){ return '<span class="sqrt">&radic;<span>' + x + '</span></span>'; };
+MX.v = function(name){ return '<i>' + name + '</i>'; };
+/* signed term for building expressions: MX.signed(-3) -> " &minus; 3", MX.signed(3) -> " + 3" */
+MX.signed = function(x, dp){ return (x < 0 ? ' &minus; ' : ' + ') + MX.num(Math.abs(x), dp); };
+
+/* ---- geometry helpers ---- */
+MX.rad = function(d){ return d * Math.PI / 180; };
+MX.deg = function(r){ return r * 180 / Math.PI; };
+MX.dist = function(a, b){ return Math.hypot(a.x - b.x, a.y - b.y); };
+MX.mid = function(a, b){ return { x: (a.x + b.x) / 2, y: (a.y + b.y) / 2 }; };
+/* angle ABC (at vertex B) in degrees, 0..180 */
+MX.angle = function(A, B, C){
+  var v1x = A.x - B.x, v1y = A.y - B.y, v2x = C.x - B.x, v2y = C.y - B.y;
+  var c = (v1x * v2x + v1y * v2y) / (Math.hypot(v1x, v1y) * Math.hypot(v2x, v2y) || 1);
+  return MX.deg(Math.acos(MX.clamp(c, -1, 1)));
+};
+/* SVG path for an angle arc at B between rays BA and BC, radius r */
+MX.arcPath = function(A, B, C, r){
+  var a1 = Math.atan2(A.y - B.y, A.x - B.x), a2 = Math.atan2(C.y - B.y, C.x - B.x);
+  var d = a2 - a1; while (d <= -Math.PI) d += 2 * Math.PI; while (d > Math.PI) d -= 2 * Math.PI;
+  var p1 = { x: B.x + r * Math.cos(a1), y: B.y + r * Math.sin(a1) };
+  var p2 = { x: B.x + r * Math.cos(a1 + d), y: B.y + r * Math.sin(a1 + d) };
+  return 'M' + B.x + ' ' + B.y + ' L' + p1.x + ' ' + p1.y + ' A' + r + ' ' + r + ' 0 0 ' + (d > 0 ? 1 : 0) + ' ' + p2.x + ' ' + p2.y + ' Z';
+};
+/* point on the angle bisector at B, distance r (for placing angle labels) */
+MX.bisectorPoint = function(A, B, C, r){
+  var a1 = Math.atan2(A.y - B.y, A.x - B.x), a2 = Math.atan2(C.y - B.y, C.x - B.x);
+  var d = a2 - a1; while (d <= -Math.PI) d += 2 * Math.PI; while (d > Math.PI) d -= 2 * Math.PI;
+  var m = a1 + d / 2;
+  return { x: B.x + r * Math.cos(m), y: B.y + r * Math.sin(m) };
+};
+
+/* ---- pointer / dragging ---- */
+MX.pointer = function(svg, evt){
+  var pt = svg.createSVGPoint(); pt.x = evt.clientX; pt.y = evt.clientY;
+  var m = svg.getScreenCTM(); if (!m) return { x: 0, y: 0 };
+  var p = pt.matrixTransform(m.inverse());
+  return { x: p.x, y: p.y };
+};
+/* MX.draggable(svg, element, { onMove: function(x,y){}, constrain: function(x,y){ return {x:..,y:..}; }, onEnd: fn }) */
+MX.draggable = function(svg, el, opts){
+  var active = false;
+  el.classList.add('drag'); el.style.touchAction = 'none';
+  el.addEventListener('pointerdown', function(e){ active = true; el.classList.add('dragging'); try { el.setPointerCapture(e.pointerId); } catch (err) {} e.preventDefault(); });
+  el.addEventListener('pointermove', function(e){
+    if (!active) return;
+    var p = MX.pointer(svg, e);
+    if (opts.constrain){ var c = opts.constrain(p.x, p.y); if (c) p = c; }
+    opts.onMove(p.x, p.y);
+  });
+  function end(){ if (active){ active = false; el.classList.remove('dragging'); if (opts.onEnd) opts.onEnd(); } }
+  el.addEventListener('pointerup', end); el.addEventListener('pointercancel', end);
+};
+
+/* ---- sliders ----
+   MX.slider(parentOrSelector, {label, min, max, step, value, format: fn(v)->html, onInput: fn(v)})
+   Calls onInput once immediately (unless silent:true). Returns the <input>. */
+MX.slider = function(parent, o){
+  var p = typeof parent === 'string' ? MX.q(parent) : parent;
+  var wrap = MX.el('label', { 'class': 'slider' });
+  wrap.appendChild(MX.el('span', { 'class': 'sl-lab' }, o.label || ''));
+  var inp = MX.el('input', { type: 'range', min: o.min, max: o.max, step: o.step || 1, value: o.value });
+  var out = MX.el('output', { 'class': 'sl-val' });
+  wrap.appendChild(inp); wrap.appendChild(out); p.appendChild(wrap);
+  function showVal(){ var v = parseFloat(inp.value); out.innerHTML = o.format ? o.format(v) : String(v); }
+  function upd(){ showVal(); if (o.onInput) o.onInput(parseFloat(inp.value)); }
+  inp.addEventListener('input', upd);
+  inp.refresh = upd;
+  showVal();
+  if (!o.silent && o.onInput) o.onInput(parseFloat(inp.value));
+  return inp;
+};
+
+/* ---- storage & progress ---- */
+var store = (function(){ try { var k = '__mx'; localStorage.setItem(k, k); localStorage.removeItem(k); return localStorage; } catch (e) { return null; } })();
+MX.store = store;
+MX.chapter = document.body.getAttribute('data-chapter') || 'unknown';
+var KEY = 'f2math:' + MX.chapter;
+var prog = { done: {} };
+try { if (store){ var saved = JSON.parse(store.getItem(KEY) || 'null'); if (saved && saved.done) prog.done = saved.done; } } catch (e) {}
+function updateProgress(){
+  var items = MX.qa('.q-item');
+  var n = 0;
+  items.forEach(function(it){ if (prog.done[it.getAttribute('data-qid')]){ n++; it.classList.add('done'); } });
+  var pill = document.getElementById('mx-prog');
+  if (pill) pill.textContent = 'Quick checks: ' + n + '/' + items.length;
+  if (store){ try { store.setItem(KEY, JSON.stringify({ done: prog.done, count: n, total: items.length, updated: Date.now() })); } catch (e) {} }
+}
+MX.markDone = function(qid){ prog.done[qid] = 1; updateProgress(); };
+
+/* ---- quick-check quiz ----
+   MX.quiz('q1-2a', [ item, ... ])  renders into <div data-quiz="q1-2a"></div>
+   item (multiple choice): { level:1|2, question_html, options:[html,...], answer: index, solution_html }
+   item (numeric):         { level, question_html, answer: number | [numbers], tol: 0.01, unit_html, solution_html }
+   item (short text):      { level, question_html, accept: ['3:4', ...], solution_html }   (compared ignoring spaces/case)
+   Numeric answers accept decimals, negatives and fractions such as 3/4 or -5/2. */
+function parseNum(s){
+  s = String(s).replace(/\s+/g, '').replace(/\u2212/g, '-');
+  if (s === '') return NaN;
+  if (s.indexOf('/') > 0){ var p = s.split('/'); if (p.length === 2) return parseFloat(p[0]) / parseFloat(p[1]); return NaN; }
+  return Number(s);
+}
+MX.parseNum = parseNum;
+function norm(s){ return String(s).toLowerCase().replace(/\s+/g, '').replace(/\u2212/g, '-'); }
+MX.quiz = function(id, items){
+  var box = MX.q('[data-quiz="' + id + '"]');
+  if (!box){ showErr('Quiz container missing: ' + id); return; }
+  box.classList.add('quiz');
+  box.appendChild(MX.el('div', { 'class': 'quiz-head' }, '&#10003; Quick Check'));
+  items.forEach(function(it, i){
+    var qid = id + '-' + (i + 1);
+    var card = MX.el('div', { 'class': 'q-item', 'data-qid': qid });
+    var lv = it.level ? '<span class="lv lv' + it.level + '">Level ' + it.level + '</span>' : '';
+    card.innerHTML = '<div class="q-top"><span class="q-no">Q' + (i + 1) + '</span>' + lv + '</div><div class="q-text">' + it.question_html + '</div>';
+    var fb = MX.el('div', { 'class': 'q-fb', 'aria-live': 'polite' }); fb.hidden = true;
+    var sol = MX.el('div', { 'class': 'q-sol' }, '<b>Solution</b><div>' + (it.solution_html || '') + '</div>'); sol.hidden = true;
+    var showBtn = MX.el('button', { 'class': 'btn ghost sm q-show', type: 'button' }, 'Show solution'); showBtn.hidden = true;
+    showBtn.addEventListener('click', function(){ sol.hidden = false; showBtn.hidden = true; });
+    function win(){ card.classList.add('answered'); fb.hidden = false; fb.className = 'q-fb ok'; fb.innerHTML = '&#10004; Correct!'; sol.hidden = false; showBtn.hidden = true; MX.markDone(qid); }
+    function lose(msg){ fb.hidden = false; fb.className = 'q-fb bad'; fb.innerHTML = msg || '&#10008; Not quite &mdash; try again.'; if (sol.hidden) showBtn.hidden = false; }
+    if (it.options){
+      var opts = MX.el('div', { 'class': 'q-opts' });
+      it.options.forEach(function(o, j){
+        var b = MX.el('button', { 'class': 'q-opt', type: 'button' }, '<span class="q-letter">' + String.fromCharCode(65 + j) + '</span><span>' + o + '</span>');
+        b.addEventListener('click', function(){
+          if (card.classList.contains('answered')) return;
+          if (j === it.answer){ b.classList.add('right'); MX.qa('.q-opt', opts).forEach(function(x){ x.disabled = true; }); win(); }
+          else { b.classList.add('wrong'); b.disabled = true; lose(); }
+        });
+        opts.appendChild(b);
+      });
+      card.appendChild(opts);
+    } else {
+      var row = MX.el('div', { 'class': 'q-input' });
+      var inp = MX.el('input', { type: 'text', inputmode: it.accept ? 'text' : 'decimal', placeholder: 'Your answer', 'aria-label': 'Answer' });
+      var chk = MX.el('button', { 'class': 'btn sm', type: 'button' }, 'Check');
+      row.appendChild(inp);
+      if (it.unit_html) row.appendChild(MX.el('span', null, it.unit_html));
+      row.appendChild(chk);
+      card.appendChild(row);
+      var check = function(){
+        if (card.classList.contains('answered')) return;
+        var ok = false;
+        if (it.accept){ var u = norm(inp.value); ok = it.accept.some(function(a){ return norm(a) === u; }); }
+        else {
+          var v = parseNum(inp.value);
+          if (isNaN(v)){ lose('Please enter a number (decimals or fractions like 3/4).'); return; }
+          var tol = it.tol != null ? it.tol : 1e-6;
+          var ans = [].concat(it.answer);
+          ok = ans.some(function(a){ return Math.abs(v - a) <= tol; });
+        }
+        if (ok){ inp.disabled = true; chk.disabled = true; win(); } else lose();
+      };
+      chk.addEventListener('click', check);
+      inp.addEventListener('keydown', function(e){ if (e.key === 'Enter' && !e.isComposing && e.keyCode !== 229){ e.preventDefault(); check(); } });
+    }
+    card.appendChild(fb); card.appendChild(showBtn); card.appendChild(sol);
+    box.appendChild(card);
+  });
+};
+
+/* ---- GeoGebra sample cards (lazy-loaded; page works fully offline without them) ----
+   <div class="ggb-card" data-ggb="MATERIAL_ID" data-w="1000" data-h="690" data-title="..." data-author="..."><p>Task...</p></div> */
+MX.ggbInit = function(){
+  MX.qa('.ggb-card[data-ggb]').forEach(function(c){
+    if (c.getAttribute('data-ready')) return;
+    c.setAttribute('data-ready', '1');
+    var id = c.getAttribute('data-ggb');
+    var title = c.getAttribute('data-title') || 'GeoGebra applet';
+    var author = c.getAttribute('data-author');
+    var rawW = parseInt(c.getAttribute('data-w') || '0', 10);
+    var nh = parseInt(c.getAttribute('data-h') || '520', 10);
+    var stb = c.getAttribute('data-stb') === '1';
+    var ai = c.getAttribute('data-ai') === '1';
+    var mb = c.getAttribute('data-mb') === '1';
+    var sri = c.getAttribute('data-sri') !== '0';
+    var sdz = c.getAttribute('data-sdz') !== '0';
+    var url = 'https://www.geogebra.org/m/' + id;
+    var task = c.innerHTML;
+    c.innerHTML = '<div class="ggb-head"><span class="ggb-badge">GeoGebra</span><b></b>' + (author ? '<span class="ggb-by"></span>' : '') + '</div>' +
+      '<div class="ggb-task">' + task + '</div>' +
+      '<div class="ggb-actions"><button class="btn ggb-load" type="button">&#9654; Load applet here</button>' +
+      '<a class="btn ghost" target="_blank" rel="noopener">Open on geogebra.org &#8599;</a><span class="ggb-note">Requires internet</span></div>' +
+      '<div class="ggb-frame" hidden></div><div class="ggb-scale-note" hidden></div>';
+    c.querySelector('.ggb-head b').textContent = title;
+    if (author) c.querySelector('.ggb-by').textContent = 'by ' + author;
+    c.querySelector('a.btn').setAttribute('href', url);
+    c.querySelector('.ggb-load').addEventListener('click', function(){
+      var f = c.querySelector('.ggb-frame');
+      var note = c.querySelector('.ggb-scale-note');
+      f.hidden = false;
+      var availW = Math.max(260, Math.floor((c.clientWidth || 720) - 34));
+      var nw = rawW > 0 ? rawW : Math.max(850, Math.min(1000, availW));
+      var extraH = (stb ? 54 : 0) + (ai ? 46 : 0) + (mb ? 40 : 0);
+      var totalH = nh + extraH;
+      var src = 'https://www.geogebra.org/material/iframe/id/' + id + '/width/' + nw + '/height/' + totalH +
+        '/border/888888/sfsb/true/smb/' + (mb ? 'true' : 'false') +
+        '/stb/' + (stb ? 'true' : 'false') + '/stbh/false' +
+        '/ai/' + (ai ? 'true' : 'false') + '/asb/false' +
+        '/sri/' + (sri ? 'true' : 'false') + '/rc/false/ld/false' +
+        '/sdz/' + (sdz ? 'true' : 'false') + '/ctl/false';
+      MX.clear(f);
+      var fr = MX.el('iframe', { src: src, width: nw, height: totalH, allowfullscreen: '', title: title, loading: 'lazy' });
+      fr.style.width = nw + 'px';
+      fr.style.height = totalH + 'px';
+      f.appendChild(fr);
+      function fit(){
+        if (f.hidden || !fr.parentNode) return;
+        var cur = Math.max(260, Math.floor((c.clientWidth || nw) - 34));
+        var sc = Math.min(1, cur / nw);
+        f.style.width = Math.round(nw * sc) + 'px';
+        f.style.height = Math.round(totalH * sc) + 'px';
+        fr.style.transform = sc < 0.999 ? 'scale(' + sc.toFixed(4) + ')' : 'none';
+        if (note){
+          if (sc < 0.65){
+            note.hidden = false;
+            note.textContent = 'Scaled to ' + Math.round(sc * 100) + '% to show full figure \u2014 use Fullscreen or Open on geogebra.org for larger controls.';
+          } else {
+            note.hidden = true;
+          }
+        }
+      }
+      c._mxFit = fit;
+      fit();
+      if (!c._mxFitWired){
+        c._mxFitWired = true;
+        if (window.ResizeObserver){
+          var ro = new ResizeObserver(function(){ if (c._mxFit) c._mxFit(); });
+          ro.observe(c);
+        } else {
+          var rt = null;
+          window.addEventListener('resize', function(){ clearTimeout(rt); rt = setTimeout(function(){ if (c._mxFit) c._mxFit(); }, 120); });
+        }
+      }
+      this.innerHTML = '&#8635; Reload applet';
+    });
+  });
+};
+
+/* ---- section nav with scroll-spy (native CSS scroll-target-group + IO fallback) ---- */
+MX.navInit = function(){
+  var nav = document.getElementById('secnav-in'); if (!nav) return;
+  var secs = MX.qa('main section.sec[id]');
+  var links = {};
+  secs.forEach(function(s){ var a = MX.el('a', { href: '#' + s.id }); a.textContent = s.getAttribute('data-nav') || s.id; nav.appendChild(a); links[s.id] = a; });
+  if (window.CSS && CSS.supports && CSS.supports('scroll-target-group: auto')) return;
+  if (!('IntersectionObserver' in window)) return;
+  var io = new IntersectionObserver(function(ents){
+    ents.forEach(function(en){
+      if (en.isIntersecting){
+        MX.qa('a', nav).forEach(function(a){ a.classList.remove('on'); });
+        var a = links[en.target.id]; if (a){ a.classList.add('on'); if (a.scrollIntoView && nav.scrollWidth > nav.clientWidth) nav.scrollLeft = a.offsetLeft - 40; }
+      }
+    });
+  }, { rootMargin: '-30% 0px -60% 0px' });
+  secs.forEach(function(s){ io.observe(s); });
+};
+
+/* ---- font size (projector mode, respects OS root font scale via %) ---- */
+function fontInit(){
+  var pct = 100;
+  try { if (store && store.getItem('f2math:fsPct')) pct = parseFloat(store.getItem('f2math:fsPct')) || 100; } catch (e) {}
+  function apply(){ document.documentElement.style.fontSize = pct + '%'; }
+  apply();
+  MX.qa('[data-fs]').forEach(function(b){
+    b.addEventListener('click', function(){
+      pct = MX.clamp(pct + 12.5 * parseInt(b.getAttribute('data-fs'), 10), 75, 175); apply();
+      try { if (store) store.setItem('f2math:fsPct', String(pct)); } catch (e) {}
+    });
+  });
+}
+
+/* ---- theme toggle (syncs meta[name="color-scheme"] and localStorage) ---- */
+function themeInit(){
+  var btn = document.getElementById('mx-theme');
+  var meta = MX.q('meta[name="color-scheme"]');
+  if (!btn || !meta) return;
+  var modes = ['light dark', 'light', 'dark'];
+  var labels = { 'light dark': 'Theme: Auto', 'light': 'Theme: Light', 'dark': 'Theme: Dark' };
+  var cur = meta.getAttribute('content') || 'light dark';
+  if (modes.indexOf(cur) < 0) cur = 'light dark';
+  function apply(){
+    meta.setAttribute('content', cur);
+    btn.textContent = labels[cur];
+  }
+  apply();
+  btn.addEventListener('click', function(){
+    cur = modes[(modes.indexOf(cur) + 1) % modes.length];
+    apply();
+    try { if (store){ if (cur === 'light dark') store.removeItem('f2math:theme'); else store.setItem('f2math:theme', cur); } } catch (e) {}
+  });
+}
+
+MX.navInit();
+fontInit();
+themeInit();
+document.addEventListener('DOMContentLoaded', function(){
+  MX.ggbInit();
+  updateProgress();
+  document.body.setAttribute('data-mx-ready', '1');
+});
+})();
+</script>
+
+<script>
+/* =====================================================================
+   CHAPTER SCRIPT — activities and quizzes for this chapter.
+   Wrap each activity in its own function so one failure does not break the rest.
+   ===================================================================== */
+(function(){
+'use strict';
+
+var MINUS_CH = '\u2212';
+var TIMES_CH = '\u00D7';
+var DIV_CH = '\u00F7';
+var DEG_CH = '\u00B0';
+var HK_CURR_TXT = 'HK' + String.fromCharCode(36);
+
+function fmtH(n, showPlus){
+  if (n === 0) return '0';
+  if (n < 0) return '&minus;' + MX.num(Math.abs(n));
+  return (showPlus ? '+' : '') + MX.num(n);
+}
+function fmtT(n, showPlus){
+  if (n === 0) return '0';
+  var r = MX.round(n, 2);
+  if (r < 0) return MINUS_CH + String(Math.abs(r));
+  return (showPlus ? '+' : '') + String(r);
+}
+function wrapH(n, showPlusPos){
+  if (n < 0) return '(&minus;' + MX.num(Math.abs(n)) + ')';
+  if (showPlusPos && n > 0) return '(+' + MX.num(n) + ')';
+  return MX.num(n);
+}
+function pillH(n, showPlus){
+  if (n > 0) return '<span class="pos-pill">' + fmtH(n, showPlus) + '</span>';
+  if (n < 0) return '<span class="neg-pill">' + fmtH(n, false) + '</span>';
+  return '<span class="zero-pill">0</span>';
+}
+function makeBtnGroup(parent, items, activeIdx, onSelect){
+  var grp = MX.el('div', { 'class': 'btn-grp' });
+  var btns = [];
+  items.forEach(function(it, idx){
+    var b = MX.el('button', { 'class': 'btn ghost sm' + (idx === activeIdx ? ' active' : ''), type: 'button' }, it.label);
+    b.addEventListener('click', function(){
+      btns.forEach(function(x){ x.classList.remove('active'); });
+      b.classList.add('active');
+      onSelect(it.value, idx);
+    });
+    btns.push(b);
+    grp.appendChild(b);
+  });
+  parent.appendChild(grp);
+  return btns;
+}
+
+/* ---------- Exploration 2.1A: Real-Life Directed Numbers ---------- */
+function ex21a(){
+  var svg = document.getElementById('ex21a');
+  var ctl = document.getElementById('ex21a-ctl');
+  var out = document.getElementById('ex21a-out');
+  var mode = 'temp';
+  var val = 6;
+
+  var bgLayer = MX.svg('g', null, svg);
+  var scaleLayer = MX.svg('g', null, svg);
+  var visLayer = MX.svg('g', null, svg);
+  var uiLayer = MX.svg('g', null, svg);
+
+  var topBg = MX.svg('rect', { x: 0, y: 0, width: 600, height: 140, fill: '#fffbeb' }, bgLayer);
+  var botBg = MX.svg('rect', { x: 0, y: 140, width: 600, height: 140, fill: '#eff6ff' }, bgLayer);
+
+  MX.svg('line', { x1: 110, y1: 24, x2: 110, y2: 256, stroke: '#475569', 'stroke-width': 2 }, scaleLayer);
+  MX.svg('line', { x1: 65, y1: 140, x2: 575, y2: 140, stroke: '#64748b', 'stroke-width': 1.5, 'stroke-dasharray': '6 4' }, scaleLayer);
+  var zeroLbl = MX.svg('text', { x: 568, y: 134, 'text-anchor': 'end', fill: '#475569', 'font-size': 12, 'font-weight': 700 }, scaleLayer);
+
+  var tickLbls = [];
+  [-15, -10, -5, 0, 5, 10, 15].forEach(function(v){
+    var y = 140 - v * 7.2;
+    MX.svg('line', { x1: 102, y1: y, x2: 118, y2: y, stroke: '#475569', 'stroke-width': 1.5 }, scaleLayer);
+    var t = MX.svg('text', { x: 96, y: y + 4, 'text-anchor': 'end', fill: '#334155', 'font-size': 12, 'font-weight': v === 0 ? 700 : 400 }, scaleLayer);
+    tickLbls.push({ v: v, el: t });
+  });
+
+  var valGuide = MX.svg('line', { x1: 110, y1: 140, x2: 520, y2: 140, stroke: '#7c3aed', 'stroke-width': 1.5, 'stroke-dasharray': '3 3' }, uiLayer);
+  var badgeBox = MX.svg('rect', { x: 280, y: 40, width: 270, height: 76, rx: 12, fill: '#ffffff', stroke: '#cbd5e1', 'stroke-width': 1.5 }, uiLayer);
+  var badgeTitle = MX.svg('text', { x: 415, y: 66, 'text-anchor': 'middle', fill: '#1e293b', 'font-size': 18, 'font-weight': 700 }, uiLayer);
+  var badgeSub = MX.svg('text', { x: 415, y: 92, 'text-anchor': 'middle', fill: '#475569', 'font-size': 13 }, uiLayer);
+  var handle = MX.svg('circle', { cx: 110, cy: 140, r: 10, 'class': 'handle' }, uiLayer);
+
+  function yFor(v){ return 140 - v * 7.2; }
+  function vFor(y){ return MX.clamp(Math.round((140 - y) / 7.2), -15, 15); }
+
+  var sl;
+  MX.draggable(svg, handle, {
+    constrain: function(x, y){ return { x: 110, y: yFor(vFor(y)) }; },
+    onMove: function(x, y){
+      val = vFor(y);
+      if (sl) sl.value = String(val);
+      draw();
+    }
+  });
+
+  function draw(){
+    MX.clear(visLayer);
+    var y = yFor(val);
+    MX.attr(handle, { cy: y });
+    MX.attr(valGuide, { y1: y, y2: y });
+
+    if (mode === 'temp'){
+      MX.attr(topBg, { fill: '#fff7ed' });
+      MX.attr(botBg, { fill: '#eff6ff' });
+      zeroLbl.textContent = '0 ' + DEG_CH + 'C (Freezing point)';
+      tickLbls.forEach(function(o){ o.el.textContent = fmtT(o.v, true) + DEG_CH + 'C'; });
+      // Thermometer tube + bulb
+      MX.svg('rect', { x: 170, y: 24, width: 26, height: 222, rx: 13, fill: '#f8fafc', stroke: '#64748b', 'stroke-width': 2 }, visLayer);
+      var col = val > 0 ? '#dc2626' : (val < 0 ? '#2563eb' : '#64748b');
+      MX.svg('rect', { x: 176, y: y, width: 14, height: 252 - y, rx: 6, fill: col }, visLayer);
+      MX.svg('circle', { cx: 183, cy: 252, r: 18, fill: col, stroke: '#475569', 'stroke-width': 2 }, visLayer);
+      MX.attr(badgeBox, { y: val >= 0 ? 40 : 164, stroke: col });
+      MX.attr(badgeTitle, { y: (val >= 0 ? 40 : 164) + 30, fill: col });
+      MX.attr(badgeSub, { y: (val >= 0 ? 40 : 164) + 56 });
+      badgeTitle.textContent = fmtT(val, true) + ' ' + DEG_CH + 'C';
+      badgeSub.textContent = val > 0 ? (val + DEG_CH + 'C above freezing') : (val < 0 ? (Math.abs(val) + DEG_CH + 'C below freezing') : 'Freezing point of water');
+
+      var opp = -val;
+      out.innerHTML = '<div><b>Directed number:</b> ' + pillH(val, true) + ' <span class="math">&deg;C</span></div>' +
+        '<div><b>Meaning:</b> ' + (val > 0 ? val + ' &deg;C above 0 &deg;C' : (val < 0 ? Math.abs(val) + ' &deg;C below 0 &deg;C' : '0 &deg;C (freezing point)')) + '</div>' +
+        '<div><b>Opposite:</b> ' + pillH(opp, true) + ' <span class="math">&deg;C</span></div>';
+    } else if (mode === 'alt'){
+      MX.attr(topBg, { fill: '#f0f9ff' });
+      MX.attr(botBg, { fill: '#dbeafe' });
+      zeroLbl.textContent = '0 m (Sea level)';
+      tickLbls.forEach(function(o){ o.el.textContent = fmtT(o.v, true) + ' m'; });
+      // Mountain & seabed silhouette
+      MX.svg('polygon', { points: '230,140 315,34 405,140', fill: '#cbd5e1', stroke: '#64748b', 'stroke-width': 1.5 }, visLayer);
+      MX.svg('polygon', { points: '293,60 315,34 338,60 326,56 315,63 304,56', fill: '#ffffff' }, visLayer);
+      MX.svg('path', { d: 'M150 250 Q210 232 270 250 T390 250 T510 250 L510 280 L150 280 Z', fill: '#93c5fd', opacity: 0.45 }, visLayer);
+      var colA = val > 0 ? '#16a34a' : (val < 0 ? '#2563eb' : '#64748b');
+      MX.svg('line', { x1: 185, y1: 140, x2: 185, y2: y, stroke: colA, 'stroke-width': 5 }, visLayer);
+      MX.svg('circle', { cx: 185, cy: y, r: 7, fill: colA }, visLayer);
+      MX.attr(badgeBox, { y: val >= 0 ? 40 : 164, stroke: colA });
+      MX.attr(badgeTitle, { y: (val >= 0 ? 40 : 164) + 30, fill: colA });
+      MX.attr(badgeSub, { y: (val >= 0 ? 40 : 164) + 56 });
+      badgeTitle.textContent = fmtT(val, true) + ' m';
+      badgeSub.textContent = val > 0 ? (val + ' m above sea level') : (val < 0 ? (Math.abs(val) + ' m below sea level') : 'At sea level');
+
+      out.innerHTML = '<div><b>Directed number:</b> ' + pillH(val, true) + ' <span class="math">m</span></div>' +
+        '<div><b>Meaning:</b> ' + (val > 0 ? val + ' m above sea level' : (val < 0 ? Math.abs(val) + ' m below sea level' : 'At sea level (0 m)')) + '</div>' +
+        '<div><b>Opposite:</b> ' + pillH(-val, true) + ' <span class="math">m</span></div>';
+    } else {
+      var amt = val * 10;
+      MX.attr(topBg, { fill: '#f0fdf4' });
+      MX.attr(botBg, { fill: '#fef2f2' });
+      zeroLbl.textContent = HK_CURR_TXT + '0 (Break-even)';
+      tickLbls.forEach(function(o){ o.el.textContent = fmtT(o.v * 10, true); });
+      var colM = val > 0 ? '#16a34a' : (val < 0 ? '#dc2626' : '#64748b');
+      if (val !== 0){
+        var barY = val > 0 ? y : 140;
+        var barH = Math.abs(140 - y);
+        MX.svg('rect', { x: 165, y: barY, width: 42, height: barH, rx: 6, fill: colM, opacity: 0.85 }, visLayer);
+      }
+      MX.attr(badgeBox, { y: val >= 0 ? 40 : 164, stroke: colM });
+      MX.attr(badgeTitle, { y: (val >= 0 ? 40 : 164) + 30, fill: colM });
+      MX.attr(badgeSub, { y: (val >= 0 ? 40 : 164) + 56 });
+      badgeTitle.textContent = (amt > 0 ? '+' : (amt < 0 ? MINUS_CH : '')) + HK_CURR_TXT + Math.abs(amt);
+      badgeSub.textContent = amt > 0 ? ('Profit of ' + HK_CURR_TXT + amt) : (amt < 0 ? ('Loss of ' + HK_CURR_TXT + Math.abs(amt)) : 'No profit, no loss');
+
+      var sAmt = amt > 0 ? '+HK&#36;' + amt : (amt < 0 ? '&minus;HK&#36;' + Math.abs(amt) : 'HK&#36;0');
+      var oAmt = -amt > 0 ? '+HK&#36;' + Math.abs(amt) : (-amt < 0 ? '&minus;HK&#36;' + Math.abs(amt) : 'HK&#36;0');
+      out.innerHTML = '<div><b>Directed number:</b> ' + (amt > 0 ? '<span class="pos-pill">' + sAmt + '</span>' : (amt < 0 ? '<span class="neg-pill">' + sAmt + '</span>' : '<span class="zero-pill">' + sAmt + '</span>')) + '</div>' +
+        '<div><b>Meaning:</b> ' + (amt > 0 ? 'A profit of HK&#36;' + amt : (amt < 0 ? 'A loss of HK&#36;' + Math.abs(amt) : 'Break-even (HK&#36;0)')) + '</div>' +
+        '<div><b>Opposite:</b> ' + oAmt + ' (' + (amt > 0 ? 'loss' : (amt < 0 ? 'profit' : 'break-even')) + ')</div>';
+    }
+  }
+
+  makeBtnGroup(ctl, [
+    { label: 'Temperature (&deg;C)', value: 'temp' },
+    { label: 'Altitude (m)', value: 'alt' },
+    { label: 'Profit / Loss (HK&#36;)', value: 'money' }
+  ], 0, function(m){ mode = m; if (sl) sl.refresh(); else draw(); });
+
+  sl = MX.slider(ctl, {
+    label: 'Level', min: -15, max: 15, step: 1, value: val, silent: true,
+    format: function(v){ return fmtH(mode === 'money' ? v * 10 : v, true); },
+    onInput: function(v){ val = v; draw(); }
+  });
+
+  sl.refresh();
+}
+
+/* ---------- Exploration 2.1C: Points A and B on the Number Line ---------- */
+function ex21c(){
+  var svg = document.getElementById('ex21c');
+  var ctl = document.getElementById('ex21c-ctl');
+  var out = document.getElementById('ex21c-out');
+
+  var posA = -4, posB = 3, step = 1, showOpp = false;
+  var X0 = 300, YL = 125, SC = 25;
+
+  var gridLayer = MX.svg('g', null, svg);
+  var axisLayer = MX.svg('g', null, svg);
+  var annoLayer = MX.svg('g', null, svg);
+  var ptLayer = MX.svg('g', null, svg);
+
+  for (var i = -10; i <= 10; i++){
+    var gx = X0 + i * SC;
+    MX.svg('line', { x1: gx, y1: 68, x2: gx, y2: 180, 'class': 'gridline' }, gridLayer);
+    MX.svg('line', { x1: gx, y1: YL - (i % 2 === 0 || i === 0 ? 8 : 5), x2: gx, y2: YL + (i % 2 === 0 || i === 0 ? 8 : 5), stroke: i === 0 ? '#7c3aed' : '#475569', 'stroke-width': i === 0 ? 2.5 : 1.5 }, axisLayer);
+    if (i % 2 === 0 || i === 0){
+      var t = MX.svg('text', { x: gx, y: YL + 24, 'text-anchor': 'middle', fill: i === 0 ? '#7c3aed' : '#334155', 'font-size': 12, 'font-weight': i === 0 ? 700 : 400 }, axisLayer);
+      t.textContent = fmtT(i, false);
+    }
+  }
+  MX.svg('line', { x1: 24, y1: YL, x2: 576, y2: YL, stroke: '#1e293b', 'stroke-width': 2.2 }, axisLayer);
+  MX.svg('polygon', { points: '578,' + YL + ' 566,' + (YL - 6) + ' 566,' + (YL + 6), fill: '#1e293b' }, axisLayer);
+  MX.svg('polygon', { points: '22,' + YL + ' 34,' + (YL - 6) + ' 34,' + (YL + 6), fill: '#64748b' }, axisLayer);
+  var posDirTxt = MX.svg('text', { x: 565, y: YL - 14, 'text-anchor': 'end', fill: '#475569', 'font-size': 12, 'font-weight': 600 }, axisLayer);
+  posDirTxt.textContent = 'Positive (+)';
+  var origTxt = MX.svg('text', { x: X0, y: YL + 42, 'text-anchor': 'middle', fill: '#7c3aed', 'font-size': 11, 'font-weight': 600 }, axisLayer);
+  origTxt.textContent = 'Origin';
+
+  var bannerBg = MX.svg('rect', { x: 165, y: 16, width: 270, height: 34, rx: 10, fill: '#f5f3ff', stroke: '#ddd6fe', 'stroke-width': 1.5 }, annoLayer);
+  var bannerTxt = MX.svg('text', { x: 300, y: 38, 'text-anchor': 'middle', fill: '#5b21b6', 'font-size': 16, 'font-weight': 700 }, annoLayer);
+
+  var oppArc = MX.svg('path', { fill: 'none', stroke: '#7c3aed', 'stroke-width': 1.5, 'stroke-dasharray': '4 3' }, annoLayer);
+  var oppDot = MX.svg('circle', { cx: X0, cy: YL, r: 8, fill: '#ffffff', stroke: '#7c3aed', 'stroke-width': 2.5, 'stroke-dasharray': '3 2' }, ptLayer);
+  var oppLbl = MX.svg('text', { x: X0, y: YL - 18, 'text-anchor': 'middle', fill: '#7c3aed', 'font-size': 12, 'font-weight': 700 }, ptLayer);
+
+  var handleA = MX.svg('circle', { cx: X0, cy: YL, r: 10, 'class': 'handle' }, ptLayer);
+  MX.attr(handleA, { style: 'fill:#2563eb' });
+  var lblA = MX.svg('text', { x: X0, y: YL - 18, 'text-anchor': 'middle', fill: '#2563eb', 'font-size': 14, 'font-weight': 700 }, ptLayer);
+
+  var handleB = MX.svg('circle', { cx: X0, cy: YL, r: 10, 'class': 'handle' }, ptLayer);
+  MX.attr(handleB, { style: 'fill:#dc2626' });
+  var lblB = MX.svg('text', { x: X0, y: YL + 60, 'text-anchor': 'middle', fill: '#dc2626', 'font-size': 14, 'font-weight': 700 }, ptLayer);
+
+  function snap(x){
+    var v = (x - X0) / SC;
+    v = Math.round(v / step) * step;
+    return MX.clamp(v, -10, 10);
+  }
+
+  MX.draggable(svg, handleA, {
+    constrain: function(x){ var v = snap(x); return { x: X0 + v * SC, y: YL }; },
+    onMove: function(x){ posA = snap(x); draw(); }
+  });
+  MX.draggable(svg, handleB, {
+    constrain: function(x){ var v = snap(x); return { x: X0 + v * SC, y: YL }; },
+    onMove: function(x){ posB = snap(x); draw(); }
+  });
+
+  function draw(){
+    var xA = X0 + posA * SC;
+    var xB = X0 + posB * SC;
+    MX.attr(handleA, { cx: xA, cy: YL });
+    MX.attr(lblA, { x: xA, y: YL - 18 });
+    lblA.textContent = 'A (' + fmtT(posA, true) + ')';
+
+    MX.attr(handleB, { cx: xB, cy: YL });
+    var bSame = Math.abs(xA - xB) < 42;
+    MX.attr(lblB, { x: xB, y: bSame ? YL + 62 : YL - 36 });
+    lblB.textContent = 'B (' + fmtT(posB, true) + ')';
+
+    var cmpSym = posA < posB ? '<' : (posA > posB ? '>' : '=');
+    bannerTxt.textContent = 'A (' + fmtT(posA, false) + ')  ' + cmpSym + '  B (' + fmtT(posB, false) + ')';
+
+    if (showOpp){
+      var xOpp = X0 - posA * SC;
+      oppDot.style.display = '';
+      oppLbl.style.display = '';
+      oppArc.style.display = '';
+      MX.attr(oppDot, { cx: xOpp, cy: YL });
+      MX.attr(oppLbl, { x: xOpp, y: YL + 58 });
+      oppLbl.textContent = 'Opp(A) = ' + fmtT(-posA, true);
+      var midX = X0;
+      var hArc = Math.min(48, Math.abs(posA) * 5 + 12);
+      if (posA !== 0){
+        oppArc.setAttribute('d', 'M ' + xA + ' ' + YL + ' Q ' + ((xA + X0) / 2) + ' ' + (YL - hArc) + ' ' + X0 + ' ' + YL +
+          ' M ' + X0 + ' ' + YL + ' Q ' + ((xOpp + X0) / 2) + ' ' + (YL - hArc) + ' ' + xOpp + ' ' + YL);
+      } else {
+        oppArc.setAttribute('d', '');
+      }
+    } else {
+      oppDot.style.display = 'none';
+      oppLbl.style.display = 'none';
+      oppArc.style.display = 'none';
+    }
+
+    var cmpWord = posA < posB ? 'lies to the <b>left</b> of <i>B</i>, so <i>A</i> &lt; <i>B</i>.' :
+      (posA > posB ? 'lies to the <b>right</b> of <i>B</i>, so <i>A</i> &gt; <i>B</i>.' : 'is at the <b>same position</b> as <i>B</i>, so <i>A</i> = <i>B</i>.');
+    out.innerHTML = '<div><b class="hl1"><i>A</i> = ' + fmtH(posA, true) + '</b> &nbsp;(distance from 0: ' + MX.num(Math.abs(posA)) + ')</div>' +
+      '<div><b class="hl2"><i>B</i> = ' + fmtH(posB, true) + '</b> &nbsp;(distance from 0: ' + MX.num(Math.abs(posB)) + ')</div>' +
+      '<div class="verdict ok"><span class="math">' + fmtH(posA, false) + ' ' + (posA < posB ? '&lt;' : (posA > posB ? '&gt;' : '=')) + ' ' + fmtH(posB, false) + '</span> &mdash; <i>A</i> ' + cmpWord + '</div>' +
+      '<div>Distance between <i>A</i> and <i>B</i>: <b>' + MX.num(Math.abs(posA - posB)) + '</b> units</div>';
+  }
+
+  var btnSnap = MX.el('button', { 'class': 'btn ghost sm', type: 'button' }, 'Snap: Integers (1)');
+  btnSnap.addEventListener('click', function(){
+    step = step === 1 ? 0.5 : 1;
+    if (step === 1){ posA = Math.round(posA); posB = Math.round(posB); }
+    btnSnap.textContent = step === 1 ? 'Snap: Integers (1)' : 'Snap: Halves (0.5)';
+    draw();
+  });
+  var btnOpp = MX.el('button', { 'class': 'btn ghost sm', type: 'button' }, 'Show opposite of A');
+  btnOpp.addEventListener('click', function(){
+    showOpp = !showOpp;
+    btnOpp.classList.toggle('active', showOpp);
+    draw();
+  });
+  var btnTwoNeg = MX.el('button', { 'class': 'btn ghost sm', type: 'button' }, 'Two negatives');
+  btnTwoNeg.addEventListener('click', function(){ posA = -7; posB = -2; draw(); });
+  var btnReset = MX.el('button', { 'class': 'btn ghost sm', type: 'button' }, 'Reset');
+  btnReset.addEventListener('click', function(){ posA = -4; posB = 3; draw(); });
+
+  ctl.appendChild(btnSnap);
+  ctl.appendChild(btnOpp);
+  ctl.appendChild(btnTwoNeg);
+  ctl.appendChild(btnReset);
+  draw();
+}
+
+/* ---------- Exploration 2.2A: Number Line Vector Jumps ---------- */
+function ex22a(){
+  var svg = document.getElementById('ex22a');
+  var ctl = document.getElementById('ex22a-ctl');
+  var out = document.getElementById('ex22a-out');
+
+  var a = -2, op = '-', b = -5;
+  var X0 = 300, YL = 165, SC = 16.5;
+
+  var axisLayer = MX.svg('g', null, svg);
+  var jumpLayer = MX.svg('g', null, svg);
+  var dotLayer = MX.svg('g', null, svg);
+
+  for (var i = -16; i <= 16; i++){
+    var gx = X0 + i * SC;
+    var maj = (i % 4 === 0);
+    MX.svg('line', { x1: gx, y1: YL - (maj ? 8 : 4), x2: gx, y2: YL + (maj ? 8 : 4), stroke: i === 0 ? '#7c3aed' : '#475569', 'stroke-width': i === 0 ? 2.5 : (maj ? 1.5 : 1) }, axisLayer);
+    if (maj){
+      var t = MX.svg('text', { x: gx, y: YL + 24, 'text-anchor': 'middle', fill: i === 0 ? '#7c3aed' : '#334155', 'font-size': 12, 'font-weight': i === 0 ? 700 : 400 }, axisLayer);
+      t.textContent = fmtT(i, false);
+    }
+  }
+  MX.svg('line', { x1: 22, y1: YL, x2: 578, y2: YL, stroke: '#1e293b', 'stroke-width': 2.2 }, axisLayer);
+  MX.svg('polygon', { points: '580,' + YL + ' 569,' + (YL - 5) + ' 569,' + (YL + 5), fill: '#1e293b' }, axisLayer);
+
+  var eqBanner = MX.svg('text', { x: 300, y: 32, 'text-anchor': 'middle', fill: '#1e293b', 'font-size': 18, 'font-weight': 700 }, jumpLayer);
+  var jumpArc = MX.svg('path', { fill: 'none', 'stroke-width': 3.2 }, jumpLayer);
+  var jumpHead = MX.svg('polygon', null, jumpLayer);
+  var jumpLbl = MX.svg('text', { x: 300, y: 74, 'text-anchor': 'middle', 'font-size': 13, 'font-weight': 700 }, jumpLayer);
+
+  var dotA = MX.svg('circle', { cx: X0, cy: YL, r: 7, fill: '#2563eb', stroke: '#fff', 'stroke-width': 2 }, dotLayer);
+  var txtA = MX.svg('text', { x: X0, y: YL + 44, 'text-anchor': 'middle', fill: '#2563eb', 'font-size': 12, 'font-weight': 700 }, dotLayer);
+  var dotR = MX.svg('circle', { cx: X0, cy: YL, r: 8, fill: '#7c3aed', stroke: '#fff', 'stroke-width': 2 }, dotLayer);
+  var txtR = MX.svg('text', { x: X0, y: YL + 60, 'text-anchor': 'middle', fill: '#7c3aed', 'font-size': 13, 'font-weight': 700 }, dotLayer);
+
+  var slA, slB, opBtns;
+  function floorName(n){
+    if (n === 0) return 'G/F (0)';
+    if (n > 0) return n + '/F (+' + n + ')';
+    return 'B' + Math.abs(n) + ' (' + fmtH(n, false) + ')';
+  }
+
+  function draw(){
+    var delta = (op === '+') ? b : -b;
+    var res = a + delta;
+    var xA = X0 + a * SC;
+    var xR = X0 + res * SC;
+
+    MX.attr(dotA, { cx: xA });
+    MX.attr(txtA, { x: xA });
+    txtA.textContent = 'Start: ' + fmtT(a, true);
+
+    MX.attr(dotR, { cx: xR });
+    MX.attr(txtR, { x: xR, y: Math.abs(xR - xA) < 55 ? YL + 62 : YL + 44 });
+    txtR.textContent = 'End: ' + fmtT(res, true);
+
+    var opCh = op === '+' ? '+' : MINUS_CH;
+    var bStr = b < 0 ? '(' + fmtT(b, false) + ')' : '(+' + b + ')';
+    if (b === 0) bStr = '0';
+    var aStr = a < 0 ? '(' + fmtT(a, false) + ')' : String(a);
+    eqBanner.textContent = aStr + ' ' + opCh + ' ' + bStr + ' = ' + fmtT(res, false);
+
+    if (delta === 0){
+      jumpArc.setAttribute('d', '');
+      jumpHead.setAttribute('points', '');
+      MX.attr(jumpLbl, { x: xA, y: YL - 20, fill: '#64748b' });
+      jumpLbl.textContent = 'Move 0 units (stay at ' + fmtT(a, false) + ')';
+    } else {
+      var right = delta > 0;
+      var col = right ? '#16a34a' : '#dc2626';
+      var h = Math.min(72, 24 + Math.abs(delta) * 5);
+      var midX = (xA + xR) / 2;
+      var endX = right ? xR - 6 : xR + 6;
+      jumpArc.setAttribute('d', 'M ' + xA + ' ' + (YL - 6) + ' Q ' + midX + ' ' + (YL - h - 18) + ' ' + endX + ' ' + (YL - 10));
+      MX.attr(jumpArc, { stroke: col });
+      var tipX = xR, tipY = YL - 8;
+      var dir = right ? -1 : 1;
+      MX.attr(jumpHead, {
+        points: tipX + ',' + tipY + ' ' + (tipX + dir * 10) + ',' + (tipY - 7) + ' ' + (tipX + dir * 8) + ',' + (tipY + 3),
+        fill: col
+      });
+      MX.attr(jumpLbl, { x: midX, y: YL - h * 0.55 - 22, fill: col });
+      jumpLbl.textContent = (right ? 'Right +' : 'Left ' + MINUS_CH) + Math.abs(delta) + ' units';
+    }
+
+    var opWord = op === '+' ? 'Adding ' : 'Subtracting ';
+    var dirWord = delta > 0 ? 'moving <b>' + delta + ' units right</b>' : (delta < 0 ? 'moving <b>' + Math.abs(delta) + ' units left</b>' : 'staying still');
+    var liftMove = delta > 0 ? 'go up ' + delta + ' floor(s)' : (delta < 0 ? 'go down ' + Math.abs(delta) + ' floor(s)' : 'stay on the same floor');
+
+    out.innerHTML = '<div><b>Expression:</b> <span class="math">' + wrapH(a, false) + ' ' + (op === '+' ? '+' : '&minus;') + ' ' + wrapH(b, true) + ' = ' + pillH(res, false) + '</span></div>' +
+      '<div><b>Movement:</b> ' + opWord + '<span class="math">' + wrapH(b, true) + '</span> means ' + dirWord + '.</div>' +
+      '<div><b>Lift analogy:</b> Start at ' + floorName(a) + ', ' + liftMove + ' &rarr; arrive at <b>' + floorName(res) + '</b>.</div>';
+  }
+
+  opBtns = makeBtnGroup(ctl, [
+    { label: 'Add (+)', value: '+' },
+    { label: 'Subtract (&minus;)', value: '-' }
+  ], 1, function(v){ op = v; draw(); });
+
+  function setPreset(na, nop, nb){
+    a = na; op = nop; b = nb;
+    slA.value = String(a); slA.refresh();
+    slB.value = String(b); slB.refresh();
+    opBtns[0].classList.toggle('active', op === '+');
+    opBtns[1].classList.toggle('active', op === '-');
+    draw();
+  }
+
+  var pGrp = MX.el('div', { 'class': 'btn-grp' });
+  [
+    { lbl: '+(+)', a: -3, op: '+', b: 5 },
+    { lbl: '+(&minus;)', a: 2, op: '+', b: -6 },
+    { lbl: '&minus;(+)', a: 1, op: '-', b: 5 },
+    { lbl: '&minus;(&minus;)', a: -2, op: '-', b: -5 }
+  ].forEach(function(p){
+    var btn = MX.el('button', { 'class': 'btn ghost sm', type: 'button' }, p.lbl);
+    btn.addEventListener('click', function(){ setPreset(p.a, p.op, p.b); });
+    pGrp.appendChild(btn);
+  });
+  ctl.appendChild(pGrp);
+
+  slA = MX.slider(ctl, {
+    label: 'Start <i>a</i>', min: -8, max: 8, step: 1, value: a, silent: true,
+    format: function(v){ return fmtH(v, true); },
+    onInput: function(v){ a = v; draw(); }
+  });
+  slB = MX.slider(ctl, {
+    label: 'Second <i>b</i>', min: -8, max: 8, step: 1, value: b, silent: true,
+    format: function(v){ return fmtH(v, true); },
+    onInput: function(v){ b = v; draw(); }
+  });
+
+  slA.refresh();
+  slB.refresh();
+}
+
+/* ---------- Exploration 2.2B: Bracket-Removal & Zero-Pair Chip Lab ---------- */
+function ex22b(){
+  var svg = document.getElementById('ex22b');
+  var ctl = document.getElementById('ex22b-ctl');
+  var out = document.getElementById('ex22b-out');
+
+  var a = -3, op = '-', b = -5;
+  var slA, slB, opBtns;
+
+  var chipLayer = MX.svg('g', null, svg);
+
+  function drawChip(cx, cy, sign, faded){
+    var col = sign > 0 ? '#2563eb' : '#dc2626';
+    var fill = sign > 0 ? '#dbeafe' : '#fee2e2';
+    var g = MX.svg('g', { opacity: faded ? 0.38 : 1 }, chipLayer);
+    MX.svg('circle', { cx: cx, cy: cy, r: 15, fill: fill, stroke: col, 'stroke-width': 2.2 }, g);
+    var t = MX.svg('text', { x: cx, y: cy + 5, 'text-anchor': 'middle', fill: col, 'font-size': 13, 'font-weight': 700 }, g);
+    t.textContent = sign > 0 ? '+1' : (MINUS_CH + '1');
+  }
+
+  function draw(){
+    MX.clear(chipLayer);
+    var effB = (op === '+') ? b : -b;
+    var res = a + effB;
+
+    var l1 = MX.svg('text', { x: 18, y: 53, fill: '#475569', 'font-size': 13, 'font-weight': 700 }, chipLayer);
+    l1.textContent = 'First (' + fmtT(a, true) + '):';
+    var l2 = MX.svg('text', { x: 18, y: 118, fill: '#475569', 'font-size': 13, 'font-weight': 700 }, chipLayer);
+    l2.textContent = 'After rule (' + fmtT(effB, true) + '):';
+
+    var nA = Math.abs(a), sA = a >= 0 ? 1 : -1;
+    var nB = Math.abs(effB), sB = effB >= 0 ? 1 : -1;
+    var pairs = (a !== 0 && effB !== 0 && sA !== sB) ? Math.min(nA, nB) : 0;
+
+    var startX = 158, gap = 38;
+    for (var p = 0; p < pairs; p++){
+      var px = startX + p * gap;
+      MX.svg('rect', { x: px - 19, y: 26, width: 38, height: 112, rx: 12, fill: '#f8fafc', stroke: '#94a3b8', 'stroke-width': 1.5, 'stroke-dasharray': '4 3' }, chipLayer);
+      var zt = MX.svg('text', { x: px, y: 86, 'text-anchor': 'middle', fill: '#64748b', 'font-size': 11, 'font-weight': 700 }, chipLayer);
+      zt.textContent = '= 0';
+    }
+
+    if (nA === 0){
+      var z1 = MX.svg('text', { x: startX, y: 53, fill: '#94a3b8', 'font-size': 13 }, chipLayer);
+      z1.textContent = '(no chips)';
+    } else {
+      for (var i = 0; i < nA; i++) drawChip(startX + i * gap, 48, sA, i < pairs);
+    }
+
+    if (nB === 0){
+      var z2 = MX.svg('text', { x: startX, y: 118, fill: '#94a3b8', 'font-size': 13 }, chipLayer);
+      z2.textContent = '(no chips)';
+    } else {
+      for (var j = 0; j < nB; j++) drawChip(startX + j * gap, 113, sB, j < pairs);
+    }
+
+    // Result summary box at bottom
+    MX.svg('rect', { x: 18, y: 152, width: 564, height: 50, rx: 10, fill: '#f5f3ff', stroke: '#ddd6fe', 'stroke-width': 1.5 }, chipLayer);
+    var rTxt = MX.svg('text', { x: 30, y: 182, fill: '#5b21b6', 'font-size': 15, 'font-weight': 700 }, chipLayer);
+    var rem = Math.abs(res);
+    if (res === 0){
+      rTxt.textContent = pairs > 0 ? ('All ' + pairs + ' zero pair(s) cancel out  =>  Result = 0') : 'Result = 0';
+    } else {
+      var chipKind = res > 0 ? '+1 blue' : (MINUS_CH + '1 red');
+      rTxt.textContent = (pairs > 0 ? (pairs + ' zero pair(s) cancelled; ') : '') + rem + ' ' + chipKind + ' chip(s) remain  =>  Result = ' + fmtT(res, false);
+    }
+
+    var signRule;
+    if (op === '+' && b >= 0) signRule = '+(+' + b + ') = +' + b + ' (same signs give +)';
+    else if (op === '+' && b < 0) signRule = '+(&minus;' + Math.abs(b) + ') = &minus;' + Math.abs(b) + ' (different signs give &minus;)';
+    else if (op === '-' && b >= 0) signRule = '&minus;(+' + b + ') = &minus;' + b + ' (different signs give &minus;)';
+    else signRule = '&minus;(&minus;' + Math.abs(b) + ') = +' + Math.abs(b) + ' (same signs give +)';
+
+    var step2 = fmtH(a, false) + (effB >= 0 ? ' + ' + effB : ' &minus; ' + Math.abs(effB));
+    out.innerHTML = '<div><b>Step 1 (Original):</b> <span class="math">' + wrapH(a, true) + ' ' + (op === '+' ? '+' : '&minus;') + ' ' + wrapH(b, true) + '</span></div>' +
+      '<div><b>Step 2 (Remove brackets):</b> <span class="math">' + step2 + '</span><br><small style="color:var(--muted)">Rule: ' + signRule + '</small></div>' +
+      '<div><b>Step 3 (Result):</b> ' + pillH(res, false) + '</div>';
+  }
+
+  opBtns = makeBtnGroup(ctl, [
+    { label: '+', value: '+' },
+    { label: '&minus;', value: '-' }
+  ], 1, function(v){ op = v; draw(); });
+
+  function setP(na, nop, nb){
+    a = na; op = nop; b = nb;
+    slA.value = String(a); slA.refresh();
+    slB.value = String(b); slB.refresh();
+    opBtns[0].classList.toggle('active', op === '+');
+    opBtns[1].classList.toggle('active', op === '-');
+    draw();
+  }
+
+  var pGrp = MX.el('div', { 'class': 'btn-grp' });
+  [
+    { lbl: '(&minus;3)&minus;(&minus;5)', a: -3, op: '-', b: -5 },
+    { lbl: '(+4)+(&minus;6)', a: 4, op: '+', b: -6 },
+    { lbl: '(&minus;2)+(&minus;3)', a: -2, op: '+', b: -3 },
+    { lbl: '(+2)&minus;(+5)', a: 2, op: '-', b: 5 }
+  ].forEach(function(p){
+    var btn = MX.el('button', { 'class': 'btn ghost sm', type: 'button' }, p.lbl);
+    btn.addEventListener('click', function(){ setP(p.a, p.op, p.b); });
+    pGrp.appendChild(btn);
+  });
+  ctl.appendChild(pGrp);
+
+  slA = MX.slider(ctl, {
+    label: '<i>a</i>', min: -6, max: 6, step: 1, value: a, silent: true,
+    format: function(v){ return fmtH(v, true); },
+    onInput: function(v){ a = v; draw(); }
+  });
+  slB = MX.slider(ctl, {
+    label: '<i>b</i>', min: -6, max: 6, step: 1, value: b, silent: true,
+    format: function(v){ return fmtH(v, true); },
+    onInput: function(v){ b = v; draw(); }
+  });
+
+  slA.refresh();
+  slB.refresh();
+}
+
+/* ---------- Exploration 2.3A: Multiplication Road & Pattern Table ---------- */
+function ex23a(){
+  var svg = document.getElementById('ex23a');
+  var ctl = document.getElementById('ex23a-ctl');
+  var out = document.getElementById('ex23a-out');
+
+  var v = -3, t = -4, view = 'road';
+  var layer = MX.svg('g', null, svg);
+
+  function draw(){
+    MX.clear(layer);
+    var pos = v * t;
+
+    if (view === 'road'){
+      var X0 = 300, YL = 152, SC = 13;
+      MX.svg('rect', { x: 20, y: 136, width: 560, height: 32, rx: 6, fill: '#f1f5f9' }, layer);
+      for (var i = -20; i <= 20; i += 2){
+        var gx = X0 + i * SC;
+        var maj = (i % 5 === 0);
+        MX.svg('line', { x1: gx, y1: YL - (maj ? 8 : 4), x2: gx, y2: YL + (maj ? 8 : 4), stroke: i === 0 ? '#7c3aed' : '#475569', 'stroke-width': i === 0 ? 2.5 : 1.3 }, layer);
+        if (maj || i === 0){
+          var lb = MX.svg('text', { x: gx, y: YL + 30, 'text-anchor': 'middle', fill: i === 0 ? '#7c3aed' : '#334155', 'font-size': 11, 'font-weight': i === 0 ? 700 : 400 }, layer);
+          lb.textContent = fmtT(i, false) + 'm';
+        }
+      }
+      MX.svg('line', { x1: 24, y1: YL, x2: 576, y2: YL, stroke: '#1e293b', 'stroke-width': 2 }, layer);
+      var wLbl = MX.svg('text', { x: 26, y: 128, fill: '#dc2626', 'font-size': 12, 'font-weight': 700 }, layer);
+      wLbl.textContent = '\u2190 West (' + MINUS_CH + ')';
+      var eLbl = MX.svg('text', { x: 574, y: 128, 'text-anchor': 'end', fill: '#16a34a', 'font-size': 12, 'font-weight': 700 }, layer);
+      eLbl.textContent = 'East (+) \u2192';
+
+      // Origin flag (Now)
+      MX.svg('line', { x1: X0, y1: YL - 36, x2: X0, y2: YL, stroke: '#7c3aed', 'stroke-width': 2 }, layer);
+      MX.svg('polygon', { points: X0 + ',' + (YL - 36) + ' ' + (X0 + 26) + ',' + (YL - 29) + ' ' + X0 + ',' + (YL - 22), fill: '#7c3aed' }, layer);
+      var nowTxt = MX.svg('text', { x: X0, y: YL - 44, 'text-anchor': 'middle', fill: '#7c3aed', 'font-size': 11, 'font-weight': 700 }, layer);
+      nowTxt.textContent = 'Now (0 m)';
+
+      var xPos = X0 + pos * SC;
+      if (pos !== 0){
+        MX.svg('line', { x1: X0, y1: YL - 12, x2: xPos, y2: YL - 12, stroke: pos > 0 ? '#16a34a' : '#dc2626', 'stroke-width': 3, 'stroke-dasharray': '5 3' }, layer);
+      }
+
+      // Car body at xPos
+      var carCol = v > 0 ? '#2563eb' : (v < 0 ? '#d97706' : '#64748b');
+      MX.svg('rect', { x: xPos - 18, y: YL - 22, width: 36, height: 16, rx: 5, fill: carCol, stroke: '#1e293b', 'stroke-width': 1.5 }, layer);
+      MX.svg('circle', { cx: xPos - 10, cy: YL - 5, r: 4.5, fill: '#1e293b' }, layer);
+      MX.svg('circle', { cx: xPos + 10, cy: YL - 5, r: 4.5, fill: '#1e293b' }, layer);
+      if (v !== 0){
+        var dir = v > 0 ? 1 : -1;
+        MX.svg('line', { x1: xPos, y1: YL - 30, x2: xPos + dir * 24, y2: YL - 30, stroke: carCol, 'stroke-width': 2.5 }, layer);
+        MX.svg('polygon', { points: (xPos + dir * 28) + ',' + (YL - 30) + ' ' + (xPos + dir * 19) + ',' + (YL - 35) + ' ' + (xPos + dir * 19) + ',' + (YL - 25), fill: carCol }, layer);
+      }
+      var pTxt = MX.svg('text', { x: xPos, y: YL + 48, 'text-anchor': 'middle', fill: pos >= 0 ? '#16a34a' : '#dc2626', 'font-size': 13, 'font-weight': 700 }, layer);
+      pTxt.textContent = 'Pos: ' + fmtT(pos, true) + ' m';
+
+      var head = MX.svg('text', { x: 300, y: 34, 'text-anchor': 'middle', fill: '#1e293b', 'font-size': 17, 'font-weight': 700 }, layer);
+      head.textContent = 'Position = (' + fmtT(v, true) + ') ' + TIMES_CH + ' (' + fmtT(t, true) + ') = ' + fmtT(pos, true) + ' m';
+    } else {
+      var title = MX.svg('text', { x: 300, y: 24, 'text-anchor': 'middle', fill: '#1e293b', 'font-size': 15, 'font-weight': 700 }, layer);
+      title.textContent = 'Multiplication Pattern for v = ' + fmtT(v, true) + ' (each step down adds ' + fmtT(-v, true) + ')';
+      for (var k = 4; k >= -4; k--){
+        var idx = 4 - k;
+        var ry = 36 + idx * 22;
+        var isCur = (k === t);
+        if (isCur){
+          MX.svg('rect', { x: 65, y: ry - 15, width: 340, height: 21, rx: 6, fill: '#f5f3ff', stroke: '#7c3aed', 'stroke-width': 1.5 }, layer);
+        }
+        var rowTxt = MX.svg('text', { x: 235, y: ry, 'text-anchor': 'middle', fill: isCur ? '#5b21b6' : '#334155', 'font-size': 13.5, 'font-weight': isCur ? 700 : 400 }, layer);
+        rowTxt.textContent = '(' + fmtT(v, true) + ') ' + TIMES_CH + ' (' + fmtT(k, true) + ')  =  ' + fmtT(v * k, true);
+        if (k > -4){
+          var stepT = MX.svg('text', { x: 435, y: ry + 11, fill: '#0891b2', 'font-size': 12, 'font-weight': 600 }, layer);
+          stepT.textContent = '\u2193  ' + (v < 0 ? '+' + Math.abs(v) : (v > 0 ? MINUS_CH + v : '+0'));
+        }
+      }
+    }
+
+    var vDesc = v > 0 ? (v + ' m/s East') : (v < 0 ? (Math.abs(v) + ' m/s West') : 'stationary (0 m/s)');
+    var tDesc = t > 0 ? (t + ' s after now') : (t < 0 ? (Math.abs(t) + ' s before now') : 'right now (0 s)');
+    var pDesc = pos > 0 ? (pos + ' m East of 0') : (pos < 0 ? (Math.abs(pos) + ' m West of 0') : 'at 0 m');
+    var ruleTxt;
+    if (v === 0 || t === 0) ruleTxt = 'Multiplying by 0 always gives 0.';
+    else if ((v > 0 && t > 0) || (v < 0 && t < 0)) ruleTxt = 'Like signs give a <b>positive</b> product.';
+    else ruleTxt = 'Unlike signs give a <b>negative</b> product.';
+
+    out.innerHTML = '<div><b>Product:</b> <span class="math">' + wrapH(v, true) + ' &times; ' + wrapH(t, true) + ' = ' + pillH(pos, false) + '</span></div>' +
+      '<div><b>Velocity:</b> ' + vDesc + ' &nbsp;|&nbsp; <b>Time:</b> ' + tDesc + '</div>' +
+      '<div><b>Position:</b> ' + pDesc + '</div>' +
+      '<div class="verdict ok">' + ruleTxt + '</div>';
+  }
+
+  makeBtnGroup(ctl, [
+    { label: 'Road (<i>v</i> &times; <i>t</i>)', value: 'road' },
+    { label: 'Pattern Table', value: 'pattern' }
+  ], 0, function(m){ view = m; draw(); });
+
+  var slV = MX.slider(ctl, {
+    label: 'Velocity <i>v</i>', min: -5, max: 5, step: 1, value: v, silent: true,
+    format: function(val){ return fmtH(val, true) + ' m/s'; },
+    onInput: function(val){ v = val; draw(); }
+  });
+  var slT = MX.slider(ctl, {
+    label: 'Time <i>t</i>', min: -4, max: 4, step: 1, value: t, silent: true,
+    format: function(val){ return fmtH(val, true) + ' s'; },
+    onInput: function(val){ t = val; draw(); }
+  });
+
+  slV.refresh();
+  slT.refresh();
+}
+
+/* ---------- Exploration 2.4: Step-by-Step Mixed Operations Evaluator ---------- */
+function ex24(){
+  var svg = document.getElementById('ex24');
+  var ctl = document.getElementById('ex24-ctl');
+  var out = document.getElementById('ex24-out');
+  var stepsBox = document.getElementById('ex24-steps');
+
+  var PRESETS = [
+    {
+      label: '8 - 2 x (-3)',
+      steps: [
+        { stage: 0, expr: '8 &minus; 2 &times; (&minus;3)', exprT: '8 ' + MINUS_CH + ' 2 ' + TIMES_CH + ' (' + MINUS_CH + '3)', tag: 'Start', note: 'Identify operations: subtraction and multiplication.', trap: 'Do NOT subtract 8 &minus; 2 = 6 first!' },
+        { stage: 2, expr: '8 &minus; (&minus;6)', exprT: '8 ' + MINUS_CH + ' (' + MINUS_CH + '6)', tag: 'Multiply first', note: 'Compute 2 &times; (&minus;3) = &minus;6 before subtracting.', trap: 'Keep the minus sign in front of (&minus;6).' },
+        { stage: 3, expr: '8 + 6 = <b>14</b>', exprT: '8 + 6 = 14', tag: 'Remove bracket &amp; add', note: 'Using &minus;(&minus;6) = +6, we get 8 + 6 = 14.', trap: 'Correct final answer: 14.' }
+      ]
+    },
+    {
+      label: '(-12) / (-4 + 2) x 3',
+      steps: [
+        { stage: 0, expr: '(&minus;12) &divide; (&minus;4 + 2) &times; 3', exprT: '(' + MINUS_CH + '12) ' + DIV_CH + ' (' + MINUS_CH + '4 + 2) ' + TIMES_CH + ' 3', tag: 'Start', note: 'Notice brackets (&minus;4 + 2), division, and multiplication.', trap: 'Do NOT multiply 2 &times; 3 before finishing brackets and left-to-right division!' },
+        { stage: 1, expr: '(&minus;12) &divide; (&minus;2) &times; 3', exprT: '(' + MINUS_CH + '12) ' + DIV_CH + ' (' + MINUS_CH + '2) ' + TIMES_CH + ' 3', tag: '1. Brackets', note: 'Evaluate inside brackets: &minus;4 + 2 = &minus;2.', trap: 'Now divide and multiply from LEFT to RIGHT.' },
+        { stage: 2, expr: '6 &times; 3', exprT: '6 ' + TIMES_CH + ' 3', tag: '2. Divide (L to R)', note: 'Compute (&minus;12) &divide; (&minus;2) = +6 first (it is on the left).', trap: 'If you multiplied (&minus;2) &times; 3 first, you would get the wrong answer!' },
+        { stage: 2, expr: '<b>18</b>', exprT: '= 18', tag: '2. Multiply', note: '6 &times; 3 = 18.', trap: 'Correct final answer: 18.' }
+      ]
+    },
+    {
+      label: '(-2) x [5 - (-3)] + (-4)',
+      steps: [
+        { stage: 0, expr: '(&minus;2) &times; [5 &minus; (&minus;3)] + (&minus;4)', exprT: '(' + MINUS_CH + '2) ' + TIMES_CH + ' [5 ' + MINUS_CH + ' (' + MINUS_CH + '3)] + (' + MINUS_CH + '4)', tag: 'Start', note: 'Square brackets contain 5 &minus; (&minus;3).', trap: 'Do NOT compute [5 &minus; (&minus;3)] + (&minus;4) before multiplying by (&minus;2).' },
+        { stage: 1, expr: '(&minus;2) &times; 8 + (&minus;4)', exprT: '(' + MINUS_CH + '2) ' + TIMES_CH + ' 8 + (' + MINUS_CH + '4)', tag: '1. Brackets', note: 'Inside brackets: 5 &minus; (&minus;3) = 5 + 3 = 8.', trap: 'Next perform multiplication before addition.' },
+        { stage: 2, expr: '&minus;16 + (&minus;4)', exprT: MINUS_CH + '16 + (' + MINUS_CH + '4)', tag: '2. Multiply', note: '(&minus;2) &times; 8 = &minus;16.', trap: 'Watch the negative signs when removing brackets.' },
+        { stage: 3, expr: '&minus;16 &minus; 4 = <b>&minus;20</b>', exprT: MINUS_CH + '16 ' + MINUS_CH + ' 4 = ' + MINUS_CH + '20', tag: '3. Add / Subtract', note: 'Remove bracket: +(&minus;4) = &minus;4, so &minus;16 &minus; 4 = &minus;20.', trap: 'Correct final answer: &minus;20.' }
+      ]
+    },
+    {
+      label: '(-10 + 4) / (-2) - 5',
+      steps: [
+        { stage: 0, expr: '<span class="frac"><span>&minus;10 + 4</span><span>&minus;2</span></span> &minus; 5', exprT: '(' + MINUS_CH + '10 + 4) ' + DIV_CH + ' (' + MINUS_CH + '2) ' + MINUS_CH + ' 5', tag: 'Start', note: 'A fraction bar groups the numerator (&minus;10 + 4) like brackets.', trap: 'Do NOT divide &minus;10 or 4 separately unless you divide BOTH!' },
+        { stage: 1, expr: '<span class="frac"><span>&minus;6</span><span>&minus;2</span></span> &minus; 5', exprT: '(' + MINUS_CH + '6) ' + DIV_CH + ' (' + MINUS_CH + '2) ' + MINUS_CH + ' 5', tag: '1. Numerator', note: 'Evaluate the numerator first: &minus;10 + 4 = &minus;6.', trap: 'Next divide before subtracting 5.' },
+        { stage: 2, expr: '3 &minus; 5', exprT: '3 ' + MINUS_CH + ' 5', tag: '2. Divide', note: '(&minus;6) &divide; (&minus;2) = +3 (like signs give positive).', trap: 'Now subtract 5.' },
+        { stage: 3, expr: '<b>&minus;2</b>', exprT: '= ' + MINUS_CH + '2', tag: '3. Subtract', note: '3 &minus; 5 = &minus;2.', trap: 'Correct final answer: &minus;2.' }
+      ]
+    },
+    {
+      label: '(-3) x (-4) - 18 / (-6)',
+      steps: [
+        { stage: 0, expr: '(&minus;3) &times; (&minus;4) &minus; 18 &divide; (&minus;6)', exprT: '(' + MINUS_CH + '3) ' + TIMES_CH + ' (' + MINUS_CH + '4) ' + MINUS_CH + ' 18 ' + DIV_CH + ' (' + MINUS_CH + '6)', tag: 'Start', note: 'There are two &times;/&divide; terms separated by subtraction.', trap: 'Do NOT subtract 18 right after multiplying!' },
+        { stage: 2, expr: '12 &minus; 18 &divide; (&minus;6)', exprT: '12 ' + MINUS_CH + ' 18 ' + DIV_CH + ' (' + MINUS_CH + '6)', tag: '2. Multiply (L)', note: 'Compute (&minus;3) &times; (&minus;4) = 12.', trap: 'Next compute 18 &divide; (&minus;6), NOT 12 &minus; 18!' },
+        { stage: 2, expr: '12 &minus; (&minus;3)', exprT: '12 ' + MINUS_CH + ' (' + MINUS_CH + '3)', tag: '2. Divide (R)', note: '18 &divide; (&minus;6) = &minus;3.', trap: 'Watch the double minus sign: &minus;(&minus;3).' },
+        { stage: 3, expr: '12 + 3 = <b>15</b>', exprT: '12 + 3 = 15', tag: '3. Subtract', note: '12 &minus; (&minus;3) = 12 + 3 = 15.', trap: 'Correct final answer: 15.' }
+      ]
+    }
+  ];
+
+  var customMode = false;
+  var presetIdx = 0;
+  var stepIdx = 0;
+  var ca = 4, cb = -2, cc = 1, cd = 5;
+
+  function buildCustomSteps(){
+    var inner = cc - cd;
+    var prod = cb * inner;
+    var tot = ca + prod;
+    var expr0 = fmtH(ca, false) + ' + ' + wrapH(cb, true) + ' &times; (' + fmtH(cc, false) + ' &minus; ' + wrapH(cd, true) + ')';
+    var expr0T = fmtT(ca, false) + ' + ' + (cb < 0 ? '(' + fmtT(cb, false) + ')' : cb) + ' ' + TIMES_CH + ' (' + fmtT(cc, false) + ' ' + MINUS_CH + ' ' + (cd < 0 ? '(' + fmtT(cd, false) + ')' : cd) + ')';
+    var expr1 = fmtH(ca, false) + ' + ' + wrapH(cb, true) + ' &times; ' + wrapH(inner, false);
+    var expr1T = fmtT(ca, false) + ' + ' + (cb < 0 ? '(' + fmtT(cb, false) + ')' : cb) + ' ' + TIMES_CH + ' ' + (inner < 0 ? '(' + fmtT(inner, false) + ')' : inner);
+    var expr2 = fmtH(ca, false) + ' + ' + wrapH(prod, false);
+    var expr2T = fmtT(ca, false) + ' + ' + (prod < 0 ? '(' + fmtT(prod, false) + ')' : prod);
+    return [
+      { stage: 0, expr: expr0, exprT: expr0T, tag: 'Start', note: 'Expression of the form <i>a</i> + <i>b</i> &times; (<i>c</i> &minus; <i>d</i>).', trap: 'Never add <i>a</i> + <i>b</i> before multiplying!' },
+      { stage: 1, expr: expr1, exprT: expr1T, tag: '1. Brackets', note: 'Compute inside brackets: ' + fmtH(cc, false) + ' &minus; ' + wrapH(cd, true) + ' = ' + fmtH(inner, false) + '.', trap: 'Multiply before adding ' + fmtH(ca, false) + '.' },
+      { stage: 2, expr: expr2, exprT: expr2T, tag: '2. Multiply', note: 'Multiply: ' + wrapH(cb, true) + ' &times; ' + wrapH(inner, false) + ' = ' + fmtH(prod, false) + '.', trap: 'Now remove brackets if negative and add.' },
+      { stage: 3, expr: fmtH(ca, false) + (prod >= 0 ? ' + ' + prod : ' &minus; ' + Math.abs(prod)) + ' = <b>' + fmtH(tot, false) + '</b>', exprT: '= ' + fmtT(tot, false), tag: '3. Add', note: 'Final result: ' + fmtH(tot, false) + '.', trap: 'Watch sign rules at each step!' }
+    ];
+  }
+
+  function currentSteps(){ return customMode ? buildCustomSteps() : PRESETS[presetIdx].steps; }
+
+  var stages = [
+    { id: 1, x: 24, title: '1. Brackets', sub: '(  )  and  [  ]' },
+    { id: 2, x: 214, title: '2. ' + TIMES_CH + ' and ' + DIV_CH, sub: 'Left to right' },
+    { id: 3, x: 404, title: '3. + and ' + MINUS_CH, sub: 'Left to right' }
+  ];
+  var pipeLayer = MX.svg('g', null, svg);
+
+  function draw(){
+    var steps = currentSteps();
+    if (stepIdx >= steps.length) stepIdx = steps.length - 1;
+    var cur = steps[stepIdx];
+
+    MX.clear(pipeLayer);
+    stages.forEach(function(st, i){
+      var active = (cur.stage === st.id);
+      var col = active ? '#7c3aed' : '#cbd5e1';
+      var fill = active ? '#f5f3ff' : '#f8fafc';
+      MX.svg('rect', { x: st.x, y: 18, width: 172, height: 64, rx: 10, fill: fill, stroke: col, 'stroke-width': active ? 2.5 : 1.5 }, pipeLayer);
+      var t1 = MX.svg('text', { x: st.x + 86, y: 44, 'text-anchor': 'middle', fill: active ? '#5b21b6' : '#475569', 'font-size': 14, 'font-weight': 700 }, pipeLayer);
+      t1.textContent = st.title;
+      var t2 = MX.svg('text', { x: st.x + 86, y: 66, 'text-anchor': 'middle', fill: active ? '#6d28d9' : '#64748b', 'font-size': 12 }, pipeLayer);
+      t2.textContent = st.sub;
+      if (i < 2){
+        var arr = MX.svg('text', { x: st.x + 181, y: 55, 'text-anchor': 'middle', fill: '#64748b', 'font-size': 16, 'font-weight': 700 }, pipeLayer);
+        arr.textContent = '\u2192';
+      }
+    });
+
+    MX.svg('rect', { x: 24, y: 102, width: 552, height: 54, rx: 10, fill: '#ffffff', stroke: '#e2e8f0', 'stroke-width': 1.5 }, pipeLayer);
+    var curTxt = MX.svg('text', { x: 300, y: 135, 'text-anchor': 'middle', fill: '#1e293b', 'font-size': 19, 'font-weight': 700 }, pipeLayer);
+    curTxt.textContent = cur.exprT;
+
+    out.innerHTML = '<div><b>Step ' + (stepIdx + 1) + ' of ' + steps.length + ':</b> ' + cur.note + '</div>' +
+      '<div class="verdict ' + (stepIdx === steps.length - 1 ? 'ok' : 'warn') + '">' + cur.trap + '</div>';
+
+    var html = '';
+    for (var i = 0; i <= stepIdx; i++){
+      var cls = (i === stepIdx) ? 'step-row cur' : 'step-row done-step';
+      html += '<div class="' + cls + '"><span class="step-tag">' + steps[i].tag + '</span><span class="math">' + steps[i].expr + '</span></div>';
+    }
+    stepsBox.innerHTML = html;
+  }
+
+  var sel = MX.el('select', { 'aria-label': 'Preset expression' });
+  PRESETS.forEach(function(p, idx){
+    sel.appendChild(MX.el('option', { value: String(idx) }, p.label));
+  });
+  sel.addEventListener('change', function(){
+    customMode = false;
+    presetIdx = parseInt(sel.value, 10) || 0;
+    stepIdx = 0;
+    customPanel.hidden = true;
+    btnCustom.classList.remove('active');
+    draw();
+  });
+
+  var btnCustom = MX.el('button', { 'class': 'btn ghost sm', type: 'button' }, 'Custom builder');
+  var customPanel = MX.el('div', { 'class': 'controls' });
+  customPanel.hidden = true;
+
+  btnCustom.addEventListener('click', function(){
+    customMode = !customMode;
+    customPanel.hidden = !customMode;
+    btnCustom.classList.toggle('active', customMode);
+    stepIdx = 0;
+    draw();
+  });
+
+  var btnNext = MX.el('button', { 'class': 'btn sm', type: 'button' }, 'Next step');
+  btnNext.addEventListener('click', function(){
+    var steps = currentSteps();
+    if (stepIdx < steps.length - 1){ stepIdx++; draw(); }
+  });
+  var btnAll = MX.el('button', { 'class': 'btn ghost sm', type: 'button' }, 'Show all');
+  btnAll.addEventListener('click', function(){
+    stepIdx = currentSteps().length - 1;
+    draw();
+  });
+  var btnRst = MX.el('button', { 'class': 'btn ghost sm', type: 'button' }, 'Reset');
+  btnRst.addEventListener('click', function(){ stepIdx = 0; draw(); });
+
+  ctl.appendChild(sel);
+  ctl.appendChild(btnCustom);
+  ctl.appendChild(btnNext);
+  ctl.appendChild(btnAll);
+  ctl.appendChild(btnRst);
+  ctl.appendChild(customPanel);
+
+  var sla = MX.slider(customPanel, { label: '<i>a</i>', min: -6, max: 6, step: 1, value: ca, silent: true, format: function(v){ return fmtH(v, false); }, onInput: function(v){ ca = v; stepIdx = 0; draw(); } });
+  var slb = MX.slider(customPanel, { label: '<i>b</i>', min: -6, max: 6, step: 1, value: cb, silent: true, format: function(v){ return fmtH(v, false); }, onInput: function(v){ cb = v; stepIdx = 0; draw(); } });
+  var slc = MX.slider(customPanel, { label: '<i>c</i>', min: -6, max: 6, step: 1, value: cc, silent: true, format: function(v){ return fmtH(v, false); }, onInput: function(v){ cc = v; stepIdx = 0; draw(); } });
+  var sld = MX.slider(customPanel, { label: '<i>d</i>', min: -6, max: 6, step: 1, value: cd, silent: true, format: function(v){ return fmtH(v, false); }, onInput: function(v){ cd = v; stepIdx = 0; draw(); } });
+  sla.refresh(); slb.refresh(); slc.refresh(); sld.refresh();
+}
+
+/* ---------- Quick checks ---------- */
+function quizzes(){
+  MX.quiz('q2-1', [
+    { level: 1,
+      question_html: 'If <span class="math">+HK&#36;500</span> represents a deposit of <span class="math">HK&#36;500</span> into a bank account, what does <span class="math">&minus;HK&#36;320</span> represent?',
+      options: [
+        'A deposit of <span class="math">HK&#36;320</span>',
+        'A withdrawal of <span class="math">HK&#36;320</span>',
+        'A balance of <span class="math">HK&#36;320</span>',
+        'A profit of <span class="math">HK&#36;180</span>'
+      ],
+      answer: 1,
+      solution_html: 'Deposit and withdrawal have opposite meanings. Since deposit is positive (<span class="math">+</span>), <span class="math">&minus;HK&#36;320</span> represents a <b>withdrawal of HK&#36;320</b>.' },
+    { level: 1,
+      question_html: 'Which of the following inequalities is <b>correct</b>?',
+      options: [
+        '<span class="math">&minus;2 &lt; &minus;7</span>',
+        '<span class="math">0 &lt; &minus;4</span>',
+        '<span class="math">&minus;9 &gt; &minus;5</span>',
+        '<span class="math">&minus;6 &lt; &minus;3</span>'
+      ],
+      answer: 3,
+      solution_html: 'On a horizontal number line, <span class="math">&minus;6</span> lies to the left of <span class="math">&minus;3</span>, so <span class="math">&minus;6 &lt; &minus;3</span>.' },
+    { level: 2,
+      question_html: 'On a horizontal number line, point <i>P</i> represents <span class="math">&minus;5</span> and point <i>Q</i> lies <span class="math">8</span> units to the right of <i>P</i>. What number does <i>Q</i> represent?',
+      answer: 3,
+      solution_html: 'Moving <span class="math">8</span> units right from <span class="math">&minus;5</span> passes <span class="math">0</span> (after <span class="math">5</span> units) and goes <span class="math">3</span> more units right, reaching <span class="math">+3</span> (i.e. <span class="math">3</span>).' },
+    { level: 2,
+      question_html: 'Arrange <span class="math">&minus;1.5</span>, <span class="math">0</span>, <span class="math">&minus;4</span>, <span class="math">2</span>, <span class="math">&minus;<span class="frac"><span>5</span><span>2</span></span></span> in ascending order.',
+      options: [
+        '<span class="math">&minus;1.5 &lt; &minus;<span class="frac"><span>5</span><span>2</span></span> &lt; &minus;4 &lt; 0 &lt; 2</span>',
+        '<span class="math">&minus;4 &lt; &minus;<span class="frac"><span>5</span><span>2</span></span> &lt; &minus;1.5 &lt; 0 &lt; 2</span>',
+        '<span class="math">&minus;4 &lt; &minus;1.5 &lt; &minus;<span class="frac"><span>5</span><span>2</span></span> &lt; 0 &lt; 2</span>',
+        '<span class="math">0 &lt; &minus;1.5 &lt; &minus;<span class="frac"><span>5</span><span>2</span></span> &lt; &minus;4 &lt; 2</span>'
+      ],
+      answer: 1,
+      solution_html: 'Since <span class="math">&minus;<span class="frac"><span>5</span><span>2</span></span> = &minus;2.5</span>, from smallest to largest on the number line we have <span class="math">&minus;4 &lt; &minus;2.5 &lt; &minus;1.5 &lt; 0 &lt; 2</span>.' }
+  ]);
+
+  MX.quiz('q2-2', [
+    { level: 1,
+      question_html: 'Evaluate <span class="math">(&minus;7) + (+3)</span>.',
+      answer: -4,
+      solution_html: 'Removing brackets: <span class="math">&minus;7 + 3 = &minus;4</span> (start at <span class="math">&minus;7</span> and move <span class="math">3</span> units right).' },
+    { level: 1,
+      question_html: 'Evaluate <span class="math">(&minus;5) &minus; (&minus;9)</span>.',
+      answer: 4,
+      solution_html: 'Since <span class="math">&minus;(&minus;9) = +9</span>, we get <span class="math">&minus;5 + 9 = 4</span>.' },
+    { level: 2,
+      question_html: 'Evaluate <span class="math">(&minus;6) &minus; (+4) + (&minus;3) &minus; (&minus;8)</span>.',
+      answer: -5,
+      solution_html: 'Remove brackets: <span class="math">&minus;6 &minus; 4 &minus; 3 + 8 = &minus;13 + 8 = &minus;5</span>.' },
+    { level: 2,
+      question_html: 'At 6 a.m., the temperature in Harbin was <span class="math">&minus;14 &deg;C</span>. By noon it rose by <span class="math">9 &deg;C</span>, and by midnight it dropped by <span class="math">11 &deg;C</span>. Find the temperature at midnight.',
+      answer: -16, unit_html: '&deg;C',
+      solution_html: 'Temperature at midnight <span class="math">= (&minus;14) + (+9) &minus; (+11) = &minus;14 + 9 &minus; 11 = &minus;16 &deg;C</span>.' }
+  ]);
+
+  MX.quiz('q2-3', [
+    { level: 1,
+      question_html: 'Evaluate <span class="math">(&minus;6) &times; (&minus;7)</span>.',
+      answer: 42,
+      solution_html: 'The product of two negative numbers is positive: <span class="math">(&minus;6) &times; (&minus;7) = +(6 &times; 7) = 42</span>.' },
+    { level: 1,
+      question_html: 'Evaluate <span class="math">(+56) &divide; (&minus;8)</span>.',
+      answer: -7,
+      solution_html: 'Unlike signs give a negative quotient: <span class="math">56 &divide; (&minus;8) = &minus;(56 &divide; 8) = &minus;7</span>.' },
+    { level: 2,
+      question_html: 'Evaluate <span class="math">(&minus;2) &times; (+3) &times; (&minus;5) &times; (&minus;1)</span>.',
+      answer: -30,
+      solution_html: 'There are <span class="math">3</span> (an odd number of) negative factors, so the product is negative: <span class="math">&minus;(2 &times; 3 &times; 5 &times; 1) = &minus;30</span>.' },
+    { level: 2,
+      question_html: 'Evaluate <span class="math">(&minus;36) &divide; (&minus;4) &divide; (&minus;3)</span>.',
+      answer: -3,
+      solution_html: 'Work from left to right: <span class="math">(&minus;36) &divide; (&minus;4) = 9</span>, then <span class="math">9 &divide; (&minus;3) = &minus;3</span>.' }
+  ]);
+
+  MX.quiz('q2-4', [
+    { level: 1,
+      question_html: 'Evaluate <span class="math">10 &minus; 3 &times; (&minus;4)</span>.',
+      answer: 22,
+      solution_html: 'Multiply before subtracting: <span class="math">10 &minus; (&minus;12) = 10 + 12 = 22</span>.' },
+    { level: 1,
+      question_html: 'Evaluate <span class="math">(&minus;18) &divide; (5 &minus; 8) + (&minus;4)</span>.',
+      answer: 2,
+      solution_html: 'Brackets first: <span class="math">5 &minus; 8 = &minus;3</span>. Then divide: <span class="math">(&minus;18) &divide; (&minus;3) = 6</span>. Finally <span class="math">6 + (&minus;4) = 2</span>.' },
+    { level: 2,
+      question_html: 'Evaluate <span class="math"><span class="frac"><span>(&minus;4) &times; 6 &minus; 12</span><span>&minus;3 &times; (&minus;2)</span></span></span>.',
+      answer: -6,
+      solution_html: 'Numerator <span class="math">= &minus;24 &minus; 12 = &minus;36</span>. Denominator <span class="math">= (&minus;3) &times; (&minus;2) = 6</span>. Thus <span class="math"><span class="frac"><span>&minus;36</span><span>6</span></span> = &minus;6</span>.' },
+    { level: 2,
+      question_html: 'In a quiz of <span class="math">20</span> questions, <span class="math">4</span> marks are awarded for each correct answer, <span class="math">&minus;2</span> marks for each wrong answer, and <span class="math">&minus;1</span> mark for each unanswered question. Amy answers <span class="math">13</span> questions correctly, <span class="math">5</span> wrongly, and leaves the rest unanswered. Find her total score.',
+      answer: 40, unit_html: 'marks',
+      solution_html: 'Unanswered <span class="math">= 20 &minus; 13 &minus; 5 = 2</span>. Total score <span class="math">= 13 &times; 4 + 5 &times; (&minus;2) + 2 &times; (&minus;1) = 52 &minus; 10 &minus; 2 = 40</span> marks.' }
+  ]);
+}
+
+[ex21a, ex21c, ex22a, ex22b, ex23a, ex24, quizzes].forEach(function(f){ try { f(); } catch (e) { MX.reportError(f.name + ': ' + e.message); } });
+})();
+</script>
+</body>
+</html>

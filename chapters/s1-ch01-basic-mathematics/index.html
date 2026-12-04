@@ -1,0 +1,2165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<script>(function(){try{var t=localStorage.getItem('f2math:theme');if(t==='light'||t==='dark'){document.querySelector('meta[name="color-scheme"]').content=t;}}catch(e){}})();</script>
+<title>Chapter 1 – Basic Mathematics | F1 Mathematics Interactive</title>
+<meta name="description" content="Secondary 1 Book 1A Chapter 1: Basic Mathematics interactive lessons, explorations, GeoGebra applets and quick checks on powers, primes, H.C.F., L.C.M., mixed operations and tests of divisibility.">
+<style>
+/* =====================================================================
+   F2 MATH INTERACTIVE — SHARED DESIGN SYSTEM v1
+   Keep this <style> block IDENTICAL in every chapter (copy verbatim).
+   Chapter-specific CSS goes in a SECOND <style> block below it.
+   ===================================================================== */
+:root{
+  color-scheme:light dark;
+  accent-color:var(--explore);
+  --bg:#f5f7fb;--bg:light-dark(#f5f7fb,#0b1120);
+  --card:#ffffff;--card:light-dark(#ffffff,#131c31);
+  --surface:#ffffff;--surface:light-dark(#ffffff,#1a243b);
+  --surface-2:#f8fafc;--surface-2:light-dark(#f8fafc,#162033);
+  --ink:#1e293b;--ink:light-dark(#1e293b,#e2e8f0);
+  --muted:#64748b;--muted:light-dark(#64748b,#94a3b8);
+  --line:#e2e8f0;--line:light-dark(#e2e8f0,#293548);
+  --border-strong:#cbd5e1;--border-strong:light-dark(#cbd5e1,#3b4a64);
+  --nav-bg:rgba(255,255,255,.96);--nav-bg:light-dark(rgba(255,255,255,.96),rgba(19,28,49,.94));
+  --brand:#2563eb;--brand:light-dark(#2563eb,#60a5fa);
+  --brand-ink:#1e40af;--brand-ink:light-dark(#1e40af,#93c5fd);
+  --tint:#eff6ff;--tint:light-dark(#eff6ff,#172554);
+  --ok:#15803d;--ok:light-dark(#15803d,#4ade80);
+  --ok-bg:#dcfce7;--ok-bg:light-dark(#dcfce7,#14532d);
+  --bad:#b91c1c;--bad:light-dark(#b91c1c,#f87171);
+  --bad-bg:#fee2e2;--bad-bg:light-dark(#fee2e2,#450a0a);
+  --warn:#b45309;--warn:light-dark(#b45309,#fbbf24);
+  --warn-bg:#fef3c7;--warn-bg:light-dark(#fef3c7,#451a03);
+  --explore:#7c3aed;--explore:light-dark(#7c3aed,#a78bfa);
+  --explore-btn:#7c3aed;--explore-btn:light-dark(#7c3aed,#6d28d9);
+  --explore-bg:#f5f3ff;--explore-bg:light-dark(#f5f3ff,#1e1635);
+  --explore-border:#ddd6fe;--explore-border:light-dark(#ddd6fe,#4c1d95);
+  --think-border:#e9d5ff;--think-border:light-dark(#e9d5ff,#5b21b6);
+  --ggb:#0f766e;--ggb:light-dark(#0f766e,#2dd4bf);
+  --ggb-bg:#f0fdfa;--ggb-bg:light-dark(#f0fdfa,#0d2b2a);
+  --ggb-border:#99f6e4;--ggb-border:light-dark(#99f6e4,#115e59);
+  --lv1-bg:#e0f2fe;--lv1-bg:light-dark(#e0f2fe,#0c4a6e);
+  --lv1-ink:#075985;--lv1-ink:light-dark(#075985,#bae6fd);
+  --lv2-bg:#fae8ff;--lv2-bg:light-dark(#fae8ff,#581c87);
+  --lv2-ink:#86198f;--lv2-ink:light-dark(#86198f,#f5d0fe);
+  --c1:#2563eb;--c2:#dc2626;--c3:#16a34a;--c4:#d97706;--c5:#7c3aed;--c6:#0891b2;
+  --ch:#2563eb;--ch2:#7c3aed;
+  --radius:14px;
+  --shadow:0 1px 2px rgba(15,23,42,.06),0 6px 20px rgba(15,23,42,.06);
+  --shadow:light-dark(0 1px 2px rgba(15,23,42,.06),0 6px 20px rgba(15,23,42,.06),0 1px 3px rgba(0,0,0,.45),0 8px 24px rgba(0,0,0,.4));
+}
+:root:has(> head > meta[name="color-scheme"][content="dark"]){color-scheme:dark}
+:root:has(> head > meta[name="color-scheme"][content="light"]){color-scheme:light}
+*{box-sizing:border-box}
+html{scroll-padding-top:70px;font-size:100%}
+@media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+body{margin:0;font-family:"Segoe UI",system-ui,-apple-system,"Noto Sans TC","Microsoft JhengHei",sans-serif;background:var(--bg);color:var(--ink);line-height:1.65}
+a{color:var(--brand)}
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible,[tabindex]:focus-visible{outline:2.5px solid var(--brand);outline-offset:2px}
+.skip-link{position:fixed;left:-9999px;top:8px;z-index:100;background:var(--brand);color:#fff;padding:8px 14px;border-radius:10px;text-decoration:none;font-weight:600}
+.skip-link:focus-visible{left:12px}
+.wrap{max-width:1080px;margin:0 auto;padding:0 18px}
+h1,h2,h3,h4{line-height:1.3;margin:0 0 .5em}
+h1,h2,h3{text-wrap:balance}
+p{margin:.5em 0}
+.hero .lead,.obj,.concept p,.explore .task,.think{text-wrap:pretty}
+/* ---------- top bar & hero ---------- */
+.top{background:#0f172a;color:#e2e8f0;font-size:.85rem}
+.top-in{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:44px;flex-wrap:wrap;padding:6px 0}
+.top a{color:#e2e8f0;text-decoration:none}
+.top a:hover{text-decoration:underline}
+.tools{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.prog-pill{background:rgba(255,255,255,.12);border-radius:999px;padding:2px 10px;white-space:nowrap}
+.hero{background:linear-gradient(135deg,var(--ch),var(--ch2));color:#fff;padding:34px 0 30px}
+.hero .kicker{opacity:.85;font-size:.85rem;letter-spacing:.04em;text-transform:uppercase;margin:0}
+.hero h1{font-size:2rem;margin:.2em 0 .3em}
+.hero .zh{font-weight:500;opacity:.85;font-size:.75em;margin-left:.4em}
+.hero .lead{max-width:760px;opacity:.95}
+.objectives{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.25);border-radius:var(--radius);padding:12px 18px;margin-top:16px}
+.objectives h3{font-size:1rem;margin:0 0 .3em}
+.objectives ul{margin:0;padding-left:1.2em}
+/* ---------- section nav ---------- */
+.secnav{position:sticky;top:0;z-index:20;background:var(--nav-bg);backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
+.secnav .wrap{display:flex;gap:6px;overflow-x:auto;padding-top:8px;padding-bottom:8px;scrollbar-width:thin}
+#secnav-in{scroll-target-group:auto}
+.secnav a{flex:0 0 auto;text-decoration:none;color:var(--muted);font-size:.85rem;padding:5px 12px;border-radius:999px;border:1px solid var(--line);background:var(--surface);white-space:nowrap}
+.secnav a:hover{color:var(--ink);border-color:var(--border-strong)}
+.secnav a:is(:target-current,.on){background:var(--ch);border-color:var(--ch);color:#fff}
+/* ---------- sections ---------- */
+main{padding:22px 0 40px}
+.sec{background:var(--card);border-radius:var(--radius);box-shadow:var(--shadow);padding:24px 26px;margin:0 0 26px}
+main>.sec:not(:first-child){content-visibility:auto;contain-intrinsic-size:auto 48rem}
+.sec-head{display:flex;align-items:center;gap:12px;border-bottom:2px solid var(--line);padding-bottom:10px;margin-bottom:12px}
+.sec-no{background:var(--ch);color:#fff;font-weight:700;border-radius:10px;padding:4px 10px;font-size:1.05rem}
+.sec-head h2{margin:0;font-size:1.45rem}
+.obj{color:var(--muted);font-size:.92rem;margin-top:0}
+.sub{margin-top:22px}
+.sub>h3{font-size:1.15rem;display:flex;align-items:center;gap:8px}
+.tag{display:inline-grid;place-items:center;width:1.7em;height:1.7em;border-radius:8px;background:var(--tint);color:var(--brand-ink);font-size:.85em}
+/* ---------- content boxes ---------- */
+.concept{background:var(--tint);border-left:5px solid var(--brand);border-radius:10px;padding:12px 16px;margin:12px 0}
+.concept h4{color:var(--brand-ink);margin:0 0 .3em;font-size:1rem}
+.concept h4::before{content:"\1F4A1  "}
+.note{background:var(--warn-bg);border-left:5px solid var(--warn);border-radius:10px;padding:10px 16px;margin:12px 0;font-size:.95rem}
+.example{border:1px dashed var(--border-strong);border-radius:10px;padding:12px 16px;margin:12px 0}
+.example h4{margin:0 0 .3em;font-size:1rem}
+.explore{container-type:inline-size;background:var(--explore-bg);border:1px solid var(--explore-border);border-radius:var(--radius);padding:16px 18px;margin:16px 0}
+.explore>h4{color:var(--explore);margin:0 0 .3em;font-size:1.05rem}
+.explore>h4::before{content:"\1F50D  "}
+.explore .task{margin-top:0}
+.think{background:var(--surface);border-radius:10px;padding:8px 12px;border:1px solid var(--think-border);font-size:.95rem}
+.think::before{content:"\1F914  Think: ";font-weight:600;color:var(--explore)}
+.stage{margin:12px 0;display:flex;flex-wrap:wrap;gap:14px;align-items:flex-start}
+.stage svg,.stage canvas{width:100%;max-width:640px;height:auto;background:#ffffff;color:#1e293b;border:1px solid var(--line);border-radius:10px;touch-action:none;user-select:none;-webkit-user-select:none}
+.stage .side{flex:1 1 220px;min-width:200px}
+@container (max-width:560px){.stage{flex-direction:column}.stage .side{width:100%}}
+.controls{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;margin:10px 0}
+.slider{display:flex;align-items:center;gap:8px;font-size:.95rem}
+.sl-lab{white-space:nowrap}
+.slider input[type=range]{width:145px;max-width:100%;accent-color:var(--explore)}
+.sl-val{min-width:3.2em;font-weight:600;font-variant-numeric:tabular-nums;white-space:nowrap}
+.readout{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:10px 14px;font-variant-numeric:tabular-nums;margin:8px 0}
+.readout table{border-collapse:collapse}
+.readout td,.readout th{padding:3px 10px;border-bottom:1px solid var(--line);text-align:left}
+.btn{font:inherit;font-size:.9rem;cursor:pointer;border:1px solid var(--brand);background:var(--brand);color:#fff;border-radius:9px;padding:6px 14px;text-decoration:none;display:inline-flex;align-items:center;gap:6px}
+.btn:hover{filter:brightness(1.08)}
+.btn.ghost{background:var(--surface);color:var(--brand)}
+.btn.sm{padding:2px 9px;font-size:.8rem}
+.top .btn.ghost{background:transparent;color:#e2e8f0;border-color:#475569}
+input[type=number],input[type=text],select{font:inherit;padding:5px 8px;border:1px solid var(--border-strong);border-radius:8px;background:var(--surface);color:var(--ink)}
+input[type=number]{width:7em}
+.ok-text{color:var(--ok);font-weight:600}.bad-text{color:var(--bad);font-weight:600}
+.pill{display:inline-block;padding:1px 9px;border-radius:999px;background:var(--tint);color:var(--brand-ink);font-size:.82rem}
+details.hint{margin:8px 0;background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:6px 12px}
+details.hint summary{cursor:pointer;font-weight:600;color:var(--brand-ink)}
+@media (prefers-reduced-motion:no-preference){
+  details.hint::details-content{interpolate-size:allow-keywords;block-size:0;overflow:clip;transition:block-size .22s ease,content-visibility .22s allow-discrete}
+  details.hint[open]::details-content{block-size:auto}
+}
+table.data{border-collapse:collapse;margin:8px 0;background:var(--surface)}
+table.data th,table.data td{border:1px solid var(--border-strong);padding:4px 10px;text-align:center}
+table.data th{background:var(--surface-2)}
+/* ---------- SVG drawing conventions ---------- */
+.handle{fill:var(--brand);stroke:#fff;stroke-width:2.5;cursor:grab;filter:drop-shadow(0 1px 2px rgba(0,0,0,.35))}
+.handle:hover{fill:var(--brand-ink)}
+.handle.dragging{cursor:grabbing}
+.lbl{font:600 15px "Times New Roman",serif;font-style:italic;fill:#1e293b;pointer-events:none}
+.lbl-s{font:13px "Segoe UI",sans-serif;fill:#64748b;pointer-events:none}
+.gridline{stroke:#eef2f7;stroke-width:1}
+.axis{stroke:#94a3b8;stroke-width:1.3}
+/* ---------- PURE HTML MATH TYPOGRAPHY ---------- */
+.math{font-family:"Cambria Math","Cambria","Times New Roman",serif;font-size:1.06em;white-space:nowrap}
+.math i,i.v{font-family:"Times New Roman",serif;font-style:italic}
+.eq{display:block;text-align:center;margin:.7em 0;font-family:"Cambria Math","Cambria","Times New Roman",serif;font-size:1.12em;line-height:2}
+.frac{display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;margin:0 .12em;line-height:1.2;font-size:.95em}
+.frac>span{display:block;padding:0 .25em;text-align:center}
+.frac>span:first-child{border-bottom:1.5px solid currentColor}
+.sqrt{white-space:nowrap}
+.sqrt>span{border-top:1.5px solid currentColor;padding:0 .12em;margin-left:.05em}
+.box{display:inline-block;min-width:1.6em;border:1.5px dashed var(--border-strong);border-radius:4px;text-align:center;padding:0 .2em}
+.hl1{color:var(--c1);font-weight:600}.hl2{color:var(--c2);font-weight:600}.hl3{color:var(--c3);font-weight:600}.hl4{color:var(--c4);font-weight:600}
+/* ---------- GeoGebra cards ---------- */
+.ggb-card{background:var(--ggb-bg);border:1px solid var(--ggb-border);border-radius:var(--radius);padding:14px 16px;margin:16px 0}
+.ggb-head{display:flex;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:4px}
+.ggb-badge{background:var(--ggb);color:#fff;font-size:.72rem;font-weight:700;letter-spacing:.04em;border-radius:6px;padding:2px 7px;text-transform:uppercase}
+.ggb-by{color:var(--muted);font-size:.85rem}
+.ggb-task{font-size:.95rem}
+.ggb-actions{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:8px}
+.ggb-card .btn{background:var(--ggb);border-color:var(--ggb);color:#fff}
+.ggb-card .btn.ghost{background:var(--surface);color:var(--ggb)}
+.ggb-note{color:var(--muted);font-size:.8rem}
+.ggb-frame{margin-top:12px;overflow:hidden;background:#ffffff;border:1px solid var(--line);border-radius:10px;position:relative;max-width:100%}
+.ggb-frame iframe{display:block;border:0;max-width:none;transform-origin:0 0}
+.ggb-scale-note{font-size:.78rem;color:var(--muted);margin-top:6px}
+/* ---------- Quick-check quiz ---------- */
+.quiz{border:1px solid var(--line);border-radius:var(--radius);padding:14px 16px;margin:18px 0;background:var(--surface-2)}
+.quiz-head{font-weight:700;color:var(--ok);margin-bottom:6px}
+.q-item{border-top:1px solid var(--line);padding:12px 0}
+.q-item:first-of-type{border-top:0}
+.q-top{display:flex;gap:8px;align-items:center;margin-bottom:4px}
+.q-no{font-weight:700;color:var(--muted)}
+.lv{font-size:.72rem;font-weight:700;border-radius:6px;padding:1px 7px}
+.lv1{background:var(--lv1-bg);color:var(--lv1-ink)}.lv2{background:var(--lv2-bg);color:var(--lv2-ink)}
+.q-item.done .q-no::after{content:" \2714";color:var(--ok)}
+.q-opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:8px;margin-top:8px}
+.q-opt{font:inherit;text-align:left;display:flex;gap:8px;align-items:center;background:var(--surface);border:1.5px solid var(--border-strong);border-radius:10px;padding:8px 12px;cursor:pointer;color:var(--ink)}
+.q-opt:hover:not(:disabled){border-color:var(--brand)}
+.q-opt:disabled{cursor:default}
+.q-letter{font-weight:700;color:var(--muted)}
+.q-opt.right{border-color:var(--ok);background:var(--ok-bg)}
+.q-opt.wrong{border-color:var(--bad);background:var(--bad-bg);opacity:.8}
+.q-input{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:8px}
+.q-fb{margin-top:8px;font-weight:600}
+.q-fb.ok{color:var(--ok)}.q-fb.bad{color:var(--bad)}
+.q-sol{margin-top:8px;background:var(--surface);border-left:4px solid var(--ok);border-radius:8px;padding:8px 12px;font-size:.95rem}
+.q-show{margin-left:4px}
+/* ---------- footer ---------- */
+.foot{border-top:1px solid var(--line);background:var(--card);padding:18px 0;font-size:.9rem}
+.foot .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
+#mx-errors{position:fixed;bottom:10px;left:10px;right:10px;background:var(--bad);color:#fff;padding:8px 12px;border-radius:8px;font:13px monospace;z-index:99}
+@media (max-width:640px){.sec{padding:18px 14px}.hero h1{font-size:1.55rem}.slider input[type=range]{width:130px}}
+@media print{.secnav,.top,.ggb-actions,.foot,.skip-link{display:none}.sec{box-shadow:none;border:1px solid #ccc;break-inside:avoid-page;content-visibility:visible}.hero{color:#000;background:none}}
+</style>
+<style>
+/* ---- Chapter-specific CSS ---- */
+.sieve-wrap{flex:1 1 360px;min-width:280px}
+.sieve-grid{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:4px;background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:8px}
+.s-cell{font:inherit;font-size:.86rem;font-weight:600;font-variant-numeric:tabular-nums;border:1px solid var(--line);border-radius:7px;padding:5px 2px;background:var(--surface-2);color:var(--ink);cursor:pointer;text-align:center;transition:transform .1s ease}
+.s-cell:hover{border-color:var(--brand);transform:translateY(-1px)}
+.s-cell.s-unit{background:var(--surface);color:var(--muted);text-decoration:line-through;opacity:.7}
+.s-cell.s-prime{background:var(--ok-bg);color:var(--ok);border-color:var(--ok)}
+.s-cell.s-cross2{background:var(--tint);color:var(--muted);text-decoration:line-through;opacity:.75}
+.s-cell.s-cross3{background:var(--warn-bg);color:var(--muted);text-decoration:line-through;opacity:.75}
+.s-cell.s-cross5{background:var(--explore-bg);color:var(--muted);text-decoration:line-through;opacity:.75}
+.s-cell.s-cross7{background:var(--bad-bg);color:var(--muted);text-decoration:line-through;opacity:.75}
+.s-cell.s-sel{outline:2.5px solid var(--brand);outline-offset:1px}
+.btn-chip{font:inherit;font-size:.84rem;cursor:pointer;border:1px solid var(--border-strong);background:var(--surface);color:var(--ink);border-radius:8px;padding:4px 10px}
+.btn-chip:hover{border-color:var(--brand)}
+.btn-chip.active{background:var(--brand);border-color:var(--brand);color:#fff}
+.sd-table{border-collapse:collapse;margin:6px 0;font-variant-numeric:tabular-nums}
+.sd-table td{padding:3px 10px;text-align:center;font-weight:600}
+.sd-div{border-right:2px solid var(--ink);color:var(--brand-ink)}
+.sd-row td:not(:first-child){border-bottom:2px solid var(--ink)}
+.sd-rem td:not(:first-child){color:var(--ok);padding-top:5px}
+.step-row{padding:6px 10px;border-radius:8px;margin:4px 0;border:1px solid var(--line);background:var(--surface-2);font-size:.95rem}
+.step-row.cur{border-color:var(--explore);background:var(--explore-bg)}
+.b-round{background:var(--lv1-bg);color:var(--lv1-ink);padding:1px 4px;border-radius:5px;font-weight:700}
+.b-square{background:var(--lv2-bg);color:var(--lv2-ink);padding:1px 4px;border-radius:5px;font-weight:700}
+.b-curly{background:var(--warn-bg);color:var(--warn);padding:1px 4px;border-radius:5px;font-weight:700}
+.b-outer{background:var(--ok-bg);color:var(--ok);padding:1px 4px;border-radius:5px;font-weight:700}
+.pass-pill{display:inline-block;padding:1px 8px;border-radius:999px;background:var(--ok-bg);color:var(--ok);font-size:.8rem;font-weight:700}
+.fail-pill{display:inline-block;padding:1px 8px;border-radius:999px;background:var(--bad-bg);color:var(--bad);font-size:.8rem;font-weight:700}
+.digit-grid{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.d-btn{min-width:2.2em;font:inherit;font-weight:700;border:1.5px solid var(--border-strong);border-radius:8px;padding:4px 8px;background:var(--surface);color:var(--ink);cursor:pointer}
+.d-btn.d-ok{background:var(--ok-bg);border-color:var(--ok);color:var(--ok)}
+.d-btn.d-bad{background:var(--bad-bg);border-color:var(--bad);color:var(--bad);opacity:.78}
+.d-btn.d-sel{outline:2.5px solid var(--brand);outline-offset:1px}
+</style>
+</head>
+<body data-chapter="s1-ch01-basic-mathematics" style="--ch:#0ea5e9;--ch2:#0369a1">
+<a class="skip-link" href="#main-content">Skip to main content</a>
+
+<header class="top">
+  <div class="wrap top-in">
+    <a href="../../index.html#s1">&larr; S1 Math Hub 總目錄</a>
+    <div class="tools">
+      <span class="prog-pill" id="mx-prog">Quick checks: 0/0</span>
+      <button class="btn ghost sm" type="button" data-fs="-1" title="Smaller text" aria-label="Decrease text size">A&minus;</button>
+      <button class="btn ghost sm" type="button" data-fs="1" title="Larger text (projector)" aria-label="Increase text size">A+</button>
+      <button class="btn ghost sm" type="button" id="mx-theme" title="Switch theme (Auto / Light / Dark)" aria-label="Switch color theme">Theme: Auto</button>
+    </div>
+  </div>
+</header>
+
+<div class="hero">
+  <div class="wrap">
+    <p class="kicker">Secondary 1 &middot; Book 1A &middot; Chapter 1</p>
+    <h1>Basic Mathematics <span class="zh">基礎數學</span></h1>
+    <p class="lead">Master index notation, prime numbers and prime factorization, H.C.F. and L.C.M., mixed arithmetic operations with nested brackets, fractions and decimals, and tests of divisibility.</p>
+    <div class="objectives">
+      <h3>Learning objectives</h3>
+      <ul>
+        <li>Understand the concept of power (base and index) and express products in index notation.</li>
+        <li>Identify prime and composite numbers, and perform prime factorization into index notation.</li>
+        <li>Find the H.C.F. and L.C.M. of two or more numbers by short division and prime factorization.</li>
+        <li>Carry out mixed arithmetic operations involving whole numbers with brackets <span class="math">( ), [ ], { }</span>, fractions and decimals.</li>
+        <li>Apply tests of divisibility for 2, 3, 4, 5, 6, 8, 9 and 10.</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<nav class="secnav" aria-label="Chapter sections"><div class="wrap" id="secnav-in"></div></nav>
+
+<main class="wrap" id="main-content" tabindex="-1">
+
+  <!-- ==================== SECTION 1.1 ==================== -->
+  <section class="sec" id="s1-1" data-nav="1.1 H.C.F. &amp; L.C.M.">
+    <div class="sec-head"><span class="sec-no">1.1</span><h2>More about H.C.F. and L.C.M.</h2></div>
+    <p class="obj">Objective: Use index notation, prime factorization, short division and prime powers to find H.C.F. and L.C.M.</p>
+
+    <!-- 1.1A -->
+    <div class="sub" id="s1-1a">
+      <h3><span class="tag">A</span> Concept of Power</h3>
+
+      <div class="concept">
+        <h4>Index Notation (乘方與指數記數法)</h4>
+        <p>When a number <i class="v">a</i> is multiplied by itself <i class="v">n</i> times (where <i class="v">n</i> is a positive integer), we can write the repeated multiplication concisely as <span class="math"><i>a</i><sup><i>n</i></sup></span>:</p>
+        <p class="eq"><span class="hl1"><i>a</i></span><sup><span class="hl2"><i>n</i></span></sup> = <span class="hl1"><i>a</i></span> &times; <span class="hl1"><i>a</i></span> &times; <span class="hl1"><i>a</i></span> &times; &hellip; &times; <span class="hl1"><i>a</i></span> &nbsp; (<span class="hl2"><i>n</i></span> times)</p>
+        <p>Here, <span class="hl1"><i>a</i></span> is the <b>base</b> (底) and <span class="hl2"><i>n</i></span> is the <b>index</b> or <b>exponent</b> (指數). We read <span class="math"><i>a</i><sup><i>n</i></sup></span> as &ldquo;<i class="v">a</i> to the power <i class="v">n</i>&rdquo;. Special cases: <span class="math"><i>a</i><sup>1</sup> = <i>a</i></span>, <span class="math"><i>a</i><sup>2</sup></span> is &ldquo;<i class="v">a</i> squared&rdquo;, and <span class="math"><i>a</i><sup>3</sup></span> is &ldquo;<i class="v">a</i> cubed&rdquo;.</p>
+      </div>
+
+      <div class="note">
+        <b>Common pitfall:</b> <span class="math"><i>a</i><sup><i>n</i></sup></span> means <em>repeated multiplication</em>, NOT <span class="math"><i>a</i> &times; <i>n</i></span>! For example, <span class="math">2<sup>3</sup> = 2 &times; 2 &times; 2 = 8</span>, whereas <span class="math">2 &times; 3 = 6</span>.
+      </div>
+
+      <div class="explore">
+        <h4>Exploration 1.1A &nbsp;Power vs. Multiplication</h4>
+        <p class="task">Adjust the base <i class="v">a</i> and the index <i class="v">n</i>. Compare the repeated multiplication <span class="math"><i>a</i><sup><i>n</i></sup></span> with <span class="math"><i>a</i> &times; <i>n</i></span>.</p>
+        <div class="stage">
+          <svg id="ex11a" viewBox="0 0 600 280" aria-label="Power versus multiplication visualizer"></svg>
+          <div class="side">
+            <div class="readout" id="ex11a-out"></div>
+            <div class="controls" id="ex11a-ctl"></div>
+          </div>
+        </div>
+        <p class="think">Set <span class="math"><i>a</i> = 2</span> and increase <span class="math"><i>n</i></span> from 1 to 6. Why does <span class="math">2<sup><i>n</i></sup></span> grow so much faster than <span class="math">2 &times; <i>n</i></span>? What happens when <span class="math"><i>a</i> = 1</span>?</p>
+      </div>
+
+      <div class="example">
+        <h4>Worked Example 1.1</h4>
+        <p><b>(a)</b> Express <span class="math">5 &times; 5 &times; 5 &times; 2 &times; 2</span> in index notation.</p>
+        <p><b>(b)</b> Evaluate <span class="math">3<sup>4</sup> &minus; 4<sup>2</sup></span>.</p>
+        <p><b>Solution:</b><br>
+        <b>(a)</b> <span class="math">5 &times; 5 &times; 5 &times; 2 &times; 2 = 2<sup>2</sup> &times; 5<sup>3</sup></span> &nbsp;(write smaller base first).<br>
+        <b>(b)</b> <span class="math">3<sup>4</sup> &minus; 4<sup>2</sup> = (3 &times; 3 &times; 3 &times; 3) &minus; (4 &times; 4) = 81 &minus; 16 = 65</span>.</p>
+      </div>
+
+      <div class="ggb-card" data-ggb="XFczhBb5" data-title="Indices (Positive Integer Index) : Introduction" data-author="Lew W. S." data-h="500">
+        <p>Explore how positive integer indices represent repeated multiplication and observe how base and index interact.</p>
+      </div>
+
+      <div class="ggb-card" data-ggb="cnbedtms" data-title="Quiz on Concept of Power | 乘方的概念：測驗" data-author="Alex CHIK" data-h="500">
+        <p>Test yourself on converting between expanded product form, index notation and evaluated values.</p>
+      </div>
+    </div>
+
+    <!-- 1.1B -->
+    <div class="sub" id="s1-1b">
+      <h3><span class="tag">B</span> Prime Numbers and Prime Factors</h3>
+
+      <div class="concept">
+        <h4>Prime vs. Composite Numbers &amp; Prime Factorization</h4>
+        <ul>
+          <li>A <b>prime number</b> (質數) is a positive integer greater than 1 that has <em>only two</em> factors: 1 and itself (e.g. 2, 3, 5, 7, 11, 13, &hellip;). Note that <b>2 is the only even prime number</b>.</li>
+          <li>A <b>composite number</b> (合成數) is a positive integer greater than 1 that has <em>more than two</em> factors (e.g. 4, 6, 8, 9, 10, &hellip;).</li>
+          <li><b>1 is neither prime nor composite</b> (it has only one factor).</li>
+          <li>Every composite number can be written uniquely as a product of prime factors (<b>prime factorization</b>, 質因數分解), usually expressed in index notation from smallest prime to largest.</li>
+        </ul>
+      </div>
+
+      <div class="explore">
+        <h4>Exploration 1.1B-1 &nbsp;Sieve of Eratosthenes (1 to 100)</h4>
+        <p class="task">Step through the ancient Sieve of Eratosthenes: cross out 1, then cross out the proper multiples of 2, 3, 5 and 7. Click any number in the grid to inspect its factors.</p>
+        <div class="controls" id="ex11b-sieve-ctl"></div>
+        <div class="stage">
+          <div class="sieve-wrap"><div class="sieve-grid" id="ex11b-grid" role="grid" aria-label="Sieve of Eratosthenes 1 to 100"></div></div>
+          <div class="side">
+            <div class="readout" id="ex11b-sieve-out"></div>
+            <svg id="ex11b-bar" viewBox="0 0 260 130" aria-label="Prime versus composite count bar"></svg>
+          </div>
+        </div>
+        <p class="think">Why do we not need to cross out multiples of 11 when finding all primes up to 100? (Hint: what is <span class="math">11 &times; 11</span>?)</p>
+      </div>
+
+      <div class="explore">
+        <h4>Exploration 1.1B-2 &nbsp;Prime Factor Tree &amp; Short Division Builder</h4>
+        <p class="task">Pick a number (or use the slider) to watch its factor tree grow into prime leaves (green circles), and compare with short division.</p>
+        <div class="controls" id="ex11b-tree-ctl"></div>
+        <div class="stage">
+          <svg id="ex11b-tree" viewBox="0 0 600 300" aria-label="Prime factor tree diagram"></svg>
+          <div class="side">
+            <div class="readout" id="ex11b-tree-out"></div>
+          </div>
+        </div>
+        <p class="think">Toggle between <em>Smallest Prime Split</em> and <em>Balanced Factor Split</em> for 36 or 180. Does the shape of the tree change? Does the final prime factorization in index notation change?</p>
+      </div>
+
+      <div class="example">
+        <h4>Worked Example 1.2</h4>
+        <p>Express 252 as a product of prime factors in index notation using short division.</p>
+        <p><b>Solution:</b><br>
+        Divide successively by the smallest possible prime numbers: <span class="math">252 &divide; 2 = 126</span>, <span class="math">126 &divide; 2 = 63</span>, <span class="math">63 &divide; 3 = 21</span>, <span class="math">21 &divide; 3 = 7</span> (7 is prime).<br>
+        Therefore, <span class="math">252 = 2 &times; 2 &times; 3 &times; 3 &times; 7 = 2<sup>2</sup> &times; 3<sup>2</sup> &times; 7</span>.</p>
+      </div>
+
+      <div class="ggb-card" data-ggb="ZWDkYU4t" data-title="Sieve of Eratosthenes" data-author="rileyadamdavis" data-h="500">
+        <p>Use the GeoGebra Sieve of Eratosthenes to filter out multiples and uncover prime numbers interactively.</p>
+      </div>
+
+      <div class="ggb-card" data-ggb="hn7zs5dh" data-title="Prime Factorisation of Positive Integers" data-author="Alex CHIK" data-h="500">
+        <p>Practise finding the prime factorization of positive integers and writing your answer in index notation.</p>
+      </div>
+
+      <div data-quiz="q1-1a"></div>
+    </div>
+
+    <!-- 1.1C -->
+    <div class="sub" id="s1-1c">
+      <h3><span class="tag">C</span> H.C.F. (Highest Common Factor)</h3>
+
+      <div class="concept">
+        <h4>Finding the H.C.F. (最大公因數)</h4>
+        <p>The <b>Highest Common Factor (H.C.F.)</b> of two or more numbers is the largest positive integer that divides all of them exactly.</p>
+        <ul>
+          <li><b>Method 1 (Short Division):</b> Divide all numbers together by <em>common</em> prime factors until they have no common factor other than 1. Multiply the divisors on the left.</li>
+          <li><b>Method 2 (Prime Factorization):</b> Write each number in index notation. Take each <b>common prime factor</b> with its <b>smallest index</b>, and multiply them together.</li>
+        </ul>
+      </div>
+
+      <div class="explore">
+        <h4>Exploration 1.1C &nbsp;H.C.F. Venn Diagram &amp; Short Division Explorer</h4>
+        <p class="task">Choose two numbers <i class="v">A</i> and <i class="v">B</i>. Watch how their shared prime factors sit in the overlapping region of the Venn diagram to form the H.C.F.</p>
+        <div class="controls" id="ex11c-ctl"></div>
+        <div class="stage">
+          <svg id="ex11c" viewBox="0 0 600 280" aria-label="Prime factor Venn diagram for H.C.F."></svg>
+          <div class="side">
+            <div class="readout" id="ex11c-out"></div>
+          </div>
+        </div>
+        <p class="think">Test a pair of numbers that share no common prime factors (such as 25 and 36). What is in the overlap, and what is their H.C.F.?</p>
+      </div>
+
+      <div class="example">
+        <h4>Worked Example 1.3</h4>
+        <p>Find the H.C.F. of <span class="math">36</span> and <span class="math">54</span> by prime factorization.</p>
+        <p><b>Solution:</b><br>
+        <span class="math">36 = <span class="hl1">2<sup>2</sup></span> &times; <span class="hl2">3<sup>2</sup></span></span><br>
+        <span class="math">54 = <span class="hl1">2<sup>1</sup></span> &times; <span class="hl2">3<sup>3</sup></span></span><br>
+        Take the smallest index of each common prime factor: <span class="math">H.C.F. = 2<sup>1</sup> &times; 3<sup>2</sup> = 2 &times; 9 = 18</span>.</p>
+      </div>
+
+      <div class="ggb-card" data-ggb="qbwt7xjb" data-title="HCF &amp; LCM of Two Numbers by Short Division" data-author="Alex CHIK" data-h="500">
+        <p>Walk through short division step by step to read off both the H.C.F. (left column) and L.C.M. (L-shape).</p>
+      </div>
+    </div>
+
+    <!-- 1.1D -->
+    <div class="sub" id="s1-1d">
+      <h3><span class="tag">D</span> L.C.M. (Least Common Multiple)</h3>
+
+      <div class="concept">
+        <h4>Finding the L.C.M. (最小公倍數)</h4>
+        <p>The <b>Least Common Multiple (L.C.M.)</b> of two or more numbers is the smallest positive integer that is divisible by every one of them.</p>
+        <ul>
+          <li><b>Method 1 (Short Division):</b> Divide by common prime factors (for 3 or more numbers, continue dividing any pair that shares a prime factor, bringing down numbers that are not divisible). Multiply all divisors on the left and all remaining quotients at the bottom (the &ldquo;L-shape&rdquo;).</li>
+          <li><b>Method 2 (Prime Factorization):</b> Take <b>every prime factor</b> appearing in any of the numbers with its <b>largest index</b>, and multiply them together.</li>
+        </ul>
+      </div>
+
+      <div class="explore">
+        <h4>Exploration 1.1D &nbsp;L.C.M. Multiples Number Line &amp; Prime-Power Rule</h4>
+        <p class="task">Adjust <i class="v">A</i> and <i class="v">B</i>. Follow the blue jumps (multiples of <i class="v">A</i>) and red jumps (multiples of <i class="v">B</i>) on the number line to see where they first land on the same number.</p>
+        <div class="controls" id="ex11d-ctl"></div>
+        <div class="stage">
+          <svg id="ex11d" viewBox="0 0 600 250" aria-label="Number line showing multiples and L.C.M."></svg>
+          <div class="side">
+            <div class="readout" id="ex11d-out"></div>
+          </div>
+        </div>
+        <p class="think">Compare the product <span class="math"><i>A</i> &times; <i>B</i></span> with <span class="math">H.C.F. &times; L.C.M.</span> in the readout. Does <span class="math">H.C.F.(<i>A</i>, <i>B</i>) &times; L.C.M.(<i>A</i>, <i>B</i>) = <i>A</i> &times; <i>B</i></span> always hold for two positive integers?</p>
+      </div>
+
+      <div class="example">
+        <h4>Worked Example 1.4</h4>
+        <p>Find the H.C.F. and L.C.M. of <span class="math">2<sup>3</sup> &times; 3 &times; 5</span> and <span class="math">2<sup>2</sup> &times; 3<sup>2</sup> &times; 7</span>, leaving your answers in index notation.</p>
+        <p><b>Solution:</b><br>
+        Compare each prime factor (<span class="math">5 = 5<sup>1</sup></span> and <span class="math">7 = 7<sup>1</sup></span>; missing primes have index 0):<br>
+        &bull; <span class="math">H.C.F. = 2<sup>2</sup> &times; 3</span> &nbsp;(common primes only, smallest index)<br>
+        &bull; <span class="math">L.C.M. = 2<sup>3</sup> &times; 3<sup>2</sup> &times; 5 &times; 7</span> &nbsp;(all primes, largest index).</p>
+      </div>
+
+      <div class="ggb-card" data-ggb="Ciaukiwm" data-title="HCF &amp; LCM of Two Numbers by Prime Factorization" data-author="Alex CHIK, Ronan Downes" data-h="500">
+        <p>Practise finding H.C.F. and L.C.M. directly from prime factorizations written in index notation.</p>
+      </div>
+
+      <div data-quiz="q1-1cd"></div>
+    </div>
+  </section>
+
+  <!-- ==================== SECTION 1.2 ==================== -->
+  <section class="sec" id="s1-2" data-nav="1.2 Mixed Operations">
+    <div class="sec-head"><span class="sec-no">1.2</span><h2>More about Arithmetic Operations</h2></div>
+    <p class="obj">Objective: Evaluate expressions with nested brackets (), [], {} and mixed operations of fractions and decimals in the correct order.</p>
+
+    <!-- 1.2A -->
+    <div class="sub" id="s1-2a">
+      <h3><span class="tag">A</span> Mixed Arithmetic Operations of Whole Numbers with Brackets</h3>
+
+      <div class="concept">
+        <h4>Order of Operations &amp; Nested Brackets</h4>
+        <p>When an expression contains nested brackets, work from the <b>innermost</b> bracket outwards:</p>
+        <p class="eq"><span class="b-round">( &nbsp; )</span> Round brackets first &rarr; <span class="b-square">[ &nbsp; ]</span> Square brackets second &rarr; <span class="b-curly">{ &nbsp; }</span> Curly brackets third</p>
+        <p>Within any bracket (or outside all brackets), always perform <b>multiplication and division from left to right</b> before <b>addition and subtraction from left to right</b>.</p>
+      </div>
+
+      <div class="explore">
+        <h4>Exploration 1.2A &nbsp;Step-by-Step Nested Bracket Evaluator</h4>
+        <p class="task">Choose an expression and step through the calculation one operation at a time. Watch how the innermost bracket layer collapses first.</p>
+        <div class="controls" id="ex12a-ctl"></div>
+        <div class="stage">
+          <svg id="ex12a" viewBox="0 0 600 230" aria-label="Nested bracket hierarchy diagram"></svg>
+          <div class="side">
+            <div class="readout" id="ex12a-out"></div>
+          </div>
+        </div>
+        <p class="think">In <span class="math">40 &minus; [12 + 2 &times; (9 &minus; 4)]</span>, why would computing <span class="math">12 + 2</span> before multiplying by <span class="math">(9 &minus; 4)</span> give the wrong answer?</p>
+      </div>
+
+      <div class="example">
+        <h4>Worked Example 1.5</h4>
+        <p>Evaluate <span class="math">56 &divide; {24 &minus; [5 + 3 &times; (11 &minus; 7)]}</span>.</p>
+        <p><b>Solution:</b></p>
+        <p class="eq">
+          <span class="math">56 &divide; {24 &minus; [5 + 3 &times; <span class="b-round">(11 &minus; 7)</span>]}</span><br>
+          <span class="math">= 56 &divide; {24 &minus; [5 + <span class="b-square">3 &times; 4</span>]}</span> &nbsp;(multiply before add inside [ ])<br>
+          <span class="math">= 56 &divide; {24 &minus; <span class="b-square">[5 + 12]</span>}</span><br>
+          <span class="math">= 56 &divide; <span class="b-curly">{24 &minus; 17}</span></span><br>
+          <span class="math">= 56 &divide; 7 = 8</span>
+        </p>
+      </div>
+
+      <div class="ggb-card" data-ggb="dUuAd6Pj" data-title="Order of operations - addition, subtraction, division, multiplication and brackets" data-author="James Monaghan" data-h="500">
+        <p>Practise evaluating arithmetic expressions with brackets and check each step against the order of operations.</p>
+      </div>
+    </div>
+
+    <!-- 1.2B -->
+    <div class="sub" id="s1-2b">
+      <h3><span class="tag">B</span> Mixed Arithmetic Operations of Fractions and Decimals</h3>
+
+      <div class="concept">
+        <h4>Combining Fractions and Decimals</h4>
+        <p>The same order of operations applies to fractions and decimals. When both appear in one expression:</p>
+        <ul>
+          <li><b>Converting to fractions</b> always produces an <b>exact</b> result (essential when a fraction such as <span class="frac"><span>1</span><span>3</span></span> or <span class="frac"><span>5</span><span>6</span></span> gives a recurring decimal).</li>
+          <li><b>Converting to decimals</b> is convenient when all fractions have denominators that terminate cleanly (e.g. <span class="frac"><span>1</span><span>2</span></span> = 0.5, <span class="frac"><span>1</span><span>4</span></span> = 0.25, <span class="frac"><span>3</span><span>4</span></span> = 0.75, <span class="frac"><span>2</span><span>5</span></span> = 0.4, <span class="frac"><span>3</span><span>8</span></span> = 0.375).</li>
+          <li>For division by a fraction, invert and multiply: <span class="math"><i>a</i> &divide; <span class="frac"><span><i>b</i></span><span><i>c</i></span></span> = <i>a</i> &times; <span class="frac"><span><i>c</i></span><span><i>b</i></span></span></span>. Convert mixed numbers to improper fractions first.</li>
+        </ul>
+      </div>
+
+      <div class="explore">
+        <h4>Exploration 1.2B &nbsp;Fractions &amp; Decimals Strategy Lab</h4>
+        <p class="task">Select a mixed expression and compare the <b>Fraction Method</b> with the <b>Decimal Method</b>. Notice what happens when a non-terminating decimal appears!</p>
+        <div class="controls" id="ex12b-ctl"></div>
+        <div class="stage">
+          <svg id="ex12b" viewBox="0 0 600 220" aria-label="Fraction and decimal equivalence bars"></svg>
+          <div class="side">
+            <div class="readout" id="ex12b-out"></div>
+          </div>
+        </div>
+        <p class="think">Try Expression 4 (<span class="math"><span class="frac"><span>5</span><span>6</span></span> &times; (1.8 &minus; 0.6)</span> or Expression 3 with <span class="math"><span class="frac"><span>1</span><span>3</span></span></span>). Why is converting all numbers to fractions safer when <span class="frac"><span>1</span><span>3</span></span> or <span class="frac"><span>5</span><span>6</span></span> is present?</p>
+      </div>
+
+      <div class="example">
+        <h4>Worked Example 1.6</h4>
+        <p>Evaluate <span class="math">(1<span class="frac"><span>3</span><span>4</span></span> &minus; 0.5) &divide; 1<span class="frac"><span>2</span><span>3</span></span></span>.</p>
+        <p><b>Solution:</b><br>
+        Convert <span class="math">0.5 = <span class="frac"><span>1</span><span>2</span></span></span> and mixed numbers to improper fractions:<br>
+        <span class="math">(<span class="frac"><span>7</span><span>4</span></span> &minus; <span class="frac"><span>1</span><span>2</span></span>) &divide; <span class="frac"><span>5</span><span>3</span></span> = (<span class="frac"><span>7</span><span>4</span></span> &minus; <span class="frac"><span>2</span><span>4</span></span>) &divide; <span class="frac"><span>5</span><span>3</span></span> = <span class="frac"><span>5</span><span>4</span></span> &times; <span class="frac"><span>3</span><span>5</span></span> = <span class="frac"><span>3</span><span>4</span></span></span> (or <span class="math">0.75</span>).</p>
+      </div>
+
+      <div class="ggb-card" data-ggb="TBCknP8Y" data-title="Quiz on Mixed Arithmetic Operations of Positive Integers" data-author="Ronan Downes, Alex CHIK" data-h="500">
+        <p>Sharpen your speed and accuracy on mixed arithmetic operations with this interactive GeoGebra quiz.</p>
+      </div>
+
+      <div data-quiz="q1-2"></div>
+    </div>
+  </section>
+
+  <!-- ==================== SECTION 1.3 ==================== -->
+  <section class="sec" id="s1-3" data-nav="1.3 Tests of Divisibility">
+    <div class="sec-head"><span class="sec-no">1.3</span><h2>Tests of Divisibility</h2></div>
+    <p class="obj">Objective: Determine whether a whole number is divisible by 2, 3, 4, 5, 6, 8, 9 or 10 without full long division.</p>
+
+    <!-- 1.3A -->
+    <div class="sub" id="s1-3a">
+      <h3><span class="tag">A</span> Review of Tests of Divisibility of 2, 3, 5 and 10</h3>
+
+      <div class="concept">
+        <h4>Quick Tests for 2, 3, 5 and 10</h4>
+        <table class="data">
+          <tr><th>Divisor</th><th>Test on a whole number</th><th>Example</th></tr>
+          <tr><td><b>2</b></td><td>Units (last) digit is <b>even</b> (0, 2, 4, 6, 8)</td><td>31<span class="hl1">8</span> &rarr; divisible by 2</td></tr>
+          <tr><td><b>3</b></td><td><b>Sum of all digits</b> is divisible by 3</td><td>258: 2 + 5 + 8 = 15 (15 &divide; 3 = 5) &rarr; yes</td></tr>
+          <tr><td><b>5</b></td><td>Units (last) digit is <b>0 or 5</b></td><td>74<span class="hl3">5</span> &rarr; divisible by 5</td></tr>
+          <tr><td><b>10</b></td><td>Units (last) digit is <b>0</b></td><td>93<span class="hl4">0</span> &rarr; divisible by 10</td></tr>
+        </table>
+      </div>
+
+      <div class="explore">
+        <h4>Exploration 1.3A &nbsp;Divisibility Inspector for 2, 3, 5 and 10</h4>
+        <p class="task">Enter any whole number (or click the buttons). Watch how tests for 2, 5 and 10 inspect only the blue units digit, while the test for 3 adds every digit together.</p>
+        <div class="controls" id="ex13a-ctl"></div>
+        <div class="stage">
+          <svg id="ex13a" viewBox="0 0 600 210" aria-label="Digit inspector for divisibility by 2, 3, 5 and 10"></svg>
+          <div class="side">
+            <div class="readout" id="ex13a-out"></div>
+          </div>
+        </div>
+        <p class="think">Try rearranging the digits of 4320 into 2043 or 3204. Which divisibility test never changes when you rearrange the digits, and why?</p>
+      </div>
+
+      <div class="example">
+        <h4>Worked Example 1.7</h4>
+        <p>Without dividing, decide whether <span class="math">7245</span> is divisible by (a) 2, (b) 3, (c) 5, (d) 10.</p>
+        <p><b>Solution:</b><br>
+        Units digit is 5; sum of digits is <span class="math">7 + 2 + 4 + 5 = 18</span>.<br>
+        (a) <b>No</b> (5 is odd). &nbsp; (b) <b>Yes</b> (<span class="math">18 &divide; 3 = 6</span>). &nbsp; (c) <b>Yes</b> (units digit is 5). &nbsp; (d) <b>No</b> (units digit is not 0).</p>
+      </div>
+
+      <div class="ggb-card" data-ggb="muRyxdzG" data-title="Divisibility Tests" data-author="pirsquared" data-h="500">
+        <p>Explore why the digit-sum test and last-digit tests work using place-value blocks and multiples.</p>
+      </div>
+    </div>
+
+    <!-- 1.3B -->
+    <div class="sub" id="s1-3b">
+      <h3><span class="tag">B</span> Tests of Divisibility of 4, 8, 6 and 9</h3>
+
+      <div class="concept">
+        <h4>Divisibility Tests for 4, 8, 6 and 9</h4>
+        <table class="data">
+          <tr><th>Divisor</th><th>Test on a whole number</th><th>Why it works</th></tr>
+          <tr><td><b>4</b></td><td>The number formed by the <b>last 2 digits</b> is divisible by 4 (or ends in 00).</td><td><span class="math">100 = 4 &times; 25</span>, so hundreds and above are already divisible by 4.</td></tr>
+          <tr><td><b>8</b></td><td>The number formed by the <b>last 3 digits</b> is divisible by 8 (or ends in 000).</td><td><span class="math">1000 = 8 &times; 125</span>, so thousands and above are already divisible by 8.</td></tr>
+          <tr><td><b>6</b></td><td>Divisible by <b>both 2 and 3</b> (even AND digit sum divisible by 3).</td><td>2 and 3 have H.C.F. = 1, and <span class="math">2 &times; 3 = 6</span>.</td></tr>
+          <tr><td><b>9</b></td><td><b>Sum of all digits</b> is divisible by 9.</td><td><span class="math">10 &minus; 1 = 9</span>, <span class="math">100 &minus; 1 = 99</span>, etc. are all multiples of 9.</td></tr>
+        </table>
+      </div>
+
+      <div class="explore">
+        <h4>Exploration 1.3B &nbsp;Divisibility Lab (4, 8, 6, 9) &amp; Missing Digit Puzzle</h4>
+        <p class="task">Inspect how the last 2 digits (blue), last 3 digits (purple), and total digit sum (amber) control divisibility by 4, 8, 6 and 9. Switch to <b>Missing Digit Mode</b> to solve classic <span class="box"><i>A</i></span> digit puzzles!</p>
+        <div class="controls" id="ex13b-ctl"></div>
+        <div class="stage">
+          <svg id="ex13b" viewBox="0 0 600 240" aria-label="Divisibility lab for 4, 8, 6 and 9"></svg>
+          <div class="side">
+            <div class="readout" id="ex13b-out"></div>
+          </div>
+        </div>
+        <p class="think">Every multiple of 8 is also a multiple of 4, and every multiple of 9 is also a multiple of 3. Is the reverse true? Give a counterexample using the lab!</p>
+      </div>
+
+      <div class="example">
+        <h4>Worked Example 1.8</h4>
+        <p>A 4-digit number <span class="math">63<span class="box"><i>k</i></span>4</span> is divisible by <b>8</b> and <b>3</b>. Find all possible values of the digit <span class="math"><i>k</i></span>.</p>
+        <p><b>Solution:</b><br>
+        &bull; For divisibility by 3: sum of digits <span class="math">6 + 3 + <i>k</i> + 4 = 13 + <i>k</i></span> must be divisible by 3, so <span class="math"><i>k</i> &isin; {2, 5, 8}</span>.<br>
+        &bull; For divisibility by 8: test the last 3 digits <span class="math">3<span class="box"><i>k</i></span>4</span>:<br>
+        &nbsp;&nbsp;&ndash; <span class="math"><i>k</i> = 2</span>: <span class="math">324 &divide; 8 = 40.5</span> (no)<br>
+        &nbsp;&nbsp;&ndash; <span class="math"><i>k</i> = 5</span>: <span class="math">354 &divide; 8 = 44.25</span> (no)<br>
+        &nbsp;&nbsp;&ndash; <span class="math"><i>k</i> = 8</span>: <span class="math">384 &divide; 8 = 48</span> (yes!)<br>
+        Therefore, <span class="math"><i>k</i> = 8</span>.</p>
+      </div>
+
+      <div class="ggb-card" data-ggb="f9rv7dqz" data-title="Quiz on Divisibility by 2, 3, 4, 5, 6, 8, 9 and 10" data-author="Alex CHIK" data-h="500">
+        <p>Test your mastery of all eight divisibility rules on multi-digit numbers and missing-digit problems.</p>
+      </div>
+
+      <div data-quiz="q1-3"></div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <span>&larr; <a href="../s1-ch00-fundamental-arithmetic/index.html">Chapter 0: Revision on Fundamental Arithmetic</a></span>
+    <span><a href="../s1-ch02-directed-numbers/index.html">Chapter 2: Directed Numbers and the Number Line</a> &rarr;</span>
+  </div>
+</footer>
+<div id="mx-errors" role="alert" hidden></div>
+
+<script>
+/* =====================================================================
+   F2 MATH INTERACTIVE — SHARED TOOLKIT "MX" v1
+   Keep this <script> block IDENTICAL in every chapter (copy verbatim).
+   RULES: no template literals, no literal dollar sign anywhere.
+   ===================================================================== */
+(function(){
+'use strict';
+var MX = window.MX = {};
+MX.errors = [];
+function showErr(msg){
+  MX.errors.push(msg);
+  var b = document.getElementById('mx-errors');
+  if (b){ b.hidden = false; b.textContent = 'Script error: ' + MX.errors.join(' | '); }
+}
+MX.reportError = showErr;
+window.addEventListener('error', function(e){ showErr(String(e.message || e)); });
+
+/* ---- DOM helpers ---- */
+MX.q = function(s, r){ return (r || document).querySelector(s); };
+MX.qa = function(s, r){ return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
+MX.el = function(tag, attrs, html){
+  var e = document.createElement(tag);
+  if (attrs){ for (var k in attrs){ if (k === 'class') e.className = attrs[k]; else e.setAttribute(k, attrs[k]); } }
+  if (html != null) e.innerHTML = html;
+  return e;
+};
+MX.NS = 'http://www.w3.org/2000/svg';
+MX.svg = function(tag, attrs, parent){
+  var e = document.createElementNS(MX.NS, tag);
+  if (attrs){ for (var k in attrs) e.setAttribute(k, attrs[k]); }
+  if (parent) parent.appendChild(e);
+  return e;
+};
+MX.attr = function(e, attrs){ for (var k in attrs) e.setAttribute(k, attrs[k]); return e; };
+MX.clear = function(e){ while (e.firstChild) e.removeChild(e.firstChild); return e; };
+
+/* ---- number helpers (output HTML strings) ---- */
+MX.clamp = function(x, a, b){ return Math.max(a, Math.min(b, x)); };
+MX.round = function(x, dp){ var p = Math.pow(10, dp || 0); return Math.round(x * p) / p; };
+MX.gcd = function(a, b){ a = Math.abs(a); b = Math.abs(b); while (b){ var t = b; b = a % b; a = t; } return a; };
+MX.lcm = function(a, b){ return Math.abs(a * b) / MX.gcd(a, b); };
+/* MX.num(x, dp): rounds to dp (default 2), drops trailing zeros, uses &minus; */
+MX.num = function(x, dp){
+  if (dp == null) dp = 2;
+  var r = MX.round(x, dp);
+  if (r === 0) return '0';
+  var s = String(Math.abs(r));
+  return (r < 0 ? '&minus;' : '') + s;
+};
+/* MX.fixed(x, dp): fixed decimals, uses &minus; */
+MX.fixed = function(x, dp){
+  var s = Math.abs(x).toFixed(dp);
+  return (x < 0 && Number(s) !== 0 ? '&minus;' : '') + s;
+};
+MX.frac = function(n, d){ return '<span class="frac"><span>' + n + '</span><span>' + d + '</span></span>'; };
+MX.sqrt = function(x){ return '<span class="sqrt">&radic;<span>' + x + '</span></span>'; };
+MX.v = function(name){ return '<i>' + name + '</i>'; };
+/* signed term for building expressions: MX.signed(-3) -> " &minus; 3", MX.signed(3) -> " + 3" */
+MX.signed = function(x, dp){ return (x < 0 ? ' &minus; ' : ' + ') + MX.num(Math.abs(x), dp); };
+
+/* ---- geometry helpers ---- */
+MX.rad = function(d){ return d * Math.PI / 180; };
+MX.deg = function(r){ return r * 180 / Math.PI; };
+MX.dist = function(a, b){ return Math.hypot(a.x - b.x, a.y - b.y); };
+MX.mid = function(a, b){ return { x: (a.x + b.x) / 2, y: (a.y + b.y) / 2 }; };
+/* angle ABC (at vertex B) in degrees, 0..180 */
+MX.angle = function(A, B, C){
+  var v1x = A.x - B.x, v1y = A.y - B.y, v2x = C.x - B.x, v2y = C.y - B.y;
+  var c = (v1x * v2x + v1y * v2y) / (Math.hypot(v1x, v1y) * Math.hypot(v2x, v2y) || 1);
+  return MX.deg(Math.acos(MX.clamp(c, -1, 1)));
+};
+/* SVG path for an angle arc at B between rays BA and BC, radius r */
+MX.arcPath = function(A, B, C, r){
+  var a1 = Math.atan2(A.y - B.y, A.x - B.x), a2 = Math.atan2(C.y - B.y, C.x - B.x);
+  var d = a2 - a1; while (d <= -Math.PI) d += 2 * Math.PI; while (d > Math.PI) d -= 2 * Math.PI;
+  var p1 = { x: B.x + r * Math.cos(a1), y: B.y + r * Math.sin(a1) };
+  var p2 = { x: B.x + r * Math.cos(a1 + d), y: B.y + r * Math.sin(a1 + d) };
+  return 'M' + B.x + ' ' + B.y + ' L' + p1.x + ' ' + p1.y + ' A' + r + ' ' + r + ' 0 0 ' + (d > 0 ? 1 : 0) + ' ' + p2.x + ' ' + p2.y + ' Z';
+};
+/* point on the angle bisector at B, distance r (for placing angle labels) */
+MX.bisectorPoint = function(A, B, C, r){
+  var a1 = Math.atan2(A.y - B.y, A.x - B.x), a2 = Math.atan2(C.y - B.y, C.x - B.x);
+  var d = a2 - a1; while (d <= -Math.PI) d += 2 * Math.PI; while (d > Math.PI) d -= 2 * Math.PI;
+  var m = a1 + d / 2;
+  return { x: B.x + r * Math.cos(m), y: B.y + r * Math.sin(m) };
+};
+
+/* ---- pointer / dragging ---- */
+MX.pointer = function(svg, evt){
+  var pt = svg.createSVGPoint(); pt.x = evt.clientX; pt.y = evt.clientY;
+  var m = svg.getScreenCTM(); if (!m) return { x: 0, y: 0 };
+  var p = pt.matrixTransform(m.inverse());
+  return { x: p.x, y: p.y };
+};
+/* MX.draggable(svg, element, { onMove: function(x,y){}, constrain: function(x,y){ return {x:..,y:..}; }, onEnd: fn }) */
+MX.draggable = function(svg, el, opts){
+  var active = false;
+  el.classList.add('drag'); el.style.touchAction = 'none';
+  el.addEventListener('pointerdown', function(e){ active = true; el.classList.add('dragging'); try { el.setPointerCapture(e.pointerId); } catch (err) {} e.preventDefault(); });
+  el.addEventListener('pointermove', function(e){
+    if (!active) return;
+    var p = MX.pointer(svg, e);
+    if (opts.constrain){ var c = opts.constrain(p.x, p.y); if (c) p = c; }
+    opts.onMove(p.x, p.y);
+  });
+  function end(){ if (active){ active = false; el.classList.remove('dragging'); if (opts.onEnd) opts.onEnd(); } }
+  el.addEventListener('pointerup', end); el.addEventListener('pointercancel', end);
+};
+
+/* ---- sliders ----
+   MX.slider(parentOrSelector, {label, min, max, step, value, format: fn(v)->html, onInput: fn(v)})
+   Calls onInput once immediately (unless silent:true). Returns the <input>. */
+MX.slider = function(parent, o){
+  var p = typeof parent === 'string' ? MX.q(parent) : parent;
+  var wrap = MX.el('label', { 'class': 'slider' });
+  wrap.appendChild(MX.el('span', { 'class': 'sl-lab' }, o.label || ''));
+  var inp = MX.el('input', { type: 'range', min: o.min, max: o.max, step: o.step || 1, value: o.value });
+  var out = MX.el('output', { 'class': 'sl-val' });
+  wrap.appendChild(inp); wrap.appendChild(out); p.appendChild(wrap);
+  function showVal(){ var v = parseFloat(inp.value); out.innerHTML = o.format ? o.format(v) : String(v); }
+  function upd(){ showVal(); if (o.onInput) o.onInput(parseFloat(inp.value)); }
+  inp.addEventListener('input', upd);
+  inp.refresh = upd;
+  showVal();
+  if (!o.silent && o.onInput) o.onInput(parseFloat(inp.value));
+  return inp;
+};
+
+/* ---- storage & progress ---- */
+var store = (function(){ try { var k = '__mx'; localStorage.setItem(k, k); localStorage.removeItem(k); return localStorage; } catch (e) { return null; } })();
+MX.store = store;
+MX.chapter = document.body.getAttribute('data-chapter') || 'unknown';
+var KEY = 'f2math:' + MX.chapter;
+var prog = { done: {} };
+try { if (store){ var saved = JSON.parse(store.getItem(KEY) || 'null'); if (saved && saved.done) prog.done = saved.done; } } catch (e) {}
+function updateProgress(){
+  var items = MX.qa('.q-item');
+  var n = 0;
+  items.forEach(function(it){ if (prog.done[it.getAttribute('data-qid')]){ n++; it.classList.add('done'); } });
+  var pill = document.getElementById('mx-prog');
+  if (pill) pill.textContent = 'Quick checks: ' + n + '/' + items.length;
+  if (store){ try { store.setItem(KEY, JSON.stringify({ done: prog.done, count: n, total: items.length, updated: Date.now() })); } catch (e) {} }
+}
+MX.markDone = function(qid){ prog.done[qid] = 1; updateProgress(); };
+
+/* ---- quick-check quiz ----
+   MX.quiz('q1-2a', [ item, ... ])  renders into <div data-quiz="q1-2a"></div>
+   item (multiple choice): { level:1|2, question_html, options:[html,...], answer: index, solution_html }
+   item (numeric):         { level, question_html, answer: number | [numbers], tol: 0.01, unit_html, solution_html }
+   item (short text):      { level, question_html, accept: ['3:4', ...], solution_html }   (compared ignoring spaces/case)
+   Numeric answers accept decimals, negatives and fractions such as 3/4 or -5/2. */
+function parseNum(s){
+  s = String(s).replace(/\s+/g, '').replace(/\u2212/g, '-');
+  if (s === '') return NaN;
+  if (s.indexOf('/') > 0){ var p = s.split('/'); if (p.length === 2) return parseFloat(p[0]) / parseFloat(p[1]); return NaN; }
+  return Number(s);
+}
+MX.parseNum = parseNum;
+function norm(s){ return String(s).toLowerCase().replace(/\s+/g, '').replace(/\u2212/g, '-'); }
+MX.quiz = function(id, items){
+  var box = MX.q('[data-quiz="' + id + '"]');
+  if (!box){ showErr('Quiz container missing: ' + id); return; }
+  box.classList.add('quiz');
+  box.appendChild(MX.el('div', { 'class': 'quiz-head' }, '&#10003; Quick Check'));
+  items.forEach(function(it, i){
+    var qid = id + '-' + (i + 1);
+    var card = MX.el('div', { 'class': 'q-item', 'data-qid': qid });
+    var lv = it.level ? '<span class="lv lv' + it.level + '">Level ' + it.level + '</span>' : '';
+    card.innerHTML = '<div class="q-top"><span class="q-no">Q' + (i + 1) + '</span>' + lv + '</div><div class="q-text">' + it.question_html + '</div>';
+    var fb = MX.el('div', { 'class': 'q-fb', 'aria-live': 'polite' }); fb.hidden = true;
+    var sol = MX.el('div', { 'class': 'q-sol' }, '<b>Solution</b><div>' + (it.solution_html || '') + '</div>'); sol.hidden = true;
+    var showBtn = MX.el('button', { 'class': 'btn ghost sm q-show', type: 'button' }, 'Show solution'); showBtn.hidden = true;
+    showBtn.addEventListener('click', function(){ sol.hidden = false; showBtn.hidden = true; });
+    function win(){ card.classList.add('answered'); fb.hidden = false; fb.className = 'q-fb ok'; fb.innerHTML = '&#10004; Correct!'; sol.hidden = false; showBtn.hidden = true; MX.markDone(qid); }
+    function lose(msg){ fb.hidden = false; fb.className = 'q-fb bad'; fb.innerHTML = msg || '&#10008; Not quite &mdash; try again.'; if (sol.hidden) showBtn.hidden = false; }
+    if (it.options){
+      var opts = MX.el('div', { 'class': 'q-opts' });
+      it.options.forEach(function(o, j){
+        var b = MX.el('button', { 'class': 'q-opt', type: 'button' }, '<span class="q-letter">' + String.fromCharCode(65 + j) + '</span><span>' + o + '</span>');
+        b.addEventListener('click', function(){
+          if (card.classList.contains('answered')) return;
+          if (j === it.answer){ b.classList.add('right'); MX.qa('.q-opt', opts).forEach(function(x){ x.disabled = true; }); win(); }
+          else { b.classList.add('wrong'); b.disabled = true; lose(); }
+        });
+        opts.appendChild(b);
+      });
+      card.appendChild(opts);
+    } else {
+      var row = MX.el('div', { 'class': 'q-input' });
+      var inp = MX.el('input', { type: 'text', inputmode: it.accept ? 'text' : 'decimal', placeholder: 'Your answer', 'aria-label': 'Answer' });
+      var chk = MX.el('button', { 'class': 'btn sm', type: 'button' }, 'Check');
+      row.appendChild(inp);
+      if (it.unit_html) row.appendChild(MX.el('span', null, it.unit_html));
+      row.appendChild(chk);
+      card.appendChild(row);
+      var check = function(){
+        if (card.classList.contains('answered')) return;
+        var ok = false;
+        if (it.accept){ var u = norm(inp.value); ok = it.accept.some(function(a){ return norm(a) === u; }); }
+        else {
+          var v = parseNum(inp.value);
+          if (isNaN(v)){ lose('Please enter a number (decimals or fractions like 3/4).'); return; }
+          var tol = it.tol != null ? it.tol : 1e-6;
+          var ans = [].concat(it.answer);
+          ok = ans.some(function(a){ return Math.abs(v - a) <= tol; });
+        }
+        if (ok){ inp.disabled = true; chk.disabled = true; win(); } else lose();
+      };
+      chk.addEventListener('click', check);
+      inp.addEventListener('keydown', function(e){ if (e.key === 'Enter' && !e.isComposing && e.keyCode !== 229){ e.preventDefault(); check(); } });
+    }
+    card.appendChild(fb); card.appendChild(showBtn); card.appendChild(sol);
+    box.appendChild(card);
+  });
+};
+
+/* ---- GeoGebra sample cards (lazy-loaded; page works fully offline without them) ----
+   <div class="ggb-card" data-ggb="MATERIAL_ID" data-w="1000" data-h="690" data-title="..." data-author="..."><p>Task...</p></div> */
+MX.ggbInit = function(){
+  MX.qa('.ggb-card[data-ggb]').forEach(function(c){
+    if (c.getAttribute('data-ready')) return;
+    c.setAttribute('data-ready', '1');
+    var id = c.getAttribute('data-ggb');
+    var title = c.getAttribute('data-title') || 'GeoGebra applet';
+    var author = c.getAttribute('data-author');
+    var rawW = parseInt(c.getAttribute('data-w') || '0', 10);
+    var nh = parseInt(c.getAttribute('data-h') || '520', 10);
+    var stb = c.getAttribute('data-stb') === '1';
+    var ai = c.getAttribute('data-ai') === '1';
+    var mb = c.getAttribute('data-mb') === '1';
+    var sri = c.getAttribute('data-sri') !== '0';
+    var sdz = c.getAttribute('data-sdz') !== '0';
+    var url = 'https://www.geogebra.org/m/' + id;
+    var task = c.innerHTML;
+    c.innerHTML = '<div class="ggb-head"><span class="ggb-badge">GeoGebra</span><b></b>' + (author ? '<span class="ggb-by"></span>' : '') + '</div>' +
+      '<div class="ggb-task">' + task + '</div>' +
+      '<div class="ggb-actions"><button class="btn ggb-load" type="button">&#9654; Load applet here</button>' +
+      '<a class="btn ghost" target="_blank" rel="noopener">Open on geogebra.org &#8599;</a><span class="ggb-note">Requires internet</span></div>' +
+      '<div class="ggb-frame" hidden></div><div class="ggb-scale-note" hidden></div>';
+    c.querySelector('.ggb-head b').textContent = title;
+    if (author) c.querySelector('.ggb-by').textContent = 'by ' + author;
+    c.querySelector('a.btn').setAttribute('href', url);
+    c.querySelector('.ggb-load').addEventListener('click', function(){
+      var f = c.querySelector('.ggb-frame');
+      var note = c.querySelector('.ggb-scale-note');
+      f.hidden = false;
+      var availW = Math.max(260, Math.floor((c.clientWidth || 720) - 34));
+      var nw = rawW > 0 ? rawW : Math.max(850, Math.min(1000, availW));
+      var extraH = (stb ? 54 : 0) + (ai ? 46 : 0) + (mb ? 40 : 0);
+      var totalH = nh + extraH;
+      var src = 'https://www.geogebra.org/material/iframe/id/' + id + '/width/' + nw + '/height/' + totalH +
+        '/border/888888/sfsb/true/smb/' + (mb ? 'true' : 'false') +
+        '/stb/' + (stb ? 'true' : 'false') + '/stbh/false' +
+        '/ai/' + (ai ? 'true' : 'false') + '/asb/false' +
+        '/sri/' + (sri ? 'true' : 'false') + '/rc/false/ld/false' +
+        '/sdz/' + (sdz ? 'true' : 'false') + '/ctl/false';
+      MX.clear(f);
+      var fr = MX.el('iframe', { src: src, width: nw, height: totalH, allowfullscreen: '', title: title, loading: 'lazy' });
+      fr.style.width = nw + 'px';
+      fr.style.height = totalH + 'px';
+      f.appendChild(fr);
+      function fit(){
+        if (f.hidden || !fr.parentNode) return;
+        var cur = Math.max(260, Math.floor((c.clientWidth || nw) - 34));
+        var sc = Math.min(1, cur / nw);
+        f.style.width = Math.round(nw * sc) + 'px';
+        f.style.height = Math.round(totalH * sc) + 'px';
+        fr.style.transform = sc < 0.999 ? 'scale(' + sc.toFixed(4) + ')' : 'none';
+        if (note){
+          if (sc < 0.65){
+            note.hidden = false;
+            note.textContent = 'Scaled to ' + Math.round(sc * 100) + '% to show full figure \u2014 use Fullscreen or Open on geogebra.org for larger controls.';
+          } else {
+            note.hidden = true;
+          }
+        }
+      }
+      c._mxFit = fit;
+      fit();
+      if (!c._mxFitWired){
+        c._mxFitWired = true;
+        if (window.ResizeObserver){
+          var ro = new ResizeObserver(function(){ if (c._mxFit) c._mxFit(); });
+          ro.observe(c);
+        } else {
+          var rt = null;
+          window.addEventListener('resize', function(){ clearTimeout(rt); rt = setTimeout(function(){ if (c._mxFit) c._mxFit(); }, 120); });
+        }
+      }
+      this.innerHTML = '&#8635; Reload applet';
+    });
+  });
+};
+
+/* ---- section nav with scroll-spy (native CSS scroll-target-group + IO fallback) ---- */
+MX.navInit = function(){
+  var nav = document.getElementById('secnav-in'); if (!nav) return;
+  var secs = MX.qa('main section.sec[id]');
+  var links = {};
+  secs.forEach(function(s){ var a = MX.el('a', { href: '#' + s.id }); a.textContent = s.getAttribute('data-nav') || s.id; nav.appendChild(a); links[s.id] = a; });
+  if (window.CSS && CSS.supports && CSS.supports('scroll-target-group: auto')) return;
+  if (!('IntersectionObserver' in window)) return;
+  var io = new IntersectionObserver(function(ents){
+    ents.forEach(function(en){
+      if (en.isIntersecting){
+        MX.qa('a', nav).forEach(function(a){ a.classList.remove('on'); });
+        var a = links[en.target.id]; if (a){ a.classList.add('on'); if (a.scrollIntoView && nav.scrollWidth > nav.clientWidth) nav.scrollLeft = a.offsetLeft - 40; }
+      }
+    });
+  }, { rootMargin: '-30% 0px -60% 0px' });
+  secs.forEach(function(s){ io.observe(s); });
+};
+
+/* ---- font size (projector mode, respects OS root font scale via %) ---- */
+function fontInit(){
+  var pct = 100;
+  try { if (store && store.getItem('f2math:fsPct')) pct = parseFloat(store.getItem('f2math:fsPct')) || 100; } catch (e) {}
+  function apply(){ document.documentElement.style.fontSize = pct + '%'; }
+  apply();
+  MX.qa('[data-fs]').forEach(function(b){
+    b.addEventListener('click', function(){
+      pct = MX.clamp(pct + 12.5 * parseInt(b.getAttribute('data-fs'), 10), 75, 175); apply();
+      try { if (store) store.setItem('f2math:fsPct', String(pct)); } catch (e) {}
+    });
+  });
+}
+
+/* ---- theme toggle (syncs meta[name="color-scheme"] and localStorage) ---- */
+function themeInit(){
+  var btn = document.getElementById('mx-theme');
+  var meta = MX.q('meta[name="color-scheme"]');
+  if (!btn || !meta) return;
+  var modes = ['light dark', 'light', 'dark'];
+  var labels = { 'light dark': 'Theme: Auto', 'light': 'Theme: Light', 'dark': 'Theme: Dark' };
+  var cur = meta.getAttribute('content') || 'light dark';
+  if (modes.indexOf(cur) < 0) cur = 'light dark';
+  function apply(){
+    meta.setAttribute('content', cur);
+    btn.textContent = labels[cur];
+  }
+  apply();
+  btn.addEventListener('click', function(){
+    cur = modes[(modes.indexOf(cur) + 1) % modes.length];
+    apply();
+    try { if (store){ if (cur === 'light dark') store.removeItem('f2math:theme'); else store.setItem('f2math:theme', cur); } } catch (e) {}
+  });
+}
+
+MX.navInit();
+fontInit();
+themeInit();
+document.addEventListener('DOMContentLoaded', function(){
+  MX.ggbInit();
+  updateProgress();
+  document.body.setAttribute('data-mx-ready', '1');
+});
+})();
+</script>
+
+<script>
+/* =====================================================================
+   CHAPTER SCRIPT — activities and quizzes for S1 Chapter 1.
+   ES5 only; no template literals; no literal dollar sign anywhere.
+   ===================================================================== */
+(function(){
+'use strict';
+
+/* ---- Shared number-theory helpers ---- */
+function isPrime(n){
+  if (n < 2) return false;
+  if (n === 2) return true;
+  if (n % 2 === 0) return false;
+  for (var i = 3; i * i <= n; i += 2){ if (n % i === 0) return false; }
+  return true;
+}
+function factorize(n){
+  var res = [], d = 2, x = n;
+  while (d * d <= x){
+    if (x % d === 0){
+      var k = 0;
+      while (x % d === 0){ x = x / d; k++; }
+      res.push({ p: d, k: k });
+    }
+    d += (d === 2 ? 1 : 2);
+  }
+  if (x > 1) res.push({ p: x, k: 1 });
+  return res;
+}
+function factorList(n){
+  var arr = [], f = factorize(n);
+  f.forEach(function(item){ for (var i = 0; i < item.k; i++) arr.push(item.p); });
+  return arr;
+}
+function formatIndexHtml(factors){
+  if (!factors || !factors.length) return '1';
+  return factors.map(function(item){
+    return item.k === 1 ? String(item.p) : (item.p + '<sup>' + item.k + '</sup>');
+  }).join(' &times; ');
+}
+function svgIndexLabel(parent, x, y, factors, opts){
+  opts = opts || {};
+  var txt = MX.svg('text', {
+    x: x, y: y,
+    'text-anchor': opts.anchor || 'middle',
+    fill: opts.fill || '#1e293b',
+    'font-size': opts.size || 15,
+    'font-weight': opts.weight || 700,
+    'font-family': 'Cambria Math, Georgia, serif'
+  }, parent);
+  if (!factors || !factors.length){
+    txt.textContent = '1';
+    return txt;
+  }
+  factors.forEach(function(item, idx){
+    if (idx > 0){
+      var mul = MX.svg('tspan', null, txt);
+      mul.textContent = ' \u00d7 ';
+    }
+    var base = MX.svg('tspan', null, txt);
+    base.textContent = String(item.p);
+    if (item.k > 1){
+      var sup = MX.svg('tspan', { dy: -6, 'font-size': (opts.size || 15) * 0.72 }, txt);
+      sup.textContent = String(item.k);
+      var reset = MX.svg('tspan', { dy: 6 }, txt);
+      reset.textContent = '';
+    }
+  });
+  return txt;
+}
+
+/* ---------- Exploration 1.1A: Power vs Multiplication ---------- */
+function ex11a(){
+  var svg = document.getElementById('ex11a');
+  var g = MX.svg('g', null, svg);
+  var out = document.getElementById('ex11a-out');
+  var ctl = document.getElementById('ex11a-ctl');
+  var a = 2, n = 4;
+
+  var slA = MX.slider(ctl, {
+    label: 'Base <i>a</i>:', min: 1, max: 6, step: 1, value: a, silent: true,
+    onInput: function(v){ a = v; draw(); }
+  });
+  var slN = MX.slider(ctl, {
+    label: 'Index <i>n</i>:', min: 1, max: 6, step: 1, value: n, silent: true,
+    onInput: function(v){ n = v; draw(); }
+  });
+
+  function draw(){
+    MX.clear(g);
+    var val = Math.pow(a, n);
+    var prod = a * n;
+    var expParts = [];
+    for (var i = 0; i < n; i++) expParts.push(String(a));
+    var expStr = expParts.join(' \u00d7 ');
+
+    var title = MX.svg('text', { x: 20, y: 26, fill: '#0369a1', 'font-size': 15, 'font-weight': 700 }, g);
+    title.textContent = a + ' to the power ' + n + '  vs.  ' + a + ' \u00d7 ' + n;
+
+    if (val <= 64){
+      var size = val <= 24 ? 22 : (val <= 48 ? 16 : 13);
+      var gap = 4;
+      var x0 = 24, y0 = 42;
+      for (var k = 0; k < val; k++){
+        var r = Math.floor(k / 16);
+        var c = k % 16;
+        MX.svg('rect', {
+          x: x0 + c * (size + gap), y: y0 + r * (size + gap),
+          width: size, height: size, rx: 4,
+          fill: '#0ea5e9', 'fill-opacity': 0.85, stroke: '#0369a1', 'stroke-width': 1
+        }, g);
+      }
+      var cap = MX.svg('text', { x: 24, y: 144, fill: '#475569', 'font-size': 13 }, g);
+      cap.textContent = 'Visual unit squares: ' + val + ' squares for ' + a + '^' + n + ' (' + expStr + ')';
+    } else {
+      /* Branching / step-multiplier chain for large powers */
+      var cur = 1;
+      var stepW = (540 - 40) / n;
+      for (var s = 0; s <= n; s++){
+        var cx = 42 + s * stepW;
+        var cy = 86;
+        MX.svg('circle', { cx: cx, cy: cy, r: 22, fill: s === n ? '#0ea5e9' : '#e0f2fe', stroke: '#0369a1', 'stroke-width': 2 }, g);
+        var t = MX.svg('text', { x: cx, y: cy + 5, 'text-anchor': 'middle', fill: s === n ? '#ffffff' : '#0c4a6e', 'font-size': 12, 'font-weight': 700 }, g);
+        t.textContent = cur > 9999 ? cur.toExponential(1) : String(cur);
+        if (s < n){
+          MX.svg('line', { x1: cx + 24, y1: cy, x2: cx + stepW - 24, y2: cy, stroke: '#64748b', 'stroke-width': 2 }, g);
+          var mt = MX.svg('text', { x: cx + stepW / 2, y: cy - 10, 'text-anchor': 'middle', fill: '#7c3aed', 'font-size': 12, 'font-weight': 700 }, g);
+          mt.textContent = '\u00d7' + a;
+        }
+        cur *= a;
+      }
+      var cap2 = MX.svg('text', { x: 24, y: 144, fill: '#475569', 'font-size': 13 }, g);
+      cap2.textContent = 'Each step multiplies by ' + a + ' \u2014 growing rapidly to ' + val.toLocaleString() + '!';
+    }
+
+    /* Comparison bar chart */
+    MX.svg('line', { x1: 20, y1: 158, x2: 580, y2: 158, stroke: '#e2e8f0', 'stroke-width': 1.5 }, g);
+    var maxBar = Math.max(val, prod, 10);
+    var maxW = 360;
+    var wPow = Math.max(8, (val / maxBar) * maxW);
+    var wMul = Math.max(8, (prod / maxBar) * maxW);
+
+    var l1 = MX.svg('text', { x: 24, y: 196, fill: '#0369a1', 'font-size': 14, 'font-weight': 700 }, g);
+    l1.textContent = 'Power (a^n):';
+    MX.svg('rect', { x: 145, y: 178, width: wPow, height: 26, rx: 6, fill: '#0ea5e9' }, g);
+    var v1 = MX.svg('text', { x: 153 + wPow, y: 196, fill: '#0369a1', 'font-size': 14, 'font-weight': 700 }, g);
+    v1.textContent = val.toLocaleString();
+
+    var l2 = MX.svg('text', { x: 24, y: 244, fill: '#b45309', 'font-size': 14, 'font-weight': 700 }, g);
+    l2.textContent = 'Multiply (a\u00d7n):';
+    MX.svg('rect', { x: 145, y: 226, width: wMul, height: 26, rx: 6, fill: '#f59e0b' }, g);
+    var v2 = MX.svg('text', { x: 153 + wMul, y: 244, fill: '#b45309', 'font-size': 14, 'font-weight': 700 }, g);
+    v2.textContent = prod.toLocaleString();
+
+    out.innerHTML = '<table>' +
+      '<tr><td>Index notation</td><td><span class="math"><span class="hl1">' + a + '</span><sup><span class="hl2">' + n + '</span></sup></span></td></tr>' +
+      '<tr><td>Base / Index</td><td>base = <span class="hl1">' + a + '</span>, index = <span class="hl2">' + n + '</span></td></tr>' +
+      '<tr><td>Expanded form</td><td><span class="math">' + expStr + '</span></td></tr>' +
+      '<tr><th>Value (<span class="math">' + a + '<sup>' + n + '</sup></span>)</th><th>' + val.toLocaleString() + '</th></tr>' +
+      '<tr><td>Compare <span class="math">' + a + ' &times; ' + n + '</span></td><td>' + prod + ' (diff: ' + (val - prod).toLocaleString() + ')</td></tr>' +
+      '</table>';
+  }
+  draw();
+}
+
+/* ---------- Exploration 1.1B-1: Sieve of Eratosthenes 1..100 ---------- */
+function ex11bSieve(){
+  var grid = document.getElementById('ex11b-grid');
+  var ctl = document.getElementById('ex11b-sieve-ctl');
+  var out = document.getElementById('ex11b-sieve-out');
+  var barSvg = document.getElementById('ex11b-bar');
+  var barG = MX.svg('g', null, barSvg);
+
+  var crossedBy = {}; /* num -> 1 | 2 | 3 | 5 | 7 */
+  var markedPrimes = {};
+  var sievedComplete = false;
+  var selected = 2;
+  var cells = {};
+
+  for (var i = 1; i <= 100; i++){
+    (function(num){
+      var b = MX.el('button', { 'class': 's-cell', type: 'button', 'aria-label': 'Number ' + num }, String(num));
+      b.addEventListener('click', function(){ selected = num; render(); });
+      cells[num] = b;
+      grid.appendChild(b);
+    })(i);
+  }
+
+  function stepCross1(){ crossedBy[1] = 1; render(); }
+  function stepMultiple(p){
+    crossedBy[1] = 1;
+    markedPrimes[p] = true;
+    for (var m = p * 2; m <= 100; m += p){
+      if (!crossedBy[m]) crossedBy[m] = p;
+    }
+    render();
+  }
+  function sieveAll(){
+    crossedBy[1] = 1;
+    [2, 3, 5, 7].forEach(function(p){
+      markedPrimes[p] = true;
+      for (var m = p * 2; m <= 100; m += p){
+        if (!crossedBy[m]) crossedBy[m] = p;
+      }
+    });
+    for (var k = 2; k <= 100; k++){
+      if (!crossedBy[k]) markedPrimes[k] = true;
+    }
+    sievedComplete = true;
+    render();
+  }
+  function resetSieve(){
+    crossedBy = {};
+    markedPrimes = {};
+    sievedComplete = false;
+    render();
+  }
+
+  var btns = [
+    { label: '1. Cross out 1', fn: stepCross1 },
+    { label: '2. Multiples of 2', fn: function(){ stepMultiple(2); } },
+    { label: '3. Multiples of 3', fn: function(){ stepMultiple(3); } },
+    { label: '4. Multiples of 5', fn: function(){ stepMultiple(5); } },
+    { label: '5. Multiples of 7', fn: function(){ stepMultiple(7); } },
+    { label: 'Sieve All Primes', fn: sieveAll, primary: true },
+    { label: 'Reset', fn: resetSieve }
+  ];
+  btns.forEach(function(b){
+    var el = MX.el('button', { 'class': b.primary ? 'btn sm' : 'btn-chip', type: 'button' }, b.label);
+    el.addEventListener('click', b.fn);
+    ctl.appendChild(el);
+  });
+
+  function render(){
+    var nPrime = 0, nCross = 0, nOpen = 0;
+    for (var k = 1; k <= 100; k++){
+      var c = cells[k];
+      c.className = 's-cell';
+      if (crossedBy[k] === 1){ c.classList.add('s-unit'); nCross++; }
+      else if (crossedBy[k]){ c.classList.add('s-cross' + crossedBy[k]); nCross++; }
+      else if (markedPrimes[k]){ c.classList.add('s-prime'); nPrime++; }
+      else { nOpen++; }
+      if (k === selected) c.classList.add('s-sel');
+    }
+
+    var info = '';
+    if (selected === 1){
+      info = '<b>1</b> is <b>neither prime nor composite</b> (it has only 1 factor).';
+    } else if (isPrime(selected)){
+      info = '<b>' + selected + '</b> is <span class="ok-text">PRIME</span> (factors: 1 and ' + selected + ').';
+    } else {
+      var fl = factorize(selected);
+      var sp = fl[0].p;
+      info = '<b>' + selected + '</b> is <span class="bad-text">COMPOSITE</span> (' + selected + ' = ' + sp + ' &times; ' + (selected / sp) + '; prime form: <span class="math">' + formatIndexHtml(fl) + '</span>).';
+    }
+
+    out.innerHTML = '<div><b>Clicked number:</b> ' + info + '</div>' +
+      '<div style="margin-top:6px;font-size:.9rem">Marked primes: <b class="ok-text">' + nPrime + '</b> &middot; Crossed out: <b>' + nCross + '</b> &middot; Remaining: <b>' + nOpen + '</b>' +
+      (sievedComplete ? '<br><span class="ok-text">All 25 primes up to 100 found!</span>' : '') + '</div>';
+
+    /* Draw SVG summary bar */
+    MX.clear(barG);
+    var rows = [
+      { label: 'Primes', val: nPrime, col: '#16a34a' },
+      { label: 'Crossed', val: nCross, col: '#94a3b8' },
+      { label: 'Untested', val: nOpen, col: '#0ea5e9' }
+    ];
+    var bt = MX.svg('text', { x: 10, y: 18, fill: '#1e293b', 'font-size': 12, 'font-weight': 700 }, barG);
+    bt.textContent = '1 to 100 Summary';
+    rows.forEach(function(r, idx){
+      var y = 32 + idx * 32;
+      var lb = MX.svg('text', { x: 10, y: y + 14, fill: '#475569', 'font-size': 12 }, barG);
+      lb.textContent = r.label;
+      var w = (r.val / 100) * 145;
+      MX.svg('rect', { x: 74, y: y + 2, width: Math.max(2, w), height: 16, rx: 4, fill: r.col }, barG);
+      var numT = MX.svg('text', { x: 80 + Math.max(2, w), y: y + 14, fill: '#1e293b', 'font-size': 12, 'font-weight': 700 }, barG);
+      numT.textContent = String(r.val);
+    });
+  }
+  render();
+}
+
+/* ---------- Exploration 1.1B-2: Prime Factor Tree & Short Division ---------- */
+function ex11bTree(){
+  var svg = document.getElementById('ex11b-tree');
+  var edgeG = MX.svg('g', null, svg);
+  var nodeG = MX.svg('g', null, svg);
+  var ctl = document.getElementById('ex11b-tree-ctl');
+  var out = document.getElementById('ex11b-tree-out');
+  var n = 180;
+  var balanced = false;
+
+  var sl = MX.slider(ctl, {
+    label: 'Number:', min: 12, max: 360, step: 1, value: n, silent: true,
+    onInput: function(v){ n = v; draw(); }
+  });
+
+  [24, 36, 60, 84, 144, 180, 252, 360].forEach(function(p){
+    var b = MX.el('button', { 'class': 'btn-chip', type: 'button' }, String(p));
+    b.addEventListener('click', function(){ sl.value = p; sl.refresh(); });
+    ctl.appendChild(b);
+  });
+
+  var modeBtn = MX.el('button', { 'class': 'btn ghost sm', type: 'button' }, 'Mode: Smallest Prime Split');
+  modeBtn.addEventListener('click', function(){
+    balanced = !balanced;
+    modeBtn.textContent = balanced ? 'Mode: Balanced Factor Split' : 'Mode: Smallest Prime Split';
+    draw();
+  });
+  ctl.appendChild(modeBtn);
+
+  function pickDivisor(num){
+    if (balanced){
+      for (var d = Math.floor(Math.sqrt(num)); d >= 2; d--){
+        if (num % d === 0) return d;
+      }
+    }
+    for (var d2 = 2; d2 * d2 <= num; d2++){
+      if (num % d2 === 0) return d2;
+    }
+    return num;
+  }
+
+  function buildTree(num){
+    if (isPrime(num)) return { val: num, prime: true, leaves: 1, depth: 0 };
+    var d = pickDivisor(num);
+    var left = buildTree(d);
+    var right = buildTree(num / d);
+    return {
+      val: num, prime: false, left: left, right: right,
+      leaves: left.leaves + right.leaves,
+      depth: 1 + Math.max(left.depth, right.depth)
+    };
+  }
+
+  function draw(){
+    MX.clear(edgeG);
+    MX.clear(nodeG);
+    var tree = buildTree(n);
+    var maxD = Math.max(1, tree.depth);
+    var totalLeaves = tree.leaves;
+    var leafIdx = 0;
+
+    function layout(node, d){
+      node.y = 32 + (d / maxD) * 225;
+      if (node.prime){
+        node.x = 40 + ((leafIdx + 0.5) / totalLeaves) * 520;
+        leafIdx++;
+      } else {
+        layout(node.left, d + 1);
+        layout(node.right, d + 1);
+        node.x = (node.left.x + node.right.x) / 2;
+      }
+    }
+    layout(tree, 0);
+
+    function renderNode(node){
+      if (!node.prime){
+        MX.svg('line', { x1: node.x, y1: node.y + 14, x2: node.left.x, y2: node.left.y - 14, stroke: '#94a3b8', 'stroke-width': 2 }, edgeG);
+        MX.svg('line', { x1: node.x, y1: node.y + 14, x2: node.right.x, y2: node.right.y - 14, stroke: '#94a3b8', 'stroke-width': 2 }, edgeG);
+        renderNode(node.left);
+        renderNode(node.right);
+        MX.svg('rect', { x: node.x - 22, y: node.y - 14, width: 44, height: 28, rx: 8, fill: '#eff6ff', stroke: '#2563eb', 'stroke-width': 2 }, nodeG);
+        var txt = MX.svg('text', { x: node.x, y: node.y + 5, 'text-anchor': 'middle', fill: '#1e40af', 'font-size': 13, 'font-weight': 700 }, nodeG);
+        txt.textContent = String(node.val);
+      } else {
+        MX.svg('circle', { cx: node.x, cy: node.y, r: 16, fill: '#dcfce7', stroke: '#16a34a', 'stroke-width': 2.2 }, nodeG);
+        var ptxt = MX.svg('text', { x: node.x, y: node.y + 5, 'text-anchor': 'middle', fill: '#15803d', 'font-size': 13, 'font-weight': 700 }, nodeG);
+        ptxt.textContent = String(node.val);
+      }
+    }
+    renderNode(tree);
+
+    /* Short division ladder HTML */
+    var fl = factorList(n);
+    var cur = n;
+    var rowsHtml = '';
+    for (var i = 0; i < fl.length - 1; i++){
+      var p = fl[i];
+      rowsHtml += '<tr class="sd-row"><td class="sd-div">' + p + '</td><td>' + cur + '</td></tr>';
+      cur = cur / p;
+    }
+    rowsHtml += '<tr class="sd-rem"><td></td><td>' + cur + '</td></tr>';
+
+    var factors = factorize(n);
+    var expanded = fl.length === 1 ? (n + ' is already prime') : (n + ' = ' + fl.join(' &times; '));
+    out.innerHTML = '<div><b>Prime factorization:</b><br><span class="math">' + expanded + '</span><br>' +
+      '<b>Index notation:</b> <span class="math hl1">' + n + ' = ' + formatIndexHtml(factors) + '</span></div>' +
+      '<div style="margin-top:8px"><b>Short division:</b><table class="sd-table">' + rowsHtml + '</table></div>';
+  }
+  draw();
+}
+
+/* ---------- Exploration 1.1C: H.C.F. Venn Diagram & Short Division ---------- */
+function ex11c(){
+  var svg = document.getElementById('ex11c');
+  var g = MX.svg('g', null, svg);
+  var ctl = document.getElementById('ex11c-ctl');
+  var out = document.getElementById('ex11c-out');
+  var A = 36, B = 48;
+
+  var slA = MX.slider(ctl, { label: '<i>A</i>:', min: 6, max: 120, step: 1, value: A, silent: true, onInput: function(v){ A = v; draw(); } });
+  var slB = MX.slider(ctl, { label: '<i>B</i>:', min: 6, max: 120, step: 1, value: B, silent: true, onInput: function(v){ B = v; draw(); } });
+  [[24, 36], [36, 54], [42, 70], [25, 36]].forEach(function(pair){
+    var btn = MX.el('button', { 'class': 'btn-chip', type: 'button' }, pair[0] + ' &amp; ' + pair[1]);
+    btn.addEventListener('click', function(){ A = pair[0]; B = pair[1]; slA.value = A; slB.value = B; slA.refresh(); slB.refresh(); });
+    ctl.appendChild(btn);
+  });
+
+  function draw(){
+    MX.clear(g);
+    var fa = factorList(A), fb = factorList(B);
+    var copyB = fb.slice();
+    var both = [], onlyA = [], onlyB = [];
+    fa.forEach(function(p){
+      var idx = copyB.indexOf(p);
+      if (idx >= 0){ both.push(p); copyB.splice(idx, 1); }
+      else { onlyA.push(p); }
+    });
+    onlyB = copyB;
+
+    /* Venn circles */
+    MX.svg('circle', { cx: 225, cy: 145, r: 105, fill: '#3b82f6', 'fill-opacity': 0.14, stroke: '#2563eb', 'stroke-width': 2.5 }, g);
+    MX.svg('circle', { cx: 375, cy: 145, r: 105, fill: '#ef4444', 'fill-opacity': 0.14, stroke: '#dc2626', 'stroke-width': 2.5 }, g);
+
+    var tA = MX.svg('text', { x: 155, y: 30, 'text-anchor': 'middle', fill: '#1e40af', 'font-size': 15, 'font-weight': 700 }, g);
+    tA.textContent = 'Prime factors of A = ' + A;
+    var tB = MX.svg('text', { x: 445, y: 30, 'text-anchor': 'middle', fill: '#b91c1c', 'font-size': 15, 'font-weight': 700 }, g);
+    tB.textContent = 'Prime factors of B = ' + B;
+    var tM = MX.svg('text', { x: 300, y: 268, 'text-anchor': 'middle', fill: '#7c3aed', 'font-size': 14, 'font-weight': 700 }, g);
+    var hcfVal = MX.gcd(A, B);
+    tM.textContent = 'Overlap = Shared prime factors \u2192 H.C.F. = ' + hcfVal;
+
+    function drawBadges(arr, cx, cy, fill, stroke, textCol){
+      if (!arr.length){
+        var em = MX.svg('text', { x: cx, y: cy + 4, 'text-anchor': 'middle', fill: '#64748b', 'font-size': 13 }, g);
+        em.textContent = '(none)';
+        return;
+      }
+      var cols = arr.length <= 2 ? arr.length : 2;
+      arr.forEach(function(p, i){
+        var row = Math.floor(i / cols);
+        var col = i % cols;
+        var rowsTotal = Math.ceil(arr.length / cols);
+        var bx = cx + (col - (cols - 1) / 2) * 38;
+        var by = cy + (row - (rowsTotal - 1) / 2) * 38;
+        MX.svg('circle', { cx: bx, cy: by, r: 16, fill: fill, stroke: stroke, 'stroke-width': 2 }, g);
+        var tx = MX.svg('text', { x: bx, y: by + 5, 'text-anchor': 'middle', fill: textCol, 'font-size': 13, 'font-weight': 700 }, g);
+        tx.textContent = String(p);
+      });
+    }
+    drawBadges(onlyA, 165, 145, '#dbeafe', '#2563eb', '#1e40af');
+    drawBadges(both, 300, 145, '#ede9fe', '#7c3aed', '#5b21b6');
+    drawBadges(onlyB, 435, 145, '#fee2e2', '#dc2626', '#b91c1c');
+
+    /* Short division ladder for common factors */
+    var ca = A, cb = B, sdRows = '';
+    both.forEach(function(p){
+      sdRows += '<tr class="sd-row"><td class="sd-div">' + p + '</td><td>' + ca + '</td><td>' + cb + '</td></tr>';
+      ca /= p; cb /= p;
+    });
+    sdRows += '<tr class="sd-rem"><td></td><td>' + ca + '</td><td>' + cb + '</td></tr>';
+
+    out.innerHTML = '<div><span class="math"><span class="hl1">' + A + '</span> = ' + formatIndexHtml(factorize(A)) + '</span><br>' +
+      '<span class="math"><span class="hl2">' + B + '</span> = ' + formatIndexHtml(factorize(B)) + '</span></div>' +
+      '<div style="margin-top:6px"><b>Short division (common primes):</b><table class="sd-table">' + sdRows + '</table></div>' +
+      '<div><b>H.C.F.(' + A + ', ' + B + ')</b> = <span class="math">' + (both.length ? formatIndexHtml(factorize(hcfVal)) + ' = ' : '') + '<b>' + hcfVal + '</b></span></div>';
+  }
+  draw();
+}
+
+/* ---------- Exploration 1.1D: L.C.M. Multiples Number Line ---------- */
+function ex11d(){
+  var svg = document.getElementById('ex11d');
+  var g = MX.svg('g', null, svg);
+  var ctl = document.getElementById('ex11d-ctl');
+  var out = document.getElementById('ex11d-out');
+  var A = 4, B = 6;
+
+  MX.slider(ctl, { label: '<i>A</i>:', min: 2, max: 15, step: 1, value: A, silent: true, onInput: function(v){ A = v; draw(); } });
+  MX.slider(ctl, { label: '<i>B</i>:', min: 2, max: 15, step: 1, value: B, silent: true, onInput: function(v){ B = v; draw(); } });
+
+  function draw(){
+    MX.clear(g);
+    var hcf = MX.gcd(A, B);
+    var lcm = MX.lcm(A, B);
+    var maxTick = lcm <= 36 ? Math.max(lcm * 2, 16) : lcm;
+    var x0 = 32, x1 = 568, yLine = 128;
+    function tx(v){ return x0 + (v / maxTick) * (x1 - x0); }
+
+    MX.svg('line', { x1: x0, y1: yLine, x2: x1, y2: yLine, stroke: '#334155', 'stroke-width': 2 }, g);
+
+    /* Jump arcs for multiples of A (above) */
+    for (var m = A; m <= maxTick; m += A){
+      var xa = tx(m - A), xb = tx(m), xm = (xa + xb) / 2;
+      var h = Math.min(54, Math.max(20, (xb - xa) * 0.55));
+      MX.svg('path', {
+        d: 'M' + xa + ' ' + yLine + ' Q' + xm + ' ' + (yLine - h) + ' ' + xb + ' ' + yLine,
+        fill: 'none', stroke: '#2563eb', 'stroke-width': 2
+      }, g);
+      MX.svg('circle', { cx: xb, cy: yLine - 4, r: 3.5, fill: '#2563eb' }, g);
+    }
+    /* Jump arcs for multiples of B (below) */
+    for (var mb = B; mb <= maxTick; mb += B){
+      var ya = tx(mb - B), yb = tx(mb), ym = (ya + yb) / 2;
+      var hb = Math.min(54, Math.max(20, (yb - ya) * 0.55));
+      MX.svg('path', {
+        d: 'M' + ya + ' ' + yLine + ' Q' + ym + ' ' + (yLine + hb) + ' ' + yb + ' ' + yLine,
+        fill: 'none', stroke: '#dc2626', 'stroke-width': 2
+      }, g);
+      MX.svg('circle', { cx: yb, cy: yLine + 4, r: 3.5, fill: '#dc2626' }, g);
+    }
+
+    /* Highlight L.C.M. */
+    var lx = tx(lcm);
+    MX.svg('line', { x1: lx, y1: 30, x2: lx, y2: 222, stroke: '#16a34a', 'stroke-width': 2.5, 'stroke-dasharray': '5 4' }, g);
+    MX.svg('rect', { x: lx - 48, y: 12, width: 96, height: 24, rx: 8, fill: '#dcfce7', stroke: '#16a34a', 'stroke-width': 1.8 }, g);
+    var lt = MX.svg('text', { x: lx, y: 29, 'text-anchor': 'middle', fill: '#15803d', 'font-size': 12, 'font-weight': 700 }, g);
+    lt.textContent = 'L.C.M. = ' + lcm;
+
+    /* Axis ticks */
+    var stepTick = maxTick <= 25 ? 1 : (maxTick <= 60 ? 5 : 10);
+    for (var t = 0; t <= maxTick; t++){
+      if (t % stepTick === 0 || t === lcm || t === A || t === B){
+        var px = tx(t);
+        MX.svg('line', { x1: px, y1: yLine - 4, x2: px, y2: yLine + 4, stroke: '#475569', 'stroke-width': 1.3 }, g);
+        if (t % stepTick === 0 || t === lcm){
+          var tt = MX.svg('text', { x: px, y: yLine + 20, 'text-anchor': 'middle', fill: t === lcm ? '#15803d' : '#475569', 'font-size': t === lcm ? 13 : 11, 'font-weight': t === lcm ? 700 : 400 }, g);
+          tt.textContent = String(t);
+        }
+      }
+    }
+
+    var legA = MX.svg('text', { x: 24, y: 24, fill: '#2563eb', 'font-size': 13, 'font-weight': 700 }, g);
+    legA.textContent = 'Blue arcs: multiples of ' + A;
+    var legB = MX.svg('text', { x: 24, y: 238, fill: '#dc2626', 'font-size': 13, 'font-weight': 700 }, g);
+    legB.textContent = 'Red arcs: multiples of ' + B;
+
+    /* Prime-power table */
+    var fa = factorize(A), fb = factorize(B);
+    var mapA = {}, mapB = {}, primes = [];
+    fa.forEach(function(it){ mapA[it.p] = it.k; if (primes.indexOf(it.p) < 0) primes.push(it.p); });
+    fb.forEach(function(it){ mapB[it.p] = it.k; if (primes.indexOf(it.p) < 0) primes.push(it.p); });
+    primes.sort(function(x, y){ return x - y; });
+
+    var lcmFactors = primes.map(function(p){ return { p: p, k: Math.max(mapA[p] || 0, mapB[p] || 0) }; });
+    var multA = [], multB = [];
+    for (var k = 1; k <= 5; k++){ multA.push(A * k); multB.push(B * k); }
+
+    out.innerHTML = '<div><b>Multiples of ' + A + ':</b> ' + multA.join(', ') + ', &hellip;<br>' +
+      '<b>Multiples of ' + B + ':</b> ' + multB.join(', ') + ', &hellip;</div>' +
+      '<div style="margin-top:6px"><span class="math">' + A + ' = ' + formatIndexHtml(fa) + '</span> &nbsp;|&nbsp; <span class="math">' + B + ' = ' + formatIndexHtml(fb) + '</span><br>' +
+      '<b>L.C.M.</b> (highest power of each prime) = <span class="math hl3">' + formatIndexHtml(lcmFactors) + ' = <b>' + lcm + '</b></span></div>' +
+      '<div style="margin-top:6px;font-size:.9rem">Check: <span class="math">H.C.F. &times; L.C.M. = ' + hcf + ' &times; ' + lcm + ' = ' + (hcf * lcm) + '</span>, and <span class="math">' + A + ' &times; ' + B + ' = ' + (A * B) + '</span>.</div>';
+  }
+  draw();
+}
+
+/* ---------- Exploration 1.2A: Nested Bracket Evaluator ---------- */
+function ex12a(){
+  var svg = document.getElementById('ex12a');
+  var g = MX.svg('g', null, svg);
+  var ctl = document.getElementById('ex12a-ctl');
+  var out = document.getElementById('ex12a-out');
+
+  var PROBLEMS = [
+    {
+      title: 'Ex 1',
+      steps: [
+        { expr: '36 &minus; [14 + 2 &times; <span class="b-round">(8 &minus; 3)</span>]', box: '36 \u2212 [14 + 2 \u00d7 (8 \u2212 3)]', active: '(8 \u2212 3) = 5', rule: 'Round brackets ( ) first: 8 &minus; 3 = 5', depth: 2 },
+        { expr: '36 &minus; [14 + <span class="b-square">2 &times; 5</span>]', box: '36 \u2212 [14 + 2 \u00d7 5]', active: '2 \u00d7 5 = 10', rule: 'Inside [ ], multiply before adding: 2 &times; 5 = 10', depth: 1 },
+        { expr: '36 &minus; <span class="b-square">[14 + 10]</span>', box: '36 \u2212 [14 + 10]', active: '[14 + 10] = 24', rule: 'Finish inside square brackets [ ]: 14 + 10 = 24', depth: 1 },
+        { expr: '<span class="b-outer">36 &minus; 24</span>', box: '36 \u2212 24', active: '36 \u2212 24 = 12', rule: 'Subtract outside brackets: 36 &minus; 24 = 12', depth: 0 },
+        { expr: '<b>12</b>', box: '12', active: 'Done!', rule: 'Final value = 12', depth: 0 }
+      ]
+    },
+    {
+      title: 'Ex 2',
+      steps: [
+        { expr: '48 &divide; {15 &minus; [3 + 2 &times; <span class="b-round">(9 &minus; 6)</span>]}', box: '48 \u00f7 {15 \u2212 [3 + 2 \u00d7 (9 \u2212 6)]}', active: '(9 \u2212 6) = 3', rule: 'Innermost round brackets ( ): 9 &minus; 6 = 3', depth: 3 },
+        { expr: '48 &divide; {15 &minus; [3 + <span class="b-square">2 &times; 3</span>]}', box: '48 \u00f7 {15 \u2212 [3 + 2 \u00d7 3]}', active: '2 \u00d7 3 = 6', rule: 'Inside [ ], multiply before adding: 2 &times; 3 = 6', depth: 2 },
+        { expr: '48 &divide; {15 &minus; <span class="b-square">[3 + 6]</span>}', box: '48 \u00f7 {15 \u2212 [3 + 6]}', active: '[3 + 6] = 9', rule: 'Finish square brackets [ ]: 3 + 6 = 9', depth: 2 },
+        { expr: '48 &divide; <span class="b-curly">{15 &minus; 9}</span>', box: '48 \u00f7 {15 \u2212 9}', active: '{15 \u2212 9} = 6', rule: 'Evaluate curly brackets { }: 15 &minus; 9 = 6', depth: 1 },
+        { expr: '<span class="b-outer">48 &divide; 6</span>', box: '48 \u00f7 6', active: '48 \u00f7 6 = 8', rule: 'Divide: 48 &divide; 6 = 8', depth: 0 },
+        { expr: '<b>8</b>', box: '8', active: 'Done!', rule: 'Final value = 8', depth: 0 }
+      ]
+    },
+    {
+      title: 'Ex 3',
+      steps: [
+        { expr: '2 &times; {30 &minus; [4 &times; <span class="b-round">(12 &divide; 3)</span> + 6]}', box: '2 \u00d7 {30 \u2212 [4 \u00d7 (12 \u00f7 3) + 6]}', active: '(12 \u00f7 3) = 4', rule: 'Innermost round brackets ( ): 12 &divide; 3 = 4', depth: 3 },
+        { expr: '2 &times; {30 &minus; [<span class="b-square">4 &times; 4</span> + 6]}', box: '2 \u00d7 {30 \u2212 [4 \u00d7 4 + 6]}', active: '4 \u00d7 4 = 16', rule: 'Inside [ ], multiply first: 4 &times; 4 = 16', depth: 2 },
+        { expr: '2 &times; {30 &minus; <span class="b-square">[16 + 6]</span>}', box: '2 \u00d7 {30 \u2212 [16 + 6]}', active: '[16 + 6] = 22', rule: 'Finish square brackets [ ]: 16 + 6 = 22', depth: 2 },
+        { expr: '2 &times; <span class="b-curly">{30 &minus; 22}</span>', box: '2 \u00d7 {30 \u2212 22}', active: '{30 \u2212 22} = 8', rule: 'Evaluate curly brackets { }: 30 &minus; 22 = 8', depth: 1 },
+        { expr: '<span class="b-outer">2 &times; 8</span>', box: '2 \u00d7 8', active: '2 \u00d7 8 = 16', rule: 'Multiply: 2 &times; 8 = 16', depth: 0 },
+        { expr: '<b>16</b>', box: '16', active: 'Done!', rule: 'Final value = 16', depth: 0 }
+      ]
+    },
+    {
+      title: 'Ex 4',
+      steps: [
+        { expr: '{50 &minus; [18 &divide; <span class="b-round">(7 &minus; 4)</span> &times; 5]} + 9', box: '{50 \u2212 [18 \u00f7 (7 \u2212 4) \u00d7 5]} + 9', active: '(7 \u2212 4) = 3', rule: 'Round brackets ( ): 7 &minus; 4 = 3', depth: 3 },
+        { expr: '{50 &minus; [<span class="b-square">18 &divide; 3</span> &times; 5]} + 9', box: '{50 \u2212 [18 \u00f7 3 \u00d7 5]} + 9', active: '18 \u00f7 3 = 6', rule: 'Inside [ ], &divide; and &times; have equal priority &rarr; work left to right: 18 &divide; 3 = 6', depth: 2 },
+        { expr: '{50 &minus; <span class="b-square">[6 &times; 5]</span>} + 9', box: '{50 \u2212 [6 \u00d7 5]} + 9', active: '[6 \u00d7 5] = 30', rule: 'Finish square brackets [ ]: 6 &times; 5 = 30', depth: 2 },
+        { expr: '<span class="b-curly">{50 &minus; 30}</span> + 9', box: '{50 \u2212 30} + 9', active: '{50 \u2212 30} = 20', rule: 'Evaluate curly brackets { }: 50 &minus; 30 = 20', depth: 1 },
+        { expr: '<span class="b-outer">20 + 9</span>', box: '20 + 9', active: '20 + 9 = 29', rule: 'Add: 20 + 9 = 29', depth: 0 },
+        { expr: '<b>29</b>', box: '29', active: 'Done!', rule: 'Final value = 29', depth: 0 }
+      ]
+    },
+    {
+      title: 'Ex 5',
+      steps: [
+        { expr: '100 &minus; 3 &times; {20 &minus; [2 &times; <span class="b-round">(5 + 3)</span> &minus; 4]}', box: '100 \u2212 3 \u00d7 {20 \u2212 [2 \u00d7 (5 + 3) \u2212 4]}', active: '(5 + 3) = 8', rule: 'Round brackets ( ): 5 + 3 = 8', depth: 3 },
+        { expr: '100 &minus; 3 &times; {20 &minus; [<span class="b-square">2 &times; 8</span> &minus; 4]}', box: '100 \u2212 3 \u00d7 {20 \u2212 [2 \u00d7 8 \u2212 4]}', active: '2 \u00d7 8 = 16', rule: 'Inside [ ], multiply first: 2 &times; 8 = 16', depth: 2 },
+        { expr: '100 &minus; 3 &times; {20 &minus; <span class="b-square">[16 &minus; 4]</span>}', box: '100 \u2212 3 \u00d7 {20 \u2212 [16 \u2212 4]}', active: '[16 \u2212 4] = 12', rule: 'Finish square brackets [ ]: 16 &minus; 4 = 12', depth: 2 },
+        { expr: '100 &minus; 3 &times; <span class="b-curly">{20 &minus; 12}</span>', box: '100 \u2212 3 \u00d7 {20 \u2212 12}', active: '{20 \u2212 12} = 8', rule: 'Evaluate curly brackets { }: 20 &minus; 12 = 8', depth: 1 },
+        { expr: '100 &minus; <span class="b-outer">3 &times; 8</span>', box: '100 \u2212 3 \u00d7 8', active: '3 &times; 8 = 24', rule: 'Multiply before subtracting: 3 &times; 8 = 24', depth: 0 },
+        { expr: '<span class="b-outer">100 &minus; 24</span>', box: '100 \u2212 24', active: '100 \u2212 24 = 76', rule: 'Subtract: 100 &minus; 24 = 76', depth: 0 },
+        { expr: '<b>76</b>', box: '76', active: 'Done!', rule: 'Final value = 76', depth: 0 }
+      ]
+    }
+  ];
+
+  var pIdx = 0, sIdx = 0;
+  var pBtns = [];
+  PROBLEMS.forEach(function(pr, i){
+    var b = MX.el('button', { 'class': 'btn-chip', type: 'button' }, pr.title);
+    b.addEventListener('click', function(){ pIdx = i; sIdx = 0; render(); });
+    pBtns.push(b);
+    ctl.appendChild(b);
+  });
+
+  var prevB = MX.el('button', { 'class': 'btn ghost sm', type: 'button' }, '&larr; Prev');
+  var nextB = MX.el('button', { 'class': 'btn sm', type: 'button' }, 'Next Step &rarr;');
+  var rstB = MX.el('button', { 'class': 'btn ghost sm', type: 'button' }, 'Reset');
+  prevB.addEventListener('click', function(){ if (sIdx > 0){ sIdx--; render(); } });
+  nextB.addEventListener('click', function(){ if (sIdx < PROBLEMS[pIdx].steps.length - 1){ sIdx++; render(); } });
+  rstB.addEventListener('click', function(){ sIdx = 0; render(); });
+  ctl.appendChild(prevB); ctl.appendChild(nextB); ctl.appendChild(rstB);
+
+  function render(){
+    pBtns.forEach(function(b, i){ b.classList.toggle('active', i === pIdx); });
+    var steps = PROBLEMS[pIdx].steps;
+    var cur = steps[sIdx];
+    prevB.disabled = (sIdx === 0);
+    nextB.disabled = (sIdx === steps.length - 1);
+
+    /* SVG nested layer visual */
+    MX.clear(g);
+    var head = MX.svg('text', { x: 24, y: 28, fill: '#1e293b', 'font-size': 15, 'font-weight': 700 }, g);
+    head.textContent = 'Step ' + sIdx + ' of ' + (steps.length - 1);
+
+    var layers = [
+      { label: 'Outer expression', col: '#16a34a', bg: '#f0fdf4' },
+      { label: '{ } Curly', col: '#d97706', bg: '#fffbeb' },
+      { label: '[ ] Square', col: '#7c3aed', bg: '#f5f3ff' },
+      { label: '( ) Round (innermost)', col: '#2563eb', bg: '#eff6ff' }
+    ];
+    for (var d = 0; d <= cur.depth; d++){
+      var pad = d * 18;
+      MX.svg('rect', {
+        x: 24 + pad, y: 42 + pad * 0.7,
+        width: 552 - pad * 2, height: 158 - pad * 1.4,
+        rx: 12, fill: layers[d].bg, stroke: layers[d].col, 'stroke-width': d === cur.depth ? 2.5 : 1.5
+      }, g);
+      var lbl = MX.svg('text', { x: 34 + pad, y: 59 + pad * 0.7, fill: layers[d].col, 'font-size': 11, 'font-weight': 700 }, g);
+      lbl.textContent = layers[d].label;
+    }
+
+    var exprT = MX.svg('text', { x: 300, y: 126, 'text-anchor': 'middle', fill: '#0f172a', 'font-size': 21, 'font-weight': 700, 'font-family': 'Cambria Math, Georgia, serif' }, g);
+    exprT.textContent = cur.box;
+    var actT = MX.svg('text', { x: 300, y: 154, 'text-anchor': 'middle', fill: layers[cur.depth].col, 'font-size': 14, 'font-weight': 700 }, g);
+    actT.textContent = 'Evaluating now: ' + cur.active;
+
+    var rows = '';
+    for (var k = 0; k <= sIdx; k++){
+      rows += '<div class="step-row' + (k === sIdx ? ' cur' : '') + '">' +
+        '<span class="math">' + (k === 0 ? '' : '= ') + steps[k].expr + '</span>' +
+        (k === sIdx ? '<div style="font-size:.85rem;color:var(--muted);margin-top:2px">' + steps[k].rule + '</div>' : '') +
+        '</div>';
+    }
+    out.innerHTML = rows;
+  }
+  render();
+}
+
+/* ---------- Exploration 1.2B: Fractions & Decimals Strategy Lab ---------- */
+function ex12b(){
+  var svg = document.getElementById('ex12b');
+  var g = MX.svg('g', null, svg);
+  var ctl = document.getElementById('ex12b-ctl');
+  var out = document.getElementById('ex12b-out');
+
+  var CASES = [
+    {
+      label: '2.5 \u00d7 (3/4 + 0.5)',
+      titleHtml: '<span class="math">2.5 &times; (<span class="frac"><span>3</span><span>4</span></span> + 0.5)</span>',
+      bars: [
+        { name: '2.5 = 5/2', frac: 2.5, max: 3, note: 'Terminates cleanly' },
+        { name: '3/4 = 0.75', frac: 0.75, max: 1, note: 'Terminates cleanly' },
+        { name: '0.5 = 1/2', frac: 0.5, max: 1, note: 'Terminates cleanly' }
+      ],
+      fracSteps: [
+        'Convert decimals: <span class="math">2.5 = <span class="frac"><span>5</span><span>2</span></span></span>, <span class="math">0.5 = <span class="frac"><span>1</span><span>2</span></span></span>',
+        '<span class="math">= <span class="frac"><span>5</span><span>2</span></span> &times; (<span class="frac"><span>3</span><span>4</span></span> + <span class="frac"><span>2</span><span>4</span></span>) = <span class="frac"><span>5</span><span>2</span></span> &times; <span class="frac"><span>5</span><span>4</span></span></span>',
+        '<span class="math">= <span class="frac"><span>25</span><span>8</span></span> = <b>3<span class="frac"><span>1</span><span>8</span></span></b></span>'
+      ],
+      decSteps: [
+        'Convert fraction: <span class="math"><span class="frac"><span>3</span><span>4</span></span> = 0.75</span>',
+        '<span class="math">= 2.5 &times; (0.75 + 0.5) = 2.5 &times; 1.25</span>',
+        '<span class="math">= <b>3.125</b></span> (matches <span class="math">3<span class="frac"><span>1</span><span>8</span></span></span>)'
+      ]
+    },
+    {
+      label: '(1 1/2 \u2212 0.75) \u00f7 3/8',
+      titleHtml: '<span class="math">(1<span class="frac"><span>1</span><span>2</span></span> &minus; 0.75) &divide; <span class="frac"><span>3</span><span>8</span></span></span>',
+      bars: [
+        { name: '1 1/2 = 1.5', frac: 1.5, max: 2, note: 'Terminates cleanly' },
+        { name: '0.75 = 3/4', frac: 0.75, max: 1, note: 'Terminates cleanly' },
+        { name: '3/8 = 0.375', frac: 0.375, max: 1, note: 'Terminates cleanly' }
+      ],
+      fracSteps: [
+        'Convert: <span class="math">1<span class="frac"><span>1</span><span>2</span></span> = <span class="frac"><span>3</span><span>2</span></span></span>, <span class="math">0.75 = <span class="frac"><span>3</span><span>4</span></span></span>',
+        '<span class="math">= (<span class="frac"><span>6</span><span>4</span></span> &minus; <span class="frac"><span>3</span><span>4</span></span>) &divide; <span class="frac"><span>3</span><span>8</span></span> = <span class="frac"><span>3</span><span>4</span></span> &times; <span class="frac"><span>8</span><span>3</span></span></span>',
+        '<span class="math">= <b>2</b></span>'
+      ],
+      decSteps: [
+        'Convert: <span class="math">1<span class="frac"><span>1</span><span>2</span></span> = 1.5</span>, <span class="math"><span class="frac"><span>3</span><span>8</span></span> = 0.375</span>',
+        '<span class="math">= (1.5 &minus; 0.75) &divide; 0.375 = 0.75 &divide; 0.375</span>',
+        '<span class="math">= <b>2</b></span>'
+      ]
+    },
+    {
+      label: '(1.5 + 1/3) \u00d7 1.2',
+      titleHtml: '<span class="math">(1.5 + <span class="frac"><span>1</span><span>3</span></span>) &times; 1.2</span>',
+      bars: [
+        { name: '1.5 = 3/2', frac: 1.5, max: 2, note: 'Exact fraction' },
+        { name: '1/3 = 0.333...', frac: 1 / 3, max: 1, note: 'Recurring decimal! Use fraction', warn: true },
+        { name: '1.2 = 6/5', frac: 1.2, max: 2, note: 'Exact fraction' }
+      ],
+      fracSteps: [
+        'Convert decimals: <span class="math">1.5 = <span class="frac"><span>3</span><span>2</span></span></span>, <span class="math">1.2 = <span class="frac"><span>6</span><span>5</span></span></span>',
+        '<span class="math">= (<span class="frac"><span>9</span><span>6</span></span> + <span class="frac"><span>2</span><span>6</span></span>) &times; <span class="frac"><span>6</span><span>5</span></span> = <span class="frac"><span>11</span><span>6</span></span> &times; <span class="frac"><span>6</span><span>5</span></span></span>',
+        '<span class="math">= <span class="frac"><span>11</span><span>5</span></span> = <b>2<span class="frac"><span>1</span><span>5</span></span></b> (= 2.2 exact)</span>'
+      ],
+      decSteps: [
+        '<span class="bad-text">Warning:</span> <span class="math"><span class="frac"><span>1</span><span>3</span></span> = 0.3333&hellip;</span> never terminates!',
+        'If rounded to 0.33: <span class="math">(1.5 + 0.33) &times; 1.2 = 1.83 &times; 1.2 = 2.196</span>',
+        'Rounding error! Always convert to <b>fractions</b> when a denominator has factors other than 2 and 5.'
+      ]
+    },
+    {
+      label: '5/6 \u00d7 (1.8 \u2212 0.6)',
+      titleHtml: '<span class="math"><span class="frac"><span>5</span><span>6</span></span> &times; (1.8 &minus; 0.6)</span>',
+      bars: [
+        { name: '5/6 = 0.833...', frac: 5 / 6, max: 1, note: 'Recurring decimal! Use fraction', warn: true },
+        { name: '1.8 = 9/5', frac: 1.8, max: 2, note: 'Exact fraction' },
+        { name: '0.6 = 3/5', frac: 0.6, max: 1, note: 'Exact fraction' }
+      ],
+      fracSteps: [
+        '<span class="math">= <span class="frac"><span>5</span><span>6</span></span> &times; 1.2</span>',
+        'Convert <span class="math">1.2 = <span class="frac"><span>6</span><span>5</span></span></span>: <span class="math"><span class="frac"><span>5</span><span>6</span></span> &times; <span class="frac"><span>6</span><span>5</span></span></span>',
+        '<span class="math">= <b>1</b></span> (exact!)'
+      ],
+      decSteps: [
+        '<span class="bad-text">Warning:</span> <span class="math"><span class="frac"><span>5</span><span>6</span></span> = 0.8333&hellip;</span> is recurring.',
+        'If rounded to 0.83: <span class="math">0.83 &times; 1.2 = 0.996</span> (not 1!).',
+        'Use the <b>Fraction Method</b> for an exact answer.'
+      ]
+    }
+  ];
+
+  var idx = 0, useFrac = true;
+  var cBtns = [];
+  CASES.forEach(function(c, i){
+    var b = MX.el('button', { 'class': 'btn-chip', type: 'button' }, c.label);
+    b.addEventListener('click', function(){ idx = i; render(); });
+    cBtns.push(b);
+    ctl.appendChild(b);
+  });
+  var modeBtn = MX.el('button', { 'class': 'btn sm', type: 'button' }, 'Showing: Fraction Method');
+  modeBtn.addEventListener('click', function(){
+    useFrac = !useFrac;
+    modeBtn.textContent = useFrac ? 'Showing: Fraction Method' : 'Showing: Decimal Method';
+    render();
+  });
+  ctl.appendChild(modeBtn);
+
+  function render(){
+    cBtns.forEach(function(b, i){ b.classList.toggle('active', i === idx); });
+    var cur = CASES[idx];
+    MX.clear(g);
+
+    var h = MX.svg('text', { x: 24, y: 28, fill: '#0369a1', 'font-size': 15, 'font-weight': 700 }, g);
+    h.textContent = 'Term Equivalences for: ' + cur.label;
+
+    cur.bars.forEach(function(b, i){
+      var y = 52 + i * 54;
+      var lb = MX.svg('text', { x: 24, y: y + 18, fill: '#1e293b', 'font-size': 13, 'font-weight': 700 }, g);
+      lb.textContent = b.name;
+      MX.svg('rect', { x: 165, y: y + 2, width: 220, height: 22, rx: 6, fill: '#f1f5f9', stroke: '#cbd5e1', 'stroke-width': 1.5 }, g);
+      var fillW = Math.min(220, (b.frac / b.max) * 220);
+      MX.svg('rect', { x: 165, y: y + 2, width: fillW, height: 22, rx: 6, fill: b.warn ? '#f59e0b' : '#0ea5e9' }, g);
+      var nt = MX.svg('text', { x: 396, y: y + 18, fill: b.warn ? '#b45309' : '#15803d', 'font-size': 12, 'font-weight': 600 }, g);
+      nt.textContent = b.note;
+    });
+
+    var steps = useFrac ? cur.fracSteps : cur.decSteps;
+    out.innerHTML = '<div><b>Expression:</b> ' + cur.titleHtml + '</div>' +
+      '<div style="margin-top:6px"><b>' + (useFrac ? 'Fraction Method (always exact):' : 'Decimal Method:') + '</b></div>' +
+      steps.map(function(s){ return '<div class="step-row">' + s + '</div>'; }).join('');
+  }
+  render();
+}
+
+/* ---------- Exploration 1.3A: Divisibility Inspector 2, 3, 5, 10 ---------- */
+function ex13a(){
+  var svg = document.getElementById('ex13a');
+  var g = MX.svg('g', null, svg);
+  var ctl = document.getElementById('ex13a-ctl');
+  var out = document.getElementById('ex13a-out');
+  var num = 4320;
+
+  var inp = MX.el('input', { type: 'number', min: 10, max: 999999, value: num, 'aria-label': 'Whole number to test' });
+  inp.addEventListener('input', function(){
+    var v = parseInt(inp.value, 10);
+    if (!isNaN(v) && v >= 0 && v <= 999999){ num = v; render(); }
+  });
+  ctl.appendChild(MX.el('span', null, 'Number: '));
+  ctl.appendChild(inp);
+
+  [
+    { label: '+1', d: 1 },
+    { label: '+5', d: 5 },
+    { label: '+9', d: 9 }
+  ].forEach(function(b){
+    var btn = MX.el('button', { 'class': 'btn-chip', type: 'button' }, b.label);
+    btn.addEventListener('click', function(){ num = Math.min(999999, num + b.d); inp.value = num; render(); });
+    ctl.appendChild(btn);
+  });
+  var rndBtn = MX.el('button', { 'class': 'btn ghost sm', type: 'button' }, 'Random');
+  rndBtn.addEventListener('click', function(){ num = 100 + Math.floor(Math.random() * 9900); inp.value = num; render(); });
+  ctl.appendChild(rndBtn);
+
+  function render(){
+    MX.clear(g);
+    var s = String(num);
+    var digits = s.split('').map(function(c){ return parseInt(c, 10); });
+    var sum = digits.reduce(function(a, b){ return a + b; }, 0);
+    var last = digits[digits.length - 1];
+
+    var w = 52, gap = 14;
+    var totalW = digits.length * w + (digits.length - 1) * gap;
+    var x0 = (600 - totalW) / 2;
+
+    var hdr = MX.svg('text', { x: 300, y: 28, 'text-anchor': 'middle', fill: '#0369a1', 'font-size': 15, 'font-weight': 700 }, g);
+    hdr.textContent = 'Inspecting ' + num + ' (Units digit = ' + last + ', Digit sum = ' + sum + ')';
+
+    digits.forEach(function(d, i){
+      var x = x0 + i * (w + gap);
+      var isLast = (i === digits.length - 1);
+      MX.svg('rect', {
+        x: x, y: 46, width: w, height: 60, rx: 10,
+        fill: isLast ? '#dbeafe' : '#f8fafc',
+        stroke: isLast ? '#2563eb' : '#94a3b8',
+        'stroke-width': isLast ? 2.5 : 1.5
+      }, g);
+      var dt = MX.svg('text', { x: x + w / 2, y: 86, 'text-anchor': 'middle', fill: isLast ? '#1e40af' : '#1e293b', 'font-size': 26, 'font-weight': 700 }, g);
+      dt.textContent = String(d);
+      if (i < digits.length - 1){
+        var plus = MX.svg('text', { x: x + w + gap / 2, y: 132, 'text-anchor': 'middle', fill: '#7c3aed', 'font-size': 16, 'font-weight': 700 }, g);
+        plus.textContent = '+';
+      }
+      var dt2 = MX.svg('text', { x: x + w / 2, y: 132, 'text-anchor': 'middle', fill: '#7c3aed', 'font-size': 15, 'font-weight': 700 }, g);
+      dt2.textContent = String(d);
+    });
+
+    var unitsTag = MX.svg('text', { x: x0 + (digits.length - 1) * (w + gap) + w / 2, y: 168, 'text-anchor': 'middle', fill: '#2563eb', 'font-size': 12, 'font-weight': 700 }, g);
+    unitsTag.textContent = 'Units digit (2, 5, 10)';
+
+    var sumTag = MX.svg('text', { x: 300, y: 192, 'text-anchor': 'middle', fill: '#7c3aed', 'font-size': 14, 'font-weight': 700 }, g);
+    sumTag.textContent = 'Sum of digits = ' + digits.join(' + ') + ' = ' + sum + '  (test for 3)';
+
+    function badge(ok){ return ok ? '<span class="pass-pill">&#10004; Yes</span>' : '<span class="fail-pill">&#10008; No</span>'; }
+    function quot(div){ return num % div === 0 ? (num + ' &divide; ' + div + ' = ' + (num / div)) : ('rem ' + (num % div)); }
+
+    out.innerHTML = '<table>' +
+      '<tr><th>Divisor</th><th>Test</th><th>Result</th></tr>' +
+      '<tr><td><b>2</b></td><td>Units digit ' + last + ' is ' + (last % 2 === 0 ? 'even' : 'odd') + '</td><td>' + badge(num % 2 === 0) + ' <small>(' + quot(2) + ')</small></td></tr>' +
+      '<tr><td><b>3</b></td><td>Digit sum ' + sum + (sum % 3 === 0 ? ' &divide; 3' : ' not &divide; 3') + '</td><td>' + badge(num % 3 === 0) + ' <small>(' + quot(3) + ')</small></td></tr>' +
+      '<tr><td><b>5</b></td><td>Units digit ' + last + (last === 0 || last === 5 ? ' is 0/5' : ' not 0/5') + '</td><td>' + badge(num % 5 === 0) + ' <small>(' + quot(5) + ')</small></td></tr>' +
+      '<tr><td><b>10</b></td><td>Units digit ' + last + (last === 0 ? ' is 0' : ' not 0') + '</td><td>' + badge(num % 10 === 0) + ' <small>(' + quot(10) + ')</small></td></tr>' +
+      '</table>';
+  }
+  render();
+}
+
+/* ---------- Exploration 1.3B: Divisibility Lab 4, 8, 6, 9 + Missing Digit ---------- */
+function ex13b(){
+  var svg = document.getElementById('ex13b');
+  var g = MX.svg('g', null, svg);
+  var ctl = document.getElementById('ex13b-ctl');
+  var out = document.getElementById('ex13b-out');
+
+  var num = 52136;
+  var puzzleMode = false;
+  var targetDiv = 6;
+  var missingIdx = 2; /* index in 4-digit template [4, 7, A, 2] */
+  var missingVal = 2;
+  var templateDigits = [4, 7, 2, 2];
+
+  var inp = MX.el('input', { type: 'number', min: 100, max: 999999, value: num, 'aria-label': 'Number to test for 4, 8, 6, 9' });
+  inp.addEventListener('input', function(){
+    var v = parseInt(inp.value, 10);
+    if (!isNaN(v) && v >= 100 && v <= 999999){ num = v; render(); }
+  });
+  ctl.appendChild(MX.el('span', null, 'Number: '));
+  ctl.appendChild(inp);
+
+  [52136, 7312, 4782, 12348].forEach(function(p){
+    var b = MX.el('button', { 'class': 'btn-chip', type: 'button' }, String(p));
+    b.addEventListener('click', function(){
+      puzzleMode = false;
+      modeBtn.textContent = 'Switch to Missing-Digit Puzzle';
+      num = p; inp.value = p; render();
+    });
+    ctl.appendChild(b);
+  });
+
+  var modeBtn = MX.el('button', { 'class': 'btn sm', type: 'button' }, 'Switch to Missing-Digit Puzzle');
+  modeBtn.addEventListener('click', function(){
+    puzzleMode = !puzzleMode;
+    modeBtn.textContent = puzzleMode ? 'Back to Normal Number Lab' : 'Switch to Missing-Digit Puzzle';
+    render();
+  });
+  ctl.appendChild(modeBtn);
+
+  function getActiveNum(){
+    if (!puzzleMode) return num;
+    var arr = templateDigits.slice();
+    arr[missingIdx] = missingVal;
+    return parseInt(arr.join(''), 10);
+  }
+
+  function render(){
+    MX.clear(g);
+    var cur = getActiveNum();
+    var s = String(cur);
+    var digits = s.split('').map(function(c){ return parseInt(c, 10); });
+    var sum = digits.reduce(function(a, b){ return a + b; }, 0);
+    var last1 = cur % 10;
+    var last2 = cur % 100;
+    var last3 = cur % 1000;
+    var last2Str = s.slice(-2);
+    var last3Str = s.slice(-3);
+
+    var w = 52, gap = 12;
+    var totalW = digits.length * w + (digits.length - 1) * gap;
+    var x0 = (600 - totalW) / 2;
+
+    var title = MX.svg('text', { x: 300, y: 26, 'text-anchor': 'middle', fill: '#0369a1', 'font-size': 15, 'font-weight': 700 }, g);
+    title.textContent = puzzleMode ? ('Missing-Digit Puzzle: test digits for A in 47A2') : ('Divisibility Lab for ' + cur);
+
+    digits.forEach(function(d, i){
+      var x = x0 + i * (w + gap);
+      var isMissing = puzzleMode && i === missingIdx;
+      var inLast2 = i >= digits.length - 2;
+      var inLast3 = i >= digits.length - 3;
+      var stroke = isMissing ? '#d97706' : (inLast2 ? '#2563eb' : (inLast3 ? '#7c3aed' : '#94a3b8'));
+      var fill = isMissing ? '#fef3c7' : (inLast2 ? '#dbeafe' : (inLast3 ? '#f3e8ff' : '#f8fafc'));
+      MX.svg('rect', { x: x, y: 42, width: w, height: 58, rx: 10, fill: fill, stroke: stroke, 'stroke-width': 2.2 }, g);
+      var dt = MX.svg('text', { x: x + w / 2, y: 80, 'text-anchor': 'middle', fill: '#0f172a', 'font-size': 25, 'font-weight': 700 }, g);
+      dt.textContent = String(d);
+    });
+
+    /* Brackets for last 2 and last 3 digits */
+    var xL2 = x0 + (digits.length - 2) * (w + gap);
+    var wL2 = 2 * w + gap;
+    MX.svg('path', { d: 'M' + xL2 + ' 108 L' + xL2 + ' 118 L' + (xL2 + wL2) + ' 118 L' + (xL2 + wL2) + ' 108', fill: 'none', stroke: '#2563eb', 'stroke-width': 2.5 }, g);
+    var tL2 = MX.svg('text', { x: xL2 + wL2 / 2, y: 136, 'text-anchor': 'middle', fill: '#2563eb', 'font-size': 13, 'font-weight': 700 }, g);
+    tL2.textContent = 'Last 2: ' + last2Str + (last2 % 4 === 0 ? ' (\u00f74 \u2714)' : ' (not \u00f74)');
+
+    if (digits.length >= 3){
+      var xL3 = x0 + (digits.length - 3) * (w + gap);
+      var wL3 = 3 * w + 2 * gap;
+      MX.svg('path', { d: 'M' + xL3 + ' 146 L' + xL3 + ' 156 L' + (xL3 + wL3) + ' 156 L' + (xL3 + wL3) + ' 146', fill: 'none', stroke: '#7c3aed', 'stroke-width': 2.5 }, g);
+      var tL3 = MX.svg('text', { x: xL3 + wL3 / 2, y: 175, 'text-anchor': 'middle', fill: '#7c3aed', 'font-size': 13, 'font-weight': 700 }, g);
+      tL3.textContent = 'Last 3: ' + last3Str + (last3 % 8 === 0 ? ' (\u00f78 \u2714)' : ' (not \u00f78)');
+    }
+
+    var tSum = MX.svg('text', { x: 300, y: 214, 'text-anchor': 'middle', fill: '#b45309', 'font-size': 14, 'font-weight': 700 }, g);
+    tSum.textContent = 'Digit sum = ' + digits.join(' + ') + ' = ' + sum + '   |   Units digit = ' + last1;
+
+    function badge(ok){ return ok ? '<span class="pass-pill">&#10004; Yes</span>' : '<span class="fail-pill">&#10008; No</span>'; }
+    var html = '<table>' +
+      '<tr><th>Divisor</th><th>Criterion</th><th>Result</th></tr>' +
+      '<tr><td><b>4</b></td><td>Last 2 digits (' + last2Str + ')</td><td>' + badge(cur % 4 === 0) + '</td></tr>' +
+      '<tr><td><b>8</b></td><td>Last 3 digits (' + last3Str + ')</td><td>' + badge(cur % 8 === 0) + '</td></tr>' +
+      '<tr><td><b>6</b></td><td>Even (' + (last1 % 2 === 0 ? 'yes' : 'no') + ') &amp; sum ' + sum + ' &divide; 3</td><td>' + badge(cur % 6 === 0) + '</td></tr>' +
+      '<tr><td><b>9</b></td><td>Digit sum (' + sum + ') &divide; 9</td><td>' + badge(cur % 9 === 0) + '</td></tr>' +
+      '</table>';
+
+    if (puzzleMode){
+      html += '<div style="margin-top:8px"><b>Test digit <span class="math"><i>A</i></span> in <span class="math">47<span class="box"><i>A</i></span>2</span> divisible by:</b> ';
+      [4, 8, 6, 9].forEach(function(dv){
+        html += '<button class="btn-chip' + (targetDiv === dv ? ' active' : '') + '" data-tdiv="' + dv + '" type="button">' + dv + '</button> ';
+      });
+      html += '<div class="digit-grid">';
+      var validList = [];
+      for (var d = 0; d <= 9; d++){
+        var testArr = templateDigits.slice(); testArr[missingIdx] = d;
+        var testN = parseInt(testArr.join(''), 10);
+        var ok = (testN % targetDiv === 0);
+        if (ok) validList.push(d);
+        html += '<button class="d-btn ' + (ok ? 'd-ok' : 'd-bad') + (d === missingVal ? ' d-sel' : '') + '" data-dval="' + d + '" type="button">' + d + '</button>';
+      }
+      html += '</div><div style="margin-top:6px;font-size:.9rem">Valid digits for &divide; ' + targetDiv + ': <b>' + (validList.length ? validList.join(', ') : 'none!') + '</b></div></div>';
+    }
+    out.innerHTML = html;
+
+    if (puzzleMode){
+      MX.qa('[data-tdiv]', out).forEach(function(b){
+        b.addEventListener('click', function(){ targetDiv = parseInt(b.getAttribute('data-tdiv'), 10); render(); });
+      });
+      MX.qa('[data-dval]', out).forEach(function(b){
+        b.addEventListener('click', function(){ missingVal = parseInt(b.getAttribute('data-dval'), 10); render(); });
+      });
+    }
+  }
+  render();
+}
+
+/* ---------- Quick checks ---------- */
+function quizzes(){
+  MX.quiz('q1-1a', [
+    { level: 1,
+      question_html: 'Express <span class="math">3 &times; 3 &times; 3 &times; 3 &times; 7 &times; 7</span> in index notation.',
+      options: [
+        '<span class="math">3<sup>4</sup> + 7<sup>2</sup></span>',
+        '<span class="math">3<sup>4</sup> &times; 7<sup>2</sup></span>',
+        '<span class="math">4<sup>3</sup> &times; 2<sup>7</sup></span>',
+        '<span class="math">12 &times; 14</span>'
+      ],
+      answer: 1,
+      solution_html: '3 is multiplied 4 times (<span class="math">3<sup>4</sup></span>) and 7 is multiplied 2 times (<span class="math">7<sup>2</sup></span>), giving <span class="math">3<sup>4</sup> &times; 7<sup>2</sup></span>.' },
+    { level: 1,
+      question_html: 'Evaluate <span class="math">2<sup>4</sup> &minus; 3<sup>2</sup></span>.',
+      answer: 7,
+      solution_html: '<span class="math">2<sup>4</sup> = 2 &times; 2 &times; 2 &times; 2 = 16</span> and <span class="math">3<sup>2</sup> = 3 &times; 3 = 9</span>.<br><span class="math">16 &minus; 9 = 7</span>.' },
+    { level: 2,
+      question_html: 'Express 180 as a product of prime factors in index notation.',
+      options: [
+        '<span class="math">2 &times; 3<sup>2</sup> &times; 5</span>',
+        '<span class="math">2<sup>2</sup> &times; 3 &times; 5<sup>2</sup></span>',
+        '<span class="math">2<sup>2</sup> &times; 3<sup>2</sup> &times; 5</span>',
+        '<span class="math">4 &times; 9 &times; 5</span>'
+      ],
+      answer: 2,
+      solution_html: '<span class="math">180 = 2 &times; 90 = 2 &times; 2 &times; 45 = 2 &times; 2 &times; 3 &times; 3 &times; 5 = 2<sup>2</sup> &times; 3<sup>2</sup> &times; 5</span>. (Note that 4 and 9 are not prime.)' },
+    { level: 2,
+      question_html: 'Find the sum of all prime numbers between 20 and 35.',
+      answer: 83,
+      solution_html: 'The prime numbers between 20 and 35 are <b>23</b>, <b>29</b> and <b>31</b>.<br>Sum = <span class="math">23 + 29 + 31 = 83</span>.' }
+  ]);
+
+  MX.quiz('q1-1cd', [
+    { level: 1,
+      question_html: 'Find the H.C.F. of 36 and 54.',
+      answer: 18,
+      solution_html: '<span class="math">36 = 2<sup>2</sup> &times; 3<sup>2</sup></span> and <span class="math">54 = 2 &times; 3<sup>3</sup></span>.<br><span class="math">H.C.F. = 2 &times; 3<sup>2</sup> = 18</span>.' },
+    { level: 1,
+      question_html: 'Find the L.C.M. of 12, 18 and 30.',
+      answer: 180,
+      solution_html: '<span class="math">12 = 2<sup>2</sup> &times; 3</span>, <span class="math">18 = 2 &times; 3<sup>2</sup></span>, <span class="math">30 = 2 &times; 3 &times; 5</span>.<br><span class="math">L.C.M. = 2<sup>2</sup> &times; 3<sup>2</sup> &times; 5 = 4 &times; 9 &times; 5 = 180</span>.' },
+    { level: 2,
+      question_html: 'Given <span class="math"><i>A</i> = 2<sup>3</sup> &times; 3<sup>2</sup> &times; 5</span> and <span class="math"><i>B</i> = 2<sup>2</sup> &times; 3<sup>3</sup> &times; 7</span>, find the H.C.F. and L.C.M. of <i>A</i> and <i>B</i> in index notation.',
+      options: [
+        'H.C.F. = <span class="math">2<sup>2</sup> &times; 3<sup>2</sup></span>, L.C.M. = <span class="math">2<sup>3</sup> &times; 3<sup>3</sup> &times; 5 &times; 7</span>',
+        'H.C.F. = <span class="math">2<sup>3</sup> &times; 3<sup>3</sup></span>, L.C.M. = <span class="math">2<sup>2</sup> &times; 3<sup>2</sup> &times; 5 &times; 7</span>',
+        'H.C.F. = <span class="math">2<sup>2</sup> &times; 3<sup>2</sup> &times; 5 &times; 7</span>, L.C.M. = <span class="math">2<sup>3</sup> &times; 3<sup>3</sup></span>',
+        'H.C.F. = <span class="math">2 &times; 3</span>, L.C.M. = <span class="math">2<sup>5</sup> &times; 3<sup>5</sup> &times; 5 &times; 7</span>'
+      ],
+      answer: 0,
+      solution_html: 'For H.C.F., take common primes with the smallest index: <span class="math">2<sup>2</sup> &times; 3<sup>2</sup></span>.<br>For L.C.M., take all primes with the largest index: <span class="math">2<sup>3</sup> &times; 3<sup>3</sup> &times; 5 &times; 7</span>.' },
+    { level: 2,
+      question_html: 'Two bells ring every 15 minutes and 24 minutes respectively. If they ring together at 9:00 a.m., after how many minutes will they next ring together?',
+      answer: 120, unit_html: 'minutes',
+      solution_html: '<span class="math">15 = 3 &times; 5</span> and <span class="math">24 = 2<sup>3</sup> &times; 3</span>.<br><span class="math">L.C.M.(15, 24) = 2<sup>3</sup> &times; 3 &times; 5 = 120</span> minutes (2 hours).' }
+  ]);
+
+  MX.quiz('q1-2', [
+    { level: 1,
+      question_html: 'Evaluate <span class="math">30 &minus; [18 &minus; (7 + 5)] &times; 2</span>.',
+      answer: 18,
+      solution_html: '<span class="math">30 &minus; [18 &minus; 12] &times; 2 = 30 &minus; 6 &times; 2 = 30 &minus; 12 = 18</span>.' },
+    { level: 2,
+      question_html: 'Evaluate <span class="math">48 &divide; {15 &minus; [3 + 2 &times; (9 &minus; 6)]}</span>.',
+      answer: 8,
+      solution_html: '<span class="math">48 &divide; {15 &minus; [3 + 2 &times; 3]} = 48 &divide; {15 &minus; [3 + 6]} = 48 &divide; {15 &minus; 9} = 48 &divide; 6 = 8</span>.' },
+    { level: 1,
+      question_html: 'Evaluate <span class="math">2.4 &times; <span class="frac"><span>3</span><span>4</span></span> + 1.2</span>.',
+      answer: 3,
+      solution_html: '<span class="math">2.4 &times; 0.75 + 1.2 = 1.8 + 1.2 = 3</span>.' },
+    { level: 2,
+      question_html: 'Evaluate <span class="math">(2<span class="frac"><span>1</span><span>2</span></span> &minus; 0.75) &divide; <span class="frac"><span>7</span><span>8</span></span></span>.',
+      answer: 2,
+      solution_html: '<span class="math">(2<span class="frac"><span>1</span><span>2</span></span> &minus; <span class="frac"><span>3</span><span>4</span></span>) &divide; <span class="frac"><span>7</span><span>8</span></span> = (<span class="frac"><span>10</span><span>4</span></span> &minus; <span class="frac"><span>3</span><span>4</span></span>) &divide; <span class="frac"><span>7</span><span>8</span></span> = <span class="frac"><span>7</span><span>4</span></span> &times; <span class="frac"><span>8</span><span>7</span></span> = 2</span>.' }
+  ]);
+
+  MX.quiz('q1-3', [
+    { level: 1,
+      question_html: 'Which of the following numbers is divisible by <b>both 4 and 9</b>?',
+      options: ['1236', '2538', '3168', '4108'],
+      answer: 2,
+      solution_html: 'For <b>3168</b>: last 2 digits 68 is divisible by 4 (<span class="math">68 &divide; 4 = 17</span>), and digit sum <span class="math">3 + 1 + 6 + 8 = 18</span> is divisible by 9.' },
+    { level: 1,
+      question_html: 'Which of the following numbers is divisible by <b>8</b>?',
+      options: ['5140', '7312', '6220', '9418'],
+      answer: 1,
+      solution_html: 'Check the last 3 digits: for <b>7312</b>, <span class="math">312 &divide; 8 = 39</span> (exact). None of 140, 220 or 418 is divisible by 8.' },
+    { level: 2,
+      question_html: 'If the 4-digit number <span class="math">47<span class="box"><i>A</i></span>2</span> is divisible by <b>6</b>, find the <b>largest</b> possible digit <span class="math"><i>A</i></span>.',
+      answer: 8,
+      solution_html: 'The units digit is 2 (even), so it is already divisible by 2.<br>For divisibility by 3, <span class="math">4 + 7 + <i>A</i> + 2 = 13 + <i>A</i></span> must be divisible by 3, so <span class="math"><i>A</i></span> can be 2, 5 or 8. The largest is <b>8</b>.' },
+    { level: 2,
+      question_html: 'A 5-digit number <span class="math">351<span class="box"><i>B</i></span>6</span> is divisible by <b>8</b> and <b>9</b>. Find the digit <span class="math"><i>B</i></span>.',
+      answer: 3,
+      solution_html: 'For divisibility by 9: <span class="math">3 + 5 + 1 + <i>B</i> + 6 = 15 + <i>B</i></span> must be a multiple of 9, so <span class="math"><i>B</i> = 3</span> (sum = 18).<br>Check divisibility by 8: the last 3 digits are 136, and <span class="math">136 &divide; 8 = 17</span>. So <span class="math"><i>B</i> = 3</span>.' }
+  ]);
+}
+
+[ex11a, ex11bSieve, ex11bTree, ex11c, ex11d, ex12a, ex12b, ex13a, ex13b, quizzes].forEach(function(f){
+  try { f(); } catch (e) { MX.reportError(f.name + ': ' + e.message); }
+});
+})();
+</script>
+</body>
+</html>

@@ -141,6 +141,32 @@ var TIERS = [
 ];
 
 var CHAPTERS = [
+  { tier: 's1', book: '1A', no: 0, slug: 's1-ch00-fundamental-arithmetic', title: 'Revision on Fundamental Arithmetic', zh: '基礎算術溫習', colors: ['#3b82f6', '#1d4ed8'], status: 'ready',
+    sections: ['0.1 Arithmetic Operations', '0.2 L.C.M. and H.C.F.', '0.3 Fractions and Decimals', '0.4 Arithmetic Operations of Fractions and Decimals'] },
+  { tier: 's1', book: '1A', no: 1, slug: 's1-ch01-basic-mathematics', title: 'Basic Mathematics', zh: '基礎數學', colors: ['#0ea5e9', '#0369a1'], status: 'ready',
+    sections: ['1.1 More about H.C.F. and L.C.M.', '1.2 More about Arithmetic Operations', '1.3 Tests of Divisibility'] },
+  { tier: 's1', book: '1A', no: 2, slug: 's1-ch02-directed-numbers', title: 'Directed Numbers and the Number Line', zh: '有向數及數線', colors: ['#8b5cf6', '#6d28d9'], status: 'ready',
+    sections: ['2.1 Concepts of Directed Numbers', '2.2 Addition and Subtraction of Directed Numbers', '2.3 Multiplication and Division of Directed Numbers', '2.4 Mixed Arithmetic Operations of Directed Numbers'] },
+  { tier: 's1', book: '1A', no: 3, slug: 's1-ch03-introduction-to-algebra', title: 'Introduction to Algebra', zh: '代數簡介', colors: ['#ec4899', '#be185d'], status: 'ready',
+    sections: ['3.1 Algebraic Language', '3.2 Formulas and Method of Substitution', '3.3 Sequences'] },
+  { tier: 's1', book: '1A', no: 4, slug: 's1-ch04-linear-equations-one-unknown', title: 'Linear Equations in One Unknown', zh: '一元一次方程', colors: ['#f97316', '#c2410c'], status: 'ready',
+    sections: ['4.1 Linear Equations in One Unknown', '4.2 More about Solving Equations', '4.3 Applications of Linear Equations in One Unknown'] },
+  { tier: 's1', book: '1A', no: 5, slug: 's1-ch05-introduction-to-geometry', title: 'Introduction to Geometry', zh: '幾何簡介', colors: ['#10b981', '#047857'], status: 'ready',
+    sections: ['5.1 Basic Concepts in Geometry', '5.2 Plane Figures', '5.3 Basic Constructions', '5.4 Three-Dimensional Figures'] },
+  { tier: 's1', book: '1A', no: 6, slug: 's1-ch06-introduction-to-statistics', title: 'Introduction to Statistics and Statistical Charts', zh: '統計與統計圖簡介', colors: ['#14b8a6', '#0f766e'], status: 'ready',
+    sections: ['6.1 Introduction to Statistics', '6.2 Simple Statistical Charts', '6.3 Stem-and-Leaf Diagrams'] },
+  { tier: 's1', book: '1B', no: 7, slug: 's1-ch07-percentages-1', title: 'Percentages (I)', zh: '百分法（一）', colors: ['#eab308', '#b45309'], status: 'ready',
+    sections: ['7.1 Simple Problems on Percentages', '7.2 Percentage Change', '7.3 Profit and Loss', '7.4 Discount'] },
+  { tier: 's1', book: '1B', no: 8, slug: 's1-ch08-approximate-values-estimation', title: 'Approximate Values and Numerical Estimation', zh: '近似值與數值估算', colors: ['#22c55e', '#15803d'], status: 'ready',
+    sections: ['8.1 Approximate Values', '8.2 Numerical Estimation'] },
+  { tier: 's1', book: '1B', no: 9, slug: 's1-ch09-areas-volumes-1', title: 'Areas and Volumes (I)', zh: '面積與體積（一）', colors: ['#06b6d4', '#0e7490'], status: 'ready',
+    sections: ['9.1 Revision on Areas of Polygons', '9.2 Volumes and Total Surface Areas of Prisms'] },
+  { tier: 's1', book: '1B', no: 10, slug: 's1-ch10-simple-polynomials', title: 'Manipulation of Simple Polynomials', zh: '簡單多項式的運算', colors: ['#6366f1', '#4338ca'], status: 'ready',
+    sections: ['10.1 Laws of Positive Integral Indices', '10.2 Polynomials', '10.3 Addition and Subtraction of Polynomials', '10.4 Multiplication of Polynomials'] },
+  { tier: 's1', book: '1B', no: 11, slug: 's1-ch11-angles-related-to-lines', title: 'Angles related to Lines', zh: '與直線有關的角', colors: ['#ef4444', '#b91c1c'], status: 'ready',
+    sections: ['11.1 Angles related to Intersecting Lines', '11.2 Angles related to Parallel Lines', '11.3 Identifying Parallel Lines'] },
+  { tier: 's1', book: '1B', no: 12, slug: 's1-ch12-introduction-to-coordinates', title: 'Introduction to Coordinates', zh: '坐標簡介', colors: ['#a855f7', '#7e22ce'], status: 'ready',
+    sections: ['12.1 Rectangular Coordinate System', '12.2 Distance between Two Points', '12.3 Areas of Plane Figures', '12.4 Transformations of Points on the Coordinate Plane'] },
   { tier: 's2', book: '2A', no: 1, slug: 's2-ch01-errors-in-measurement', title: 'Errors in Measurement', zh: '度量的誤差', colors: ['#0ea5e9', '#2563eb'], status: 'ready',
     sections: ['1.1 Concept of Errors in Measurement', '1.2 Maximum Absolute Errors', '1.3 Relative Errors and Percentage Errors'] },
   { tier: 's2', book: '2A', no: 2, slug: 's2-ch02-identities-factorization', title: 'Identities and Factorization', zh: '恆等式與因式分解', colors: ['#8b5cf6', '#6d28d9'], status: 'ready',
@@ -179,7 +205,7 @@ function progressOf(slug){
 function stripTags(s){ var d = document.createElement('div'); d.innerHTML = s; return d.textContent || ''; }
 
 var main = document.getElementById('main');
-var current = 's2';
+var current = 'all';
 try { var h = (location.hash || '').replace('#', ''); if (TIERS.some(function(t){ return t.id === h; })) current = h; } catch (e) {}
 
 /* stats */

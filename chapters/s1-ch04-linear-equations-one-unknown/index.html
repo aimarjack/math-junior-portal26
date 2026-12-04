@@ -1,0 +1,2131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<script>(function(){try{var t=localStorage.getItem('f2math:theme');if(t==='light'||t==='dark'){document.querySelector('meta[name="color-scheme"]').content=t;}}catch(e){}})();</script>
+<title>Chapter 4 – Linear Equations in One Unknown | F1 Mathematics Interactive</title>
+<meta name="description" content="Secondary 1 Chapter 4: Linear Equations in One Unknown — balance principle, solving linear equations with brackets and denominators, and real-life applications.">
+<style>
+/* =====================================================================
+   F2 MATH INTERACTIVE — SHARED DESIGN SYSTEM v1
+   Keep this <style> block IDENTICAL in every chapter (copy verbatim).
+   Chapter-specific CSS goes in a SECOND <style> block below it.
+   ===================================================================== */
+:root{
+  color-scheme:light dark;
+  accent-color:var(--explore);
+  --bg:#f5f7fb;--bg:light-dark(#f5f7fb,#0b1120);
+  --card:#ffffff;--card:light-dark(#ffffff,#131c31);
+  --surface:#ffffff;--surface:light-dark(#ffffff,#1a243b);
+  --surface-2:#f8fafc;--surface-2:light-dark(#f8fafc,#162033);
+  --ink:#1e293b;--ink:light-dark(#1e293b,#e2e8f0);
+  --muted:#64748b;--muted:light-dark(#64748b,#94a3b8);
+  --line:#e2e8f0;--line:light-dark(#e2e8f0,#293548);
+  --border-strong:#cbd5e1;--border-strong:light-dark(#cbd5e1,#3b4a64);
+  --nav-bg:rgba(255,255,255,.96);--nav-bg:light-dark(rgba(255,255,255,.96),rgba(19,28,49,.94));
+  --brand:#2563eb;--brand:light-dark(#2563eb,#60a5fa);
+  --brand-ink:#1e40af;--brand-ink:light-dark(#1e40af,#93c5fd);
+  --tint:#eff6ff;--tint:light-dark(#eff6ff,#172554);
+  --ok:#15803d;--ok:light-dark(#15803d,#4ade80);
+  --ok-bg:#dcfce7;--ok-bg:light-dark(#dcfce7,#14532d);
+  --bad:#b91c1c;--bad:light-dark(#b91c1c,#f87171);
+  --bad-bg:#fee2e2;--bad-bg:light-dark(#fee2e2,#450a0a);
+  --warn:#b45309;--warn:light-dark(#b45309,#fbbf24);
+  --warn-bg:#fef3c7;--warn-bg:light-dark(#fef3c7,#451a03);
+  --explore:#7c3aed;--explore:light-dark(#7c3aed,#a78bfa);
+  --explore-btn:#7c3aed;--explore-btn:light-dark(#7c3aed,#6d28d9);
+  --explore-bg:#f5f3ff;--explore-bg:light-dark(#f5f3ff,#1e1635);
+  --explore-border:#ddd6fe;--explore-border:light-dark(#ddd6fe,#4c1d95);
+  --think-border:#e9d5ff;--think-border:light-dark(#e9d5ff,#5b21b6);
+  --ggb:#0f766e;--ggb:light-dark(#0f766e,#2dd4bf);
+  --ggb-bg:#f0fdfa;--ggb-bg:light-dark(#f0fdfa,#0d2b2a);
+  --ggb-border:#99f6e4;--ggb-border:light-dark(#99f6e4,#115e59);
+  --lv1-bg:#e0f2fe;--lv1-bg:light-dark(#e0f2fe,#0c4a6e);
+  --lv1-ink:#075985;--lv1-ink:light-dark(#075985,#bae6fd);
+  --lv2-bg:#fae8ff;--lv2-bg:light-dark(#fae8ff,#581c87);
+  --lv2-ink:#86198f;--lv2-ink:light-dark(#86198f,#f5d0fe);
+  --c1:#2563eb;--c2:#dc2626;--c3:#16a34a;--c4:#d97706;--c5:#7c3aed;--c6:#0891b2;
+  --ch:#2563eb;--ch2:#7c3aed;
+  --radius:14px;
+  --shadow:0 1px 2px rgba(15,23,42,.06),0 6px 20px rgba(15,23,42,.06);
+  --shadow:light-dark(0 1px 2px rgba(15,23,42,.06),0 6px 20px rgba(15,23,42,.06),0 1px 3px rgba(0,0,0,.45),0 8px 24px rgba(0,0,0,.4));
+}
+:root:has(> head > meta[name="color-scheme"][content="dark"]){color-scheme:dark}
+:root:has(> head > meta[name="color-scheme"][content="light"]){color-scheme:light}
+*{box-sizing:border-box}
+html{scroll-padding-top:70px;font-size:100%}
+@media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+body{margin:0;font-family:"Segoe UI",system-ui,-apple-system,"Noto Sans TC","Microsoft JhengHei",sans-serif;background:var(--bg);color:var(--ink);line-height:1.65}
+a{color:var(--brand)}
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible,[tabindex]:focus-visible{outline:2.5px solid var(--brand);outline-offset:2px}
+.skip-link{position:fixed;left:-9999px;top:8px;z-index:100;background:var(--brand);color:#fff;padding:8px 14px;border-radius:10px;text-decoration:none;font-weight:600}
+.skip-link:focus-visible{left:12px}
+.wrap{max-width:1080px;margin:0 auto;padding:0 18px}
+h1,h2,h3,h4{line-height:1.3;margin:0 0 .5em}
+h1,h2,h3{text-wrap:balance}
+p{margin:.5em 0}
+.hero .lead,.obj,.concept p,.explore .task,.think{text-wrap:pretty}
+/* ---------- top bar & hero ---------- */
+.top{background:#0f172a;color:#e2e8f0;font-size:.85rem}
+.top-in{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:44px;flex-wrap:wrap;padding:6px 0}
+.top a{color:#e2e8f0;text-decoration:none}
+.top a:hover{text-decoration:underline}
+.tools{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.prog-pill{background:rgba(255,255,255,.12);border-radius:999px;padding:2px 10px;white-space:nowrap}
+.hero{background:linear-gradient(135deg,var(--ch),var(--ch2));color:#fff;padding:34px 0 30px}
+.hero .kicker{opacity:.85;font-size:.85rem;letter-spacing:.04em;text-transform:uppercase;margin:0}
+.hero h1{font-size:2rem;margin:.2em 0 .3em}
+.hero .zh{font-weight:500;opacity:.85;font-size:.75em;margin-left:.4em}
+.hero .lead{max-width:760px;opacity:.95}
+.objectives{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.25);border-radius:var(--radius);padding:12px 18px;margin-top:16px}
+.objectives h3{font-size:1rem;margin:0 0 .3em}
+.objectives ul{margin:0;padding-left:1.2em}
+/* ---------- section nav ---------- */
+.secnav{position:sticky;top:0;z-index:20;background:var(--nav-bg);backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
+.secnav .wrap{display:flex;gap:6px;overflow-x:auto;padding-top:8px;padding-bottom:8px;scrollbar-width:thin}
+#secnav-in{scroll-target-group:auto}
+.secnav a{flex:0 0 auto;text-decoration:none;color:var(--muted);font-size:.85rem;padding:5px 12px;border-radius:999px;border:1px solid var(--line);background:var(--surface);white-space:nowrap}
+.secnav a:hover{color:var(--ink);border-color:var(--border-strong)}
+.secnav a:is(:target-current,.on){background:var(--ch);border-color:var(--ch);color:#fff}
+/* ---------- sections ---------- */
+main{padding:22px 0 40px}
+.sec{background:var(--card);border-radius:var(--radius);box-shadow:var(--shadow);padding:24px 26px;margin:0 0 26px}
+main>.sec:not(:first-child){content-visibility:auto;contain-intrinsic-size:auto 48rem}
+.sec-head{display:flex;align-items:center;gap:12px;border-bottom:2px solid var(--line);padding-bottom:10px;margin-bottom:12px}
+.sec-no{background:var(--ch);color:#fff;font-weight:700;border-radius:10px;padding:4px 10px;font-size:1.05rem}
+.sec-head h2{margin:0;font-size:1.45rem}
+.obj{color:var(--muted);font-size:.92rem;margin-top:0}
+.sub{margin-top:22px}
+.sub>h3{font-size:1.15rem;display:flex;align-items:center;gap:8px}
+.tag{display:inline-grid;place-items:center;width:1.7em;height:1.7em;border-radius:8px;background:var(--tint);color:var(--brand-ink);font-size:.85em}
+/* ---------- content boxes ---------- */
+.concept{background:var(--tint);border-left:5px solid var(--brand);border-radius:10px;padding:12px 16px;margin:12px 0}
+.concept h4{color:var(--brand-ink);margin:0 0 .3em;font-size:1rem}
+.concept h4::before{content:"\1F4A1  "}
+.note{background:var(--warn-bg);border-left:5px solid var(--warn);border-radius:10px;padding:10px 16px;margin:12px 0;font-size:.95rem}
+.example{border:1px dashed var(--border-strong);border-radius:10px;padding:12px 16px;margin:12px 0}
+.example h4{margin:0 0 .3em;font-size:1rem}
+.explore{container-type:inline-size;background:var(--explore-bg);border:1px solid var(--explore-border);border-radius:var(--radius);padding:16px 18px;margin:16px 0}
+.explore>h4{color:var(--explore);margin:0 0 .3em;font-size:1.05rem}
+.explore>h4::before{content:"\1F50D  "}
+.explore .task{margin-top:0}
+.think{background:var(--surface);border-radius:10px;padding:8px 12px;border:1px solid var(--think-border);font-size:.95rem}
+.think::before{content:"\1F914  Think: ";font-weight:600;color:var(--explore)}
+.stage{margin:12px 0;display:flex;flex-wrap:wrap;gap:14px;align-items:flex-start}
+.stage svg,.stage canvas{width:100%;max-width:640px;height:auto;background:#ffffff;color:#1e293b;border:1px solid var(--line);border-radius:10px;touch-action:none;user-select:none;-webkit-user-select:none}
+.stage .side{flex:1 1 220px;min-width:200px}
+@container (max-width:560px){.stage{flex-direction:column}.stage .side{width:100%}}
+.controls{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;margin:10px 0}
+.slider{display:flex;align-items:center;gap:8px;font-size:.95rem}
+.sl-lab{white-space:nowrap}
+.slider input[type=range]{width:145px;max-width:100%;accent-color:var(--explore)}
+.sl-val{min-width:3.2em;font-weight:600;font-variant-numeric:tabular-nums;white-space:nowrap}
+.readout{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:10px 14px;font-variant-numeric:tabular-nums;margin:8px 0}
+.readout table{border-collapse:collapse}
+.readout td,.readout th{padding:3px 10px;border-bottom:1px solid var(--line);text-align:left}
+.btn{font:inherit;font-size:.9rem;cursor:pointer;border:1px solid var(--brand);background:var(--brand);color:#fff;border-radius:9px;padding:6px 14px;text-decoration:none;display:inline-flex;align-items:center;gap:6px}
+.btn:hover{filter:brightness(1.08)}
+.btn.ghost{background:var(--surface);color:var(--brand)}
+.btn.sm{padding:2px 9px;font-size:.8rem}
+.top .btn.ghost{background:transparent;color:#e2e8f0;border-color:#475569}
+input[type=number],input[type=text],select{font:inherit;padding:5px 8px;border:1px solid var(--border-strong);border-radius:8px;background:var(--surface);color:var(--ink)}
+input[type=number]{width:7em}
+.ok-text{color:var(--ok);font-weight:600}.bad-text{color:var(--bad);font-weight:600}
+.pill{display:inline-block;padding:1px 9px;border-radius:999px;background:var(--tint);color:var(--brand-ink);font-size:.82rem}
+details.hint{margin:8px 0;background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:6px 12px}
+details.hint summary{cursor:pointer;font-weight:600;color:var(--brand-ink)}
+@media (prefers-reduced-motion:no-preference){
+  details.hint::details-content{interpolate-size:allow-keywords;block-size:0;overflow:clip;transition:block-size .22s ease,content-visibility .22s allow-discrete}
+  details.hint[open]::details-content{block-size:auto}
+}
+table.data{border-collapse:collapse;margin:8px 0;background:var(--surface)}
+table.data th,table.data td{border:1px solid var(--border-strong);padding:4px 10px;text-align:center}
+table.data th{background:var(--surface-2)}
+/* ---------- SVG drawing conventions ---------- */
+.handle{fill:var(--brand);stroke:#fff;stroke-width:2.5;cursor:grab;filter:drop-shadow(0 1px 2px rgba(0,0,0,.35))}
+.handle:hover{fill:var(--brand-ink)}
+.handle.dragging{cursor:grabbing}
+.lbl{font:600 15px "Times New Roman",serif;font-style:italic;fill:#1e293b;pointer-events:none}
+.lbl-s{font:13px "Segoe UI",sans-serif;fill:#64748b;pointer-events:none}
+.gridline{stroke:#eef2f7;stroke-width:1}
+.axis{stroke:#94a3b8;stroke-width:1.3}
+/* ---------- PURE HTML MATH TYPOGRAPHY ---------- */
+.math{font-family:"Cambria Math","Cambria","Times New Roman",serif;font-size:1.06em;white-space:nowrap}
+.math i,i.v{font-family:"Times New Roman",serif;font-style:italic}
+.eq{display:block;text-align:center;margin:.7em 0;font-family:"Cambria Math","Cambria","Times New Roman",serif;font-size:1.12em;line-height:2}
+.frac{display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;margin:0 .12em;line-height:1.2;font-size:.95em}
+.frac>span{display:block;padding:0 .25em;text-align:center}
+.frac>span:first-child{border-bottom:1.5px solid currentColor}
+.sqrt{white-space:nowrap}
+.sqrt>span{border-top:1.5px solid currentColor;padding:0 .12em;margin-left:.05em}
+.box{display:inline-block;min-width:1.6em;border:1.5px dashed var(--border-strong);border-radius:4px;text-align:center;padding:0 .2em}
+.hl1{color:var(--c1);font-weight:600}.hl2{color:var(--c2);font-weight:600}.hl3{color:var(--c3);font-weight:600}.hl4{color:var(--c4);font-weight:600}
+/* ---------- GeoGebra cards ---------- */
+.ggb-card{background:var(--ggb-bg);border:1px solid var(--ggb-border);border-radius:var(--radius);padding:14px 16px;margin:16px 0}
+.ggb-head{display:flex;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:4px}
+.ggb-badge{background:var(--ggb);color:#fff;font-size:.72rem;font-weight:700;letter-spacing:.04em;border-radius:6px;padding:2px 7px;text-transform:uppercase}
+.ggb-by{color:var(--muted);font-size:.85rem}
+.ggb-task{font-size:.95rem}
+.ggb-actions{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:8px}
+.ggb-card .btn{background:var(--ggb);border-color:var(--ggb);color:#fff}
+.ggb-card .btn.ghost{background:var(--surface);color:var(--ggb)}
+.ggb-note{color:var(--muted);font-size:.8rem}
+.ggb-frame{margin-top:12px;overflow:hidden;background:#ffffff;border:1px solid var(--line);border-radius:10px;position:relative;max-width:100%}
+.ggb-frame iframe{display:block;border:0;max-width:none;transform-origin:0 0}
+.ggb-scale-note{font-size:.78rem;color:var(--muted);margin-top:6px}
+/* ---------- Quick-check quiz ---------- */
+.quiz{border:1px solid var(--line);border-radius:var(--radius);padding:14px 16px;margin:18px 0;background:var(--surface-2)}
+.quiz-head{font-weight:700;color:var(--ok);margin-bottom:6px}
+.q-item{border-top:1px solid var(--line);padding:12px 0}
+.q-item:first-of-type{border-top:0}
+.q-top{display:flex;gap:8px;align-items:center;margin-bottom:4px}
+.q-no{font-weight:700;color:var(--muted)}
+.lv{font-size:.72rem;font-weight:700;border-radius:6px;padding:1px 7px}
+.lv1{background:var(--lv1-bg);color:var(--lv1-ink)}.lv2{background:var(--lv2-bg);color:var(--lv2-ink)}
+.q-item.done .q-no::after{content:" \2714";color:var(--ok)}
+.q-opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:8px;margin-top:8px}
+.q-opt{font:inherit;text-align:left;display:flex;gap:8px;align-items:center;background:var(--surface);border:1.5px solid var(--border-strong);border-radius:10px;padding:8px 12px;cursor:pointer;color:var(--ink)}
+.q-opt:hover:not(:disabled){border-color:var(--brand)}
+.q-opt:disabled{cursor:default}
+.q-letter{font-weight:700;color:var(--muted)}
+.q-opt.right{border-color:var(--ok);background:var(--ok-bg)}
+.q-opt.wrong{border-color:var(--bad);background:var(--bad-bg);opacity:.8}
+.q-input{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:8px}
+.q-fb{margin-top:8px;font-weight:600}
+.q-fb.ok{color:var(--ok)}.q-fb.bad{color:var(--bad)}
+.q-sol{margin-top:8px;background:var(--surface);border-left:4px solid var(--ok);border-radius:8px;padding:8px 12px;font-size:.95rem}
+.q-show{margin-left:4px}
+/* ---------- footer ---------- */
+.foot{border-top:1px solid var(--line);background:var(--card);padding:18px 0;font-size:.9rem}
+.foot .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
+#mx-errors{position:fixed;bottom:10px;left:10px;right:10px;background:var(--bad);color:#fff;padding:8px 12px;border-radius:8px;font:13px monospace;z-index:99}
+@media (max-width:640px){.sec{padding:18px 14px}.hero h1{font-size:1.55rem}.slider input[type=range]{width:130px}}
+@media print{.secnav,.top,.ggb-actions,.foot,.skip-link{display:none}.sec{box-shadow:none;border:1px solid #ccc;break-inside:avoid-page;content-visibility:visible}.hero{color:#000;background:none}}
+</style>
+<style>
+/* ---- Chapter-specific CSS ---- */
+.btn-group{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
+.btn.chip{background:var(--surface);color:var(--ink);border:1.5px solid var(--border-strong);border-radius:999px;padding:4px 12px;font-size:.85rem}
+.btn.chip:hover{border-color:var(--ch);color:var(--ch)}
+.btn.chip.on{background:var(--ch);border-color:var(--ch);color:#fff}
+.ex-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px;margin-top:8px}
+.ex-col{background:var(--surface-2);border:1px solid var(--line);border-radius:10px;padding:10px 14px}
+.rule-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:10px;margin:10px 0}
+.r-card{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:9px 12px;font-size:.93rem}
+.r-card b{display:block;font-size:.84rem;color:var(--muted);margin-bottom:2px}
+.step-box{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:10px 14px;margin:8px 0;font-size:.95rem}
+.step-row{display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:8px;padding:3px 0;border-bottom:1px dashed var(--line)}
+.step-row:last-child{border-bottom:0}
+.step-note{font-size:.83rem;color:var(--muted)}
+.op-pad{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
+.badge-ok{display:inline-block;background:var(--ok-bg);color:var(--ok);font-weight:700;border-radius:8px;padding:3px 9px;font-size:.86rem}
+.badge-bad{display:inline-block;background:var(--bad-bg);color:var(--bad);font-weight:700;border-radius:8px;padding:3px 9px;font-size:.86rem}
+.badge-warn{display:inline-block;background:var(--warn-bg);color:var(--warn);font-weight:700;border-radius:8px;padding:3px 9px;font-size:.86rem}
+</style>
+</head>
+<body data-chapter="s1-ch04-linear-equations-one-unknown" style="--ch:#f97316;--ch2:#c2410c">
+<a class="skip-link" href="#main-content">Skip to main content</a>
+
+<header class="top">
+  <div class="wrap top-in">
+    <a href="../../index.html#s1">&larr; S1 Math Hub 總目錄</a>
+    <div class="tools">
+      <span class="prog-pill" id="mx-prog">Quick checks: 0/0</span>
+      <button class="btn ghost sm" type="button" data-fs="-1" title="Smaller text" aria-label="Decrease text size">A&minus;</button>
+      <button class="btn ghost sm" type="button" data-fs="1" title="Larger text (projector)" aria-label="Increase text size">A+</button>
+      <button class="btn ghost sm" type="button" id="mx-theme" title="Switch theme (Auto / Light / Dark)" aria-label="Switch color theme">Theme: Auto</button>
+    </div>
+  </div>
+</header>
+
+<div class="hero">
+  <div class="wrap">
+    <p class="kicker">Secondary 1 &middot; Book 1A &middot; Chapter 4</p>
+    <h1>Linear Equations in One Unknown <span class="zh">一元一次方程</span></h1>
+    <p class="lead">Balance both sides of an equation like a pan scale, master transposing terms, removing brackets and clearing denominators with the L.C.M., and model real-world problems involving coins, ages, prices and geometry.</p>
+    <div class="objectives">
+      <h3>Learning objectives</h3>
+      <ul>
+        <li>Identify linear equations in one unknown and check solutions by substitution (<span class="math">L.H.S. = R.H.S.</span>).</li>
+        <li>Apply the principle of balance and transposing terms to solve simple equations.</li>
+        <li>Solve linear equations involving like terms on both sides, brackets (sign changes), and fractional denominators using the L.C.M.</li>
+        <li>Set up and solve equations for word problems (coins, ages, HK&#36; prices, rectangle perimeter) and check reasonableness.</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<nav class="secnav" aria-label="Chapter sections"><div class="wrap" id="secnav-in"></div></nav>
+
+<main class="wrap" id="main-content" tabindex="-1">
+
+  <!-- ==================== SECTION 4.1 ==================== -->
+  <section class="sec" id="s4-1" data-nav="4.1 Linear Equations">
+    <div class="sec-head"><span class="sec-no">4.1</span><h2>Linear Equations in One Unknown</h2></div>
+    <p class="obj">Objective: Understand what a linear equation in one unknown is, verify solutions by substitution, and use the principle of balance and basic solving techniques.</p>
+
+    <!-- 4.1 A -->
+    <div class="sub" id="s4-1a">
+      <h3><span class="tag">A</span> Introduction to Linear Equations in One Unknown</h3>
+
+      <div class="concept">
+        <h4>Key idea &mdash; Equations, solutions and the principle of balance</h4>
+        <p>An <b>equation</b> states that two expressions are equal, joined by an <span class="math">=</span> sign: <span class="math">L.H.S. = R.H.S.</span> (Left-Hand Side equals Right-Hand Side).</p>
+        <p>A <b>linear equation in one unknown</b> contains <b>one</b> unknown (e.g. <span class="math"><i>x</i></span>) and the highest power (index) of the unknown is <b>1</b>, such as <span class="math">2<i>x</i> + 3 = 9</span> or <span class="math">5 &minus; 4<i>y</i> = 17</span>.</p>
+        <div class="rule-grid">
+          <div class="r-card"><b>Solution (root)</b>A value of the unknown that makes <span class="math">L.H.S. = R.H.S.</span> true. To <b>check</b> a candidate value, substitute it into both sides separately.</div>
+          <div class="r-card"><b>Principle of balance</b>Think of an equation as a level pan scale. Adding, subtracting, multiplying, or dividing <b>both sides</b> by the <b>same</b> non-zero number keeps the scale balanced!</div>
+          <div class="r-card"><b>Not linear in one unknown</b><span class="math">3<i>x</i> + 7</span> (no <span class="math">=</span>, just an expression); <span class="math"><i>x</i><sup>2</sup> = 9</span> (index is 2); <span class="math"><i>x</i> + <i>y</i> = 5</span> (two unknowns).</div>
+        </div>
+      </div>
+
+      <div class="explore">
+        <h4>Exploration 4.1A &nbsp;Pan-Balance Scale Lab</h4>
+        <p class="task">Choose an equation and apply operations (<span class="math">+, &minus;, &times;, &divide;</span>). Try applying an operation to <b>Both sides</b> versus <b>Left pan only</b> or <b>Right pan only</b> to see how the scale tilts and levels!</p>
+        <div class="btn-group" id="ex41a-eqs"></div>
+        <div class="stage">
+          <svg id="ex41a-svg" viewBox="0 0 600 320" aria-label="Interactive pan-balance scale for linear equations"></svg>
+          <div class="side">
+            <div class="readout" id="ex41a-out"></div>
+            <div id="ex41a-ctl"></div>
+          </div>
+        </div>
+        <p class="think">What happens to the beam when you subtract 3 from only the left pan? How do you restore balance, and what sequence of balanced operations isolates <span class="math"><i>x</i></span> on one pan?</p>
+      </div>
+
+      <div class="example">
+        <h4>Worked Example 4.1 &mdash; Checking a solution by substitution</h4>
+        <p>Determine whether <span class="math"><i>x</i> = 4</span> is a solution of <span class="math">3<i>x</i> &minus; 5 = 7</span>.</p>
+        <div class="ex-grid">
+          <div class="ex-col">
+            <p><b>Check <span class="math"><i>x</i> = 4</span>:</b></p>
+            <p>When <span class="math"><i>x</i> = 4</span>,</p>
+            <p><span class="math">L.H.S. = 3(4) &minus; 5 = 12 &minus; 5 = 7</span></p>
+            <p><span class="math">R.H.S. = 7</span></p>
+            <p>&because; <span class="math">L.H.S. = R.H.S.</span>, &there4; <span class="math"><i>x</i> = 4</span> <b>is</b> a solution.</p>
+          </div>
+          <div class="ex-col">
+            <p><b>What if we test <span class="math"><i>x</i> = 2</span>?</b></p>
+            <p>When <span class="math"><i>x</i> = 2</span>,</p>
+            <p><span class="math">L.H.S. = 3(2) &minus; 5 = 6 &minus; 5 = 1</span></p>
+            <p><span class="math">R.H.S. = 7</span></p>
+            <p>&because; <span class="math">L.H.S. &ne; R.H.S.</span>, &there4; <span class="math"><i>x</i> = 2</span> is <b>not</b> a solution.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="ggb-card" data-ggb="a3sJthKg" data-title="Algebra balance scales" data-author="Lew W. S." data-h="520">
+        <p>Use the balance scale applet to model equations with unit weights and unknown blocks, then perform the same operation on both pans to find the unknown.</p>
+      </div>
+    </div>
+
+    <!-- 4.1 B -->
+    <div class="sub" id="s4-1b">
+      <h3><span class="tag">B</span> Basic Techniques for Solving Equations</h3>
+
+      <div class="concept">
+        <h4>Key idea &mdash; Transposing terms &amp; multiplying / dividing both sides</h4>
+        <p>Applying the same addition or subtraction to both sides gives a quick shortcut called <b>transposing terms</b> (移項): moving a term across the <span class="math">=</span> sign <b>changes its sign</b>.</p>
+        <div class="rule-grid">
+          <div class="r-card"><b>Transpose <span class="math">+</span> to <span class="math">&minus;</span></b><span class="math"><i>x</i> + 5 = 12 &rArr; <i>x</i> = 12 &minus; 5 = 7</span></div>
+          <div class="r-card"><b>Transpose <span class="math">&minus;</span> to <span class="math">+</span></b><span class="math"><i>x</i> &minus; 4 = 9 &rArr; <i>x</i> = 9 + 4 = 13</span></div>
+          <div class="r-card"><b>Divide / multiply both sides</b><span class="math">3<i>x</i> = &minus;15 &rArr; <i>x</i> = <span class="frac"><span>&minus;15</span><span>3</span></span> = &minus;5</span><br><span class="math"><span class="frac"><span><i>x</i></span><span>4</span></span> = 6 &rArr; <i>x</i> = 6 &times; 4 = 24</span></div>
+        </div>
+      </div>
+
+      <div class="note">
+        <b>Tip:</b> Always keep the <span class="math">=</span> signs aligned vertically in multi-line working, and never divide by 0. After finding the answer, quickly substitute it back mentally to verify!
+      </div>
+
+      <div class="explore">
+        <h4>Exploration 4.1B &nbsp;Substitution Verifier &amp; Transposition</h4>
+        <p class="task">Pick an equation and drag the <span class="math"><i>x</i></span>-slider to test candidate values on the comparison bars. Then toggle the algebraic steps to compare the balance method with transposing terms.</p>
+        <div class="btn-group" id="ex41b-eqs"></div>
+        <div class="stage">
+          <svg id="ex41b-svg" viewBox="0 0 600 220" aria-label="Substitution comparison bar chart and number line"></svg>
+          <div class="side">
+            <div class="readout" id="ex41b-out"></div>
+            <div class="controls" id="ex41b-ctl"></div>
+          </div>
+        </div>
+        <p class="think">Why does transposing <span class="math">&minus;7</span> from L.H.S. to R.H.S. turn it into <span class="math">+7</span>? Which operation do you usually undo first in <span class="math">4<i>x</i> &minus; 7 = 13</span>?</p>
+      </div>
+
+      <div class="example">
+        <h4>Worked Example 4.2 &mdash; Solving basic linear equations</h4>
+        <div class="ex-grid">
+          <div class="ex-col">
+            <p><b>(a)</b> Solve <span class="math">4<i>x</i> &minus; 7 = 13</span>.</p>
+            <div class="step-box">
+              <div class="step-row"><span class="math">4<i>x</i> &minus; 7 = 13</span><span class="step-note">Given</span></div>
+              <div class="step-row"><span class="math">4<i>x</i> = 13 + 7</span><span class="step-note">Transpose &minus;7</span></div>
+              <div class="step-row"><span class="math">4<i>x</i> = 20</span><span class="step-note">Simplify</span></div>
+              <div class="step-row"><span class="math"><i>x</i> = 5</span><span class="step-note">Divide both sides by 4</span></div>
+            </div>
+            <p class="step-note">Check: <span class="math">4(5) &minus; 7 = 13</span> &#10004;</p>
+          </div>
+          <div class="ex-col">
+            <p><b>(b)</b> Solve <span class="math">&minus;<span class="frac"><span>2</span><span>3</span></span><i>k</i> + 1 = 9</span>.</p>
+            <div class="step-box">
+              <div class="step-row"><span class="math">&minus;<span class="frac"><span>2</span><span>3</span></span><i>k</i> = 9 &minus; 1</span><span class="step-note">Transpose +1</span></div>
+              <div class="step-row"><span class="math">&minus;<span class="frac"><span>2</span><span>3</span></span><i>k</i> = 8</span><span class="step-note">Simplify</span></div>
+              <div class="step-row"><span class="math">&minus;2<i>k</i> = 24</span><span class="step-note">Multiply both sides by 3</span></div>
+              <div class="step-row"><span class="math"><i>k</i> = &minus;12</span><span class="step-note">Divide both sides by &minus;2</span></div>
+            </div>
+            <p class="step-note">Check: <span class="math">&minus;<span class="frac"><span>2</span><span>3</span></span>(&minus;12) + 1 = 8 + 1 = 9</span> &#10004;</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="ggb-card" data-ggb="gz3ey3dj" data-title="Hanger Balance - 4 Shapes" data-author="LearnZillion, IM 6 - 8 Math" data-h="520">
+        <p>Keep the hanger balanced to deduce the weight of each shape using equal steps on both sides.</p>
+      </div>
+
+      <div class="ggb-card" data-ggb="S4lcULLo" data-title="Quiz on Solving One-step Linear Equations (1)" data-author="Alex CHIK" data-h="520">
+        <p>Practise one-step equations in this interactive GeoGebra quiz and check your accuracy.</p>
+      </div>
+
+      <div data-quiz="q4-1"></div>
+    </div>
+  </section>
+
+  <!-- ==================== SECTION 4.2 ==================== -->
+  <section class="sec" id="s4-2" data-nav="4.2 Solving Equations">
+    <div class="sec-head"><span class="sec-no">4.2</span><h2>More about Solving Equations</h2></div>
+    <p class="obj">Objective: Solve linear equations involving like terms on both sides, brackets with sign changes, and fractional denominators using the L.C.M.</p>
+
+    <!-- 4.2 A -->
+    <div class="sub" id="s4-2a">
+      <h3><span class="tag">A</span> Combining Terms with the Same Unknown</h3>
+
+      <div class="concept">
+        <h4>Key idea &mdash; Unknowns on both sides &amp; negative coefficients</h4>
+        <p>When the unknown appears on both sides (or multiple times on one side):</p>
+        <ol>
+          <li>Combine like terms on each side first if possible (e.g. <span class="math">5<i>x</i> &minus; 2<i>x</i> = 3<i>x</i></span>).</li>
+          <li><b>Transpose</b> all unknown terms to one side (usually L.H.S.) and all constant terms to the other side (R.H.S.), remembering to flip the sign of every moved term.</li>
+          <li>Combine like terms to get <span class="math"><i>ax</i> = <i>b</i></span>, then divide both sides by <span class="math"><i>a</i></span> (watch negative signs carefully!).</li>
+        </ol>
+      </div>
+
+      <div class="explore">
+        <h4>Exploration 4.2A &nbsp;Terms Mover &amp; Like-Terms Combiner</h4>
+        <p class="task">Select an equation with unknowns on both sides and step through each stage. Watch the curved arrows move <span class="math"><i>x</i></span>-terms to the left and constants to the right while flipping their signs.</p>
+        <div class="btn-group" id="ex42a-eqs"></div>
+        <div class="stage">
+          <svg id="ex42a-svg" viewBox="0 0 600 240" aria-label="Transposing and combining like terms on both sides"></svg>
+          <div class="side">
+            <div class="readout" id="ex42a-out"></div>
+            <div class="controls" id="ex42a-ctl"></div>
+          </div>
+        </div>
+        <p class="think">If you move <span class="math">7<i>x</i></span> across the <span class="math">=</span> sign from R.H.S. to L.H.S. in <span class="math">3<i>x</i> &minus; 7 = 7<i>x</i> + 5</span>, you get <span class="math">&minus;4<i>x</i> = 12</span>. What if you moved <span class="math">3<i>x</i></span> to R.H.S. instead? Do you get the same answer?</p>
+      </div>
+
+      <div class="example">
+        <h4>Worked Example 4.3 &mdash; Collecting like terms across both sides</h4>
+        <div class="ex-grid">
+          <div class="ex-col">
+            <p><b>(a)</b> Solve <span class="math">7<i>x</i> &minus; 5 = 3<i>x</i> + 11</span>.</p>
+            <div class="step-box">
+              <div class="step-row"><span class="math">7<i>x</i> &minus; 3<i>x</i> = 11 + 5</span><span class="step-note">Transpose 3<i>x</i> and &minus;5</span></div>
+              <div class="step-row"><span class="math">4<i>x</i> = 16</span><span class="step-note">Combine like terms</span></div>
+              <div class="step-row"><span class="math"><i>x</i> = 4</span><span class="step-note">Divide by 4</span></div>
+            </div>
+          </div>
+          <div class="ex-col">
+            <p><b>(b)</b> Solve <span class="math">4 &minus; 3<i>x</i> = 2<i>x</i> + 19</span>.</p>
+            <div class="step-box">
+              <div class="step-row"><span class="math">&minus;3<i>x</i> &minus; 2<i>x</i> = 19 &minus; 4</span><span class="step-note">Transpose 2<i>x</i> and 4</span></div>
+              <div class="step-row"><span class="math">&minus;5<i>x</i> = 15</span><span class="step-note">Combine like terms</span></div>
+              <div class="step-row"><span class="math"><i>x</i> = &minus;3</span><span class="step-note">Divide by &minus;5</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="ggb-card" data-ggb="RhNCMaYz" data-title="Algebra Balance with variables on both sides" data-author="Bruce Bauer" data-h="520">
+        <p>Remove equal variable blocks or unit weights from both sides of the balance to solve equations with variables on both sides.</p>
+      </div>
+
+      <div data-quiz="q4-2a"></div>
+    </div>
+
+    <!-- 4.2 B -->
+    <div class="sub" id="s4-2b">
+      <h3><span class="tag">B</span> Removing Brackets</h3>
+
+      <div class="concept">
+        <h4>Key idea &mdash; Distributive law &amp; sign changes</h4>
+        <p>Use the <b>distributive law</b> to expand brackets before collecting like terms:</p>
+        <p class="eq"><span class="hl1"><i>a</i></span>(<i>b</i> + <i>c</i>) = <span class="hl1"><i>a</i></span><i>b</i> + <span class="hl1"><i>a</i></span><i>c</i> &nbsp;&nbsp;&nbsp;&nbsp; <span class="hl2">&minus;<i>a</i></span>(<i>b</i> &minus; <i>c</i>) = <span class="hl2">&minus;<i>a</i></span><i>b</i> <span class="hl3">+ <i>a</i><i>c</i></span></p>
+        <p><b>Watch the sign!</b> When multiplying by a <b>negative</b> number outside a bracket, <b>every</b> sign inside the bracket reverses: e.g. <span class="math">5 &minus; 2(<i>x</i> &minus; 3) = 5 &minus; 2<i>x</i> + 6</span>.</p>
+      </div>
+
+      <div class="note">
+        <b>Common mistake alert!</b> In <span class="math">5 &minus; 2(<i>x</i> &minus; 3) = 15</span>, students often write <span class="math">5 &minus; 2<i>x</i> &minus; 3</span> (forgetting to multiply <span class="math">&minus;2</span> by <span class="math">&minus;3</span>) or subtract <span class="math">5 &minus; 2</span> first! Multiplication comes before subtraction!
+      </div>
+
+      <div class="explore">
+        <h4>Exploration 4.2B &nbsp;Distributive Law &amp; Sign-Flip Lab</h4>
+        <p class="task">Choose a preset or adjust <span class="math"><i>p</i>, <i>a</i>, <i>b</i>, <i>c</i>, <i>d</i></span> in <span class="math"><i>p</i> + <i>a</i>(<i>bx</i> + <i>c</i>) = <i>d</i></span>. Watch how the outside factor <span class="math"><i>a</i></span> distributes over both terms inside the brackets, especially when <span class="math"><i>a</i> &lt; 0</span>.</p>
+        <div class="btn-group" id="ex42b-pre"></div>
+        <div class="stage">
+          <svg id="ex42b-svg" viewBox="0 0 600 230" aria-label="Distributive law and bracket expansion diagram"></svg>
+          <div class="side">
+            <div class="readout" id="ex42b-out"></div>
+            <div class="controls" id="ex42b-ctl"></div>
+          </div>
+        </div>
+        <p class="think">Set <span class="math"><i>a</i> = &minus;2</span> and <span class="math"><i>c</i> = &minus;3</span>. Why is the expanded constant term <span class="math">+6</span> instead of <span class="math">&minus;6</span> or <span class="math">&minus;3</span>?</p>
+      </div>
+
+      <div class="example">
+        <h4>Worked Example 4.4 &mdash; Equations with brackets</h4>
+        <div class="ex-grid">
+          <div class="ex-col">
+            <p><b>(a)</b> Solve <span class="math">5 &minus; 2(<i>x</i> &minus; 3) = 15</span>.</p>
+            <div class="step-box">
+              <div class="step-row"><span class="math">5 &minus; 2<i>x</i> + 6 = 15</span><span class="step-note">Expand &minus;2(<i>x</i> &minus; 3)</span></div>
+              <div class="step-row"><span class="math">11 &minus; 2<i>x</i> = 15</span><span class="step-note">Combine 5 + 6</span></div>
+              <div class="step-row"><span class="math">&minus;2<i>x</i> = 15 &minus; 11 = 4</span><span class="step-note">Transpose 11</span></div>
+              <div class="step-row"><span class="math"><i>x</i> = &minus;2</span><span class="step-note">Divide by &minus;2</span></div>
+            </div>
+          </div>
+          <div class="ex-col">
+            <p><b>(b)</b> Solve <span class="math">3(2<i>x</i> + 1) = 4(<i>x</i> &minus; 2) + 1</span>.</p>
+            <div class="step-box">
+              <div class="step-row"><span class="math">6<i>x</i> + 3 = 4<i>x</i> &minus; 8 + 1</span><span class="step-note">Remove brackets</span></div>
+              <div class="step-row"><span class="math">6<i>x</i> + 3 = 4<i>x</i> &minus; 7</span><span class="step-note">Simplify R.H.S.</span></div>
+              <div class="step-row"><span class="math">6<i>x</i> &minus; 4<i>x</i> = &minus;7 &minus; 3</span><span class="step-note">Transpose terms</span></div>
+              <div class="step-row"><span class="math">2<i>x</i> = &minus;10 &rArr; <i>x</i> = &minus;5</span><span class="step-note">Divide by 2</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 4.2 C -->
+    <div class="sub" id="s4-2c">
+      <h3><span class="tag">C</span> Eliminating Denominators</h3>
+
+      <div class="concept">
+        <h4>Key idea &mdash; Multiplying every term by the L.C.M.</h4>
+        <p>When an equation has fractional terms or fractional expressions, clear all denominators in one clean step:</p>
+        <ol>
+          <li>Find the <b>L.C.M.</b> of all denominators in the equation.</li>
+          <li>Multiply <b>every single term</b> on both sides (including whole numbers!) by that L.C.M.</li>
+          <li>Wrap any multi-term numerator in <b>brackets</b> before cancelling, e.g. <span class="math">&minus;<span class="frac"><span><i>x</i> &minus; 2</span><span>4</span></span> &times; 12 = &minus;3(<i>x</i> &minus; 2)</span>.</li>
+          <li>Remove brackets, combine like terms, and solve.</li>
+        </ol>
+      </div>
+
+      <div class="explore">
+        <h4>Exploration 4.2C &nbsp;Step-by-Step L.C.M. Equation Solver</h4>
+        <p class="task">Pick an equation with brackets and fractions, then advance step by step from finding the L.C.M. to verifying the final solution. Toggle <b>Show Common Trap</b> to see what goes wrong if you skip brackets or forget to multiply an integer term!</p>
+        <div class="btn-group" id="ex42c-eqs"></div>
+        <div class="stage">
+          <svg id="ex42c-svg" viewBox="0 0 600 245" aria-label="Step-by-step equation solver with L.C.M. denominator clearing"></svg>
+          <div class="side">
+            <div class="readout" id="ex42c-out"></div>
+            <div class="controls" id="ex42c-ctl"></div>
+          </div>
+        </div>
+        <p class="think">In <span class="math"><span class="frac"><span><i>x</i> + 1</span><span>3</span></span> &minus; <span class="frac"><span><i>x</i> &minus; 2</span><span>4</span></span> = 2</span>, why must the right-hand side <span class="math">2</span> also be multiplied by 12? What happens if you omit the brackets around <span class="math">(<i>x</i> &minus; 2)</span>?</p>
+      </div>
+
+      <div class="example">
+        <h4>Worked Example 4.5 &mdash; Eliminating denominators</h4>
+        <p>Solve <span class="math"><span class="frac"><span><i>x</i> + 1</span><span>3</span></span> &minus; <span class="frac"><span><i>x</i> &minus; 2</span><span>4</span></span> = 2</span>.</p>
+        <div class="step-box">
+          <div class="step-row"><span class="math">12 &times; <span class="frac"><span><i>x</i> + 1</span><span>3</span></span> &minus; 12 &times; <span class="frac"><span><i>x</i> &minus; 2</span><span>4</span></span> = 12 &times; 2</span><span class="step-note">Multiply every term by L.C.M.(3, 4) = 12</span></div>
+          <div class="step-row"><span class="math">4(<i>x</i> + 1) &minus; 3(<i>x</i> &minus; 2) = 24</span><span class="step-note">Cancel denominators; keep brackets!</span></div>
+          <div class="step-row"><span class="math">4<i>x</i> + 4 &minus; 3<i>x</i> + 6 = 24</span><span class="step-note">Remove brackets (&minus;3 &times; (&minus;2) = +6)</span></div>
+          <div class="step-row"><span class="math"><i>x</i> + 10 = 24</span><span class="step-note">Combine like terms</span></div>
+          <div class="step-row"><span class="math"><i>x</i> = 14</span><span class="step-note">Transpose +10</span></div>
+        </div>
+        <p class="step-note">Check: <span class="math"><span class="frac"><span>14 + 1</span><span>3</span></span> &minus; <span class="frac"><span>14 &minus; 2</span><span>4</span></span> = 5 &minus; 3 = 2</span> &#10004;</p>
+      </div>
+
+      <div class="ggb-card" data-ggb="ZGYDh58A" data-title="Linear equations with brackets and fractional coefficients." data-author="Lew W. S." data-h="520">
+        <p>Practise generating and solving linear equations with brackets and fractional coefficients step by step.</p>
+      </div>
+
+      <div class="ggb-card" data-ggb="wHdpy5sk" data-title="Basic Linear Equations with fractions. Level 1." data-author="Lew W. S." data-h="520">
+        <p>Solve linear equations involving fractions by clearing denominators and checking your solution.</p>
+      </div>
+
+      <div data-quiz="q4-2bc"></div>
+    </div>
+  </section>
+
+  <!-- ==================== SECTION 4.3 ==================== -->
+  <section class="sec" id="s4-3" data-nav="4.3 Applications">
+    <div class="sec-head"><span class="sec-no">4.3</span><h2>Applications of Linear Equations in One Unknown</h2></div>
+    <p class="obj">Objective: Translate word problems (coins, ages, HK&#36; prices, rectangle perimeter) into linear equations, solve them, and check whether the answers are reasonable.</p>
+
+    <div class="concept">
+      <h4>Key idea &mdash; 5-Step Word-Problem Strategy &amp; Reasonableness Check</h4>
+      <div class="rule-grid">
+        <div class="r-card"><b>1. Let <span class="math"><i>x</i></span> be the unknown</b>Choose a clear unknown with its unit (e.g. &ldquo;Let <span class="math"><i>x</i></span> be the number of HK&#36;5 coins&rdquo;).</div>
+        <div class="r-card"><b>2. Express other quantities</b>Write every related quantity in terms of <span class="math"><i>x</i></span> (e.g. <span class="math">14 &minus; <i>x</i></span>, <span class="math"><i>x</i> + 5</span>, <span class="math">3<i>x</i></span>).</div>
+        <div class="r-card"><b>3. Set up &amp; solve</b>Form an equation from total value, sum of ages, total cost, or perimeter, and solve for <span class="math"><i>x</i></span>.</div>
+        <div class="r-card"><b>4. Check reasonableness!</b>Ask: Must <span class="math"><i>x</i></span> be a positive integer (coins/people)? Must lengths and ages be positive? Does it satisfy the original story?</div>
+      </div>
+    </div>
+
+    <div class="explore">
+      <h4>Exploration 4.3 &nbsp;Bar / Tape Diagram Word-Problem Builder</h4>
+      <p class="task">Switch between four real-life scenarios (<b>Coins</b>, <b>Ages</b>, <b>HK&#36; Prices</b>, and <b>Rectangle Perimeter</b>). Adjust the sliders to see how the tape diagram maps directly to a linear equation, and watch the <b>Reasonableness Checker</b>!</p>
+      <div class="btn-group" id="ex43-tabs"></div>
+      <div class="stage">
+        <svg id="ex43-svg" viewBox="0 0 600 245" aria-label="Interactive bar and tape diagram for linear equation word problems"></svg>
+        <div class="side">
+          <div class="readout" id="ex43-out"></div>
+          <div class="controls" id="ex43-ctl"></div>
+        </div>
+      </div>
+      <p class="think">In the Coins scenario, why are some combinations of total coins and total HK&#36; value mathematically solvable (giving a fraction) yet <b>unreasonable</b> in real life?</p>
+    </div>
+
+    <div class="example">
+      <h4>Worked Example 4.6 &mdash; Four classic S1 word problems</h4>
+      <div class="ex-grid">
+        <div class="ex-col">
+          <p><b>(a) Coins:</b> May has 12 coins consisting of HK&#36;2 and HK&#36;5 coins. The total value is HK&#36;42. Find the number of HK&#36;5 coins.</p>
+          <p>Let <span class="math"><i>x</i></span> be the number of HK&#36;5 coins.<br>Then there are <span class="math">(12 &minus; <i>x</i>)</span> HK&#36;2 coins.</p>
+          <p><span class="math">5<i>x</i> + 2(12 &minus; <i>x</i>) = 42</span><br><span class="math">5<i>x</i> + 24 &minus; 2<i>x</i> = 42 &rArr; 3<i>x</i> = 18 &rArr; <i>x</i> = 6</span></p>
+          <p class="step-note">Reasonable: 6 is a positive integer &le; 12; HK&#36;30 + HK&#36;12 = HK&#36;42. There are 6 HK&#36;5 coins.</p>
+        </div>
+        <div class="ex-col">
+          <p><b>(b) Ages:</b> Leo is 10 years old and his father is 38 years old. In how many years will his father be 3 times as old as Leo?</p>
+          <p>Let <span class="math"><i>x</i></span> be the number of years.</p>
+          <p><span class="math">38 + <i>x</i> = 3(10 + <i>x</i>)</span><br><span class="math">38 + <i>x</i> = 30 + 3<i>x</i> &rArr; 8 = 2<i>x</i> &rArr; <i>x</i> = 4</span></p>
+          <p class="step-note">Check: In 4 years, Leo is 14 and father is 42 (<span class="math">3 &times; 14 = 42</span>). Answer: 4 years.</p>
+        </div>
+        <div class="ex-col">
+          <p><b>(c) Prices (HK&#36;):</b> Tom buys 4 folders at HK&#36;<span class="math"><i>x</i></span> each and a ruler for HK&#36;12, spending HK&#36;60 in total. Find <span class="math"><i>x</i></span>.</p>
+          <p><span class="math">4<i>x</i> + 12 = 60</span><br><span class="math">4<i>x</i> = 48 &rArr; <i>x</i> = 12</span></p>
+          <p class="step-note">Check: <span class="math">4 &times; HK&#36;12 + HK&#36;12 = HK&#36;60</span> (positive price). Each folder costs HK&#36;12.</p>
+        </div>
+        <div class="ex-col">
+          <p><b>(d) Rectangle perimeter:</b> The length of a rectangle is 4 cm longer than its width. Its perimeter is 36 cm. Find its width and length.</p>
+          <p>Let the width be <span class="math"><i>x</i></span> cm; length = <span class="math">(<i>x</i> + 4)</span> cm.</p>
+          <p><span class="math">2[<i>x</i> + (<i>x</i> + 4)] = 36</span><br><span class="math">2(2<i>x</i> + 4) = 36 &rArr; 2<i>x</i> + 4 = 18 &rArr; <i>x</i> = 7</span></p>
+          <p class="step-note">Check: Width = 7 cm, Length = 11 cm (both &gt; 0); Perimeter = <span class="math">2(7 + 11) = 36</span> cm.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="ggb-card" data-ggb="ndxzzmmj" data-title="Reasoning about Equations and Tape Diagrams Part 1: IM 7.6.4" data-author="GeoGebra Classroom Activities, IM 6-8 Math" data-h="520">
+      <p>Match tape diagrams to word stories and linear equations, then solve for the unknown part.</p>
+    </div>
+
+    <div class="ggb-card" data-ggb="DCeRDMxY" data-title="Linear Equation Word Problems: Friends and Money (Mild)" data-author="Tim Brzezinski" data-h="520">
+      <p>Set up and solve word problems involving friends and money amounts using linear equations.</p>
+    </div>
+
+    <div class="ggb-card" data-ggb="r6MqGssw" data-title="Perimeter of a Rectangle: Solving Linear Equations" data-author="Tim Brzezinski" data-h="520">
+      <p>Use the rectangle perimeter formula to form a linear equation and find the unknown side lengths.</p>
+    </div>
+
+    <div data-quiz="q4-3"></div>
+  </section>
+
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <span>&larr; <a href="../s1-ch03-introduction-to-algebra/index.html">Chapter 3: Introduction to Algebra</a></span>
+    <span><a href="../s1-ch05-introduction-to-geometry/index.html">Chapter 5: Introduction to Geometry</a> &rarr;</span>
+  </div>
+</footer>
+<div id="mx-errors" role="alert" hidden></div>
+
+<script>
+/* =====================================================================
+   F2 MATH INTERACTIVE — SHARED TOOLKIT "MX" v1
+   Keep this <script> block IDENTICAL in every chapter (copy verbatim).
+   RULES: no template literals, no literal dollar sign anywhere.
+   ===================================================================== */
+(function(){
+'use strict';
+var MX = window.MX = {};
+MX.errors = [];
+function showErr(msg){
+  MX.errors.push(msg);
+  var b = document.getElementById('mx-errors');
+  if (b){ b.hidden = false; b.textContent = 'Script error: ' + MX.errors.join(' | '); }
+}
+MX.reportError = showErr;
+window.addEventListener('error', function(e){ showErr(String(e.message || e)); });
+
+/* ---- DOM helpers ---- */
+MX.q = function(s, r){ return (r || document).querySelector(s); };
+MX.qa = function(s, r){ return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
+MX.el = function(tag, attrs, html){
+  var e = document.createElement(tag);
+  if (attrs){ for (var k in attrs){ if (k === 'class') e.className = attrs[k]; else e.setAttribute(k, attrs[k]); } }
+  if (html != null) e.innerHTML = html;
+  return e;
+};
+MX.NS = 'http://www.w3.org/2000/svg';
+MX.svg = function(tag, attrs, parent){
+  var e = document.createElementNS(MX.NS, tag);
+  if (attrs){ for (var k in attrs) e.setAttribute(k, attrs[k]); }
+  if (parent) parent.appendChild(e);
+  return e;
+};
+MX.attr = function(e, attrs){ for (var k in attrs) e.setAttribute(k, attrs[k]); return e; };
+MX.clear = function(e){ while (e.firstChild) e.removeChild(e.firstChild); return e; };
+
+/* ---- number helpers (output HTML strings) ---- */
+MX.clamp = function(x, a, b){ return Math.max(a, Math.min(b, x)); };
+MX.round = function(x, dp){ var p = Math.pow(10, dp || 0); return Math.round(x * p) / p; };
+MX.gcd = function(a, b){ a = Math.abs(a); b = Math.abs(b); while (b){ var t = b; b = a % b; a = t; } return a; };
+MX.lcm = function(a, b){ return Math.abs(a * b) / MX.gcd(a, b); };
+/* MX.num(x, dp): rounds to dp (default 2), drops trailing zeros, uses &minus; */
+MX.num = function(x, dp){
+  if (dp == null) dp = 2;
+  var r = MX.round(x, dp);
+  if (r === 0) return '0';
+  var s = String(Math.abs(r));
+  return (r < 0 ? '&minus;' : '') + s;
+};
+/* MX.fixed(x, dp): fixed decimals, uses &minus; */
+MX.fixed = function(x, dp){
+  var s = Math.abs(x).toFixed(dp);
+  return (x < 0 && Number(s) !== 0 ? '&minus;' : '') + s;
+};
+MX.frac = function(n, d){ return '<span class="frac"><span>' + n + '</span><span>' + d + '</span></span>'; };
+MX.sqrt = function(x){ return '<span class="sqrt">&radic;<span>' + x + '</span></span>'; };
+MX.v = function(name){ return '<i>' + name + '</i>'; };
+/* signed term for building expressions: MX.signed(-3) -> " &minus; 3", MX.signed(3) -> " + 3" */
+MX.signed = function(x, dp){ return (x < 0 ? ' &minus; ' : ' + ') + MX.num(Math.abs(x), dp); };
+
+/* ---- geometry helpers ---- */
+MX.rad = function(d){ return d * Math.PI / 180; };
+MX.deg = function(r){ return r * 180 / Math.PI; };
+MX.dist = function(a, b){ return Math.hypot(a.x - b.x, a.y - b.y); };
+MX.mid = function(a, b){ return { x: (a.x + b.x) / 2, y: (a.y + b.y) / 2 }; };
+/* angle ABC (at vertex B) in degrees, 0..180 */
+MX.angle = function(A, B, C){
+  var v1x = A.x - B.x, v1y = A.y - B.y, v2x = C.x - B.x, v2y = C.y - B.y;
+  var c = (v1x * v2x + v1y * v2y) / (Math.hypot(v1x, v1y) * Math.hypot(v2x, v2y) || 1);
+  return MX.deg(Math.acos(MX.clamp(c, -1, 1)));
+};
+/* SVG path for an angle arc at B between rays BA and BC, radius r */
+MX.arcPath = function(A, B, C, r){
+  var a1 = Math.atan2(A.y - B.y, A.x - B.x), a2 = Math.atan2(C.y - B.y, C.x - B.x);
+  var d = a2 - a1; while (d <= -Math.PI) d += 2 * Math.PI; while (d > Math.PI) d -= 2 * Math.PI;
+  var p1 = { x: B.x + r * Math.cos(a1), y: B.y + r * Math.sin(a1) };
+  var p2 = { x: B.x + r * Math.cos(a1 + d), y: B.y + r * Math.sin(a1 + d) };
+  return 'M' + B.x + ' ' + B.y + ' L' + p1.x + ' ' + p1.y + ' A' + r + ' ' + r + ' 0 0 ' + (d > 0 ? 1 : 0) + ' ' + p2.x + ' ' + p2.y + ' Z';
+};
+/* point on the angle bisector at B, distance r (for placing angle labels) */
+MX.bisectorPoint = function(A, B, C, r){
+  var a1 = Math.atan2(A.y - B.y, A.x - B.x), a2 = Math.atan2(C.y - B.y, C.x - B.x);
+  var d = a2 - a1; while (d <= -Math.PI) d += 2 * Math.PI; while (d > Math.PI) d -= 2 * Math.PI;
+  var m = a1 + d / 2;
+  return { x: B.x + r * Math.cos(m), y: B.y + r * Math.sin(m) };
+};
+
+/* ---- pointer / dragging ---- */
+MX.pointer = function(svg, evt){
+  var pt = svg.createSVGPoint(); pt.x = evt.clientX; pt.y = evt.clientY;
+  var m = svg.getScreenCTM(); if (!m) return { x: 0, y: 0 };
+  var p = pt.matrixTransform(m.inverse());
+  return { x: p.x, y: p.y };
+};
+/* MX.draggable(svg, element, { onMove: function(x,y){}, constrain: function(x,y){ return {x:..,y:..}; }, onEnd: fn }) */
+MX.draggable = function(svg, el, opts){
+  var active = false;
+  el.classList.add('drag'); el.style.touchAction = 'none';
+  el.addEventListener('pointerdown', function(e){ active = true; el.classList.add('dragging'); try { el.setPointerCapture(e.pointerId); } catch (err) {} e.preventDefault(); });
+  el.addEventListener('pointermove', function(e){
+    if (!active) return;
+    var p = MX.pointer(svg, e);
+    if (opts.constrain){ var c = opts.constrain(p.x, p.y); if (c) p = c; }
+    opts.onMove(p.x, p.y);
+  });
+  function end(){ if (active){ active = false; el.classList.remove('dragging'); if (opts.onEnd) opts.onEnd(); } }
+  el.addEventListener('pointerup', end); el.addEventListener('pointercancel', end);
+};
+
+/* ---- sliders ----
+   MX.slider(parentOrSelector, {label, min, max, step, value, format: fn(v)->html, onInput: fn(v)})
+   Calls onInput once immediately (unless silent:true). Returns the <input>. */
+MX.slider = function(parent, o){
+  var p = typeof parent === 'string' ? MX.q(parent) : parent;
+  var wrap = MX.el('label', { 'class': 'slider' });
+  wrap.appendChild(MX.el('span', { 'class': 'sl-lab' }, o.label || ''));
+  var inp = MX.el('input', { type: 'range', min: o.min, max: o.max, step: o.step || 1, value: o.value });
+  var out = MX.el('output', { 'class': 'sl-val' });
+  wrap.appendChild(inp); wrap.appendChild(out); p.appendChild(wrap);
+  function showVal(){ var v = parseFloat(inp.value); out.innerHTML = o.format ? o.format(v) : String(v); }
+  function upd(){ showVal(); if (o.onInput) o.onInput(parseFloat(inp.value)); }
+  inp.addEventListener('input', upd);
+  inp.refresh = upd;
+  showVal();
+  if (!o.silent && o.onInput) o.onInput(parseFloat(inp.value));
+  return inp;
+};
+
+/* ---- storage & progress ---- */
+var store = (function(){ try { var k = '__mx'; localStorage.setItem(k, k); localStorage.removeItem(k); return localStorage; } catch (e) { return null; } })();
+MX.store = store;
+MX.chapter = document.body.getAttribute('data-chapter') || 'unknown';
+var KEY = 'f2math:' + MX.chapter;
+var prog = { done: {} };
+try { if (store){ var saved = JSON.parse(store.getItem(KEY) || 'null'); if (saved && saved.done) prog.done = saved.done; } } catch (e) {}
+function updateProgress(){
+  var items = MX.qa('.q-item');
+  var n = 0;
+  items.forEach(function(it){ if (prog.done[it.getAttribute('data-qid')]){ n++; it.classList.add('done'); } });
+  var pill = document.getElementById('mx-prog');
+  if (pill) pill.textContent = 'Quick checks: ' + n + '/' + items.length;
+  if (store){ try { store.setItem(KEY, JSON.stringify({ done: prog.done, count: n, total: items.length, updated: Date.now() })); } catch (e) {} }
+}
+MX.markDone = function(qid){ prog.done[qid] = 1; updateProgress(); };
+
+/* ---- quick-check quiz ----
+   MX.quiz('q1-2a', [ item, ... ])  renders into <div data-quiz="q1-2a"></div>
+   item (multiple choice): { level:1|2, question_html, options:[html,...], answer: index, solution_html }
+   item (numeric):         { level, question_html, answer: number | [numbers], tol: 0.01, unit_html, solution_html }
+   item (short text):      { level, question_html, accept: ['3:4', ...], solution_html }   (compared ignoring spaces/case)
+   Numeric answers accept decimals, negatives and fractions such as 3/4 or -5/2. */
+function parseNum(s){
+  s = String(s).replace(/\s+/g, '').replace(/\u2212/g, '-');
+  if (s === '') return NaN;
+  if (s.indexOf('/') > 0){ var p = s.split('/'); if (p.length === 2) return parseFloat(p[0]) / parseFloat(p[1]); return NaN; }
+  return Number(s);
+}
+MX.parseNum = parseNum;
+function norm(s){ return String(s).toLowerCase().replace(/\s+/g, '').replace(/\u2212/g, '-'); }
+MX.quiz = function(id, items){
+  var box = MX.q('[data-quiz="' + id + '"]');
+  if (!box){ showErr('Quiz container missing: ' + id); return; }
+  box.classList.add('quiz');
+  box.appendChild(MX.el('div', { 'class': 'quiz-head' }, '&#10003; Quick Check'));
+  items.forEach(function(it, i){
+    var qid = id + '-' + (i + 1);
+    var card = MX.el('div', { 'class': 'q-item', 'data-qid': qid });
+    var lv = it.level ? '<span class="lv lv' + it.level + '">Level ' + it.level + '</span>' : '';
+    card.innerHTML = '<div class="q-top"><span class="q-no">Q' + (i + 1) + '</span>' + lv + '</div><div class="q-text">' + it.question_html + '</div>';
+    var fb = MX.el('div', { 'class': 'q-fb', 'aria-live': 'polite' }); fb.hidden = true;
+    var sol = MX.el('div', { 'class': 'q-sol' }, '<b>Solution</b><div>' + (it.solution_html || '') + '</div>'); sol.hidden = true;
+    var showBtn = MX.el('button', { 'class': 'btn ghost sm q-show', type: 'button' }, 'Show solution'); showBtn.hidden = true;
+    showBtn.addEventListener('click', function(){ sol.hidden = false; showBtn.hidden = true; });
+    function win(){ card.classList.add('answered'); fb.hidden = false; fb.className = 'q-fb ok'; fb.innerHTML = '&#10004; Correct!'; sol.hidden = false; showBtn.hidden = true; MX.markDone(qid); }
+    function lose(msg){ fb.hidden = false; fb.className = 'q-fb bad'; fb.innerHTML = msg || '&#10008; Not quite &mdash; try again.'; if (sol.hidden) showBtn.hidden = false; }
+    if (it.options){
+      var opts = MX.el('div', { 'class': 'q-opts' });
+      it.options.forEach(function(o, j){
+        var b = MX.el('button', { 'class': 'q-opt', type: 'button' }, '<span class="q-letter">' + String.fromCharCode(65 + j) + '</span><span>' + o + '</span>');
+        b.addEventListener('click', function(){
+          if (card.classList.contains('answered')) return;
+          if (j === it.answer){ b.classList.add('right'); MX.qa('.q-opt', opts).forEach(function(x){ x.disabled = true; }); win(); }
+          else { b.classList.add('wrong'); b.disabled = true; lose(); }
+        });
+        opts.appendChild(b);
+      });
+      card.appendChild(opts);
+    } else {
+      var row = MX.el('div', { 'class': 'q-input' });
+      var inp = MX.el('input', { type: 'text', inputmode: it.accept ? 'text' : 'decimal', placeholder: 'Your answer', 'aria-label': 'Answer' });
+      var chk = MX.el('button', { 'class': 'btn sm', type: 'button' }, 'Check');
+      row.appendChild(inp);
+      if (it.unit_html) row.appendChild(MX.el('span', null, it.unit_html));
+      row.appendChild(chk);
+      card.appendChild(row);
+      var check = function(){
+        if (card.classList.contains('answered')) return;
+        var ok = false;
+        if (it.accept){ var u = norm(inp.value); ok = it.accept.some(function(a){ return norm(a) === u; }); }
+        else {
+          var v = parseNum(inp.value);
+          if (isNaN(v)){ lose('Please enter a number (decimals or fractions like 3/4).'); return; }
+          var tol = it.tol != null ? it.tol : 1e-6;
+          var ans = [].concat(it.answer);
+          ok = ans.some(function(a){ return Math.abs(v - a) <= tol; });
+        }
+        if (ok){ inp.disabled = true; chk.disabled = true; win(); } else lose();
+      };
+      chk.addEventListener('click', check);
+      inp.addEventListener('keydown', function(e){ if (e.key === 'Enter' && !e.isComposing && e.keyCode !== 229){ e.preventDefault(); check(); } });
+    }
+    card.appendChild(fb); card.appendChild(showBtn); card.appendChild(sol);
+    box.appendChild(card);
+  });
+};
+
+/* ---- GeoGebra sample cards (lazy-loaded; page works fully offline without them) ----
+   <div class="ggb-card" data-ggb="MATERIAL_ID" data-w="1000" data-h="690" data-title="..." data-author="..."><p>Task...</p></div> */
+MX.ggbInit = function(){
+  MX.qa('.ggb-card[data-ggb]').forEach(function(c){
+    if (c.getAttribute('data-ready')) return;
+    c.setAttribute('data-ready', '1');
+    var id = c.getAttribute('data-ggb');
+    var title = c.getAttribute('data-title') || 'GeoGebra applet';
+    var author = c.getAttribute('data-author');
+    var rawW = parseInt(c.getAttribute('data-w') || '0', 10);
+    var nh = parseInt(c.getAttribute('data-h') || '520', 10);
+    var stb = c.getAttribute('data-stb') === '1';
+    var ai = c.getAttribute('data-ai') === '1';
+    var mb = c.getAttribute('data-mb') === '1';
+    var sri = c.getAttribute('data-sri') !== '0';
+    var sdz = c.getAttribute('data-sdz') !== '0';
+    var url = 'https://www.geogebra.org/m/' + id;
+    var task = c.innerHTML;
+    c.innerHTML = '<div class="ggb-head"><span class="ggb-badge">GeoGebra</span><b></b>' + (author ? '<span class="ggb-by"></span>' : '') + '</div>' +
+      '<div class="ggb-task">' + task + '</div>' +
+      '<div class="ggb-actions"><button class="btn ggb-load" type="button">&#9654; Load applet here</button>' +
+      '<a class="btn ghost" target="_blank" rel="noopener">Open on geogebra.org &#8599;</a><span class="ggb-note">Requires internet</span></div>' +
+      '<div class="ggb-frame" hidden></div><div class="ggb-scale-note" hidden></div>';
+    c.querySelector('.ggb-head b').textContent = title;
+    if (author) c.querySelector('.ggb-by').textContent = 'by ' + author;
+    c.querySelector('a.btn').setAttribute('href', url);
+    c.querySelector('.ggb-load').addEventListener('click', function(){
+      var f = c.querySelector('.ggb-frame');
+      var note = c.querySelector('.ggb-scale-note');
+      f.hidden = false;
+      var availW = Math.max(260, Math.floor((c.clientWidth || 720) - 34));
+      var nw = rawW > 0 ? rawW : Math.max(850, Math.min(1000, availW));
+      var extraH = (stb ? 54 : 0) + (ai ? 46 : 0) + (mb ? 40 : 0);
+      var totalH = nh + extraH;
+      var src = 'https://www.geogebra.org/material/iframe/id/' + id + '/width/' + nw + '/height/' + totalH +
+        '/border/888888/sfsb/true/smb/' + (mb ? 'true' : 'false') +
+        '/stb/' + (stb ? 'true' : 'false') + '/stbh/false' +
+        '/ai/' + (ai ? 'true' : 'false') + '/asb/false' +
+        '/sri/' + (sri ? 'true' : 'false') + '/rc/false/ld/false' +
+        '/sdz/' + (sdz ? 'true' : 'false') + '/ctl/false';
+      MX.clear(f);
+      var fr = MX.el('iframe', { src: src, width: nw, height: totalH, allowfullscreen: '', title: title, loading: 'lazy' });
+      fr.style.width = nw + 'px';
+      fr.style.height = totalH + 'px';
+      f.appendChild(fr);
+      function fit(){
+        if (f.hidden || !fr.parentNode) return;
+        var cur = Math.max(260, Math.floor((c.clientWidth || nw) - 34));
+        var sc = Math.min(1, cur / nw);
+        f.style.width = Math.round(nw * sc) + 'px';
+        f.style.height = Math.round(totalH * sc) + 'px';
+        fr.style.transform = sc < 0.999 ? 'scale(' + sc.toFixed(4) + ')' : 'none';
+        if (note){
+          if (sc < 0.65){
+            note.hidden = false;
+            note.textContent = 'Scaled to ' + Math.round(sc * 100) + '% to show full figure \u2014 use Fullscreen or Open on geogebra.org for larger controls.';
+          } else {
+            note.hidden = true;
+          }
+        }
+      }
+      c._mxFit = fit;
+      fit();
+      if (!c._mxFitWired){
+        c._mxFitWired = true;
+        if (window.ResizeObserver){
+          var ro = new ResizeObserver(function(){ if (c._mxFit) c._mxFit(); });
+          ro.observe(c);
+        } else {
+          var rt = null;
+          window.addEventListener('resize', function(){ clearTimeout(rt); rt = setTimeout(function(){ if (c._mxFit) c._mxFit(); }, 120); });
+        }
+      }
+      this.innerHTML = '&#8635; Reload applet';
+    });
+  });
+};
+
+/* ---- section nav with scroll-spy (native CSS scroll-target-group + IO fallback) ---- */
+MX.navInit = function(){
+  var nav = document.getElementById('secnav-in'); if (!nav) return;
+  var secs = MX.qa('main section.sec[id]');
+  var links = {};
+  secs.forEach(function(s){ var a = MX.el('a', { href: '#' + s.id }); a.textContent = s.getAttribute('data-nav') || s.id; nav.appendChild(a); links[s.id] = a; });
+  if (window.CSS && CSS.supports && CSS.supports('scroll-target-group: auto')) return;
+  if (!('IntersectionObserver' in window)) return;
+  var io = new IntersectionObserver(function(ents){
+    ents.forEach(function(en){
+      if (en.isIntersecting){
+        MX.qa('a', nav).forEach(function(a){ a.classList.remove('on'); });
+        var a = links[en.target.id]; if (a){ a.classList.add('on'); if (a.scrollIntoView && nav.scrollWidth > nav.clientWidth) nav.scrollLeft = a.offsetLeft - 40; }
+      }
+    });
+  }, { rootMargin: '-30% 0px -60% 0px' });
+  secs.forEach(function(s){ io.observe(s); });
+};
+
+/* ---- font size (projector mode, respects OS root font scale via %) ---- */
+function fontInit(){
+  var pct = 100;
+  try { if (store && store.getItem('f2math:fsPct')) pct = parseFloat(store.getItem('f2math:fsPct')) || 100; } catch (e) {}
+  function apply(){ document.documentElement.style.fontSize = pct + '%'; }
+  apply();
+  MX.qa('[data-fs]').forEach(function(b){
+    b.addEventListener('click', function(){
+      pct = MX.clamp(pct + 12.5 * parseInt(b.getAttribute('data-fs'), 10), 75, 175); apply();
+      try { if (store) store.setItem('f2math:fsPct', String(pct)); } catch (e) {}
+    });
+  });
+}
+
+/* ---- theme toggle (syncs meta[name="color-scheme"] and localStorage) ---- */
+function themeInit(){
+  var btn = document.getElementById('mx-theme');
+  var meta = MX.q('meta[name="color-scheme"]');
+  if (!btn || !meta) return;
+  var modes = ['light dark', 'light', 'dark'];
+  var labels = { 'light dark': 'Theme: Auto', 'light': 'Theme: Light', 'dark': 'Theme: Dark' };
+  var cur = meta.getAttribute('content') || 'light dark';
+  if (modes.indexOf(cur) < 0) cur = 'light dark';
+  function apply(){
+    meta.setAttribute('content', cur);
+    btn.textContent = labels[cur];
+  }
+  apply();
+  btn.addEventListener('click', function(){
+    cur = modes[(modes.indexOf(cur) + 1) % modes.length];
+    apply();
+    try { if (store){ if (cur === 'light dark') store.removeItem('f2math:theme'); else store.setItem('f2math:theme', cur); } } catch (e) {}
+  });
+}
+
+MX.navInit();
+fontInit();
+themeInit();
+document.addEventListener('DOMContentLoaded', function(){
+  MX.ggbInit();
+  updateProgress();
+  document.body.setAttribute('data-mx-ready', '1');
+});
+})();
+</script>
+
+<script>
+/* =====================================================================
+   CHAPTER SCRIPT — activities and quizzes for Chapter 4.
+   ES5 only, no template literals, no literal dollar sign anywhere.
+   ===================================================================== */
+(function(){
+'use strict';
+
+function sgnMinus(s){ return String(s).replace(/-/g, '\u2212'); }
+
+/* ---------- Exploration 4.1A: Pan-Balance Scale Lab ---------- */
+function ex41a(){
+  var svg = document.getElementById('ex41a-svg');
+  var eqBox = document.getElementById('ex41a-eqs');
+  var out = document.getElementById('ex41a-out');
+  var ctl = document.getElementById('ex41a-ctl');
+
+  var EQS = [
+    { label: '2<i>x</i> + 3 = 9', a: 2, b: 3, c: 9, sol: 3 },
+    { label: '3<i>x</i> + 1 = 10', a: 3, b: 1, c: 10, sol: 3 },
+    { label: '2<i>x</i> &minus; 4 = 6', a: 2, b: -4, c: 6, sol: 5 },
+    { label: '4<i>x</i> + 2 = 14', a: 4, b: 2, c: 14, sol: 3 },
+    { label: '<span class="frac"><span><i>x</i></span><span>2</span></span> + 3 = 5', a: 0.5, b: 3, c: 5, sol: 4 }
+  ];
+
+  var curIdx = 0;
+  var state = { la: 2, lb: 3, ra: 0, rb: 9, target: 'both', hist: [] };
+
+  /* Build SVG layers first */
+  MX.svg('rect', { x: 220, y: 288, width: 160, height: 14, rx: 6, fill: '#475569' }, svg);
+  MX.svg('polygon', { points: '275,288 325,288 300,160', fill: '#64748b' }, svg);
+  MX.svg('circle', { cx: 300, cy: 155, r: 9, fill: '#f97316', stroke: '#ffffff', 'stroke-width': 2.5 }, svg);
+
+  var statusPill = MX.svg('rect', { x: 185, y: 12, width: 230, height: 28, rx: 14, fill: '#dcfce7', stroke: '#15803d', 'stroke-width': 1.5 }, svg);
+  var statusTxt = MX.svg('text', { x: 300, y: 31, 'text-anchor': 'middle', 'font-size': 13, 'font-weight': 700, fill: '#15803d' }, svg);
+
+  var beamG = MX.svg('g', { id: 'ex41a-beam' }, svg);
+  MX.svg('line', { x1: 125, y1: 155, x2: 475, y2: 155, stroke: '#1e293b', 'stroke-width': 6, 'stroke-linecap': 'round' }, beamG);
+  MX.svg('circle', { cx: 125, cy: 155, r: 5, fill: '#1e293b' }, beamG);
+  MX.svg('circle', { cx: 475, cy: 155, r: 5, fill: '#1e293b' }, beamG);
+
+  var leftPanG = MX.svg('g', { id: 'ex41a-lpan' }, beamG);
+  var rightPanG = MX.svg('g', { id: 'ex41a-rpan' }, beamG);
+
+  function buildPan(g, cx){
+    MX.svg('line', { x1: cx, y1: 155, x2: cx - 68, y2: 222, stroke: '#94a3b8', 'stroke-width': 2 }, g);
+    MX.svg('line', { x1: cx, y1: 155, x2: cx + 68, y2: 222, stroke: '#94a3b8', 'stroke-width': 2 }, g);
+    MX.svg('path', { d: 'M' + (cx - 78) + ' 222 L' + (cx + 78) + ' 222 L' + (cx + 66) + ' 234 L' + (cx - 66) + ' 234 Z', fill: '#cbd5e1', stroke: '#475569', 'stroke-width': 1.5 }, g);
+    var blocks = MX.svg('g', {}, g);
+    var lbl = MX.svg('text', { x: cx, y: 254, 'text-anchor': 'middle', 'font-size': 15, 'font-weight': 700, fill: '#1e293b' }, g);
+    return { blocks: blocks, lbl: lbl };
+  }
+  var leftUI = buildPan(leftPanG, 125);
+  var rightUI = buildPan(rightPanG, 475);
+
+  function fmtCoefHtml(a){
+    var r = MX.round(a, 4);
+    if (Math.abs(r - 0.5) < 1e-6) return '<span class="frac"><span>1</span><span>2</span></span>';
+    if (Math.abs(r + 0.5) < 1e-6) return '&minus;<span class="frac"><span>1</span><span>2</span></span>';
+    if (Math.abs(r - 1) < 1e-6) return '';
+    if (Math.abs(r + 1) < 1e-6) return '&minus;';
+    return MX.num(r, 2);
+  }
+  function fmtSideHtml(a, b){
+    var ar = MX.round(a, 4), br = MX.round(b, 4);
+    var parts = [];
+    if (Math.abs(ar) > 1e-6){
+      if (Math.abs(ar - 0.5) < 1e-6) parts.push('<span class="frac"><span><i>x</i></span><span>2</span></span>');
+      else if (Math.abs(ar + 0.5) < 1e-6) parts.push('&minus;<span class="frac"><span><i>x</i></span><span>2</span></span>');
+      else parts.push(fmtCoefHtml(ar) + '<i>x</i>');
+    }
+    if (Math.abs(br) > 1e-6){
+      if (parts.length === 0) parts.push(MX.num(br, 2));
+      else parts.push(br < 0 ? ' &minus; ' + MX.num(Math.abs(br), 2) : ' + ' + MX.num(br, 2));
+    }
+    if (parts.length === 0) return '0';
+    return parts.join('');
+  }
+  function fmtSideSvg(a, b){
+    var ar = MX.round(a, 3), br = MX.round(b, 3);
+    var s = '';
+    if (Math.abs(ar) > 1e-6){
+      if (Math.abs(ar - 0.5) < 1e-6) s += 'x/2';
+      else if (Math.abs(ar + 0.5) < 1e-6) s += '\u2212x/2';
+      else if (Math.abs(ar - 1) < 1e-6) s += 'x';
+      else if (Math.abs(ar + 1) < 1e-6) s += '\u2212x';
+      else s += sgnMinus(MX.round(ar, 2)) + 'x';
+    }
+    if (Math.abs(br) > 1e-6){
+      var absB = MX.round(Math.abs(br), 2);
+      if (!s) s += (br < 0 ? '\u2212' : '') + absB;
+      else s += (br < 0 ? ' \u2212 ' : ' + ') + absB;
+    }
+    return s || '0';
+  }
+
+  function drawBlocks(g, a, b, cx){
+    MX.clear(g);
+    var ar = MX.round(a, 4), br = MX.round(b, 4);
+    var items = [];
+    if (Math.abs(ar) > 1e-6){
+      if (Math.abs(ar - Math.round(ar)) < 1e-6 && Math.abs(ar) <= 5){
+        var cnt = Math.abs(Math.round(ar));
+        for (var i = 0; i < cnt; i++) items.push({ t: ar > 0 ? 'x' : '-x' });
+      } else {
+        items.push({ t: 'ax', label: fmtSideSvg(ar, 0) });
+      }
+    }
+    if (Math.abs(br) > 1e-6){
+      if (Math.abs(br - Math.round(br)) < 1e-6 && Math.abs(br) <= 8){
+        var ucnt = Math.abs(Math.round(br));
+        for (var j = 0; j < ucnt; j++) items.push({ t: br > 0 ? '1' : '-1' });
+      } else {
+        items.push({ t: 'num', label: (br > 0 ? '+' : '\u2212') + MX.round(Math.abs(br), 2), neg: br < 0 });
+      }
+    }
+    var cols = 4, cellW = 30, cellH = 22;
+    for (var k = 0; k < items.length; k++){
+      var col = k % cols, row = Math.floor(k / cols);
+      var rowCount = Math.min(cols, items.length - row * cols);
+      var bx = cx - (rowCount * cellW) / 2 + col * cellW + 2;
+      var by = 220 - (row + 1) * (cellH + 3);
+      var it = items[k];
+      if (it.t === 'x' || it.t === '-x'){
+        MX.svg('rect', { x: bx, y: by, width: 26, height: cellH, rx: 5, fill: it.t === 'x' ? '#f97316' : '#ef4444', stroke: '#ffffff', 'stroke-width': 1.2 }, g);
+        var tx = MX.svg('text', { x: bx + 13, y: by + 15, 'text-anchor': 'middle', 'font-size': 12, 'font-weight': 700, fill: '#ffffff', 'font-style': 'italic' }, g);
+        tx.textContent = it.t === 'x' ? 'x' : '\u2212x';
+      } else if (it.t === 'ax'){
+        MX.svg('rect', { x: bx - 4, y: by, width: 34, height: cellH, rx: 5, fill: '#ea580c', stroke: '#ffffff', 'stroke-width': 1.2 }, g);
+        var tax = MX.svg('text', { x: bx + 13, y: by + 15, 'text-anchor': 'middle', 'font-size': 11, 'font-weight': 700, fill: '#ffffff' }, g);
+        tax.textContent = it.label;
+      } else if (it.t === '1' || it.t === '-1'){
+        MX.svg('rect', { x: bx + 3, y: by + 2, width: 20, height: 18, rx: 4, fill: it.t === '1' ? '#2563eb' : '#dc2626', stroke: '#ffffff', 'stroke-width': 1 }, g);
+        var tu = MX.svg('text', { x: bx + 13, y: by + 15, 'text-anchor': 'middle', 'font-size': 11, 'font-weight': 700, fill: '#ffffff' }, g);
+        tu.textContent = it.t === '1' ? '+1' : '\u22121';
+      } else {
+        MX.svg('rect', { x: bx - 6, y: by, width: 38, height: cellH, rx: 5, fill: it.neg ? '#dc2626' : '#2563eb', stroke: '#ffffff', 'stroke-width': 1.2 }, g);
+        var tn = MX.svg('text', { x: bx + 13, y: by + 15, 'text-anchor': 'middle', 'font-size': 11, 'font-weight': 700, fill: '#ffffff' }, g);
+        tn.textContent = it.label;
+      }
+    }
+  }
+
+  function render(){
+    var eq = EQS[curIdx];
+    var lVal = state.la * eq.sol + state.lb;
+    var rVal = state.ra * eq.sol + state.rb;
+    var diff = lVal - rVal;
+    var balanced = Math.abs(diff) < 1e-5;
+    var ang = balanced ? 0 : (diff > 0 ? -MX.clamp(diff * 2.3, 4, 15) : MX.clamp(-diff * 2.3, 4, 15));
+
+    beamG.setAttribute('transform', 'rotate(' + ang + ', 300, 155)');
+    leftPanG.setAttribute('transform', 'rotate(' + (-ang) + ', 125, 155)');
+    rightPanG.setAttribute('transform', 'rotate(' + (-ang) + ', 475, 155)');
+
+    drawBlocks(leftUI.blocks, state.la, state.lb, 125);
+    drawBlocks(rightUI.blocks, state.ra, state.rb, 475);
+    leftUI.lbl.textContent = fmtSideSvg(state.la, state.lb);
+    rightUI.lbl.textContent = fmtSideSvg(state.ra, state.rb);
+
+    if (balanced){
+      MX.attr(statusPill, { fill: '#dcfce7', stroke: '#15803d' });
+      MX.attr(statusTxt, { fill: '#15803d' });
+      statusTxt.textContent = 'BALANCED (L.H.S. = R.H.S.)';
+    } else {
+      MX.attr(statusPill, { fill: '#fee2e2', stroke: '#b91c1c' });
+      MX.attr(statusTxt, { fill: '#b91c1c' });
+      statusTxt.textContent = diff > 0 ? 'TILTED! Left pan is heavier' : 'TILTED! Right pan is heavier';
+    }
+
+    var solved = balanced && ((Math.abs(state.la - 1) < 1e-5 && Math.abs(state.lb) < 1e-5 && Math.abs(state.ra) < 1e-5) ||
+      (Math.abs(state.ra - 1) < 1e-5 && Math.abs(state.rb) < 1e-5 && Math.abs(state.la) < 1e-5));
+    var eqSym = balanced ? '=' : '&ne;';
+    var html = '<div><b>Current state:</b> <span class="math">' + fmtSideHtml(state.la, state.lb) + ' ' + eqSym + ' ' + fmtSideHtml(state.ra, state.rb) + '</span></div>';
+    html += '<div style="margin-top:6px">' + (balanced ? '<span class="badge-ok">Scale is level!</span>' : '<span class="badge-bad">Unbalanced! Apply the same step to the other side or Undo.</span>') + '</div>';
+    if (solved){
+      html += '<div style="margin-top:8px" class="ok-text">Solved! <span class="math"><i>x</i> = ' + MX.num(eq.sol, 2) + '</span> &nbsp; (Check: L.H.S. = R.H.S. when <span class="math"><i>x</i> = ' + MX.num(eq.sol, 2) + '</span>)</div>';
+    }
+    out.innerHTML = html;
+  }
+
+  function applyOp(op, val){
+    state.hist.push({ la: state.la, lb: state.lb, ra: state.ra, rb: state.rb });
+    function doSide(a, b){
+      if (op === 'add') return { a: a, b: b + val };
+      if (op === 'mul') return { a: a * val, b: b * val };
+      if (op === 'div') return { a: a / val, b: b / val };
+      return { a: a, b: b };
+    }
+    if (state.target === 'both' || state.target === 'left'){
+      var nl = doSide(state.la, state.lb);
+      state.la = nl.a; state.lb = nl.b;
+    }
+    if (state.target === 'both' || state.target === 'right'){
+      var nr = doSide(state.ra, state.rb);
+      state.ra = nr.a; state.rb = nr.b;
+    }
+    render();
+  }
+
+  function loadEq(idx){
+    curIdx = idx;
+    var eq = EQS[idx];
+    state.la = eq.a; state.lb = eq.b; state.ra = 0; state.rb = eq.c; state.hist = [];
+    MX.qa('.btn.chip', eqBox).forEach(function(b, i){ b.classList.toggle('on', i === idx); });
+    render();
+  }
+
+  EQS.forEach(function(eq, i){
+    var b = MX.el('button', { 'class': 'btn chip' + (i === 0 ? ' on' : ''), type: 'button' }, eq.label);
+    b.addEventListener('click', function(){ loadEq(i); });
+    eqBox.appendChild(b);
+  });
+
+  /* Target selector + operation buttons */
+  var tRow = MX.el('div', { 'class': 'btn-group' });
+  tRow.appendChild(MX.el('span', { 'class': 'step-note', style: 'align-self:center' }, 'Apply to:'));
+  var targets = [
+    { k: 'both', label: 'Both sides' },
+    { k: 'left', label: 'Left only' },
+    { k: 'right', label: 'Right only' }
+  ];
+  targets.forEach(function(t){
+    var b = MX.el('button', { 'class': 'btn chip' + (t.k === 'both' ? ' on' : ''), type: 'button' }, t.label);
+    b.addEventListener('click', function(){
+      state.target = t.k;
+      MX.qa('.btn.chip', tRow).forEach(function(x){ x.classList.remove('on'); });
+      b.classList.add('on');
+    });
+    tRow.appendChild(b);
+  });
+  ctl.appendChild(tRow);
+
+  var pad = MX.el('div', { 'class': 'op-pad' });
+  var ops = [
+    { label: '+ 1', op: 'add', v: 1 },
+    { label: '&minus; 1', op: 'add', v: -1 },
+    { label: '+ 2', op: 'add', v: 2 },
+    { label: '&minus; 2', op: 'add', v: -2 },
+    { label: '+ 3', op: 'add', v: 3 },
+    { label: '&minus; 3', op: 'add', v: -3 },
+    { label: '+ 4', op: 'add', v: 4 },
+    { label: '&minus; 4', op: 'add', v: -4 },
+    { label: '&times; 2', op: 'mul', v: 2 },
+    { label: '&divide; 2', op: 'div', v: 2 },
+    { label: '&divide; 3', op: 'div', v: 3 },
+    { label: '&divide; 4', op: 'div', v: 4 }
+  ];
+  ops.forEach(function(o){
+    var btn = MX.el('button', { 'class': 'btn ghost sm', type: 'button' }, o.label);
+    btn.addEventListener('click', function(){ applyOp(o.op, o.v); });
+    pad.appendChild(btn);
+  });
+  ctl.appendChild(pad);
+
+  var act = MX.el('div', { 'class': 'btn-group' });
+  var undoBtn = MX.el('button', { 'class': 'btn ghost sm', type: 'button' }, '&#8630; Undo');
+  undoBtn.addEventListener('click', function(){
+    if (!state.hist.length) return;
+    var p = state.hist.pop();
+    state.la = p.la; state.lb = p.lb; state.ra = p.ra; state.rb = p.rb;
+    render();
+  });
+  var rstBtn = MX.el('button', { 'class': 'btn ghost sm', type: 'button' }, 'Reset');
+  rstBtn.addEventListener('click', function(){ loadEq(curIdx); });
+  act.appendChild(undoBtn); act.appendChild(rstBtn);
+  ctl.appendChild(act);
+
+  loadEq(0);
+}
+
+/* ---------- Exploration 4.1B: Substitution Verifier & Transposition ---------- */
+function ex41b(){
+  var svg = document.getElementById('ex41b-svg');
+  var eqBox = document.getElementById('ex41b-eqs');
+  var out = document.getElementById('ex41b-out');
+  var ctl = document.getElementById('ex41b-ctl');
+
+  var EQS = [
+    { label: '<i>x</i> + 5 = 12', a: 1, b: 5, c: 12, sol: 7, s1: '<i>x</i> = 12 &minus; 5', s2: '<i>x</i> = 7' },
+    { label: '<i>x</i> &minus; 4 = 9', a: 1, b: -4, c: 9, sol: 13, s1: '<i>x</i> = 9 + 4', s2: '<i>x</i> = 13' },
+    { label: '3<i>x</i> = &minus;15', a: 3, b: 0, c: -15, sol: -5, s1: '<i>x</i> = <span class="frac"><span>&minus;15</span><span>3</span></span>', s2: '<i>x</i> = &minus;5' },
+    { label: '4<i>x</i> &minus; 7 = 13', a: 4, b: -7, c: 13, sol: 5, s1: '4<i>x</i> = 13 + 7 = 20', s2: '<i>x</i> = <span class="frac"><span>20</span><span>4</span></span> = 5' }
+  ];
+
+  var curIdx = 0;
+  var curX = 2;
+  var showSteps = false;
+
+  /* Create SVG layers first */
+  MX.svg('line', { x1: 280, y1: 18, x2: 280, y2: 135, stroke: '#94a3b8', 'stroke-width': 1.5, 'stroke-dasharray': '4 4' }, svg);
+  var zeroLbl = MX.svg('text', { x: 280, y: 148, 'text-anchor': 'middle', 'font-size': 11, fill: '#64748b' }, svg);
+  zeroLbl.textContent = '0';
+  var lhsName = MX.svg('text', { x: 22, y: 52, 'font-size': 14, 'font-weight': 700, fill: '#1e293b' }, svg);
+  lhsName.textContent = 'L.H.S.';
+  var rhsName = MX.svg('text', { x: 22, y: 102, 'font-size': 14, 'font-weight': 700, fill: '#1e293b' }, svg);
+  rhsName.textContent = 'R.H.S.';
+
+  var lhsBar = MX.svg('rect', { x: 280, y: 34, width: 10, height: 28, rx: 5, fill: '#2563eb' }, svg);
+  var rhsBar = MX.svg('rect', { x: 280, y: 84, width: 10, height: 28, rx: 5, fill: '#f97316' }, svg);
+  var lhsValTxt = MX.svg('text', { x: 290, y: 53, 'font-size': 13, 'font-weight': 700, fill: '#1e293b' }, svg);
+  var rhsValTxt = MX.svg('text', { x: 290, y: 103, 'font-size': 13, 'font-weight': 700, fill: '#1e293b' }, svg);
+
+  /* Number line for x */
+  MX.svg('line', { x1: 50, y1: 185, x2: 550, y2: 185, stroke: '#64748b', 'stroke-width': 2 }, svg);
+  for (var t = -8; t <= 16; t += 2){
+    var tx = 50 + ((t + 8) / 24) * 500;
+    MX.svg('line', { x1: tx, y1: 180, x2: tx, y2: 190, stroke: '#64748b', 'stroke-width': 1.5 }, svg);
+    var tl = MX.svg('text', { x: tx, y: 206, 'text-anchor': 'middle', 'font-size': 11, fill: '#64748b' }, svg);
+    tl.textContent = sgnMinus(t);
+  }
+  var solRing = MX.svg('circle', { cx: 100, cy: 185, r: 9, fill: 'none', stroke: '#15803d', 'stroke-width': 2, 'stroke-dasharray': '3 2' }, svg);
+  var curDot = MX.svg('circle', { cx: 100, cy: 185, r: 7, fill: '#7c3aed', stroke: '#ffffff', 'stroke-width': 2 }, svg);
+  var dotLbl = MX.svg('text', { x: 100, y: 170, 'text-anchor': 'middle', 'font-size': 12, 'font-weight': 700, fill: '#7c3aed' }, svg);
+
+  function mapBar(v){
+    var w = Math.min(250, Math.abs(v) * 4.2);
+    return { x: v >= 0 ? 280 : 280 - w, w: Math.max(4, w) };
+  }
+
+  function draw(){
+    var eq = EQS[curIdx];
+    var lhs = eq.a * curX + eq.b;
+    var rhs = eq.c;
+    var ok = Math.abs(lhs - rhs) < 1e-6;
+
+    var lb = mapBar(lhs), rb = mapBar(rhs);
+    MX.attr(lhsBar, { x: lb.x, width: lb.w, fill: ok ? '#15803d' : '#2563eb' });
+    MX.attr(rhsBar, { x: rb.x, width: rb.w, fill: ok ? '#15803d' : '#f97316' });
+
+    lhsValTxt.textContent = sgnMinus(lhs);
+    lhsValTxt.setAttribute('x', lhs >= 0 ? lb.x + lb.w + 8 : lb.x - 8);
+    lhsValTxt.setAttribute('text-anchor', lhs >= 0 ? 'start' : 'end');
+
+    rhsValTxt.textContent = sgnMinus(rhs);
+    rhsValTxt.setAttribute('x', rhs >= 0 ? rb.x + rb.w + 8 : rb.x - 8);
+    rhsValTxt.setAttribute('text-anchor', rhs >= 0 ? 'start' : 'end');
+
+    var cx = 50 + ((curX + 8) / 24) * 500;
+    var sx = 50 + ((eq.sol + 8) / 24) * 500;
+    MX.attr(solRing, { cx: sx });
+    MX.attr(curDot, { cx: cx, fill: ok ? '#15803d' : '#7c3aed' });
+    MX.attr(dotLbl, { x: cx, fill: ok ? '#15803d' : '#7c3aed' });
+    dotLbl.textContent = 'x = ' + sgnMinus(curX);
+
+    var subst = (eq.a === 1 ? '' : eq.a + '(') + MX.num(curX) + (eq.a === 1 ? '' : ')');
+    if (eq.b !== 0) subst += (eq.b > 0 ? ' + ' + eq.b : ' &minus; ' + Math.abs(eq.b));
+    var h = '<div><b>Equation:</b> <span class="math">' + eq.label + '</span></div>';
+    h += '<div><b>Test <span class="math"><i>x</i> = ' + MX.num(curX) + '</span>:</b> <span class="math">L.H.S. = ' + subst + ' = ' + MX.num(lhs) + '</span>, <span class="math">R.H.S. = ' + MX.num(rhs) + '</span></div>';
+    h += '<div style="margin-top:6px">' + (ok ? '<span class="badge-ok">L.H.S. = R.H.S. &mdash; Solution found!</span>' : '<span class="badge-bad">L.H.S. &ne; R.H.S. &mdash; Not a solution</span>') + '</div>';
+    if (showSteps){
+      h += '<div class="step-box"><div class="step-row"><span class="math">' + eq.s1 + '</span><span class="step-note">Transpose</span></div>' +
+           '<div class="step-row"><span class="math">' + eq.s2 + '</span><span class="step-note">Solve</span></div></div>';
+    }
+    out.innerHTML = h;
+  }
+
+  EQS.forEach(function(eq, i){
+    var b = MX.el('button', { 'class': 'btn chip' + (i === 0 ? ' on' : ''), type: 'button' }, eq.label);
+    b.addEventListener('click', function(){
+      curIdx = i;
+      MX.qa('.btn.chip', eqBox).forEach(function(x, j){ x.classList.toggle('on', j === i); });
+      draw();
+    });
+    eqBox.appendChild(b);
+  });
+
+  MX.slider(ctl, {
+    label: 'Test <i>x</i>', min: -8, max: 16, step: 1, value: 2,
+    format: function(v){ return MX.num(v, 0); },
+    onInput: function(v){ curX = v; draw(); }
+  });
+
+  var stepBtn = MX.el('button', { 'class': 'btn ghost sm', type: 'button' }, 'Show algebraic steps');
+  stepBtn.addEventListener('click', function(){
+    showSteps = !showSteps;
+    stepBtn.textContent = showSteps ? 'Hide algebraic steps' : 'Show algebraic steps';
+    draw();
+  });
+  ctl.appendChild(stepBtn);
+}
+
+/* ---------- Exploration 4.2A: Terms Mover & Like-Terms Combiner ---------- */
+function ex42a(){
+  var svg = document.getElementById('ex42a-svg');
+  var eqBox = document.getElementById('ex42a-eqs');
+  var out = document.getElementById('ex42a-out');
+  var ctl = document.getElementById('ex42a-ctl');
+
+  var EQS = [
+    {
+      label: '5<i>x</i> + 2 = 2<i>x</i> + 11',
+      l0: [{ t: '5x', k: 'x' }, { t: '+ 2', k: 'c', move: true }],
+      r0: [{ t: '2x', k: 'x', move: true }, { t: '+ 11', k: 'c' }],
+      l1: [{ t: '5x', k: 'x' }, { t: '\u2212 2x', k: 'x', flipped: true }],
+      r1: [{ t: '11', k: 'c' }, { t: '\u2212 2', k: 'c', flipped: true }],
+      l2: '3x', r2: '9', sol: '3',
+      explain: ['Original equation. Blue = <i>x</i>-terms, amber = constant terms.',
+        'Transpose <span class="math">2<i>x</i></span> to L.H.S. (&rarr; <span class="math">&minus;2<i>x</i></span>) and <span class="math">+2</span> to R.H.S. (&rarr; <span class="math">&minus;2</span>).',
+        'Combine like terms on each side: <span class="math">3<i>x</i> = 9</span>.',
+        'Divide both sides by 3: <span class="math"><i>x</i> = 3</span>. Check: <span class="math">5(3) + 2 = 17 = 2(3) + 11</span> &#10004;']
+    },
+    {
+      label: '3<i>x</i> &minus; 7 = 7<i>x</i> + 5',
+      l0: [{ t: '3x', k: 'x' }, { t: '\u2212 7', k: 'c', move: true }],
+      r0: [{ t: '7x', k: 'x', move: true }, { t: '+ 5', k: 'c' }],
+      l1: [{ t: '3x', k: 'x' }, { t: '\u2212 7x', k: 'x', flipped: true }],
+      r1: [{ t: '5', k: 'c' }, { t: '+ 7', k: 'c', flipped: true }],
+      l2: '\u22124x', r2: '12', sol: '\u22123',
+      explain: ['Original equation. Notice <span class="math">7<i>x</i></span> is larger than <span class="math">3<i>x</i></span>, so moving it left gives a negative coefficient.',
+        'Transpose <span class="math">7<i>x</i></span> (&rarr; <span class="math">&minus;7<i>x</i></span>) and <span class="math">&minus;7</span> (&rarr; <span class="math">+7</span>).',
+        'Combine like terms: <span class="math">&minus;4<i>x</i> = 12</span>.',
+        'Divide both sides by <span class="math">&minus;4</span>: <span class="math"><i>x</i> = &minus;3</span>. Check: <span class="math">3(&minus;3)&minus;7 = &minus;16 = 7(&minus;3)+5</span> &#10004;']
+    },
+    {
+      label: '8 &minus; 2<i>x</i> = 3<i>x</i> &minus; 12',
+      l0: [{ t: '8', k: 'c', move: true }, { t: '\u2212 2x', k: 'x' }],
+      r0: [{ t: '3x', k: 'x', move: true }, { t: '\u2212 12', k: 'c' }],
+      l1: [{ t: '\u22122x', k: 'x' }, { t: '\u2212 3x', k: 'x', flipped: true }],
+      r1: [{ t: '\u221212', k: 'c' }, { t: '\u2212 8', k: 'c', flipped: true }],
+      l2: '\u22125x', r2: '\u221220', sol: '4',
+      explain: ['Original equation. Both sides have negative terms.',
+        'Transpose <span class="math">3<i>x</i></span> (&rarr; <span class="math">&minus;3<i>x</i></span>) and <span class="math">8</span> (&rarr; <span class="math">&minus;8</span>).',
+        'Combine like terms: <span class="math">&minus;5<i>x</i> = &minus;20</span>.',
+        'Divide both sides by <span class="math">&minus;5</span>: <span class="math"><i>x</i> = 4</span>. Check: <span class="math">8 &minus; 2(4) = 0 = 3(4) &minus; 12</span> &#10004;']
+    },
+    {
+      label: '4<i>x</i> + 5 &minus; <i>x</i> = 17 &minus; <i>x</i>',
+      l0: [{ t: '3x', k: 'x' }, { t: '+ 5', k: 'c', move: true }],
+      r0: [{ t: '\u2212 x', k: 'x', move: true }, { t: '+ 17', k: 'c' }],
+      l1: [{ t: '3x', k: 'x' }, { t: '+ x', k: 'x', flipped: true }],
+      r1: [{ t: '17', k: 'c' }, { t: '\u2212 5', k: 'c', flipped: true }],
+      l2: '4x', r2: '12', sol: '3',
+      explain: ['First simplify <span class="math">4<i>x</i> &minus; <i>x</i> = 3<i>x</i></span> on L.H.S., giving <span class="math">3<i>x</i> + 5 = &minus;<i>x</i> + 17</span>.',
+        'Transpose <span class="math">&minus;<i>x</i></span> (&rarr; <span class="math">+<i>x</i></span>) and <span class="math">+5</span> (&rarr; <span class="math">&minus;5</span>).',
+        'Combine like terms: <span class="math">4<i>x</i> = 12</span>.',
+        'Divide both sides by 4: <span class="math"><i>x</i> = 3</span>. Check: <span class="math">4(3) + 5 &minus; 3 = 14 = 17 &minus; 3</span> &#10004;']
+    }
+  ];
+
+  var curIdx = 0, step = 0;
+
+  var defs = MX.svg('defs', {}, svg);
+  var m1 = MX.svg('marker', { id: 'ex42a-arr1', viewBox: '0 0 10 10', refX: 8, refY: 5, markerWidth: 6, markerHeight: 6, orient: 'auto' }, defs);
+  MX.svg('path', { d: 'M0 1 L10 5 L0 9 Z', fill: '#2563eb' }, m1);
+  var m2 = MX.svg('marker', { id: 'ex42a-arr2', viewBox: '0 0 10 10', refX: 8, refY: 5, markerWidth: 6, markerHeight: 6, orient: 'auto' }, defs);
+  MX.svg('path', { d: 'M0 1 L10 5 L0 9 Z', fill: '#d97706' }, m2);
+
+  var stageG = MX.svg('g', {}, svg);
+
+  function drawChip(x, y, w, h, txt, kind, highlight){
+    var fill = kind === 'x' ? '#eff6ff' : '#fef3c7';
+    var stroke = kind === 'x' ? '#2563eb' : '#d97706';
+    var col = kind === 'x' ? '#1e40af' : '#b45309';
+    if (highlight){ stroke = '#dc2626'; }
+    MX.svg('rect', { x: x, y: y, width: w, height: h, rx: 10, fill: fill, stroke: stroke, 'stroke-width': highlight ? 2.5 : 1.5 }, stageG);
+    var t = MX.svg('text', { x: x + w / 2, y: y + h / 2 + 6, 'text-anchor': 'middle', 'font-size': 18, 'font-weight': 700, fill: col }, stageG);
+    t.textContent = txt;
+  }
+
+  function draw(){
+    MX.clear(stageG);
+    var eq = EQS[curIdx];
+    MX.svg('line', { x1: 300, y1: 22, x2: 300, y2: 220, stroke: '#e2e8f0', 'stroke-width': 2, 'stroke-dasharray': '5 5' }, stageG);
+    var hdrL = MX.svg('text', { x: 150, y: 26, 'text-anchor': 'middle', 'font-size': 12, 'font-weight': 700, fill: '#64748b' }, stageG);
+    hdrL.textContent = 'L.H.S. (x-terms goal)';
+    var hdrR = MX.svg('text', { x: 450, y: 26, 'text-anchor': 'middle', 'font-size': 12, 'font-weight': 700, fill: '#64748b' }, stageG);
+    hdrR.textContent = 'R.H.S. (constants goal)';
+
+    var eqMark = MX.svg('text', { x: 300, y: 126, 'text-anchor': 'middle', 'font-size': 26, 'font-weight': 700, fill: '#1e293b' }, stageG);
+    eqMark.textContent = '=';
+
+    if (step === 0 || step === 1){
+      var listL = step === 0 ? eq.l0 : eq.l1;
+      var listR = step === 0 ? eq.r0 : eq.r1;
+      drawChip(45, 95, 96, 44, listL[0].t, listL[0].k, listL[0].flipped);
+      drawChip(155, 95, 96, 44, listL[1].t, listL[1].k, listL[1].flipped);
+      drawChip(348, 95, 96, 44, listR[0].t, listR[0].k, listR[0].flipped);
+      drawChip(458, 95, 96, 44, listR[1].t, listR[1].k, listR[1].flipped);
+
+      if (step === 0){
+        /* Draw move arcs preview */
+        MX.svg('path', { d: 'M396 92 Q300 32 205 92', fill: 'none', stroke: '#2563eb', 'stroke-width': 2.2, 'stroke-dasharray': '4 3', 'marker-end': 'url(#ex42a-arr1)' }, stageG);
+        var lt = MX.svg('text', { x: 300, y: 52, 'text-anchor': 'middle', 'font-size': 12, 'font-weight': 700, fill: '#2563eb' }, stageG);
+        lt.textContent = 'transpose x-term (flip sign)';
+        var cStart = eq.l0[0].move ? 93 : 203;
+        MX.svg('path', { d: 'M' + cStart + ' 142 Q300 205 506 142', fill: 'none', stroke: '#d97706', 'stroke-width': 2.2, 'stroke-dasharray': '4 3', 'marker-end': 'url(#ex42a-arr2)' }, stageG);
+        var rt = MX.svg('text', { x: 300, y: 196, 'text-anchor': 'middle', 'font-size': 12, 'font-weight': 700, fill: '#b45309' }, stageG);
+        rt.textContent = 'transpose constant (flip sign)';
+      } else {
+        var tag = MX.svg('text', { x: 300, y: 185, 'text-anchor': 'middle', 'font-size': 13, 'font-weight': 700, fill: '#dc2626' }, stageG);
+        tag.textContent = 'Red-outlined terms changed sign when crossing =';
+      }
+    } else if (step === 2){
+      drawChip(95, 95, 160, 48, eq.l2, 'x', false);
+      drawChip(345, 95, 160, 48, eq.r2, 'c', false);
+      var tag2 = MX.svg('text', { x: 300, y: 185, 'text-anchor': 'middle', 'font-size': 13, 'font-weight': 700, fill: '#1e293b' }, stageG);
+      tag2.textContent = 'Like terms combined! Now divide both sides by the coefficient of x.';
+    } else {
+      drawChip(125, 95, 130, 48, 'x', 'x', false);
+      MX.svg('rect', { x: 345, y: 95, width: 130, height: 48, rx: 10, fill: '#dcfce7', stroke: '#15803d', 'stroke-width': 2 }, stageG);
+      var st = MX.svg('text', { x: 410, y: 125, 'text-anchor': 'middle', 'font-size': 20, 'font-weight': 700, fill: '#15803d' }, stageG);
+      st.textContent = eq.sol;
+      var tag3 = MX.svg('text', { x: 300, y: 185, 'text-anchor': 'middle', 'font-size': 13, 'font-weight': 700, fill: '#15803d' }, stageG);
+      tag3.textContent = 'Solved! Always check by substituting back into the original equation.';
+    }
+
+    out.innerHTML = '<div><b>Step ' + (step + 1) + ' of 4:</b> ' + eq.explain[step] + '</div>';
+  }
+
+  EQS.forEach(function(eq, i){
+    var b = MX.el('button', { 'class': 'btn chip' + (i === 0 ? ' on' : ''), type: 'button' }, eq.label);
+    b.addEventListener('click', function(){
+      curIdx = i; step = 0;
+      MX.qa('.btn.chip', eqBox).forEach(function(x, j){ x.classList.toggle('on', j === i); });
+      draw();
+    });
+    eqBox.appendChild(b);
+  });
+
+  var prevB = MX.el('button', { 'class': 'btn ghost sm', type: 'button' }, '&larr; Prev');
+  var nextB = MX.el('button', { 'class': 'btn sm', type: 'button' }, 'Next step &rarr;');
+  var rstB = MX.el('button', { 'class': 'btn ghost sm', type: 'button' }, 'Reset');
+  prevB.addEventListener('click', function(){ step = Math.max(0, step - 1); draw(); });
+  nextB.addEventListener('click', function(){ step = Math.min(3, step + 1); draw(); });
+  rstB.addEventListener('click', function(){ step = 0; draw(); });
+  ctl.appendChild(prevB); ctl.appendChild(nextB); ctl.appendChild(rstB);
+
+  draw();
+}
+
+/* ---------- Exploration 4.2B: Distributive Law & Sign-Flip Lab ---------- */
+function ex42b(){
+  var svg = document.getElementById('ex42b-svg');
+  var preBox = document.getElementById('ex42b-pre');
+  var out = document.getElementById('ex42b-out');
+  var ctl = document.getElementById('ex42b-ctl');
+
+  var st = { p: 5, a: -2, b: 1, c: -3, d: 15 };
+  var PRESETS = [
+    { label: '5 &minus; 2(<i>x</i> &minus; 3) = 15', p: 5, a: -2, b: 1, c: -3, d: 15 },
+    { label: '3(2<i>x</i> &minus; 1) = 9', p: 0, a: 3, b: 2, c: -1, d: 9 },
+    { label: '&minus;(<i>x</i> + 4) = 6', p: 0, a: -1, b: 1, c: 4, d: 6 },
+    { label: '7 &minus; 3(2<i>x</i> &minus; 5) = 4', p: 7, a: -3, b: 2, c: -5, d: 4 }
+  ];
+
+  /* Create SVG elements BEFORE sliders */
+  var defs = MX.svg('defs', {}, svg);
+  var mk = MX.svg('marker', { id: 'ex42b-arr', viewBox: '0 0 10 10', refX: 8, refY: 5, markerWidth: 6, markerHeight: 6, orient: 'auto' }, defs);
+  MX.svg('path', { d: 'M0 1 L10 5 L0 9 Z', fill: '#7c3aed' }, mk);
+  var mkR = MX.svg('marker', { id: 'ex42b-arrr', viewBox: '0 0 10 10', refX: 8, refY: 5, markerWidth: 6, markerHeight: 6, orient: 'auto' }, defs);
+  MX.svg('path', { d: 'M0 1 L10 5 L0 9 Z', fill: '#dc2626' }, mkR);
+
+  var layer = MX.svg('g', {}, svg);
+
+  function fmtBx(b){ return b === 1 ? 'x' : (b + 'x'); }
+  function draw(){
+    MX.clear(layer);
+    var p = st.p, a = st.a, b = st.b, c = st.c, d = st.d;
+    var neg = a < 0;
+    var arcCol = neg ? '#dc2626' : '#2563eb';
+    var mkId = neg ? 'url(#ex42b-arrr)' : 'url(#ex42b-arr)';
+
+    /* Top formula row */
+    var tP = MX.svg('text', { x: 165, y: 74, 'text-anchor': 'end', 'font-size': 22, 'font-weight': 700, fill: '#1e293b' }, layer);
+    tP.textContent = p === 0 ? '' : sgnMinus(p);
+
+    var aStr = (p === 0 ? (a < 0 ? '\u2212' : '') : (a < 0 ? '\u2212 ' : '+ ')) + Math.abs(a);
+    var tA = MX.svg('text', { x: 215, y: 74, 'text-anchor': 'middle', 'font-size': 22, 'font-weight': 700, fill: arcCol }, layer);
+    tA.textContent = aStr;
+
+    var tBr1 = MX.svg('text', { x: 252, y: 74, 'font-size': 22, 'font-weight': 700, fill: '#1e293b' }, layer);
+    tBr1.textContent = '(';
+    var tBx = MX.svg('text', { x: 288, y: 74, 'text-anchor': 'middle', 'font-size': 22, 'font-weight': 700, fill: '#2563eb' }, layer);
+    tBx.textContent = fmtBx(b);
+    var tC = MX.svg('text', { x: 360, y: 74, 'text-anchor': 'middle', 'font-size': 22, 'font-weight': 700, fill: '#d97706' }, layer);
+    tC.textContent = (c < 0 ? '\u2212 ' : '+ ') + Math.abs(c);
+    var tBr2 = MX.svg('text', { x: 400, y: 74, 'font-size': 22, 'font-weight': 700, fill: '#1e293b' }, layer);
+    tBr2.textContent = ') = ' + sgnMinus(d);
+
+    /* Distributive arcs */
+    MX.svg('path', { d: 'M218 50 Q253 18 286 50', fill: 'none', stroke: arcCol, 'stroke-width': 2.2, 'marker-end': mkId }, layer);
+    MX.svg('path', { d: 'M218 50 Q290 4 358 50', fill: 'none', stroke: arcCol, 'stroke-width': 2.2, 'marker-end': mkId }, layer);
+
+    /* Sign alert badge */
+    if (neg){
+      MX.svg('rect', { x: 430, y: 12, width: 155, height: 26, rx: 13, fill: '#fee2e2', stroke: '#dc2626', 'stroke-width': 1.2 }, layer);
+      var alt = MX.svg('text', { x: 507, y: 29, 'text-anchor': 'middle', 'font-size': 12, 'font-weight': 700, fill: '#b91c1c' }, layer);
+      alt.textContent = 'Negative outside: flip signs!';
+    }
+
+    /* Two-box area / product breakdown */
+    var ab = a * b, ac = a * c;
+    MX.svg('rect', { x: 75, y: 118, width: 205, height: 78, rx: 10, fill: '#eff6ff', stroke: '#2563eb', 'stroke-width': 1.8 }, layer);
+    MX.svg('rect', { x: 315, y: 118, width: 205, height: 78, rx: 10, fill: ac >= 0 ? '#dcfce7' : '#fef3c7', stroke: ac >= 0 ? '#15803d' : '#d97706', 'stroke-width': 1.8 }, layer);
+
+    var b1Top = MX.svg('text', { x: 177, y: 145, 'text-anchor': 'middle', 'font-size': 13, fill: '#475569' }, layer);
+    b1Top.textContent = '(' + sgnMinus(a) + ') \u00D7 (' + fmtBx(b) + ')';
+    var b1Val = MX.svg('text', { x: 177, y: 176, 'text-anchor': 'middle', 'font-size': 20, 'font-weight': 700, fill: '#1e40af' }, layer);
+    b1Val.textContent = sgnMinus(ab) + 'x';
+
+    var b2Top = MX.svg('text', { x: 417, y: 145, 'text-anchor': 'middle', 'font-size': 13, fill: '#475569' }, layer);
+    b2Top.textContent = '(' + sgnMinus(a) + ') \u00D7 (' + sgnMinus(c) + ')';
+    var b2Val = MX.svg('text', { x: 417, y: 176, 'text-anchor': 'middle', 'font-size': 20, 'font-weight': 700, fill: ac >= 0 ? '#15803d' : '#b45309' }, layer);
+    b2Val.textContent = (ac >= 0 ? '+ ' : '\u2212 ') + Math.abs(ac);
+
+    /* Algebraic readout */
+    var eqText = (p === 0 ? '' : MX.num(p) + ' ') +
+      (a < 0 ? (p === 0 ? '&minus;' : '&minus; ') : (p === 0 ? '' : '+ ')) +
+      (Math.abs(a) === 1 ? '' : Math.abs(a)) +
+      '(' + (b === 1 ? '' : b) + '<i>x</i> ' + (c < 0 ? '&minus; ' : '+ ') + Math.abs(c) + ') = ' + MX.num(d);
+
+    var expText = (p === 0 ? '' : MX.num(p) + ' ') +
+      (ab < 0 ? '&minus; ' + Math.abs(ab) + '<i>x</i>' : (p === 0 ? ab + '<i>x</i>' : '+ ' + ab + '<i>x</i>')) +
+      (ac < 0 ? ' &minus; ' + Math.abs(ac) : (ac > 0 ? ' + ' + ac : '')) + ' = ' + MX.num(d);
+
+    var constSum = p + ac;
+    var rhsAfter = d - constSum;
+    var h = '<div><b>Equation:</b> <span class="math">' + eqText + '</span></div>';
+    h += '<div class="step-box">';
+    h += '<div class="step-row"><span class="math">' + expText + '</span><span class="step-note">Expand brackets</span></div>';
+    h += '<div class="step-row"><span class="math">' + MX.num(ab) + '<i>x</i> ' + MX.signed(constSum) + ' = ' + MX.num(d) + '</span><span class="step-note">Combine constants</span></div>';
+    h += '<div class="step-row"><span class="math">' + MX.num(ab) + '<i>x</i> = ' + MX.num(rhsAfter) + '</span><span class="step-note">Transpose ' + MX.num(constSum) + '</span></div>';
+    if (ab === 0){
+      h += '<div class="step-row"><span class="bad-text">Coefficient of <i>x</i> is 0</span><span class="step-note">Set <i>a</i> &ne; 0</span></div>';
+    } else {
+      var g = MX.gcd(Math.abs(rhsAfter), Math.abs(ab));
+      var sn = rhsAfter / g, sd = ab / g;
+      if (sd < 0){ sn = -sn; sd = -sd; }
+      var solH = sd === 1 ? MX.num(sn) : (sn < 0 ? '&minus;' : '') + MX.frac(Math.abs(sn), sd);
+      h += '<div class="step-row"><span class="ok-text math"><i>x</i> = ' + solH + '</span><span class="step-note">Divide by ' + MX.num(ab) + '</span></div>';
+    }
+    h += '</div>';
+    out.innerHTML = h;
+  }
+
+  var slP = MX.slider(ctl, { label: '<i>p</i>', min: -6, max: 10, step: 1, value: st.p, silent: true, format: function(v){ return MX.num(v, 0); }, onInput: function(v){ st.p = v; draw(); } });
+  var slA = MX.slider(ctl, { label: '<i>a</i>', min: -4, max: 4, step: 1, value: st.a, silent: true, format: function(v){ return MX.num(v, 0); }, onInput: function(v){ st.a = v; draw(); } });
+  var slB = MX.slider(ctl, { label: '<i>b</i>', min: 1, max: 4, step: 1, value: st.b, silent: true, format: function(v){ return MX.num(v, 0); }, onInput: function(v){ st.b = v; draw(); } });
+  var slC = MX.slider(ctl, { label: '<i>c</i>', min: -5, max: 5, step: 1, value: st.c, silent: true, format: function(v){ return MX.num(v, 0); }, onInput: function(v){ st.c = v; draw(); } });
+  var slD = MX.slider(ctl, { label: '<i>d</i>', min: -10, max: 20, step: 1, value: st.d, silent: true, format: function(v){ return MX.num(v, 0); }, onInput: function(v){ st.d = v; draw(); } });
+
+  PRESETS.forEach(function(pr, i){
+    var btn = MX.el('button', { 'class': 'btn chip' + (i === 0 ? ' on' : ''), type: 'button' }, pr.label);
+    btn.addEventListener('click', function(){
+      st.p = pr.p; st.a = pr.a; st.b = pr.b; st.c = pr.c; st.d = pr.d;
+      slP.value = pr.p; slA.value = pr.a; slB.value = pr.b; slC.value = pr.c; slD.value = pr.d;
+      slP.refresh(); slA.refresh(); slB.refresh(); slC.refresh(); slD.refresh();
+      MX.qa('.btn.chip', preBox).forEach(function(x, j){ x.classList.toggle('on', j === i); });
+    });
+    preBox.appendChild(btn);
+  });
+
+  draw();
+}
+
+/* ---------- Exploration 4.2C: Step-by-Step L.C.M. Equation Solver ---------- */
+function ex42c(){
+  var svg = document.getElementById('ex42c-svg');
+  var eqBox = document.getElementById('ex42c-eqs');
+  var out = document.getElementById('ex42c-out');
+  var ctl = document.getElementById('ex42c-ctl');
+
+  var EQS = [
+    {
+      label: '<span class="frac"><span><i>x</i></span><span>2</span></span> + <span class="frac"><span><i>x</i></span><span>3</span></span> = 5',
+      lcm: 6,
+      terms: [
+        { num: 'x', den: 2, mult: 3, sign: '' },
+        { num: 'x', den: 3, mult: 2, sign: '+' },
+        { num: '5', den: 1, mult: 6, sign: '=' }
+      ],
+      s2: '3x + 2x = 30',
+      s3: '3x + 2x = 30',
+      s4: '5x = 30  \u21D2  x = 6',
+      htmlSteps: [
+        'Denominators are <span class="math">2</span> and <span class="math">3</span>. Their <span class="math">L.C.M. = 6</span>.',
+        'Multiply <b>every</b> term (including <span class="math">5</span>!) by <span class="math">6</span>.',
+        'Cancel denominators: <span class="math">3<i>x</i> + 2<i>x</i> = 30</span>.',
+        'Already free of brackets: <span class="math">3<i>x</i> + 2<i>x</i> = 30</span>.',
+        'Combine &amp; solve: <span class="math">5<i>x</i> = 30 &rArr; <i>x</i> = 6</span>. Check: <span class="math">3 + 2 = 5</span> &#10004;'
+      ],
+      trap: 'Trap: forgetting to multiply R.H.S. 5 by 6 gives 5x = 5, wrong answer x = 1!'
+    },
+    {
+      label: '<span class="frac"><span><i>x</i> + 1</span><span>3</span></span> &minus; <span class="frac"><span><i>x</i> &minus; 2</span><span>4</span></span> = 2',
+      lcm: 12,
+      terms: [
+        { num: 'x + 1', den: 3, mult: 4, sign: '' },
+        { num: 'x \u2212 2', den: 4, mult: 3, sign: '\u2212' },
+        { num: '2', den: 1, mult: 12, sign: '=' }
+      ],
+      s2: '4(x + 1) \u2212 3(x \u2212 2) = 24',
+      s3: '4x + 4 \u2212 3x + 6 = 24',
+      s4: 'x + 10 = 24  \u21D2  x = 14',
+      htmlSteps: [
+        'Denominators are <span class="math">3</span> and <span class="math">4</span>. Their <span class="math">L.C.M. = 12</span>.',
+        'Multiply <b>every</b> term (including <span class="math">2</span>) by <span class="math">12</span>.',
+        'Cancel denominators &amp; wrap numerators in brackets: <span class="math">4(<i>x</i> + 1) &minus; 3(<i>x</i> &minus; 2) = 24</span>.',
+        'Expand brackets carefully (<span class="math">&minus;3 &times; (&minus;2) = +6</span>!): <span class="math">4<i>x</i> + 4 &minus; 3<i>x</i> + 6 = 24</span>.',
+        'Combine &amp; solve: <span class="math"><i>x</i> + 10 = 24 &rArr; <i>x</i> = 14</span>. Check: <span class="math">5 &minus; 3 = 2</span> &#10004;'
+      ],
+      trap: 'Trap: writing \u22123x \u2212 6 instead of \u22123x + 6 gives x = 26 (Check: 9 \u2212 6 = 3 \u2260 2!)'
+    },
+    {
+      label: '<span class="frac"><span>2<i>x</i> &minus; 1</span><span>5</span></span> + 1 = <span class="frac"><span><i>x</i> + 3</span><span>2</span></span>',
+      lcm: 10,
+      terms: [
+        { num: '2x \u2212 1', den: 5, mult: 2, sign: '' },
+        { num: '1', den: 1, mult: 10, sign: '+' },
+        { num: 'x + 3', den: 2, mult: 5, sign: '=' }
+      ],
+      s2: '2(2x \u2212 1) + 10 = 5(x + 3)',
+      s3: '4x \u2212 2 + 10 = 5x + 15',
+      s4: '\u2212x = 7  \u21D2  x = \u22127',
+      htmlSteps: [
+        'Denominators are <span class="math">5</span> and <span class="math">2</span>. Their <span class="math">L.C.M. = 10</span>.',
+        'Multiply <b>every</b> term (including <span class="math">+1</span>!) by <span class="math">10</span>.',
+        'Cancel denominators: <span class="math">2(2<i>x</i> &minus; 1) + 10 = 5(<i>x</i> + 3)</span>.',
+        'Expand brackets: <span class="math">4<i>x</i> &minus; 2 + 10 = 5<i>x</i> + 15</span>.',
+        'Combine &amp; transpose: <span class="math">4<i>x</i> + 8 = 5<i>x</i> + 15 &rArr; &minus;<i>x</i> = 7 &rArr; <i>x</i> = &minus;7</span>. Check: <span class="math">&minus;3 + 1 = &minus;2</span> &#10004;'
+      ],
+      trap: 'Trap: forgetting 10 \u00D7 1 leaves +1 instead of +10, giving wrong answer x = \u221216!'
+    },
+    {
+      label: '<span class="frac"><span>3(<i>x</i> &minus; 2)</span><span>4</span></span> &minus; <span class="frac"><span><i>x</i> + 1</span><span>6</span></span> = 1',
+      lcm: 12,
+      terms: [
+        { num: '3(x \u2212 2)', den: 4, mult: 3, sign: '' },
+        { num: 'x + 1', den: 6, mult: 2, sign: '\u2212' },
+        { num: '1', den: 1, mult: 12, sign: '=' }
+      ],
+      s2: '9(x \u2212 2) \u2212 2(x + 1) = 12',
+      s3: '9x \u2212 18 \u2212 2x \u2212 2 = 12',
+      s4: '7x = 32  \u21D2  x = 32/7',
+      htmlSteps: [
+        'Denominators are <span class="math">4</span> and <span class="math">6</span>. Their <span class="math">L.C.M. = 12</span>.',
+        'Multiply <b>every</b> term (including <span class="math">1</span>) by <span class="math">12</span>.',
+        'Cancel denominators: <span class="math">3 &times; 3(<i>x</i> &minus; 2) &minus; 2(<i>x</i> + 1) = 12</span>, i.e. <span class="math">9(<i>x</i> &minus; 2) &minus; 2(<i>x</i> + 1) = 12</span>.',
+        'Expand brackets (<span class="math">&minus;2 &times; (+1) = &minus;2</span>): <span class="math">9<i>x</i> &minus; 18 &minus; 2<i>x</i> &minus; 2 = 12</span>.',
+        'Combine &amp; solve: <span class="math">7<i>x</i> &minus; 20 = 12 &rArr; 7<i>x</i> = 32 &rArr; <i>x</i> = <span class="frac"><span>32</span><span>7</span></span></span> &#10004;'
+      ],
+      trap: 'Trap: forgetting \u22122 \u00D7 (+1) = \u22122 gives +1 instead of \u22122, producing wrong x!'
+    }
+  ];
+
+  var curIdx = 0, step = 0, showTrap = false;
+  var layer = MX.svg('g', {}, svg);
+
+  function draw(){
+    MX.clear(layer);
+    var eq = EQS[curIdx];
+    var stepNames = ['1. Find L.C.M.', '2. Multiply every term by L.C.M.', '3. Cancel denominators', '4. Remove brackets', '5. Solve & Check'];
+    var hdr = MX.svg('text', { x: 300, y: 26, 'text-anchor': 'middle', 'font-size': 14, 'font-weight': 700, fill: '#7c3aed' }, layer);
+    hdr.textContent = stepNames[step] + '   (L.C.M. = ' + eq.lcm + ')';
+
+    /* Term cards along y=80..155 */
+    var xs = [105, 300, 495];
+    for (var i = 0; i < eq.terms.length; i++){
+      var tm = eq.terms[i], cx = xs[i];
+      if (tm.sign){
+        var sg = MX.svg('text', { x: cx - 97, y: 118, 'text-anchor': 'middle', 'font-size': 22, 'font-weight': 700, fill: tm.sign === '\u2212' ? '#dc2626' : '#1e293b' }, layer);
+        sg.textContent = tm.sign;
+      }
+      MX.svg('rect', { x: cx - 72, y: 74, width: 144, height: 74, rx: 10, fill: '#f8fafc', stroke: tm.den > 1 ? '#cbd5e1' : '#f97316', 'stroke-width': 1.6 }, layer);
+
+      if (step >= 1){
+        MX.svg('rect', { x: cx - 32, y: 44, width: 64, height: 22, rx: 8, fill: '#dcfce7', stroke: '#15803d', 'stroke-width': 1.2 }, layer);
+        var mt = MX.svg('text', { x: cx, y: 59, 'text-anchor': 'middle', 'font-size': 12, 'font-weight': 700, fill: '#15803d' }, layer);
+        mt.textContent = step >= 2 && tm.den > 1 ? ('\u00D7' + eq.lcm + ' \u2192 \u00D7' + tm.mult) : ('\u00D7 ' + eq.lcm);
+      }
+
+      if (tm.den > 1){
+        var nt = MX.svg('text', { x: cx, y: 102, 'text-anchor': 'middle', 'font-size': 17, 'font-weight': 700, fill: '#1e293b' }, layer);
+        nt.textContent = tm.num;
+        MX.svg('line', { x1: cx - 44, y1: 111, x2: cx + 44, y2: 111, stroke: '#1e293b', 'stroke-width': 2 }, layer);
+        var dt = MX.svg('text', { x: cx, y: 134, 'text-anchor': 'middle', 'font-size': 17, 'font-weight': 700, fill: step === 0 ? '#2563eb' : '#64748b' }, layer);
+        dt.textContent = String(tm.den);
+        if (step >= 2){
+          MX.svg('line', { x1: cx - 16, y1: 138, x2: cx + 16, y2: 118, stroke: '#dc2626', 'stroke-width': 2.5 }, layer);
+        }
+      } else {
+        var wt = MX.svg('text', { x: cx, y: 117, 'text-anchor': 'middle', 'font-size': 20, 'font-weight': 700, fill: '#c2410c' }, layer);
+        wt.textContent = tm.num;
+      }
+    }
+
+    /* Result banner at bottom */
+    if (step >= 2){
+      var resText = step === 2 ? eq.s2 : (step === 3 ? eq.s3 : eq.s4);
+      MX.svg('rect', { x: 40, y: 164, width: 520, height: 36, rx: 10, fill: step === 4 ? '#dcfce7' : '#eff6ff', stroke: step === 4 ? '#15803d' : '#2563eb', 'stroke-width': 1.5 }, layer);
+      var rt = MX.svg('text', { x: 300, y: 188, 'text-anchor': 'middle', 'font-size': 17, 'font-weight': 700, fill: step === 4 ? '#15803d' : '#1e40af' }, layer);
+      rt.textContent = resText;
+    }
+
+    if (showTrap){
+      MX.svg('rect', { x: 24, y: 208, width: 552, height: 28, rx: 8, fill: '#fee2e2', stroke: '#dc2626', 'stroke-width': 1.2 }, layer);
+      var tr = MX.svg('text', { x: 300, y: 226, 'text-anchor': 'middle', 'font-size': 12, 'font-weight': 700, fill: '#b91c1c' }, layer);
+      tr.textContent = eq.trap;
+    }
+
+    out.innerHTML = '<div><b>Step ' + (step + 1) + ' of 5:</b> ' + eq.htmlSteps[step] + '</div>';
+  }
+
+  EQS.forEach(function(eq, i){
+    var b = MX.el('button', { 'class': 'btn chip' + (i === 0 ? ' on' : ''), type: 'button' }, eq.label);
+    b.addEventListener('click', function(){
+      curIdx = i; step = 0;
+      MX.qa('.btn.chip', eqBox).forEach(function(x, j){ x.classList.toggle('on', j === i); });
+      draw();
+    });
+    eqBox.appendChild(b);
+  });
+
+  var prevB = MX.el('button', { 'class': 'btn ghost sm', type: 'button' }, '&larr; Prev');
+  var nextB = MX.el('button', { 'class': 'btn sm', type: 'button' }, 'Next step &rarr;');
+  var rstB = MX.el('button', { 'class': 'btn ghost sm', type: 'button' }, 'Reset');
+  var trapB = MX.el('button', { 'class': 'btn ghost sm', type: 'button' }, 'Show common trap');
+  prevB.addEventListener('click', function(){ step = Math.max(0, step - 1); draw(); });
+  nextB.addEventListener('click', function(){ step = Math.min(4, step + 1); draw(); });
+  rstB.addEventListener('click', function(){ step = 0; draw(); });
+  trapB.addEventListener('click', function(){
+    showTrap = !showTrap;
+    trapB.textContent = showTrap ? 'Hide common trap' : 'Show common trap';
+    draw();
+  });
+  ctl.appendChild(prevB); ctl.appendChild(nextB); ctl.appendChild(rstB); ctl.appendChild(trapB);
+
+  draw();
+}
+
+/* ---------- Exploration 4.3: Bar / Tape Diagram Word-Problem Builder ---------- */
+function ex43(){
+  var svg = document.getElementById('ex43-svg');
+  var tabs = document.getElementById('ex43-tabs');
+  var out = document.getElementById('ex43-out');
+  var ctl = document.getElementById('ex43-ctl');
+
+  /* Create SVG group BEFORE building sliders */
+  var layer = MX.svg('g', {}, svg);
+  var curTab = 0;
+  var state = {
+    coins: { n: 12, val: 42 },
+    ages: { k: 3, t: 4, sum: 56 },
+    prices: { a: 4, b: 2, tot: 60 },
+    rect: { d: 4, P: 36 }
+  };
+
+  function drawTapeSegment(x, y, w, h, fill, stroke, txt, txtCol){
+    MX.svg('rect', { x: x, y: y, width: Math.max(24, w), height: h, rx: 6, fill: fill, stroke: stroke, 'stroke-width': 1.6 }, layer);
+    var t = MX.svg('text', { x: x + Math.max(24, w) / 2, y: y + h / 2 + 5, 'text-anchor': 'middle', 'font-size': 13, 'font-weight': 700, fill: txtCol }, layer);
+    t.textContent = txt;
+  }
+
+  function draw(){
+    MX.clear(layer);
+    var hdr = MX.svg('text', { x: 300, y: 24, 'text-anchor': 'middle', 'font-size': 14, 'font-weight': 700, fill: '#1e293b' }, layer);
+    var h = '';
+
+    if (curTab === 0){
+      /* Coins: n coins of HKD 2 and HKD 5, total = val */
+      var n = state.coins.n, val = state.coins.val;
+      var x = (val - 2 * n) / 3;
+      var isInt = Math.abs(x - Math.round(x)) < 1e-6;
+      var reasonable = isInt && x >= 0 && x <= n;
+      hdr.textContent = 'Coins Tape Diagram: ' + n + ' coins total, value = HK\u0024' + val;
+
+      var xShow = MX.clamp(x, 0, n);
+      var w1 = Math.max(50, (xShow / n) * 480);
+      var w2 = Math.max(50, 480 - w1);
+      if (x <= 0){ w1 = 60; w2 = 420; }
+      if (x >= n){ w1 = 420; w2 = 60; }
+
+      drawTapeSegment(60, 58, w1, 44, '#ffedd5', '#f97316', 'x coins (HK\u00245)', '#9a3412');
+      drawTapeSegment(60 + w1, 58, w2, 44, '#dbeafe', '#2563eb', '(' + n + ' \u2212 x) coins (HK\u00242)', '#1e40af');
+
+      /* Value bar */
+      drawTapeSegment(60, 125, w1, 44, '#fed7aa', '#ea580c', '5x', '#9a3412');
+      drawTapeSegment(60 + w1, 125, w2, 44, '#bfdbfe', '#1d4ed8', '2(' + n + ' \u2212 x)', '#1e3a8a');
+
+      /* Total bracket */
+      MX.svg('path', { d: 'M60 182 L60 192 L540 192 L540 182', fill: 'none', stroke: '#475569', 'stroke-width': 2 }, layer);
+      var bt = MX.svg('text', { x: 300, y: 214, 'text-anchor': 'middle', 'font-size': 15, 'font-weight': 700, fill: '#1e293b' }, layer);
+      bt.textContent = 'Total value = HK\u0024' + val;
+
+      h += '<div><b>Problem:</b> Sam has <b>' + n + '</b> coins (HK&#36;2 and HK&#36;5 only) worth <b>HK&#36;' + val + '</b>. Let <span class="math"><i>x</i></span> be the number of HK&#36;5 coins.</div>';
+      h += '<div class="step-box"><div class="step-row"><span class="math">5<i>x</i> + 2(' + n + ' &minus; <i>x</i>) = ' + val + '</span><span class="step-note">Equation</span></div>' +
+           '<div class="step-row"><span class="math">3<i>x</i> + ' + (2 * n) + ' = ' + val + ' &rArr; 3<i>x</i> = ' + MX.num(val - 2 * n) + '</span><span class="step-note">Simplify</span></div>' +
+           '<div class="step-row"><span class="math"><i>x</i> = ' + MX.num(x, 2) + '</span><span class="step-note">Solve</span></div></div>';
+      if (reasonable){
+        h += '<span class="badge-ok">Reasonable! ' + x + ' HK&#36;5 coins and ' + (n - x) + ' HK&#36;2 coins (whole numbers &ge; 0).</span>';
+      } else {
+        h += '<span class="badge-bad">Not reasonable! Number of coins must be a whole number from 0 to ' + n + '.</span>';
+      }
+    } else if (curTab === 1){
+      /* Ages: Ben is x, Father is kx. In t years, sum = S */
+      var k = state.ages.k, t = state.ages.t, sum = state.ages.sum;
+      var xAge = (sum - 2 * t) / (k + 1);
+      var intAge = Math.abs(xAge - Math.round(xAge)) < 1e-6;
+      var okAge = intAge && xAge > 0;
+      hdr.textContent = 'Ages Tape Diagram: Sum of ages after ' + t + ' years = ' + sum;
+
+      var unitW = 360 / (k + 1);
+      var tW = 55;
+      var bLbl = MX.svg('text', { x: 45, y: 80, 'font-size': 13, 'font-weight': 700, fill: '#1e293b' }, layer);
+      bLbl.textContent = 'Ben:';
+      drawTapeSegment(100, 56, unitW, 38, '#dbeafe', '#2563eb', 'x', '#1e40af');
+      drawTapeSegment(100 + unitW, 56, tW, 38, '#fef3c7', '#d97706', '+' + t, '#b45309');
+
+      var fLbl = MX.svg('text', { x: 45, y: 136, 'font-size': 13, 'font-weight': 700, fill: '#1e293b' }, layer);
+      fLbl.textContent = 'Father:';
+      for (var j = 0; j < k; j++){
+        drawTapeSegment(100 + j * unitW, 112, unitW - 2, 38, '#ffedd5', '#f97316', 'x', '#9a3412');
+      }
+      drawTapeSegment(100 + k * unitW, 112, tW, 38, '#fef3c7', '#d97706', '+' + t, '#b45309');
+
+      var sumT = MX.svg('text', { x: 300, y: 192, 'text-anchor': 'middle', 'font-size': 15, 'font-weight': 700, fill: '#1e293b' }, layer);
+      sumT.textContent = '(x + ' + t + ') + (' + k + 'x + ' + t + ') = ' + sum;
+
+      h += '<div><b>Problem:</b> Ben is <span class="math"><i>x</i></span> years old now, and his father is <b>' + k + '</b> times as old (<span class="math">' + k + '<i>x</i></span>). In <b>' + t + '</b> years, the sum of their ages is <b>' + sum + '</b>.</div>';
+      h += '<div class="step-box"><div class="step-row"><span class="math">(<i>x</i> + ' + t + ') + (' + k + '<i>x</i> + ' + t + ') = ' + sum + '</span><span class="step-note">Equation</span></div>' +
+           '<div class="step-row"><span class="math">' + (k + 1) + '<i>x</i> + ' + (2 * t) + ' = ' + sum + ' &rArr; <i>x</i> = ' + MX.num(xAge, 2) + '</span><span class="step-note">Solve</span></div></div>';
+      if (okAge){
+        h += '<span class="badge-ok">Reasonable! Ben is ' + xAge + ' and Father is ' + (k * xAge) + ' now.</span>';
+      } else {
+        h += '<span class="badge-warn">Check reasonableness: ages are normally positive integers (here <i>x</i> = ' + MX.num(xAge, 2) + ').</span>';
+      }
+    } else if (curTab === 2){
+      /* HKD Prices: a notebooks at HKD x + b pens at HKD 8 = tot */
+      var a = state.prices.a, b = state.prices.b, tot = state.prices.tot;
+      var xPrice = (tot - 8 * b) / a;
+      var okPrice = xPrice > 0;
+      hdr.textContent = 'Shopping Tape Diagram: ' + a + ' notebooks + ' + b + ' pens = HK\u0024' + tot;
+
+      var totalSegW = 480;
+      var penW = Math.min(200, Math.max(60, (8 * b / Math.max(tot, 1)) * totalSegW));
+      var nbAreaW = totalSegW - penW;
+      var eachW = nbAreaW / a;
+      for (var p = 0; p < a; p++){
+        drawTapeSegment(60 + p * eachW, 68, eachW - 3, 46, '#ffedd5', '#f97316', 'HK\u0024x', '#9a3412');
+      }
+      drawTapeSegment(60 + nbAreaW, 68, penW, 46, '#dcfce7', '#15803d', b + ' \u00D7 HK\u00248 = HK\u0024' + (8 * b), '#15803d');
+
+      MX.svg('path', { d: 'M60 132 L60 144 L540 144 L540 132', fill: 'none', stroke: '#475569', 'stroke-width': 2 }, layer);
+      var pt = MX.svg('text', { x: 300, y: 170, 'text-anchor': 'middle', 'font-size': 15, 'font-weight': 700, fill: '#1e293b' }, layer);
+      pt.textContent = a + 'x + ' + (8 * b) + ' = ' + tot;
+
+      h += '<div><b>Problem:</b> Amy buys <b>' + a + '</b> notebooks at <span class="math">HK&#36;<i>x</i></span> each and <b>' + b + '</b> pens at HK&#36;8 each for <b>HK&#36;' + tot + '</b>.</div>';
+      h += '<div class="step-box"><div class="step-row"><span class="math">' + a + '<i>x</i> + ' + (8 * b) + ' = ' + tot + '</span><span class="step-note">Equation</span></div>' +
+           '<div class="step-row"><span class="math">' + a + '<i>x</i> = ' + MX.num(tot - 8 * b) + ' &rArr; <i>x</i> = ' + MX.num(xPrice, 2) + '</span><span class="step-note">Solve</span></div></div>';
+      if (okPrice){
+        h += '<span class="badge-ok">Reasonable! Each notebook costs HK&#36;' + MX.num(xPrice, 2) + ' (&gt; 0).</span>';
+      } else {
+        h += '<span class="badge-bad">Not reasonable! A notebook price cannot be HK&#36;0 or negative!</span>';
+      }
+    } else {
+      /* Rectangle Perimeter: width x, length x + d, P = 2(x + x + d) */
+      var d = state.rect.d, P = state.rect.P;
+      var wRect = (P / 2 - d) / 2;
+      var okRect = wRect > 0;
+      hdr.textContent = 'Rectangle & Tape Diagram: Perimeter = ' + P + ' cm';
+
+      /* Left: rectangle diagram */
+      MX.svg('rect', { x: 55, y: 58, width: 155, height: 105, rx: 4, fill: '#eff6ff', stroke: '#2563eb', 'stroke-width': 2 }, layer);
+      var lTxt = MX.svg('text', { x: 132, y: 50, 'text-anchor': 'middle', 'font-size': 13, 'font-weight': 700, fill: '#1e40af' }, layer);
+      lTxt.textContent = 'length = x + ' + d;
+      var wTxt = MX.svg('text', { x: 220, y: 115, 'font-size': 13, 'font-weight': 700, fill: '#c2410c' }, layer);
+      wTxt.textContent = 'width = x';
+
+      /* Right: 4-side tape diagram */
+      var sx = 295;
+      drawTapeSegment(sx, 75, 58, 40, '#ffedd5', '#f97316', 'x', '#9a3412');
+      drawTapeSegment(sx + 60, 75, 82, 40, '#dbeafe', '#2563eb', 'x + ' + d, '#1e40af');
+      drawTapeSegment(sx + 144, 75, 58, 40, '#ffedd5', '#f97316', 'x', '#9a3412');
+      drawTapeSegment(sx + 204, 75, 82, 40, '#dbeafe', '#2563eb', 'x + ' + d, '#1e40af');
+
+      MX.svg('path', { d: 'M' + sx + ' 130 L' + sx + ' 140 L' + (sx + 286) + ' 140 L' + (sx + 286) + ' 130', fill: 'none', stroke: '#475569', 'stroke-width': 2 }, layer);
+      var pTxt = MX.svg('text', { x: sx + 143, y: 164, 'text-anchor': 'middle', 'font-size': 14, 'font-weight': 700, fill: '#1e293b' }, layer);
+      pTxt.textContent = 'Perimeter = ' + P + ' cm';
+
+      h += '<div><b>Problem:</b> The length is <b>' + d + ' cm</b> longer than width (<span class="math"><i>x</i></span> cm). Perimeter is <b>' + P + ' cm</b>.</div>';
+      h += '<div class="step-box"><div class="step-row"><span class="math">2[<i>x</i> + (<i>x</i> + ' + d + ')] = ' + P + '</span><span class="step-note">Equation</span></div>' +
+           '<div class="step-row"><span class="math">4<i>x</i> + ' + (2 * d) + ' = ' + P + ' &rArr; <i>x</i> = ' + MX.num(wRect, 2) + '</span><span class="step-note">Solve</span></div></div>';
+      if (okRect){
+        h += '<span class="badge-ok">Reasonable! Width = ' + MX.num(wRect, 2) + ' cm, Length = ' + MX.num(wRect + d, 2) + ' cm (both &gt; 0).</span>';
+      } else {
+        h += '<span class="badge-bad">Not reasonable! Side length must be positive!</span>';
+      }
+    }
+    out.innerHTML = h;
+  }
+
+  function buildSliders(tabIdx){
+    MX.clear(ctl);
+    if (tabIdx === 0){
+      MX.slider(ctl, { label: 'Total coins <i>n</i>', min: 6, max: 15, step: 1, value: state.coins.n, silent: true, format: function(v){ return String(v); }, onInput: function(v){ state.coins.n = v; draw(); } });
+      MX.slider(ctl, { label: 'Total HK&#36;', min: 18, max: 60, step: 1, value: state.coins.val, silent: true, format: function(v){ return 'HK&#36;' + v; }, onInput: function(v){ state.coins.val = v; draw(); } });
+    } else if (tabIdx === 1){
+      MX.slider(ctl, { label: 'Multiplier <i>k</i>', min: 2, max: 4, step: 1, value: state.ages.k, silent: true, format: function(v){ return String(v); }, onInput: function(v){ state.ages.k = v; draw(); } });
+      MX.slider(ctl, { label: 'Years <i>t</i>', min: 2, max: 12, step: 1, value: state.ages.t, silent: true, format: function(v){ return String(v); }, onInput: function(v){ state.ages.t = v; draw(); } });
+      MX.slider(ctl, { label: 'Age sum', min: 36, max: 90, step: 1, value: state.ages.sum, silent: true, format: function(v){ return String(v); }, onInput: function(v){ state.ages.sum = v; draw(); } });
+    } else if (tabIdx === 2){
+      MX.slider(ctl, { label: 'Notebooks <i>a</i>', min: 2, max: 6, step: 1, value: state.prices.a, silent: true, format: function(v){ return String(v); }, onInput: function(v){ state.prices.a = v; draw(); } });
+      MX.slider(ctl, { label: 'Pens <i>b</i>', min: 1, max: 6, step: 1, value: state.prices.b, silent: true, format: function(v){ return String(v); }, onInput: function(v){ state.prices.b = v; draw(); } });
+      MX.slider(ctl, { label: 'Total HK&#36;', min: 24, max: 120, step: 2, value: state.prices.tot, silent: true, format: function(v){ return 'HK&#36;' + v; }, onInput: function(v){ state.prices.tot = v; draw(); } });
+    } else {
+      MX.slider(ctl, { label: 'Extra length <i>d</i>', min: 1, max: 10, step: 1, value: state.rect.d, silent: true, format: function(v){ return v + ' cm'; }, onInput: function(v){ state.rect.d = v; draw(); } });
+      MX.slider(ctl, { label: 'Perimeter <i>P</i>', min: 16, max: 60, step: 2, value: state.rect.P, silent: true, format: function(v){ return v + ' cm'; }, onInput: function(v){ state.rect.P = v; draw(); } });
+    }
+  }
+
+  var TABS = ['Coins', 'Ages', 'Prices (HK&#36;)', 'Rectangle Perimeter'];
+  TABS.forEach(function(label, i){
+    var b = MX.el('button', { 'class': 'btn chip' + (i === 0 ? ' on' : ''), type: 'button' }, label);
+    b.addEventListener('click', function(){
+      curTab = i;
+      MX.qa('.btn.chip', tabs).forEach(function(x, j){ x.classList.toggle('on', j === i); });
+      buildSliders(i);
+      draw();
+    });
+    tabs.appendChild(b);
+  });
+
+  buildSliders(0);
+  draw();
+}
+
+/* ---------- Quick checks (4 sets, 16 items total) ---------- */
+function quizzes(){
+  MX.quiz('q4-1', [
+    { level: 1,
+      question_html: 'Which of the following is a <b>linear equation in one unknown</b>?',
+      options: [
+        '<span class="math">3<i>x</i> + 7</span>',
+        '<span class="math"><i>x</i><sup>2</sup> &minus; 4 = 0</span>',
+        '<span class="math">2<i>x</i> &minus; 5 = 11</span>',
+        '<span class="math"><i>x</i> + <i>y</i> = 8</span>'
+      ],
+      answer: 2,
+      solution_html: '<span class="math">3<i>x</i> + 7</span> has no <span class="math">=</span> sign; <span class="math"><i>x</i><sup>2</sup> &minus; 4 = 0</span> has degree 2; <span class="math"><i>x</i> + <i>y</i> = 8</span> has two unknowns. Only <span class="math">2<i>x</i> &minus; 5 = 11</span> is a linear equation in one unknown.' },
+    { level: 1,
+      question_html: 'Solve the equation <span class="math"><i>x</i> &minus; 7 = &minus;3</span>.',
+      answer: 4,
+      solution_html: 'Transpose <span class="math">&minus;7</span> to R.H.S.: <span class="math"><i>x</i> = &minus;3 + 7 = 4</span>. Check: <span class="math">4 &minus; 7 = &minus;3</span>.' },
+    { level: 2,
+      question_html: 'Which value of <span class="math"><i>y</i></span> is the solution of <span class="math">5<i>y</i> + 4 = &minus;11</span>?',
+      options: [
+        '<span class="math"><i>y</i> = &minus;3</span>',
+        '<span class="math"><i>y</i> = 3</span>',
+        '<span class="math"><i>y</i> = &minus;<span class="frac"><span>7</span><span>5</span></span></span>',
+        '<span class="math"><i>y</i> = <span class="frac"><span>7</span><span>5</span></span></span>'
+      ],
+      answer: 0,
+      solution_html: 'Substitute <span class="math"><i>y</i> = &minus;3</span>: <span class="math">L.H.S. = 5(&minus;3) + 4 = &minus;15 + 4 = &minus;11 = R.H.S.</span> (Or <span class="math">5<i>y</i> = &minus;15 &rArr; <i>y</i> = &minus;3</span>.)' },
+    { level: 2,
+      question_html: 'Solve <span class="math">&minus;<span class="frac"><span>2</span><span>3</span></span><i>k</i> = 8</span>.',
+      answer: -12,
+      solution_html: 'Multiply both sides by 3: <span class="math">&minus;2<i>k</i> = 24</span>. Divide both sides by <span class="math">&minus;2</span>: <span class="math"><i>k</i> = &minus;12</span>.' }
+  ]);
+
+  MX.quiz('q4-2a', [
+    { level: 1,
+      question_html: 'Solve <span class="math">7<i>x</i> &minus; 3<i>x</i> + 5 = 21</span>.',
+      answer: 4,
+      solution_html: 'Combine like terms: <span class="math">4<i>x</i> + 5 = 21 &rArr; 4<i>x</i> = 16 &rArr; <i>x</i> = 4</span>.' },
+    { level: 1,
+      question_html: 'Solve <span class="math">6<i>x</i> &minus; 5 = 2<i>x</i> + 11</span>.',
+      answer: 4,
+      solution_html: 'Transpose <span class="math">2<i>x</i></span> and <span class="math">&minus;5</span>: <span class="math">6<i>x</i> &minus; 2<i>x</i> = 11 + 5 &rArr; 4<i>x</i> = 16 &rArr; <i>x</i> = 4</span>.' },
+    { level: 2,
+      question_html: 'Solve <span class="math">9 &minus; 4<i>m</i> = 2<i>m</i> + 27</span>.',
+      answer: -3,
+      solution_html: 'Transpose terms: <span class="math">&minus;4<i>m</i> &minus; 2<i>m</i> = 27 &minus; 9 &rArr; &minus;6<i>m</i> = 18 &rArr; <i>m</i> = &minus;3</span>.' },
+    { level: 2,
+      question_html: 'Solve <span class="math">3<i>y</i> &minus; 8 &minus; 7<i>y</i> = 2 &minus; 9<i>y</i></span>.',
+      answer: 2,
+      solution_html: 'Simplify L.H.S.: <span class="math">&minus;4<i>y</i> &minus; 8 = 2 &minus; 9<i>y</i></span>. Transpose: <span class="math">&minus;4<i>y</i> + 9<i>y</i> = 2 + 8 &rArr; 5<i>y</i> = 10 &rArr; <i>y</i> = 2</span>.' }
+  ]);
+
+  MX.quiz('q4-2bc', [
+    { level: 1,
+      question_html: 'Solve <span class="math">3(<i>x</i> &minus; 4) = 15</span>.',
+      answer: 9,
+      solution_html: 'Remove brackets: <span class="math">3<i>x</i> &minus; 12 = 15 &rArr; 3<i>x</i> = 27 &rArr; <i>x</i> = 9</span>.' },
+    { level: 2,
+      question_html: 'Solve <span class="math">7 &minus; 2(<i>x</i> &minus; 3) = 19</span>.',
+      answer: -3,
+      solution_html: 'Expand <span class="math">&minus;2(<i>x</i> &minus; 3)</span> carefully: <span class="math">7 &minus; 2<i>x</i> + 6 = 19 &rArr; 13 &minus; 2<i>x</i> = 19 &rArr; &minus;2<i>x</i> = 6 &rArr; <i>x</i> = &minus;3</span>.' },
+    { level: 1,
+      question_html: 'Solve <span class="math"><span class="frac"><span><i>x</i></span><span>3</span></span> + <span class="frac"><span><i>x</i></span><span>4</span></span> = 7</span>.',
+      answer: 12,
+      solution_html: 'Multiply every term by <span class="math">L.C.M.(3, 4) = 12</span>: <span class="math">4<i>x</i> + 3<i>x</i> = 84 &rArr; 7<i>x</i> = 84 &rArr; <i>x</i> = 12</span>.' },
+    { level: 2,
+      question_html: 'Solve <span class="math"><span class="frac"><span><i>x</i> + 2</span><span>3</span></span> &minus; <span class="frac"><span><i>x</i> &minus; 1</span><span>2</span></span> = 1</span>.',
+      answer: 1,
+      solution_html: 'Multiply every term by <span class="math">L.C.M.(3, 2) = 6</span>: <span class="math">2(<i>x</i> + 2) &minus; 3(<i>x</i> &minus; 1) = 6 &rArr; 2<i>x</i> + 4 &minus; 3<i>x</i> + 3 = 6 &rArr; &minus;<i>x</i> + 7 = 6 &rArr; <i>x</i> = 1</span>.' }
+  ]);
+
+  MX.quiz('q4-3', [
+    { level: 1,
+      question_html: 'Ken buys 3 notebooks at <span class="math">HK&#36;<i>x</i></span> each and a pen for HK&#36;14. He pays HK&#36;59 in total. Find <span class="math"><i>x</i></span>.',
+      answer: 15,
+      solution_html: '<span class="math">3<i>x</i> + 14 = 59 &rArr; 3<i>x</i> = 45 &rArr; <i>x</i> = 15</span>. Check: <span class="math">3 &times; HK&#36;15 + HK&#36;14 = HK&#36;59</span>.' },
+    { level: 1,
+      question_html: 'The length of a rectangle is 5 cm longer than its width. If its perimeter is 38 cm, find the width of the rectangle.',
+      answer: 7, unit_html: 'cm',
+      solution_html: 'Let width be <span class="math"><i>x</i></span> cm, so length is <span class="math">(<i>x</i> + 5)</span> cm. <span class="math">2[<i>x</i> + (<i>x</i> + 5)] = 38 &rArr; 2<i>x</i> + 5 = 19 &rArr; <i>x</i> = 7</span> cm.' },
+    { level: 2,
+      question_html: 'Grace is 12 years old and her mother is 40 years old now. In how many years&rsquo; time will her mother&rsquo;s age be 3 times Grace&rsquo;s age?',
+      answer: 2, unit_html: 'years',
+      solution_html: 'Let <span class="math"><i>x</i></span> be the number of years. <span class="math">40 + <i>x</i> = 3(12 + <i>x</i>) &rArr; 40 + <i>x</i> = 36 + 3<i>x</i> &rArr; 2<i>x</i> = 4 &rArr; <i>x</i> = 2</span> years. Check: <span class="math">42 = 3 &times; 14</span>.' },
+    { level: 2,
+      question_html: 'A pouch contains 14 coins, made up of HK&#36;2 and HK&#36;5 coins only. If the total value of the coins is HK&#36;49, how many HK&#36;5 coins are there?',
+      answer: 7, unit_html: 'coins',
+      solution_html: 'Let <span class="math"><i>x</i></span> be the number of HK&#36;5 coins, so there are <span class="math">(14 &minus; <i>x</i>)</span> HK&#36;2 coins. <span class="math">5<i>x</i> + 2(14 &minus; <i>x</i>) = 49 &rArr; 3<i>x</i> + 28 = 49 &rArr; 3<i>x</i> = 21 &rArr; <i>x</i> = 7</span>.' }
+  ]);
+}
+
+[ex41a, ex41b, ex42a, ex42b, ex42c, ex43, quizzes].forEach(function(f){
+  try { f(); } catch (e) { MX.reportError(f.name + ': ' + e.message); }
+});
+})();
+</script>
+</body>
+</html>

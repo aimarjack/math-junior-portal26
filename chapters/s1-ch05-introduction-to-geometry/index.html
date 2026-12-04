@@ -1,0 +1,2425 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<script>(function(){try{var t=localStorage.getItem('f2math:theme');if(t==='light'||t==='dark'){document.querySelector('meta[name="color-scheme"]').content=t;}}catch(e){}})();</script>
+<title>Chapter 5 – Introduction to Geometry | F1 Mathematics Interactive</title>
+<meta name="description" content="Secondary 1 Mathematics Chapter 5: Introduction to Geometry. Interactive explorations for points, lines, angles, plane figures, basic constructions and 3-D figures.">
+<style>
+/* =====================================================================
+   F2 MATH INTERACTIVE — SHARED DESIGN SYSTEM v1
+   Keep this <style> block IDENTICAL in every chapter (copy verbatim).
+   Chapter-specific CSS goes in a SECOND <style> block below it.
+   ===================================================================== */
+:root{
+  color-scheme:light dark;
+  accent-color:var(--explore);
+  --bg:#f5f7fb;--bg:light-dark(#f5f7fb,#0b1120);
+  --card:#ffffff;--card:light-dark(#ffffff,#131c31);
+  --surface:#ffffff;--surface:light-dark(#ffffff,#1a243b);
+  --surface-2:#f8fafc;--surface-2:light-dark(#f8fafc,#162033);
+  --ink:#1e293b;--ink:light-dark(#1e293b,#e2e8f0);
+  --muted:#64748b;--muted:light-dark(#64748b,#94a3b8);
+  --line:#e2e8f0;--line:light-dark(#e2e8f0,#293548);
+  --border-strong:#cbd5e1;--border-strong:light-dark(#cbd5e1,#3b4a64);
+  --nav-bg:rgba(255,255,255,.96);--nav-bg:light-dark(rgba(255,255,255,.96),rgba(19,28,49,.94));
+  --brand:#2563eb;--brand:light-dark(#2563eb,#60a5fa);
+  --brand-ink:#1e40af;--brand-ink:light-dark(#1e40af,#93c5fd);
+  --tint:#eff6ff;--tint:light-dark(#eff6ff,#172554);
+  --ok:#15803d;--ok:light-dark(#15803d,#4ade80);
+  --ok-bg:#dcfce7;--ok-bg:light-dark(#dcfce7,#14532d);
+  --bad:#b91c1c;--bad:light-dark(#b91c1c,#f87171);
+  --bad-bg:#fee2e2;--bad-bg:light-dark(#fee2e2,#450a0a);
+  --warn:#b45309;--warn:light-dark(#b45309,#fbbf24);
+  --warn-bg:#fef3c7;--warn-bg:light-dark(#fef3c7,#451a03);
+  --explore:#7c3aed;--explore:light-dark(#7c3aed,#a78bfa);
+  --explore-btn:#7c3aed;--explore-btn:light-dark(#7c3aed,#6d28d9);
+  --explore-bg:#f5f3ff;--explore-bg:light-dark(#f5f3ff,#1e1635);
+  --explore-border:#ddd6fe;--explore-border:light-dark(#ddd6fe,#4c1d95);
+  --think-border:#e9d5ff;--think-border:light-dark(#e9d5ff,#5b21b6);
+  --ggb:#0f766e;--ggb:light-dark(#0f766e,#2dd4bf);
+  --ggb-bg:#f0fdfa;--ggb-bg:light-dark(#f0fdfa,#0d2b2a);
+  --ggb-border:#99f6e4;--ggb-border:light-dark(#99f6e4,#115e59);
+  --lv1-bg:#e0f2fe;--lv1-bg:light-dark(#e0f2fe,#0c4a6e);
+  --lv1-ink:#075985;--lv1-ink:light-dark(#075985,#bae6fd);
+  --lv2-bg:#fae8ff;--lv2-bg:light-dark(#fae8ff,#581c87);
+  --lv2-ink:#86198f;--lv2-ink:light-dark(#86198f,#f5d0fe);
+  --c1:#2563eb;--c2:#dc2626;--c3:#16a34a;--c4:#d97706;--c5:#7c3aed;--c6:#0891b2;
+  --ch:#2563eb;--ch2:#7c3aed;
+  --radius:14px;
+  --shadow:0 1px 2px rgba(15,23,42,.06),0 6px 20px rgba(15,23,42,.06);
+  --shadow:light-dark(0 1px 2px rgba(15,23,42,.06),0 6px 20px rgba(15,23,42,.06),0 1px 3px rgba(0,0,0,.45),0 8px 24px rgba(0,0,0,.4));
+}
+:root:has(> head > meta[name="color-scheme"][content="dark"]){color-scheme:dark}
+:root:has(> head > meta[name="color-scheme"][content="light"]){color-scheme:light}
+*{box-sizing:border-box}
+html{scroll-padding-top:70px;font-size:100%}
+@media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+body{margin:0;font-family:"Segoe UI",system-ui,-apple-system,"Noto Sans TC","Microsoft JhengHei",sans-serif;background:var(--bg);color:var(--ink);line-height:1.65}
+a{color:var(--brand)}
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible,[tabindex]:focus-visible{outline:2.5px solid var(--brand);outline-offset:2px}
+.skip-link{position:fixed;left:-9999px;top:8px;z-index:100;background:var(--brand);color:#fff;padding:8px 14px;border-radius:10px;text-decoration:none;font-weight:600}
+.skip-link:focus-visible{left:12px}
+.wrap{max-width:1080px;margin:0 auto;padding:0 18px}
+h1,h2,h3,h4{line-height:1.3;margin:0 0 .5em}
+h1,h2,h3{text-wrap:balance}
+p{margin:.5em 0}
+.hero .lead,.obj,.concept p,.explore .task,.think{text-wrap:pretty}
+/* ---------- top bar & hero ---------- */
+.top{background:#0f172a;color:#e2e8f0;font-size:.85rem}
+.top-in{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:44px;flex-wrap:wrap;padding:6px 0}
+.top a{color:#e2e8f0;text-decoration:none}
+.top a:hover{text-decoration:underline}
+.tools{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.prog-pill{background:rgba(255,255,255,.12);border-radius:999px;padding:2px 10px;white-space:nowrap}
+.hero{background:linear-gradient(135deg,var(--ch),var(--ch2));color:#fff;padding:34px 0 30px}
+.hero .kicker{opacity:.85;font-size:.85rem;letter-spacing:.04em;text-transform:uppercase;margin:0}
+.hero h1{font-size:2rem;margin:.2em 0 .3em}
+.hero .zh{font-weight:500;opacity:.85;font-size:.75em;margin-left:.4em}
+.hero .lead{max-width:760px;opacity:.95}
+.objectives{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.25);border-radius:var(--radius);padding:12px 18px;margin-top:16px}
+.objectives h3{font-size:1rem;margin:0 0 .3em}
+.objectives ul{margin:0;padding-left:1.2em}
+/* ---------- section nav ---------- */
+.secnav{position:sticky;top:0;z-index:20;background:var(--nav-bg);backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
+.secnav .wrap{display:flex;gap:6px;overflow-x:auto;padding-top:8px;padding-bottom:8px;scrollbar-width:thin}
+#secnav-in{scroll-target-group:auto}
+.secnav a{flex:0 0 auto;text-decoration:none;color:var(--muted);font-size:.85rem;padding:5px 12px;border-radius:999px;border:1px solid var(--line);background:var(--surface);white-space:nowrap}
+.secnav a:hover{color:var(--ink);border-color:var(--border-strong)}
+.secnav a:is(:target-current,.on){background:var(--ch);border-color:var(--ch);color:#fff}
+/* ---------- sections ---------- */
+main{padding:22px 0 40px}
+.sec{background:var(--card);border-radius:var(--radius);box-shadow:var(--shadow);padding:24px 26px;margin:0 0 26px}
+main>.sec:not(:first-child){content-visibility:auto;contain-intrinsic-size:auto 48rem}
+.sec-head{display:flex;align-items:center;gap:12px;border-bottom:2px solid var(--line);padding-bottom:10px;margin-bottom:12px}
+.sec-no{background:var(--ch);color:#fff;font-weight:700;border-radius:10px;padding:4px 10px;font-size:1.05rem}
+.sec-head h2{margin:0;font-size:1.45rem}
+.obj{color:var(--muted);font-size:.92rem;margin-top:0}
+.sub{margin-top:22px}
+.sub>h3{font-size:1.15rem;display:flex;align-items:center;gap:8px}
+.tag{display:inline-grid;place-items:center;width:1.7em;height:1.7em;border-radius:8px;background:var(--tint);color:var(--brand-ink);font-size:.85em}
+/* ---------- content boxes ---------- */
+.concept{background:var(--tint);border-left:5px solid var(--brand);border-radius:10px;padding:12px 16px;margin:12px 0}
+.concept h4{color:var(--brand-ink);margin:0 0 .3em;font-size:1rem}
+.concept h4::before{content:"\1F4A1  "}
+.note{background:var(--warn-bg);border-left:5px solid var(--warn);border-radius:10px;padding:10px 16px;margin:12px 0;font-size:.95rem}
+.example{border:1px dashed var(--border-strong);border-radius:10px;padding:12px 16px;margin:12px 0}
+.example h4{margin:0 0 .3em;font-size:1rem}
+.explore{container-type:inline-size;background:var(--explore-bg);border:1px solid var(--explore-border);border-radius:var(--radius);padding:16px 18px;margin:16px 0}
+.explore>h4{color:var(--explore);margin:0 0 .3em;font-size:1.05rem}
+.explore>h4::before{content:"\1F50D  "}
+.explore .task{margin-top:0}
+.think{background:var(--surface);border-radius:10px;padding:8px 12px;border:1px solid var(--think-border);font-size:.95rem}
+.think::before{content:"\1F914  Think: ";font-weight:600;color:var(--explore)}
+.stage{margin:12px 0;display:flex;flex-wrap:wrap;gap:14px;align-items:flex-start}
+.stage svg,.stage canvas{width:100%;max-width:640px;height:auto;background:#ffffff;color:#1e293b;border:1px solid var(--line);border-radius:10px;touch-action:none;user-select:none;-webkit-user-select:none}
+.stage .side{flex:1 1 220px;min-width:200px}
+@container (max-width:560px){.stage{flex-direction:column}.stage .side{width:100%}}
+.controls{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;margin:10px 0}
+.slider{display:flex;align-items:center;gap:8px;font-size:.95rem}
+.sl-lab{white-space:nowrap}
+.slider input[type=range]{width:145px;max-width:100%;accent-color:var(--explore)}
+.sl-val{min-width:3.2em;font-weight:600;font-variant-numeric:tabular-nums;white-space:nowrap}
+.readout{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:10px 14px;font-variant-numeric:tabular-nums;margin:8px 0}
+.readout table{border-collapse:collapse}
+.readout td,.readout th{padding:3px 10px;border-bottom:1px solid var(--line);text-align:left}
+.btn{font:inherit;font-size:.9rem;cursor:pointer;border:1px solid var(--brand);background:var(--brand);color:#fff;border-radius:9px;padding:6px 14px;text-decoration:none;display:inline-flex;align-items:center;gap:6px}
+.btn:hover{filter:brightness(1.08)}
+.btn.ghost{background:var(--surface);color:var(--brand)}
+.btn.sm{padding:2px 9px;font-size:.8rem}
+.top .btn.ghost{background:transparent;color:#e2e8f0;border-color:#475569}
+input[type=number],input[type=text],select{font:inherit;padding:5px 8px;border:1px solid var(--border-strong);border-radius:8px;background:var(--surface);color:var(--ink)}
+input[type=number]{width:7em}
+.ok-text{color:var(--ok);font-weight:600}.bad-text{color:var(--bad);font-weight:600}
+.pill{display:inline-block;padding:1px 9px;border-radius:999px;background:var(--tint);color:var(--brand-ink);font-size:.82rem}
+details.hint{margin:8px 0;background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:6px 12px}
+details.hint summary{cursor:pointer;font-weight:600;color:var(--brand-ink)}
+@media (prefers-reduced-motion:no-preference){
+  details.hint::details-content{interpolate-size:allow-keywords;block-size:0;overflow:clip;transition:block-size .22s ease,content-visibility .22s allow-discrete}
+  details.hint[open]::details-content{block-size:auto}
+}
+table.data{border-collapse:collapse;margin:8px 0;background:var(--surface)}
+table.data th,table.data td{border:1px solid var(--border-strong);padding:4px 10px;text-align:center}
+table.data th{background:var(--surface-2)}
+/* ---------- SVG drawing conventions ---------- */
+.handle{fill:var(--brand);stroke:#fff;stroke-width:2.5;cursor:grab;filter:drop-shadow(0 1px 2px rgba(0,0,0,.35))}
+.handle:hover{fill:var(--brand-ink)}
+.handle.dragging{cursor:grabbing}
+.lbl{font:600 15px "Times New Roman",serif;font-style:italic;fill:#1e293b;pointer-events:none}
+.lbl-s{font:13px "Segoe UI",sans-serif;fill:#64748b;pointer-events:none}
+.gridline{stroke:#eef2f7;stroke-width:1}
+.axis{stroke:#94a3b8;stroke-width:1.3}
+/* ---------- PURE HTML MATH TYPOGRAPHY ---------- */
+.math{font-family:"Cambria Math","Cambria","Times New Roman",serif;font-size:1.06em;white-space:nowrap}
+.math i,i.v{font-family:"Times New Roman",serif;font-style:italic}
+.eq{display:block;text-align:center;margin:.7em 0;font-family:"Cambria Math","Cambria","Times New Roman",serif;font-size:1.12em;line-height:2}
+.frac{display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;margin:0 .12em;line-height:1.2;font-size:.95em}
+.frac>span{display:block;padding:0 .25em;text-align:center}
+.frac>span:first-child{border-bottom:1.5px solid currentColor}
+.sqrt{white-space:nowrap}
+.sqrt>span{border-top:1.5px solid currentColor;padding:0 .12em;margin-left:.05em}
+.box{display:inline-block;min-width:1.6em;border:1.5px dashed var(--border-strong);border-radius:4px;text-align:center;padding:0 .2em}
+.hl1{color:var(--c1);font-weight:600}.hl2{color:var(--c2);font-weight:600}.hl3{color:var(--c3);font-weight:600}.hl4{color:var(--c4);font-weight:600}
+/* ---------- GeoGebra cards ---------- */
+.ggb-card{background:var(--ggb-bg);border:1px solid var(--ggb-border);border-radius:var(--radius);padding:14px 16px;margin:16px 0}
+.ggb-head{display:flex;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:4px}
+.ggb-badge{background:var(--ggb);color:#fff;font-size:.72rem;font-weight:700;letter-spacing:.04em;border-radius:6px;padding:2px 7px;text-transform:uppercase}
+.ggb-by{color:var(--muted);font-size:.85rem}
+.ggb-task{font-size:.95rem}
+.ggb-actions{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:8px}
+.ggb-card .btn{background:var(--ggb);border-color:var(--ggb);color:#fff}
+.ggb-card .btn.ghost{background:var(--surface);color:var(--ggb)}
+.ggb-note{color:var(--muted);font-size:.8rem}
+.ggb-frame{margin-top:12px;overflow:hidden;background:#ffffff;border:1px solid var(--line);border-radius:10px;position:relative;max-width:100%}
+.ggb-frame iframe{display:block;border:0;max-width:none;transform-origin:0 0}
+.ggb-scale-note{font-size:.78rem;color:var(--muted);margin-top:6px}
+/* ---------- Quick-check quiz ---------- */
+.quiz{border:1px solid var(--line);border-radius:var(--radius);padding:14px 16px;margin:18px 0;background:var(--surface-2)}
+.quiz-head{font-weight:700;color:var(--ok);margin-bottom:6px}
+.q-item{border-top:1px solid var(--line);padding:12px 0}
+.q-item:first-of-type{border-top:0}
+.q-top{display:flex;gap:8px;align-items:center;margin-bottom:4px}
+.q-no{font-weight:700;color:var(--muted)}
+.lv{font-size:.72rem;font-weight:700;border-radius:6px;padding:1px 7px}
+.lv1{background:var(--lv1-bg);color:var(--lv1-ink)}.lv2{background:var(--lv2-bg);color:var(--lv2-ink)}
+.q-item.done .q-no::after{content:" \2714";color:var(--ok)}
+.q-opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:8px;margin-top:8px}
+.q-opt{font:inherit;text-align:left;display:flex;gap:8px;align-items:center;background:var(--surface);border:1.5px solid var(--border-strong);border-radius:10px;padding:8px 12px;cursor:pointer;color:var(--ink)}
+.q-opt:hover:not(:disabled){border-color:var(--brand)}
+.q-opt:disabled{cursor:default}
+.q-letter{font-weight:700;color:var(--muted)}
+.q-opt.right{border-color:var(--ok);background:var(--ok-bg)}
+.q-opt.wrong{border-color:var(--bad);background:var(--bad-bg);opacity:.8}
+.q-input{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:8px}
+.q-fb{margin-top:8px;font-weight:600}
+.q-fb.ok{color:var(--ok)}.q-fb.bad{color:var(--bad)}
+.q-sol{margin-top:8px;background:var(--surface);border-left:4px solid var(--ok);border-radius:8px;padding:8px 12px;font-size:.95rem}
+.q-show{margin-left:4px}
+/* ---------- footer ---------- */
+.foot{border-top:1px solid var(--line);background:var(--card);padding:18px 0;font-size:.9rem}
+.foot .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
+#mx-errors{position:fixed;bottom:10px;left:10px;right:10px;background:var(--bad);color:#fff;padding:8px 12px;border-radius:8px;font:13px monospace;z-index:99}
+@media (max-width:640px){.sec{padding:18px 14px}.hero h1{font-size:1.55rem}.slider input[type=range]{width:130px}}
+@media print{.secnav,.top,.ggb-actions,.foot,.skip-link{display:none}.sec{box-shadow:none;border:1px solid #ccc;break-inside:avoid-page;content-visibility:visible}.hero{color:#000;background:none}}
+</style>
+<style>
+/* ---- Chapter-specific CSS ---- */
+.mode-bar{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
+.mode-btn{font:inherit;font-size:.84rem;cursor:pointer;padding:4px 11px;border-radius:8px;border:1px solid var(--border-strong);background:var(--surface);color:var(--ink)}
+.mode-btn:hover{border-color:var(--explore)}
+.mode-btn.on{background:var(--explore);border-color:var(--explore);color:#fff;font-weight:600}
+.step-box{background:var(--surface-2);border:1px solid var(--line);border-radius:10px;padding:10px 12px;margin:8px 0;font-size:.94rem}
+.step-num{display:inline-block;background:var(--ch);color:#fff;font-weight:700;border-radius:6px;padding:1px 8px;font-size:.8rem;margin-right:6px}
+.diag-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px;margin:10px 0}
+.diag-card{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:10px 12px;text-align:center}
+.diag-card svg{width:100%;max-width:260px;height:auto;background:#fff;border-radius:8px;border:1px solid var(--line)}
+.badge-ok{display:inline-block;padding:1px 8px;border-radius:999px;background:var(--ok-bg);color:var(--ok);font-size:.82rem;font-weight:600}
+.badge-bad{display:inline-block;padding:1px 8px;border-radius:999px;background:var(--bad-bg);color:var(--bad);font-size:.82rem;font-weight:600}
+.badge-warn{display:inline-block;padding:1px 8px;border-radius:999px;background:var(--warn-bg);color:var(--warn);font-size:.82rem;font-weight:600}
+</style>
+</head>
+<body data-chapter="s1-ch05-introduction-to-geometry" style="--ch:#10b981;--ch2:#047857">
+<a class="skip-link" href="#main-content">Skip to main content</a>
+
+<header class="top">
+  <div class="wrap top-in">
+    <a href="../../index.html#s1">&larr; S1 Math Hub 總目錄</a>
+    <div class="tools">
+      <span class="prog-pill" id="mx-prog">Quick checks: 0/0</span>
+      <button class="btn ghost sm" type="button" data-fs="-1" title="Smaller text" aria-label="Decrease text size">A&minus;</button>
+      <button class="btn ghost sm" type="button" data-fs="1" title="Larger text (projector)" aria-label="Increase text size">A+</button>
+      <button class="btn ghost sm" type="button" id="mx-theme" title="Switch theme (Auto / Light / Dark)" aria-label="Switch color theme">Theme: Auto</button>
+    </div>
+  </div>
+</header>
+
+<div class="hero">
+  <div class="wrap">
+    <p class="kicker">Secondary 1 &middot; Book 1A &middot; Chapter 5</p>
+    <h1>Introduction to Geometry <span class="zh">幾何簡介</span></h1>
+    <p class="lead">Explore the building blocks of geometry &mdash; points, lines, angles, plane figures, geometric constructions with ruler, set square and compasses, and 3-D solids with their cross-sections and 2-D sketches.</p>
+    <div class="objectives">
+      <h3>Learning objectives</h3>
+      <ul>
+        <li>Distinguish points, straight lines, line segments, rays, parallel lines and perpendicular lines.</li>
+        <li>Name and classify angles, and find unknown angles using complementary and supplementary angles.</li>
+        <li>Identify parts of a circle, classify triangles and polygons, and apply the angle sum of a triangle (<span class="math">180&deg;</span>).</li>
+        <li>Perform basic geometric constructions with ruler, set square, protractor and compasses.</li>
+        <li>Identify polyhedra and non-polyhedra, describe cross-sections of solids, and sketch simple solids on isometric and oblique grids.</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<nav class="secnav" aria-label="Chapter sections"><div class="wrap" id="secnav-in"></div></nav>
+
+<main class="wrap" id="main-content" tabindex="-1">
+
+  <!-- ==================== SECTION 5.1 ==================== -->
+  <section class="sec" id="s5-1" data-nav="5.1 Basic Concepts">
+    <div class="sec-head"><span class="sec-no">5.1</span><h2>Basic Concepts in Geometry</h2></div>
+    <p class="obj">Objective: Understand points, lines, surfaces, types of angles, complementary/supplementary angles, and parallel/perpendicular notation.</p>
+
+    <div class="sub" id="s5-1a">
+      <h3><span class="tag">A</span> Points, Lines and Surfaces</h3>
+
+      <div class="concept">
+        <h4>Points, lines and surfaces</h4>
+        <p>A <b>point (點)</b> shows an exact position and has no size (no length, width or thickness). We label it with a capital letter, such as point <span class="math"><i>A</i></span>.</p>
+        <p>A <b>surface (面)</b> can be a <b>flat surface / plane (平面)</b> (like a tabletop) or a <b>curved surface (曲面)</b> (like the side of a cylindrical bottle or a basketball).</p>
+        <p>A <b>straight line</b>, a <b>line segment</b> and a <b>ray</b> are distinct geometric objects:</p>
+        <table class="data">
+          <tr><th>Figure</th><th>Endpoints</th><th>Length</th><th>Notation</th></tr>
+          <tr><td><b>Straight line (直線)</b></td><td>0 (extends infinitely both ways)</td><td>Infinite (unmeasurable)</td><td>line <span class="math"><i>AB</i></span> or line <span class="math"><i>BA</i></span></td></tr>
+          <tr><td><b>Line segment (線段)</b></td><td>2 (<span class="math"><i>A</i></span> and <span class="math"><i>B</i></span>)</td><td>Fixed, finite length</td><td>line segment <span class="math"><i>AB</i></span> or <span class="math"><i>BA</i></span></td></tr>
+          <tr><td><b>Ray (射線)</b></td><td>1 (starts at <span class="math"><i>A</i></span>, passes through <span class="math"><i>B</i></span>)</td><td>Infinite in one direction</td><td>ray <span class="math"><i>AB</i></span> (&ne; ray <span class="math"><i>BA</i></span>)</td></tr>
+        </table>
+      </div>
+
+      <div class="explore">
+        <h4>Exploration 5.1A &nbsp;Straight line vs line segment vs ray</h4>
+        <p class="task">Choose a mode below and drag points <span class="math"><i>A</i></span> and <span class="math"><i>B</i></span>. Notice how endpoints and arrow extensions change.</p>
+        <div class="stage">
+          <svg id="ex51a" viewBox="0 0 600 300" aria-label="Interactive straight line, line segment, and ray explorer"></svg>
+          <div class="side">
+            <div class="mode-bar" id="ex51a-modes"></div>
+            <div class="readout" id="ex51a-out"></div>
+          </div>
+        </div>
+        <p class="think">If points <span class="math"><i>A</i></span> and <span class="math"><i>B</i></span> stay in the same places, is ray <span class="math"><i>AB</i></span> the same figure as ray <span class="math"><i>BA</i></span>? What about line segment <span class="math"><i>AB</i></span> and line segment <span class="math"><i>BA</i></span>?</p>
+      </div>
+
+      <div class="ggb-card" data-ggb="ggRt6VGD" data-title="Lines, Rays, and Segments" data-author="M Trivedi, Brian Connor, Mathguru" data-h="500">
+        <p>Compare lines, rays and line segments dynamically by moving their defining points.</p>
+      </div>
+    </div>
+
+    <div class="sub" id="s5-1b">
+      <h3><span class="tag">B</span> Angles</h3>
+
+      <div class="concept">
+        <h4>Naming and classifying angles</h4>
+        <p>An <b>angle (角)</b> is formed when two rays meet at a common endpoint called the <b>vertex (頂點)</b>. The two rays are the <b>arms</b> of the angle.</p>
+        <p>We can name the angle at vertex <span class="math"><i>B</i></span> with arms <span class="math"><i>BA</i></span> and <span class="math"><i>BC</i></span> as <span class="math">&ang;<i>ABC</i></span> or <span class="math">&ang;<i>CBA</i></span> (the vertex letter is always in the middle), or simply <span class="math">&ang;<i>B</i></span> if there is only one angle at <span class="math"><i>B</i></span>, or <span class="math">&ang;<i>x</i></span> if labelled with a lowercase letter.</p>
+        <p>One complete turn is <span class="math">360&deg;</span> (degrees). Angles are classified by their size:</p>
+        <table class="data">
+          <tr><th>Type</th><th>Size (<span class="math"><i>&theta;</i></span>)</th><th>Chinese</th></tr>
+          <tr><td><b>Acute angle</b></td><td><span class="math">0&deg; &lt; <i>&theta;</i> &lt; 90&deg;</span></td><td>銳角</td></tr>
+          <tr><td><b>Right angle</b></td><td><span class="math"><i>&theta;</i> = 90&deg;</span></td><td>直角</td></tr>
+          <tr><td><b>Obtuse angle</b></td><td><span class="math">90&deg; &lt; <i>&theta;</i> &lt; 180&deg;</span></td><td>鈍角</td></tr>
+          <tr><td><b>Straight angle</b></td><td><span class="math"><i>&theta;</i> = 180&deg;</span></td><td>平角</td></tr>
+          <tr><td><b>Reflex angle</b></td><td><span class="math">180&deg; &lt; <i>&theta;</i> &lt; 360&deg;</span></td><td>優角</td></tr>
+          <tr><td><b>Round angle</b></td><td><span class="math"><i>&theta;</i> = 360&deg;</span></td><td>周角</td></tr>
+        </table>
+      </div>
+
+      <div class="concept">
+        <h4>Complementary and supplementary angles</h4>
+        <ul>
+          <li><b>Complementary angles (餘角)</b>: Two angles whose sum is <span class="math">90&deg;</span> (<span class="math"><i>a</i> + <i>b</i> = 90&deg;</span>). Each angle is the <b>complement</b> of the other.</li>
+          <li><b>Supplementary angles (補角)</b>: Two angles whose sum is <span class="math">180&deg;</span> (<span class="math"><i>a</i> + <i>b</i> = 180&deg;</span>). Each angle is the <b>supplement</b> of the other.</li>
+        </ul>
+      </div>
+
+      <div class="explore">
+        <h4>Exploration 5.1B &nbsp;Angle classifier &amp; angle pairs</h4>
+        <p class="task">Drag the blue handle <span class="math"><i>C</i></span> (or use the slider) to rotate the ray around vertex <span class="math"><i>B</i></span>. Switch modes to explore complementary and supplementary angle pairs.</p>
+        <div class="stage">
+          <svg id="ex51b" viewBox="0 0 600 340" aria-label="Interactive angle explorer and complementary or supplementary pair"></svg>
+          <div class="side">
+            <div class="mode-bar" id="ex51b-modes"></div>
+            <div class="controls" id="ex51b-ctl"></div>
+            <div class="readout" id="ex51b-out"></div>
+          </div>
+        </div>
+        <p class="think">Can two obtuse angles be supplementary? Can two acute angles be supplementary? Explain using the definition <span class="math"><i>a</i> + <i>b</i> = 180&deg;</span>.</p>
+      </div>
+
+      <div class="example">
+        <h4>Worked Example 5.1</h4>
+        <p>(a) Find the complement of <span class="math">38&deg;</span> and the supplement of <span class="math">115&deg;</span>.</p>
+        <p>(b) If <span class="math">2<i>x</i></span> and <span class="math"><i>x</i> + 30&deg;</span> are supplementary angles, find <span class="math"><i>x</i></span>.</p>
+        <details class="hint">
+          <summary>Show solution</summary>
+          <p>(a) Complement of <span class="math">38&deg; = 90&deg; &minus; 38&deg; = 52&deg;</span>.</p>
+          <p>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Supplement of <span class="math">115&deg; = 180&deg; &minus; 115&deg; = 65&deg;</span>.</p>
+          <p>(b) Since the two angles are supplementary, their sum is <span class="math">180&deg;</span>:</p>
+          <p class="eq">2<i>x</i> + (<i>x</i> + 30&deg;) = 180&deg;<br>3<i>x</i> + 30&deg; = 180&deg;<br>3<i>x</i> = 150&deg;<br><i>x</i> = 50&deg;</p>
+        </details>
+      </div>
+
+      <div class="ggb-card" data-ggb="TzvFCqhT" data-title="Types of angles" data-author="lizaculleney et al." data-h="500">
+        <p>Rotate the ray to observe how acute, right, obtuse, straight, reflex and round angles are formed.</p>
+      </div>
+
+      <div class="ggb-card" data-ggb="Yap9j4yH" data-title="Complementary and Supplementary Angles" data-author="GeoGebra Content Team" data-h="500">
+        <p>Adjust the angles in GeoGebra to see how complementary angles always form <span class="math">90&deg;</span> and supplementary angles always form <span class="math">180&deg;</span>.</p>
+      </div>
+    </div>
+
+    <div class="sub" id="s5-1c">
+      <h3><span class="tag">C</span> Parallel Lines and Perpendicular Lines</h3>
+
+      <div class="concept">
+        <h4>Parallel lines (&#8741;) and perpendicular lines (&perp;)</h4>
+        <ul>
+          <li><b>Parallel lines (平行線)</b>: Straight lines in the same plane that never intersect, no matter how far they are extended. We write <span class="math"><i>AB</i> &#8741; <i>CD</i></span> (&ldquo;<span class="math"><i>AB</i></span> is parallel to <span class="math"><i>CD</i></span>&rdquo;) and mark them with matching arrowheads.</li>
+          <li><b>Perpendicular lines (垂直線)</b>: Two straight lines that intersect at a right angle (<span class="math">90&deg;</span>). We write <span class="math"><i>EF</i> &perp; <i>GH</i></span> (&ldquo;<span class="math"><i>EF</i></span> is perpendicular to <span class="math"><i>GH</i></span>&rdquo;) and mark the right angle with a small square.</li>
+        </ul>
+        <div class="diag-row">
+          <div class="diag-card">
+            <svg viewBox="0 0 240 120" aria-label="Parallel lines AB and CD">
+              <line x1="24" y1="36" x2="216" y2="36" stroke="#2563eb" stroke-width="2.4"/>
+              <line x1="24" y1="84" x2="216" y2="84" stroke="#2563eb" stroke-width="2.4"/>
+              <polyline points="114,30 124,36 114,42" fill="none" stroke="#2563eb" stroke-width="2.2"/>
+              <polyline points="114,78 124,84 114,90" fill="none" stroke="#2563eb" stroke-width="2.2"/>
+              <text x="20" y="27" class="lbl">A</text><text x="210" y="27" class="lbl">B</text>
+              <text x="20" y="103" class="lbl">C</text><text x="210" y="103" class="lbl">D</text>
+            </svg>
+            <p><span class="math"><i>AB</i> &#8741; <i>CD</i></span></p>
+          </div>
+          <div class="diag-card">
+            <svg viewBox="0 0 240 120" aria-label="Perpendicular lines EF and GH">
+              <line x1="28" y1="84" x2="212" y2="84" stroke="#0f766e" stroke-width="2.4"/>
+              <line x1="120" y1="16" x2="120" y2="108" stroke="#0f766e" stroke-width="2.4"/>
+              <rect x="120" y="70" width="14" height="14" fill="none" stroke="#dc2626" stroke-width="2"/>
+              <text x="26" y="76" class="lbl">E</text><text x="204" y="76" class="lbl">F</text>
+              <text x="128" y="26" class="lbl">G</text><text x="128" y="110" class="lbl">H</text>
+            </svg>
+            <p><span class="math"><i>EF</i> &perp; <i>GH</i></span></p>
+          </div>
+        </div>
+      </div>
+
+      <div class="example">
+        <h4>Worked Example 5.2</h4>
+        <p>In rectangle <span class="math"><i>PQRS</i></span>, name (a) a pair of parallel line segments, and (b) a pair of perpendicular line segments using geometric symbols.</p>
+        <details class="hint">
+          <summary>Show solution</summary>
+          <p>(a) Opposite sides of a rectangle are parallel: <span class="math"><i>PQ</i> &#8741; <i>SR</i></span> (or <span class="math"><i>PS</i> &#8741; <i>QR</i></span>).</p>
+          <p>(b) Adjacent sides of a rectangle meet at <span class="math">90&deg;</span>: <span class="math"><i>PQ</i> &perp; <i>QR</i></span> (or <span class="math"><i>PS</i> &perp; <i>SR</i></span>, etc.).</p>
+        </details>
+      </div>
+
+      <div data-quiz="q5-1"></div>
+    </div>
+  </section>
+
+  <!-- ==================== SECTION 5.2 ==================== -->
+  <section class="sec" id="s5-2" data-nav="5.2 Plane Figures">
+    <div class="sec-head"><span class="sec-no">5.2</span><h2>Plane Figures</h2></div>
+    <p class="obj">Objective: Identify parts of a circle, classify triangles and polygons, and use the angle sum of a triangle.</p>
+
+    <div class="sub" id="s5-2a">
+      <h3><span class="tag">A</span> Circles</h3>
+
+      <div class="concept">
+        <h4>Parts of a circle</h4>
+        <p>A <b>circle (圓)</b> consists of all points in a plane at a fixed distance from a fixed point called the <b>centre (圓心)</b> <span class="math"><i>O</i></span>. The boundary curve is the <b>circumference (圓周)</b>.</p>
+        <ul>
+          <li><b>Radius (<span class="math"><i>r</i></span>, 半徑)</b>: a line segment joining the centre <span class="math"><i>O</i></span> to any point on the circle. All radii of a circle have the same length.</li>
+          <li><b>Chord (弦)</b>: a line segment joining any two points on the circle.</li>
+          <li><b>Diameter (<span class="math"><i>d</i></span>, 直徑)</b>: a chord passing through the centre <span class="math"><i>O</i></span>. It is the longest chord of the circle, and <span class="math"><i>d</i> = 2<i>r</i></span>.</li>
+          <li><b>Arc (弧)</b>: a continuous part of the circumference between two points. The shorter part is the <b>minor arc (劣弧)</b> and the longer part is the <b>major arc (優弧)</b>.</li>
+        </ul>
+      </div>
+
+      <div class="explore">
+        <h4>Exploration 5.2A &nbsp;Parts of a circle</h4>
+        <p class="task">Drag points <span class="math"><i>P</i></span> and <span class="math"><i>Q</i></span> along the circumference, adjust the radius <span class="math"><i>r</i></span>, and highlight each part of the circle.</p>
+        <div class="stage">
+          <svg id="ex52a" viewBox="0 0 600 320" aria-label="Interactive circle parts explorer"></svg>
+          <div class="side">
+            <div class="mode-bar" id="ex52a-modes"></div>
+            <div class="controls" id="ex52a-ctl"></div>
+            <div class="readout" id="ex52a-out"></div>
+          </div>
+        </div>
+        <p class="think">As you drag <span class="math"><i>Q</i></span> around the circle, when is the chord <span class="math"><i>PQ</i></span> as long as possible? What is its length compared with the radius <span class="math"><i>r</i></span>?</p>
+      </div>
+
+      <div class="ggb-card" data-ggb="tattguuz" data-title="Parts of a Circle" data-author="Simona Riva" data-h="500">
+        <p>Explore centre, radius, diameter, chord and arc in this interactive GeoGebra circle diagram.</p>
+      </div>
+    </div>
+
+    <div class="sub" id="s5-2b">
+      <h3><span class="tag">B</span> Triangles</h3>
+
+      <div class="concept">
+        <h4>Classification and angle sum of a triangle</h4>
+        <p>Triangles can be classified in two independent ways:</p>
+        <div class="diag-row">
+          <div class="concept" style="margin:0">
+            <h4>By sides</h4>
+            <ul>
+              <li><b>Equilateral triangle (等邊三角形)</b>: all 3 sides equal (each angle = <span class="math">60&deg;</span>).</li>
+              <li><b>Isosceles triangle (等腰三角形)</b>: at least 2 sides equal (base angles are equal).</li>
+              <li><b>Scalene triangle (不等邊三角形)</b>: all 3 sides different.</li>
+            </ul>
+          </div>
+          <div class="concept" style="margin:0">
+            <h4>By angles</h4>
+            <ul>
+              <li><b>Acute-angled triangle (銳角三角形)</b>: all 3 angles &lt; <span class="math">90&deg;</span>.</li>
+              <li><b>Right-angled triangle (直角三角形)</b>: one angle = <span class="math">90&deg;</span>.</li>
+              <li><b>Obtuse-angled triangle (鈍角三角形)</b>: one angle &gt; <span class="math">90&deg;</span>.</li>
+            </ul>
+          </div>
+        </div>
+        <p><b>Angle sum of a triangle:</b> In any <span class="math">&triangle;<i>ABC</i></span>, <span class="math">&ang;<i>A</i> + &ang;<i>B</i> + &ang;<i>C</i> = 180&deg;</span> &nbsp;(&ang; sum of &triangle;).</p>
+      </div>
+
+      <div class="explore">
+        <h4>Exploration 5.2B &nbsp;Draggable triangle classifier</h4>
+        <p class="task">Drag vertices <span class="math"><i>A</i></span>, <span class="math"><i>B</i></span> and <span class="math"><i>C</i></span>, or click a preset shape. Observe the side lengths, angles, sum and classifications.</p>
+        <div class="stage">
+          <svg id="ex52b" viewBox="0 0 600 320" aria-label="Interactive triangle classifier and angle sum"></svg>
+          <div class="side">
+            <div class="mode-bar" id="ex52b-modes"></div>
+            <div class="readout" id="ex52b-out"></div>
+          </div>
+        </div>
+        <p class="think">Can a right-angled triangle also be isosceles? Can a triangle be both right-angled and equilateral? Explain using the angle sum <span class="math">180&deg;</span>.</p>
+      </div>
+
+      <div class="example">
+        <h4>Worked Example 5.3</h4>
+        <p>In <span class="math">&triangle;<i>PQR</i></span>, <span class="math">&ang;<i>P</i> = 42&deg;</span> and <span class="math">&ang;<i>Q</i> = 48&deg;</span>. Find <span class="math">&ang;<i>R</i></span> and classify <span class="math">&triangle;<i>PQR</i></span> by its angles.</p>
+        <details class="hint">
+          <summary>Show solution</summary>
+          <p class="eq">&ang;<i>R</i> = 180&deg; &minus; 42&deg; &minus; 48&deg; = 90&deg; &nbsp;(&ang; sum of &triangle;)</p>
+          <p>Since <span class="math">&ang;<i>R</i> = 90&deg;</span>, <span class="math">&triangle;<i>PQR</i></span> is a <b>right-angled triangle</b>.</p>
+        </details>
+      </div>
+
+      <div class="ggb-card" data-ggb="SEwyFBqx" data-title="Classifying Triangles" data-author="Joseph Rudin III" data-h="500">
+        <p>Move the vertices in GeoGebra and check how the side-based and angle-based names update together.</p>
+      </div>
+
+      <div class="ggb-card" data-ggb="ZeJVsAsT" data-title="The sum of a triangle's angles is 180 degrees" data-author="Quinn Haughey" data-h="500">
+        <p>Drag the sliders and vertices to see a geometric proof that the three interior angles form a straight line (<span class="math">180&deg;</span>).</p>
+      </div>
+    </div>
+
+    <div class="sub" id="s5-2c">
+      <h3><span class="tag">C</span> Polygons</h3>
+
+      <div class="concept">
+        <h4>Naming, convexity and regularity of polygons</h4>
+        <p>A <b>polygon (多邊形)</b> is a closed plane figure formed by three or more line segments. Polygons are named by their number of sides: <b>triangle</b> (3), <b>quadrilateral</b> (4), <b>pentagon</b> (5), <b>hexagon</b> (6), <b>heptagon</b> (7), <b>octagon</b> (8), etc.</p>
+        <ul>
+          <li><b>Convex polygon (凸多邊形)</b>: every interior angle is less than <span class="math">180&deg;</span>.</li>
+          <li><b>Concave polygon (凹多邊形)</b>: at least one interior angle is a reflex angle (greater than <span class="math">180&deg;</span>).</li>
+          <li><b>Equilateral polygon (等邊多邊形)</b>: all sides are equal in length (e.g. a rhombus).</li>
+          <li><b>Equiangular polygon (等角多邊形)</b>: all interior angles are equal (e.g. a rectangle).</li>
+          <li><b>Regular polygon (正多邊形)</b>: <b>both</b> equilateral and equiangular (e.g. an equilateral triangle, a square, a regular hexagon).</li>
+        </ul>
+      </div>
+
+      <div class="explore">
+        <h4>Exploration 5.2C &nbsp;Convex vs concave &amp; regular polygons</h4>
+        <p class="task">Choose the number of sides or a preset, then drag any vertex. Watch reflex interior angles (&gt; <span class="math">180&deg;</span>) turn red.</p>
+        <div class="stage">
+          <svg id="ex52c" viewBox="0 0 600 320" aria-label="Interactive convex and concave polygon explorer"></svg>
+          <div class="side">
+            <div class="mode-bar" id="ex52c-modes"></div>
+            <div class="mode-bar" id="ex52c-presets"></div>
+            <div class="readout" id="ex52c-out"></div>
+          </div>
+        </div>
+        <p class="think">Try dragging a vertex inward to make a reflex angle. Is a rhombus always a regular quadrilateral? What about a rectangle?</p>
+      </div>
+
+      <div class="ggb-card" data-ggb="thjqrbhk" data-title="Convex and concave polygons" data-author="Andrea Morgan &amp; Tim Brzezinski" data-h="500">
+        <p>Drag polygon vertices to test when a polygon changes from convex to concave.</p>
+      </div>
+
+      <div data-quiz="q5-2"></div>
+    </div>
+  </section>
+
+  <!-- ==================== SECTION 5.3 ==================== -->
+  <section class="sec" id="s5-3" data-nav="5.3 Basic Constructions">
+    <div class="sec-head"><span class="sec-no">5.3</span><h2>Basic Constructions</h2></div>
+    <p class="obj">Objective: Construct parallel/perpendicular lines, circles, copied line segments, and triangles using ruler, set square, protractor and compasses.</p>
+
+    <div class="sub" id="s5-3a">
+      <h3><span class="tag">A</span> Constructing Parallel Lines and Perpendicular Lines</h3>
+      <div class="concept">
+        <h4>Using a ruler and a set square</h4>
+        <p><b>To construct a line through <span class="math"><i>P</i></span> parallel to line <span class="math"><i>L</i></span>:</b></p>
+        <ol>
+          <li>Place one edge of a <b>set square (三角尺)</b> firmly along line <span class="math"><i>L</i></span>.</li>
+          <li>Place a <b>ruler (直尺)</b> firmly against another edge of the set square as a guide track.</li>
+          <li>Hold the ruler steady and slide the set square along the ruler until its first edge reaches point <span class="math"><i>P</i></span>.</li>
+          <li>Draw a straight line along that edge through <span class="math"><i>P</i></span>.</li>
+        </ol>
+        <p><b>To construct a line through <span class="math"><i>P</i></span> perpendicular to line <span class="math"><i>L</i></span>:</b></p>
+        <ol>
+          <li>Place one right-angle edge of the set square along line <span class="math"><i>L</i></span> (or align a ruler along <span class="math"><i>L</i></span>).</li>
+          <li>Slide the set square along <span class="math"><i>L</i></span> until its other right-angle edge passes through <span class="math"><i>P</i></span>.</li>
+          <li>Draw the perpendicular line along that edge through <span class="math"><i>P</i></span> and mark the right angle.</li>
+        </ol>
+      </div>
+
+      <div class="ggb-card" data-ggb="UFPWSKhg" data-title="Constructing Parallel and Perpendicular Lines" data-author="Chris Hood" data-h="500">
+        <p>Follow the interactive construction steps for parallel and perpendicular lines.</p>
+      </div>
+    </div>
+
+    <div class="sub" id="s5-3b">
+      <h3><span class="tag">B</span> Constructing a Circle</h3>
+      <div class="concept">
+        <h4>Using compasses</h4>
+        <ol>
+          <li>Mark the required centre <span class="math"><i>O</i></span> on paper.</li>
+          <li>Open a pair of <b>compasses (圓規)</b> and set the distance between the needle tip and pencil tip against a ruler to the required radius <span class="math"><i>r</i></span>.</li>
+          <li>Place the needle tip firmly on <span class="math"><i>O</i></span> and rotate the compasses through <span class="math">360&deg;</span> without changing the opening.</li>
+        </ol>
+      </div>
+    </div>
+
+    <div class="sub" id="s5-3c">
+      <h3><span class="tag">C</span> Copying a Line Segment</h3>
+      <div class="concept">
+        <h4>Using a ruler (straightedge) and compasses</h4>
+        <p>To construct a line segment <span class="math"><i>CD</i></span> equal in length to a given segment <span class="math"><i>AB</i></span>:</p>
+        <ol>
+          <li>Use a ruler to draw a ray <span class="math"><i>CX</i></span> longer than <span class="math"><i>AB</i></span>.</li>
+          <li>Place the needle tip of the compasses at <span class="math"><i>A</i></span> and open the pencil tip to <span class="math"><i>B</i></span>.</li>
+          <li>Keeping this opening unchanged, place the needle tip at <span class="math"><i>C</i></span> and draw an arc intersecting ray <span class="math"><i>CX</i></span> at <span class="math"><i>D</i></span>. Then <span class="math"><i>CD</i> = <i>AB</i></span>.</li>
+        </ol>
+      </div>
+
+      <div class="ggb-card" data-ggb="gQANEDfV" data-title="Copy a Segment Activity" data-author="GeoGebra" data-h="500">
+        <p>Use the virtual compass and straightedge tools in GeoGebra to copy the given segment.</p>
+      </div>
+    </div>
+
+    <div class="sub" id="s5-3d">
+      <h3><span class="tag">D</span> Constructing Triangles</h3>
+      <div class="concept">
+        <h4>Constructing triangles with given data</h4>
+        <p>Depending on the given information, we choose the appropriate instruments:</p>
+        <ul>
+          <li><b>Given two sides and the included angle (SAS):</b> Draw one side with a ruler, measure the angle with a <b>protractor</b>, mark the second side along the ray, and join the third side.</li>
+          <li><b>Given two angles and the included side (ASA):</b> Draw the side with a ruler, use a <b>protractor</b> at both endpoints to draw two rays, and label their intersection as the third vertex.</li>
+          <li><b>Given three sides (SSS):</b> Draw side <span class="math"><i>AB</i></span> with a ruler. Use <b>compasses</b> centred at <span class="math"><i>A</i></span> (radius <span class="math"><i>AC</i></span>) and at <span class="math"><i>B</i></span> (radius <span class="math"><i>BC</i></span>) to draw two intersecting arcs meeting at <span class="math"><i>C</i></span>. Join <span class="math"><i>AC</i></span> and <span class="math"><i>BC</i></span>.</li>
+        </ul>
+      </div>
+
+      <div class="note">
+        <b>Remember:</b> Three lengths <span class="math"><i>a</i>, <i>b</i>, <i>c</i></span> can form a triangle only if the sum of any two sides is strictly greater than the third side (e.g. <span class="math">3 cm, 4 cm, 8 cm</span> cannot form a triangle because <span class="math">3 + 4 &lt; 8</span>, so the two compass arcs never meet!).
+      </div>
+
+      <div class="explore">
+        <h4>Exploration 5.3 &nbsp;Step-by-step geometric construction lab</h4>
+        <p class="task">Pick a construction task below and step through how the ruler, set square and compasses build each figure accurately.</p>
+        <div class="stage">
+          <svg id="ex53" viewBox="0 0 600 330" aria-label="Step-by-step geometric construction simulator"></svg>
+          <div class="side">
+            <div class="mode-bar" id="ex53-modes"></div>
+            <div class="controls" id="ex53-ctl"></div>
+            <div class="step-box" id="ex53-out"></div>
+          </div>
+        </div>
+        <p class="think">In the SSS triangle construction, why do we draw arcs with compasses instead of guessing where <span class="math"><i>C</i></span> goes using only a ruler?</p>
+      </div>
+
+      <div class="example">
+        <h4>Worked Example 5.4</h4>
+        <p>(a) Can a triangle be constructed with sides <span class="math">4 cm</span>, <span class="math">5 cm</span> and <span class="math">9 cm</span>? Explain briefly.</p>
+        <p>(b) Describe the steps to construct <span class="math">&triangle;<i>ABC</i></span> with <span class="math"><i>AB</i> = 6 cm</span>, <span class="math">&ang;<i>A</i> = 50&deg;</span> and <span class="math"><i>AC</i> = 5 cm</span>.</p>
+        <details class="hint">
+          <summary>Show solution</summary>
+          <p>(a) No. Since <span class="math">4 + 5 = 9</span> (not strictly greater than <span class="math">9</span>), the two arcs would only touch on line segment <span class="math"><i>AB</i></span> and cannot form a triangle.</p>
+          <p>(b) 1. Draw <span class="math"><i>AB</i> = 6 cm</span> using a ruler. 2. Place a protractor at <span class="math"><i>A</i></span> and draw a ray <span class="math"><i>AX</i></span> making <span class="math">50&deg;</span> with <span class="math"><i>AB</i></span>. 3. Measure <span class="math"><i>AC</i> = 5 cm</span> along <span class="math"><i>AX</i></span> (with ruler or compasses). 4. Join <span class="math"><i>BC</i></span>.</p>
+        </details>
+      </div>
+
+      <div class="ggb-card" data-ggb="pW5wuPVN" data-title="Constructing a Triangle" data-author="GeoGebra" data-h="500">
+        <p>Practise constructing a triangle in GeoGebra using the available tools.</p>
+      </div>
+
+      <div data-quiz="q5-3"></div>
+    </div>
+  </section>
+
+  <!-- ==================== SECTION 5.4 ==================== -->
+  <section class="sec" id="s5-4" data-nav="5.4 3-D Figures">
+    <div class="sec-head"><span class="sec-no">5.4</span><h2>Three-Dimensional Figures</h2></div>
+    <p class="obj">Objective: Classify polyhedra and non-polyhedra, describe cross-sections of solids, and sketch simple solids on isometric and oblique grids.</p>
+
+    <div class="sub" id="s5-4a">
+      <h3><span class="tag">A</span> Polyhedra and Non-Polyhedra</h3>
+
+      <div class="concept">
+        <h4>Polyhedra vs non-polyhedra</h4>
+        <p>A <b>polyhedron (多面體)</b> is a 3-D solid bounded entirely by <b>flat polygonal faces</b> (with no curved surfaces). Two faces meet along an <b>edge (棱)</b>, and three or more edges meet at a <b>vertex (頂點)</b>.</p>
+        <ul>
+          <li><b>Prisms (角柱)</b>: have two congruent, parallel polygonal bases; lateral faces are parallelograms (rectangles in right prisms).</li>
+          <li><b>Pyramids (角錐)</b>: have one polygonal base; all lateral faces are triangles meeting at a single apex.</li>
+        </ul>
+        <p>A <b>non-polyhedron (非多面體)</b> is a 3-D solid with at least one <b>curved surface</b>, such as a <b>circular cylinder (圓柱)</b>, <b>circular cone (圓錐)</b> or <b>sphere (球)</b>.</p>
+        <table class="data">
+          <tr><th>Solid</th><th>Polyhedron?</th><th>Flat faces</th><th>Curved surfaces</th><th>Edges</th><th>Vertices</th></tr>
+          <tr><td>Cuboid (rectangular prism)</td><td>Yes</td><td>6</td><td>0</td><td>12</td><td>8</td></tr>
+          <tr><td>Triangular prism</td><td>Yes</td><td>5</td><td>0</td><td>9</td><td>6</td></tr>
+          <tr><td>Square pyramid</td><td>Yes</td><td>5</td><td>0</td><td>8</td><td>5</td></tr>
+          <tr><td>Circular cylinder</td><td>No</td><td>2</td><td>1</td><td>2 (curved)</td><td>0</td></tr>
+          <tr><td>Circular cone</td><td>No</td><td>1</td><td>1</td><td>1 (curved)</td><td>1 (apex)</td></tr>
+          <tr><td>Sphere</td><td>No</td><td>0</td><td>1</td><td>0</td><td>0</td></tr>
+        </table>
+      </div>
+
+      <div class="ggb-card" data-ggb="n5zfppr8" data-title="P1 P2 立體圖形 / 3D Shapes" data-author="Kong Chan" data-h="500">
+        <p>Rotate and inspect prisms, pyramids, cylinders, cones and spheres in 3-D.</p>
+      </div>
+    </div>
+
+    <div class="sub" id="s5-4b">
+      <h3><span class="tag">B</span> Cross-sections of Solids</h3>
+
+      <div class="concept">
+        <h4>Cross-sections and uniform cross-sections</h4>
+        <p>When a solid is sliced by a flat plane, the flat surface exposed is called a <b>cross-section (截面)</b>.</p>
+        <ul>
+          <li>If slicing a solid parallel to its base always produces cross-sections of the <b>exact same shape and size</b>, the solid has a <b>uniform cross-section (均勻截面)</b>. All <b>prisms</b> and <b>circular cylinders</b> have uniform cross-sections.</li>
+          <li><b>Pyramids</b> and <b>circular cones</b> do <b>not</b> have uniform cross-sections parallel to the base &mdash; the shape stays similar to the base, but the size shrinks toward the apex.</li>
+          <li>Every cross-section of a <b>sphere</b> is a <b>circle</b> (largest when the plane passes through the centre).</li>
+        </ul>
+      </div>
+
+      <div class="explore">
+        <h4>Exploration 5.4A &nbsp;3-D solid &amp; cross-section slicer</h4>
+        <p class="task">Select a solid, choose a slice direction (parallel to base, slanted, or vertical), and drag the slice position slider to inspect the resulting 2-D cross-section.</p>
+        <div class="stage">
+          <svg id="ex54ab" viewBox="0 0 600 320" aria-label="Interactive 3-D solid and cross-section slicer"></svg>
+          <div class="side">
+            <div class="mode-bar" id="ex54ab-solids"></div>
+            <div class="mode-bar" id="ex54ab-tilts"></div>
+            <div class="controls" id="ex54ab-ctl"></div>
+            <div class="readout" id="ex54ab-out"></div>
+          </div>
+        </div>
+        <p class="think">Compare horizontal slices of a prism vs a pyramid. Why does a prism keep the exact same cross-section size at every height, while a pyramid shrinks?</p>
+      </div>
+
+      <div class="example">
+        <h4>Worked Example 5.5</h4>
+        <p>State the shape of the cross-section obtained when:</p>
+        <p>(a) a circular cylinder is cut parallel to its circular base;</p>
+        <p>(b) a circular cylinder is cut perpendicularly to its base through the axis;</p>
+        <p>(c) a square pyramid is cut parallel to its base.</p>
+        <details class="hint">
+          <summary>Show solution</summary>
+          <p>(a) A <b>circle</b> of the same radius as the base (uniform cross-section).</p>
+          <p>(b) A <b>rectangle</b>.</p>
+          <p>(c) A <b>square</b> (smaller than the base; not a uniform cross-section).</p>
+        </details>
+      </div>
+
+      <div class="ggb-card" data-ggb="mSuj7hqK" data-title="Cross Sections of 3D Figures" data-author="Dr. Anthony Or" data-h="520">
+        <p>Move the slicing plane in 3-D to verify cross-sections of prisms, pyramids, cylinders and cones.</p>
+      </div>
+    </div>
+
+    <div class="sub" id="s5-4c">
+      <h3><span class="tag">C</span> 2-D Representations of Simple Solids</h3>
+
+      <div class="concept">
+        <h4>Isometric grids and oblique grids</h4>
+        <p>To sketch 3-D solids clearly on 2-D paper, we draw <b>visible edges</b> with <b>solid lines</b> and <b>hidden edges</b> (behind the solid) with <b>dashed lines</b>.</p>
+        <ul>
+          <li><b>Isometric grid (等距點格紙)</b>: grid lines meet at <span class="math">30&deg;</span> to the horizontal (<span class="math">120&deg;</span> between axes). Vertical, left-depth and right-width edges all follow grid lines at equal scale.</li>
+          <li><b>Oblique grid (斜交網格)</b>: square grid where the front face is drawn true to shape (horizontal &amp; vertical), while receding depth edges are drawn diagonally at <span class="math">45&deg;</span>.</li>
+        </ul>
+      </div>
+
+      <div class="explore">
+        <h4>Exploration 5.4B &nbsp;Isometric &amp; oblique grid sketcher</h4>
+        <p class="task">Switch between <b>Isometric Grid</b> and <b>Oblique Grid</b>, choose a solid, adjust its dimensions, and toggle hidden dashed edges.</p>
+        <div class="stage">
+          <svg id="ex54c" viewBox="0 0 600 330" aria-label="Interactive isometric and oblique grid 3-D sketcher"></svg>
+          <div class="side">
+            <div class="mode-bar" id="ex54c-grids"></div>
+            <div class="mode-bar" id="ex54c-solids"></div>
+            <div class="controls" id="ex54c-ctl"></div>
+            <div class="readout" id="ex54c-out"></div>
+          </div>
+        </div>
+        <p class="think">Look at the front face of a cuboid on the oblique grid versus on the isometric grid. Why are opposite parallel edges on the 3-D solid still parallel in both 2-D sketches?</p>
+      </div>
+
+      <div class="ggb-card" data-ggb="sWHx5UEg" data-title="Isometric Grids and Oblique Grids" data-author="GeoGebra" data-h="500">
+        <p>Practise drawing simple solids on isometric and oblique grids in GeoGebra.</p>
+      </div>
+
+      <div data-quiz="q5-4"></div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <span>&larr; <a href="../s1-ch04-linear-equations-one-unknown/index.html">Chapter 4: Linear Equations in One Unknown</a></span>
+    <span><a href="../s1-ch06-introduction-to-statistics/index.html">Chapter 6: Introduction to Statistics and Statistical Charts</a> &rarr;</span>
+  </div>
+</footer>
+<div id="mx-errors" role="alert" hidden></div>
+
+<script>
+/* =====================================================================
+   F2 MATH INTERACTIVE — SHARED TOOLKIT "MX" v1
+   Keep this <script> block IDENTICAL in every chapter (copy verbatim).
+   RULES: no template literals, no literal dollar sign anywhere.
+   ===================================================================== */
+(function(){
+'use strict';
+var MX = window.MX = {};
+MX.errors = [];
+function showErr(msg){
+  MX.errors.push(msg);
+  var b = document.getElementById('mx-errors');
+  if (b){ b.hidden = false; b.textContent = 'Script error: ' + MX.errors.join(' | '); }
+}
+MX.reportError = showErr;
+window.addEventListener('error', function(e){ showErr(String(e.message || e)); });
+
+/* ---- DOM helpers ---- */
+MX.q = function(s, r){ return (r || document).querySelector(s); };
+MX.qa = function(s, r){ return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
+MX.el = function(tag, attrs, html){
+  var e = document.createElement(tag);
+  if (attrs){ for (var k in attrs){ if (k === 'class') e.className = attrs[k]; else e.setAttribute(k, attrs[k]); } }
+  if (html != null) e.innerHTML = html;
+  return e;
+};
+MX.NS = 'http://www.w3.org/2000/svg';
+MX.svg = function(tag, attrs, parent){
+  var e = document.createElementNS(MX.NS, tag);
+  if (attrs){ for (var k in attrs) e.setAttribute(k, attrs[k]); }
+  if (parent) parent.appendChild(e);
+  return e;
+};
+MX.attr = function(e, attrs){ for (var k in attrs) e.setAttribute(k, attrs[k]); return e; };
+MX.clear = function(e){ while (e.firstChild) e.removeChild(e.firstChild); return e; };
+
+/* ---- number helpers (output HTML strings) ---- */
+MX.clamp = function(x, a, b){ return Math.max(a, Math.min(b, x)); };
+MX.round = function(x, dp){ var p = Math.pow(10, dp || 0); return Math.round(x * p) / p; };
+MX.gcd = function(a, b){ a = Math.abs(a); b = Math.abs(b); while (b){ var t = b; b = a % b; a = t; } return a; };
+MX.lcm = function(a, b){ return Math.abs(a * b) / MX.gcd(a, b); };
+/* MX.num(x, dp): rounds to dp (default 2), drops trailing zeros, uses &minus; */
+MX.num = function(x, dp){
+  if (dp == null) dp = 2;
+  var r = MX.round(x, dp);
+  if (r === 0) return '0';
+  var s = String(Math.abs(r));
+  return (r < 0 ? '&minus;' : '') + s;
+};
+/* MX.fixed(x, dp): fixed decimals, uses &minus; */
+MX.fixed = function(x, dp){
+  var s = Math.abs(x).toFixed(dp);
+  return (x < 0 && Number(s) !== 0 ? '&minus;' : '') + s;
+};
+MX.frac = function(n, d){ return '<span class="frac"><span>' + n + '</span><span>' + d + '</span></span>'; };
+MX.sqrt = function(x){ return '<span class="sqrt">&radic;<span>' + x + '</span></span>'; };
+MX.v = function(name){ return '<i>' + name + '</i>'; };
+/* signed term for building expressions: MX.signed(-3) -> " &minus; 3", MX.signed(3) -> " + 3" */
+MX.signed = function(x, dp){ return (x < 0 ? ' &minus; ' : ' + ') + MX.num(Math.abs(x), dp); };
+
+/* ---- geometry helpers ---- */
+MX.rad = function(d){ return d * Math.PI / 180; };
+MX.deg = function(r){ return r * 180 / Math.PI; };
+MX.dist = function(a, b){ return Math.hypot(a.x - b.x, a.y - b.y); };
+MX.mid = function(a, b){ return { x: (a.x + b.x) / 2, y: (a.y + b.y) / 2 }; };
+/* angle ABC (at vertex B) in degrees, 0..180 */
+MX.angle = function(A, B, C){
+  var v1x = A.x - B.x, v1y = A.y - B.y, v2x = C.x - B.x, v2y = C.y - B.y;
+  var c = (v1x * v2x + v1y * v2y) / (Math.hypot(v1x, v1y) * Math.hypot(v2x, v2y) || 1);
+  return MX.deg(Math.acos(MX.clamp(c, -1, 1)));
+};
+/* SVG path for an angle arc at B between rays BA and BC, radius r */
+MX.arcPath = function(A, B, C, r){
+  var a1 = Math.atan2(A.y - B.y, A.x - B.x), a2 = Math.atan2(C.y - B.y, C.x - B.x);
+  var d = a2 - a1; while (d <= -Math.PI) d += 2 * Math.PI; while (d > Math.PI) d -= 2 * Math.PI;
+  var p1 = { x: B.x + r * Math.cos(a1), y: B.y + r * Math.sin(a1) };
+  var p2 = { x: B.x + r * Math.cos(a1 + d), y: B.y + r * Math.sin(a1 + d) };
+  return 'M' + B.x + ' ' + B.y + ' L' + p1.x + ' ' + p1.y + ' A' + r + ' ' + r + ' 0 0 ' + (d > 0 ? 1 : 0) + ' ' + p2.x + ' ' + p2.y + ' Z';
+};
+/* point on the angle bisector at B, distance r (for placing angle labels) */
+MX.bisectorPoint = function(A, B, C, r){
+  var a1 = Math.atan2(A.y - B.y, A.x - B.x), a2 = Math.atan2(C.y - B.y, C.x - B.x);
+  var d = a2 - a1; while (d <= -Math.PI) d += 2 * Math.PI; while (d > Math.PI) d -= 2 * Math.PI;
+  var m = a1 + d / 2;
+  return { x: B.x + r * Math.cos(m), y: B.y + r * Math.sin(m) };
+};
+
+/* ---- pointer / dragging ---- */
+MX.pointer = function(svg, evt){
+  var pt = svg.createSVGPoint(); pt.x = evt.clientX; pt.y = evt.clientY;
+  var m = svg.getScreenCTM(); if (!m) return { x: 0, y: 0 };
+  var p = pt.matrixTransform(m.inverse());
+  return { x: p.x, y: p.y };
+};
+/* MX.draggable(svg, element, { onMove: function(x,y){}, constrain: function(x,y){ return {x:..,y:..}; }, onEnd: fn }) */
+MX.draggable = function(svg, el, opts){
+  var active = false;
+  el.classList.add('drag'); el.style.touchAction = 'none';
+  el.addEventListener('pointerdown', function(e){ active = true; el.classList.add('dragging'); try { el.setPointerCapture(e.pointerId); } catch (err) {} e.preventDefault(); });
+  el.addEventListener('pointermove', function(e){
+    if (!active) return;
+    var p = MX.pointer(svg, e);
+    if (opts.constrain){ var c = opts.constrain(p.x, p.y); if (c) p = c; }
+    opts.onMove(p.x, p.y);
+  });
+  function end(){ if (active){ active = false; el.classList.remove('dragging'); if (opts.onEnd) opts.onEnd(); } }
+  el.addEventListener('pointerup', end); el.addEventListener('pointercancel', end);
+};
+
+/* ---- sliders ----
+   MX.slider(parentOrSelector, {label, min, max, step, value, format: fn(v)->html, onInput: fn(v)})
+   Calls onInput once immediately (unless silent:true). Returns the <input>. */
+MX.slider = function(parent, o){
+  var p = typeof parent === 'string' ? MX.q(parent) : parent;
+  var wrap = MX.el('label', { 'class': 'slider' });
+  wrap.appendChild(MX.el('span', { 'class': 'sl-lab' }, o.label || ''));
+  var inp = MX.el('input', { type: 'range', min: o.min, max: o.max, step: o.step || 1, value: o.value });
+  var out = MX.el('output', { 'class': 'sl-val' });
+  wrap.appendChild(inp); wrap.appendChild(out); p.appendChild(wrap);
+  function showVal(){ var v = parseFloat(inp.value); out.innerHTML = o.format ? o.format(v) : String(v); }
+  function upd(){ showVal(); if (o.onInput) o.onInput(parseFloat(inp.value)); }
+  inp.addEventListener('input', upd);
+  inp.refresh = upd;
+  showVal();
+  if (!o.silent && o.onInput) o.onInput(parseFloat(inp.value));
+  return inp;
+};
+
+/* ---- storage & progress ---- */
+var store = (function(){ try { var k = '__mx'; localStorage.setItem(k, k); localStorage.removeItem(k); return localStorage; } catch (e) { return null; } })();
+MX.store = store;
+MX.chapter = document.body.getAttribute('data-chapter') || 'unknown';
+var KEY = 'f2math:' + MX.chapter;
+var prog = { done: {} };
+try { if (store){ var saved = JSON.parse(store.getItem(KEY) || 'null'); if (saved && saved.done) prog.done = saved.done; } } catch (e) {}
+function updateProgress(){
+  var items = MX.qa('.q-item');
+  var n = 0;
+  items.forEach(function(it){ if (prog.done[it.getAttribute('data-qid')]){ n++; it.classList.add('done'); } });
+  var pill = document.getElementById('mx-prog');
+  if (pill) pill.textContent = 'Quick checks: ' + n + '/' + items.length;
+  if (store){ try { store.setItem(KEY, JSON.stringify({ done: prog.done, count: n, total: items.length, updated: Date.now() })); } catch (e) {} }
+}
+MX.markDone = function(qid){ prog.done[qid] = 1; updateProgress(); };
+
+/* ---- quick-check quiz ----
+   MX.quiz('q1-2a', [ item, ... ])  renders into <div data-quiz="q1-2a"></div>
+   item (multiple choice): { level:1|2, question_html, options:[html,...], answer: index, solution_html }
+   item (numeric):         { level, question_html, answer: number | [numbers], tol: 0.01, unit_html, solution_html }
+   item (short text):      { level, question_html, accept: ['3:4', ...], solution_html }   (compared ignoring spaces/case)
+   Numeric answers accept decimals, negatives and fractions such as 3/4 or -5/2. */
+function parseNum(s){
+  s = String(s).replace(/\s+/g, '').replace(/\u2212/g, '-');
+  if (s === '') return NaN;
+  if (s.indexOf('/') > 0){ var p = s.split('/'); if (p.length === 2) return parseFloat(p[0]) / parseFloat(p[1]); return NaN; }
+  return Number(s);
+}
+MX.parseNum = parseNum;
+function norm(s){ return String(s).toLowerCase().replace(/\s+/g, '').replace(/\u2212/g, '-'); }
+MX.quiz = function(id, items){
+  var box = MX.q('[data-quiz="' + id + '"]');
+  if (!box){ showErr('Quiz container missing: ' + id); return; }
+  box.classList.add('quiz');
+  box.appendChild(MX.el('div', { 'class': 'quiz-head' }, '&#10003; Quick Check'));
+  items.forEach(function(it, i){
+    var qid = id + '-' + (i + 1);
+    var card = MX.el('div', { 'class': 'q-item', 'data-qid': qid });
+    var lv = it.level ? '<span class="lv lv' + it.level + '">Level ' + it.level + '</span>' : '';
+    card.innerHTML = '<div class="q-top"><span class="q-no">Q' + (i + 1) + '</span>' + lv + '</div><div class="q-text">' + it.question_html + '</div>';
+    var fb = MX.el('div', { 'class': 'q-fb', 'aria-live': 'polite' }); fb.hidden = true;
+    var sol = MX.el('div', { 'class': 'q-sol' }, '<b>Solution</b><div>' + (it.solution_html || '') + '</div>'); sol.hidden = true;
+    var showBtn = MX.el('button', { 'class': 'btn ghost sm q-show', type: 'button' }, 'Show solution'); showBtn.hidden = true;
+    showBtn.addEventListener('click', function(){ sol.hidden = false; showBtn.hidden = true; });
+    function win(){ card.classList.add('answered'); fb.hidden = false; fb.className = 'q-fb ok'; fb.innerHTML = '&#10004; Correct!'; sol.hidden = false; showBtn.hidden = true; MX.markDone(qid); }
+    function lose(msg){ fb.hidden = false; fb.className = 'q-fb bad'; fb.innerHTML = msg || '&#10008; Not quite &mdash; try again.'; if (sol.hidden) showBtn.hidden = false; }
+    if (it.options){
+      var opts = MX.el('div', { 'class': 'q-opts' });
+      it.options.forEach(function(o, j){
+        var b = MX.el('button', { 'class': 'q-opt', type: 'button' }, '<span class="q-letter">' + String.fromCharCode(65 + j) + '</span><span>' + o + '</span>');
+        b.addEventListener('click', function(){
+          if (card.classList.contains('answered')) return;
+          if (j === it.answer){ b.classList.add('right'); MX.qa('.q-opt', opts).forEach(function(x){ x.disabled = true; }); win(); }
+          else { b.classList.add('wrong'); b.disabled = true; lose(); }
+        });
+        opts.appendChild(b);
+      });
+      card.appendChild(opts);
+    } else {
+      var row = MX.el('div', { 'class': 'q-input' });
+      var inp = MX.el('input', { type: 'text', inputmode: it.accept ? 'text' : 'decimal', placeholder: 'Your answer', 'aria-label': 'Answer' });
+      var chk = MX.el('button', { 'class': 'btn sm', type: 'button' }, 'Check');
+      row.appendChild(inp);
+      if (it.unit_html) row.appendChild(MX.el('span', null, it.unit_html));
+      row.appendChild(chk);
+      card.appendChild(row);
+      var check = function(){
+        if (card.classList.contains('answered')) return;
+        var ok = false;
+        if (it.accept){ var u = norm(inp.value); ok = it.accept.some(function(a){ return norm(a) === u; }); }
+        else {
+          var v = parseNum(inp.value);
+          if (isNaN(v)){ lose('Please enter a number (decimals or fractions like 3/4).'); return; }
+          var tol = it.tol != null ? it.tol : 1e-6;
+          var ans = [].concat(it.answer);
+          ok = ans.some(function(a){ return Math.abs(v - a) <= tol; });
+        }
+        if (ok){ inp.disabled = true; chk.disabled = true; win(); } else lose();
+      };
+      chk.addEventListener('click', check);
+      inp.addEventListener('keydown', function(e){ if (e.key === 'Enter' && !e.isComposing && e.keyCode !== 229){ e.preventDefault(); check(); } });
+    }
+    card.appendChild(fb); card.appendChild(showBtn); card.appendChild(sol);
+    box.appendChild(card);
+  });
+};
+
+/* ---- GeoGebra sample cards (lazy-loaded; page works fully offline without them) ----
+   <div class="ggb-card" data-ggb="MATERIAL_ID" data-w="1000" data-h="690" data-title="..." data-author="..."><p>Task...</p></div> */
+MX.ggbInit = function(){
+  MX.qa('.ggb-card[data-ggb]').forEach(function(c){
+    if (c.getAttribute('data-ready')) return;
+    c.setAttribute('data-ready', '1');
+    var id = c.getAttribute('data-ggb');
+    var title = c.getAttribute('data-title') || 'GeoGebra applet';
+    var author = c.getAttribute('data-author');
+    var rawW = parseInt(c.getAttribute('data-w') || '0', 10);
+    var nh = parseInt(c.getAttribute('data-h') || '520', 10);
+    var stb = c.getAttribute('data-stb') === '1';
+    var ai = c.getAttribute('data-ai') === '1';
+    var mb = c.getAttribute('data-mb') === '1';
+    var sri = c.getAttribute('data-sri') !== '0';
+    var sdz = c.getAttribute('data-sdz') !== '0';
+    var url = 'https://www.geogebra.org/m/' + id;
+    var task = c.innerHTML;
+    c.innerHTML = '<div class="ggb-head"><span class="ggb-badge">GeoGebra</span><b></b>' + (author ? '<span class="ggb-by"></span>' : '') + '</div>' +
+      '<div class="ggb-task">' + task + '</div>' +
+      '<div class="ggb-actions"><button class="btn ggb-load" type="button">&#9654; Load applet here</button>' +
+      '<a class="btn ghost" target="_blank" rel="noopener">Open on geogebra.org &#8599;</a><span class="ggb-note">Requires internet</span></div>' +
+      '<div class="ggb-frame" hidden></div><div class="ggb-scale-note" hidden></div>';
+    c.querySelector('.ggb-head b').textContent = title;
+    if (author) c.querySelector('.ggb-by').textContent = 'by ' + author;
+    c.querySelector('a.btn').setAttribute('href', url);
+    c.querySelector('.ggb-load').addEventListener('click', function(){
+      var f = c.querySelector('.ggb-frame');
+      var note = c.querySelector('.ggb-scale-note');
+      f.hidden = false;
+      var availW = Math.max(260, Math.floor((c.clientWidth || 720) - 34));
+      var nw = rawW > 0 ? rawW : Math.max(850, Math.min(1000, availW));
+      var extraH = (stb ? 54 : 0) + (ai ? 46 : 0) + (mb ? 40 : 0);
+      var totalH = nh + extraH;
+      var src = 'https://www.geogebra.org/material/iframe/id/' + id + '/width/' + nw + '/height/' + totalH +
+        '/border/888888/sfsb/true/smb/' + (mb ? 'true' : 'false') +
+        '/stb/' + (stb ? 'true' : 'false') + '/stbh/false' +
+        '/ai/' + (ai ? 'true' : 'false') + '/asb/false' +
+        '/sri/' + (sri ? 'true' : 'false') + '/rc/false/ld/false' +
+        '/sdz/' + (sdz ? 'true' : 'false') + '/ctl/false';
+      MX.clear(f);
+      var fr = MX.el('iframe', { src: src, width: nw, height: totalH, allowfullscreen: '', title: title, loading: 'lazy' });
+      fr.style.width = nw + 'px';
+      fr.style.height = totalH + 'px';
+      f.appendChild(fr);
+      function fit(){
+        if (f.hidden || !fr.parentNode) return;
+        var cur = Math.max(260, Math.floor((c.clientWidth || nw) - 34));
+        var sc = Math.min(1, cur / nw);
+        f.style.width = Math.round(nw * sc) + 'px';
+        f.style.height = Math.round(totalH * sc) + 'px';
+        fr.style.transform = sc < 0.999 ? 'scale(' + sc.toFixed(4) + ')' : 'none';
+        if (note){
+          if (sc < 0.65){
+            note.hidden = false;
+            note.textContent = 'Scaled to ' + Math.round(sc * 100) + '% to show full figure \u2014 use Fullscreen or Open on geogebra.org for larger controls.';
+          } else {
+            note.hidden = true;
+          }
+        }
+      }
+      c._mxFit = fit;
+      fit();
+      if (!c._mxFitWired){
+        c._mxFitWired = true;
+        if (window.ResizeObserver){
+          var ro = new ResizeObserver(function(){ if (c._mxFit) c._mxFit(); });
+          ro.observe(c);
+        } else {
+          var rt = null;
+          window.addEventListener('resize', function(){ clearTimeout(rt); rt = setTimeout(function(){ if (c._mxFit) c._mxFit(); }, 120); });
+        }
+      }
+      this.innerHTML = '&#8635; Reload applet';
+    });
+  });
+};
+
+/* ---- section nav with scroll-spy (native CSS scroll-target-group + IO fallback) ---- */
+MX.navInit = function(){
+  var nav = document.getElementById('secnav-in'); if (!nav) return;
+  var secs = MX.qa('main section.sec[id]');
+  var links = {};
+  secs.forEach(function(s){ var a = MX.el('a', { href: '#' + s.id }); a.textContent = s.getAttribute('data-nav') || s.id; nav.appendChild(a); links[s.id] = a; });
+  if (window.CSS && CSS.supports && CSS.supports('scroll-target-group: auto')) return;
+  if (!('IntersectionObserver' in window)) return;
+  var io = new IntersectionObserver(function(ents){
+    ents.forEach(function(en){
+      if (en.isIntersecting){
+        MX.qa('a', nav).forEach(function(a){ a.classList.remove('on'); });
+        var a = links[en.target.id]; if (a){ a.classList.add('on'); if (a.scrollIntoView && nav.scrollWidth > nav.clientWidth) nav.scrollLeft = a.offsetLeft - 40; }
+      }
+    });
+  }, { rootMargin: '-30% 0px -60% 0px' });
+  secs.forEach(function(s){ io.observe(s); });
+};
+
+/* ---- font size (projector mode, respects OS root font scale via %) ---- */
+function fontInit(){
+  var pct = 100;
+  try { if (store && store.getItem('f2math:fsPct')) pct = parseFloat(store.getItem('f2math:fsPct')) || 100; } catch (e) {}
+  function apply(){ document.documentElement.style.fontSize = pct + '%'; }
+  apply();
+  MX.qa('[data-fs]').forEach(function(b){
+    b.addEventListener('click', function(){
+      pct = MX.clamp(pct + 12.5 * parseInt(b.getAttribute('data-fs'), 10), 75, 175); apply();
+      try { if (store) store.setItem('f2math:fsPct', String(pct)); } catch (e) {}
+    });
+  });
+}
+
+/* ---- theme toggle (syncs meta[name="color-scheme"] and localStorage) ---- */
+function themeInit(){
+  var btn = document.getElementById('mx-theme');
+  var meta = MX.q('meta[name="color-scheme"]');
+  if (!btn || !meta) return;
+  var modes = ['light dark', 'light', 'dark'];
+  var labels = { 'light dark': 'Theme: Auto', 'light': 'Theme: Light', 'dark': 'Theme: Dark' };
+  var cur = meta.getAttribute('content') || 'light dark';
+  if (modes.indexOf(cur) < 0) cur = 'light dark';
+  function apply(){
+    meta.setAttribute('content', cur);
+    btn.textContent = labels[cur];
+  }
+  apply();
+  btn.addEventListener('click', function(){
+    cur = modes[(modes.indexOf(cur) + 1) % modes.length];
+    apply();
+    try { if (store){ if (cur === 'light dark') store.removeItem('f2math:theme'); else store.setItem('f2math:theme', cur); } } catch (e) {}
+  });
+}
+
+MX.navInit();
+fontInit();
+themeInit();
+document.addEventListener('DOMContentLoaded', function(){
+  MX.ggbInit();
+  updateProgress();
+  document.body.setAttribute('data-mx-ready', '1');
+});
+})();
+</script>
+
+<script>
+/* =====================================================================
+   CHAPTER SCRIPT — activities and quizzes for this chapter.
+   Wrap each activity in its own function so one failure does not break the rest.
+   ===================================================================== */
+(function(){
+'use strict';
+
+function makeGrid(svg, w, h, step){
+  var g = MX.svg('g', {}, svg);
+  for (var x = step; x < w; x += step){
+    MX.svg('line', { x1: x, y1: 0, x2: x, y2: h, 'class': 'gridline' }, g);
+  }
+  for (var y = step; y < h; y += step){
+    MX.svg('line', { x1: 0, y1: y, x2: w, y2: y, 'class': 'gridline' }, g);
+  }
+  return g;
+}
+
+function arrowPoints(x, y, ang, size){
+  var s = size || 12;
+  var p1x = x - s * Math.cos(ang - 0.42), p1y = y - s * Math.sin(ang - 0.42);
+  var p2x = x - s * Math.cos(ang + 0.42), p2y = y - s * Math.sin(ang + 0.42);
+  return x + ',' + y + ' ' + p1x + ',' + p1y + ' ' + p2x + ',' + p2y;
+}
+
+function makeModes(parent, items, initial, onSelect){
+  var btns = {};
+  items.forEach(function(it){
+    var b = MX.el('button', { 'class': 'mode-btn' + (it.id === initial ? ' on' : ''), type: 'button' }, it.label);
+    b.addEventListener('click', function(){
+      Object.keys(btns).forEach(function(k){ btns[k].classList.remove('on'); });
+      b.classList.add('on');
+      onSelect(it.id);
+    });
+    btns[it.id] = b;
+    parent.appendChild(b);
+  });
+  return btns;
+}
+
+/* ---------- Exploration 5.1A: Line vs Line Segment vs Ray ---------- */
+function ex51a(){
+  var svg = document.getElementById('ex51a');
+  makeGrid(svg, 600, 300, 40);
+  var mode = 'line';
+  var P = { A: { x: 180, y: 170 }, B: { x: 420, y: 130 } };
+
+  var extLine = MX.svg('line', { stroke: '#94a3b8', 'stroke-width': 2, 'stroke-dasharray': '5,5' }, svg);
+  var mainLine = MX.svg('line', { stroke: '#2563eb', 'stroke-width': 3.5, 'stroke-linecap': 'round' }, svg);
+  var arr1 = MX.svg('polygon', { fill: '#2563eb' }, svg);
+  var arr2 = MX.svg('polygon', { fill: '#2563eb' }, svg);
+  var endRingA = MX.svg('circle', { r: 7, fill: '#dc2626', stroke: '#fff', 'stroke-width': 2 }, svg);
+  var endRingB = MX.svg('circle', { r: 7, fill: '#dc2626', stroke: '#fff', 'stroke-width': 2 }, svg);
+  var lblA = MX.svg('text', { 'class': 'lbl' }, svg); lblA.textContent = 'A';
+  var lblB = MX.svg('text', { 'class': 'lbl' }, svg); lblB.textContent = 'B';
+  var lenTxt = MX.svg('text', { 'class': 'lbl-s', 'text-anchor': 'middle' }, svg);
+
+  var hA = MX.svg('circle', { r: 11, 'class': 'handle' }, svg);
+  var hB = MX.svg('circle', { r: 11, 'class': 'handle' }, svg);
+
+  function clampPt(x, y){ return { x: MX.clamp(x, 60, 540), y: MX.clamp(y, 40, 260) }; }
+  MX.draggable(svg, hA, { constrain: clampPt, onMove: function(x, y){ P.A.x = x; P.A.y = y; draw(); } });
+  MX.draggable(svg, hB, { constrain: clampPt, onMove: function(x, y){ P.B.x = x; P.B.y = y; draw(); } });
+
+  var out = document.getElementById('ex51a-out');
+
+  function clipRay(start, dirX, dirY){
+    var bestT = 800;
+    if (dirX > 1e-6) bestT = Math.min(bestT, (585 - start.x) / dirX);
+    if (dirX < -1e-6) bestT = Math.min(bestT, (15 - start.x) / dirX);
+    if (dirY > 1e-6) bestT = Math.min(bestT, (285 - start.y) / dirY);
+    if (dirY < -1e-6) bestT = Math.min(bestT, (15 - start.y) / dirY);
+    return { x: start.x + dirX * bestT, y: start.y + dirY * bestT };
+  }
+
+  function draw(){
+    var dx = P.B.x - P.A.x, dy = P.B.y - P.A.y;
+    var L = Math.hypot(dx, dy) || 1;
+    var ux = dx / L, uy = dy / L;
+    var ang = Math.atan2(dy, dx);
+    var pFarB = clipRay(P.A, ux, uy);
+    var pFarA = clipRay(P.B, -ux, -uy);
+
+    MX.attr(extLine, { x1: pFarA.x, y1: pFarA.y, x2: pFarB.x, y2: pFarB.y });
+    MX.attr(hA, { cx: P.A.x, cy: P.A.y });
+    MX.attr(hB, { cx: P.B.x, cy: P.B.y });
+
+    var nx = -uy * 20, ny = ux * 20;
+    if (ny > 0){ nx = -nx; ny = -ny; }
+    MX.attr(lblA, { x: P.A.x + nx - 5, y: P.A.y + ny + 4 });
+    MX.attr(lblB, { x: P.B.x + nx - 5, y: P.B.y + ny + 4 });
+
+    arr1.style.display = 'none';
+    arr2.style.display = 'none';
+    endRingA.style.display = 'none';
+    endRingB.style.display = 'none';
+    lenTxt.style.display = 'none';
+
+    var info = {};
+    if (mode === 'line'){
+      MX.attr(mainLine, { x1: pFarA.x, y1: pFarA.y, x2: pFarB.x, y2: pFarB.y });
+      arr1.style.display = ''; arr2.style.display = '';
+      arr1.setAttribute('points', arrowPoints(pFarB.x, pFarB.y, ang, 13));
+      arr2.setAttribute('points', arrowPoints(pFarA.x, pFarA.y, ang + Math.PI, 13));
+      info = { name: 'Straight line <i>AB</i> (or <i>BA</i>)', ep: '0 endpoints', len: 'Infinite (unmeasurable)', dir: 'Extends infinitely both ways' };
+    } else if (mode === 'seg'){
+      MX.attr(mainLine, { x1: P.A.x, y1: P.A.y, x2: P.B.x, y2: P.B.y });
+      endRingA.style.display = ''; endRingB.style.display = '';
+      MX.attr(endRingA, { cx: P.A.x, cy: P.A.y });
+      MX.attr(endRingB, { cx: P.B.x, cy: P.B.y });
+      var mid = MX.mid(P.A, P.B);
+      lenTxt.style.display = '';
+      MX.attr(lenTxt, { x: mid.x - nx * 0.9, y: mid.y - ny * 0.9 + 5 });
+      lenTxt.textContent = MX.round(L / 40, 2) + ' units';
+      info = { name: 'Line segment <i>AB</i> (or <i>BA</i>)', ep: '2 endpoints (<i>A</i> and <i>B</i>)', len: MX.num(L / 40, 2) + ' units', dir: 'Fixed between <i>A</i> and <i>B</i>' };
+    } else if (mode === 'rayAB'){
+      MX.attr(mainLine, { x1: P.A.x, y1: P.A.y, x2: pFarB.x, y2: pFarB.y });
+      arr1.style.display = '';
+      arr1.setAttribute('points', arrowPoints(pFarB.x, pFarB.y, ang, 13));
+      endRingA.style.display = '';
+      MX.attr(endRingA, { cx: P.A.x, cy: P.A.y });
+      info = { name: 'Ray <i>AB</i>', ep: '1 endpoint (starts at <i>A</i>)', len: 'Infinite in one direction', dir: 'Starts at <i>A</i>, passes through <i>B</i>' };
+    } else {
+      MX.attr(mainLine, { x1: P.B.x, y1: P.B.y, x2: pFarA.x, y2: pFarA.y });
+      arr2.style.display = '';
+      arr2.setAttribute('points', arrowPoints(pFarA.x, pFarA.y, ang + Math.PI, 13));
+      endRingB.style.display = '';
+      MX.attr(endRingB, { cx: P.B.x, cy: P.B.y });
+      info = { name: 'Ray <i>BA</i>', ep: '1 endpoint (starts at <i>B</i>)', len: 'Infinite in one direction', dir: 'Starts at <i>B</i>, passes through <i>A</i>' };
+    }
+
+    out.innerHTML = '<table>' +
+      '<tr><th>Figure</th><td>' + info.name + '</td></tr>' +
+      '<tr><th>Endpoints</th><td>' + info.ep + '</td></tr>' +
+      '<tr><th>Length</th><td>' + info.len + '</td></tr>' +
+      '<tr><th>Extent</th><td>' + info.dir + '</td></tr>' +
+      '</table>';
+  }
+
+  makeModes(document.getElementById('ex51a-modes'), [
+    { id: 'line', label: 'Straight Line AB' },
+    { id: 'seg', label: 'Line Segment AB' },
+    { id: 'rayAB', label: 'Ray AB' },
+    { id: 'rayBA', label: 'Ray BA' }
+  ], 'line', function(m){ mode = m; draw(); });
+
+  draw();
+}
+
+/* ---------- Exploration 5.1B: Angle Classifier & Pairs ---------- */
+function ex51b(){
+  var svg = document.getElementById('ex51b');
+  var B = { x: 300, y: 185 };
+  var R = 140;
+  var mode = 'single';
+  var deg = 52;
+
+  makeGrid(svg, 600, 340, 40);
+  var sec1 = MX.svg('path', { fill: '#2563eb', 'fill-opacity': 0.22, stroke: '#2563eb', 'stroke-width': 2 }, svg);
+  var sec2 = MX.svg('path', { fill: '#dc2626', 'fill-opacity': 0.18, stroke: '#dc2626', 'stroke-width': 2 }, svg);
+  var fullCirc = MX.svg('circle', { cx: B.x, cy: B.y, r: 44, fill: '#7c3aed', 'fill-opacity': 0.2, stroke: '#7c3aed', 'stroke-width': 2 }, svg);
+  var sqCorner = MX.svg('path', { fill: 'none', stroke: '#0f766e', 'stroke-width': 2 }, svg);
+
+  var rayA = MX.svg('line', { x1: B.x, y1: B.y, x2: B.x + R + 24, y2: B.y, stroke: '#1e293b', 'stroke-width': 2.6 }, svg);
+  var rayD = MX.svg('line', { stroke: '#1e293b', 'stroke-width': 2.6 }, svg);
+  var rayC = MX.svg('line', { stroke: '#2563eb', 'stroke-width': 3 }, svg);
+  var arrA = MX.svg('polygon', { fill: '#1e293b', points: arrowPoints(B.x + R + 28, B.y, 0, 10) }, svg);
+  var arrD = MX.svg('polygon', { fill: '#1e293b' }, svg);
+  var arrC = MX.svg('polygon', { fill: '#2563eb' }, svg);
+
+  MX.svg('circle', { cx: B.x, cy: B.y, r: 5, fill: '#1e293b' }, svg);
+  var lblA = MX.svg('text', { 'class': 'lbl', x: B.x + R + 18, y: B.y + 22 }, svg); lblA.textContent = 'A';
+  var lblB = MX.svg('text', { 'class': 'lbl', x: B.x - 16, y: B.y + 22 }, svg); lblB.textContent = 'B';
+  var lblC = MX.svg('text', { 'class': 'lbl' }, svg); lblC.textContent = 'C';
+  var lblD = MX.svg('text', { 'class': 'lbl' }, svg); lblD.textContent = 'D';
+  var angTxt1 = MX.svg('text', { 'class': 'lbl-s', 'text-anchor': 'middle', fill: '#1e40af', 'font-weight': '700' }, svg);
+  var angTxt2 = MX.svg('text', { 'class': 'lbl-s', 'text-anchor': 'middle', fill: '#b91c1c', 'font-weight': '700' }, svg);
+
+  var hC = MX.svg('circle', { r: 11, 'class': 'handle' }, svg);
+  var out = document.getElementById('ex51b-out');
+  var sl = null;
+
+  function polar(angDeg, rad){
+    var r = MX.rad(angDeg);
+    return { x: B.x + rad * Math.cos(-r), y: B.y + rad * Math.sin(-r) };
+  }
+
+  function sectorPath(aStartDeg, aEndDeg, rad){
+    var span = aEndDeg - aStartDeg;
+    if (span <= 0.1) return '';
+    var p1 = polar(aStartDeg, rad);
+    var p2 = polar(aEndDeg, rad);
+    var large = span > 180 ? 1 : 0;
+    return 'M' + B.x + ' ' + B.y + ' L' + p1.x + ' ' + p1.y + ' A' + rad + ' ' + rad + ' 0 ' + large + ' 0 ' + p2.x + ' ' + p2.y + ' Z';
+  }
+
+  function classify(d){
+    if (d === 0) return 'Zero angle';
+    if (d < 90) return 'Acute angle (銳角)';
+    if (d === 90) return 'Right angle (直角)';
+    if (d < 180) return 'Obtuse angle (鈍角)';
+    if (d === 180) return 'Straight angle (平角)';
+    if (d < 360) return 'Reflex angle (優角)';
+    return 'Round angle (周角)';
+  }
+
+  function draw(){
+    var d = Math.round(deg);
+    var cPt = polar(d, R);
+    var cTip = polar(d, R + 24);
+    var cArr = polar(d, R + 28);
+    MX.attr(rayC, { x1: B.x, y1: B.y, x2: cTip.x, y2: cTip.y });
+    arrC.setAttribute('points', arrowPoints(cArr.x, cArr.y, -MX.rad(d), 10));
+    MX.attr(hC, { cx: cPt.x, cy: cPt.y });
+    var cLbl = polar(d, R + 22);
+    MX.attr(lblC, { x: cLbl.x - 5, y: cLbl.y + 5 });
+
+    sec1.style.display = 'none';
+    sec2.style.display = 'none';
+    fullCirc.style.display = 'none';
+    sqCorner.style.display = 'none';
+    rayD.style.display = 'none';
+    arrD.style.display = 'none';
+    lblD.style.display = 'none';
+    angTxt2.style.display = 'none';
+
+    if (mode === 'single'){
+      if (d === 360){
+        fullCirc.style.display = '';
+      } else if (d === 90){
+        sqCorner.style.display = '';
+        sqCorner.setAttribute('d', 'M' + (B.x + 24) + ' ' + B.y + ' L' + (B.x + 24) + ' ' + (B.y - 24) + ' L' + B.x + ' ' + (B.y - 24));
+      } else if (d > 0){
+        sec1.style.display = '';
+        sec1.setAttribute('d', sectorPath(0, d, 46));
+      }
+      var mPt = polar(d / 2, 72);
+      MX.attr(angTxt1, { x: mPt.x, y: mPt.y + 4 });
+      angTxt1.textContent = d + '\u00B0';
+      var ref = d === 0 || d === 360 ? '&mdash;' : (360 - d) + '&deg;';
+      out.innerHTML = '<table>' +
+        '<tr><th>&ang;<i>ABC</i></th><td><b>' + d + '&deg;</b></td></tr>' +
+        '<tr><th>Type</th><td><span class="pill">' + classify(d) + '</span></td></tr>' +
+        '<tr><th>Other side</th><td>' + ref + '</td></tr>' +
+        '</table>';
+    } else if (mode === 'comp'){
+      rayD.style.display = ''; arrD.style.display = ''; lblD.style.display = '';
+      MX.attr(rayD, { x1: B.x, y1: B.y, x2: B.x, y2: B.y - R - 24 });
+      arrD.setAttribute('points', arrowPoints(B.x, B.y - R - 28, -Math.PI / 2, 10));
+      MX.attr(lblD, { x: B.x - 18, y: B.y - R - 14 });
+      sqCorner.style.display = '';
+      sqCorner.setAttribute('d', 'M' + (B.x + 20) + ' ' + B.y + ' L' + (B.x + 20) + ' ' + (B.y - 20) + ' L' + B.x + ' ' + (B.y - 20));
+      sec1.style.display = ''; sec2.style.display = '';
+      sec1.setAttribute('d', sectorPath(0, d, 48));
+      sec2.setAttribute('d', sectorPath(d, 90, 62));
+      var m1 = polar(d / 2, 76), m2 = polar(d + (90 - d) / 2, 86);
+      MX.attr(angTxt1, { x: m1.x, y: m1.y + 4 }); angTxt1.textContent = d + '\u00B0';
+      angTxt2.style.display = '';
+      MX.attr(angTxt2, { x: m2.x, y: m2.y + 4 }); angTxt2.textContent = (90 - d) + '\u00B0';
+      out.innerHTML = '<table>' +
+        '<tr><th class="hl1">&ang;<i>ABC</i></th><td>' + d + '&deg;</td></tr>' +
+        '<tr><th class="hl2">&ang;<i>CBD</i></th><td>' + (90 - d) + '&deg;</td></tr>' +
+        '<tr><th>Sum</th><td><b>' + d + '&deg; + ' + (90 - d) + '&deg; = 90&deg;</b> (Complementary)</td></tr>' +
+        '</table>';
+    } else {
+      rayD.style.display = ''; arrD.style.display = ''; lblD.style.display = '';
+      MX.attr(rayD, { x1: B.x, y1: B.y, x2: B.x - R - 24, y2: B.y });
+      arrD.setAttribute('points', arrowPoints(B.x - R - 28, B.y, Math.PI, 10));
+      MX.attr(lblD, { x: B.x - R - 20, y: B.y + 22 });
+      sec1.style.display = ''; sec2.style.display = '';
+      sec1.setAttribute('d', sectorPath(0, d, 46));
+      sec2.setAttribute('d', sectorPath(d, 180, 56));
+      var s1 = polar(d / 2, 74), s2 = polar(d + (180 - d) / 2, 82);
+      MX.attr(angTxt1, { x: s1.x, y: s1.y + 4 }); angTxt1.textContent = d + '\u00B0';
+      angTxt2.style.display = '';
+      MX.attr(angTxt2, { x: s2.x, y: s2.y + 4 }); angTxt2.textContent = (180 - d) + '\u00B0';
+      out.innerHTML = '<table>' +
+        '<tr><th class="hl1">&ang;<i>ABC</i></th><td>' + d + '&deg;</td></tr>' +
+        '<tr><th class="hl2">&ang;<i>CBD</i></th><td>' + (180 - d) + '&deg;</td></tr>' +
+        '<tr><th>Sum</th><td><b>' + d + '&deg; + ' + (180 - d) + '&deg; = 180&deg;</b> (Supplementary)</td></tr>' +
+        '</table>';
+    }
+  }
+
+  MX.draggable(svg, hC, {
+    onMove: function(x, y){
+      var raw = MX.deg(Math.atan2(B.y - y, x - B.x));
+      if (raw < 0) raw += 360;
+      if (mode === 'single'){
+        [0, 90, 180, 270, 360].forEach(function(snap){ if (Math.abs(raw - snap) < 3) raw = snap; });
+        deg = MX.clamp(Math.round(raw), 0, 360);
+      } else if (mode === 'comp'){
+        if (raw > 270) raw = 5;
+        deg = MX.clamp(Math.round(raw), 5, 85);
+      } else {
+        if (raw > 270) raw = 5;
+        deg = MX.clamp(Math.round(raw), 5, 175);
+      }
+      if (sl){ sl.value = deg; sl.refresh(); } else draw();
+    }
+  });
+
+  makeModes(document.getElementById('ex51b-modes'), [
+    { id: 'single', label: 'Single Angle (0\u00B0\u2013360\u00B0)' },
+    { id: 'comp', label: 'Complementary (90\u00B0)' },
+    { id: 'supp', label: 'Supplementary (180\u00B0)' }
+  ], 'single', function(m){
+    mode = m;
+    if (m === 'single'){ sl.min = 0; sl.max = 360; deg = 52; }
+    else if (m === 'comp'){ sl.min = 5; sl.max = 85; deg = 35; }
+    else { sl.min = 5; sl.max = 175; deg = 65; }
+    sl.value = deg;
+    sl.refresh();
+  });
+
+  sl = MX.slider('#ex51b-ctl', {
+    label: 'Angle &ang;<i>ABC</i>:', min: 0, max: 360, step: 1, value: deg,
+    format: function(v){ return v + '&deg;'; },
+    onInput: function(v){ deg = v; draw(); }
+  });
+}
+
+/* ---------- Exploration 5.2A: Parts of a Circle ---------- */
+function ex52a(){
+  var svg = document.getElementById('ex52a');
+  var O = { x: 290, y: 160 };
+  var rCm = 5.0;
+  var aP = 25, aQ = 135;
+  var highlight = 'all';
+
+  makeGrid(svg, 600, 320, 40);
+  var circ = MX.svg('circle', { cx: O.x, cy: O.y, fill: '#eff6ff', 'fill-opacity': 0.35, stroke: '#1e293b', 'stroke-width': 2.2 }, svg);
+  var majArc = MX.svg('path', { fill: 'none', stroke: '#d97706', 'stroke-width': 4, 'stroke-dasharray': '7,5' }, svg);
+  var minArc = MX.svg('path', { fill: 'none', stroke: '#7c3aed', 'stroke-width': 5 }, svg);
+  var diamLine = MX.svg('line', { stroke: '#0f766e', 'stroke-width': 2.8, 'stroke-dasharray': '6,4' }, svg);
+  var chordLine = MX.svg('line', { stroke: '#dc2626', 'stroke-width': 3 }, svg);
+  var radLine = MX.svg('line', { stroke: '#2563eb', 'stroke-width': 3 }, svg);
+
+  MX.svg('circle', { cx: O.x, cy: O.y, r: 4.5, fill: '#1e293b' }, svg);
+  var lblO = MX.svg('text', { 'class': 'lbl', x: O.x - 16, y: O.y + 18 }, svg); lblO.textContent = 'O';
+  var oppPt = MX.svg('circle', { r: 5, fill: '#0f766e' }, svg);
+  var lblOpp = MX.svg('text', { 'class': 'lbl' }, svg); lblOpp.textContent = 'R';
+  var lblP = MX.svg('text', { 'class': 'lbl' }, svg); lblP.textContent = 'P';
+  var lblQ = MX.svg('text', { 'class': 'lbl' }, svg); lblQ.textContent = 'Q';
+
+  var hP = MX.svg('circle', { r: 10, 'class': 'handle' }, svg);
+  var hQ = MX.svg('circle', { r: 10, 'class': 'handle' }, svg);
+  var out = document.getElementById('ex52a-out');
+
+  function ptOn(degAng, R){
+    var rad = MX.rad(degAng);
+    return { x: O.x + R * Math.cos(-rad), y: O.y + R * Math.sin(-rad) };
+  }
+
+  function draw(){
+    var R = rCm * 22;
+    MX.attr(circ, { r: R });
+    var P = ptOn(aP, R), Q = ptOn(aQ, R), Opp = ptOn(aP + 180, R);
+    MX.attr(hP, { cx: P.x, cy: P.y });
+    MX.attr(hQ, { cx: Q.x, cy: Q.y });
+    MX.attr(oppPt, { cx: Opp.x, cy: Opp.y });
+
+    var lP = ptOn(aP, R + 18), lQ = ptOn(aQ, R + 18), lOpp = ptOn(aP + 180, R + 18);
+    MX.attr(lblP, { x: lP.x - 5, y: lP.y + 5 });
+    MX.attr(lblQ, { x: lQ.x - 5, y: lQ.y + 5 });
+    MX.attr(lblOpp, { x: lOpp.x - 5, y: lOpp.y + 5 });
+
+    MX.attr(radLine, { x1: O.x, y1: O.y, x2: P.x, y2: P.y });
+    MX.attr(diamLine, { x1: P.x, y1: P.y, x2: Opp.x, y2: Opp.y });
+    MX.attr(chordLine, { x1: P.x, y1: P.y, x2: Q.x, y2: Q.y });
+
+    var dAng = ((aQ - aP) % 360 + 360) % 360;
+    var minStart = dAng <= 180 ? P : Q;
+    var minEnd = dAng <= 180 ? Q : P;
+    var minSpan = dAng <= 180 ? dAng : 360 - dAng;
+    if (minSpan < 0.5){
+      minArc.setAttribute('d', '');
+      majArc.setAttribute('d', '');
+    } else {
+      minArc.setAttribute('d', 'M' + minStart.x + ' ' + minStart.y + ' A' + R + ' ' + R + ' 0 0 0 ' + minEnd.x + ' ' + minEnd.y);
+      majArc.setAttribute('d', 'M' + minEnd.x + ' ' + minEnd.y + ' A' + R + ' ' + R + ' 0 1 0 ' + minStart.x + ' ' + minStart.y);
+    }
+
+    var showRad = highlight === 'all' || highlight === 'rad';
+    var showDiam = highlight === 'all' || highlight === 'rad';
+    var showChord = highlight === 'all' || highlight === 'chord';
+    var showArc = highlight === 'all' || highlight === 'arc';
+    radLine.style.display = showRad ? '' : 'none';
+    diamLine.style.display = showDiam ? '' : 'none';
+    oppPt.style.display = showDiam ? '' : 'none';
+    lblOpp.style.display = showDiam ? '' : 'none';
+    chordLine.style.display = showChord ? '' : 'none';
+    minArc.style.display = showArc ? '' : 'none';
+    majArc.style.display = showArc ? '' : 'none';
+
+    var chordCm = MX.dist(P, Q) / 22;
+    var diamCm = 2 * rCm;
+    var note = Math.abs(chordCm - diamCm) < 0.15 ? ' <span class="badge-ok">Diameter!</span>' : '';
+    out.innerHTML = '<table>' +
+      '<tr><th class="hl1">Radius <i>OP</i></th><td>' + MX.num(rCm, 1) + ' cm</td></tr>' +
+      '<tr><th style="color:#0f766e">Diameter <i>PR</i></th><td>' + MX.num(diamCm, 1) + ' cm (= 2<i>r</i>)</td></tr>' +
+      '<tr><th class="hl2">Chord <i>PQ</i></th><td>' + MX.num(chordCm, 2) + ' cm' + note + '</td></tr>' +
+      '<tr><th>Minor arc &ang;<i>POQ</i></th><td>' + Math.round(minSpan) + '&deg;</td></tr>' +
+      '</table>';
+  }
+
+  MX.draggable(svg, hP, {
+    onMove: function(x, y){
+      var d = MX.deg(Math.atan2(O.y - y, x - O.x));
+      if (d < 0) d += 360;
+      aP = d; draw();
+    }
+  });
+  MX.draggable(svg, hQ, {
+    onMove: function(x, y){
+      var d = MX.deg(Math.atan2(O.y - y, x - O.x));
+      if (d < 0) d += 360;
+      if (Math.abs(((d - aP - 180) % 360 + 540) % 360 - 180) < 4) d = (aP + 180) % 360;
+      aQ = d; draw();
+    }
+  });
+
+  makeModes(document.getElementById('ex52a-modes'), [
+    { id: 'all', label: 'All Parts' },
+    { id: 'rad', label: 'Radius & Diameter' },
+    { id: 'chord', label: 'Chord' },
+    { id: 'arc', label: 'Minor / Major Arc' }
+  ], 'all', function(m){ highlight = m; draw(); });
+
+  MX.slider('#ex52a-ctl', {
+    label: 'Radius <i>r</i>:', min: 3, max: 6, step: 0.5, value: rCm,
+    format: function(v){ return MX.num(v, 1) + ' cm'; },
+    onInput: function(v){ rCm = v; draw(); }
+  });
+}
+
+/* ---------- Exploration 5.2B: Triangle Classifier ---------- */
+function ex52b(){
+  var svg = document.getElementById('ex52b');
+  makeGrid(svg, 600, 320, 40);
+  var P = { A: { x: 160, y: 260 }, B: { x: 440, y: 260 }, C: { x: 260, y: 75 } };
+
+  var poly = MX.svg('polygon', { fill: '#ecfdf5', 'fill-opacity': 0.75, stroke: '#1e293b', 'stroke-width': 2.2 }, svg);
+  var arcs = {}, cols = { A: '#2563eb', B: '#dc2626', C: '#16a34a' };
+  var order = { A: ['C', 'B'], B: ['A', 'C'], C: ['B', 'A'] };
+  ['A', 'B', 'C'].forEach(function(k){
+    arcs[k] = MX.svg('path', { fill: cols[k], 'fill-opacity': 0.25, stroke: cols[k], 'stroke-width': 1.5 }, svg);
+  });
+  var labels = {}, handles = {};
+  ['A', 'B', 'C'].forEach(function(k){
+    labels[k] = MX.svg('text', { 'class': 'lbl' }, svg); labels[k].textContent = k;
+    handles[k] = MX.svg('circle', { r: 10, 'class': 'handle' }, svg);
+    MX.draggable(svg, handles[k], {
+      constrain: function(x, y){ return { x: MX.clamp(x, 30, 570), y: MX.clamp(y, 30, 290) }; },
+      onMove: function(x, y){ P[k].x = x; P[k].y = y; draw(); }
+    });
+  });
+
+  var out = document.getElementById('ex52b-out');
+
+  function draw(){
+    poly.setAttribute('points', [P.A, P.B, P.C].map(function(p){ return p.x + ',' + p.y; }).join(' '));
+    var cx = (P.A.x + P.B.x + P.C.x) / 3, cy = (P.A.y + P.B.y + P.C.y) / 3;
+    var ang = {};
+    ['A', 'B', 'C'].forEach(function(k){
+      var o = order[k];
+      arcs[k].setAttribute('d', MX.arcPath(P[o[0]], P[k], P[o[1]], 28));
+      ang[k] = MX.angle(P[o[0]], P[k], P[o[1]]);
+      var dx = P[k].x - cx, dy = P[k].y - cy, L = Math.hypot(dx, dy) || 1;
+      MX.attr(labels[k], { x: P[k].x + dx / L * 22 - 5, y: P[k].y + dy / L * 22 + 5 });
+      MX.attr(handles[k], { cx: P[k].x, cy: P[k].y });
+    });
+
+    var a = Math.round(ang.A), b = Math.round(ang.B), c = 180 - a - b;
+    var sAB = MX.round(MX.dist(P.A, P.B) / 40, 1);
+    var sBC = MX.round(MX.dist(P.B, P.C) / 40, 1);
+    var sCA = MX.round(MX.dist(P.C, P.A) / 40, 1);
+
+    var bySide = 'Scalene (不等邊)';
+    if (Math.abs(sAB - sBC) < 0.12 && Math.abs(sBC - sCA) < 0.12) bySide = 'Equilateral (等邊)';
+    else if (Math.abs(sAB - sBC) < 0.12 || Math.abs(sBC - sCA) < 0.12 || Math.abs(sCA - sAB) < 0.12) bySide = 'Isosceles (等腰)';
+
+    var maxA = Math.max(a, b, c);
+    var byAng = maxA === 90 ? 'Right-angled (直角)' : (maxA > 90 ? 'Obtuse-angled (鈍角)' : 'Acute-angled (銳角)');
+
+    out.innerHTML = '<table>' +
+      '<tr><th>Sides</th><td><i>AB</i>=' + MX.fixed(sAB, 1) + ', <i>BC</i>=' + MX.fixed(sBC, 1) + ', <i>CA</i>=' + MX.fixed(sCA, 1) + '</td></tr>' +
+      '<tr><th>Angles</th><td><span class="hl1">' + a + '&deg;</span> + <span class="hl2">' + b + '&deg;</span> + <span class="hl3">' + c + '&deg;</span> = <b>180&deg;</b></td></tr>' +
+      '<tr><th>By sides</th><td><span class="pill">' + bySide + '</span></td></tr>' +
+      '<tr><th>By angles</th><td><span class="pill">' + byAng + '</span></td></tr>' +
+      '</table>';
+  }
+
+  var presets = {
+    equi: function(){ P.A = { x: 180, y: 265 }; P.B = { x: 420, y: 265 }; P.C = { x: 300, y: 265 - 240 * Math.sqrt(3) / 2 }; },
+    isos: function(){ P.A = { x: 180, y: 270 }; P.B = { x: 420, y: 270 }; P.C = { x: 300, y: 65 }; },
+    right: function(){ P.A = { x: 180, y: 265 }; P.B = { x: 440, y: 265 }; P.C = { x: 180, y: 85 }; },
+    obtuse: function(){ P.A = { x: 140, y: 265 }; P.B = { x: 460, y: 265 }; P.C = { x: 360, y: 185 }; }
+  };
+  var bar = document.getElementById('ex52b-modes');
+  [
+    { id: 'equi', label: 'Equilateral' },
+    { id: 'isos', label: 'Isosceles' },
+    { id: 'right', label: 'Right-angled' },
+    { id: 'obtuse', label: 'Obtuse-angled' }
+  ].forEach(function(it){
+    var b = MX.el('button', { 'class': 'mode-btn', type: 'button' }, it.label);
+    b.addEventListener('click', function(){ presets[it.id](); draw(); });
+    bar.appendChild(b);
+  });
+
+  draw();
+}
+
+/* ---------- Exploration 5.2C: Convex vs Concave & Regular Polygons ---------- */
+function ex52c(){
+  var svg = document.getElementById('ex52c');
+  makeGrid(svg, 600, 320, 40);
+  var nSides = 5;
+  var pts = [];
+  var cx = 300, cy = 162, rad = 112;
+
+  var poly = MX.svg('polygon', { fill: '#f5f3ff', 'fill-opacity': 0.75, stroke: '#1e293b', 'stroke-width': 2.2 }, svg);
+  var arcGroup = MX.svg('g', {}, svg);
+  var lblGroup = MX.svg('g', {}, svg);
+  var handleGroup = MX.svg('g', {}, svg);
+  var out = document.getElementById('ex52c-out');
+
+  var names = { 3: 'Triangle', 4: 'Quadrilateral', 5: 'Pentagon', 6: 'Hexagon', 8: 'Octagon' };
+
+  function setRegular(n){
+    nSides = n;
+    pts = [];
+    for (var i = 0; i < n; i++){
+      var a = -Math.PI / 2 + (2 * Math.PI * i) / n;
+      pts.push({ x: cx + rad * Math.cos(a), y: cy + rad * Math.sin(a) });
+    }
+    rebuildHandles();
+    draw();
+  }
+
+  function setPreset(kind){
+    if (kind === 'reg'){ setRegular(nSides); return; }
+    if (kind === 'concave'){
+      setRegular(nSides);
+      pts[0] = { x: cx, y: cy + 12 };
+      draw();
+      return;
+    }
+    if (kind === 'rhombus'){
+      nSides = 4;
+      pts = [{ x: 300, y: 45 }, { x: 450, y: 160 }, { x: 300, y: 275 }, { x: 150, y: 160 }];
+      rebuildHandles(); draw(); return;
+    }
+    if (kind === 'rect'){
+      nSides = 4;
+      pts = [{ x: 160, y: 80 }, { x: 440, y: 80 }, { x: 440, y: 240 }, { x: 160, y: 240 }];
+      rebuildHandles(); draw(); return;
+    }
+  }
+
+  function rebuildHandles(){
+    MX.clear(arcGroup); MX.clear(lblGroup); MX.clear(handleGroup);
+    for (var i = 0; i < nSides; i++){
+      MX.svg('path', {}, arcGroup);
+      MX.svg('text', { 'class': 'lbl-s', 'text-anchor': 'middle', 'font-weight': '600' }, lblGroup);
+      (function(idx){
+        var h = MX.svg('circle', { r: 9.5, 'class': 'handle' }, handleGroup);
+        MX.draggable(svg, h, {
+          constrain: function(x, y){ return { x: MX.clamp(x, 30, 570), y: MX.clamp(y, 25, 295) }; },
+          onMove: function(x, y){ pts[idx].x = x; pts[idx].y = y; draw(); }
+        });
+      })(i);
+    }
+  }
+
+  function draw(){
+    poly.setAttribute('points', pts.map(function(p){ return p.x + ',' + p.y; }).join(' '));
+    var n = pts.length;
+    var area2 = 0;
+    for (var i = 0; i < n; i++){
+      var j = (i + 1) % n;
+      area2 += pts[i].x * pts[j].y - pts[j].x * pts[i].y;
+    }
+    var cw = area2 >= 0;
+    var angs = [], sideLens = [];
+    var hasReflex = false;
+    var arcEls = arcGroup.childNodes, lblEls = lblGroup.childNodes, hEls = handleGroup.childNodes;
+
+    for (var k = 0; k < n; k++){
+      var prev = pts[(k - 1 + n) % n], cur = pts[k], next = pts[(k + 1) % n];
+      sideLens.push(MX.dist(cur, next) / 40);
+      var aPrev = Math.atan2(prev.y - cur.y, prev.x - cur.x);
+      var aNext = Math.atan2(next.y - cur.y, next.x - cur.x);
+      var diff = cw ? (aPrev - aNext) : (aNext - aPrev);
+      while (diff <= 0) diff += 2 * Math.PI;
+      while (diff > 2 * Math.PI) diff -= 2 * Math.PI;
+      var degA = MX.deg(diff);
+      angs.push(degA);
+      var isRef = degA > 180.5;
+      if (isRef) hasReflex = true;
+
+      var rArc = 24;
+      var aStart = cw ? aNext : aPrev;
+      var pS = { x: cur.x + rArc * Math.cos(aStart), y: cur.y + rArc * Math.sin(aStart) };
+      var pE = { x: cur.x + rArc * Math.cos(aStart + diff), y: cur.y + rArc * Math.sin(aStart + diff) };
+      var large = diff > Math.PI ? 1 : 0;
+      var dStr = 'M' + cur.x + ' ' + cur.y + ' L' + pS.x + ' ' + pS.y + ' A' + rArc + ' ' + rArc + ' 0 ' + large + ' 1 ' + pE.x + ' ' + pE.y + ' Z';
+      MX.attr(arcEls[k], {
+        d: dStr,
+        fill: isRef ? '#dc2626' : '#10b981',
+        'fill-opacity': isRef ? 0.35 : 0.22,
+        stroke: isRef ? '#dc2626' : '#047857',
+        'stroke-width': 1.5
+      });
+
+      var midA = aStart + diff / 2;
+      MX.attr(lblEls[k], {
+        x: cur.x + 38 * Math.cos(midA),
+        y: cur.y + 38 * Math.sin(midA) + 4,
+        fill: isRef ? '#b91c1c' : '#065f46'
+      });
+      lblEls[k].textContent = Math.round(degA) + '\u00B0';
+      MX.attr(hEls[k], { cx: cur.x, cy: cur.y });
+    }
+
+    var minS = Math.min.apply(null, sideLens), maxS = Math.max.apply(null, sideLens);
+    var isEquilat = (maxS - minS) < 0.14;
+    var targetA = (n - 2) * 180 / n;
+    var isEquiang = angs.every(function(a){ return Math.abs(a - targetA) < 2.2; });
+    var isReg = isEquilat && isEquiang && !hasReflex;
+
+    out.innerHTML = '<table>' +
+      '<tr><th>Polygon</th><td>' + n + '-sided (<b>' + (names[n] || n + '-gon') + '</b>)</td></tr>' +
+      '<tr><th>Shape</th><td>' + (hasReflex ? '<span class="badge-bad">Concave (凹多邊形)</span>' : '<span class="badge-ok">Convex (凸多邊形)</span>') + '</td></tr>' +
+      '<tr><th>Equilateral?</th><td>' + (isEquilat ? '<span class="badge-ok">Yes</span>' : 'No') + '</td></tr>' +
+      '<tr><th>Equiangular?</th><td>' + (isEquiang ? '<span class="badge-ok">Yes</span>' : 'No') + '</td></tr>' +
+      '<tr><th>Regular?</th><td>' + (isReg ? '<span class="badge-ok">Regular polygon</span>' : 'No') + '</td></tr>' +
+      '</table>';
+  }
+
+  makeModes(document.getElementById('ex52c-modes'), [
+    { id: 4, label: '4-gon' },
+    { id: 5, label: '5-gon' },
+    { id: 6, label: '6-gon' },
+    { id: 8, label: '8-gon' }
+  ], 5, function(n){ setRegular(n); });
+
+  var pBar = document.getElementById('ex52c-presets');
+  [
+    { id: 'reg', label: 'Snap Regular' },
+    { id: 'concave', label: 'Make Concave' },
+    { id: 'rhombus', label: 'Rhombus (4)' },
+    { id: 'rect', label: 'Rectangle (4)' }
+  ].forEach(function(it){
+    var b = MX.el('button', { 'class': 'mode-btn', type: 'button' }, it.label);
+    b.addEventListener('click', function(){ setPreset(it.id); });
+    pBar.appendChild(b);
+  });
+
+  setRegular(5);
+}
+
+/* ---------- Exploration 5.3: Step-by-Step Construction Lab ---------- */
+function ex53(){
+  var svg = document.getElementById('ex53');
+  var task = 'para';
+  var step = 0;
+  var g = MX.svg('g', {}, svg);
+  var out = document.getElementById('ex53-out');
+  var sl = null;
+
+  var STEPS = {
+    para: [
+      'Given line <i>L</i> and point <i>P</i> outside <i>L</i>.',
+      'Step 1: Place one edge of the set square firmly along line <i>L</i>.',
+      'Step 2: Place a ruler firmly along another edge of the set square as a fixed track.',
+      'Step 3: Hold the ruler still and slide the set square until its first edge reaches point <i>P</i>.',
+      'Step 4: Draw line <i>M</i> through <i>P</i> along that edge. Now <i>M</i> &#8741; <i>L</i>!'
+    ],
+    perp: [
+      'Given line <i>L</i> and point <i>P</i>.',
+      'Step 1: Place a ruler along line <i>L</i> as a straight guide.',
+      'Step 2: Place one right-angle edge of the set square against the ruler on <i>L</i>.',
+      'Step 3: Slide the set square along <i>L</i> until the perpendicular edge passes through <i>P</i>.',
+      'Step 4: Draw the line through <i>P</i> and mark the right angle (&perp;).'
+    ],
+    copy: [
+      'Given line segment <i>AB</i>. Draw a ray <i>CX</i> longer than <i>AB</i>.',
+      'Step 1: Place the compasses needle at <i>A</i> and adjust the pencil tip to <i>B</i>.',
+      'Step 2: Keep the compasses opening fixed equal to length <i>AB</i>.',
+      'Step 3: Place the needle at <i>C</i> and draw an arc cutting ray <i>CX</i> at <i>D</i>.',
+      'Step 4: Segment <i>CD</i> is constructed with <i>CD</i> = <i>AB</i>.'
+    ],
+    sss: [
+      'Goal: Construct &triangle;<i>ABC</i> with <i>AB</i> = 5 cm, <i>AC</i> = 4 cm, <i>BC</i> = 3.5 cm.',
+      'Step 1: Use a ruler to draw the base segment <i>AB</i> = 5 cm.',
+      'Step 2: Open compasses to radius <i>AC</i> = 4 cm, centre at <i>A</i>, and draw an arc.',
+      'Step 3: Open compasses to radius <i>BC</i> = 3.5 cm, centre at <i>B</i>, and draw a second arc intersecting at <i>C</i>.',
+      'Step 4: Join <i>AC</i> and <i>BC</i> with a ruler to complete &triangle;<i>ABC</i>.'
+    ]
+  };
+
+  function drawRuler(x1, y1, x2, y2){
+    var ang = MX.deg(Math.atan2(y2 - y1, x2 - x1));
+    var len = MX.dist({ x: x1, y: y1 }, { x: x2, y: y2 });
+    var rg = MX.svg('g', { transform: 'translate(' + x1 + ',' + y1 + ') rotate(' + ang + ')' }, g);
+    MX.svg('rect', { x: 0, y: 0, width: len, height: 28, rx: 3, fill: '#fef3c7', 'fill-opacity': 0.85, stroke: '#b45309', 'stroke-width': 1.5 }, rg);
+    for (var t = 12; t < len - 6; t += 14){
+      MX.svg('line', { x1: t, y1: 0, x2: t, y2: t % 28 === 12 ? 9 : 5, stroke: '#92400e', 'stroke-width': 1 }, rg);
+    }
+  }
+
+  function drawSetSquare(ptsStr){
+    MX.svg('polygon', { points: ptsStr, fill: '#bae6fd', 'fill-opacity': 0.55, stroke: '#0284c7', 'stroke-width': 1.8 }, g);
+  }
+
+  function drawCompasses(nx, ny, px, py){
+    var mx = (nx + px) / 2, my = (ny + py) / 2 - 58;
+    MX.svg('line', { x1: mx, y1: my, x2: nx, y2: ny, stroke: '#475569', 'stroke-width': 3 }, g);
+    MX.svg('line', { x1: mx, y1: my, x2: px, y2: py, stroke: '#475569', 'stroke-width': 3 }, g);
+    MX.svg('circle', { cx: mx, cy: my, r: 5, fill: '#1e293b' }, g);
+    MX.svg('circle', { cx: nx, cy: ny, r: 3.5, fill: '#dc2626' }, g);
+    MX.svg('circle', { cx: px, cy: py, r: 3.5, fill: '#2563eb' }, g);
+  }
+
+  function draw(){
+    MX.clear(g);
+    makeGrid(g, 600, 330, 40);
+
+    if (task === 'para'){
+      MX.svg('line', { x1: 60, y1: 230, x2: 540, y2: 230, stroke: '#1e293b', 'stroke-width': 2.5 }, g);
+      var lL = MX.svg('text', { 'class': 'lbl', x: 525, y: 220 }, g); lL.textContent = 'L';
+      MX.svg('circle', { cx: 340, cy: 115, r: 4.5, fill: '#dc2626' }, g);
+      var lP = MX.svg('text', { 'class': 'lbl', x: 348, y: 108 }, g); lP.textContent = 'P';
+      if (step >= 1 && step <= 2) drawSetSquare('210,230 390,230 210,120');
+      if (step >= 2) drawRuler(182, 265, 182, 55);
+      if (step === 3 || step === 4) drawSetSquare('210,115 390,115 210,5');
+      if (step === 4){
+        MX.svg('line', { x1: 60, y1: 115, x2: 540, y2: 115, stroke: '#2563eb', 'stroke-width': 2.8 }, g);
+        MX.svg('polyline', { points: '150,224 160,230 150,236', fill: 'none', stroke: '#10b981', 'stroke-width': 2.4 }, g);
+        MX.svg('polyline', { points: '150,109 160,115 150,121', fill: 'none', stroke: '#10b981', 'stroke-width': 2.4 }, g);
+        var lM = MX.svg('text', { 'class': 'lbl', x: 525, y: 105 }, g); lM.textContent = 'M';
+      }
+    } else if (task === 'perp'){
+      MX.svg('line', { x1: 60, y1: 235, x2: 540, y2: 235, stroke: '#1e293b', 'stroke-width': 2.5 }, g);
+      var pL = MX.svg('text', { 'class': 'lbl', x: 525, y: 225 }, g); pL.textContent = 'L';
+      MX.svg('circle', { cx: 320, cy: 105, r: 4.5, fill: '#dc2626' }, g);
+      var pP = MX.svg('text', { 'class': 'lbl', x: 328, y: 100 }, g); pP.textContent = 'P';
+      if (step >= 1) drawRuler(90, 235, 500, 235);
+      if (step === 2) drawSetSquare('180,235 280,235 180,85');
+      if (step >= 3) drawSetSquare('320,235 420,235 320,85');
+      if (step === 4){
+        MX.svg('line', { x1: 320, y1: 60, x2: 320, y2: 270, stroke: '#2563eb', 'stroke-width': 2.8 }, g);
+        MX.svg('rect', { x: 320, y: 221, width: 14, height: 14, fill: 'none', stroke: '#dc2626', 'stroke-width': 2 }, g);
+      }
+    } else if (task === 'copy'){
+      MX.svg('line', { x1: 90, y1: 95, x2: 270, y2: 95, stroke: '#1e293b', 'stroke-width': 2.8 }, g);
+      MX.svg('circle', { cx: 90, cy: 95, r: 4, fill: '#1e293b' }, g);
+      MX.svg('circle', { cx: 270, cy: 95, r: 4, fill: '#1e293b' }, g);
+      var cA = MX.svg('text', { 'class': 'lbl', x: 84, y: 83 }, g); cA.textContent = 'A';
+      var cB = MX.svg('text', { 'class': 'lbl', x: 266, y: 83 }, g); cB.textContent = 'B';
+
+      MX.svg('line', { x1: 110, y1: 235, x2: 490, y2: 235, stroke: '#64748b', 'stroke-width': 2 }, g);
+      MX.svg('polygon', { fill: '#64748b', points: arrowPoints(494, 235, 0, 10) }, g);
+      MX.svg('circle', { cx: 110, cy: 235, r: 4, fill: '#1e293b' }, g);
+      var cC = MX.svg('text', { 'class': 'lbl', x: 102, y: 258 }, g); cC.textContent = 'C';
+      var cX = MX.svg('text', { 'class': 'lbl', x: 484, y: 258 }, g); cX.textContent = 'X';
+
+      if (step === 1 || step === 2) drawCompasses(90, 95, 270, 95);
+      if (step >= 3){
+        MX.svg('path', { d: 'M 278 175 A 180 180 0 0 1 278 275', fill: 'none', stroke: '#7c3aed', 'stroke-width': 2, 'stroke-dasharray': '5,4' }, g);
+        MX.svg('circle', { cx: 290, cy: 235, r: 4.5, fill: '#dc2626' }, g);
+        var cD = MX.svg('text', { 'class': 'lbl', x: 286, y: 258 }, g); cD.textContent = 'D';
+      }
+      if (step === 3) drawCompasses(110, 235, 290, 235);
+      if (step === 4){
+        MX.svg('line', { x1: 110, y1: 235, x2: 290, y2: 235, stroke: '#2563eb', 'stroke-width': 3.5 }, g);
+      }
+    } else {
+      var Ax = 160, Ay = 250, Bx = 440, By = 250, Cx = 330, Cy = 100;
+      if (step >= 1){
+        MX.svg('line', { x1: Ax, y1: Ay, x2: Bx, y2: By, stroke: '#1e293b', 'stroke-width': 2.8 }, g);
+        MX.svg('circle', { cx: Ax, cy: Ay, r: 4, fill: '#1e293b' }, g);
+        MX.svg('circle', { cx: Bx, cy: By, r: 4, fill: '#1e293b' }, g);
+        var sA = MX.svg('text', { 'class': 'lbl', x: Ax - 16, y: Ay + 18 }, g); sA.textContent = 'A';
+        var sB = MX.svg('text', { 'class': 'lbl', x: Bx + 8, y: By + 18 }, g); sB.textContent = 'B';
+      }
+      if (step === 1) drawRuler(140, 255, 470, 255);
+      if (step >= 2){
+        var r1 = Math.hypot(Cx - Ax, Cy - Ay);
+        MX.svg('path', { d: 'M ' + (Ax + r1 * 0.45) + ' ' + (Ay - r1 * 0.89) + ' A ' + r1 + ' ' + r1 + ' 0 0 1 ' + (Ax + r1 * 0.94) + ' ' + (Ay - r1 * 0.34), fill: 'none', stroke: '#7c3aed', 'stroke-width': 2, 'stroke-dasharray': '5,4' }, g);
+      }
+      if (step === 2) drawCompasses(Ax, Ay, Cx, Cy);
+      if (step >= 3){
+        var r2 = Math.hypot(Cx - Bx, Cy - By);
+        MX.svg('path', { d: 'M ' + (Bx - r2 * 0.92) + ' ' + (By - r2 * 0.38) + ' A ' + r2 + ' ' + r2 + ' 0 0 1 ' + (Bx - r2 * 0.28) + ' ' + (By - r2 * 0.96), fill: 'none', stroke: '#0f766e', 'stroke-width': 2, 'stroke-dasharray': '5,4' }, g);
+        MX.svg('circle', { cx: Cx, cy: Cy, r: 4.5, fill: '#dc2626' }, g);
+        var sC = MX.svg('text', { 'class': 'lbl', x: Cx - 5, y: Cy - 14 }, g); sC.textContent = 'C';
+      }
+      if (step === 3) drawCompasses(Bx, By, Cx, Cy);
+      if (step === 4){
+        MX.svg('polygon', { points: Ax + ',' + Ay + ' ' + Bx + ',' + By + ' ' + Cx + ',' + Cy, fill: '#10b981', 'fill-opacity': 0.16, stroke: '#2563eb', 'stroke-width': 2.6 }, g);
+      }
+    }
+
+    out.innerHTML = '<span class="step-num">Step ' + step + ' / 4</span>' + STEPS[task][step];
+  }
+
+  makeModes(document.getElementById('ex53-modes'), [
+    { id: 'para', label: 'Parallel Line' },
+    { id: 'perp', label: 'Perpendicular Line' },
+    { id: 'copy', label: 'Copy Segment' },
+    { id: 'sss', label: 'Triangle (SSS)' }
+  ], 'para', function(t){
+    task = t; step = 0;
+    if (sl){ sl.value = 0; sl.refresh(); } else draw();
+  });
+
+  var ctl = document.getElementById('ex53-ctl');
+  sl = MX.slider(ctl, {
+    label: 'Step:', min: 0, max: 4, step: 1, value: 0,
+    format: function(v){ return v + ' / 4'; },
+    onInput: function(v){ step = v; draw(); }
+  });
+  var prevB = MX.el('button', { 'class': 'btn ghost sm', type: 'button' }, '&larr; Prev');
+  var nextB = MX.el('button', { 'class': 'btn sm', type: 'button' }, 'Next &rarr;');
+  prevB.addEventListener('click', function(){ if (step > 0){ step--; sl.value = step; sl.refresh(); } });
+  nextB.addEventListener('click', function(){ if (step < 4){ step++; sl.value = step; sl.refresh(); } });
+  ctl.appendChild(prevB); ctl.appendChild(nextB);
+}
+
+/* ---------- Exploration 5.4A: 3-D Solid & Cross-Section Slicer ---------- */
+function ex54ab(){
+  var svg = document.getElementById('ex54ab');
+  var solid = 'cuboid';
+  var tilt = 'horiz';
+  var pos = 0.5;
+  var g = MX.svg('g', {}, svg);
+  var out = document.getElementById('ex54ab-out');
+
+  function proj(x, y, z){
+    return { x: 180 + x + 0.55 * y, y: 245 - z - 0.36 * y };
+  }
+
+  function polyPts(arr){ return arr.map(function(p){ return p.x + ',' + p.y; }).join(' '); }
+
+  function draw(){
+    MX.clear(g);
+    MX.svg('rect', { x: 10, y: 10, width: 345, height: 300, rx: 10, fill: '#f8fafc', stroke: '#e2e8f0' }, g);
+    MX.svg('rect', { x: 368, y: 10, width: 222, height: 300, rx: 10, fill: '#ffffff', stroke: '#e2e8f0' }, g);
+    var t1 = MX.svg('text', { 'class': 'lbl-s', x: 24, y: 30, 'font-weight': '700' }, g); t1.textContent = '3-D Solid + Slicing Plane';
+    var t2 = MX.svg('text', { 'class': 'lbl-s', x: 479, y: 30, 'text-anchor': 'middle', 'font-weight': '700' }, g); t2.textContent = '2-D Cross-section';
+
+    var shapeName = '', uniform = false, note = '';
+    var rx = 479, ry = 165;
+
+    if (solid === 'cuboid'){
+      var W = 120, D = 76, H = 135;
+      var p = [proj(-W/2,-D/2,0), proj(W/2,-D/2,0), proj(W/2,D/2,0), proj(-W/2,D/2,0),
+               proj(-W/2,-D/2,H), proj(W/2,-D/2,H), proj(W/2,D/2,H), proj(-W/2,D/2,H)];
+      MX.svg('polygon', { points: polyPts([p[4],p[5],p[6],p[7]]), fill: '#d1fae5', 'fill-opacity': 0.55 }, g);
+      MX.svg('polygon', { points: polyPts([p[0],p[1],p[5],p[4]]), fill: '#a7f3d0', 'fill-opacity': 0.45 }, g);
+      MX.svg('polygon', { points: polyPts([p[1],p[2],p[6],p[5]]), fill: '#6ee7b7', 'fill-opacity': 0.45 }, g);
+      [[0,3],[3,2],[3,7]].forEach(function(e){ MX.svg('line', { x1: p[e[0]].x, y1: p[e[0]].y, x2: p[e[1]].x, y2: p[e[1]].y, stroke: '#64748b', 'stroke-width': 1.5, 'stroke-dasharray': '5,4' }, g); });
+      [[0,1],[1,2],[4,5],[5,6],[6,7],[7,4],[0,4],[1,5],[2,6]].forEach(function(e){ MX.svg('line', { x1: p[e[0]].x, y1: p[e[0]].y, x2: p[e[1]].x, y2: p[e[1]].y, stroke: '#1e293b', 'stroke-width': 2 }, g); });
+
+      if (tilt === 'horiz'){
+        var z = pos * H;
+        var s = [proj(-W/2,-D/2,z), proj(W/2,-D/2,z), proj(W/2,D/2,z), proj(-W/2,D/2,z)];
+        MX.svg('polygon', { points: polyPts(s), fill: '#7c3aed', 'fill-opacity': 0.35, stroke: '#6d28d9', 'stroke-width': 2.5 }, g);
+        MX.svg('rect', { x: rx - 62, y: ry - 42, width: 124, height: 84, fill: '#ddd6fe', stroke: '#6d28d9', 'stroke-width': 2.5 }, g);
+        shapeName = 'Rectangle (congruent to base)'; uniform = true; note = 'Uniform cross-section along height';
+      } else if (tilt === 'vert'){
+        var xv = -W/2 + pos * W;
+        var sv = [proj(xv,-D/2,0), proj(xv,D/2,0), proj(xv,D/2,H), proj(xv,-D/2,H)];
+        MX.svg('polygon', { points: polyPts(sv), fill: '#7c3aed', 'fill-opacity': 0.35, stroke: '#6d28d9', 'stroke-width': 2.5 }, g);
+        MX.svg('rect', { x: rx - 46, y: ry - 64, width: 92, height: 128, fill: '#ddd6fe', stroke: '#6d28d9', 'stroke-width': 2.5 }, g);
+        shapeName = 'Rectangle'; uniform = true; note = 'Parallel vertical faces give identical rectangles';
+      } else {
+        var z1 = Math.max(8, pos * H - 35), z2 = Math.min(H - 8, pos * H + 35);
+        var ss = [proj(-W/2,-D/2,z1), proj(W/2,-D/2,z2), proj(W/2,D/2,z2), proj(-W/2,D/2,z1)];
+        MX.svg('polygon', { points: polyPts(ss), fill: '#7c3aed', 'fill-opacity': 0.35, stroke: '#6d28d9', 'stroke-width': 2.5 }, g);
+        MX.svg('rect', { x: rx - 70, y: ry - 42, width: 140, height: 84, fill: '#ddd6fe', stroke: '#6d28d9', 'stroke-width': 2.5 }, g);
+        shapeName = 'Rectangle (longer than base)'; uniform = false; note = 'Slanted cut stretches one pair of sides';
+      }
+    } else if (solid === 'prism'){
+      var pH = 140;
+      var B0 = proj(-58, -32, 0), B1 = proj(58, -32, 0), B2 = proj(0, 46, 0);
+      var T0 = proj(-58, -32, pH), T1 = proj(58, -32, pH), T2 = proj(0, 46, pH);
+      MX.svg('polygon', { points: polyPts([T0, T1, T2]), fill: '#d1fae5', 'fill-opacity': 0.65 }, g);
+      MX.svg('polygon', { points: polyPts([B0, B1, T1, T0]), fill: '#a7f3d0', 'fill-opacity': 0.5 }, g);
+      [[B0,B2],[B1,B2],[B2,T2]].forEach(function(e){ MX.svg('line', { x1: e[0].x, y1: e[0].y, x2: e[1].x, y2: e[1].y, stroke: '#64748b', 'stroke-width': 1.5, 'stroke-dasharray': '5,4' }, g); });
+      [[B0,B1],[T0,T1],[T1,T2],[T2,T0],[B0,T0],[B1,T1]].forEach(function(e){ MX.svg('line', { x1: e[0].x, y1: e[0].y, x2: e[1].x, y2: e[1].y, stroke: '#1e293b', 'stroke-width': 2 }, g); });
+
+      if (tilt === 'horiz'){
+        var zp = pos * pH;
+        var S0 = proj(-58, -32, zp), S1 = proj(58, -32, zp), S2 = proj(0, 46, zp);
+        MX.svg('polygon', { points: polyPts([S0, S1, S2]), fill: '#7c3aed', 'fill-opacity': 0.38, stroke: '#6d28d9', 'stroke-width': 2.5 }, g);
+        MX.svg('polygon', { points: (rx-58)+','+(ry+46)+' '+(rx+58)+','+(ry+46)+' '+rx+','+(ry-54), fill: '#ddd6fe', stroke: '#6d28d9', 'stroke-width': 2.5 }, g);
+        shapeName = 'Triangle (congruent to base)'; uniform = true; note = 'Uniform triangular cross-section';
+      } else if (tilt === 'vert'){
+        var t = 0.15 + pos * 0.7;
+        var xL = -58 + t * 58, yL = -32 + t * 78;
+        var xR = 58 - t * 58, yR = yL;
+        var V0 = proj(xL, yL, 0), V1 = proj(xR, yR, 0), V2 = proj(xR, yR, pH), V3 = proj(xL, yL, pH);
+        MX.svg('polygon', { points: polyPts([V0, V1, V2, V3]), fill: '#7c3aed', 'fill-opacity': 0.38, stroke: '#6d28d9', 'stroke-width': 2.5 }, g);
+        var rw = Math.max(20, (1 - t) * 116);
+        MX.svg('rect', { x: rx - rw/2, y: ry - 64, width: rw, height: 128, fill: '#ddd6fe', stroke: '#6d28d9', 'stroke-width': 2.5 }, g);
+        shapeName = 'Rectangle'; uniform = false; note = 'Vertical cut parallel to front face gives a rectangle';
+      } else {
+        var za = Math.max(10, pos * pH - 28), zb = Math.min(pH - 10, pos * pH + 34);
+        var Q0 = proj(-58, -32, za), Q1 = proj(58, -32, za), Q2 = proj(0, 46, zb);
+        MX.svg('polygon', { points: polyPts([Q0, Q1, Q2]), fill: '#7c3aed', 'fill-opacity': 0.38, stroke: '#6d28d9', 'stroke-width': 2.5 }, g);
+        MX.svg('polygon', { points: (rx-58)+','+(ry+52)+' '+(rx+58)+','+(ry+52)+' '+rx+','+(ry-62), fill: '#ddd6fe', stroke: '#6d28d9', 'stroke-width': 2.5 }, g);
+        shapeName = 'Triangle (stretched)'; uniform = false; note = 'Slanted cut stretches the triangle';
+      }
+    } else if (solid === 'pyramid'){
+      var yH = 148, Wp = 128, Dp = 84;
+      var P0 = proj(-Wp/2,-Dp/2,0), P1 = proj(Wp/2,-Dp/2,0), P2 = proj(Wp/2,Dp/2,0), P3 = proj(-Wp/2,Dp/2,0);
+      var Apex = proj(0, 0, yH);
+      MX.svg('polygon', { points: polyPts([P0, P1, Apex]), fill: '#a7f3d0', 'fill-opacity': 0.5 }, g);
+      MX.svg('polygon', { points: polyPts([P1, P2, Apex]), fill: '#6ee7b7', 'fill-opacity': 0.5 }, g);
+      [[P0,P3],[P3,P2],[P3,Apex]].forEach(function(e){ MX.svg('line', { x1: e[0].x, y1: e[0].y, x2: e[1].x, y2: e[1].y, stroke: '#64748b', 'stroke-width': 1.5, 'stroke-dasharray': '5,4' }, g); });
+      [[P0,P1],[P1,P2],[P0,Apex],[P1,Apex],[P2,Apex]].forEach(function(e){ MX.svg('line', { x1: e[0].x, y1: e[0].y, x2: e[1].x, y2: e[1].y, stroke: '#1e293b', 'stroke-width': 2 }, g); });
+
+      if (tilt === 'horiz'){
+        var k = 1 - pos;
+        var zy = pos * yH;
+        var sp = [proj(-Wp/2*k,-Dp/2*k,zy), proj(Wp/2*k,-Dp/2*k,zy), proj(Wp/2*k,Dp/2*k,zy), proj(-Wp/2*k,Dp/2*k,zy)];
+        MX.svg('polygon', { points: polyPts(sp), fill: '#7c3aed', 'fill-opacity': 0.4, stroke: '#6d28d9', 'stroke-width': 2.5 }, g);
+        var side = Math.max(12, 118 * k);
+        MX.svg('rect', { x: rx - side/2, y: ry - side/2, width: side, height: side, fill: '#ddd6fe', stroke: '#6d28d9', 'stroke-width': 2.5 }, g);
+        shapeName = 'Square (shrinks toward apex)'; uniform = false; note = 'NOT uniform: size decreases with height';
+      } else if (tilt === 'vert'){
+        var vp = [proj(-Wp/2,0,0), proj(Wp/2,0,0), Apex];
+        MX.svg('polygon', { points: polyPts(vp), fill: '#7c3aed', 'fill-opacity': 0.35, stroke: '#6d28d9', 'stroke-width': 2.5 }, g);
+        MX.svg('polygon', { points: (rx-62)+','+(ry+60)+' '+(rx+62)+','+(ry+60)+' '+rx+','+(ry-62), fill: '#ddd6fe', stroke: '#6d28d9', 'stroke-width': 2.5 }, g);
+        shapeName = 'Isosceles triangle'; uniform = false; note = 'Vertical cut through apex gives a triangle';
+      } else {
+        var k1 = 1 - Math.max(0.15, pos - 0.16), k2 = 1 - Math.min(0.85, pos + 0.16);
+        var z1p = (1 - k1) * yH, z2p = (1 - k2) * yH;
+        var tp = [proj(-Wp/2*k1,-Dp/2*k1,z1p), proj(Wp/2*k1,-Dp/2*k1,z1p), proj(Wp/2*k2,Dp/2*k2,z2p), proj(-Wp/2*k2,Dp/2*k2,z2p)];
+        MX.svg('polygon', { points: polyPts(tp), fill: '#7c3aed', 'fill-opacity': 0.4, stroke: '#6d28d9', 'stroke-width': 2.5 }, g);
+        MX.svg('polygon', { points: (rx-56)+','+(ry+46)+' '+(rx+56)+','+(ry+46)+' '+(rx+34)+','+(ry-46)+' '+(rx-34)+','+(ry-46), fill: '#ddd6fe', stroke: '#6d28d9', 'stroke-width': 2.5 }, g);
+        shapeName = 'Trapezium'; uniform = false; note = 'Slanted cut across 4 lateral faces';
+      }
+    } else if (solid === 'cyl'){
+      var cX = 180, cBot = 250, cTop = 105, cRx = 58, cRy = 20;
+      MX.svg('ellipse', { cx: cX, cy: cBot, rx: cRx, ry: cRy, fill: '#a7f3d0', 'fill-opacity': 0.4, stroke: '#64748b', 'stroke-width': 1.5, 'stroke-dasharray': '5,4' }, g);
+      MX.svg('path', { d: 'M' + (cX-cRx) + ' ' + cBot + ' A' + cRx + ' ' + cRy + ' 0 0 0 ' + (cX+cRx) + ' ' + cBot, fill: 'none', stroke: '#1e293b', 'stroke-width': 2 }, g);
+      MX.svg('rect', { x: cX - cRx, y: cTop, width: cRx * 2, height: cBot - cTop, fill: '#a7f3d0', 'fill-opacity': 0.35 }, g);
+      MX.svg('line', { x1: cX - cRx, y1: cTop, x2: cX - cRx, y2: cBot, stroke: '#1e293b', 'stroke-width': 2 }, g);
+      MX.svg('line', { x1: cX + cRx, y1: cTop, x2: cX + cRx, y2: cBot, stroke: '#1e293b', 'stroke-width': 2 }, g);
+      MX.svg('ellipse', { cx: cX, cy: cTop, rx: cRx, ry: cRy, fill: '#d1fae5', stroke: '#1e293b', 'stroke-width': 2 }, g);
+
+      if (tilt === 'horiz'){
+        var yc = cBot - pos * (cBot - cTop);
+        MX.svg('ellipse', { cx: cX, cy: yc, rx: cRx, ry: cRy, fill: '#7c3aed', 'fill-opacity': 0.4, stroke: '#6d28d9', 'stroke-width': 2.5 }, g);
+        MX.svg('circle', { cx: rx, cy: ry, r: 58, fill: '#ddd6fe', stroke: '#6d28d9', 'stroke-width': 2.5 }, g);
+        shapeName = 'Circle (uniform)'; uniform = true; note = 'Same radius at every height';
+      } else if (tilt === 'vert'){
+        var wv = Math.sqrt(Math.max(0.15, 1 - Math.pow(pos * 2 - 1, 2))) * cRx;
+        MX.svg('rect', { x: cX - wv, y: cTop + 6, width: wv * 2, height: cBot - cTop - 12, fill: '#7c3aed', 'fill-opacity': 0.38, stroke: '#6d28d9', 'stroke-width': 2.5 }, g);
+        MX.svg('rect', { x: rx - wv * 0.9, y: ry - 64, width: wv * 1.8, height: 128, fill: '#ddd6fe', stroke: '#6d28d9', 'stroke-width': 2.5 }, g);
+        shapeName = 'Rectangle'; uniform = false; note = 'Vertical cut perpendicular to bases';
+      } else {
+        var ys = cBot - pos * (cBot - cTop);
+        MX.svg('ellipse', { cx: cX, cy: ys, rx: cRx * 1.03, ry: cRy * 1.4, transform: 'rotate(-20 ' + cX + ' ' + ys + ')', fill: '#7c3aed', 'fill-opacity': 0.4, stroke: '#6d28d9', 'stroke-width': 2.5 }, g);
+        MX.svg('ellipse', { cx: rx, cy: ry, rx: 72, ry: 44, fill: '#ddd6fe', stroke: '#6d28d9', 'stroke-width': 2.5 }, g);
+        shapeName = 'Ellipse'; uniform = false; note = 'Slanted cut produces an ellipse';
+      }
+    } else if (solid === 'cone'){
+      var nX = 180, nBot = 250, nTop = 85, nRx = 64, nRy = 22;
+      MX.svg('ellipse', { cx: nX, cy: nBot, rx: nRx, ry: nRy, fill: '#a7f3d0', 'fill-opacity': 0.35, stroke: '#64748b', 'stroke-width': 1.5, 'stroke-dasharray': '5,4' }, g);
+      MX.svg('path', { d: 'M' + (nX-nRx) + ' ' + nBot + ' A' + nRx + ' ' + nRy + ' 0 0 0 ' + (nX+nRx) + ' ' + nBot, fill: 'none', stroke: '#1e293b', 'stroke-width': 2 }, g);
+      MX.svg('polygon', { points: (nX-nRx)+','+nBot+' '+(nX+nRx)+','+nBot+' '+nX+','+nTop, fill: '#a7f3d0', 'fill-opacity': 0.35 }, g);
+      MX.svg('line', { x1: nX - nRx, y1: nBot, x2: nX, y2: nTop, stroke: '#1e293b', 'stroke-width': 2 }, g);
+      MX.svg('line', { x1: nX + nRx, y1: nBot, x2: nX, y2: nTop, stroke: '#1e293b', 'stroke-width': 2 }, g);
+
+      if (tilt === 'horiz'){
+        var kc = 1 - pos;
+        var yn = nBot - pos * (nBot - nTop);
+        MX.svg('ellipse', { cx: nX, cy: yn, rx: nRx * kc, ry: nRy * kc, fill: '#7c3aed', 'fill-opacity': 0.45, stroke: '#6d28d9', 'stroke-width': 2.5 }, g);
+        MX.svg('circle', { cx: rx, cy: ry, r: Math.max(8, 62 * kc), fill: '#ddd6fe', stroke: '#6d28d9', 'stroke-width': 2.5 }, g);
+        shapeName = 'Circle (shrinks toward apex)'; uniform = false; note = 'NOT uniform: radius decreases with height';
+      } else if (tilt === 'vert'){
+        MX.svg('polygon', { points: (nX-nRx)+','+nBot+' '+(nX+nRx)+','+nBot+' '+nX+','+nTop, fill: '#7c3aed', 'fill-opacity': 0.32, stroke: '#6d28d9', 'stroke-width': 2.5 }, g);
+        MX.svg('polygon', { points: (rx-62)+','+(ry+60)+' '+(rx+62)+','+(ry+60)+' '+rx+','+(ry-62), fill: '#ddd6fe', stroke: '#6d28d9', 'stroke-width': 2.5 }, g);
+        shapeName = 'Isosceles triangle'; uniform = false; note = 'Vertical cut through apex gives a triangle';
+      } else {
+        var kc2 = 1 - pos * 0.7;
+        var yn2 = nBot - pos * (nBot - nTop) * 0.75;
+        MX.svg('ellipse', { cx: nX, cy: yn2, rx: nRx * kc2 * 0.9, ry: nRy * kc2 * 1.25, transform: 'rotate(-18 ' + nX + ' ' + yn2 + ')', fill: '#7c3aed', 'fill-opacity': 0.45, stroke: '#6d28d9', 'stroke-width': 2.5 }, g);
+        MX.svg('ellipse', { cx: rx, cy: ry, rx: 62 * kc2, ry: 40 * kc2, fill: '#ddd6fe', stroke: '#6d28d9', 'stroke-width': 2.5 }, g);
+        shapeName = 'Ellipse'; uniform = false; note = 'Slanted cut across the curved surface';
+      }
+    } else {
+      var sX = 180, sY = 172, sR = 82;
+      MX.svg('circle', { cx: sX, cy: sY, r: sR, fill: '#d1fae5', 'fill-opacity': 0.55, stroke: '#1e293b', 'stroke-width': 2.2 }, g);
+      MX.svg('ellipse', { cx: sX, cy: sY, rx: sR, ry: 22, fill: 'none', stroke: '#64748b', 'stroke-width': 1.4, 'stroke-dasharray': '5,4' }, g);
+      var dy = (0.5 - pos) * 2 * (sR - 10);
+      var rCut = Math.sqrt(Math.max(64, sR * sR - dy * dy));
+      if (tilt === 'horiz'){
+        MX.svg('ellipse', { cx: sX, cy: sY + dy, rx: rCut, ry: rCut * 0.28, fill: '#7c3aed', 'fill-opacity': 0.45, stroke: '#6d28d9', 'stroke-width': 2.5 }, g);
+      } else if (tilt === 'vert'){
+        MX.svg('ellipse', { cx: sX + dy * 0.7, cy: sY, rx: rCut * 0.3, ry: rCut, fill: '#7c3aed', 'fill-opacity': 0.45, stroke: '#6d28d9', 'stroke-width': 2.5 }, g);
+      } else {
+        MX.svg('ellipse', { cx: sX, cy: sY + dy * 0.5, rx: rCut * 0.92, ry: rCut * 0.32, transform: 'rotate(-25 ' + sX + ' ' + (sY + dy * 0.5) + ')', fill: '#7c3aed', 'fill-opacity': 0.45, stroke: '#6d28d9', 'stroke-width': 2.5 }, g);
+      }
+      MX.svg('circle', { cx: rx, cy: ry, r: rCut * 0.75, fill: '#ddd6fe', stroke: '#6d28d9', 'stroke-width': 2.5 }, g);
+      shapeName = 'Circle'; uniform = false; note = 'Every slice of a sphere is a circle (largest at centre)';
+    }
+
+    out.innerHTML = '<table>' +
+      '<tr><th>Cross-section</th><td><b>' + shapeName + '</b></td></tr>' +
+      '<tr><th>Uniform?</th><td>' + (uniform ? '<span class="badge-ok">Yes (Uniform)</span>' : '<span class="badge-warn">No</span>') + '</td></tr>' +
+      '<tr><th>Note</th><td>' + note + '</td></tr>' +
+      '</table>';
+  }
+
+  makeModes(document.getElementById('ex54ab-solids'), [
+    { id: 'cuboid', label: 'Cuboid' },
+    { id: 'prism', label: 'Triangular Prism' },
+    { id: 'pyramid', label: 'Square Pyramid' },
+    { id: 'cyl', label: 'Cylinder' },
+    { id: 'cone', label: 'Cone' },
+    { id: 'sphere', label: 'Sphere' }
+  ], 'cuboid', function(s){ solid = s; draw(); });
+
+  makeModes(document.getElementById('ex54ab-tilts'), [
+    { id: 'horiz', label: 'Parallel to base' },
+    { id: 'slant', label: 'Slanted' },
+    { id: 'vert', label: 'Vertical' }
+  ], 'horiz', function(t){ tilt = t; draw(); });
+
+  MX.slider('#ex54ab-ctl', {
+    label: 'Slice position:', min: 15, max: 85, step: 5, value: 50,
+    format: function(v){ return v + '%'; },
+    onInput: function(v){ pos = v / 100; draw(); }
+  });
+}
+
+/* ---------- Exploration 5.4B: Isometric & Oblique Grid Sketcher ---------- */
+function ex54c(){
+  var svg = document.getElementById('ex54c');
+  var gridType = 'iso';
+  var solid = 'cuboid';
+  var W = 3, D = 2, H = 2;
+  var showHidden = true, showGrid = true;
+  var g = MX.svg('g', {}, svg);
+  var out = document.getElementById('ex54c-out');
+
+  function pt(u, v, w){
+    if (gridType === 'iso'){
+      var s = 34;
+      var cx = 290, cy = 235;
+      var c30 = Math.cos(Math.PI / 6), s30 = 0.5;
+      return { x: cx + (u - v) * s * c30, y: cy - (u + v) * s * s30 - w * s };
+    } else {
+      var sq = 38;
+      var ox = 185, oy = 250;
+      return { x: ox + u * sq + v * sq * 0.5, y: oy - v * sq * 0.5 - w * sq };
+    }
+  }
+
+  function drawBgGrid(){
+    if (!showGrid) return;
+    if (gridType === 'iso'){
+      var s = 34, c30 = Math.cos(Math.PI / 6), dx = s * c30, dy = s * 0.5;
+      var x0 = 290, y0 = 235;
+      for (var i = -12; i <= 12; i++){
+        var vx = x0 + i * dx;
+        if (vx > 0 && vx < 600) MX.svg('line', { x1: vx, y1: 0, x2: vx, y2: 330, stroke: '#e2e8f0', 'stroke-width': 1 }, g);
+      }
+      for (var k = -15; k <= 15; k++){
+        var yb = y0 + k * s;
+        MX.svg('line', { x1: 0, y1: yb + 290 * Math.tan(Math.PI / 6), x2: 600, y2: yb - 310 * Math.tan(Math.PI / 6), stroke: '#e2e8f0', 'stroke-width': 1 }, g);
+        MX.svg('line', { x1: 0, y1: yb - 290 * Math.tan(Math.PI / 6), x2: 600, y2: yb + 310 * Math.tan(Math.PI / 6), stroke: '#e2e8f0', 'stroke-width': 1 }, g);
+      }
+    } else {
+      var sq = 38, ox = 185, oy = 250;
+      for (var x = ox % sq; x < 600; x += sq) MX.svg('line', { x1: x, y1: 0, x2: x, y2: 330, stroke: '#e2e8f0', 'stroke-width': 1 }, g);
+      for (var y = oy % sq; y < 330; y += sq) MX.svg('line', { x1: 0, y1: y, x2: 600, y2: y, stroke: '#e2e8f0', 'stroke-width': 1 }, g);
+      for (var d = -12; d <= 18; d++){
+        var xStart = ox + d * sq;
+        MX.svg('line', { x1: xStart - 330, y1: 330 + (oy - 330), x2: xStart + 330, y2: -330 + (oy - 330), stroke: '#eef2f7', 'stroke-width': 1 }, g);
+      }
+    }
+  }
+
+  function edge(a, b, hidden){
+    if (hidden && !showHidden) return;
+    MX.svg('line', {
+      x1: a.x, y1: a.y, x2: b.x, y2: b.y,
+      stroke: hidden ? '#64748b' : '#0f172a',
+      'stroke-width': hidden ? 1.8 : 2.6,
+      'stroke-dasharray': hidden ? '6,5' : 'none',
+      'stroke-linecap': 'round'
+    }, g);
+  }
+
+  function face(arr, col){
+    MX.svg('polygon', { points: arr.map(function(p){ return p.x + ',' + p.y; }).join(' '), fill: col, 'fill-opacity': 0.35 }, g);
+  }
+
+  function draw(){
+    MX.clear(g);
+    drawBgGrid();
+
+    if (solid === 'cuboid'){
+      var p0 = pt(0,0,0), p1 = pt(W,0,0), p2 = pt(W,D,0), p3 = pt(0,D,0);
+      var p4 = pt(0,0,H), p5 = pt(W,0,H), p6 = pt(W,D,H), p7 = pt(0,D,H);
+      face([p4,p5,p6,p7], '#a7f3d0');
+      face([p0,p1,p5,p4], '#6ee7b7');
+      face([p1,p2,p6,p5], '#34d399');
+      edge(p0,p3,true); edge(p3,p2,true); edge(p3,p7,true);
+      edge(p0,p1,false); edge(p1,p2,false); edge(p4,p5,false); edge(p5,p6,false);
+      edge(p6,p7,false); edge(p7,p4,false); edge(p0,p4,false); edge(p1,p5,false); edge(p2,p6,false);
+    } else if (solid === 'prism'){
+      var b0 = pt(0,0,0), b1 = pt(W,0,0), b2 = pt(W,D,0), b3 = pt(0,D,0);
+      var t0 = pt(W/2,0,H), t1 = pt(W/2,D,H);
+      face([b0,b1,t0], '#6ee7b7');
+      face([b1,b2,t1,t0], '#34d399');
+      edge(b0,b3,true); edge(b3,b2,true); edge(b3,t1,true);
+      edge(b0,b1,false); edge(b1,b2,false); edge(b0,t0,false); edge(b1,t0,false); edge(b2,t1,false); edge(t0,t1,false);
+    } else if (solid === 'pyramid'){
+      var q0 = pt(0,0,0), q1 = pt(W,0,0), q2 = pt(W,D,0), q3 = pt(0,D,0), ap = pt(W/2,D/2,H);
+      face([q0,q1,ap], '#6ee7b7');
+      face([q1,q2,ap], '#34d399');
+      edge(q0,q3,true); edge(q3,q2,true); edge(q3,ap,true);
+      edge(q0,q1,false); edge(q1,q2,false); edge(q0,ap,false); edge(q1,ap,false); edge(q2,ap,false);
+    } else {
+      var w1 = Math.max(2, W), h1 = Math.max(2, H), wMid = Math.floor(w1 / 2), hMid = Math.floor(h1 / 2);
+      var a0 = pt(0,0,0), a1 = pt(w1,0,0), a2 = pt(w1,0,hMid), a3 = pt(wMid,0,hMid), a4 = pt(wMid,0,h1), a5 = pt(0,0,h1);
+      var b0l = pt(0,D,0), b1l = pt(w1,D,0), b2l = pt(w1,D,hMid), b3l = pt(wMid,D,hMid), b4l = pt(wMid,D,h1), b5l = pt(0,D,h1);
+      face([a0,a1,a2,a3,a4,a5], '#6ee7b7');
+      face([a4,a5,b5l,b4l], '#a7f3d0');
+      face([a2,a3,b3l,b2l], '#a7f3d0');
+      face([a1,a2,b2l,b1l], '#34d399');
+      face([a3,a4,b4l,b3l], '#34d399');
+      edge(a0,b0l,true); edge(b0l,b1l,true); edge(b0l,b5l,true);
+      edge(a0,a1,false); edge(a1,a2,false); edge(a2,a3,false); edge(a3,a4,false); edge(a4,a5,false); edge(a5,a0,false);
+      edge(a1,b1l,false); edge(a2,b2l,false); edge(a3,b3l,false); edge(a4,b4l,false); edge(a5,b5l,false);
+      edge(b1l,b2l,false); edge(b2l,b3l,false); edge(b3l,b4l,false); edge(b4l,b5l,false);
+    }
+
+    out.innerHTML = '<table>' +
+      '<tr><th>Grid</th><td>' + (gridType === 'iso' ? 'Isometric (30&deg; axes)' : 'Oblique (front true, 45&deg; depth)') + '</td></tr>' +
+      '<tr><th>Size</th><td>' + W + ' &times; ' + D + ' &times; ' + H + ' units</td></tr>' +
+      '<tr><th>Hidden edges</th><td>' + (showHidden ? 'Shown as dashed lines' : 'Hidden') + '</td></tr>' +
+      '</table>';
+  }
+
+  makeModes(document.getElementById('ex54c-grids'), [
+    { id: 'iso', label: 'Isometric Grid' },
+    { id: 'obl', label: 'Oblique Grid' }
+  ], 'iso', function(t){ gridType = t; draw(); });
+
+  makeModes(document.getElementById('ex54c-solids'), [
+    { id: 'cuboid', label: 'Cuboid' },
+    { id: 'prism', label: 'Triangular Prism' },
+    { id: 'pyramid', label: 'Square Pyramid' },
+    { id: 'lshape', label: 'L-Prism' }
+  ], 'cuboid', function(s){ solid = s; draw(); });
+
+  var ctl = document.getElementById('ex54c-ctl');
+  MX.slider(ctl, { label: 'Width:', min: 2, max: 4, step: 1, value: W, onInput: function(v){ W = v; draw(); }, silent: true });
+  MX.slider(ctl, { label: 'Depth:', min: 1, max: 3, step: 1, value: D, onInput: function(v){ D = v; draw(); }, silent: true });
+  MX.slider(ctl, { label: 'Height:', min: 2, max: 4, step: 1, value: H, onInput: function(v){ H = v; draw(); }, silent: true });
+  var hidBtn = MX.el('button', { 'class': 'btn ghost sm', type: 'button' }, 'Hide dashed edges');
+  hidBtn.addEventListener('click', function(){ showHidden = !showHidden; hidBtn.textContent = showHidden ? 'Hide dashed edges' : 'Show dashed edges'; draw(); });
+  var grdBtn = MX.el('button', { 'class': 'btn ghost sm', type: 'button' }, 'Hide grid');
+  grdBtn.addEventListener('click', function(){ showGrid = !showGrid; grdBtn.textContent = showGrid ? 'Hide grid' : 'Show grid'; draw(); });
+  ctl.appendChild(hidBtn); ctl.appendChild(grdBtn);
+  draw();
+}
+
+/* ---------- Quick checks ---------- */
+function quizzes(){
+  MX.quiz('q5-1', [
+    { level: 1,
+      question_html: 'Which of the following statements about ray <span class="math"><i>AB</i></span> is <b>true</b>?',
+      options: [
+        'It has two endpoints <span class="math"><i>A</i></span> and <span class="math"><i>B</i></span>.',
+        'It starts at <span class="math"><i>A</i></span> and extends infinitely through <span class="math"><i>B</i></span>.',
+        'It is the exact same figure as ray <span class="math"><i>BA</i></span>.',
+        'It has a fixed measurable length.'
+      ],
+      answer: 1,
+      solution_html: 'Ray <span class="math"><i>AB</i></span> has 1 endpoint at <span class="math"><i>A</i></span> and extends infinitely in one direction through <span class="math"><i>B</i></span>, so ray <span class="math"><i>AB</i></span> &ne; ray <span class="math"><i>BA</i></span>.' },
+    { level: 1,
+      question_html: 'An angle of <span class="math">215&deg;</span> is classified as:',
+      options: ['an obtuse angle', 'a straight angle', 'a reflex angle', 'a round angle'],
+      answer: 2,
+      solution_html: 'Since <span class="math">180&deg; &lt; 215&deg; &lt; 360&deg;</span>, it is a <b>reflex angle</b>.' },
+    { level: 2,
+      question_html: 'Two angles <span class="math">3<i>x</i></span> and <span class="math"><i>x</i> + 10&deg;</span> are complementary. Find <span class="math"><i>x</i></span>.',
+      answer: 20, unit_html: '&deg;',
+      solution_html: '<span class="math">3<i>x</i> + (<i>x</i> + 10&deg;) = 90&deg;</span> &rArr; <span class="math">4<i>x</i> = 80&deg;</span> &rArr; <span class="math"><i>x</i> = 20&deg;</span>.' },
+    { level: 2,
+      question_html: 'If <span class="math"><i>AB</i> &perp; <i>CD</i></span> at point <span class="math"><i>M</i></span>, and ray <span class="math"><i>ME</i></span> divides <span class="math">&ang;<i>AMD</i></span> into <span class="math">34&deg;</span> and <span class="math"><i>y</i></span>, find <span class="math"><i>y</i></span>.',
+      answer: 56, unit_html: '&deg;',
+      solution_html: 'Since <span class="math"><i>AB</i> &perp; <i>CD</i></span>, <span class="math">&ang;<i>AMD</i> = 90&deg;</span>. Thus <span class="math"><i>y</i> = 90&deg; &minus; 34&deg; = 56&deg;</span>.' }
+  ]);
+
+  MX.quiz('q5-2', [
+    { level: 1,
+      question_html: 'The radius of a circle is <span class="math">6.5 cm</span>. What is the length of its longest chord?',
+      answer: 13, unit_html: 'cm',
+      solution_html: 'The longest chord of a circle is its diameter: <span class="math"><i>d</i> = 2<i>r</i> = 2 &times; 6.5 = 13 cm</span>.' },
+    { level: 1,
+      question_html: 'In <span class="math">&triangle;<i>ABC</i></span>, <span class="math">&ang;<i>A</i> = 35&deg;</span> and <span class="math">&ang;<i>B</i> = 40&deg;</span>. Classify <span class="math">&triangle;<i>ABC</i></span> by its angles.',
+      options: ['Acute-angled triangle', 'Right-angled triangle', 'Obtuse-angled triangle', 'Equilateral triangle'],
+      answer: 2,
+      solution_html: '<span class="math">&ang;<i>C</i> = 180&deg; &minus; 35&deg; &minus; 40&deg; = 105&deg;</span> (&ang; sum of &triangle;). Since <span class="math">105&deg; &gt; 90&deg;</span>, it is an <b>obtuse-angled triangle</b>.' },
+    { level: 2,
+      question_html: 'Which statement about polygons is <b>correct</b>?',
+      options: [
+        'A rhombus is always a regular quadrilateral.',
+        'A rectangle is always a regular quadrilateral.',
+        'A concave polygon has at least one interior angle greater than <span class="math">180&deg;</span>.',
+        'A regular pentagon has interior angles greater than <span class="math">180&deg;</span>.'
+      ],
+      answer: 2,
+      solution_html: 'A rhombus is equilateral but not always equiangular; a rectangle is equiangular but not always equilateral. A concave polygon has at least one reflex interior angle (&gt; <span class="math">180&deg;</span>).' },
+    { level: 2,
+      question_html: 'In an isosceles triangle <span class="math">&triangle;<i>PQR</i></span> with <span class="math"><i>PQ</i> = <i>PR</i></span>, <span class="math">&ang;<i>Q</i> = &ang;<i>R</i> = 52&deg;</span>. Find <span class="math">&ang;<i>P</i></span>.',
+      answer: 76, unit_html: '&deg;',
+      solution_html: '<span class="math">&ang;<i>P</i> = 180&deg; &minus; 52&deg; &minus; 52&deg; = 76&deg;</span> (&ang; sum of &triangle;).' }
+  ]);
+
+  MX.quiz('q5-3', [
+    { level: 1,
+      question_html: 'Which pair of instruments is standard for constructing a line through <span class="math"><i>P</i></span> parallel to a given line <span class="math"><i>L</i></span> in Secondary 1?',
+      options: ['Protractor and compasses', 'Ruler and set square', 'Compasses and protractor', 'Two protractors'],
+      answer: 1,
+      solution_html: 'We place a set square along <span class="math"><i>L</i></span> and slide it along a fixed <b>ruler</b> until the edge passes through <span class="math"><i>P</i></span>.' },
+    { level: 1,
+      question_html: 'When copying line segment <span class="math"><i>AB</i></span> onto ray <span class="math"><i>CX</i></span>, what is the role of the compasses?',
+      options: [
+        'To measure <span class="math">&ang;<i>ABC</i></span> in degrees.',
+        'To transfer the exact distance <span class="math"><i>AB</i></span> onto ray <span class="math"><i>CX</i></span>.',
+        'To draw a perpendicular line at <span class="math"><i>C</i></span>.',
+        'To draw a straight ray from <span class="math"><i>C</i></span>.'
+      ],
+      answer: 1,
+      solution_html: 'Opening the compasses to length <span class="math"><i>AB</i></span> and swinging an arc from <span class="math"><i>C</i></span> marks point <span class="math"><i>D</i></span> such that <span class="math"><i>CD</i> = <i>AB</i></span>.' },
+    { level: 2,
+      question_html: 'Which set of side lengths <b>can</b> be used to construct a triangle?',
+      options: ['3 cm, 4 cm, 8 cm', '4 cm, 5 cm, 9 cm', '5 cm, 6 cm, 10 cm', '2 cm, 3 cm, 6 cm'],
+      answer: 2,
+      solution_html: 'The sum of the two shorter sides must be strictly greater than the longest side: <span class="math">5 + 6 = 11 &gt; 10</span>. In the other three sets, <span class="math">3 + 4 &lt; 8</span>, <span class="math">4 + 5 = 9</span>, and <span class="math">2 + 3 &lt; 6</span>.' },
+    { level: 2,
+      question_html: 'To construct <span class="math">&triangle;<i>ABC</i></span> with <span class="math"><i>AB</i> = 7 cm</span>, <span class="math"><i>AC</i> = 5 cm</span> and <span class="math"><i>BC</i> = 6 cm</span> using a ruler and compasses, after drawing <span class="math"><i>AB</i> = 7 cm</span>, what should the radii of the two arcs centred at <span class="math"><i>A</i></span> and <span class="math"><i>B</i></span> be?',
+      options: ['7 cm and 5 cm', '5 cm and 6 cm', '6 cm and 7 cm', '3.5 cm and 3 cm'],
+      answer: 1,
+      solution_html: 'Vertex <span class="math"><i>C</i></span> is <span class="math">5 cm</span> from <span class="math"><i>A</i></span> and <span class="math">6 cm</span> from <span class="math"><i>B</i></span>, so we draw arcs of radius <span class="math">5 cm</span> (centre <span class="math"><i>A</i></span>) and <span class="math">6 cm</span> (centre <span class="math"><i>B</i></span>).' }
+  ]);
+
+  MX.quiz('q5-4', [
+    { level: 1,
+      question_html: 'Which of the following solids is a <b>polyhedron</b>?',
+      options: ['Circular cylinder', 'Circular cone', 'Square pyramid', 'Sphere'],
+      answer: 2,
+      solution_html: 'A <b>square pyramid</b> is bounded only by flat polygonal faces (1 square + 4 triangles). Cylinders, cones and spheres all have curved surfaces.' },
+    { level: 1,
+      question_html: 'How many edges does a triangular prism have?',
+      answer: 9,
+      solution_html: 'A triangular prism has 3 edges on the top triangle, 3 edges on the bottom triangle, and 3 vertical edges: <span class="math">3 + 3 + 3 = 9</span> edges.' },
+    { level: 2,
+      question_html: 'Which solid does <b>not</b> have a uniform cross-section when sliced parallel to its base?',
+      options: ['Triangular prism', 'Cuboid', 'Circular cylinder', 'Circular cone'],
+      answer: 3,
+      solution_html: 'Prisms and circular cylinders have uniform cross-sections parallel to their bases. In a <b>circular cone</b>, parallel circular slices shrink as they approach the apex.' },
+    { level: 2,
+      question_html: 'In a 2-D sketch of a cuboid on an isometric or oblique grid, how should edges that are hidden behind the solid be drawn?',
+      options: ['Using thicker solid lines', 'Using dashed lines', 'Left out completely', 'Using curved arcs'],
+      answer: 1,
+      solution_html: 'Visible edges are drawn with solid lines, while <b>hidden edges</b> behind the solid are drawn with <b>dashed lines</b>.' }
+  ]);
+}
+
+[ex51a, ex51b, ex52a, ex52b, ex52c, ex53, ex54ab, ex54c, quizzes].forEach(function(f){
+  try { f(); } catch (e) { MX.reportError(f.name + ': ' + e.message); }
+});
+})();
+</script>
+</body>
+</html>

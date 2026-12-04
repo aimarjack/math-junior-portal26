@@ -35,6 +35,7 @@
   --warn:#b45309;--warn:light-dark(#b45309,#fbbf24);
   --warn-bg:#fef3c7;--warn-bg:light-dark(#fef3c7,#451a03);
   --explore:#7c3aed;--explore:light-dark(#7c3aed,#a78bfa);
+  --explore-btn:#7c3aed;--explore-btn:light-dark(#7c3aed,#6d28d9);
   --explore-bg:#f5f3ff;--explore-bg:light-dark(#f5f3ff,#1e1635);
   --explore-border:#ddd6fe;--explore-border:light-dark(#ddd6fe,#4c1d95);
   --think-border:#e9d5ff;--think-border:light-dark(#e9d5ff,#5b21b6);
@@ -118,8 +119,9 @@ main>.sec:not(:first-child){content-visibility:auto;contain-intrinsic-size:auto 
 @container (max-width:560px){.stage{flex-direction:column}.stage .side{width:100%}}
 .controls{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;margin:10px 0}
 .slider{display:flex;align-items:center;gap:8px;font-size:.95rem}
-.slider input[type=range]{width:170px;accent-color:var(--explore)}
-.sl-val{min-width:3.2em;font-weight:600;font-variant-numeric:tabular-nums}
+.sl-lab{white-space:nowrap}
+.slider input[type=range]{width:145px;max-width:100%;accent-color:var(--explore)}
+.sl-val{min-width:3.2em;font-weight:600;font-variant-numeric:tabular-nums;white-space:nowrap}
 .readout{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:10px 14px;font-variant-numeric:tabular-nums;margin:8px 0}
 .readout table{border-collapse:collapse}
 .readout td,.readout th{padding:3px 10px;border-bottom:1px solid var(--line);text-align:left}
@@ -170,8 +172,9 @@ table.data th{background:var(--surface-2)}
 .ggb-card .btn{background:var(--ggb);border-color:var(--ggb);color:#fff}
 .ggb-card .btn.ghost{background:var(--surface);color:var(--ggb)}
 .ggb-note{color:var(--muted);font-size:.8rem}
-.ggb-frame{margin-top:12px;overflow:auto;background:#ffffff;border-radius:10px}
-.ggb-frame iframe{display:block;border:0;max-width:100%}
+.ggb-frame{margin-top:12px;overflow:hidden;background:#ffffff;border:1px solid var(--line);border-radius:10px;position:relative;max-width:100%}
+.ggb-frame iframe{display:block;border:0;max-width:none;transform-origin:0 0}
+.ggb-scale-note{font-size:.78rem;color:var(--muted);margin-top:6px}
 /* ---------- Quick-check quiz ---------- */
 .quiz{border:1px solid var(--line);border-radius:var(--radius);padding:14px 16px;margin:18px 0;background:var(--surface-2)}
 .quiz-head{font-weight:700;color:var(--ok);margin-bottom:6px}
@@ -206,7 +209,7 @@ table.data th{background:var(--surface-2)}
 .preset-row{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
 .preset-btn{font:inherit;font-size:.82rem;cursor:pointer;border:1px solid var(--border-strong);background:var(--surface);color:var(--ink);border-radius:999px;padding:4px 11px}
 .preset-btn:hover{border-color:var(--explore)}
-.preset-btn.on{background:var(--explore);border-color:var(--explore);color:#fff}
+.preset-btn.on{background:var(--explore-btn);border-color:var(--explore-btn);color:#fff}
 .step-box{background:var(--surface-2);border:1px solid var(--line);border-radius:10px;padding:10px 12px;margin:8px 0;font-size:.92rem;line-height:1.7}
 .badge-status{display:inline-block;padding:2px 10px;border-radius:999px;font-size:.82rem;font-weight:700}
 .badge-ok{background:var(--ok-bg);color:var(--ok)}
@@ -301,12 +304,8 @@ table.data th{background:var(--surface-2)}
       </details>
     </div>
 
-    <div class="ggb-card" data-ggb="N9cWPaX6" data-title="Speed, Distance & Time in Motion (RACE CAR)" data-author="Lew WS" data-h="500">
+    <div class="ggb-card" data-ggb="N9cWPaX6" data-title="Speed, Distance & Time in Motion (RACE CAR)" data-author="Lew WS" data-w="1366" data-h="631">
       <p>Adjust the car&rsquo;s speed and watch how distance and time relate as a constant rate of motion.</p>
-    </div>
-
-    <div class="ggb-card" data-ggb="ywvac3zy" data-title="Comparing Speeds and Prices: IM 6.3.5" data-author="Illustrative Mathematics" data-h="500">
-      <p>Use double number lines and unit rates to compare speeds and prices across different quantities.</p>
     </div>
 
     <div data-quiz="q7-1"></div>
@@ -350,7 +349,7 @@ table.data th{background:var(--surface-2)}
         </details>
       </div>
 
-      <div class="ggb-card" data-ggb="zCJc2LQE" data-title="Concept of Ratios 比的概念" data-author="Alex CHIK" data-h="500">
+      <div class="ggb-card" data-ggb="zCJc2LQE" data-title="Concept of Ratios 比的概念" data-author="Alex CHIK" data-w="1000" data-h="690">
         <p>Explore the visual meaning of a ratio comparing two quantities of the same kind.</p>
       </div>
 
@@ -395,8 +394,8 @@ table.data th{background:var(--surface-2)}
         </details>
       </div>
 
-      <div class="ggb-card" data-ggb="xnv46k6j" data-title="Quiz on Simplifying Ratios 比的化簡：測驗" data-author="Alex CHIK" data-h="500">
-        <p>Practise simplifying integer, decimal, fraction and unit-conversion ratios with instant feedback.</p>
+      <div class="ggb-card" data-ggb="iEPlfHj7" data-w="1000" data-h="690" data-title="Quiz on Simplifying Ratios 比的化簡：測驗" data-author="Alex CHIK (gMath)">
+        <p>Practise simplifying integer, decimal, and fractional ratios with instant feedback.</p>
       </div>
 
       <div data-quiz="q7-2b"></div>
@@ -441,12 +440,12 @@ table.data th{background:var(--surface-2)}
         </details>
       </div>
 
-      <div class="ggb-card" data-ggb="hvc5q282" data-title="Continued Ratio a:b:c Explorer" data-author="Alex CHIK" data-h="500">
-        <p>Experiment with combining two-term ratios into a continued ratio <span class="math"><i>a</i> : <i>b</i> : <i>c</i></span>.</p>
+      <div class="ggb-card" data-ggb="pdGabXx5" data-w="1050" data-h="700" data-title="Continued Ratio 連比" data-author="Alex CHIK (gMath)">
+        <p>Practise combining two ratios <span class="math"><i>a</i> : <i>b</i></span> and <span class="math"><i>b</i> : <i>c</i></span> into a continued ratio <span class="math"><i>a</i> : <i>b</i> : <i>c</i></span> by matching the common term.</p>
       </div>
 
-      <div class="ggb-card" data-ggb="XhqRtAFa" data-title="Ratio Problems. Sharing an amount" data-author="GeoGebra" data-h="500">
-        <p>Use bar models to solve proportional sharing problems with two or three parts.</p>
+      <div class="ggb-card" data-ggb="xcaaHyEp" data-w="1000" data-h="750" data-title="Dividing in a Ratio 按比分物" data-author="Alex CHIK (gMath)">
+        <p>Practise sharing or dividing a total quantity in a given ratio step by step.</p>
       </div>
 
       <div data-quiz="q7-2c"></div>
@@ -490,8 +489,8 @@ table.data th{background:var(--surface-2)}
         </details>
       </div>
 
-      <div class="ggb-card" data-ggb="fhVc2cUT" data-title="Proportions and Cross Multiplication" data-author="Lam Yat Chun" data-h="500">
-        <p>Explore how equal ratios satisfy the cross-multiplication property <span class="math"><i>ad</i> = <i>bc</i></span>.</p>
+      <div class="ggb-card" data-ggb="fcHk4eRW" data-w="1000" data-h="690" data-title="Ratio &amp; Proportion 比與比例" data-author="Alex CHIK (gMath)">
+        <p>Relate equivalent ratios and solve proportions using interactive steps.</p>
       </div>
 
       <div data-quiz="q7-3a"></div>
@@ -536,11 +535,11 @@ table.data th{background:var(--surface-2)}
         </details>
       </div>
 
-      <div class="ggb-card" data-ggb="b8autnma" data-title="Map Scale" data-author="Bret Mulvey" data-h="500">
-        <p>Measure map distances and convert them into actual distances using a map scale.</p>
+      <div class="ggb-card" data-ggb="b8autnma" data-title="Map Scale" data-author="Bret Mulvey" data-w="1573" data-h="704">
+        <p>Measure map distances and convert them into actual distances using a map scale. <em>Tip: use Fullscreen or Open on geogebra.org on small tablets for full-size map labels.</em></p>
       </div>
 
-      <div class="ggb-card" data-ggb="ck2tmvQt" data-title="Scale Factor and Area Ratio" data-author="gklwong" data-h="500">
+      <div class="ggb-card" data-ggb="ck2tmvQt" data-title="Scale Factor and Area Ratio" data-author="gklwong" data-w="957" data-h="551">
         <p>Observe how changing the linear scale factor <i>k</i> changes the area by <span class="math"><i>k</i><sup>2</sup></span>.</p>
       </div>
 
@@ -586,7 +585,7 @@ table.data th{background:var(--surface-2)}
         </details>
       </div>
 
-      <div class="ggb-card" data-ggb="d6hrGtQj" data-title="Describing Variation Graphs Station 1: The Graph of y = kx" data-author="GeoGebra" data-h="500">
+      <div class="ggb-card" data-ggb="d6hrGtQj" data-title="Describing Variation Graphs Station 1: The Graph of y = kx" data-author="GeoGebra" data-w="1280" data-h="757">
         <p>Vary <i>k</i> and describe how the straight line through the origin responds.</p>
       </div>
 
@@ -627,11 +626,11 @@ table.data th{background:var(--surface-2)}
         </details>
       </div>
 
-      <div class="ggb-card" data-ggb="jmugghzr" data-title="Inverse Proportion Exploration" data-author="Carmel Schettino" data-h="500">
+      <div class="ggb-card" data-ggb="jmugghzr" data-title="Inverse Proportion Exploration" data-author="Carmel Schettino" data-w="1226" data-h="693">
         <p>Investigate how <span class="math"><i>xy</i> = <i>k</i></span> shapes the inverse proportion curve as <i>k</i> varies.</p>
       </div>
 
-      <div class="ggb-card" data-ggb="qpbc6ngr" data-title="Direct and Inverse proportion" data-author="Mr Richards" data-h="500">
+      <div class="ggb-card" data-ggb="qpbc6ngr" data-title="Direct and Inverse proportion" data-author="Mr Richards" data-w="1197" data-h="874">
         <p>Compare graphs, equations and tables for both direct and inverse proportion.</p>
       </div>
 
@@ -769,10 +768,12 @@ MX.slider = function(parent, o){
   var inp = MX.el('input', { type: 'range', min: o.min, max: o.max, step: o.step || 1, value: o.value });
   var out = MX.el('output', { 'class': 'sl-val' });
   wrap.appendChild(inp); wrap.appendChild(out); p.appendChild(wrap);
-  function upd(){ var v = parseFloat(inp.value); out.innerHTML = o.format ? o.format(v) : String(v); if (o.onInput) o.onInput(v); }
+  function showVal(){ var v = parseFloat(inp.value); out.innerHTML = o.format ? o.format(v) : String(v); }
+  function upd(){ showVal(); if (o.onInput) o.onInput(parseFloat(inp.value)); }
   inp.addEventListener('input', upd);
   inp.refresh = upd;
-  if (!o.silent) upd();
+  showVal();
+  if (!o.silent && o.onInput) o.onInput(parseFloat(inp.value));
   return inp;
 };
 
@@ -865,7 +866,7 @@ MX.quiz = function(id, items){
 };
 
 /* ---- GeoGebra sample cards (lazy-loaded; page works fully offline without them) ----
-   <div class="ggb-card" data-ggb="MATERIAL_ID" data-title="..." data-author="..." data-h="520"><p>Task...</p></div> */
+   <div class="ggb-card" data-ggb="MATERIAL_ID" data-w="1000" data-h="690" data-title="..." data-author="..."><p>Task...</p></div> */
 MX.ggbInit = function(){
   MX.qa('.ggb-card[data-ggb]').forEach(function(c){
     if (c.getAttribute('data-ready')) return;
@@ -873,26 +874,70 @@ MX.ggbInit = function(){
     var id = c.getAttribute('data-ggb');
     var title = c.getAttribute('data-title') || 'GeoGebra applet';
     var author = c.getAttribute('data-author');
-    var h = parseInt(c.getAttribute('data-h') || '520', 10);
+    var rawW = parseInt(c.getAttribute('data-w') || '0', 10);
+    var nh = parseInt(c.getAttribute('data-h') || '520', 10);
+    var stb = c.getAttribute('data-stb') === '1';
+    var ai = c.getAttribute('data-ai') === '1';
+    var mb = c.getAttribute('data-mb') === '1';
+    var sri = c.getAttribute('data-sri') !== '0';
+    var sdz = c.getAttribute('data-sdz') !== '0';
     var url = 'https://www.geogebra.org/m/' + id;
     var task = c.innerHTML;
     c.innerHTML = '<div class="ggb-head"><span class="ggb-badge">GeoGebra</span><b></b>' + (author ? '<span class="ggb-by"></span>' : '') + '</div>' +
       '<div class="ggb-task">' + task + '</div>' +
       '<div class="ggb-actions"><button class="btn ggb-load" type="button">&#9654; Load applet here</button>' +
       '<a class="btn ghost" target="_blank" rel="noopener">Open on geogebra.org &#8599;</a><span class="ggb-note">Requires internet</span></div>' +
-      '<div class="ggb-frame" hidden></div>';
+      '<div class="ggb-frame" hidden></div><div class="ggb-scale-note" hidden></div>';
     c.querySelector('.ggb-head b').textContent = title;
     if (author) c.querySelector('.ggb-by').textContent = 'by ' + author;
     c.querySelector('a.btn').setAttribute('href', url);
     c.querySelector('.ggb-load').addEventListener('click', function(){
       var f = c.querySelector('.ggb-frame');
+      var note = c.querySelector('.ggb-scale-note');
       f.hidden = false;
-      var w = Math.max(300, Math.min(1000, Math.round(c.clientWidth - 34)));
-      var src = 'https://www.geogebra.org/material/iframe/id/' + id + '/width/' + w + '/height/' + h +
-        '/border/888888/sfsb/true/smb/false/stb/false/stbh/false/ai/false/asb/false/sri/false/rc/false/ld/false/sdz/false/ctl/false';
+      var availW = Math.max(260, Math.floor((c.clientWidth || 720) - 34));
+      var nw = rawW > 0 ? rawW : Math.max(850, Math.min(1000, availW));
+      var extraH = (stb ? 54 : 0) + (ai ? 46 : 0) + (mb ? 40 : 0);
+      var totalH = nh + extraH;
+      var src = 'https://www.geogebra.org/material/iframe/id/' + id + '/width/' + nw + '/height/' + totalH +
+        '/border/888888/sfsb/true/smb/' + (mb ? 'true' : 'false') +
+        '/stb/' + (stb ? 'true' : 'false') + '/stbh/false' +
+        '/ai/' + (ai ? 'true' : 'false') + '/asb/false' +
+        '/sri/' + (sri ? 'true' : 'false') + '/rc/false/ld/false' +
+        '/sdz/' + (sdz ? 'true' : 'false') + '/ctl/false';
       MX.clear(f);
-      var fr = MX.el('iframe', { src: src, width: w, height: h, allowfullscreen: '', title: title, loading: 'lazy' });
+      var fr = MX.el('iframe', { src: src, width: nw, height: totalH, allowfullscreen: '', title: title, loading: 'lazy' });
+      fr.style.width = nw + 'px';
+      fr.style.height = totalH + 'px';
       f.appendChild(fr);
+      function fit(){
+        if (f.hidden || !fr.parentNode) return;
+        var cur = Math.max(260, Math.floor((c.clientWidth || nw) - 34));
+        var sc = Math.min(1, cur / nw);
+        f.style.width = Math.round(nw * sc) + 'px';
+        f.style.height = Math.round(totalH * sc) + 'px';
+        fr.style.transform = sc < 0.999 ? 'scale(' + sc.toFixed(4) + ')' : 'none';
+        if (note){
+          if (sc < 0.65){
+            note.hidden = false;
+            note.textContent = 'Scaled to ' + Math.round(sc * 100) + '% to show full figure \u2014 use Fullscreen or Open on geogebra.org for larger controls.';
+          } else {
+            note.hidden = true;
+          }
+        }
+      }
+      c._mxFit = fit;
+      fit();
+      if (!c._mxFitWired){
+        c._mxFitWired = true;
+        if (window.ResizeObserver){
+          var ro = new ResizeObserver(function(){ if (c._mxFit) c._mxFit(); });
+          ro.observe(c);
+        } else {
+          var rt = null;
+          window.addEventListener('resize', function(){ clearTimeout(rt); rt = setTimeout(function(){ if (c._mxFit) c._mxFit(); }, 120); });
+        }
+      }
       this.innerHTML = '&#8635; Reload applet';
     });
   });
@@ -1814,7 +1859,7 @@ function quizzes(){
       solution_html: 'Actual distance = 4 &times; 50 000 cm = 200 000 cm = 2 km.' },
     { level: 1,
       question_html: 'An actual road of length 1.6 km is represented by 8 cm on a map. Express the scale in the form <span class="math">1 : <i>n</i></span> (no spaces).',
-      accept: ['1:20000'],
+      accept: ['1:20000', '1:20,000'],
       solution_html: '1.6 km = 160 000 cm. Scale = 8 : 160 000 = 1 : 20000.' },
     { level: 2,
       question_html: 'A garden has an area of 9 cm<sup>2</sup> on a plan with scale 1 : 200. Find its actual area in m<sup>2</sup>.',

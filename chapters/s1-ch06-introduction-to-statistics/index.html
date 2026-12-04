@@ -1,0 +1,2152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<script>(function(){try{var t=localStorage.getItem('f2math:theme');if(t==='light'||t==='dark'){document.querySelector('meta[name="color-scheme"]').content=t;}}catch(e){}})();</script>
+<title>Chapter 6 – Introduction to Statistics and Statistical Charts | F1 Mathematics Interactive</title>
+<meta name="description" content="Self-contained interactive Hong Kong Secondary 1 Mathematics Chapter 6: Introduction to Statistics and Statistical Charts (discrete vs continuous data, frequency tables, bar charts, broken line graphs, combination charts, pie charts, stem-and-leaf diagrams).">
+<style>
+/* =====================================================================
+   F2 MATH INTERACTIVE — SHARED DESIGN SYSTEM v1
+   Keep this <style> block IDENTICAL in every chapter (copy verbatim).
+   Chapter-specific CSS goes in a SECOND <style> block below it.
+   ===================================================================== */
+:root{
+  color-scheme:light dark;
+  accent-color:var(--explore);
+  --bg:#f5f7fb;--bg:light-dark(#f5f7fb,#0b1120);
+  --card:#ffffff;--card:light-dark(#ffffff,#131c31);
+  --surface:#ffffff;--surface:light-dark(#ffffff,#1a243b);
+  --surface-2:#f8fafc;--surface-2:light-dark(#f8fafc,#162033);
+  --ink:#1e293b;--ink:light-dark(#1e293b,#e2e8f0);
+  --muted:#64748b;--muted:light-dark(#64748b,#94a3b8);
+  --line:#e2e8f0;--line:light-dark(#e2e8f0,#293548);
+  --border-strong:#cbd5e1;--border-strong:light-dark(#cbd5e1,#3b4a64);
+  --nav-bg:rgba(255,255,255,.96);--nav-bg:light-dark(rgba(255,255,255,.96),rgba(19,28,49,.94));
+  --brand:#2563eb;--brand:light-dark(#2563eb,#60a5fa);
+  --brand-ink:#1e40af;--brand-ink:light-dark(#1e40af,#93c5fd);
+  --tint:#eff6ff;--tint:light-dark(#eff6ff,#172554);
+  --ok:#15803d;--ok:light-dark(#15803d,#4ade80);
+  --ok-bg:#dcfce7;--ok-bg:light-dark(#dcfce7,#14532d);
+  --bad:#b91c1c;--bad:light-dark(#b91c1c,#f87171);
+  --bad-bg:#fee2e2;--bad-bg:light-dark(#fee2e2,#450a0a);
+  --warn:#b45309;--warn:light-dark(#b45309,#fbbf24);
+  --warn-bg:#fef3c7;--warn-bg:light-dark(#fef3c7,#451a03);
+  --explore:#7c3aed;--explore:light-dark(#7c3aed,#a78bfa);
+  --explore-btn:#7c3aed;--explore-btn:light-dark(#7c3aed,#6d28d9);
+  --explore-bg:#f5f3ff;--explore-bg:light-dark(#f5f3ff,#1e1635);
+  --explore-border:#ddd6fe;--explore-border:light-dark(#ddd6fe,#4c1d95);
+  --think-border:#e9d5ff;--think-border:light-dark(#e9d5ff,#5b21b6);
+  --ggb:#0f766e;--ggb:light-dark(#0f766e,#2dd4bf);
+  --ggb-bg:#f0fdfa;--ggb-bg:light-dark(#f0fdfa,#0d2b2a);
+  --ggb-border:#99f6e4;--ggb-border:light-dark(#99f6e4,#115e59);
+  --lv1-bg:#e0f2fe;--lv1-bg:light-dark(#e0f2fe,#0c4a6e);
+  --lv1-ink:#075985;--lv1-ink:light-dark(#075985,#bae6fd);
+  --lv2-bg:#fae8ff;--lv2-bg:light-dark(#fae8ff,#581c87);
+  --lv2-ink:#86198f;--lv2-ink:light-dark(#86198f,#f5d0fe);
+  --c1:#2563eb;--c2:#dc2626;--c3:#16a34a;--c4:#d97706;--c5:#7c3aed;--c6:#0891b2;
+  --ch:#2563eb;--ch2:#7c3aed;
+  --radius:14px;
+  --shadow:0 1px 2px rgba(15,23,42,.06),0 6px 20px rgba(15,23,42,.06);
+  --shadow:light-dark(0 1px 2px rgba(15,23,42,.06),0 6px 20px rgba(15,23,42,.06),0 1px 3px rgba(0,0,0,.45),0 8px 24px rgba(0,0,0,.4));
+}
+:root:has(> head > meta[name="color-scheme"][content="dark"]){color-scheme:dark}
+:root:has(> head > meta[name="color-scheme"][content="light"]){color-scheme:light}
+*{box-sizing:border-box}
+html{scroll-padding-top:70px;font-size:100%}
+@media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+body{margin:0;font-family:"Segoe UI",system-ui,-apple-system,"Noto Sans TC","Microsoft JhengHei",sans-serif;background:var(--bg);color:var(--ink);line-height:1.65}
+a{color:var(--brand)}
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible,[tabindex]:focus-visible{outline:2.5px solid var(--brand);outline-offset:2px}
+.skip-link{position:fixed;left:-9999px;top:8px;z-index:100;background:var(--brand);color:#fff;padding:8px 14px;border-radius:10px;text-decoration:none;font-weight:600}
+.skip-link:focus-visible{left:12px}
+.wrap{max-width:1080px;margin:0 auto;padding:0 18px}
+h1,h2,h3,h4{line-height:1.3;margin:0 0 .5em}
+h1,h2,h3{text-wrap:balance}
+p{margin:.5em 0}
+.hero .lead,.obj,.concept p,.explore .task,.think{text-wrap:pretty}
+/* ---------- top bar & hero ---------- */
+.top{background:#0f172a;color:#e2e8f0;font-size:.85rem}
+.top-in{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:44px;flex-wrap:wrap;padding:6px 0}
+.top a{color:#e2e8f0;text-decoration:none}
+.top a:hover{text-decoration:underline}
+.tools{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.prog-pill{background:rgba(255,255,255,.12);border-radius:999px;padding:2px 10px;white-space:nowrap}
+.hero{background:linear-gradient(135deg,var(--ch),var(--ch2));color:#fff;padding:34px 0 30px}
+.hero .kicker{opacity:.85;font-size:.85rem;letter-spacing:.04em;text-transform:uppercase;margin:0}
+.hero h1{font-size:2rem;margin:.2em 0 .3em}
+.hero .zh{font-weight:500;opacity:.85;font-size:.75em;margin-left:.4em}
+.hero .lead{max-width:760px;opacity:.95}
+.objectives{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.25);border-radius:var(--radius);padding:12px 18px;margin-top:16px}
+.objectives h3{font-size:1rem;margin:0 0 .3em}
+.objectives ul{margin:0;padding-left:1.2em}
+/* ---------- section nav ---------- */
+.secnav{position:sticky;top:0;z-index:20;background:var(--nav-bg);backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
+.secnav .wrap{display:flex;gap:6px;overflow-x:auto;padding-top:8px;padding-bottom:8px;scrollbar-width:thin}
+#secnav-in{scroll-target-group:auto}
+.secnav a{flex:0 0 auto;text-decoration:none;color:var(--muted);font-size:.85rem;padding:5px 12px;border-radius:999px;border:1px solid var(--line);background:var(--surface);white-space:nowrap}
+.secnav a:hover{color:var(--ink);border-color:var(--border-strong)}
+.secnav a:is(:target-current,.on){background:var(--ch);border-color:var(--ch);color:#fff}
+/* ---------- sections ---------- */
+main{padding:22px 0 40px}
+.sec{background:var(--card);border-radius:var(--radius);box-shadow:var(--shadow);padding:24px 26px;margin:0 0 26px}
+main>.sec:not(:first-child){content-visibility:auto;contain-intrinsic-size:auto 48rem}
+.sec-head{display:flex;align-items:center;gap:12px;border-bottom:2px solid var(--line);padding-bottom:10px;margin-bottom:12px}
+.sec-no{background:var(--ch);color:#fff;font-weight:700;border-radius:10px;padding:4px 10px;font-size:1.05rem}
+.sec-head h2{margin:0;font-size:1.45rem}
+.obj{color:var(--muted);font-size:.92rem;margin-top:0}
+.sub{margin-top:22px}
+.sub>h3{font-size:1.15rem;display:flex;align-items:center;gap:8px}
+.tag{display:inline-grid;place-items:center;width:1.7em;height:1.7em;border-radius:8px;background:var(--tint);color:var(--brand-ink);font-size:.85em}
+/* ---------- content boxes ---------- */
+.concept{background:var(--tint);border-left:5px solid var(--brand);border-radius:10px;padding:12px 16px;margin:12px 0}
+.concept h4{color:var(--brand-ink);margin:0 0 .3em;font-size:1rem}
+.concept h4::before{content:"\1F4A1  "}
+.note{background:var(--warn-bg);border-left:5px solid var(--warn);border-radius:10px;padding:10px 16px;margin:12px 0;font-size:.95rem}
+.example{border:1px dashed var(--border-strong);border-radius:10px;padding:12px 16px;margin:12px 0}
+.example h4{margin:0 0 .3em;font-size:1rem}
+.explore{container-type:inline-size;background:var(--explore-bg);border:1px solid var(--explore-border);border-radius:var(--radius);padding:16px 18px;margin:16px 0}
+.explore>h4{color:var(--explore);margin:0 0 .3em;font-size:1.05rem}
+.explore>h4::before{content:"\1F50D  "}
+.explore .task{margin-top:0}
+.think{background:var(--surface);border-radius:10px;padding:8px 12px;border:1px solid var(--think-border);font-size:.95rem}
+.think::before{content:"\1F914  Think: ";font-weight:600;color:var(--explore)}
+.stage{margin:12px 0;display:flex;flex-wrap:wrap;gap:14px;align-items:flex-start}
+.stage svg,.stage canvas{width:100%;max-width:640px;height:auto;background:#ffffff;color:#1e293b;border:1px solid var(--line);border-radius:10px;touch-action:none;user-select:none;-webkit-user-select:none}
+.stage .side{flex:1 1 220px;min-width:200px}
+@container (max-width:560px){.stage{flex-direction:column}.stage .side{width:100%}}
+.controls{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;margin:10px 0}
+.slider{display:flex;align-items:center;gap:8px;font-size:.95rem}
+.sl-lab{white-space:nowrap}
+.slider input[type=range]{width:145px;max-width:100%;accent-color:var(--explore)}
+.sl-val{min-width:3.2em;font-weight:600;font-variant-numeric:tabular-nums;white-space:nowrap}
+.readout{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:10px 14px;font-variant-numeric:tabular-nums;margin:8px 0}
+.readout table{border-collapse:collapse}
+.readout td,.readout th{padding:3px 10px;border-bottom:1px solid var(--line);text-align:left}
+.btn{font:inherit;font-size:.9rem;cursor:pointer;border:1px solid var(--brand);background:var(--brand);color:#fff;border-radius:9px;padding:6px 14px;text-decoration:none;display:inline-flex;align-items:center;gap:6px}
+.btn:hover{filter:brightness(1.08)}
+.btn.ghost{background:var(--surface);color:var(--brand)}
+.btn.sm{padding:2px 9px;font-size:.8rem}
+.top .btn.ghost{background:transparent;color:#e2e8f0;border-color:#475569}
+input[type=number],input[type=text],select{font:inherit;padding:5px 8px;border:1px solid var(--border-strong);border-radius:8px;background:var(--surface);color:var(--ink)}
+input[type=number]{width:7em}
+.ok-text{color:var(--ok);font-weight:600}.bad-text{color:var(--bad);font-weight:600}
+.pill{display:inline-block;padding:1px 9px;border-radius:999px;background:var(--tint);color:var(--brand-ink);font-size:.82rem}
+details.hint{margin:8px 0;background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:6px 12px}
+details.hint summary{cursor:pointer;font-weight:600;color:var(--brand-ink)}
+@media (prefers-reduced-motion:no-preference){
+  details.hint::details-content{interpolate-size:allow-keywords;block-size:0;overflow:clip;transition:block-size .22s ease,content-visibility .22s allow-discrete}
+  details.hint[open]::details-content{block-size:auto}
+}
+table.data{border-collapse:collapse;margin:8px 0;background:var(--surface)}
+table.data th,table.data td{border:1px solid var(--border-strong);padding:4px 10px;text-align:center}
+table.data th{background:var(--surface-2)}
+/* ---------- SVG drawing conventions ---------- */
+.handle{fill:var(--brand);stroke:#fff;stroke-width:2.5;cursor:grab;filter:drop-shadow(0 1px 2px rgba(0,0,0,.35))}
+.handle:hover{fill:var(--brand-ink)}
+.handle.dragging{cursor:grabbing}
+.lbl{font:600 15px "Times New Roman",serif;font-style:italic;fill:#1e293b;pointer-events:none}
+.lbl-s{font:13px "Segoe UI",sans-serif;fill:#64748b;pointer-events:none}
+.gridline{stroke:#eef2f7;stroke-width:1}
+.axis{stroke:#94a3b8;stroke-width:1.3}
+/* ---------- PURE HTML MATH TYPOGRAPHY ---------- */
+.math{font-family:"Cambria Math","Cambria","Times New Roman",serif;font-size:1.06em;white-space:nowrap}
+.math i,i.v{font-family:"Times New Roman",serif;font-style:italic}
+.eq{display:block;text-align:center;margin:.7em 0;font-family:"Cambria Math","Cambria","Times New Roman",serif;font-size:1.12em;line-height:2}
+.frac{display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;margin:0 .12em;line-height:1.2;font-size:.95em}
+.frac>span{display:block;padding:0 .25em;text-align:center}
+.frac>span:first-child{border-bottom:1.5px solid currentColor}
+.sqrt{white-space:nowrap}
+.sqrt>span{border-top:1.5px solid currentColor;padding:0 .12em;margin-left:.05em}
+.box{display:inline-block;min-width:1.6em;border:1.5px dashed var(--border-strong);border-radius:4px;text-align:center;padding:0 .2em}
+.hl1{color:var(--c1);font-weight:600}.hl2{color:var(--c2);font-weight:600}.hl3{color:var(--c3);font-weight:600}.hl4{color:var(--c4);font-weight:600}
+/* ---------- GeoGebra cards ---------- */
+.ggb-card{background:var(--ggb-bg);border:1px solid var(--ggb-border);border-radius:var(--radius);padding:14px 16px;margin:16px 0}
+.ggb-head{display:flex;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:4px}
+.ggb-badge{background:var(--ggb);color:#fff;font-size:.72rem;font-weight:700;letter-spacing:.04em;border-radius:6px;padding:2px 7px;text-transform:uppercase}
+.ggb-by{color:var(--muted);font-size:.85rem}
+.ggb-task{font-size:.95rem}
+.ggb-actions{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:8px}
+.ggb-card .btn{background:var(--ggb);border-color:var(--ggb);color:#fff}
+.ggb-card .btn.ghost{background:var(--surface);color:var(--ggb)}
+.ggb-note{color:var(--muted);font-size:.8rem}
+.ggb-frame{margin-top:12px;overflow:hidden;background:#ffffff;border:1px solid var(--line);border-radius:10px;position:relative;max-width:100%}
+.ggb-frame iframe{display:block;border:0;max-width:none;transform-origin:0 0}
+.ggb-scale-note{font-size:.78rem;color:var(--muted);margin-top:6px}
+/* ---------- Quick-check quiz ---------- */
+.quiz{border:1px solid var(--line);border-radius:var(--radius);padding:14px 16px;margin:18px 0;background:var(--surface-2)}
+.quiz-head{font-weight:700;color:var(--ok);margin-bottom:6px}
+.q-item{border-top:1px solid var(--line);padding:12px 0}
+.q-item:first-of-type{border-top:0}
+.q-top{display:flex;gap:8px;align-items:center;margin-bottom:4px}
+.q-no{font-weight:700;color:var(--muted)}
+.lv{font-size:.72rem;font-weight:700;border-radius:6px;padding:1px 7px}
+.lv1{background:var(--lv1-bg);color:var(--lv1-ink)}.lv2{background:var(--lv2-bg);color:var(--lv2-ink)}
+.q-item.done .q-no::after{content:" \2714";color:var(--ok)}
+.q-opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:8px;margin-top:8px}
+.q-opt{font:inherit;text-align:left;display:flex;gap:8px;align-items:center;background:var(--surface);border:1.5px solid var(--border-strong);border-radius:10px;padding:8px 12px;cursor:pointer;color:var(--ink)}
+.q-opt:hover:not(:disabled){border-color:var(--brand)}
+.q-opt:disabled{cursor:default}
+.q-letter{font-weight:700;color:var(--muted)}
+.q-opt.right{border-color:var(--ok);background:var(--ok-bg)}
+.q-opt.wrong{border-color:var(--bad);background:var(--bad-bg);opacity:.8}
+.q-input{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:8px}
+.q-fb{margin-top:8px;font-weight:600}
+.q-fb.ok{color:var(--ok)}.q-fb.bad{color:var(--bad)}
+.q-sol{margin-top:8px;background:var(--surface);border-left:4px solid var(--ok);border-radius:8px;padding:8px 12px;font-size:.95rem}
+.q-show{margin-left:4px}
+/* ---------- footer ---------- */
+.foot{border-top:1px solid var(--line);background:var(--card);padding:18px 0;font-size:.9rem}
+.foot .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
+#mx-errors{position:fixed;bottom:10px;left:10px;right:10px;background:var(--bad);color:#fff;padding:8px 12px;border-radius:8px;font:13px monospace;z-index:99}
+@media (max-width:640px){.sec{padding:18px 14px}.hero h1{font-size:1.55rem}.slider input[type=range]{width:130px}}
+@media print{.secnav,.top,.ggb-actions,.foot,.skip-link{display:none}.sec{box-shadow:none;border:1px solid #ccc;break-inside:avoid-page;content-visibility:visible}.hero{color:#000;background:none}}
+</style>
+<style>
+/* ---- Chapter-specific CSS ---- */
+.btn-grp{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.btn.active{background:var(--explore);border-color:var(--explore);color:#fff}
+.ctl-label{font-size:.85rem;font-weight:600;color:var(--muted);margin-right:4px}
+.data-grid{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
+.data-chip{display:inline-block;padding:3px 8px;border-radius:7px;border:1px solid var(--border-strong);background:var(--surface);font-variant-numeric:tabular-nums;font-size:.88rem;transition:background .15s,border-color .15s}
+.data-chip.hi{background:var(--tint);border-color:var(--brand);color:var(--brand-ink);font-weight:700}
+.clf-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:10px;width:100%}
+.clf-card{background:var(--surface);border:1.5px solid var(--line);border-radius:10px;padding:10px 12px;display:flex;flex-direction:column;gap:8px;justify-content:space-between}
+.clf-card.ok{border-color:var(--ok);background:var(--ok-bg)}
+.clf-card.bad{border-color:var(--bad);background:var(--bad-bg)}
+.clf-title{font-size:.93rem;font-weight:600}
+.clf-btns{display:flex;gap:6px;flex-wrap:wrap}
+.clf-msg{font-size:.83rem;line-height:1.4}
+.stem-tbl{border-collapse:collapse;margin:8px 0;background:var(--surface);font-family:"Consolas","Courier New",monospace;font-size:.95rem}
+.stem-tbl th,.stem-tbl td{padding:4px 10px;border-bottom:1px solid var(--line)}
+.stem-tbl th{font-family:inherit;background:var(--surface-2);font-size:.84rem;color:var(--muted)}
+.stem-tbl td.stem{font-weight:700;border-left:2px solid var(--border-strong);border-right:2px solid var(--border-strong);text-align:center;min-width:2.5em;background:var(--surface-2)}
+.stem-tbl td.stem-r{font-weight:700;border-right:2px solid var(--border-strong);text-align:center;min-width:2.5em;background:var(--surface-2)}
+.stem-tbl td.leaf-l{text-align:right;letter-spacing:.28em;padding-right:10px}
+.stem-tbl td.leaf-r{text-align:left;letter-spacing:.28em;padding-left:10px}
+.tally{font-family:"Consolas","Courier New",monospace;letter-spacing:.05em;white-space:nowrap}
+.ex-cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px;margin:8px 0}
+.ex-box{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:8px 12px}
+.ex-box h5{margin:0 0 4px;font-size:.9rem;color:var(--brand-ink)}
+</style>
+</head>
+<body data-chapter="s1-ch06-introduction-to-statistics" style="--ch:#14b8a6;--ch2:#0f766e">
+<a class="skip-link" href="#main-content">Skip to main content</a>
+
+<header class="top">
+  <div class="wrap top-in">
+    <a href="../../index.html#s1">&larr; S1 Math Hub 總目錄</a>
+    <div class="tools">
+      <span class="prog-pill" id="mx-prog">Quick checks: 0/0</span>
+      <button class="btn ghost sm" type="button" data-fs="-1" title="Smaller text" aria-label="Decrease text size">A&minus;</button>
+      <button class="btn ghost sm" type="button" data-fs="1" title="Larger text (projector)" aria-label="Increase text size">A+</button>
+      <button class="btn ghost sm" type="button" id="mx-theme" title="Switch theme (Auto / Light / Dark)" aria-label="Switch color theme">Theme: Auto</button>
+    </div>
+  </div>
+</header>
+
+<div class="hero">
+  <div class="wrap">
+    <p class="kicker">Secondary 1 &middot; Book 1A &middot; Chapter 6</p>
+    <h1>Introduction to Statistics and Statistical Charts <span class="zh">統計與統計圖簡介</span></h1>
+    <p class="lead">Learn how to classify and organize raw data, choose and interpret statistical charts including bar charts, broken line graphs, dual-axis combination charts, and pie charts, and construct stem-and-leaf diagrams to compare distributions.</p>
+    <div class="objectives">
+      <h3>Learning objectives</h3>
+      <ul>
+        <li>Distinguish between <b>discrete data</b> and <b>continuous data</b>, and organize data into frequency distribution tables with appropriate class intervals.</li>
+        <li>Construct and interpret <b>bar charts</b>, <b>broken line graphs</b>, <b>combination charts</b> (dual vertical axes), and <b>pie charts</b>.</li>
+        <li>Construct and interpret <b>stem-and-leaf diagrams</b> and <b>back-to-back stem-and-leaf diagrams</b> while retaining all original data.</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<nav class="secnav" aria-label="Chapter sections"><div class="wrap" id="secnav-in"></div></nav>
+
+<main class="wrap" id="main-content" tabindex="-1">
+
+  <!-- ==================== SECTION 6.1 ==================== -->
+  <section class="sec" id="s6-1" data-nav="6.1 Statistics Intro">
+    <div class="sec-head"><span class="sec-no">6.1</span><h2>Introduction to Statistics</h2></div>
+    <p class="obj">Objective: Classify numerical data as discrete or continuous, and organize raw data into clear frequency distribution tables.</p>
+
+    <div class="sub" id="s6-1a">
+      <h3><span class="tag">A</span> Classification of Data</h3>
+
+      <div class="concept">
+        <h4>Key ideas: Discrete Data vs Continuous Data</h4>
+        <div class="ex-cols">
+          <div class="ex-box">
+            <h5>Discrete Data 離散數據</h5>
+            <p>Data obtained by <b>counting</b>, which can only take specific, separate values (often whole numbers).</p>
+            <p><i>Examples:</i> Number of students in a class, shoe sizes, number of apps on a phone, goals scored in a match.</p>
+          </div>
+          <div class="ex-box">
+            <h5>Continuous Data 連續數據</h5>
+            <p>Data obtained by <b>measuring</b>, which can take any numerical value within a given range.</p>
+            <p><i>Examples:</i> Height (<span class="math">cm</span>), weight (<span class="math">kg</span>), time taken (<span class="math">s</span>), daily rainfall (<span class="math">mm</span>), temperature (<span class="math">&deg;C</span>).</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="explore">
+        <h4>Exploration 6.1A &nbsp;Discrete vs Continuous Classifier</h4>
+        <p class="task">Classify each real-life Hong Kong dataset below as <b>Discrete</b> or <b>Continuous</b>. Watch the tally chart update as you test your understanding.</p>
+        <div class="stage">
+          <div id="ex61a-cards" class="clf-list"></div>
+          <div class="side">
+            <svg id="ex61a-svg" viewBox="0 0 280 180" aria-label="Classification summary bar chart"></svg>
+            <div class="readout" id="ex61a-out"></div>
+            <div class="controls" id="ex61a-ctl"></div>
+          </div>
+        </div>
+        <p class="think">Even if a student's height is recorded rounded to the nearest <span class="math">cm</span> (e.g. <span class="math">156 cm</span>), is height still continuous data? Why?</p>
+      </div>
+
+      <div class="example">
+        <h4>Worked Example 6.1A</h4>
+        <p>Determine whether each of the following sets of data is <b>discrete</b> or <b>continuous</b>, and briefly explain why:</p>
+        <p><b>(a)</b> The number of passengers boarding an MTR train at Admiralty Station.<br>
+           <b>(b)</b> The time taken by S1 students to swim <span class="math">50 m</span>.<br>
+           <b>(c)</b> The daily mean temperature at Hong Kong Observatory in July.</p>
+        <details class="hint">
+          <summary>Show solution</summary>
+          <p><b>(a) Discrete data</b> &mdash; Obtained by counting passengers; it can only take whole-number values (<span class="math">0, 1, 2, &hellip;</span>).</p>
+          <p><b>(b) Continuous data</b> &mdash; Time is obtained by measuring and can take any value within a range (e.g. <span class="math">38.42 s</span>).</p>
+          <p><b>(c) Continuous data</b> &mdash; Temperature is obtained by measuring and can take any value in a continuous scale.</p>
+        </details>
+      </div>
+
+      <div class="ggb-card" data-ggb="swxp6cwa" data-title="Discrete vs Continuous" data-author="Heather Pierce" data-h="500">
+        <p>Explore examples of discrete and continuous quantities interactively and check how their values behave on a number scale.</p>
+      </div>
+    </div>
+
+    <div class="sub" id="s6-1b">
+      <h3><span class="tag">B</span> Organization of Data</h3>
+
+      <div class="concept">
+        <h4>Key ideas: Frequency Distribution Tables &amp; Grouping</h4>
+        <p>Raw data collected directly from a survey or experiment can be messy. We organize them using a <b>frequency distribution table</b> (頻數分佈表) with <b>tally marks</b> (<span class="tally">||||</span>&#8202;/) and <b>frequencies</b> (counts).</p>
+        <p>When continuous data (or discrete data with a wide range) take many different values, we group them into <b>class intervals</b> (組區間) of equal width that do not overlap:</p>
+        <ul>
+          <li>Choose an <b>appropriate number of groups</b> (usually about <span class="math">5</span> to <span class="math">8</span> groups).</li>
+          <li>Too few groups hide important patterns; too many groups make the table cluttered with tiny or zero frequencies.</li>
+          <li>Every datum must belong to <b>exactly one</b> group, so the sum of all frequencies equals the total number of data.</li>
+        </ul>
+      </div>
+
+      <div class="explore">
+        <h4>Exploration 6.1B &nbsp;Grouping Continuous Data &amp; Frequency Table Builder</h4>
+        <p class="task">Below are the heights (in <span class="math">cm</span>) of <span class="math">24</span> Secondary 1 students. Drag the slider to change the <b>number of groups</b> from <span class="math">3</span> to <span class="math">10</span> and click any table row to highlight the matching data values.</p>
+        <div id="ex61b-raw" class="data-grid" aria-label="Raw student heights"></div>
+        <div class="controls" id="ex61b-ctl"></div>
+        <div class="stage">
+          <svg id="ex61b-svg" viewBox="0 0 560 280" aria-label="Grouped frequency bar chart"></svg>
+          <div class="side">
+            <div class="readout" id="ex61b-out"></div>
+          </div>
+        </div>
+        <p class="think">Compare the chart when there are <span class="math">3</span> groups versus <span class="math">10</span> groups. Which number of groups (<span class="math">5</span> or <span class="math">6</span> vs <span class="math">3</span> or <span class="math">10</span>) shows the overall shape of the heights most clearly?</p>
+      </div>
+
+      <div class="example">
+        <h4>Worked Example 6.1B</h4>
+        <p>The daily reading times (in minutes) of <span class="math">20</span> students are recorded as follows:</p>
+        <p class="math" style="white-space:normal">12, 25, 34, 18, 42, 29, 15, 31, 48, 22, 36, 19, 27, 44, 52, 23, 38, 14, 28, 33</p>
+        <p><b>(a)</b> Construct a frequency distribution table using the <span class="math">5</span> equal groups: <span class="math">10&ndash;19</span>, <span class="math">20&ndash;29</span>, <span class="math">30&ndash;39</span>, <span class="math">40&ndash;49</span>, <span class="math">50&ndash;59</span>.<br>
+           <b>(b)</b> Find the percentage of students who read for <span class="math">30</span> minutes or more per day.</p>
+        <details class="hint">
+          <summary>Show solution</summary>
+          <p><b>(a)</b></p>
+          <table class="data">
+            <tr><th>Reading time (min)</th><th>Tally</th><th>Frequency</th></tr>
+            <tr><td>10 &ndash; 19</td><td class="tally"><s>||||</s></td><td>5</td></tr>
+            <tr><td>20 &ndash; 29</td><td class="tally"><s>||||</s>&#8202;|</td><td>6</td></tr>
+            <tr><td>30 &ndash; 39</td><td class="tally"><s>||||</s></td><td>5</td></tr>
+            <tr><td>40 &ndash; 49</td><td class="tally">|||</td><td>3</td></tr>
+            <tr><td>50 &ndash; 59</td><td class="tally">|</td><td>1</td></tr>
+            <tr><th>Total</th><th>&mdash;</th><th>20</th></tr>
+          </table>
+          <p><b>(b)</b> Students reading <span class="math">&ge; 30</span> min = <span class="math">5 + 3 + 1 = 9</span>.<br>
+          Percentage = <span class="frac"><span>9</span><span>20</span></span> &times; 100% = <span class="math">45%</span>.</p>
+        </details>
+      </div>
+
+      <div class="ggb-card" data-ggb="fexpezrn" data-title="Frequency Distribution Table Construction Tool 頻數分佈表製作工具" data-author="Modern Secondary Mathematics" data-h="520">
+        <p>Enter or modify data values and build a grouped frequency distribution table step by step.</p>
+      </div>
+
+      <div class="ggb-card" data-ggb="XRMycfYE" data-title="Drawing a frequency diagram from grouped data" data-author="Mark Willis" data-h="520">
+        <p>Practice turning a grouped frequency table into a visual frequency diagram.</p>
+      </div>
+    </div>
+
+    <div data-quiz="q6-1"></div>
+  </section>
+
+  <!-- ==================== SECTION 6.2 ==================== -->
+  <section class="sec" id="s6-2" data-nav="6.2 Statistical Charts">
+    <div class="sec-head"><span class="sec-no">6.2</span><h2>Simple Statistical Charts</h2></div>
+    <p class="obj">Objective: Read, construct, and interpret bar charts, broken line graphs, dual-axis combination charts, and pie charts.</p>
+
+    <div class="sub" id="s6-2a">
+      <h3><span class="tag">A</span> Bar Charts</h3>
+
+      <div class="concept">
+        <h4>Key ideas: Vertical, Horizontal &amp; Compound Bar Charts</h4>
+        <ul>
+          <li>A <b>bar chart</b> uses separated bars of <b>equal width</b>. The length (or height) of each bar is proportional to its frequency.</li>
+          <li><b>Vertical bar charts</b> place categories along the horizontal axis; <b>horizontal bar charts</b> place categories along the vertical axis (especially handy for long category names).</li>
+          <li>A <b>compound bar chart</b> (or grouped/multiple bar chart) places bars of two or more related datasets side by side for each category, using a <b>legend</b> to distinguish them.</li>
+        </ul>
+      </div>
+
+      <div class="explore">
+        <h4>Exploration 6.2A &nbsp;Bar Chart Mode &amp; Compound Comparison Explorer</h4>
+        <p class="task">Switch between <b>Vertical</b>, <b>Horizontal</b>, and <b>Compound (Class 1A vs 1B)</b> bar charts. Choose a sport and drag the slider to change Class 1A's count.</p>
+        <div class="controls" id="ex62a-ctl"></div>
+        <div class="stage">
+          <svg id="ex62a-svg" viewBox="0 0 560 320" aria-label="Interactive bar chart"></svg>
+          <div class="side">
+            <div class="readout" id="ex62a-out"></div>
+          </div>
+        </div>
+        <p class="think">Why must there be equal gaps between bars in a bar chart, and why is a compound bar chart better than two separate charts when comparing Class 1A and Class 1B?</p>
+      </div>
+
+      <div class="example">
+        <h4>Worked Example 6.2A</h4>
+        <p>A compound bar chart shows the favourite drinks of students in Class 1A and Class 1B:</p>
+        <table class="data">
+          <tr><th>Drink</th><th>Water</th><th>Green Tea</th><th>Lemon Tea</th><th>Milk Tea</th></tr>
+          <tr><td>Class 1A</td><td>12</td><td>8</td><td>10</td><td>4</td></tr>
+          <tr><td>Class 1B</td><td>10</td><td>11</td><td>7</td><td>6</td></tr>
+        </table>
+        <p><b>(a)</b> Which drink is the most popular overall?<br>
+           <b>(b)</b> Find the difference between the total number of students in Class 1A and Class 1B who chose Tea (any type).</p>
+        <details class="hint">
+          <summary>Show solution</summary>
+          <p><b>(a)</b> Totals: Water = <span class="math">12 + 10 = 22</span>, Green Tea = <span class="math">19</span>, Lemon Tea = <span class="math">17</span>, Milk Tea = <span class="math">10</span>. So <b>Water</b> is the most popular overall.</p>
+          <p><b>(b)</b> Tea lovers in Class 1A = <span class="math">8 + 10 + 4 = 22</span>.<br>
+          Tea lovers in Class 1B = <span class="math">11 + 7 + 6 = 24</span>.<br>
+          Difference = <span class="math">24 &minus; 22 = 2</span> students.</p>
+        </details>
+      </div>
+
+      <div class="ggb-card" data-ggb="NfaUcAMT" data-title="棒形圖製作器" data-author="Anthony OR" data-h="520">
+        <p>Build custom bar charts and test how changing frequencies or scale labels affects the visual appearance.</p>
+      </div>
+
+      <div class="ggb-card" data-ggb="wnzaAYd4" data-title="Dual Bar Chart" data-author="M Bali" data-h="500">
+        <p>Explore a dual (compound) bar chart to compare two datasets across the same categories.</p>
+      </div>
+    </div>
+
+    <div class="sub" id="s6-2b">
+      <h3><span class="tag">B</span> Broken Line Graphs</h3>
+
+      <div class="concept">
+        <h4>Key ideas: Trends Over Time</h4>
+        <p>A <b>broken line graph</b> plots data points against time and joins consecutive points with straight line segments. It is ideal for showing <b>trends</b> (increases, decreases, or stability) over a period of time.</p>
+        <ul>
+          <li>A segment sloping <b>upward</b> indicates an increase; a <b>steeper</b> upward slope means a faster rate of increase.</li>
+          <li>A <b>horizontal</b> segment means no change; a segment sloping <b>downward</b> indicates a decrease.</li>
+          <li>Watch out for a <b>vertical axis break</b> (<span class="math">//</span>): it saves space when values start far from <span class="math">0</span>, so always read the scale carefully!</li>
+        </ul>
+      </div>
+
+      <div class="explore">
+        <h4>Exploration 6.2B &nbsp;Broken Line Graph Trend Explorer</h4>
+        <p class="task">Drag the blue data points vertically to change monthly sales at the school tuck shop, or click a preset trend. Watch which period has the steepest rise or drop.</p>
+        <div class="controls" id="ex62b-ctl"></div>
+        <div class="stage">
+          <svg id="ex62b-svg" viewBox="0 0 560 320" aria-label="Interactive broken line graph"></svg>
+          <div class="side">
+            <div class="readout" id="ex62b-out"></div>
+          </div>
+        </div>
+        <p class="think">Can a broken line graph tell you the exact value halfway between two months (e.g. mid-March), or does the line segment only show the overall change from March to April?</p>
+      </div>
+
+      <div class="example">
+        <h4>Worked Example 6.2B</h4>
+        <p>The table below records the monthly electricity bill (in HK&#36;) of a household from May to September:</p>
+        <table class="data">
+          <tr><th>Month</th><th>May</th><th>Jun</th><th>Jul</th><th>Aug</th><th>Sep</th></tr>
+          <tr><td>Bill (HK&#36;)</td><td>420</td><td>580</td><td>790</td><td>810</td><td>630</td></tr>
+        </table>
+        <p><b>(a)</b> Describe the trend from May to August.<br>
+           <b>(b)</b> During which one-month period did the bill increase the fastest, and by how much?</p>
+        <details class="hint">
+          <summary>Show solution</summary>
+          <p><b>(a)</b> The electricity bill increased steadily from May to August (<span class="math">HK&#36;420 &rarr; HK&#36;810</span>).</p>
+          <p><b>(b)</b> Monthly increases: May to Jun = <span class="math">+HK&#36;160</span>; Jun to Jul = <span class="math">+HK&#36;210</span>; Jul to Aug = <span class="math">+HK&#36;20</span>. The steepest rise occurred from <b>June to July</b>, increasing by <span class="math">HK&#36;210</span>.</p>
+        </details>
+      </div>
+
+      <div class="ggb-card" data-ggb="yQHwBJX7" data-title="Broken line graph" data-author="sinmei5" data-h="500">
+        <p>Manipulate the data values in a broken line graph and observe how segment slopes reflect rates of change.</p>
+      </div>
+
+      <div data-quiz="q6-2ab"></div>
+    </div>
+
+    <div class="sub" id="s6-2c">
+      <h3><span class="tag">C</span> Combination Charts</h3>
+
+      <div class="concept">
+        <h4>Key ideas: Reading Two Datasets on Dual Vertical Axes</h4>
+        <p>A <b>combination chart</b> (複合統計圖) displays <b>two different sets of data</b> on the same horizontal axis by combining two chart types&mdash;most commonly a <b>bar chart</b> and a <b>broken line graph</b>&mdash;using <b>two different vertical axes</b> (left and right).</p>
+        <div class="note">
+          <b>Golden Rule:</b> Always check the legend and axis labels first! Read the bar height against the <b>bar dataset's vertical axis</b> (e.g. left axis), and read the line point against the <b>line dataset's vertical axis</b> (e.g. right axis). Never mix up the two vertical scales!
+        </div>
+      </div>
+
+      <div class="explore">
+        <h4>Exploration 6.2C &nbsp;Dual-Axis Combination Chart Explorer (Hong Kong Climate)</h4>
+        <p class="task">This chart shows Hong Kong's monthly rainfall (bars, <b>left axis</b>) and mean temperature (broken line, <b>right axis</b>). Slide or click any month to project color-coded guide lines to the correct axis.</p>
+        <div class="controls" id="ex62c-ctl"></div>
+        <div class="stage">
+          <svg id="ex62c-svg" viewBox="0 0 600 340" aria-label="Dual-axis combination chart of rainfall and temperature"></svg>
+          <div class="side">
+            <div class="readout" id="ex62c-out"></div>
+          </div>
+        </div>
+        <p class="think">Look at June and July: the red dot in July is higher than in June, yet the blue bar in July is lower. Does that mean July is hotter or wetter than June?</p>
+      </div>
+
+      <div class="example">
+        <h4>Worked Example 6.2C</h4>
+        <p>A combination chart shows a bookstore's monthly umbrella sales (bars, left axis in units) and average monthly rainfall (broken line, right axis in <span class="math">mm</span>) for four months:</p>
+        <table class="data">
+          <tr><th>Month</th><th>Mar</th><th>Apr</th><th>May</th><th>Jun</th></tr>
+          <tr><td>Umbrella sales (units)</td><td>45</td><td>80</td><td>140</td><td>210</td></tr>
+          <tr><td>Rainfall (mm)</td><td>75</td><td>150</td><td>290</td><td>460</td></tr>
+        </table>
+        <p><b>(a)</b> Which month had the highest rainfall, and how many umbrellas were sold in that month?<br>
+           <b>(b)</b> What relationship can you observe between rainfall and umbrella sales?</p>
+        <details class="hint">
+          <summary>Show solution</summary>
+          <p><b>(a)</b> June had the highest rainfall (<span class="math">460 mm</span>, read from the right axis), and <span class="math">210</span> umbrellas were sold in June (read from the left axis).</p>
+          <p><b>(b)</b> As monthly rainfall increases from March to June, umbrella sales also increase.</p>
+        </details>
+      </div>
+    </div>
+
+    <div class="sub" id="s6-2d">
+      <h3><span class="tag">D</span> Pie Charts</h3>
+
+      <div class="concept">
+        <h4>Key ideas: Sectors, Angles at the Centre &amp; Percentages</h4>
+        <p>A <b>pie chart</b> represents a whole dataset as a circle (<span class="math">360&deg;</span> or <span class="math">100%</span>), divided into <b>sectors</b> whose angles at the centre are proportional to each category's frequency.</p>
+        <p class="eq">
+          Angle at centre = <span class="frac"><span>Frequency</span><span>Total frequency</span></span> &times; 360&deg;
+          &nbsp;&nbsp;&nbsp;&nbsp;
+          Percentage = <span class="frac"><span>Angle at centre</span><span>360&deg;</span></span> &times; 100%
+        </p>
+        <p>In any complete pie chart, the sum of all sector angles is <span class="math">360&deg;</span> and the sum of all percentages is <span class="math">100%</span>.</p>
+      </div>
+
+      <div class="explore">
+        <h4>Exploration 6.2D &nbsp;Interactive Pie Chart Sector-Angle Builder</h4>
+        <p class="task">Adjust how S1 students travel to school using the four sliders. Watch each sector's <b>angle at the centre</b> and <b>percentage</b> recalculate live.</p>
+        <div class="controls" id="ex62d-ctl"></div>
+        <div class="stage">
+          <svg id="ex62d-svg" viewBox="0 0 420 340" aria-label="Interactive pie chart"></svg>
+          <div class="side">
+            <div class="readout" id="ex62d-out"></div>
+          </div>
+        </div>
+        <p class="think">If the total number of students doubles while every category's frequency doubles, do the sector angles change? Why or why not?</p>
+      </div>
+
+      <div class="example">
+        <h4>Worked Example 6.2D</h4>
+        <p>In a survey of <span class="math">80</span> students on their favourite subject, <span class="math">28</span> chose Mathematics, <span class="math">20</span> chose Science, <span class="math">16</span> chose English, and <span class="math">16</span> chose Chinese.</p>
+        <p><b>(a)</b> Find the angle at the centre of the sector representing <b>Mathematics</b>.<br>
+           <b>(b)</b> In another school's pie chart, the sector for Mathematics has angle <span class="math">108&deg;</span> and represents <span class="math">45</span> students. Find the total number of students surveyed in that school.</p>
+        <details class="hint">
+          <summary>Show solution</summary>
+          <p><b>(a)</b> Angle for Mathematics = <span class="frac"><span>28</span><span>80</span></span> &times; 360&deg; = <span class="math">126&deg;</span>.</p>
+          <p><b>(b)</b> Let <span class="math"><i>N</i></span> be the total number of students surveyed.<br>
+          <span class="frac"><span>108&deg;</span><span>360&deg;</span></span> &times; <i>N</i> = 45 &rArr; <span class="frac"><span>3</span><span>10</span></span><i>N</i> = 45 &rArr; <i>N</i> = 45 &times; <span class="frac"><span>10</span><span>3</span></span> = <span class="math">150</span> students.</p>
+        </details>
+      </div>
+
+      <div class="ggb-card" data-ggb="ythbqsgG" data-title="Bar Chart and Pie Chart (棒形圖及圓形圖)" data-author="chisunch1" data-h="520">
+        <p>Compare a bar chart and a pie chart built from the exact same dataset to see how frequencies convert into sector angles.</p>
+      </div>
+
+      <div class="ggb-card" data-ggb="nPf3r8vG" data-title="Pie Chart" data-author="Anthony OR" data-h="520">
+        <p>Experiment with sector angles and percentages in an interactive pie chart constructor.</p>
+      </div>
+
+      <div data-quiz="q6-2cd"></div>
+    </div>
+  </section>
+
+  <!-- ==================== SECTION 6.3 ==================== -->
+  <section class="sec" id="s6-3" data-nav="6.3 Stem-and-Leaf Diagrams">
+    <div class="sec-head"><span class="sec-no">6.3</span><h2>Stem-and-Leaf Diagrams</h2></div>
+    <p class="obj">Objective: Construct and interpret stem-and-leaf diagrams and back-to-back stem-and-leaf diagrams.</p>
+
+    <div class="sub" id="s6-3a">
+      <h3><span class="tag">A</span> Stem-and-Leaf Diagrams</h3>
+
+      <div class="concept">
+        <h4>Key ideas: Keeping Every Original Value</h4>
+        <p>A <b>stem-and-leaf diagram</b> (幹葉圖) splits each numerical datum into two parts: the <b>stem</b> (leading digit or digits) and the <b>leaf</b> (the last digit).</p>
+        <ul>
+          <li><b>Retains all original data:</b> Unlike grouped frequency tables, every single original value can be read back directly.</li>
+          <li><b>Ascending order:</b> Leaves on each row must be arranged from <b>left to right in ascending order</b>.</li>
+          <li><b>Key (圖例):</b> Always state a key (e.g. <span class="math">5 | 2</span> means <span class="math">52</span> marks, or <span class="math">15 | 4</span> means <span class="math">154 cm</span>).</li>
+          <li>Repeat identical leaves as many times as they appear, and keep empty stems inside the range.</li>
+        </ul>
+      </div>
+
+      <div class="explore">
+        <h4>Exploration 6.3A &nbsp;Stem-and-Leaf Diagram Explorer</h4>
+        <p class="task">Switch between an <b>Unsorted Draft</b> and the <b>Final Sorted</b> stem-and-leaf diagram, switch between 2-digit marks and 3-digit heights, and click any leaf to inspect its exact value.</p>
+        <div class="controls" id="ex63a-ctl"></div>
+        <div class="stage">
+          <svg id="ex63a-svg" viewBox="0 0 560 300" aria-label="Interactive stem-and-leaf diagram"></svg>
+          <div class="side">
+            <div class="readout" id="ex63a-out"></div>
+          </div>
+        </div>
+        <p class="think">Why is it important to arrange the leaves in ascending order from left to right? Which values become effortless to spot once the leaves are sorted?</p>
+      </div>
+
+      <div class="example">
+        <h4>Worked Example 6.3A</h4>
+        <p>The stem-and-leaf diagram below shows the weights (in <span class="math">kg</span>) of <span class="math">15</span> parcels (Key: <span class="math">1 | 4</span> means <span class="math">14 kg</span>):</p>
+        <table class="stem-tbl">
+          <tr><th>Stem (10 kg)</th><th>Leaf (1 kg)</th></tr>
+          <tr><td class="stem-r">1</td><td class="leaf-r">2 4 7 9</td></tr>
+          <tr><td class="stem-r">2</td><td class="leaf-r">0 1 3 3 6 8</td></tr>
+          <tr><td class="stem-r">3</td><td class="leaf-r">1 4 5 7</td></tr>
+          <tr><td class="stem-r">4</td><td class="leaf-r">2</td></tr>
+        </table>
+        <p><b>(a)</b> Write down the heaviest and lightest weights.<br>
+           <b>(b)</b> How many parcels weigh at least <span class="math">25 kg</span>?</p>
+        <details class="hint">
+          <summary>Show solution</summary>
+          <p><b>(a)</b> Heaviest = <span class="math">42 kg</span>; Lightest = <span class="math">12 kg</span>.</p>
+          <p><b>(b)</b> Parcels <span class="math">&ge; 25 kg</span> are <span class="math">26, 28, 31, 34, 35, 37, 42</span> &rarr; <span class="math">7</span> parcels.</p>
+        </details>
+      </div>
+
+      <div class="ggb-card" data-ggb="qbvppa8x" data-title="Stem-and-Leaf Diagram Construction Tool 幹葉圖製作工具" data-author="Modern Secondary Mathematics" data-h="520">
+        <p>Input your own dataset to generate a stem-and-leaf diagram and verify how stems and leaves are ordered.</p>
+      </div>
+    </div>
+
+    <div class="sub" id="s6-3b">
+      <h3><span class="tag">B</span> Back-to-Back Stem-and-Leaf Diagrams</h3>
+
+      <div class="concept">
+        <h4>Key ideas: Comparing Two Groups Side by Side</h4>
+        <p>A <b>back-to-back stem-and-leaf diagram</b> (背靠背幹葉圖) shares a <b>central stem</b> column to compare two related datasets (for example, Class 1A vs Class 1B).</p>
+        <ul>
+          <li>On the <b>right side</b>, leaves increase from <b>left to right</b> (outward from the stem).</li>
+          <li>On the <b>left side</b>, leaves increase from <b>right to left</b> (also <b>outward from the stem</b>, so the smallest leaf on each row sits closest to the stem!).</li>
+          <li>Because both distributions sit on the same stem scale, you can immediately see which group generally has higher values or a wider spread.</li>
+        </ul>
+      </div>
+
+      <div class="explore">
+        <h4>Exploration 6.3B &nbsp;Back-to-Back Stem-and-Leaf Comparison Explorer</h4>
+        <p class="task">Compare the 1-minute rope-skipping counts of Class 1A (left) and Class 1B (right). Toggle leaf sorting, highlight Min/Median/Max, or shift Class 1B's scores with the slider.</p>
+        <div class="controls" id="ex63b-ctl"></div>
+        <div class="stage">
+          <svg id="ex63b-svg" viewBox="0 0 600 320" aria-label="Interactive back-to-back stem-and-leaf diagram"></svg>
+          <div class="side">
+            <div class="readout" id="ex63b-out"></div>
+          </div>
+        </div>
+        <p class="think">Look closely at the left side (Class 1A): why is the smallest digit placed <b>closest to the stem</b> rather than on the far left?</p>
+      </div>
+
+      <div class="example">
+        <h4>Worked Example 6.3B</h4>
+        <p>The back-to-back stem-and-leaf diagram compares the daily push-up counts of <span class="math">10</span> boys and <span class="math">10</span> girls (Key: <span class="math">2 | 5</span> means <span class="math">25</span> push-ups):</p>
+        <table class="stem-tbl">
+          <tr><th>Boys (Leaf)</th><th>Stem</th><th>Girls (Leaf)</th></tr>
+          <tr><td class="leaf-l">8 5</td><td class="stem">1</td><td class="leaf-r">2 4 7 9</td></tr>
+          <tr><td class="leaf-l">9 6 3 1 0</td><td class="stem">2</td><td class="leaf-r">0 2 5 8</td></tr>
+          <tr><td class="leaf-l">7 4 1</td><td class="stem">3</td><td class="leaf-r">1 3</td></tr>
+        </table>
+        <p><b>(a)</b> Find the highest and lowest counts for the Boys.<br>
+           <b>(b)</b> Which group generally performed better? Explain briefly.</p>
+        <details class="hint">
+          <summary>Show solution</summary>
+          <p><b>(a)</b> Reading outward on the left: Boys' counts are <span class="math">15, 18, 20, 21, 23, 26, 29, 31, 34, 37</span>. Lowest = <span class="math">15</span>, Highest = <span class="math">37</span>.</p>
+          <p><b>(b)</b> Most Boys (<span class="math">8</span> out of <span class="math">10</span>) scored <span class="math">20</span> or more, with <span class="math">3</span> Boys in the <span class="math">30</span>s, whereas <span class="math">4</span> Girls are in the <span class="math">10</span>s and only <span class="math">2</span> in the <span class="math">30</span>s. Thus the <b>Boys</b> generally performed better.</p>
+        </details>
+      </div>
+
+      <div class="ggb-card" data-ggb="n7fphqmm" data-title="Stem and Leaf Plots | 幹葉圖" data-author="Alex CHIK" data-h="520">
+        <p>Explore stem-and-leaf plots dynamically and check how changing values reshapes the leaves on each stem.</p>
+      </div>
+    </div>
+
+    <div data-quiz="q6-3"></div>
+  </section>
+
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <span>&larr; <a href="../s1-ch05-introduction-to-geometry/index.html">Chapter 5: Introduction to Geometry</a></span>
+    <span><a href="../s1-ch07-percentages-1/index.html">Chapter 7: Percentages (I)</a> &rarr;</span>
+  </div>
+</footer>
+<div id="mx-errors" role="alert" hidden></div>
+
+<script>
+/* =====================================================================
+   F2 MATH INTERACTIVE — SHARED TOOLKIT "MX" v1
+   Keep this <script> block IDENTICAL in every chapter (copy verbatim).
+   RULES: no template literals, no literal dollar sign anywhere.
+   ===================================================================== */
+(function(){
+'use strict';
+var MX = window.MX = {};
+MX.errors = [];
+function showErr(msg){
+  MX.errors.push(msg);
+  var b = document.getElementById('mx-errors');
+  if (b){ b.hidden = false; b.textContent = 'Script error: ' + MX.errors.join(' | '); }
+}
+MX.reportError = showErr;
+window.addEventListener('error', function(e){ showErr(String(e.message || e)); });
+
+/* ---- DOM helpers ---- */
+MX.q = function(s, r){ return (r || document).querySelector(s); };
+MX.qa = function(s, r){ return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
+MX.el = function(tag, attrs, html){
+  var e = document.createElement(tag);
+  if (attrs){ for (var k in attrs){ if (k === 'class') e.className = attrs[k]; else e.setAttribute(k, attrs[k]); } }
+  if (html != null) e.innerHTML = html;
+  return e;
+};
+MX.NS = 'http://www.w3.org/2000/svg';
+MX.svg = function(tag, attrs, parent){
+  var e = document.createElementNS(MX.NS, tag);
+  if (attrs){ for (var k in attrs) e.setAttribute(k, attrs[k]); }
+  if (parent) parent.appendChild(e);
+  return e;
+};
+MX.attr = function(e, attrs){ for (var k in attrs) e.setAttribute(k, attrs[k]); return e; };
+MX.clear = function(e){ while (e.firstChild) e.removeChild(e.firstChild); return e; };
+
+/* ---- number helpers (output HTML strings) ---- */
+MX.clamp = function(x, a, b){ return Math.max(a, Math.min(b, x)); };
+MX.round = function(x, dp){ var p = Math.pow(10, dp || 0); return Math.round(x * p) / p; };
+MX.gcd = function(a, b){ a = Math.abs(a); b = Math.abs(b); while (b){ var t = b; b = a % b; a = t; } return a; };
+MX.lcm = function(a, b){ return Math.abs(a * b) / MX.gcd(a, b); };
+/* MX.num(x, dp): rounds to dp (default 2), drops trailing zeros, uses &minus; */
+MX.num = function(x, dp){
+  if (dp == null) dp = 2;
+  var r = MX.round(x, dp);
+  if (r === 0) return '0';
+  var s = String(Math.abs(r));
+  return (r < 0 ? '&minus;' : '') + s;
+};
+/* MX.fixed(x, dp): fixed decimals, uses &minus; */
+MX.fixed = function(x, dp){
+  var s = Math.abs(x).toFixed(dp);
+  return (x < 0 && Number(s) !== 0 ? '&minus;' : '') + s;
+};
+MX.frac = function(n, d){ return '<span class="frac"><span>' + n + '</span><span>' + d + '</span></span>'; };
+MX.sqrt = function(x){ return '<span class="sqrt">&radic;<span>' + x + '</span></span>'; };
+MX.v = function(name){ return '<i>' + name + '</i>'; };
+/* signed term for building expressions: MX.signed(-3) -> " &minus; 3", MX.signed(3) -> " + 3" */
+MX.signed = function(x, dp){ return (x < 0 ? ' &minus; ' : ' + ') + MX.num(Math.abs(x), dp); };
+
+/* ---- geometry helpers ---- */
+MX.rad = function(d){ return d * Math.PI / 180; };
+MX.deg = function(r){ return r * 180 / Math.PI; };
+MX.dist = function(a, b){ return Math.hypot(a.x - b.x, a.y - b.y); };
+MX.mid = function(a, b){ return { x: (a.x + b.x) / 2, y: (a.y + b.y) / 2 }; };
+/* angle ABC (at vertex B) in degrees, 0..180 */
+MX.angle = function(A, B, C){
+  var v1x = A.x - B.x, v1y = A.y - B.y, v2x = C.x - B.x, v2y = C.y - B.y;
+  var c = (v1x * v2x + v1y * v2y) / (Math.hypot(v1x, v1y) * Math.hypot(v2x, v2y) || 1);
+  return MX.deg(Math.acos(MX.clamp(c, -1, 1)));
+};
+/* SVG path for an angle arc at B between rays BA and BC, radius r */
+MX.arcPath = function(A, B, C, r){
+  var a1 = Math.atan2(A.y - B.y, A.x - B.x), a2 = Math.atan2(C.y - B.y, C.x - B.x);
+  var d = a2 - a1; while (d <= -Math.PI) d += 2 * Math.PI; while (d > Math.PI) d -= 2 * Math.PI;
+  var p1 = { x: B.x + r * Math.cos(a1), y: B.y + r * Math.sin(a1) };
+  var p2 = { x: B.x + r * Math.cos(a1 + d), y: B.y + r * Math.sin(a1 + d) };
+  return 'M' + B.x + ' ' + B.y + ' L' + p1.x + ' ' + p1.y + ' A' + r + ' ' + r + ' 0 0 ' + (d > 0 ? 1 : 0) + ' ' + p2.x + ' ' + p2.y + ' Z';
+};
+/* point on the angle bisector at B, distance r (for placing angle labels) */
+MX.bisectorPoint = function(A, B, C, r){
+  var a1 = Math.atan2(A.y - B.y, A.x - B.x), a2 = Math.atan2(C.y - B.y, C.x - B.x);
+  var d = a2 - a1; while (d <= -Math.PI) d += 2 * Math.PI; while (d > Math.PI) d -= 2 * Math.PI;
+  var m = a1 + d / 2;
+  return { x: B.x + r * Math.cos(m), y: B.y + r * Math.sin(m) };
+};
+
+/* ---- pointer / dragging ---- */
+MX.pointer = function(svg, evt){
+  var pt = svg.createSVGPoint(); pt.x = evt.clientX; pt.y = evt.clientY;
+  var m = svg.getScreenCTM(); if (!m) return { x: 0, y: 0 };
+  var p = pt.matrixTransform(m.inverse());
+  return { x: p.x, y: p.y };
+};
+/* MX.draggable(svg, element, { onMove: function(x,y){}, constrain: function(x,y){ return {x:..,y:..}; }, onEnd: fn }) */
+MX.draggable = function(svg, el, opts){
+  var active = false;
+  el.classList.add('drag'); el.style.touchAction = 'none';
+  el.addEventListener('pointerdown', function(e){ active = true; el.classList.add('dragging'); try { el.setPointerCapture(e.pointerId); } catch (err) {} e.preventDefault(); });
+  el.addEventListener('pointermove', function(e){
+    if (!active) return;
+    var p = MX.pointer(svg, e);
+    if (opts.constrain){ var c = opts.constrain(p.x, p.y); if (c) p = c; }
+    opts.onMove(p.x, p.y);
+  });
+  function end(){ if (active){ active = false; el.classList.remove('dragging'); if (opts.onEnd) opts.onEnd(); } }
+  el.addEventListener('pointerup', end); el.addEventListener('pointercancel', end);
+};
+
+/* ---- sliders ----
+   MX.slider(parentOrSelector, {label, min, max, step, value, format: fn(v)->html, onInput: fn(v)})
+   Calls onInput once immediately (unless silent:true). Returns the <input>. */
+MX.slider = function(parent, o){
+  var p = typeof parent === 'string' ? MX.q(parent) : parent;
+  var wrap = MX.el('label', { 'class': 'slider' });
+  wrap.appendChild(MX.el('span', { 'class': 'sl-lab' }, o.label || ''));
+  var inp = MX.el('input', { type: 'range', min: o.min, max: o.max, step: o.step || 1, value: o.value });
+  var out = MX.el('output', { 'class': 'sl-val' });
+  wrap.appendChild(inp); wrap.appendChild(out); p.appendChild(wrap);
+  function showVal(){ var v = parseFloat(inp.value); out.innerHTML = o.format ? o.format(v) : String(v); }
+  function upd(){ showVal(); if (o.onInput) o.onInput(parseFloat(inp.value)); }
+  inp.addEventListener('input', upd);
+  inp.refresh = upd;
+  showVal();
+  if (!o.silent && o.onInput) o.onInput(parseFloat(inp.value));
+  return inp;
+};
+
+/* ---- storage & progress ---- */
+var store = (function(){ try { var k = '__mx'; localStorage.setItem(k, k); localStorage.removeItem(k); return localStorage; } catch (e) { return null; } })();
+MX.store = store;
+MX.chapter = document.body.getAttribute('data-chapter') || 'unknown';
+var KEY = 'f2math:' + MX.chapter;
+var prog = { done: {} };
+try { if (store){ var saved = JSON.parse(store.getItem(KEY) || 'null'); if (saved && saved.done) prog.done = saved.done; } } catch (e) {}
+function updateProgress(){
+  var items = MX.qa('.q-item');
+  var n = 0;
+  items.forEach(function(it){ if (prog.done[it.getAttribute('data-qid')]){ n++; it.classList.add('done'); } });
+  var pill = document.getElementById('mx-prog');
+  if (pill) pill.textContent = 'Quick checks: ' + n + '/' + items.length;
+  if (store){ try { store.setItem(KEY, JSON.stringify({ done: prog.done, count: n, total: items.length, updated: Date.now() })); } catch (e) {} }
+}
+MX.markDone = function(qid){ prog.done[qid] = 1; updateProgress(); };
+
+/* ---- quick-check quiz ----
+   MX.quiz('q1-2a', [ item, ... ])  renders into <div data-quiz="q1-2a"></div>
+   item (multiple choice): { level:1|2, question_html, options:[html,...], answer: index, solution_html }
+   item (numeric):         { level, question_html, answer: number | [numbers], tol: 0.01, unit_html, solution_html }
+   item (short text):      { level, question_html, accept: ['3:4', ...], solution_html }   (compared ignoring spaces/case)
+   Numeric answers accept decimals, negatives and fractions such as 3/4 or -5/2. */
+function parseNum(s){
+  s = String(s).replace(/\s+/g, '').replace(/\u2212/g, '-');
+  if (s === '') return NaN;
+  if (s.indexOf('/') > 0){ var p = s.split('/'); if (p.length === 2) return parseFloat(p[0]) / parseFloat(p[1]); return NaN; }
+  return Number(s);
+}
+MX.parseNum = parseNum;
+function norm(s){ return String(s).toLowerCase().replace(/\s+/g, '').replace(/\u2212/g, '-'); }
+MX.quiz = function(id, items){
+  var box = MX.q('[data-quiz="' + id + '"]');
+  if (!box){ showErr('Quiz container missing: ' + id); return; }
+  box.classList.add('quiz');
+  box.appendChild(MX.el('div', { 'class': 'quiz-head' }, '&#10003; Quick Check'));
+  items.forEach(function(it, i){
+    var qid = id + '-' + (i + 1);
+    var card = MX.el('div', { 'class': 'q-item', 'data-qid': qid });
+    var lv = it.level ? '<span class="lv lv' + it.level + '">Level ' + it.level + '</span>' : '';
+    card.innerHTML = '<div class="q-top"><span class="q-no">Q' + (i + 1) + '</span>' + lv + '</div><div class="q-text">' + it.question_html + '</div>';
+    var fb = MX.el('div', { 'class': 'q-fb', 'aria-live': 'polite' }); fb.hidden = true;
+    var sol = MX.el('div', { 'class': 'q-sol' }, '<b>Solution</b><div>' + (it.solution_html || '') + '</div>'); sol.hidden = true;
+    var showBtn = MX.el('button', { 'class': 'btn ghost sm q-show', type: 'button' }, 'Show solution'); showBtn.hidden = true;
+    showBtn.addEventListener('click', function(){ sol.hidden = false; showBtn.hidden = true; });
+    function win(){ card.classList.add('answered'); fb.hidden = false; fb.className = 'q-fb ok'; fb.innerHTML = '&#10004; Correct!'; sol.hidden = false; showBtn.hidden = true; MX.markDone(qid); }
+    function lose(msg){ fb.hidden = false; fb.className = 'q-fb bad'; fb.innerHTML = msg || '&#10008; Not quite &mdash; try again.'; if (sol.hidden) showBtn.hidden = false; }
+    if (it.options){
+      var opts = MX.el('div', { 'class': 'q-opts' });
+      it.options.forEach(function(o, j){
+        var b = MX.el('button', { 'class': 'q-opt', type: 'button' }, '<span class="q-letter">' + String.fromCharCode(65 + j) + '</span><span>' + o + '</span>');
+        b.addEventListener('click', function(){
+          if (card.classList.contains('answered')) return;
+          if (j === it.answer){ b.classList.add('right'); MX.qa('.q-opt', opts).forEach(function(x){ x.disabled = true; }); win(); }
+          else { b.classList.add('wrong'); b.disabled = true; lose(); }
+        });
+        opts.appendChild(b);
+      });
+      card.appendChild(opts);
+    } else {
+      var row = MX.el('div', { 'class': 'q-input' });
+      var inp = MX.el('input', { type: 'text', inputmode: it.accept ? 'text' : 'decimal', placeholder: 'Your answer', 'aria-label': 'Answer' });
+      var chk = MX.el('button', { 'class': 'btn sm', type: 'button' }, 'Check');
+      row.appendChild(inp);
+      if (it.unit_html) row.appendChild(MX.el('span', null, it.unit_html));
+      row.appendChild(chk);
+      card.appendChild(row);
+      var check = function(){
+        if (card.classList.contains('answered')) return;
+        var ok = false;
+        if (it.accept){ var u = norm(inp.value); ok = it.accept.some(function(a){ return norm(a) === u; }); }
+        else {
+          var v = parseNum(inp.value);
+          if (isNaN(v)){ lose('Please enter a number (decimals or fractions like 3/4).'); return; }
+          var tol = it.tol != null ? it.tol : 1e-6;
+          var ans = [].concat(it.answer);
+          ok = ans.some(function(a){ return Math.abs(v - a) <= tol; });
+        }
+        if (ok){ inp.disabled = true; chk.disabled = true; win(); } else lose();
+      };
+      chk.addEventListener('click', check);
+      inp.addEventListener('keydown', function(e){ if (e.key === 'Enter' && !e.isComposing && e.keyCode !== 229){ e.preventDefault(); check(); } });
+    }
+    card.appendChild(fb); card.appendChild(showBtn); card.appendChild(sol);
+    box.appendChild(card);
+  });
+};
+
+/* ---- GeoGebra sample cards (lazy-loaded; page works fully offline without them) ----
+   <div class="ggb-card" data-ggb="MATERIAL_ID" data-w="1000" data-h="690" data-title="..." data-author="..."><p>Task...</p></div> */
+MX.ggbInit = function(){
+  MX.qa('.ggb-card[data-ggb]').forEach(function(c){
+    if (c.getAttribute('data-ready')) return;
+    c.setAttribute('data-ready', '1');
+    var id = c.getAttribute('data-ggb');
+    var title = c.getAttribute('data-title') || 'GeoGebra applet';
+    var author = c.getAttribute('data-author');
+    var rawW = parseInt(c.getAttribute('data-w') || '0', 10);
+    var nh = parseInt(c.getAttribute('data-h') || '520', 10);
+    var stb = c.getAttribute('data-stb') === '1';
+    var ai = c.getAttribute('data-ai') === '1';
+    var mb = c.getAttribute('data-mb') === '1';
+    var sri = c.getAttribute('data-sri') !== '0';
+    var sdz = c.getAttribute('data-sdz') !== '0';
+    var url = 'https://www.geogebra.org/m/' + id;
+    var task = c.innerHTML;
+    c.innerHTML = '<div class="ggb-head"><span class="ggb-badge">GeoGebra</span><b></b>' + (author ? '<span class="ggb-by"></span>' : '') + '</div>' +
+      '<div class="ggb-task">' + task + '</div>' +
+      '<div class="ggb-actions"><button class="btn ggb-load" type="button">&#9654; Load applet here</button>' +
+      '<a class="btn ghost" target="_blank" rel="noopener">Open on geogebra.org &#8599;</a><span class="ggb-note">Requires internet</span></div>' +
+      '<div class="ggb-frame" hidden></div><div class="ggb-scale-note" hidden></div>';
+    c.querySelector('.ggb-head b').textContent = title;
+    if (author) c.querySelector('.ggb-by').textContent = 'by ' + author;
+    c.querySelector('a.btn').setAttribute('href', url);
+    c.querySelector('.ggb-load').addEventListener('click', function(){
+      var f = c.querySelector('.ggb-frame');
+      var note = c.querySelector('.ggb-scale-note');
+      f.hidden = false;
+      var availW = Math.max(260, Math.floor((c.clientWidth || 720) - 34));
+      var nw = rawW > 0 ? rawW : Math.max(850, Math.min(1000, availW));
+      var extraH = (stb ? 54 : 0) + (ai ? 46 : 0) + (mb ? 40 : 0);
+      var totalH = nh + extraH;
+      var src = 'https://www.geogebra.org/material/iframe/id/' + id + '/width/' + nw + '/height/' + totalH +
+        '/border/888888/sfsb/true/smb/' + (mb ? 'true' : 'false') +
+        '/stb/' + (stb ? 'true' : 'false') + '/stbh/false' +
+        '/ai/' + (ai ? 'true' : 'false') + '/asb/false' +
+        '/sri/' + (sri ? 'true' : 'false') + '/rc/false/ld/false' +
+        '/sdz/' + (sdz ? 'true' : 'false') + '/ctl/false';
+      MX.clear(f);
+      var fr = MX.el('iframe', { src: src, width: nw, height: totalH, allowfullscreen: '', title: title, loading: 'lazy' });
+      fr.style.width = nw + 'px';
+      fr.style.height = totalH + 'px';
+      f.appendChild(fr);
+      function fit(){
+        if (f.hidden || !fr.parentNode) return;
+        var cur = Math.max(260, Math.floor((c.clientWidth || nw) - 34));
+        var sc = Math.min(1, cur / nw);
+        f.style.width = Math.round(nw * sc) + 'px';
+        f.style.height = Math.round(totalH * sc) + 'px';
+        fr.style.transform = sc < 0.999 ? 'scale(' + sc.toFixed(4) + ')' : 'none';
+        if (note){
+          if (sc < 0.65){
+            note.hidden = false;
+            note.textContent = 'Scaled to ' + Math.round(sc * 100) + '% to show full figure \u2014 use Fullscreen or Open on geogebra.org for larger controls.';
+          } else {
+            note.hidden = true;
+          }
+        }
+      }
+      c._mxFit = fit;
+      fit();
+      if (!c._mxFitWired){
+        c._mxFitWired = true;
+        if (window.ResizeObserver){
+          var ro = new ResizeObserver(function(){ if (c._mxFit) c._mxFit(); });
+          ro.observe(c);
+        } else {
+          var rt = null;
+          window.addEventListener('resize', function(){ clearTimeout(rt); rt = setTimeout(function(){ if (c._mxFit) c._mxFit(); }, 120); });
+        }
+      }
+      this.innerHTML = '&#8635; Reload applet';
+    });
+  });
+};
+
+/* ---- section nav with scroll-spy (native CSS scroll-target-group + IO fallback) ---- */
+MX.navInit = function(){
+  var nav = document.getElementById('secnav-in'); if (!nav) return;
+  var secs = MX.qa('main section.sec[id]');
+  var links = {};
+  secs.forEach(function(s){ var a = MX.el('a', { href: '#' + s.id }); a.textContent = s.getAttribute('data-nav') || s.id; nav.appendChild(a); links[s.id] = a; });
+  if (window.CSS && CSS.supports && CSS.supports('scroll-target-group: auto')) return;
+  if (!('IntersectionObserver' in window)) return;
+  var io = new IntersectionObserver(function(ents){
+    ents.forEach(function(en){
+      if (en.isIntersecting){
+        MX.qa('a', nav).forEach(function(a){ a.classList.remove('on'); });
+        var a = links[en.target.id]; if (a){ a.classList.add('on'); if (a.scrollIntoView && nav.scrollWidth > nav.clientWidth) nav.scrollLeft = a.offsetLeft - 40; }
+      }
+    });
+  }, { rootMargin: '-30% 0px -60% 0px' });
+  secs.forEach(function(s){ io.observe(s); });
+};
+
+/* ---- font size (projector mode, respects OS root font scale via %) ---- */
+function fontInit(){
+  var pct = 100;
+  try { if (store && store.getItem('f2math:fsPct')) pct = parseFloat(store.getItem('f2math:fsPct')) || 100; } catch (e) {}
+  function apply(){ document.documentElement.style.fontSize = pct + '%'; }
+  apply();
+  MX.qa('[data-fs]').forEach(function(b){
+    b.addEventListener('click', function(){
+      pct = MX.clamp(pct + 12.5 * parseInt(b.getAttribute('data-fs'), 10), 75, 175); apply();
+      try { if (store) store.setItem('f2math:fsPct', String(pct)); } catch (e) {}
+    });
+  });
+}
+
+/* ---- theme toggle (syncs meta[name="color-scheme"] and localStorage) ---- */
+function themeInit(){
+  var btn = document.getElementById('mx-theme');
+  var meta = MX.q('meta[name="color-scheme"]');
+  if (!btn || !meta) return;
+  var modes = ['light dark', 'light', 'dark'];
+  var labels = { 'light dark': 'Theme: Auto', 'light': 'Theme: Light', 'dark': 'Theme: Dark' };
+  var cur = meta.getAttribute('content') || 'light dark';
+  if (modes.indexOf(cur) < 0) cur = 'light dark';
+  function apply(){
+    meta.setAttribute('content', cur);
+    btn.textContent = labels[cur];
+  }
+  apply();
+  btn.addEventListener('click', function(){
+    cur = modes[(modes.indexOf(cur) + 1) % modes.length];
+    apply();
+    try { if (store){ if (cur === 'light dark') store.removeItem('f2math:theme'); else store.setItem('f2math:theme', cur); } } catch (e) {}
+  });
+}
+
+MX.navInit();
+fontInit();
+themeInit();
+document.addEventListener('DOMContentLoaded', function(){
+  MX.ggbInit();
+  updateProgress();
+  document.body.setAttribute('data-mx-ready', '1');
+});
+})();
+</script>
+
+<script>
+/* =====================================================================
+   CHAPTER SCRIPT — activities and quizzes for this chapter.
+   Wrap each activity in its own function so one failure does not break the rest.
+   ===================================================================== */
+(function(){
+'use strict';
+
+function tallyHtml(n){
+  if (n === 0) return '&mdash;';
+  var g = Math.floor(n / 5), r = n % 5, parts = [];
+  for (var i = 0; i < g; i++) parts.push('<s>||||</s>');
+  if (r > 0){
+    var rem = '';
+    for (var j = 0; j < r; j++) rem += '|';
+    parts.push(rem);
+  }
+  return '<span class="tally">' + parts.join(' ') + '</span>';
+}
+
+function medianOf(arr){
+  var s = arr.slice().sort(function(a, b){ return a - b; });
+  var n = s.length;
+  if (n === 0) return 0;
+  if (n % 2 === 1) return s[(n - 1) / 2];
+  return (s[n / 2 - 1] + s[n / 2]) / 2;
+}
+
+/* ---------- Exploration 6.1A: Discrete vs Continuous Classifier ---------- */
+function ex61a(){
+  var items = [
+    { text: 'Number of MTR stations on the Tsuen Wan Line', ans: 'D', why: 'Obtained by counting; can only take whole-number values (e.g. 16).' },
+    { text: 'Height of an S1 student (in cm)', ans: 'C', why: 'Obtained by measuring; can take any value within a range (e.g. 154.6 cm).' },
+    { text: 'Time taken to run 100 m (in s)', ans: 'C', why: 'Time is measured on a continuous scale (e.g. 14.37 s).' },
+    { text: 'Number of books borrowed from the school library', ans: 'D', why: 'Obtained by counting; takes whole numbers 0, 1, 2, &hellip;' },
+    { text: 'Weight of a schoolbag (in kg)', ans: 'C', why: 'Weight is measured and can take any value in a range (e.g. 3.85 kg).' },
+    { text: 'Shoe sizes sold in a shop (37, 38, 39, 40, &hellip;)', ans: 'D', why: 'Takes only specific fixed values, not every value in between.' },
+    { text: 'Daily rainfall at Hong Kong Observatory (in mm)', ans: 'C', why: 'Rainfall depth is measured and can take any value (e.g. 12.4 mm).' },
+    { text: 'Number of goals scored in a football match', ans: 'D', why: 'Obtained by counting; can only be 0, 1, 2, &hellip;' }
+  ];
+  var state = items.map(function(){ return null; });
+  var cardsEl = document.getElementById('ex61a-cards');
+  var svg = document.getElementById('ex61a-svg');
+  var out = document.getElementById('ex61a-out');
+  var ctl = document.getElementById('ex61a-ctl');
+
+  function drawChart(){
+    MX.clear(svg);
+    var dCount = 0, cCount = 0, correct = 0, answered = 0;
+    items.forEach(function(it, i){
+      if (state[i] !== null){
+        answered++;
+        if (state[i] === it.ans) correct++;
+        if (state[i] === 'D') dCount++; else cCount++;
+      }
+    });
+    MX.svg('text', { x: 14, y: 22, fill: '#1e293b', 'font-size': 13, 'font-weight': 700 }, svg).textContent = 'Your Classifications';
+    MX.svg('line', { x1: 24, y1: 145, x2: 260, y2: 145, stroke: '#64748b', 'stroke-width': 1.5 }, svg);
+    var maxH = 95, maxV = 8;
+    var bars = [
+      { label: 'Discrete', val: dCount, x: 56, col: '#2563eb' },
+      { label: 'Continuous', val: cCount, x: 164, col: '#0f766e' }
+    ];
+    bars.forEach(function(b){
+      var h = (b.val / maxV) * maxH;
+      MX.svg('rect', { x: b.x, y: 145 - h, width: 60, height: h, rx: 5, fill: b.col, 'fill-opacity': 0.85 }, svg);
+      MX.svg('text', { x: b.x + 30, y: 145 - h - 6, 'text-anchor': 'middle', fill: '#1e293b', 'font-size': 13, 'font-weight': 700 }, svg).textContent = String(b.val);
+      MX.svg('text', { x: b.x + 30, y: 164, 'text-anchor': 'middle', fill: '#334155', 'font-size': 12 }, svg).textContent = b.label;
+    });
+    out.innerHTML = '<b>Classified:</b> ' + answered + ' / ' + items.length + '<br><b>Correct:</b> <span class="ok-text">' + correct + ' / ' + items.length + '</span>';
+  }
+
+  function renderCards(){
+    MX.clear(cardsEl);
+    items.forEach(function(it, idx){
+      var card = MX.el('div', { 'class': 'clf-card' });
+      var title = MX.el('div', { 'class': 'clf-title' }, (idx + 1) + '. ' + it.text);
+      var btns = MX.el('div', { 'class': 'clf-btns' });
+      var bD = MX.el('button', { 'class': 'btn ghost sm', type: 'button' }, 'Discrete');
+      var bC = MX.el('button', { 'class': 'btn ghost sm', type: 'button' }, 'Continuous');
+      var msg = MX.el('div', { 'class': 'clf-msg' });
+      function pick(choice){
+        state[idx] = choice;
+        var ok = choice === it.ans;
+        card.className = 'clf-card ' + (ok ? 'ok' : 'bad');
+        bD.className = 'btn sm ' + (choice === 'D' ? 'active' : 'ghost');
+        bC.className = 'btn sm ' + (choice === 'C' ? 'active' : 'ghost');
+        msg.innerHTML = (ok ? '<span class="ok-text">&#10004; Correct!</span> ' : '<span class="bad-text">&#10008; Try the other!</span> ') + (ok ? it.why : '');
+        drawChart();
+      }
+      bD.addEventListener('click', function(){ pick('D'); });
+      bC.addEventListener('click', function(){ pick('C'); });
+      btns.appendChild(bD); btns.appendChild(bC);
+      card.appendChild(title); card.appendChild(btns); card.appendChild(msg);
+      cardsEl.appendChild(card);
+    });
+  }
+
+  var resetBtn = MX.el('button', { 'class': 'btn ghost sm', type: 'button' }, 'Reset all');
+  resetBtn.addEventListener('click', function(){
+    state = items.map(function(){ return null; });
+    renderCards();
+    drawChart();
+  });
+  ctl.appendChild(resetBtn);
+  renderCards();
+  drawChart();
+}
+
+/* ---------- Exploration 6.1B: Grouping Continuous Data & Frequency Table ---------- */
+function ex61b(){
+  var data = [
+    142.3, 146.8, 149.2, 151.0, 152.5, 154.1,
+    154.9, 155.4, 156.2, 157.8, 158.3, 159.0,
+    160.4, 161.2, 162.7, 163.5, 164.8, 166.1,
+    167.9, 169.4, 171.2, 174.6, 178.3, 182.5
+  ];
+  var rawEl = document.getElementById('ex61b-raw');
+  var ctlEl = document.getElementById('ex61b-ctl');
+  var svg = document.getElementById('ex61b-svg');
+  var outEl = document.getElementById('ex61b-out');
+  var activeGroup = -1;
+  var curK = 5;
+
+  var gridG = MX.svg('g', null, svg);
+  var barG = MX.svg('g', null, svg);
+  var axisG = MX.svg('g', null, svg);
+
+  var chips = data.map(function(v){
+    var c = MX.el('span', { 'class': 'data-chip' }, v.toFixed(1));
+    rawEl.appendChild(c);
+    return c;
+  });
+
+  function buildBins(k){
+    var minBase = 140;
+    var w = Math.ceil(45 / k * 2) / 2;
+    var bins = [];
+    for (var i = 0; i < k; i++){
+      var lo = MX.round(minBase + i * w, 1);
+      var hi = MX.round(lo + w, 1);
+      bins.push({ lo: lo, hi: hi, count: 0, indices: [] });
+    }
+    data.forEach(function(v, idx){
+      for (var i = 0; i < bins.length; i++){
+        if (v >= bins[i].lo && v < bins[i].hi){
+          bins[i].count++;
+          bins[i].indices.push(idx);
+          break;
+        }
+      }
+    });
+    return bins;
+  }
+
+  function draw(){
+    var bins = buildBins(curK);
+    if (activeGroup >= bins.length) activeGroup = -1;
+
+    chips.forEach(function(c, idx){
+      var hi = activeGroup >= 0 && bins[activeGroup].indices.indexOf(idx) >= 0;
+      c.className = hi ? 'data-chip hi' : 'data-chip';
+    });
+
+    MX.clear(gridG); MX.clear(barG); MX.clear(axisG);
+    var padL = 48, padR = 18, padT = 24, padB = 56;
+    var W = 560 - padL - padR, H = 280 - padT - padB;
+    var maxC = 1;
+    bins.forEach(function(b){ if (b.count > maxC) maxC = b.count; });
+    var yTop = Math.max(6, Math.ceil(maxC / 2) * 2);
+
+    for (var yv = 0; yv <= yTop; yv += 2){
+      var yy = padT + H - (yv / yTop) * H;
+      MX.svg('line', { x1: padL, y1: yy, x2: padL + W, y2: yy, 'class': 'gridline' }, gridG);
+      MX.svg('text', { x: padL - 8, y: yy + 4, 'text-anchor': 'end', fill: '#64748b', 'font-size': 11 }, axisG).textContent = String(yv);
+    }
+    MX.svg('line', { x1: padL, y1: padT, x2: padL, y2: padT + H, stroke: '#475569', 'stroke-width': 1.5 }, axisG);
+    MX.svg('line', { x1: padL, y1: padT + H, x2: padL + W, y2: padT + H, stroke: '#475569', 'stroke-width': 1.5 }, axisG);
+    MX.svg('text', { x: 14, y: padT + H / 2, transform: 'rotate(-90 14 ' + (padT + H / 2) + ')', 'text-anchor': 'middle', fill: '#475569', 'font-size': 11 }, axisG).textContent = 'Frequency';
+
+    var slot = W / bins.length;
+    var bw = Math.max(18, slot * 0.72);
+    bins.forEach(function(b, i){
+      var bh = (b.count / yTop) * H;
+      var bx = padL + i * slot + (slot - bw) / 2;
+      var by = padT + H - bh;
+      var isSel = activeGroup === i;
+      var rect = MX.svg('rect', {
+        x: bx, y: by, width: bw, height: bh, rx: 3,
+        fill: isSel ? '#7c3aed' : '#14b8a6',
+        'fill-opacity': isSel ? 0.92 : 0.82,
+        stroke: '#0f766e', 'stroke-width': isSel ? 2 : 1,
+        style: 'cursor:pointer'
+      }, barG);
+      rect.addEventListener('click', function(){
+        activeGroup = (activeGroup === i ? -1 : i);
+        draw();
+      });
+      MX.svg('text', { x: bx + bw / 2, y: by - 5, 'text-anchor': 'middle', fill: '#1e293b', 'font-size': 11, 'font-weight': 700 }, barG).textContent = String(b.count);
+      var lbl = MX.svg('text', { x: bx + bw / 2, y: padT + H + 15, 'text-anchor': 'middle', fill: '#334155', 'font-size': bins.length > 7 ? 9.5 : 10.5 }, axisG);
+      lbl.textContent = b.lo + '\u2013' + b.hi;
+    });
+    MX.svg('text', { x: padL + W / 2, y: 270, 'text-anchor': 'middle', fill: '#475569', 'font-size': 11 }, axisG).textContent = 'Height h (cm)   [Interval: lower \u2264 h < upper]';
+
+    var html = '<table><tr><th>Height (cm)</th><th>Tally</th><th>Freq</th></tr>';
+    bins.forEach(function(b, i){
+      var cls = activeGroup === i ? ' style="background:var(--tint);font-weight:700;cursor:pointer"' : ' style="cursor:pointer"';
+      html += '<tr data-grp="' + i + '"' + cls + '><td>' + b.lo + ' &le; <i>h</i> &lt; ' + b.hi + '</td><td>' + tallyHtml(b.count) + '</td><td>' + b.count + '</td></tr>';
+    });
+    html += '<tr><th>Total (' + bins.length + ' groups)</th><th>&mdash;</th><th>' + data.length + '</th></tr></table>';
+    outEl.innerHTML = html;
+    MX.qa('tr[data-grp]', outEl).forEach(function(tr){
+      tr.addEventListener('click', function(){
+        var gi = parseInt(tr.getAttribute('data-grp'), 10);
+        activeGroup = (activeGroup === gi ? -1 : gi);
+        draw();
+      });
+    });
+  }
+
+  MX.slider(ctlEl, {
+    label: 'Number of groups:', min: 3, max: 10, step: 1, value: 5, silent: true,
+    format: function(v){ return v + ' groups'; },
+    onInput: function(v){ curK = v; draw(); }
+  });
+  draw();
+}
+
+/* ---------- Exploration 6.2A: Bar Chart Mode & Compound Explorer ---------- */
+function ex62a(){
+  var cats = ['Basketball', 'Badminton', 'Swimming', 'Football', 'Table Tennis'];
+  var data1A = [14, 11, 8, 12, 5];
+  var data1B = [10, 15, 9, 8, 8];
+  var mode = 'vertical';
+  var selCat = 0;
+
+  var ctl = document.getElementById('ex62a-ctl');
+  var svg = document.getElementById('ex62a-svg');
+  var out = document.getElementById('ex62a-out');
+
+  var modeWrap = MX.el('div', { 'class': 'btn-grp' });
+  modeWrap.appendChild(MX.el('span', { 'class': 'ctl-label' }, 'Chart type:'));
+  var modeBtns = {};
+  [
+    { id: 'vertical', label: 'Vertical Bar' },
+    { id: 'horizontal', label: 'Horizontal Bar' },
+    { id: 'compound', label: 'Compound (1A vs 1B)' }
+  ].forEach(function(m){
+    var b = MX.el('button', { 'class': 'btn ghost sm', type: 'button' }, m.label);
+    b.addEventListener('click', function(){ mode = m.id; updateBtns(); draw(); });
+    modeBtns[m.id] = b;
+    modeWrap.appendChild(b);
+  });
+  ctl.appendChild(modeWrap);
+
+  var catSel = MX.el('select', { 'aria-label': 'Select sport to adjust' });
+  cats.forEach(function(c, i){ catSel.appendChild(MX.el('option', { value: i }, c)); });
+  var catWrap = MX.el('div', { 'class': 'btn-grp' });
+  catWrap.appendChild(MX.el('span', { 'class': 'ctl-label' }, 'Adjust Class 1A:'));
+  catWrap.appendChild(catSel);
+  ctl.appendChild(catWrap);
+
+  var gridG = MX.svg('g', null, svg);
+  var barG = MX.svg('g', null, svg);
+  var axisG = MX.svg('g', null, svg);
+  var legG = MX.svg('g', null, svg);
+
+  var sl = MX.slider(ctl, {
+    label: '1A count:', min: 1, max: 20, step: 1, value: data1A[0], silent: true,
+    onInput: function(v){ data1A[selCat] = v; draw(); }
+  });
+
+  catSel.addEventListener('change', function(){
+    selCat = parseInt(catSel.value, 10);
+    sl.value = data1A[selCat];
+    sl.refresh();
+  });
+
+  function updateBtns(){
+    for (var k in modeBtns){
+      modeBtns[k].className = 'btn sm ' + (mode === k ? 'active' : 'ghost');
+    }
+  }
+
+  function draw(){
+    MX.clear(gridG); MX.clear(barG); MX.clear(axisG); MX.clear(legG);
+    var maxVal = 20;
+    if (mode === 'horizontal'){
+      var padL = 105, padR = 30, padT = 32, padB = 40;
+      var W = 560 - padL - padR, H = 320 - padT - padB;
+      MX.svg('text', { x: 280, y: 20, 'text-anchor': 'middle', fill: '#1e293b', 'font-size': 13, 'font-weight': 700 }, axisG).textContent = 'Favourite Sports of Class 1A (Horizontal Bar Chart)';
+      for (var xv = 0; xv <= maxVal; xv += 5){
+        var xx = padL + (xv / maxVal) * W;
+        MX.svg('line', { x1: xx, y1: padT, x2: xx, y2: padT + H, 'class': 'gridline' }, gridG);
+        MX.svg('text', { x: xx, y: padT + H + 16, 'text-anchor': 'middle', fill: '#64748b', 'font-size': 11 }, axisG).textContent = String(xv);
+      }
+      MX.svg('line', { x1: padL, y1: padT, x2: padL, y2: padT + H, stroke: '#475569', 'stroke-width': 1.5 }, axisG);
+      MX.svg('line', { x1: padL, y1: padT + H, x2: padL + W, y2: padT + H, stroke: '#475569', 'stroke-width': 1.5 }, axisG);
+      var slot = H / cats.length, bh = slot * 0.56;
+      cats.forEach(function(c, i){
+        var bw = (data1A[i] / maxVal) * W;
+        var by = padT + i * slot + (slot - bh) / 2;
+        MX.svg('rect', { x: padL, y: by, width: bw, height: bh, rx: 3, fill: i === selCat ? '#7c3aed' : '#14b8a6' }, barG);
+        MX.svg('text', { x: padL - 8, y: by + bh / 2 + 4, 'text-anchor': 'end', fill: '#334155', 'font-size': 12 }, axisG).textContent = c;
+        MX.svg('text', { x: padL + bw + 6, y: by + bh / 2 + 4, fill: '#1e293b', 'font-size': 12, 'font-weight': 700 }, barG).textContent = String(data1A[i]);
+      });
+      MX.svg('text', { x: padL + W / 2, y: 310, 'text-anchor': 'middle', fill: '#475569', 'font-size': 11 }, axisG).textContent = 'Number of students';
+    } else {
+      var pL = 48, pR = 20, pT = 36, pB = 48;
+      var vW = 560 - pL - pR, vH = 320 - pT - pB;
+      MX.svg('text', { x: 280, y: 20, 'text-anchor': 'middle', fill: '#1e293b', 'font-size': 13, 'font-weight': 700 }, axisG).textContent =
+        mode === 'compound' ? 'Favourite Sports: Class 1A vs Class 1B' : 'Favourite Sports of Class 1A (Vertical Bar Chart)';
+      for (var yv = 0; yv <= maxVal; yv += 5){
+        var yy = pT + vH - (yv / maxVal) * vH;
+        MX.svg('line', { x1: pL, y1: yy, x2: pL + vW, y2: yy, 'class': 'gridline' }, gridG);
+        MX.svg('text', { x: pL - 8, y: yy + 4, 'text-anchor': 'end', fill: '#64748b', 'font-size': 11 }, axisG).textContent = String(yv);
+      }
+      MX.svg('line', { x1: pL, y1: pT, x2: pL, y2: pT + vH, stroke: '#475569', 'stroke-width': 1.5 }, axisG);
+      MX.svg('line', { x1: pL, y1: pT + vH, x2: pL + vW, y2: pT + vH, stroke: '#475569', 'stroke-width': 1.5 }, axisG);
+      MX.svg('text', { x: 14, y: pT + vH / 2, transform: 'rotate(-90 14 ' + (pT + vH / 2) + ')', 'text-anchor': 'middle', fill: '#475569', 'font-size': 11 }, axisG).textContent = 'Number of students';
+
+      var vSlot = vW / cats.length;
+      if (mode === 'vertical'){
+        var w1 = vSlot * 0.54;
+        cats.forEach(function(c, i){
+          var h1 = (data1A[i] / maxVal) * vH;
+          var x1 = pL + i * vSlot + (vSlot - w1) / 2;
+          var y1 = pT + vH - h1;
+          MX.svg('rect', { x: x1, y: y1, width: w1, height: h1, rx: 3, fill: i === selCat ? '#7c3aed' : '#14b8a6' }, barG);
+          MX.svg('text', { x: x1 + w1 / 2, y: y1 - 5, 'text-anchor': 'middle', fill: '#1e293b', 'font-size': 12, 'font-weight': 700 }, barG).textContent = String(data1A[i]);
+          MX.svg('text', { x: pL + i * vSlot + vSlot / 2, y: pT + vH + 18, 'text-anchor': 'middle', fill: '#334155', 'font-size': 11.5 }, axisG).textContent = c;
+        });
+      } else {
+        var bw2 = vSlot * 0.34;
+        cats.forEach(function(c, i){
+          var hA = (data1A[i] / maxVal) * vH;
+          var hB = (data1B[i] / maxVal) * vH;
+          var xA = pL + i * vSlot + vSlot / 2 - bw2 - 2;
+          var xB = pL + i * vSlot + vSlot / 2 + 2;
+          MX.svg('rect', { x: xA, y: pT + vH - hA, width: bw2, height: hA, rx: 2, fill: '#2563eb' }, barG);
+          MX.svg('rect', { x: xB, y: pT + vH - hB, width: bw2, height: hB, rx: 2, fill: '#f59e0b' }, barG);
+          MX.svg('text', { x: xA + bw2 / 2, y: pT + vH - hA - 4, 'text-anchor': 'middle', fill: '#1e40af', 'font-size': 10.5, 'font-weight': 700 }, barG).textContent = String(data1A[i]);
+          MX.svg('text', { x: xB + bw2 / 2, y: pT + vH - hB - 4, 'text-anchor': 'middle', fill: '#b45309', 'font-size': 10.5, 'font-weight': 700 }, barG).textContent = String(data1B[i]);
+          MX.svg('text', { x: pL + i * vSlot + vSlot / 2, y: pT + vH + 18, 'text-anchor': 'middle', fill: '#334155', 'font-size': 11.5 }, axisG).textContent = c;
+        });
+        MX.svg('rect', { x: 390, y: 34, width: 12, height: 12, rx: 2, fill: '#2563eb' }, legG);
+        MX.svg('text', { x: 407, y: 44, fill: '#1e293b', 'font-size': 11.5 }, legG).textContent = 'Class 1A';
+        MX.svg('rect', { x: 472, y: 34, width: 12, height: 12, rx: 2, fill: '#f59e0b' }, legG);
+        MX.svg('text', { x: 489, y: 44, fill: '#1e293b', 'font-size': 11.5 }, legG).textContent = 'Class 1B';
+      }
+    }
+
+    var sumA = data1A.reduce(function(a, b){ return a + b; }, 0);
+    var sumB = data1B.reduce(function(a, b){ return a + b; }, 0);
+    var maxIdx = 0, minIdx = 0;
+    for (var i = 1; i < cats.length; i++){
+      if (data1A[i] > data1A[maxIdx]) maxIdx = i;
+      if (data1A[i] < data1A[minIdx]) minIdx = i;
+    }
+    var html = '<b>Class 1A Total:</b> ' + sumA + ' students<br>' +
+      '<b>1A Most popular:</b> ' + cats[maxIdx] + ' (' + data1A[maxIdx] + ')<br>' +
+      '<b>1A Least popular:</b> ' + cats[minIdx] + ' (' + data1A[minIdx] + ')';
+    if (mode === 'compound'){
+      var diffMax = 0, diffIdx = 0;
+      cats.forEach(function(c, i){
+        var d = Math.abs(data1A[i] - data1B[i]);
+        if (d > diffMax){ diffMax = d; diffIdx = i; }
+      });
+      html += '<br><b>Class 1B Total:</b> ' + sumB + ' students<br>' +
+        '<b>Largest 1A vs 1B gap:</b> ' + cats[diffIdx] + ' (diff = ' + diffMax + ')';
+    }
+    out.innerHTML = html;
+  }
+
+  updateBtns();
+  draw();
+}
+
+/* ---------- Exploration 6.2B: Broken Line Graph Trend Explorer ---------- */
+function ex62b(){
+  var months = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul'];
+  var vals = [25, 35, 50, 45, 70, 85, 65];
+  var padL = 50, padR = 24, padT = 34, padB = 46;
+  var W = 560 - padL - padR, H = 320 - padT - padB;
+  var maxV = 100;
+
+  var ctl = document.getElementById('ex62b-ctl');
+  var svg = document.getElementById('ex62b-svg');
+  var out = document.getElementById('ex62b-out');
+
+  [
+    { label: 'Steady Rise', arr: [20, 30, 42, 55, 68, 80, 92] },
+    { label: 'Summer Peak', arr: [25, 35, 50, 45, 70, 85, 65] },
+    { label: 'Drop & Recovery', arr: [80, 75, 45, 30, 40, 65, 85] }
+  ].forEach(function(p){
+    var b = MX.el('button', { 'class': 'btn ghost sm', type: 'button' }, p.label);
+    b.addEventListener('click', function(){ vals = p.arr.slice(); draw(); });
+    ctl.appendChild(b);
+  });
+
+  var gridG = MX.svg('g', null, svg);
+  var segG = MX.svg('g', null, svg);
+  var lblG = MX.svg('g', null, svg);
+  var dotG = MX.svg('g', null, svg);
+
+  for (var yv = 0; yv <= maxV; yv += 20){
+    var yy = padT + H - (yv / maxV) * H;
+    MX.svg('line', { x1: padL, y1: yy, x2: padL + W, y2: yy, 'class': 'gridline' }, gridG);
+    MX.svg('text', { x: padL - 8, y: yy + 4, 'text-anchor': 'end', fill: '#64748b', 'font-size': 11 }, gridG).textContent = String(yv);
+  }
+  MX.svg('line', { x1: padL, y1: padT, x2: padL, y2: padT + H, stroke: '#475569', 'stroke-width': 1.5 }, gridG);
+  MX.svg('line', { x1: padL, y1: padT + H, x2: padL + W, y2: padT + H, stroke: '#475569', 'stroke-width': 1.5 }, gridG);
+  MX.svg('text', { x: 280, y: 20, 'text-anchor': 'middle', fill: '#1e293b', 'font-size': 13, 'font-weight': 700 }, gridG).textContent = 'Tuck Shop Monthly Sales (Bottles)';
+  MX.svg('text', { x: 14, y: padT + H / 2, transform: 'rotate(-90 14 ' + (padT + H / 2) + ')', 'text-anchor': 'middle', fill: '#475569', 'font-size': 11 }, gridG).textContent = 'Bottles sold';
+
+  function ptX(i){ return padL + (i / (months.length - 1)) * W; }
+  function ptY(v){ return padT + H - (v / maxV) * H; }
+
+  months.forEach(function(m, i){
+    var x = ptX(i);
+    MX.svg('line', { x1: x, y1: padT, x2: x, y2: padT + H, 'class': 'gridline' }, gridG);
+    MX.svg('text', { x: x, y: padT + H + 18, 'text-anchor': 'middle', fill: '#334155', 'font-size': 12 }, gridG).textContent = m;
+  });
+
+  var handles = [], valTexts = [];
+  months.forEach(function(m, i){
+    var vt = MX.svg('text', { x: ptX(i), y: ptY(vals[i]) - 12, 'text-anchor': 'middle', fill: '#1e293b', 'font-size': 11.5, 'font-weight': 700 }, lblG);
+    valTexts.push(vt);
+    var h = MX.svg('circle', { cx: ptX(i), cy: ptY(vals[i]), r: 8, 'class': 'handle' }, dotG);
+    handles.push(h);
+    MX.draggable(svg, h, {
+      constrain: function(x, y){
+        return { x: ptX(i), y: MX.clamp(y, padT, padT + H) };
+      },
+      onMove: function(x, y){
+        var raw = ((padT + H - y) / H) * maxV;
+        vals[i] = Math.round(raw / 5) * 5;
+        draw();
+      }
+    });
+  });
+
+  function draw(){
+    MX.clear(segG);
+    var bestRise = -999, riseIdx = -1, bestDrop = 999, dropIdx = -1;
+    for (var i = 0; i < months.length - 1; i++){
+      var diff = vals[i + 1] - vals[i];
+      if (diff > bestRise){ bestRise = diff; riseIdx = i; }
+      if (diff < bestDrop){ bestDrop = diff; dropIdx = i; }
+    }
+    for (var j = 0; j < months.length - 1; j++){
+      var diff2 = vals[j + 1] - vals[j];
+      var col = '#2563eb';
+      if (diff2 > 0 && j === riseIdx) col = '#16a34a';
+      else if (diff2 < 0 && j === dropIdx) col = '#dc2626';
+      MX.svg('line', {
+        x1: ptX(j), y1: ptY(vals[j]),
+        x2: ptX(j + 1), y2: ptY(vals[j + 1]),
+        stroke: col, 'stroke-width': (j === riseIdx && diff2 > 0) || (j === dropIdx && diff2 < 0) ? 3.5 : 2.5
+      }, segG);
+    }
+    months.forEach(function(m, i){
+      var y = ptY(vals[i]);
+      MX.attr(handles[i], { cy: y });
+      MX.attr(valTexts[i], { y: y - 12 });
+      valTexts[i].textContent = String(vals[i]);
+    });
+
+    var overall = vals[vals.length - 1] - vals[0];
+    var html = '<b>Steepest rise:</b> ' + (bestRise > 0 ? '<span class="ok-text">' + months[riseIdx] + ' &rarr; ' + months[riseIdx + 1] + ' (+' + bestRise + ')</span>' : 'None') + '<br>' +
+      '<b>Steepest drop:</b> ' + (bestDrop < 0 ? '<span class="bad-text">' + months[dropIdx] + ' &rarr; ' + months[dropIdx + 1] + ' (&minus;' + Math.abs(bestDrop) + ')</span>' : 'None') + '<br>' +
+      '<b>Overall (Jan &rarr; Jul):</b> ' + (overall >= 0 ? '+' + overall : '&minus;' + Math.abs(overall)) + ' bottles' +
+      '<table><tr><th>Month</th><th>Sales</th><th>Change</th></tr>';
+    months.forEach(function(m, i){
+      var ch = i === 0 ? '&mdash;' : (vals[i] - vals[i - 1] >= 0 ? '+' + (vals[i] - vals[i - 1]) : '&minus;' + Math.abs(vals[i] - vals[i - 1]));
+      html += '<tr><td>' + m + '</td><td>' + vals[i] + '</td><td>' + ch + '</td></tr>';
+    });
+    html += '</table>';
+    out.innerHTML = html;
+  }
+
+  draw();
+}
+
+/* ---------- Exploration 6.2C: Dual-Axis Combination Chart Explorer ---------- */
+function ex62c(){
+  var months = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+  var rain = [30, 40, 80, 150, 290, 490, 390, 450, 320, 120, 40, 30];
+  var temp = [16.5, 17.5, 19.5, 23.0, 26.5, 28.5, 29.0, 28.8, 28.0, 25.5, 22.0, 18.0];
+  var sel = 6; /* July (0-based 6) */
+  var showBars = true, showLine = true, showGuides = true;
+
+  var ctl = document.getElementById('ex62c-ctl');
+  var svg = document.getElementById('ex62c-svg');
+  var out = document.getElementById('ex62c-out');
+
+  var gridG = MX.svg('g', null, svg);
+  var barG = MX.svg('g', null, svg);
+  var lineG = MX.svg('g', null, svg);
+  var guideG = MX.svg('g', null, svg);
+  var axisG = MX.svg('g', null, svg);
+
+  function mkToggle(label, getVal, setVal){
+    var b = MX.el('button', { 'class': 'btn sm ' + (getVal() ? 'active' : 'ghost'), type: 'button' }, label);
+    b.addEventListener('click', function(){
+      setVal(!getVal());
+      b.className = 'btn sm ' + (getVal() ? 'active' : 'ghost');
+      draw();
+    });
+    ctl.appendChild(b);
+  }
+  mkToggle('Rainfall Bars (Left)', function(){ return showBars; }, function(v){ showBars = v; });
+  mkToggle('Temp Line (Right)', function(){ return showLine; }, function(v){ showLine = v; });
+  mkToggle('Axis Guide Lines', function(){ return showGuides; }, function(v){ showGuides = v; });
+
+  var sl = MX.slider(ctl, {
+    label: 'Inspect month:', min: 1, max: 12, step: 1, value: sel + 1, silent: true,
+    format: function(v){ return months[v - 1]; },
+    onInput: function(v){ sel = v - 1; draw(); }
+  });
+
+  function draw(){
+    MX.clear(gridG); MX.clear(barG); MX.clear(lineG); MX.clear(guideG); MX.clear(axisG);
+    var pL = 56, pR = 56, pT = 40, pB = 46;
+    var W = 600 - pL - pR, H = 340 - pT - pB;
+
+    MX.svg('text', { x: 300, y: 20, 'text-anchor': 'middle', fill: '#1e293b', 'font-size': 13, 'font-weight': 700 }, axisG).textContent = 'Hong Kong Monthly Rainfall & Mean Temperature';
+
+    for (var i = 0; i <= 5; i++){
+      var yy = pT + H - (i / 5) * H;
+      MX.svg('line', { x1: pL, y1: yy, x2: pL + W, y2: yy, 'class': 'gridline' }, gridG);
+      MX.svg('text', { x: pL - 8, y: yy + 4, 'text-anchor': 'end', fill: '#2563eb', 'font-size': 11, 'font-weight': 600 }, axisG).textContent = String(i * 100);
+      MX.svg('text', { x: pL + W + 8, y: yy + 4, 'text-anchor': 'start', fill: '#dc2626', 'font-size': 11, 'font-weight': 600 }, axisG).textContent = String(10 + i * 5);
+    }
+
+    MX.svg('line', { x1: pL, y1: pT, x2: pL, y2: pT + H, stroke: '#2563eb', 'stroke-width': 1.8 }, axisG);
+    MX.svg('line', { x1: pL + W, y1: pT, x2: pL + W, y2: pT + H, stroke: '#dc2626', 'stroke-width': 1.8 }, axisG);
+    MX.svg('line', { x1: pL, y1: pT + H, x2: pL + W, y2: pT + H, stroke: '#475569', 'stroke-width': 1.5 }, axisG);
+
+    MX.svg('text', { x: 16, y: pT + H / 2, transform: 'rotate(-90 16 ' + (pT + H / 2) + ')', 'text-anchor': 'middle', fill: '#2563eb', 'font-size': 11.5, 'font-weight': 700 }, axisG).textContent = 'Rainfall (mm)';
+    MX.svg('text', { x: 584, y: pT + H / 2, transform: 'rotate(-90 584 ' + (pT + H / 2) + ')', 'text-anchor': 'middle', fill: '#dc2626', 'font-size': 11.5, 'font-weight': 700 }, axisG).textContent = 'Mean Temperature (\u00B0C)';
+
+    var slot = W / 12, bw = slot * 0.56;
+    function rainY(r){ return pT + H - (r / 500) * H; }
+    function tempY(t){ return pT + H - ((t - 10) / 25) * H; }
+    function midX(idx){ return pL + idx * slot + slot / 2; }
+
+    /* Background click targets per month */
+    months.forEach(function(m, idx){
+      var hit = MX.svg('rect', {
+        x: pL + idx * slot, y: pT, width: slot, height: H,
+        fill: idx === sel ? '#f1f5f9' : 'transparent', style: 'cursor:pointer'
+      }, gridG);
+      hit.addEventListener('click', function(){
+        sel = idx;
+        sl.value = idx + 1;
+        sl.refresh();
+      });
+      MX.svg('text', { x: midX(idx), y: pT + H + 18, 'text-anchor': 'middle', fill: idx === sel ? '#0f172a' : '#475569', 'font-size': 11, 'font-weight': idx === sel ? 700 : 400 }, axisG).textContent = m;
+    });
+
+    if (showBars){
+      months.forEach(function(m, idx){
+        var ry = rainY(rain[idx]);
+        var bar = MX.svg('rect', {
+          x: midX(idx) - bw / 2, y: ry, width: bw, height: pT + H - ry, rx: 2,
+          fill: '#3b82f6', 'fill-opacity': idx === sel ? 0.92 : 0.45,
+          stroke: idx === sel ? '#1d4ed8' : 'none', 'stroke-width': 1.5,
+          style: 'cursor:pointer'
+        }, barG);
+        bar.addEventListener('click', function(){ sel = idx; sl.value = idx + 1; sl.refresh(); });
+      });
+    }
+
+    if (showLine){
+      var pts = months.map(function(m, idx){ return midX(idx) + ',' + tempY(temp[idx]); }).join(' ');
+      MX.svg('polyline', { points: pts, fill: 'none', stroke: '#dc2626', 'stroke-width': 2.5 }, lineG);
+      months.forEach(function(m, idx){
+        var dot = MX.svg('circle', {
+          cx: midX(idx), cy: tempY(temp[idx]), r: idx === sel ? 6.5 : 4,
+          fill: idx === sel ? '#dc2626' : '#ffffff', stroke: '#dc2626', 'stroke-width': 2.2,
+          style: 'cursor:pointer'
+        }, lineG);
+        dot.addEventListener('click', function(){ sel = idx; sl.value = idx + 1; sl.refresh(); });
+      });
+    }
+
+    if (showGuides){
+      var sx = midX(sel);
+      if (showBars){
+        var ryS = rainY(rain[sel]);
+        MX.svg('line', { x1: pL, y1: ryS, x2: sx, y2: ryS, stroke: '#1d4ed8', 'stroke-width': 1.8, 'stroke-dasharray': '5,4' }, guideG);
+        MX.svg('circle', { cx: pL, cy: ryS, r: 4, fill: '#1d4ed8' }, guideG);
+        MX.svg('text', { x: sx, y: ryS - 6, 'text-anchor': 'middle', fill: '#1d4ed8', 'font-size': 11, 'font-weight': 700 }, guideG).textContent = rain[sel] + ' mm';
+      }
+      if (showLine){
+        var tyS = tempY(temp[sel]);
+        MX.svg('line', { x1: sx, y1: tyS, x2: pL + W, y2: tyS, stroke: '#dc2626', 'stroke-width': 1.8, 'stroke-dasharray': '5,4' }, guideG);
+        MX.svg('circle', { cx: pL + W, cy: tyS, r: 4, fill: '#dc2626' }, guideG);
+        MX.svg('text', { x: sx, y: tyS - 9, 'text-anchor': 'middle', fill: '#dc2626', 'font-size': 11, 'font-weight': 700 }, guideG).textContent = temp[sel].toFixed(1) + '\u00B0C';
+      }
+    }
+
+    /* Legend */
+    MX.svg('rect', { x: 155, y: 318, width: 14, height: 10, rx: 2, fill: '#3b82f6', 'fill-opacity': 0.8 }, axisG);
+    MX.svg('text', { x: 174, y: 327, fill: '#1e293b', 'font-size': 11 }, axisG).textContent = 'Rainfall (Left axis)';
+    MX.svg('line', { x1: 310, y1: 323, x2: 332, y2: 323, stroke: '#dc2626', 'stroke-width': 2.5 }, axisG);
+    MX.svg('circle', { cx: 321, cy: 323, r: 3.5, fill: '#dc2626' }, axisG);
+    MX.svg('text', { x: 338, y: 327, fill: '#1e293b', 'font-size': 11 }, axisG).textContent = 'Mean Temp (Right axis)';
+
+    out.innerHTML = '<b>Selected Month:</b> ' + months[sel] + '<br>' +
+      '<span class="hl1">Rainfall (Left axis):</span> ' + rain[sel] + ' mm<br>' +
+      '<span class="hl2">Mean Temp (Right axis):</span> ' + temp[sel].toFixed(1) + ' &deg;C<br>' +
+      '<hr style="border:0;border-top:1px solid var(--line);margin:8px 0">' +
+      '<b>Wettest:</b> Jun (490 mm) &middot; <b>Driest:</b> Jan &amp; Dec (30 mm)<br>' +
+      '<b>Hottest:</b> Jul (29.0 &deg;C) &middot; <b>Coolest:</b> Jan (16.5 &deg;C)';
+  }
+
+  draw();
+}
+
+/* ---------- Exploration 6.2D: Interactive Pie Chart Builder ---------- */
+function ex62d(){
+  var cats = [
+    { name: 'MTR', val: 12, col: '#2563eb' },
+    { name: 'Bus', val: 9, col: '#16a34a' },
+    { name: 'Minibus', val: 6, col: '#f59e0b' },
+    { name: 'Walking', val: 9, col: '#dc2626' }
+  ];
+  var lblMode = 'both'; /* 'deg' | 'pct' | 'both' */
+  var ctl = document.getElementById('ex62d-ctl');
+  var svg = document.getElementById('ex62d-svg');
+  var out = document.getElementById('ex62d-out');
+
+  var modeWrap = MX.el('div', { 'class': 'btn-grp' });
+  modeWrap.appendChild(MX.el('span', { 'class': 'ctl-label' }, 'Sector labels:'));
+  var mBtns = {};
+  [
+    { id: 'deg', text: 'Angles (&deg;)' },
+    { id: 'pct', text: 'Percentages (%)' },
+    { id: 'both', text: 'Both' }
+  ].forEach(function(m){
+    var b = MX.el('button', { 'class': 'btn sm ' + (lblMode === m.id ? 'active' : 'ghost'), type: 'button' }, m.text);
+    b.addEventListener('click', function(){
+      lblMode = m.id;
+      for (var k in mBtns) mBtns[k].className = 'btn sm ' + (lblMode === k ? 'active' : 'ghost');
+      draw();
+    });
+    mBtns[m.id] = b;
+    modeWrap.appendChild(b);
+  });
+  ctl.appendChild(modeWrap);
+
+  var pieG = MX.svg('g', null, svg);
+  var lblG = MX.svg('g', null, svg);
+
+  cats.forEach(function(c){
+    MX.slider(ctl, {
+      label: c.name + ':', min: 1, max: 20, step: 1, value: c.val, silent: true,
+      onInput: function(v){ c.val = v; draw(); }
+    });
+  });
+
+  function draw(){
+    MX.clear(pieG); MX.clear(lblG);
+    var total = cats.reduce(function(s, c){ return s + c.val; }, 0);
+    var cx = 210, cy = 175, r = 122;
+    MX.svg('text', { x: 210, y: 24, 'text-anchor': 'middle', fill: '#1e293b', 'font-size': 13.5, 'font-weight': 700 }, lblG).textContent = 'Transport to School (Total = ' + total + ' students)';
+
+    var ang = -Math.PI / 2;
+    var rows = '';
+    cats.forEach(function(c){
+      var frac = c.val / total;
+      var deg = frac * 360;
+      var pct = frac * 100;
+      var sweep = frac * 2 * Math.PI;
+      var end = ang + sweep;
+      var x1 = cx + r * Math.cos(ang), y1 = cy + r * Math.sin(ang);
+      var x2 = cx + r * Math.cos(end), y2 = cy + r * Math.sin(end);
+      var large = sweep > Math.PI ? 1 : 0;
+      var d = 'M ' + cx + ' ' + cy + ' L ' + x1.toFixed(2) + ' ' + y1.toFixed(2) + ' A ' + r + ' ' + r + ' 0 ' + large + ' 1 ' + x2.toFixed(2) + ' ' + y2.toFixed(2) + ' Z';
+      MX.svg('path', { d: d, fill: c.col, 'fill-opacity': 0.85, stroke: '#ffffff', 'stroke-width': 2 }, pieG);
+
+      var mid = ang + sweep / 2;
+      var dist = sweep >= 0.42 ? r * 0.62 : r * 1.17;
+      var lx = cx + dist * Math.cos(mid), ly = cy + dist * Math.sin(mid);
+      var txtCol = sweep >= 0.42 ? '#ffffff' : '#1e293b';
+      var t1 = MX.svg('text', { x: lx, y: ly - 3, 'text-anchor': 'middle', fill: txtCol, 'font-size': 11.5, 'font-weight': 700 }, lblG);
+      t1.textContent = c.name;
+      var subStr = lblMode === 'deg' ? MX.round(deg, 1) + '\u00B0' :
+                   lblMode === 'pct' ? MX.round(pct, 1) + '%' :
+                   MX.round(deg, 1) + '\u00B0 (' + MX.round(pct, 1) + '%)';
+      var t2 = MX.svg('text', { x: lx, y: ly + 12, 'text-anchor': 'middle', fill: txtCol, 'font-size': 10.5 }, lblG);
+      t2.textContent = subStr;
+
+      rows += '<tr><td><span style="display:inline-block;width:10px;height:10px;border-radius:2px;background:' + c.col + ';margin-right:6px"></span>' + c.name + '</td>' +
+        '<td>' + c.val + '</td><td>' + MX.num(deg, 1) + '&deg;</td><td>' + MX.num(pct, 1) + '%</td></tr>';
+      ang = end;
+    });
+    MX.svg('circle', { cx: cx, cy: cy, r: 3, fill: '#ffffff' }, lblG);
+
+    out.innerHTML = '<table><tr><th>Mode</th><th>Freq</th><th>Angle</th><th>%</th></tr>' + rows +
+      '<tr><th>Total</th><th>' + total + '</th><th>360&deg;</th><th>100%</th></tr></table>';
+  }
+
+  draw();
+}
+
+/* ---------- Exploration 6.3A: Stem-and-Leaf Diagram Explorer ---------- */
+function ex63a(){
+  var presets = {
+    marks: {
+      title: 'Maths Quiz Marks (out of 100)',
+      key: '4 | 2 means 42 marks',
+      stemLabel: 'Stem (tens)',
+      leafLabel: 'Leaf (units)',
+      vals: [65, 42, 78, 54, 81, 63, 72, 59, 48, 67, 74, 85, 61, 52, 78, 69, 80, 71]
+    },
+    heights: {
+      title: 'S1 Students\u2019 Heights (cm)',
+      key: '14 | 3 means 143 cm',
+      stemLabel: 'Stem (10 cm)',
+      leafLabel: 'Leaf (1 cm)',
+      vals: [152, 143, 164, 158, 171, 149, 155, 162, 150, 167, 147, 158, 160, 174, 153, 165, 156, 161]
+    }
+  };
+  var curKey = 'marks';
+  var sorted = true;
+  var hlMode = 'none'; /* 'none' | 'minmax' | 'median' | 'modal' */
+  var clickedVal = null;
+
+  var ctl = document.getElementById('ex63a-ctl');
+  var svg = document.getElementById('ex63a-svg');
+  var out = document.getElementById('ex63a-out');
+
+  var dsWrap = MX.el('div', { 'class': 'btn-grp' });
+  dsWrap.appendChild(MX.el('span', { 'class': 'ctl-label' }, 'Dataset:'));
+  var bMarks = MX.el('button', { 'class': 'btn sm active', type: 'button' }, 'Quiz Marks (2-digit)');
+  var bHts = MX.el('button', { 'class': 'btn sm ghost', type: 'button' }, 'Heights cm (3-digit)');
+  bMarks.addEventListener('click', function(){ curKey = 'marks'; clickedVal = null; bMarks.className = 'btn sm active'; bHts.className = 'btn sm ghost'; draw(); });
+  bHts.addEventListener('click', function(){ curKey = 'heights'; clickedVal = null; bHts.className = 'btn sm active'; bMarks.className = 'btn sm ghost'; draw(); });
+  dsWrap.appendChild(bMarks); dsWrap.appendChild(bHts);
+  ctl.appendChild(dsWrap);
+
+  var sortBtn = MX.el('button', { 'class': 'btn sm active', type: 'button' }, 'Order: Final (Sorted)');
+  sortBtn.addEventListener('click', function(){
+    sorted = !sorted;
+    sortBtn.textContent = sorted ? 'Order: Final (Sorted)' : 'Order: Draft (Unsorted)';
+    sortBtn.className = 'btn sm ' + (sorted ? 'active' : 'ghost');
+    draw();
+  });
+  ctl.appendChild(sortBtn);
+
+  var hlWrap = MX.el('div', { 'class': 'btn-grp' });
+  hlWrap.appendChild(MX.el('span', { 'class': 'ctl-label' }, 'Highlight:'));
+  var hlBtns = {};
+  [
+    { id: 'none', label: 'None' },
+    { id: 'minmax', label: 'Min & Max' },
+    { id: 'median', label: 'Median' },
+    { id: 'modal', label: 'Largest Stem' }
+  ].forEach(function(h){
+    var b = MX.el('button', { 'class': 'btn sm ' + (hlMode === h.id ? 'active' : 'ghost'), type: 'button' }, h.label);
+    b.addEventListener('click', function(){
+      hlMode = h.id;
+      for (var k in hlBtns) hlBtns[k].className = 'btn sm ' + (hlMode === k ? 'active' : 'ghost');
+      draw();
+    });
+    hlBtns[h.id] = b;
+    hlWrap.appendChild(b);
+  });
+  ctl.appendChild(hlWrap);
+
+  function draw(){
+    MX.clear(svg);
+    var ds = presets[curKey];
+    var vals = ds.vals.slice();
+    var asc = vals.slice().sort(function(a, b){ return a - b; });
+    var minV = asc[0], maxV = asc[asc.length - 1];
+    var medLow = asc[Math.floor((asc.length - 1) / 2)];
+    var medHigh = asc[Math.ceil((asc.length - 1) / 2)];
+
+    var minStem = Math.floor(minV / 10), maxStem = Math.floor(maxV / 10);
+    var rows = [];
+    var bestLen = 0, modalStem = minStem;
+    for (var st = minStem; st <= maxStem; st++){
+      var leaves = [];
+      vals.forEach(function(v){ if (Math.floor(v / 10) === st) leaves.push(v % 10); });
+      if (sorted) leaves.sort(function(a, b){ return a - b; });
+      if (leaves.length > bestLen){ bestLen = leaves.length; modalStem = st; }
+      rows.push({ stem: st, leaves: leaves });
+    }
+
+    MX.svg('text', { x: 24, y: 26, fill: '#1e293b', 'font-size': 14, 'font-weight': 700 }, svg).textContent = ds.title;
+    MX.svg('text', { x: 24, y: 46, fill: '#0f766e', 'font-size': 12, 'font-weight': 600 }, svg).textContent = 'Key: ' + ds.key;
+
+    MX.svg('text', { x: 95, y: 74, 'text-anchor': 'end', fill: '#475569', 'font-size': 12, 'font-weight': 700 }, svg).textContent = ds.stemLabel;
+    MX.svg('text', { x: 122, y: 74, 'text-anchor': 'start', fill: '#475569', 'font-size': 12, 'font-weight': 700 }, svg).textContent = ds.leafLabel;
+    MX.svg('line', { x1: 24, y1: 82, x2: 530, y2: 82, stroke: '#94a3b8', 'stroke-width': 1.5 }, svg);
+    MX.svg('line', { x1: 108, y1: 58, x2: 108, y2: 90 + rows.length * 36, stroke: '#475569', 'stroke-width': 2.2 }, svg);
+
+    rows.forEach(function(r, ri){
+      var y = 110 + ri * 36;
+      if (hlMode === 'modal' && r.stem === modalStem){
+        MX.svg('rect', { x: 24, y: y - 20, width: 506, height: 28, rx: 6, fill: '#fef3c7' }, svg);
+      }
+      MX.svg('text', { x: 95, y: y, 'text-anchor': 'end', fill: '#1e293b', 'font-size': 16, 'font-weight': 700, 'font-family': 'Consolas, monospace' }, svg).textContent = String(r.stem);
+
+      r.leaves.forEach(function(lf, li){
+        var lx = 128 + li * 32;
+        var full = r.stem * 10 + lf;
+        var pillCol = null, txtCol = '#1e293b';
+        if (clickedVal === full){ pillCol = '#2563eb'; txtCol = '#ffffff'; }
+        else if (hlMode === 'minmax' && (full === minV || full === maxV)){ pillCol = full === minV ? '#dc2626' : '#16a34a'; txtCol = '#ffffff'; }
+        else if (hlMode === 'median' && (full === medLow || full === medHigh)){ pillCol = '#7c3aed'; txtCol = '#ffffff'; }
+
+        if (pillCol){
+          MX.svg('rect', { x: lx - 8, y: y - 16, width: 24, height: 22, rx: 5, fill: pillCol }, svg);
+        }
+        var t = MX.svg('text', {
+          x: lx + 4, y: y, 'text-anchor': 'middle', fill: txtCol,
+          'font-size': 16, 'font-weight': pillCol ? 700 : 500, 'font-family': 'Consolas, monospace',
+          style: 'cursor:pointer'
+        }, svg);
+        t.textContent = String(lf);
+        t.addEventListener('click', function(){ clickedVal = full; draw(); });
+      });
+    });
+
+    var med = medianOf(vals);
+    out.innerHTML = '<b>Total data:</b> ' + vals.length + '<br>' +
+      '<b>Minimum:</b> ' + minV + ' &middot; <b>Maximum:</b> ' + maxV + '<br>' +
+      '<b>Range:</b> ' + (maxV - minV) + ' &middot; <b>Median:</b> ' + MX.num(med, 1) + '<br>' +
+      '<b>Clicked datum:</b> ' + (clickedVal !== null ? '<span class="hl1">' + clickedVal + '</span>' : 'Click any leaf digit in the diagram');
+  }
+
+  draw();
+}
+
+/* ---------- Exploration 6.3B: Back-to-Back Stem-and-Leaf Explorer ---------- */
+function ex63b(){
+  var base1A = [34, 42, 45, 48, 51, 53, 53, 56, 59, 61, 64, 67, 72, 75, 81];
+  var draft1A = [53, 34, 67, 45, 72, 48, 59, 81, 42, 61, 56, 75, 51, 64, 53];
+  var base1B = [41, 46, 49, 52, 55, 58, 60, 62, 65, 68, 70, 74, 77, 80, 84];
+  var draft1B = [62, 41, 77, 55, 84, 49, 68, 52, 70, 60, 46, 80, 58, 74, 65];
+
+  var sorted = true;
+  var showMarkers = true;
+  var shiftB = 0;
+
+  var ctl = document.getElementById('ex63b-ctl');
+  var svg = document.getElementById('ex63b-svg');
+  var out = document.getElementById('ex63b-out');
+
+  var sortBtn = MX.el('button', { 'class': 'btn sm active', type: 'button' }, 'Sorted Outward');
+  sortBtn.addEventListener('click', function(){
+    sorted = !sorted;
+    sortBtn.textContent = sorted ? 'Sorted Outward' : 'Unsorted Draft';
+    sortBtn.className = 'btn sm ' + (sorted ? 'active' : 'ghost');
+    draw();
+  });
+  ctl.appendChild(sortBtn);
+
+  var mkBtn = MX.el('button', { 'class': 'btn sm active', type: 'button' }, 'Highlight Min/Med/Max');
+  mkBtn.addEventListener('click', function(){
+    showMarkers = !showMarkers;
+    mkBtn.className = 'btn sm ' + (showMarkers ? 'active' : 'ghost');
+    draw();
+  });
+  ctl.appendChild(mkBtn);
+
+  MX.slider(ctl, {
+    label: 'Shift 1B:', min: -15, max: 15, step: 5, value: 0, silent: true,
+    format: function(v){ return (v > 0 ? '+' + v : (v < 0 ? '&minus;' + Math.abs(v) : '0')); },
+    onInput: function(v){ shiftB = v; draw(); }
+  });
+
+  function draw(){
+    MX.clear(svg);
+    var arrA = (sorted ? base1A : draft1A).slice();
+    var arrB = (sorted ? base1B : draft1B).map(function(v){ return MX.clamp(v + shiftB, 20, 99); });
+
+    var ascA = arrA.slice().sort(function(a, b){ return a - b; });
+    var ascB = arrB.slice().sort(function(a, b){ return a - b; });
+    var minA = ascA[0], maxA = ascA[ascA.length - 1], medA = medianOf(ascA);
+    var minB = ascB[0], maxB = ascB[ascB.length - 1], medB = medianOf(ascB);
+
+    var allVals = ascA.concat(ascB);
+    var minStem = Math.floor(Math.min.apply(null, allVals) / 10);
+    var maxStem = Math.floor(Math.max.apply(null, allVals) / 10);
+
+    MX.svg('text', { x: 300, y: 24, 'text-anchor': 'middle', fill: '#1e293b', 'font-size': 13.5, 'font-weight': 700 }, svg).textContent = '1-Minute Rope Skipping Counts (Class 1A vs Class 1B)';
+    MX.svg('text', { x: 300, y: 42, 'text-anchor': 'middle', fill: '#0f766e', 'font-size': 11.5, 'font-weight': 600 }, svg).textContent = 'Key: 5 | 3 means 53 skips (read outward from central stem)';
+
+    MX.svg('text', { x: 245, y: 66, 'text-anchor': 'end', fill: '#2563eb', 'font-size': 12.5, 'font-weight': 700 }, svg).textContent = 'Class 1A (Leaf)';
+    MX.svg('text', { x: 300, y: 66, 'text-anchor': 'middle', fill: '#334155', 'font-size': 12.5, 'font-weight': 700 }, svg).textContent = 'Stem';
+    MX.svg('text', { x: 355, y: 66, 'text-anchor': 'start', fill: '#d97706', 'font-size': 12.5, 'font-weight': 700 }, svg).textContent = 'Class 1B (Leaf)';
+
+    var topY = 74, rowH = 30;
+    var stemCount = maxStem - minStem + 1;
+    MX.svg('line', { x1: 30, y1: topY, x2: 570, y2: topY, stroke: '#94a3b8', 'stroke-width': 1.5 }, svg);
+    MX.svg('line', { x1: 274, y1: 52, x2: 274, y2: topY + stemCount * rowH + 8, stroke: '#475569', 'stroke-width': 2 }, svg);
+    MX.svg('line', { x1: 326, y1: 52, x2: 326, y2: topY + stemCount * rowH + 8, stroke: '#475569', 'stroke-width': 2 }, svg);
+
+    for (var st = minStem; st <= maxStem; st++){
+      var y = topY + (st - minStem + 1) * rowH - 6;
+      MX.svg('text', { x: 300, y: y, 'text-anchor': 'middle', fill: '#1e293b', 'font-size': 15, 'font-weight': 700, 'font-family': 'Consolas, monospace' }, svg).textContent = String(st);
+
+      var lA = [], lB = [];
+      arrA.forEach(function(v){ if (Math.floor(v / 10) === st) lA.push(v % 10); });
+      arrB.forEach(function(v){ if (Math.floor(v / 10) === st) lB.push(v % 10); });
+      if (sorted){
+        lA.sort(function(a, b){ return a - b; });
+        lB.sort(function(a, b){ return a - b; });
+      }
+
+      /* Left side: index 0 sits closest to stem (right-to-left outward) */
+      lA.forEach(function(lf, i){
+        var lx = 256 - i * 24;
+        var full = st * 10 + lf;
+        var col = null;
+        if (showMarkers){
+          if (full === minA || full === maxA) col = '#dc2626';
+          else if (full === medA) col = '#2563eb';
+        }
+        if (col) MX.svg('rect', { x: lx - 9, y: y - 14, width: 18, height: 19, rx: 4, fill: col }, svg);
+        MX.svg('text', { x: lx, y: y, 'text-anchor': 'middle', fill: col ? '#ffffff' : '#1e293b', 'font-size': 14.5, 'font-weight': col ? 700 : 500, 'font-family': 'Consolas, monospace' }, svg).textContent = String(lf);
+      });
+
+      /* Right side: index 0 sits closest to stem (left-to-right outward) */
+      lB.forEach(function(lf, i){
+        var lx = 344 + i * 24;
+        var full = st * 10 + lf;
+        var col = null;
+        if (showMarkers){
+          if (full === minB || full === maxB) col = '#dc2626';
+          else if (full === medB) col = '#d97706';
+        }
+        if (col) MX.svg('rect', { x: lx - 9, y: y - 14, width: 18, height: 19, rx: 4, fill: col }, svg);
+        MX.svg('text', { x: lx, y: y, 'text-anchor': 'middle', fill: col ? '#ffffff' : '#1e293b', 'font-size': 14.5, 'font-weight': col ? 700 : 500, 'font-family': 'Consolas, monospace' }, svg).textContent = String(lf);
+      });
+    }
+
+    var comp = medB > medA ? 'Class 1B has a higher median.' : (medB < medA ? 'Class 1A has a higher median.' : 'Both classes have the same median.');
+    out.innerHTML = '<table><tr><th>Measure</th><th class="hl1">Class 1A</th><th class="hl4">Class 1B</th></tr>' +
+      '<tr><td>Count</td><td>' + arrA.length + '</td><td>' + arrB.length + '</td></tr>' +
+      '<tr><td>Minimum</td><td>' + minA + '</td><td>' + minB + '</td></tr>' +
+      '<tr><td>Median</td><td>' + medA + '</td><td>' + medB + '</td></tr>' +
+      '<tr><td>Maximum</td><td>' + maxA + '</td><td>' + maxB + '</td></tr>' +
+      '<tr><td>Range</td><td>' + (maxA - minA) + '</td><td>' + (maxB - minB) + '</td></tr></table>' +
+      '<p style="margin:6px 0 0;font-size:.9rem"><b>Comparison:</b> ' + comp + '</p>';
+  }
+
+  draw();
+}
+
+/* ---------- Quick checks ---------- */
+function quizzes(){
+  MX.quiz('q6-1', [
+    { level: 1,
+      question_html: 'Which of the following is <b>continuous data</b>?',
+      options: [
+        'The number of siblings each student has',
+        'The shoe sizes of S1 students',
+        'The weight of each schoolbag (in kg)',
+        'The number of rainy days in June'
+      ],
+      answer: 2,
+      solution_html: 'Weight is obtained by measuring and can take any value within a range (e.g. <span class="math">3.45 kg</span>), so it is continuous data. The other three are obtained by counting or take only specific distinct values.' },
+    { level: 1,
+      question_html: 'A frequency distribution table records the favourite fruits of <span class="math">40</span> students: Apple (<span class="math">12</span>), Banana (<span class="math">9</span>), Orange (<span class="math"><i>x</i></span>), Mango (<span class="math">6</span>). Find the value of <span class="math"><i>x</i></span>.',
+      answer: 13,
+      solution_html: 'Total frequency = <span class="math">40</span>, so <span class="math"><i>x</i> = 40 &minus; 12 &minus; 9 &minus; 6 = 13</span>.' },
+    { level: 2,
+      question_html: 'A teacher records the heights (to the nearest cm) of <span class="math">120</span> students, ranging from <span class="math">138 cm</span> to <span class="math">177 cm</span>. Which of the following is the <b>most appropriate</b> way to group these data?',
+      options: [
+        '2 groups of width 20 cm',
+        '5 groups of width 8 cm',
+        '20 groups of width 2 cm',
+        '40 groups of width 1 cm'
+      ],
+      answer: 1,
+      solution_html: 'The range is <span class="math">177 &minus; 138 = 39 cm</span>. Grouping into about <span class="math">5</span> to <span class="math">8</span> equal groups (here <span class="math">5</span> groups of width <span class="math">8 cm</span>) shows the distribution clearly without hiding patterns or creating too many tiny groups.' },
+    { level: 2,
+      question_html: 'The waiting times (in minutes) of <span class="math">25</span> patients at a clinic are grouped as: <span class="math">0 &le; <i>t</i> &lt; 5</span> (freq <span class="math">4</span>), <span class="math">5 &le; <i>t</i> &lt; 10</span> (freq <span class="math">9</span>), <span class="math">10 &le; <i>t</i> &lt; 15</span> (freq <span class="math">7</span>), <span class="math">15 &le; <i>t</i> &lt; 20</span> (freq <span class="math">5</span>). What percentage of the patients waited <b>10 minutes or more</b>?',
+      answer: 48, unit_html: '%',
+      solution_html: 'Patients waiting <span class="math">10</span> min or more = <span class="math">7 + 5 = 12</span>. Percentage = <span class="frac"><span>12</span><span>25</span></span> &times; 100% = <span class="math">48%</span>.' }
+  ]);
+
+  MX.quiz('q6-2ab', [
+    { level: 1,
+      question_html: 'Which statistical chart is <b>most suitable</b> for showing the trend of Hong Kong&rsquo;s monthly mean temperature from January to December?',
+      options: [
+        'Pie chart',
+        'Broken line graph',
+        'Horizontal bar chart',
+        'Stem-and-leaf diagram'
+      ],
+      answer: 1,
+      solution_html: 'A <b>broken line graph</b> joins consecutive data points over time, making rises, falls, and rates of change easy to read.' },
+    { level: 1,
+      question_html: 'A compound bar chart compares the number of books read by Class 1A and Class 1B over three months: Jan (1A: <span class="math">24</span>, 1B: <span class="math">18</span>), Feb (1A: <span class="math">30</span>, 1B: <span class="math">35</span>), Mar (1A: <span class="math">26</span>, 1B: <span class="math">29</span>). Find the <b>total</b> number of books read by Class 1B.',
+      answer: 82, unit_html: 'books',
+      solution_html: 'Total for Class 1B = <span class="math">18 + 35 + 29 = 82</span> books.' },
+    { level: 2,
+      question_html: 'A broken line graph shows monthly ice-cream sales: May (<span class="math">120</span>), Jun (<span class="math">210</span>), Jul (<span class="math">340</span>), Aug (<span class="math">360</span>), Sep (<span class="math">200</span>). During which period was the <b>rate of increase</b> the greatest?',
+      options: [
+        'May to June',
+        'June to July',
+        'July to August',
+        'August to September'
+      ],
+      answer: 1,
+      solution_html: 'Changes: May&rarr;Jun = <span class="math">+90</span>; Jun&rarr;Jul = <span class="math">+130</span>; Jul&rarr;Aug = <span class="math">+20</span>; Aug&rarr;Sep = <span class="math">&minus;160</span>. The steepest rise is from <b>June to July</b> (<span class="math">+130</span>).' },
+    { level: 2,
+      question_html: 'Using the same ice-cream sales data above (May: <span class="math">120</span>, Jun: <span class="math">210</span>), find the percentage increase in sales from May to June.',
+      answer: 75, unit_html: '%',
+      solution_html: 'Increase = <span class="math">210 &minus; 120 = 90</span>. Percentage increase = <span class="frac"><span>90</span><span>120</span></span> &times; 100% = <span class="math">75%</span>.' }
+  ]);
+
+  MX.quiz('q6-2cd', [
+    { level: 1,
+      question_html: 'In a combination chart showing monthly rainfall (bars, left vertical axis) and monthly mean temperature (broken line, right vertical axis), which axis should you read to find the mean temperature in July?',
+      options: [
+        'The left vertical axis',
+        'The right vertical axis',
+        'The horizontal axis',
+        'Either vertical axis gives the same reading'
+      ],
+      answer: 1,
+      solution_html: 'The broken line represents mean temperature, which corresponds to the <b>right vertical axis</b>.' },
+    { level: 1,
+      question_html: 'In a survey of <span class="math">60</span> students about their favourite season, <span class="math">15</span> students chose Autumn. Find the angle at the centre of the sector representing Autumn in a pie chart.',
+      answer: 90, unit_html: '&deg;',
+      solution_html: 'Angle at centre = <span class="frac"><span>15</span><span>60</span></span> &times; 360&deg; = <span class="math">90&deg;</span>.' },
+    { level: 2,
+      question_html: 'In a pie chart showing a student&rsquo;s monthly spending, the sector for <b>Food</b> has an angle at the centre of <span class="math">144&deg;</span>. If the student spends <span class="math">HK&#36;480</span> on Food, find the <b>total</b> monthly spending (in HK&#36;).',
+      answer: 1200,
+      solution_html: 'Food accounts for <span class="frac"><span>144&deg;</span><span>360&deg;</span></span> = <span class="frac"><span>2</span><span>5</span></span> of the total. Thus Total = <span class="math">HK&#36;480 &times; <span class="frac"><span>360</span><span>144</span></span> = HK&#36;1200</span>.' },
+    { level: 2,
+      question_html: 'In a combination chart of a caf&eacute;&rsquo;s cold drinks sold (bars, left axis) and daily temperature (line, right axis): Mon (<span class="math">80</span> cups, <span class="math">20&deg;C</span>), Tue (<span class="math">95</span> cups, <span class="math">22&deg;C</span>), Wed (<span class="math">110</span> cups, <span class="math">25&deg;C</span>), Thu (<span class="math">140</span> cups, <span class="math">28&deg;C</span>), Fri (<span class="math">125</span> cups, <span class="math">26&deg;C</span>). Find the difference in cups sold between the <b>hottest day</b> and the <b>coolest day</b>.',
+      answer: 60, unit_html: 'cups',
+      solution_html: 'Hottest day = Thursday (<span class="math">28&deg;C</span>, <span class="math">140</span> cups). Coolest day = Monday (<span class="math">20&deg;C</span>, <span class="math">80</span> cups). Difference = <span class="math">140 &minus; 80 = 60</span> cups.' }
+  ]);
+
+  MX.quiz('q6-3', [
+    { level: 1,
+      question_html: 'Which of the following is a key advantage of a <b>stem-and-leaf diagram</b> over a grouped frequency distribution table?',
+      options: [
+        'It shows trends over time more clearly',
+        'It retains all original data values',
+        'It uses sector angles to show percentages',
+        'It does not require a key'
+      ],
+      answer: 1,
+      solution_html: 'A stem-and-leaf diagram <b>retains every original datum</b> while also displaying the shape and order of the distribution.' },
+    { level: 1,
+      question_html: 'In a stem-and-leaf diagram of students&rsquo; heights (Key: <span class="math">14 | 2</span> means <span class="math">142 cm</span>), the rows are: Stem <span class="math">14</span>: <span class="math">3 &nbsp; 7</span>; Stem <span class="math">15</span>: <span class="math">0 &nbsp; 2 &nbsp; 2 &nbsp; 5 &nbsp; 8</span>; Stem <span class="math">16</span>: <span class="math">1 &nbsp; 4 &nbsp; 9</span>. Find the difference between the tallest and shortest heights.',
+      answer: 26, unit_html: 'cm',
+      solution_html: 'Tallest = <span class="math">169 cm</span>, Shortest = <span class="math">143 cm</span>. Difference = <span class="math">169 &minus; 143 = 26 cm</span>.' },
+    { level: 2,
+      question_html: 'In a stem-and-leaf diagram of <span class="math">20</span> test marks (Key: <span class="math">5 | 2</span> means <span class="math">52</span> marks), the leaves are: Stem <span class="math">5</span>: <span class="math">2 &nbsp; 4 &nbsp; 7 &nbsp; 9</span>; Stem <span class="math">6</span>: <span class="math">0 &nbsp; 1 &nbsp; 3 &nbsp; 5 &nbsp; 8 &nbsp; 9</span>; Stem <span class="math">7</span>: <span class="math">1 &nbsp; 4 &nbsp; 6 &nbsp; 7 &nbsp; 8 &nbsp; 9</span>; Stem <span class="math">8</span>: <span class="math">0 &nbsp; 3 &nbsp; 5 &nbsp; 8</span>. What percentage of the students scored <span class="math">75</span> marks or above?',
+      answer: 40, unit_html: '%',
+      solution_html: 'Marks <span class="math">&ge; 75</span> are <span class="math">76, 77, 78, 79, 80, 83, 85, 88</span> (<span class="math">8</span> students out of <span class="math">20</span>). Percentage = <span class="frac"><span>8</span><span>20</span></span> &times; 100% = <span class="math">40%</span>.' },
+    { level: 2,
+      question_html: 'A back-to-back stem-and-leaf diagram shows the <span class="math">50 m</span> swimming times (in <span class="math">s</span>) of Boys (left) and Girls (right), with Key <span class="math">3 | 2</span> meaning <span class="math">32 s</span>:<br>Stem <span class="math">2</span>: Boys <span class="math">9 &nbsp; 8</span> | <span class="math">2</span> | Girls <span class="math">6 &nbsp; 9</span><br>Stem <span class="math">3</span>: Boys <span class="math">6 &nbsp; 4 &nbsp; 1 &nbsp; 0</span> | <span class="math">3</span> | Girls <span class="math">0 &nbsp; 2 &nbsp; 5 &nbsp; 7</span><br>Stem <span class="math">4</span>: Boys <span class="math">2</span> | <span class="math">4</span> | Girls <span class="math">1 &nbsp; 4</span><br>Which of the following statements is <b>true</b>?',
+      options: [
+        'The slowest boy took 42 s and the fastest girl took 29 s.',
+        'The left-side leaves are wrong because 9 should be closer to stem 2 than 8.',
+        'The fastest swimmer overall is a girl (26 s), while the fastest boy took 28 s.',
+        'More boys than girls took part in the test.'
+      ],
+      answer: 2,
+      solution_html: 'Reading outward from the stem: Boys&rsquo; times are <span class="math">28, 29, 30, 31, 34, 36, 42</span> s (<span class="math">7</span> boys, fastest <span class="math">28 s</span>); Girls&rsquo; times are <span class="math">26, 29, 30, 32, 35, 37, 41, 44</span> s (<span class="math">8</span> girls, fastest <span class="math">26 s</span>). Thus C is true.' }
+  ]);
+}
+
+[ex61a, ex61b, ex62a, ex62b, ex62c, ex62d, ex63a, ex63b, quizzes].forEach(function(f){
+  try { f(); } catch (e) { MX.reportError(f.name + ': ' + e.message); }
+});
+})();
+</script>
+</body>
+</html>

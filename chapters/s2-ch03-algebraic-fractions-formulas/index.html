@@ -35,6 +35,7 @@
   --warn:#b45309;--warn:light-dark(#b45309,#fbbf24);
   --warn-bg:#fef3c7;--warn-bg:light-dark(#fef3c7,#451a03);
   --explore:#7c3aed;--explore:light-dark(#7c3aed,#a78bfa);
+  --explore-btn:#7c3aed;--explore-btn:light-dark(#7c3aed,#6d28d9);
   --explore-bg:#f5f3ff;--explore-bg:light-dark(#f5f3ff,#1e1635);
   --explore-border:#ddd6fe;--explore-border:light-dark(#ddd6fe,#4c1d95);
   --think-border:#e9d5ff;--think-border:light-dark(#e9d5ff,#5b21b6);
@@ -118,8 +119,9 @@ main>.sec:not(:first-child){content-visibility:auto;contain-intrinsic-size:auto 
 @container (max-width:560px){.stage{flex-direction:column}.stage .side{width:100%}}
 .controls{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;margin:10px 0}
 .slider{display:flex;align-items:center;gap:8px;font-size:.95rem}
-.slider input[type=range]{width:170px;accent-color:var(--explore)}
-.sl-val{min-width:3.2em;font-weight:600;font-variant-numeric:tabular-nums}
+.sl-lab{white-space:nowrap}
+.slider input[type=range]{width:145px;max-width:100%;accent-color:var(--explore)}
+.sl-val{min-width:3.2em;font-weight:600;font-variant-numeric:tabular-nums;white-space:nowrap}
 .readout{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:10px 14px;font-variant-numeric:tabular-nums;margin:8px 0}
 .readout table{border-collapse:collapse}
 .readout td,.readout th{padding:3px 10px;border-bottom:1px solid var(--line);text-align:left}
@@ -170,8 +172,9 @@ table.data th{background:var(--surface-2)}
 .ggb-card .btn{background:var(--ggb);border-color:var(--ggb);color:#fff}
 .ggb-card .btn.ghost{background:var(--surface);color:var(--ggb)}
 .ggb-note{color:var(--muted);font-size:.8rem}
-.ggb-frame{margin-top:12px;overflow:auto;background:#ffffff;border-radius:10px}
-.ggb-frame iframe{display:block;border:0;max-width:100%}
+.ggb-frame{margin-top:12px;overflow:hidden;background:#ffffff;border:1px solid var(--line);border-radius:10px;position:relative;max-width:100%}
+.ggb-frame iframe{display:block;border:0;max-width:none;transform-origin:0 0}
+.ggb-scale-note{font-size:.78rem;color:var(--muted);margin-top:6px}
 /* ---------- Quick-check quiz ---------- */
 .quiz{border:1px solid var(--line);border-radius:var(--radius);padding:14px 16px;margin:18px 0;background:var(--surface-2)}
 .quiz-head{font-weight:700;color:var(--ok);margin-bottom:6px}
@@ -206,12 +209,15 @@ table.data th{background:var(--surface-2)}
 .btn-group{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
 .btn.chip{background:var(--surface);color:var(--ink);border:1.5px solid var(--border-strong);border-radius:999px;padding:4px 12px;font-size:.85rem}
 .btn.chip:hover{border-color:var(--ch);color:var(--ch)}
-.btn.chip.on{background:var(--ch);border-color:var(--ch);color:#fff}
+.btn.chip.on{background:var(--ch2);border-color:var(--ch2);color:#fff}
 .cancel{position:relative;display:inline-block;padding:0 2px;color:var(--c2);text-decoration:line-through 2px var(--c2)}
 .step-list{list-style:none;margin:6px 0;padding:0}
 .step-list li{padding:6px 10px;border-radius:8px;border:1px solid var(--line);background:var(--surface-2);margin-bottom:6px;font-size:.92rem}
 .step-list li.cur{border-color:var(--ch);background:var(--tint)}
-.step-badge{display:inline-block;font-size:.75rem;font-weight:700;padding:1px 7px;border-radius:999px;background:var(--ch);color:#fff;margin-right:6px}
+.step-badge{display:inline-block;font-size:.75rem;font-weight:700;padding:1px 7px;border-radius:999px;background:var(--ch2);color:#fff;margin-right:6px}
+.op-msg{margin-top:6px;padding:6px 10px;border-radius:8px;font-size:.88rem;border:1px solid var(--line);background:var(--surface-2)}
+.op-msg.ok{background:var(--ok-bg);border-color:var(--ok);color:var(--ok)}
+.op-msg.bad{background:var(--bad-bg);border-color:var(--bad);color:var(--bad)}
 .warn-pill{display:inline-block;padding:2px 8px;border-radius:999px;background:var(--bad-bg);color:var(--bad);font-size:.82rem;font-weight:600}
 .ok-pill{display:inline-block;padding:2px 8px;border-radius:999px;background:var(--ok-bg);color:var(--ok);font-size:.82rem;font-weight:600}
 .ex-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px;margin-top:8px}
@@ -219,6 +225,11 @@ table.data th{background:var(--surface-2)}
 .formula-card-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(195px,1fr));gap:10px;margin:10px 0}
 .f-card{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:8px 12px}
 .f-card b{display:block;font-size:.88rem;color:var(--muted);margin-bottom:2px}
+.ctl-label{font-size:.85rem;font-weight:600;color:var(--muted);margin-right:4px;white-space:nowrap}
+.op-bar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 14px;margin:8px 0}
+.op-bar .btn-group{margin:0;align-items:center}
+.op-actions{padding-left:12px;border-left:1px solid var(--line)}
+@media (max-width:640px){.op-actions{padding-left:0;border-left:0}}
 </style>
 </head>
 <body data-chapter="s2-ch03-algebraic-fractions-formulas" style="--ch:#ec4899;--ch2:#be185d">
@@ -300,24 +311,30 @@ table.data th{background:var(--surface-2)}
         <div class="ex-grid">
           <div class="ex-col">
             <p><b>(a)</b> <span class="math"><span class="frac"><span>12<i>x</i><sup>3</sup><i>y</i></span><span>18<i>x</i><i>y</i><sup>2</sup></span></span></span></p>
-            <p><span class="math">= <span class="frac"><span>6<i>xy</i> &middot; 2<i>x</i><sup>2</sup></span><span>6<i>xy</i> &middot; 3<i>y</i></span></span></span> &nbsp; <span class="pill">cancel <span class="math">6<i>xy</i></span></span></p>
-            <p><span class="math">= <span class="frac"><span>2<i>x</i><sup>2</sup></span><span>3<i>y</i></span></span></span></p>
+            <details class="hint">
+              <summary>Show step-by-step solution</summary>
+              <p><span class="math">= <span class="frac"><span>6<i>xy</i> &middot; 2<i>x</i><sup>2</sup></span><span>6<i>xy</i> &middot; 3<i>y</i></span></span></span> &nbsp; <span class="pill">cancel <span class="math">6<i>xy</i></span></span></p>
+              <p><span class="math">= <span class="frac"><span>2<i>x</i><sup>2</sup></span><span>3<i>y</i></span></span></span></p>
+            </details>
           </div>
           <div class="ex-col">
             <p><b>(b)</b> <span class="math"><span class="frac"><span><i>x</i><sup>2</sup> &minus; 9</span><span>6 &minus; 2<i>x</i></span></span></span></p>
-            <p><span class="math">= <span class="frac"><span>(<i>x</i> &minus; 3)(<i>x</i> + 3)</span><span>2(3 &minus; <i>x</i>)</span></span></span> &nbsp; <span class="pill">factorize</span></p>
-            <p><span class="math">= <span class="frac"><span>(<i>x</i> &minus; 3)(<i>x</i> + 3)</span><span>&minus;2(<i>x</i> &minus; 3)</span></span></span> &nbsp; <span class="pill"><span class="math">3 &minus; <i>x</i> = &minus;(<i>x</i> &minus; 3)</span></span></p>
-            <p><span class="math">= &minus;<span class="frac"><span><i>x</i> + 3</span><span>2</span></span></span></p>
+            <details class="hint">
+              <summary>Show step-by-step solution</summary>
+              <p><span class="math">= <span class="frac"><span>(<i>x</i> &minus; 3)(<i>x</i> + 3)</span><span>2(3 &minus; <i>x</i>)</span></span></span> &nbsp; <span class="pill">factorize</span></p>
+              <p><span class="math">= <span class="frac"><span>(<i>x</i> &minus; 3)(<i>x</i> + 3)</span><span>&minus;2(<i>x</i> &minus; 3)</span></span></span> &nbsp; <span class="pill"><span class="math">3 &minus; <i>x</i> = &minus;(<i>x</i> &minus; 3)</span></span></p>
+              <p><span class="math">= &minus;<span class="frac"><span><i>x</i> + 3</span><span>2</span></span></span></p>
+            </details>
           </div>
         </div>
       </div>
 
-      <div class="ggb-card" data-ggb="shqbrmvg" data-title="Algebraic Fraction Simplification Practice" data-author="Gabriel Cheow" data-h="500">
+      <div class="ggb-card" data-ggb="shqbrmvg" data-title="Algebraic Fraction Simplification Practice" data-author="Gabriel Cheow" data-w="450" data-h="300">
         <p>Practise simplifying algebraic fractions step by step. Factorize both numerator and denominator before cancelling common factors.</p>
       </div>
 
-      <div class="ggb-card" data-ggb="T5xn4MHV" data-title="Simplifying rational expressions" data-author="Camilleri" data-h="500">
-        <p>Generate rational expressions and check how quadratic and linear factors cancel to leave the simplest form.</p>
+      <div class="ggb-card" data-ggb="T5xn4MHV" data-title="Simplifying rational expressions" data-author="Camilleri" data-w="1447" data-h="615">
+        <p>Generate rational expressions and check how quadratic and linear factors cancel to leave the simplest form. Note: if a question includes a general 3-term quadratic (S3 topic), click <b>New Problem</b> until you get a common-factor or difference-of-squares expression; use <b>Open on geogebra.org</b> on small tablets.</p>
       </div>
 
       <div data-quiz="q3-1a"></div>
@@ -355,19 +372,25 @@ table.data th{background:var(--surface-2)}
         <div class="ex-grid">
           <div class="ex-col">
             <p><b>(a)</b> <span class="math"><span class="frac"><span>3<i>a</i></span><span><i>a</i> &minus; 2</span></span> &times; <span class="frac"><span><i>a</i><sup>2</sup> &minus; 4</span><span>6<i>a</i><sup>2</sup></span></span></span></p>
-            <p><span class="math">= <span class="frac"><span>3<i>a</i></span><span><i>a</i> &minus; 2</span></span> &times; <span class="frac"><span>(<i>a</i> &minus; 2)(<i>a</i> + 2)</span><span>6<i>a</i><sup>2</sup></span></span></span></p>
-            <p><span class="math">= <span class="frac"><span><i>a</i> + 2</span><span>2<i>a</i></span></span></span> &nbsp; <span class="pill">cancel <span class="math">3<i>a</i></span> and <span class="math">(<i>a</i> &minus; 2)</span></span></p>
+            <details class="hint">
+              <summary>Show step-by-step solution</summary>
+              <p><span class="math">= <span class="frac"><span>3<i>a</i></span><span><i>a</i> &minus; 2</span></span> &times; <span class="frac"><span>(<i>a</i> &minus; 2)(<i>a</i> + 2)</span><span>6<i>a</i><sup>2</sup></span></span></span></p>
+              <p><span class="math">= <span class="frac"><span><i>a</i> + 2</span><span>2<i>a</i></span></span></span> &nbsp; <span class="pill">cancel <span class="math">3<i>a</i></span> and <span class="math">(<i>a</i> &minus; 2)</span></span></p>
+            </details>
           </div>
           <div class="ex-col">
             <p><b>(b)</b> <span class="math"><span class="frac"><span><i>x</i><sup>2</sup> &minus; 1</span><span>2<i>x</i></span></span> &divide; <span class="frac"><span><i>x</i> + 1</span><span>4<i>x</i><sup>2</sup></span></span></span></p>
-            <p><span class="math">= <span class="frac"><span>(<i>x</i> &minus; 1)(<i>x</i> + 1)</span><span>2<i>x</i></span></span> &times; <span class="frac"><span>4<i>x</i><sup>2</sup></span><span><i>x</i> + 1</span></span></span></p>
-            <p><span class="math">= 2<i>x</i>(<i>x</i> &minus; 1)</span> &nbsp; <span class="pill">cancel <span class="math">2<i>x</i></span> and <span class="math">(<i>x</i> + 1)</span></span></p>
+            <details class="hint">
+              <summary>Show step-by-step solution</summary>
+              <p><span class="math">= <span class="frac"><span>(<i>x</i> &minus; 1)(<i>x</i> + 1)</span><span>2<i>x</i></span></span> &times; <span class="frac"><span>4<i>x</i><sup>2</sup></span><span><i>x</i> + 1</span></span></span></p>
+              <p><span class="math">= 2<i>x</i>(<i>x</i> &minus; 1)</span> &nbsp; <span class="pill">cancel <span class="math">2<i>x</i></span> and <span class="math">(<i>x</i> + 1)</span></span></p>
+            </details>
           </div>
         </div>
       </div>
 
-      <div class="ggb-card" data-ggb="t8mwjr58" data-title="Multiplication and Division of Rational Expressions" data-author="Pedro Arraiza" data-h="500">
-        <p>Practise multiplying and dividing algebraic fractions. Remember to factorize completely before cross-cancelling.</p>
+      <div class="ggb-card" data-ggb="t8mwjr58" data-title="Multiplication and Division of Rational Expressions" data-author="Pedro Arraiza" data-w="1504" data-h="808">
+        <p>Practise multiplying and dividing algebraic fractions. Remember to factorize completely before cross-cancelling. On mobile phones or small tablets, use <b>Open on geogebra.org</b> for larger controls.</p>
       </div>
 
       <div data-quiz="q3-1b"></div>
@@ -410,19 +433,36 @@ table.data th{background:var(--surface-2)}
         <div class="ex-grid">
           <div class="ex-col">
             <p><b>(a)</b> <span class="math"><span class="frac"><span>2</span><span>3<i>x</i></span></span> + <span class="frac"><span>5</span><span>4<i>x</i><sup>2</sup></span></span></span></p>
-            <p>L.C.M. of <span class="math">3<i>x</i></span> and <span class="math">4<i>x</i><sup>2</sup></span> is <span class="math">12<i>x</i><sup>2</sup></span>.</p>
-            <p><span class="math">= <span class="frac"><span>2(4<i>x</i>)</span><span>12<i>x</i><sup>2</sup></span></span> + <span class="frac"><span>5(3)</span><span>12<i>x</i><sup>2</sup></span></span> = <span class="frac"><span>8<i>x</i> + 15</span><span>12<i>x</i><sup>2</sup></span></span></span></p>
+            <details class="hint">
+              <summary>Show step-by-step solution</summary>
+              <p>L.C.M. of <span class="math">3<i>x</i></span> and <span class="math">4<i>x</i><sup>2</sup></span> is <span class="math">12<i>x</i><sup>2</sup></span>.</p>
+              <p><span class="math">= <span class="frac"><span>2(4<i>x</i>)</span><span>12<i>x</i><sup>2</sup></span></span> + <span class="frac"><span>5(3)</span><span>12<i>x</i><sup>2</sup></span></span> = <span class="frac"><span>8<i>x</i> + 15</span><span>12<i>x</i><sup>2</sup></span></span></span></p>
+            </details>
           </div>
           <div class="ex-col">
             <p><b>(b)</b> <span class="math"><span class="frac"><span>5</span><span><i>x</i> &minus; 2</span></span> + <span class="frac"><span>3</span><span>2 &minus; <i>x</i></span></span></span></p>
-            <p>Since <span class="math">2 &minus; <i>x</i> = &minus;(<i>x</i> &minus; 2)</span>:</p>
-            <p><span class="math">= <span class="frac"><span>5</span><span><i>x</i> &minus; 2</span></span> &minus; <span class="frac"><span>3</span><span><i>x</i> &minus; 2</span></span> = <span class="frac"><span>5 &minus; 3</span><span><i>x</i> &minus; 2</span></span> = <span class="frac"><span>2</span><span><i>x</i> &minus; 2</span></span></span></p>
+            <details class="hint">
+              <summary>Show step-by-step solution</summary>
+              <p>Since <span class="math">2 &minus; <i>x</i> = &minus;(<i>x</i> &minus; 2)</span>:</p>
+              <p><span class="math">= <span class="frac"><span>5</span><span><i>x</i> &minus; 2</span></span> &minus; <span class="frac"><span>3</span><span><i>x</i> &minus; 2</span></span> = <span class="frac"><span>5 &minus; 3</span><span><i>x</i> &minus; 2</span></span> = <span class="frac"><span>2</span><span><i>x</i> &minus; 2</span></span></span></p>
+            </details>
           </div>
         </div>
       </div>
 
-      <div class="ggb-card" data-ggb="xXrOaQeq" data-title="Algebraic Fractions Addition and Subtraction Practice" data-author="Hisham Amir" data-h="500">
-        <p>Practise adding and subtracting algebraic fractions with different denominators using the L.C.M. method.</p>
+      <div class="explore" id="card-app31c">
+        <h4>Exploration 3.1C-II &nbsp;Algebraic Fractions L.C.M. Step-by-Step Builder</h4>
+        <p class="task">Choose a tiered preset, step through the 4 stages to see color-coded denominator factor tiles and missing-factor multipliers, watch out for red minus-sign bracket warnings, and drag the <b>Check <span class="math"><i>x</i></span></b> slider (default <span class="math"><i>x</i> = 5</span>) to verify numeric equivalence and spot excluded values where a denominator equals <span class="math">0</span>.</p>
+        <div class="btn-group" id="app31c-presets" aria-label="Choose algebraic fraction preset"></div>
+        <div class="btn-group" id="app31c-steps" aria-label="LCM builder steps"></div>
+        <div class="stage">
+          <svg id="app31c" viewBox="0 0 600 310" aria-label="Algebraic fractions LCM step-by-step builder"></svg>
+          <div class="side">
+            <div class="readout" id="app31c-out"></div>
+            <div class="controls" id="app31c-ctl"></div>
+          </div>
+        </div>
+        <p class="think">How does factoring out <span class="math">&minus;1</span> turn the opposite-sign trap <span class="math">2 &minus; <i>x</i></span> into <span class="math">&minus;(<i>x</i> &minus; 2)</span>? Why should you always wrap the second numerator in brackets during subtraction?</p>
       </div>
 
       <div data-quiz="q3-1c"></div>
@@ -479,24 +519,26 @@ table.data th{background:var(--surface-2)}
       <div class="ex-grid">
         <div class="ex-col">
           <p><b>(a) Finding the subject:</b> Given <span class="math"><i>C</i> = <span class="frac"><span>5</span><span>9</span></span>(<i>F</i> &minus; 32)</span>, find <span class="math"><i>C</i></span> when <span class="math"><i>F</i> = 68</span>.</p>
-          <p><span class="math"><i>C</i> = <span class="frac"><span>5</span><span>9</span></span>(68 &minus; 32) = <span class="frac"><span>5</span><span>9</span></span> &times; 36 = 20</span> (&deg;C).</p>
+          <details class="hint">
+            <summary>Show step-by-step solution</summary>
+            <p><span class="math"><i>C</i> = <span class="frac"><span>5</span><span>9</span></span>(68 &minus; 32) = <span class="frac"><span>5</span><span>9</span></span> &times; 36 = 20</span> (&deg;C).</p>
+          </details>
         </div>
         <div class="ex-col">
           <p><b>(b) Finding another unknown:</b> The taxi fare <span class="math"><i>T</i></span> (in HK&#36;) for a trip of <span class="math"><i>d</i></span> km (<span class="math"><i>d</i> &gt; 2</span>) is <span class="math"><i>T</i> = 29 + 9(<i>d</i> &minus; 2)</span>. If <span class="math"><i>T</i> = 83</span>, find <span class="math"><i>d</i></span>.</p>
-          <p><span class="math">83 = 29 + 9(<i>d</i> &minus; 2) &rArr; 54 = 9(<i>d</i> &minus; 2) &rArr; <i>d</i> &minus; 2 = 6 &rArr; <i>d</i> = 8</span> km.</p>
+          <details class="hint">
+            <summary>Show step-by-step solution</summary>
+            <p><span class="math">83 = 29 + 9(<i>d</i> &minus; 2) &rArr; 54 = 9(<i>d</i> &minus; 2) &rArr; <i>d</i> &minus; 2 = 6 &rArr; <i>d</i> = 8</span> km.</p>
+          </details>
         </div>
       </div>
     </div>
 
-    <div class="ggb-card" data-ggb="dye7f4kf" data-title="Thermometer Conversion" data-author="Jennifer Moreno Calix" data-h="500">
-      <p>Explore Celsius and Fahrenheit conversions on an interactive thermometer applet.</p>
-    </div>
-
-    <div class="ggb-card" data-ggb="y2MTKKNK" data-title="Celsius to Fahrenheit" data-author="Bernhard Korjonen" data-h="480">
+    <div class="ggb-card" data-ggb="y2MTKKNK" data-title="Celsius to Fahrenheit" data-author="Bernhard Korjonen" data-w="1296" data-h="943">
       <p>Adjust the slider to compare corresponding values on the Celsius and Fahrenheit scales.</p>
     </div>
 
-    <div class="ggb-card" data-ggb="EGXHNadQ" data-title="Speed Distance Time Calculations" data-author="Mr_Stewart_Maths" data-h="500">
+    <div class="ggb-card" data-ggb="EGXHNadQ" data-title="Speed Distance Time Calculations" data-author="Mr_Stewart_Maths" data-w="702" data-h="491">
       <p>Practise substituting into the speed formula <span class="math"><i>v</i> = <span class="frac"><span><i>d</i></span><span><i>t</i></span></span></span> to find speed, distance or time.</p>
     </div>
 
@@ -543,26 +585,46 @@ table.data th{background:var(--surface-2)}
       <div class="ex-grid">
         <div class="ex-col">
           <p><b>(a)</b> Make <span class="math"><i>a</i></span> the subject of <span class="math"><i>A</i> = <span class="frac"><span>1</span><span>2</span></span>(<i>a</i> + <i>b</i>)<i>h</i></span>.</p>
-          <p><span class="math">2<i>A</i> = (<i>a</i> + <i>b</i>)<i>h</i></span> &nbsp; <span class="pill">&times; 2</span></p>
-          <p><span class="math"><span class="frac"><span>2<i>A</i></span><span><i>h</i></span></span> = <i>a</i> + <i>b</i></span> &nbsp; <span class="pill">&divide; <i>h</i></span></p>
-          <p><span class="math"><i>a</i> = <span class="frac"><span>2<i>A</i></span><span><i>h</i></span></span> &minus; <i>b</i></span> &nbsp; (or <span class="math"><span class="frac"><span>2<i>A</i> &minus; <i>bh</i></span><span><i>h</i></span></span></span>)</p>
+          <details class="hint">
+            <summary>Show step-by-step solution</summary>
+            <p><span class="math">2<i>A</i> = (<i>a</i> + <i>b</i>)<i>h</i></span> &nbsp; <span class="pill">&times; 2</span></p>
+            <p><span class="math"><span class="frac"><span>2<i>A</i></span><span><i>h</i></span></span> = <i>a</i> + <i>b</i></span> &nbsp; <span class="pill">&divide; <i>h</i></span></p>
+            <p><span class="math"><i>a</i> = <span class="frac"><span>2<i>A</i></span><span><i>h</i></span></span> &minus; <i>b</i></span> &nbsp; (or <span class="math"><span class="frac"><span>2<i>A</i> &minus; <i>bh</i></span><span><i>h</i></span></span></span>)</p>
+          </details>
         </div>
         <div class="ex-col">
           <p><b>(b) Level 2 (appears twice):</b> Make <span class="math"><i>x</i></span> the subject of <span class="math"><i>y</i> = <span class="frac"><span><i>x</i> + 1</span><span><i>x</i> &minus; 2</span></span></span>.</p>
-          <p><span class="math"><i>y</i>(<i>x</i> &minus; 2) = <i>x</i> + 1</span> &nbsp; <span class="pill">&times; (<i>x</i> &minus; 2)</span></p>
-          <p><span class="math"><i>xy</i> &minus; 2<i>y</i> = <i>x</i> + 1</span> &nbsp; <span class="pill">expand</span></p>
-          <p><span class="math"><i>xy</i> &minus; <i>x</i> = 2<i>y</i> + 1</span> &nbsp; <span class="pill">group <i>x</i></span></p>
-          <p><span class="math"><i>x</i>(<i>y</i> &minus; 1) = 2<i>y</i> + 1 &rArr; <i>x</i> = <span class="frac"><span>2<i>y</i> + 1</span><span><i>y</i> &minus; 1</span></span></span> &nbsp; (<span class="math"><i>y</i> &ne; 1</span>)</p>
+          <details class="hint">
+            <summary>Show step-by-step solution</summary>
+            <p><span class="math"><i>y</i>(<i>x</i> &minus; 2) = <i>x</i> + 1</span> &nbsp; <span class="pill">&times; (<i>x</i> &minus; 2)</span></p>
+            <p><span class="math"><i>xy</i> &minus; 2<i>y</i> = <i>x</i> + 1</span> &nbsp; <span class="pill">expand</span></p>
+            <p><span class="math"><i>xy</i> &minus; <i>x</i> = 2<i>y</i> + 1</span> &nbsp; <span class="pill">group <i>x</i></span></p>
+            <p><span class="math"><i>x</i>(<i>y</i> &minus; 1) = 2<i>y</i> + 1 &rArr; <i>x</i> = <span class="frac"><span>2<i>y</i> + 1</span><span><i>y</i> &minus; 1</span></span></span> &nbsp; (<span class="math"><i>y</i> &ne; 1</span>)</p>
+          </details>
         </div>
       </div>
     </div>
 
-    <div class="ggb-card" data-ggb="UhnFKzqV" data-title="Changing the Subject Practice Generator" data-author="Mark Beckwith" data-h="500">
-      <p>Generate practice questions on changing the subject of a formula and check your rearranged equation step by step.</p>
+    <div class="explore" id="card-app33">
+      <h4>Exploration 3.3B &nbsp;Changing the Subject Interactive Operation Studio</h4>
+      <p class="task">Pick a formula, then select the next valid algebraic operation to isolate the target subject step by step. Watch the balance transformation flow and live numeric substitution check confirm equivalence at every step!</p>
+      <div class="btn-group" id="app33-presets" aria-label="Choose formula preset"></div>
+      <div class="op-bar">
+        <div class="btn-group" id="app33-ops" aria-label="Choose next algebraic operation"></div>
+        <div class="btn-group op-actions" id="app33-actions" aria-label="Step and reset controls"></div>
+      </div>
+      <div class="stage">
+        <svg id="app33" viewBox="0 0 600 310" aria-label="Changing the subject transformation flow and balance diagram"></svg>
+        <div class="side">
+          <div class="readout" id="app33-out"></div>
+          <div class="controls" id="app33-ctl"></div>
+        </div>
+      </div>
+      <p class="think">When the target variable appears in two terms (such as <span class="math"><i>ax</i> + <i>b</i> = <i>cx</i> + <i>d</i></span> or <span class="math"><span class="frac"><span>1</span><span><i>f</i></span></span> = <span class="frac"><span>1</span><span><i>u</i></span></span> + <span class="frac"><span>1</span><span><i>v</i></span></span></span>), why do we group those terms on one side and factorize before dividing?</p>
     </div>
 
-    <div class="ggb-card" data-ggb="RsJsPprP" data-title="Literal Equations Proof Justification" data-author="Thomas Gebbie" data-h="500">
-      <p>Justify each algebraic step when solving a literal equation for a target variable.</p>
+    <div class="ggb-card" data-ggb="RsJsPprP" data-title="Literal Equations Proof Justification" data-author="Thomas Gebbie" data-w="500" data-h="450">
+      <p>Justify each algebraic step when solving a literal equation for a target variable. (Note: in HK textbooks, &ldquo;literal equations&rdquo; refers to <b>changing the subject of a formula</b>.)</p>
     </div>
 
     <div data-quiz="q3-3"></div>
@@ -698,10 +760,12 @@ MX.slider = function(parent, o){
   var inp = MX.el('input', { type: 'range', min: o.min, max: o.max, step: o.step || 1, value: o.value });
   var out = MX.el('output', { 'class': 'sl-val' });
   wrap.appendChild(inp); wrap.appendChild(out); p.appendChild(wrap);
-  function upd(){ var v = parseFloat(inp.value); out.innerHTML = o.format ? o.format(v) : String(v); if (o.onInput) o.onInput(v); }
+  function showVal(){ var v = parseFloat(inp.value); out.innerHTML = o.format ? o.format(v) : String(v); }
+  function upd(){ showVal(); if (o.onInput) o.onInput(parseFloat(inp.value)); }
   inp.addEventListener('input', upd);
   inp.refresh = upd;
-  if (!o.silent) upd();
+  showVal();
+  if (!o.silent && o.onInput) o.onInput(parseFloat(inp.value));
   return inp;
 };
 
@@ -794,7 +858,7 @@ MX.quiz = function(id, items){
 };
 
 /* ---- GeoGebra sample cards (lazy-loaded; page works fully offline without them) ----
-   <div class="ggb-card" data-ggb="MATERIAL_ID" data-title="..." data-author="..." data-h="520"><p>Task...</p></div> */
+   <div class="ggb-card" data-ggb="MATERIAL_ID" data-w="1000" data-h="690" data-title="..." data-author="..."><p>Task...</p></div> */
 MX.ggbInit = function(){
   MX.qa('.ggb-card[data-ggb]').forEach(function(c){
     if (c.getAttribute('data-ready')) return;
@@ -802,26 +866,70 @@ MX.ggbInit = function(){
     var id = c.getAttribute('data-ggb');
     var title = c.getAttribute('data-title') || 'GeoGebra applet';
     var author = c.getAttribute('data-author');
-    var h = parseInt(c.getAttribute('data-h') || '520', 10);
+    var rawW = parseInt(c.getAttribute('data-w') || '0', 10);
+    var nh = parseInt(c.getAttribute('data-h') || '520', 10);
+    var stb = c.getAttribute('data-stb') === '1';
+    var ai = c.getAttribute('data-ai') === '1';
+    var mb = c.getAttribute('data-mb') === '1';
+    var sri = c.getAttribute('data-sri') !== '0';
+    var sdz = c.getAttribute('data-sdz') !== '0';
     var url = 'https://www.geogebra.org/m/' + id;
     var task = c.innerHTML;
     c.innerHTML = '<div class="ggb-head"><span class="ggb-badge">GeoGebra</span><b></b>' + (author ? '<span class="ggb-by"></span>' : '') + '</div>' +
       '<div class="ggb-task">' + task + '</div>' +
       '<div class="ggb-actions"><button class="btn ggb-load" type="button">&#9654; Load applet here</button>' +
       '<a class="btn ghost" target="_blank" rel="noopener">Open on geogebra.org &#8599;</a><span class="ggb-note">Requires internet</span></div>' +
-      '<div class="ggb-frame" hidden></div>';
+      '<div class="ggb-frame" hidden></div><div class="ggb-scale-note" hidden></div>';
     c.querySelector('.ggb-head b').textContent = title;
     if (author) c.querySelector('.ggb-by').textContent = 'by ' + author;
     c.querySelector('a.btn').setAttribute('href', url);
     c.querySelector('.ggb-load').addEventListener('click', function(){
       var f = c.querySelector('.ggb-frame');
+      var note = c.querySelector('.ggb-scale-note');
       f.hidden = false;
-      var w = Math.max(300, Math.min(1000, Math.round(c.clientWidth - 34)));
-      var src = 'https://www.geogebra.org/material/iframe/id/' + id + '/width/' + w + '/height/' + h +
-        '/border/888888/sfsb/true/smb/false/stb/false/stbh/false/ai/false/asb/false/sri/false/rc/false/ld/false/sdz/false/ctl/false';
+      var availW = Math.max(260, Math.floor((c.clientWidth || 720) - 34));
+      var nw = rawW > 0 ? rawW : Math.max(850, Math.min(1000, availW));
+      var extraH = (stb ? 54 : 0) + (ai ? 46 : 0) + (mb ? 40 : 0);
+      var totalH = nh + extraH;
+      var src = 'https://www.geogebra.org/material/iframe/id/' + id + '/width/' + nw + '/height/' + totalH +
+        '/border/888888/sfsb/true/smb/' + (mb ? 'true' : 'false') +
+        '/stb/' + (stb ? 'true' : 'false') + '/stbh/false' +
+        '/ai/' + (ai ? 'true' : 'false') + '/asb/false' +
+        '/sri/' + (sri ? 'true' : 'false') + '/rc/false/ld/false' +
+        '/sdz/' + (sdz ? 'true' : 'false') + '/ctl/false';
       MX.clear(f);
-      var fr = MX.el('iframe', { src: src, width: w, height: h, allowfullscreen: '', title: title, loading: 'lazy' });
+      var fr = MX.el('iframe', { src: src, width: nw, height: totalH, allowfullscreen: '', title: title, loading: 'lazy' });
+      fr.style.width = nw + 'px';
+      fr.style.height = totalH + 'px';
       f.appendChild(fr);
+      function fit(){
+        if (f.hidden || !fr.parentNode) return;
+        var cur = Math.max(260, Math.floor((c.clientWidth || nw) - 34));
+        var sc = Math.min(1, cur / nw);
+        f.style.width = Math.round(nw * sc) + 'px';
+        f.style.height = Math.round(totalH * sc) + 'px';
+        fr.style.transform = sc < 0.999 ? 'scale(' + sc.toFixed(4) + ')' : 'none';
+        if (note){
+          if (sc < 0.65){
+            note.hidden = false;
+            note.textContent = 'Scaled to ' + Math.round(sc * 100) + '% to show full figure \u2014 use Fullscreen or Open on geogebra.org for larger controls.';
+          } else {
+            note.hidden = true;
+          }
+        }
+      }
+      c._mxFit = fit;
+      fit();
+      if (!c._mxFitWired){
+        c._mxFitWired = true;
+        if (window.ResizeObserver){
+          var ro = new ResizeObserver(function(){ if (c._mxFit) c._mxFit(); });
+          ro.observe(c);
+        } else {
+          var rt = null;
+          window.addEventListener('resize', function(){ clearTimeout(rt); rt = setTimeout(function(){ if (c._mxFit) c._mxFit(); }, 120); });
+        }
+      }
       this.innerHTML = '&#8635; Reload applet';
     });
   });
@@ -1309,7 +1417,7 @@ function ex31c(){
       evalFn: function(v){ return (v === 1 || v === -1) ? NaN : (v + 5) / ((v - 1) * (v + 1)); }
     },
     {
-      label: '5/(<i>x</i>&minus;2) + 3/(2&minus;<i>x</i>)',
+      label: '5/(<i>x</i> &minus; 2) + 3/(2 &minus; <i>x</i>)',
       op: '+', n1: '5', d1: 'x \u2212 2', n2: '3', d2: '2 \u2212 x',
       lcm: 'x \u2212 2', mult1: '1', mult2: '\u22121',
       eqN1: '5', eqN2: '(\u22123)',
@@ -1958,7 +2066,571 @@ function quizzes(){
   ]);
 }
 
-[ex31a, ex31b, ex31c, ex32a, ex32b, ex33, quizzes].forEach(function(f){
+/* ---------- Exploration 3.1C-II: Algebraic Fractions L.C.M. Step-by-Step Builder (app31c) ---------- */
+function app31c(){
+  var svg = document.getElementById('app31c');
+  var preBox = document.getElementById('app31c-presets');
+  var stepBox = document.getElementById('app31c-steps');
+  var out = document.getElementById('app31c-out');
+  var ctl = document.getElementById('app31c-ctl');
+  if (!svg || !preBox || !stepBox || !out || !ctl) return;
+
+  var cases = [
+    {
+      label: '2/(3<i>x</i>) + 5/(6<i>x</i>)',
+      tier: 'Tier 1: Common Monomial',
+      op: '+',
+      n1: '2', d1: '3x', n2: '5', d2: '6x',
+      d1Fac: ['3', 'x'], d2Fac: ['2', '3', 'x'], lcmFac: ['2', '3', 'x'],
+      d1FacStr: '3 \u00B7 x', d2FacStr: '2 \u00B7 3 \u00B7 x',
+      lcm: '6x', miss1: '2', miss2: '1',
+      eqN1: '2 \u00D7 2', eqN2: '5 \u00D7 1',
+      rawBracket: '4 + 5', expN: '9', expD: '6x',
+      simpN: '3', simpD: '2x', hasCancel: true,
+      s1Note: 'Factorize: 3x = 3 \u00B7 x and 6x = 2 \u00B7 3 \u00B7 x \u2192 L.C.M. = 6x',
+      s3Warn: '',
+      htmlOrig: MX.frac('2', '3<i>x</i>') + ' + ' + MX.frac('5', '6<i>x</i>'),
+      htmlLcm: '6<i>x</i>',
+      htmlAns: MX.frac('3', '2<i>x</i>'),
+      evalLHS: function(x){ return x === 0 ? NaN : 2 / (3 * x) + 5 / (6 * x); },
+      evalRHS: function(x){ return x === 0 ? NaN : 3 / (2 * x); }
+    },
+    {
+      label: '3/<i>x</i> + 2/(<i>x</i> + 1)',
+      tier: 'Tier 1: Coprime Denominators',
+      op: '+',
+      n1: '3', d1: 'x', n2: '2', d2: 'x + 1',
+      d1Fac: ['x'], d2Fac: ['(x + 1)'], lcmFac: ['x', '(x + 1)'],
+      d1FacStr: 'x', d2FacStr: '(x + 1)',
+      lcm: 'x(x + 1)', miss1: '(x + 1)', miss2: 'x',
+      eqN1: '3(x + 1)', eqN2: '2(x)',
+      rawBracket: '3(x + 1) + 2x', expN: '3x + 3 + 2x', expD: 'x(x + 1)',
+      simpN: '5x + 3', simpD: 'x(x + 1)', hasCancel: false,
+      s1Note: 'x and (x + 1) share no common factor \u2192 L.C.M. = x(x + 1)',
+      s3Warn: '',
+      htmlOrig: MX.frac('3', '<i>x</i>') + ' + ' + MX.frac('2', '<i>x</i> + 1'),
+      htmlLcm: '<i>x</i>(<i>x</i> + 1)',
+      htmlAns: MX.frac('5<i>x</i> + 3', '<i>x</i>(<i>x</i> + 1)'),
+      evalLHS: function(x){ return (x === 0 || x === -1) ? NaN : 3 / x + 2 / (x + 1); },
+      evalRHS: function(x){ return (x === 0 || x === -1) ? NaN : (5 * x + 3) / (x * (x + 1)); }
+    },
+    {
+      label: '3/(<i>x</i> + 1) &minus; 2/(<i>x</i> &minus; 1)',
+      tier: 'Tier 2: Linear Factors &amp; Minus Trap',
+      op: '\u2212',
+      n1: '3', d1: 'x + 1', n2: '2', d2: 'x \u2212 1',
+      d1Fac: ['(x + 1)'], d2Fac: ['(x \u2212 1)'], lcmFac: ['(x + 1)', '(x \u2212 1)'],
+      d1FacStr: '(x + 1)', d2FacStr: '(x \u2212 1)',
+      lcm: '(x + 1)(x \u2212 1)', miss1: '(x \u2212 1)', miss2: '(x + 1)',
+      eqN1: '3(x \u2212 1)', eqN2: '2(x + 1)',
+      rawBracket: '3(x \u2212 1) \u2212 2(x + 1)', expN: '3x \u2212 3 \u2212 2x \u2212 2', expD: '(x + 1)(x \u2212 1)',
+      simpN: 'x \u2212 5', simpD: '(x + 1)(x \u2212 1)', hasCancel: false,
+      s1Note: 'Distinct linear factors \u2192 L.C.M. = (x + 1)(x \u2212 1)',
+      s3Warn: 'Minus-sign bracket distribution: \u22122(x + 1) = \u22122x \u2212 2 (NOT \u22122x + 2!)',
+      htmlOrig: MX.frac('3', '<i>x</i> + 1') + ' &minus; ' + MX.frac('2', '<i>x</i> &minus; 1'),
+      htmlLcm: '(<i>x</i> + 1)(<i>x</i> &minus; 1)',
+      htmlAns: MX.frac('<i>x</i> &minus; 5', '(<i>x</i> + 1)(<i>x</i> &minus; 1)'),
+      evalLHS: function(x){ return (x === -1 || x === 1) ? NaN : 3 / (x + 1) - 2 / (x - 1); },
+      evalRHS: function(x){ return (x === -1 || x === 1) ? NaN : (x - 5) / ((x + 1) * (x - 1)); }
+    },
+    {
+      label: '(2<i>x</i> + 1)/3 &minus; (<i>x</i> &minus; 4)/6',
+      tier: 'Tier 2: Bracketed Subtraction',
+      op: '\u2212',
+      n1: '2x + 1', d1: '3', n2: 'x \u2212 4', d2: '6',
+      d1Fac: ['3'], d2Fac: ['2', '3'], lcmFac: ['2', '3'],
+      d1FacStr: '3', d2FacStr: '2 \u00B7 3',
+      lcm: '6', miss1: '2', miss2: '1',
+      eqN1: '2(2x + 1)', eqN2: '1(x \u2212 4)',
+      rawBracket: '2(2x + 1) \u2212 (x \u2212 4)', expN: '4x + 2 \u2212 x + 4', expD: '6',
+      simpN: 'x + 2', simpD: '2', hasCancel: true, preSimpN: '3x + 6', preSimpD: '6',
+      s1Note: 'Factorize: 3 = 3 and 6 = 2 \u00B7 3 \u2192 L.C.M. = 6',
+      s3Warn: 'Minus-sign bracket distribution: \u2212(x \u2212 4) = \u2212x + 4 (minus \u00D7 minus = +!)',
+      htmlOrig: MX.frac('2<i>x</i> + 1', '3') + ' &minus; ' + MX.frac('<i>x</i> &minus; 4', '6'),
+      htmlLcm: '6',
+      htmlAns: MX.frac('<i>x</i> + 2', '2'),
+      evalLHS: function(x){ return (2 * x + 1) / 3 - (x - 4) / 6; },
+      evalRHS: function(x){ return (x + 2) / 2; }
+    },
+    {
+      label: '4/(<i>x</i><sup>2</sup> &minus; 9) + 1/(<i>x</i> + 3)',
+      tier: 'Tier 2: Factorize Quadratic First',
+      op: '+',
+      n1: '4', d1: 'x^2 \u2212 9', n2: '1', d2: 'x + 3',
+      d1Fac: ['(x \u2212 3)', '(x + 3)'], d2Fac: ['(x + 3)'], lcmFac: ['(x \u2212 3)', '(x + 3)'],
+      d1FacStr: '(x \u2212 3)(x + 3)', d2FacStr: '(x + 3)',
+      lcm: '(x \u2212 3)(x + 3)', miss1: '1', miss2: '(x \u2212 3)',
+      eqN1: '4 \u00D7 1', eqN2: '1(x \u2212 3)',
+      rawBracket: '4 + 1(x \u2212 3)', expN: '4 + x \u2212 3', expD: '(x \u2212 3)(x + 3)',
+      simpN: 'x + 1', simpD: '(x \u2212 3)(x + 3)', hasCancel: false,
+      s1Note: 'Difference of squares: x^2 \u2212 9 = (x \u2212 3)(x + 3) \u2192 L.C.M. = (x \u2212 3)(x + 3)',
+      s3Warn: '',
+      htmlOrig: MX.frac('4', '<i>x</i><sup>2</sup> &minus; 9') + ' + ' + MX.frac('1', '<i>x</i> + 3'),
+      htmlLcm: '(<i>x</i> &minus; 3)(<i>x</i> + 3)',
+      htmlAns: MX.frac('<i>x</i> + 1', '(<i>x</i> &minus; 3)(<i>x</i> + 3)'),
+      evalLHS: function(x){ return (x === 3 || x === -3) ? NaN : 4 / (x * x - 9) + 1 / (x + 3); },
+      evalRHS: function(x){ return (x === 3 || x === -3) ? NaN : (x + 1) / ((x - 3) * (x + 3)); }
+    },
+    {
+      label: '5/(<i>x</i> &minus; 2) + 3/(2 &minus; <i>x</i>)',
+      tier: 'Opposite-Sign Trap (Factor &minus;1)',
+      op: '+',
+      n1: '5', d1: 'x \u2212 2', n2: '3', d2: '2 \u2212 x',
+      d1Fac: ['(x \u2212 2)'], d2Fac: ['\u22121', '(x \u2212 2)'], lcmFac: ['(x \u2212 2)'],
+      d1FacStr: '(x \u2212 2)', d2FacStr: '\u22121 \u00B7 (x \u2212 2)',
+      lcm: 'x \u2212 2', miss1: '1', miss2: '\u22121',
+      eqN1: '5', eqN2: '3(\u22121)',
+      rawBracket: '5 + (\u22121)(3)', expN: '5 \u2212 3', expD: 'x \u2212 2',
+      simpN: '2', simpD: 'x \u2212 2', hasCancel: false,
+      s1Note: 'Opposite-sign trap: 2 \u2212 x = \u22121 \u00B7 (x \u2212 2) \u2192 L.C.M. = x \u2212 2',
+      s3Warn: 'Factoring out \u22121 flips + 3/(2 \u2212 x) into \u2212 3/(x \u2212 2)!',
+      htmlOrig: MX.frac('5', '<i>x</i> &minus; 2') + ' + ' + MX.frac('3', '2 &minus; <i>x</i>'),
+      htmlLcm: '<i>x</i> &minus; 2 &nbsp;(since 2 &minus; <i>x</i> = &minus;(<i>x</i> &minus; 2))',
+      htmlAns: MX.frac('2', '<i>x</i> &minus; 2'),
+      evalLHS: function(x){ return x === 2 ? NaN : 5 / (x - 2) + 3 / (2 - x); },
+      evalRHS: function(x){ return x === 2 ? NaN : 2 / (x - 2); }
+    }
+  ];
+
+  var curIdx = 2, curStep = 0, testX = 5;
+
+  function drawTiles(parent, cx, y, list, bg, bd, fg){
+    var widths = list.map(function(t){ return Math.max(28, t.length * 9 + 14); });
+    var totalW = 0;
+    widths.forEach(function(w, idx){ totalW += w + (idx > 0 ? 6 : 0); });
+    var startX = cx - totalW / 2;
+    list.forEach(function(t, idx){
+      var w = widths[idx];
+      var isNegOne = (t === '\u22121');
+      MX.svg('rect', {
+        x: startX, y: y, width: w, height: 24, rx: 6,
+        fill: isNegOne ? '#fee2e2' : bg,
+        stroke: isNegOne ? '#dc2626' : bd,
+        'stroke-width': 1.4
+      }, parent);
+      svgMathText(parent, startX + w / 2, y + 17, t, {
+        size: 13,
+        fill: isNegOne ? '#b91c1c' : fg
+      });
+      startX += w + 6;
+    });
+  }
+
+  function draw(){
+    var c = cases[curIdx];
+    MX.clear(svg);
+
+    var titles = [
+      'Step 1: Factorize denominators & find L.C.M.',
+      'Step 2: Multiply top & bottom by each missing factor',
+      'Step 3: Expand & remove brackets carefully',
+      'Step 4: Combine like terms & simplify'
+    ];
+    MX.svg('rect', { x: 10, y: 8, width: 580, height: 32, rx: 8, fill: '#f8fafc', stroke: '#e2e8f0' }, svg);
+    svgMathText(svg, 300, 29, titles[curStep], { size: 15, font: '"Segoe UI",sans-serif', fill: '#334155' });
+
+    /* Row 2: Color-coded denominator factor tiles */
+    MX.svg('rect', { x: 10, y: 46, width: 182, height: 86, rx: 8, fill: '#f8fafc', stroke: '#cbd5e1' }, svg);
+    svgMathText(svg, 101, 63, 'Denom 1 Factors', { size: 12, font: '"Segoe UI",sans-serif', fill: '#475569' });
+    drawTiles(svg, 101, 71, c.d1Fac, '#dbeafe', '#2563eb', '#1e40af');
+    if (curStep >= 1){
+      var m1Bg = c.miss1 === '1' ? '#f1f5f9' : '#dcfce7';
+      var m1Bd = c.miss1 === '1' ? '#94a3b8' : '#16a34a';
+      var m1Fg = c.miss1 === '1' ? '#475569' : '#15803d';
+      MX.svg('rect', { x: 24, y: 102, width: 154, height: 22, rx: 6, fill: m1Bg, stroke: m1Bd }, svg);
+      svgMathText(svg, 101, 117, c.miss1 === '1' ? 'Already matches (\u00D7 1)' : 'Missing factor: \u00D7 ' + c.miss1, { size: 12, font: '"Segoe UI",sans-serif', fill: m1Fg });
+    }
+
+    MX.svg('rect', { x: 202, y: 46, width: 196, height: 86, rx: 8, fill: '#f5f3ff', stroke: '#c4b5fd' }, svg);
+    svgMathText(svg, 300, 63, 'Target L.C.M. Pool', { size: 12, font: '"Segoe UI",sans-serif', fill: '#6d28d9' });
+    drawTiles(svg, 300, 71, c.lcmFac, '#ede9fe', '#7c3aed', '#5b21b6');
+    svgMathText(svg, 300, 118, 'L.C.M. = ' + c.lcm, { size: 14, fill: '#5b21b6' });
+
+    MX.svg('rect', { x: 408, y: 46, width: 182, height: 86, rx: 8, fill: '#f8fafc', stroke: '#cbd5e1' }, svg);
+    svgMathText(svg, 499, 63, 'Denom 2 Factors', { size: 12, font: '"Segoe UI",sans-serif', fill: '#475569' });
+    drawTiles(svg, 499, 71, c.d2Fac, '#dbeafe', '#2563eb', '#1e40af');
+    if (curStep >= 1){
+      var isFlip = (c.miss2 === '\u22121');
+      var m2Bg = isFlip ? '#fee2e2' : (c.miss2 === '1' ? '#f1f5f9' : '#dcfce7');
+      var m2Bd = isFlip ? '#dc2626' : (c.miss2 === '1' ? '#94a3b8' : '#16a34a');
+      var m2Fg = isFlip ? '#b91c1c' : (c.miss2 === '1' ? '#475569' : '#15803d');
+      MX.svg('rect', { x: 412, y: 102, width: 174, height: 22, rx: 6, fill: m2Bg, stroke: m2Bd }, svg);
+      svgMathText(svg, 499, 117, isFlip ? 'Take out \u22121 (\u00D7 \u22121 top/bot)' : (c.miss2 === '1' ? 'Already matches (\u00D7 1)' : 'Missing factor: \u00D7 ' + c.miss2), { size: isFlip ? 11.5 : 12, font: '"Segoe UI",sans-serif', fill: m2Fg });
+    }
+
+    /* Row 3: Active Transformation Workspace */
+    MX.svg('rect', { x: 10, y: 140, width: 580, height: 118, rx: 10, fill: '#ffffff', stroke: '#e2e8f0' }, svg);
+
+    if (curStep === 0){
+      svgFrac(svg, 195, 186, c.n1, c.d1FacStr, { width: 145, size: 18, denFill: '#1d4ed8' });
+      svgMathText(svg, 300, 192, c.op, { size: 22, fill: '#1e293b' });
+      svgFrac(svg, 405, 186, c.n2, c.d2FacStr, { width: 145, size: 18, denFill: c.miss2 === '\u22121' ? '#b91c1c' : '#1d4ed8' });
+      svgMathText(svg, 300, 244, c.s1Note, { size: 13, font: '"Segoe UI",sans-serif', fill: '#475569' });
+    } else if (curStep === 1){
+      svgFrac(svg, 190, 188, c.eqN1, c.lcm, { width: 160, size: 18, numFill: '#15803d', denFill: '#6d28d9' });
+      svgMathText(svg, 300, 194, c.op, { size: 22, fill: '#1e293b' });
+      svgFrac(svg, 410, 188, c.eqN2, c.lcm, { width: 160, size: 18, numFill: c.miss2 === '\u22121' ? '#b91c1c' : '#15803d', denFill: '#6d28d9' });
+      svgMathText(svg, 190, 244, 'Top & bottom \u00D7 ' + c.miss1, { size: 12, font: '"Segoe UI",sans-serif', fill: '#15803d' });
+      svgMathText(svg, 410, 244, 'Top & bottom \u00D7 ' + c.miss2, { size: 12, font: '"Segoe UI",sans-serif', fill: c.miss2 === '\u22121' ? '#b91c1c' : '#15803d' });
+    } else if (curStep === 2){
+      var boxH = c.s3Warn ? 82 : 102;
+      svgFrac(svg, 172, 182, c.rawBracket, c.lcm, { width: 220, size: 16, numFill: '#334155', denFill: '#6d28d9' });
+      svgMathText(svg, 300, 188, '=', { size: 22, fill: c.s3Warn ? '#dc2626' : '#1e293b' });
+      svgFrac(svg, 434, 182, c.expN, c.lcm, { width: 220, size: 16, numFill: c.s3Warn ? '#b91c1c' : '#1e40af', denFill: '#6d28d9' });
+      if (c.s3Warn){
+        MX.svg('rect', { x: 22, y: 226, width: 556, height: 24, rx: 6, fill: '#fef2f2', stroke: '#dc2626' }, svg);
+        svgMathText(svg, 300, 243, c.s3Warn, { size: 12, font: '"Segoe UI",sans-serif', fill: '#b91c1c' });
+      } else {
+        svgMathText(svg, 300, 244, 'Expand numerator carefully over the common denominator ' + c.lcm, { size: 13, font: '"Segoe UI",sans-serif', fill: '#475569' });
+      }
+    } else {
+      svgFrac(svg, 150, 188, c.expN, c.expD, { width: 205, size: 16, fill: '#64748b', barStroke: '#94a3b8' });
+      svgMathText(svg, 272, 194, '=', { size: 22, fill: '#15803d' });
+      var midN = c.preSimpN || c.expN;
+      var midD = c.preSimpD || c.expD;
+      var showMid = c.hasCancel && (midN !== c.expN || midD !== c.expD);
+      if (showMid){
+        svgFrac(svg, 342, 188, midN, midD, { width: 92, size: 16, fill: '#64748b', barStroke: '#94a3b8' });
+        svgMathText(svg, 405, 194, '=', { size: 22, fill: '#15803d' });
+        MX.svg('rect', { x: 426, y: 150, width: 150, height: 80, rx: 10, fill: '#dcfce7', stroke: '#16a34a', 'stroke-width': 1.6 }, svg);
+        svgFrac(svg, 501, 188, c.simpN, c.simpD, { width: 112, size: 19, fill: '#14532d', barStroke: '#15803d' });
+      } else {
+        MX.svg('rect', { x: 312, y: 150, width: 256, height: 80, rx: 10, fill: '#dcfce7', stroke: '#16a34a', 'stroke-width': 1.6 }, svg);
+        svgFrac(svg, 440, 188, c.simpN, c.simpD, { width: 200, size: 19, fill: '#14532d', barStroke: '#15803d' });
+      }
+      svgMathText(svg, 300, 249, c.hasCancel ? (showMid ? 'Combined like terms, then cancelled common numerical factor!' : 'Cancelled common numerical factor to obtain simplest single fraction!') : 'Combined like terms to obtain simplest single fraction.', { size: 12, font: '"Segoe UI",sans-serif', fill: '#15803d' });
+    }
+
+    /* Row 4: Live numeric check at x = testX (default 5) */
+    var vL = c.evalLHS(testX), vR = c.evalRHS(testX);
+    var undef = isNaN(vL) || isNaN(vR);
+    var ok = !undef && Math.abs(vL - vR) < 1e-9;
+    MX.svg('rect', { x: 10, y: 266, width: 580, height: 36, rx: 8, fill: undef ? '#fffbeb' : '#f0fdf4', stroke: undef ? '#f59e0b' : '#86efac' }, svg);
+    svgMathText(svg, 300, 289,
+      'Live numeric check at x = ' + testX + ':   LHS = ' + (isNaN(vL) ? 'undefined' : MX.round(vL, 4)) +
+      '   |   Simplified = ' + (isNaN(vR) ? 'undefined' : MX.round(vR, 4)) +
+      (ok ? '   (Exact Match!)' : '   (Denominator = 0)'),
+      { size: 13, font: '"Segoe UI",sans-serif', fill: undef ? '#b45309' : '#15803d' }
+    );
+
+    out.innerHTML =
+      '<div><span class="pill">' + c.tier + '</span></div>' +
+      '<div style="margin-top:4px"><b>Problem:</b> <span class="math">' + c.htmlOrig + '</span></div>' +
+      '<div><b>L.C.M.:</b> <span class="math">' + c.htmlLcm + '</span></div>' +
+      (curStep === 3 ? '<div><b>Final Answer:</b> <span class="math ok-text">' + c.htmlAns + '</span></div>' : '') +
+      (c.s3Warn && curStep >= 2 ? '<div style="margin-top:4px;font-size:.86rem;color:var(--bad)"><b>Watch out:</b> ' + c.s3Warn + '</div>' : '');
+  }
+
+  makeChips(preBox, cases.map(function(c){ return c.label; }), curIdx, function(i){
+    curIdx = i;
+    draw();
+  });
+  makeChips(stepBox, [
+    'Step 1: Factorize & L.C.M.',
+    'Step 2: Multiply Numerators',
+    'Step 3: Expand Brackets',
+    'Step 4: Combine & Simplify'
+  ], curStep, function(s){
+    curStep = s;
+    draw();
+  });
+
+  MX.slider(ctl, {
+    label: 'Check <i>x</i> =', min: -2, max: 8, step: 1, value: testX, silent: true,
+    format: function(v){ return MX.num(v, 0); },
+    onInput: function(v){ testX = v; draw(); }
+  });
+  draw();
+}
+
+/* ---------- Exploration 3.3B: Changing the Subject Interactive Operation Studio (app33) ---------- */
+function app33(){
+  var svg = document.getElementById('app33');
+  var preBox = document.getElementById('app33-presets');
+  var opsBox = document.getElementById('app33-ops');
+  var actionsBox = document.getElementById('app33-actions');
+  var out = document.getElementById('app33-out');
+  var ctl = document.getElementById('app33-ctl');
+  if (!svg || !preBox || !opsBox || !actionsBox || !out || !ctl) return;
+
+  var cases = [
+    {
+      label: '<i>v</i> = <i>u</i> + <i>at</i> &rarr; <i>a</i>',
+      target: 'a',
+      slider: { name: 'a', lbl: 'Test <i>a</i>:', min: 1, max: 8, step: 1, val: 5 },
+      initParams: function(v){ return { u: 3, t: 4, a: v, v: 3 + v * 4 }; },
+      paramStr: function(p){ return 'u=' + p.u + ', t=' + p.t + ', a=' + p.a + ', v=' + p.v; },
+      ops: ['Subtract u (\u2212 u)', 'Divide by t (\u00F7 t)', 'Multiply by t (\u00D7 t)', 'Factorize out a'],
+      steps: [
+        { opLabel: 'Start', lhs: 'v', rhs: 'u + at', shortEq: 'v = u + at', html: '<i>v</i> = <i>u</i> + <i>at</i>', evalL: function(p){ return p.v; }, evalR: function(p){ return p.u + p.a * p.t; }, expectOp: 0, wrongHints: { 1: 'Subtract u first before dividing by t, or every term must be divided by t.', 2: 't is multiplying a, so use inverse division (\u00F7 t) after isolating at.', 3: 'a only appears once here, so no factorization is needed.' } },
+        { opLabel: '\u2212 u', lhs: 'v \u2212 u', rhs: 'at', shortEq: 'v \u2212 u = at', html: '<i>v</i> &minus; <i>u</i> = <i>at</i>', evalL: function(p){ return p.v - p.u; }, evalR: function(p){ return p.a * p.t; }, expectOp: 1, wrongHints: { 0: 'u has already been moved to the LHS.', 2: 'a is multiplied by t; divide by t to isolate a.', 3: 'a only appears in one term.' } },
+        { opLabel: '\u00F7 t', lhs: '(v \u2212 u) / t', rhs: 'a', lhsFrac: ['v \u2212 u', 't'], shortEq: '(v \u2212 u)/t = a', html: '<i>a</i> = ' + MX.frac('<i>v</i> &minus; <i>u</i>', '<i>t</i>') + ' &nbsp;(<i>t</i> &ne; 0)', evalL: function(p){ return (p.v - p.u) / p.t; }, evalR: function(p){ return p.a; }, expectOp: -1, wrongHints: {} }
+      ]
+    },
+    {
+      label: '<i>A</i> = <i>P</i>(1 + <i>rt</i>) &rarr; <i>r</i>',
+      target: 'r',
+      slider: { name: 'r', lbl: 'Test <i>r</i> (%):', min: 5, max: 30, step: 5, val: 20, fmt: function(v){ return MX.num(v, 0) + '%'; } },
+      initParams: function(v){ var rDec = v / 100; return { P: 1000, t: 3, r: rDec, A: 1000 * (1 + rDec * 3) }; },
+      paramStr: function(p){ return 'P=' + p.P + ', t=' + p.t + ', r=' + MX.round(p.r, 2) + ', A=' + MX.round(p.A, 1); },
+      ops: ['Expand bracket', 'Subtract P (\u2212 P)', 'Divide by Pt (\u00F7 Pt)', 'Subtract 1 (\u2212 1)'],
+      steps: [
+        { opLabel: 'Start', lhs: 'A', rhs: 'P(1 + rt)', shortEq: 'A = P(1 + rt)', html: '<i>A</i> = <i>P</i>(1 + <i>rt</i>)', evalL: function(p){ return p.A; }, evalR: function(p){ return p.P * (1 + p.r * p.t); }, expectOp: 0, wrongHints: { 1: 'P is multiplying the whole bracket (1 + rt), so expand P(1 + rt) = P + Prt first!', 2: 'Expand the bracket and isolate Prt before dividing by Pt.', 3: '1 is inside the bracket multiplied by P.' } },
+        { opLabel: 'Expand', lhs: 'A', rhs: 'P + Prt', shortEq: 'A = P + Prt', html: '<i>A</i> = <i>P</i> + <i>Prt</i>', evalL: function(p){ return p.A; }, evalR: function(p){ return p.P + p.P * p.r * p.t; }, expectOp: 1, wrongHints: { 0: 'Already expanded!', 2: 'Subtract the standalone term P first before dividing by Pt.', 3: 'There is no standalone 1 anymore; the term is P.' } },
+        { opLabel: '\u2212 P', lhs: 'A \u2212 P', rhs: 'Prt', shortEq: 'A \u2212 P = Prt', html: '<i>A</i> &minus; <i>P</i> = <i>Prt</i>', evalL: function(p){ return p.A - p.P; }, evalR: function(p){ return p.P * p.r * p.t; }, expectOp: 2, wrongHints: { 0: 'Already expanded.', 1: 'P was already subtracted.', 3: 'Prt is a product; divide by Pt.' } },
+        { opLabel: '\u00F7 Pt', lhs: '(A \u2212 P) / (Pt)', rhs: 'r', lhsFrac: ['A \u2212 P', 'Pt'], shortEq: '(A\u2212P)/(Pt) = r', html: '<i>r</i> = ' + MX.frac('<i>A</i> &minus; <i>P</i>', '<i>Pt</i>') + ' &nbsp;(<i>P</i> &ne; 0, <i>t</i> &ne; 0)', evalL: function(p){ return (p.A - p.P) / (p.P * p.t); }, evalR: function(p){ return p.r; }, expectOp: -1, wrongHints: {} }
+      ]
+    },
+    {
+      label: '<i>S</i> = (<i>n</i>/2)(<i>a</i>+<i>l</i>) &rarr; <i>l</i>',
+      target: 'l',
+      slider: { name: 'l', lbl: 'Test <i>l</i>:', min: 2, max: 20, step: 2, val: 12 },
+      initParams: function(v){ return { n: 6, a: 4, l: v, S: 3 * (4 + v) }; },
+      paramStr: function(p){ return 'n=' + p.n + ', a=' + p.a + ', l=' + p.l + ', S=' + p.S; },
+      ops: ['Multiply by 2 (\u00D7 2)', 'Divide by n (\u00F7 n)', 'Subtract a (\u2212 a)', 'Subtract n (\u2212 n)'],
+      steps: [
+        { opLabel: 'Start', lhs: 'S', rhs: '(n/2)(a + l)', shortEq: 'S = (n/2)(a+l)', html: '<i>S</i> = ' + MX.frac('<i>n</i>', '2') + '(<i>a</i> + <i>l</i>)', evalL: function(p){ return p.S; }, evalR: function(p){ return (p.n / 2) * (p.a + p.l); }, expectOp: 0, wrongHints: { 1: 'Clear the fraction denominator 2 first by multiplying both sides by 2.', 2: 'a is locked inside (a + l) multiplied by n/2.', 3: 'n multiplies (a + l); do not subtract n.' } },
+        { opLabel: '\u00D7 2', lhs: '2S', rhs: 'n(a + l)', shortEq: '2S = n(a + l)', html: '2<i>S</i> = <i>n</i>(<i>a</i> + <i>l</i>)', evalL: function(p){ return 2 * p.S; }, evalR: function(p){ return p.n * (p.a + p.l); }, expectOp: 1, wrongHints: { 0: 'Fraction is already cleared!', 2: 'Divide by n first to free (a + l) from the bracket.', 3: 'n multiplies the bracket; use division (\u00F7 n).' } },
+        { opLabel: '\u00F7 n', lhs: '2S / n', rhs: 'a + l', lhsFrac: ['2S', 'n'], shortEq: '2S/n = a + l', html: MX.frac('2<i>S</i>', '<i>n</i>') + ' = <i>a</i> + <i>l</i>', evalL: function(p){ return (2 * p.S) / p.n; }, evalR: function(p){ return p.a + p.l; }, expectOp: 2, wrongHints: { 0: 'Already multiplied by 2.', 1: 'Already divided by n.', 3: 'Now subtract a to isolate l.' } },
+        { opLabel: '\u2212 a', lhs: '2S / n \u2212 a', rhs: 'l', lhsFracTerm: ['2S', 'n', '\u2212 a'], shortEq: '2S/n \u2212 a = l', html: '<i>l</i> = ' + MX.frac('2<i>S</i>', '<i>n</i>') + ' &minus; <i>a</i> &nbsp;(<i>n</i> &ne; 0)', evalL: function(p){ return (2 * p.S) / p.n - p.a; }, evalR: function(p){ return p.l; }, expectOp: -1, wrongHints: {} }
+      ]
+    },
+    {
+      label: '<i>y</i> = (<i>ax</i>+<i>b</i>)/<i>c</i> &rarr; <i>x</i>',
+      target: 'x',
+      slider: { name: 'x', lbl: 'Test <i>x</i>:', min: -2, max: 10, step: 1, val: 6 },
+      initParams: function(v){ return { a: 3, b: 4, c: 2, x: v, y: (3 * v + 4) / 2 }; },
+      paramStr: function(p){ return 'a=' + p.a + ', b=' + p.b + ', c=' + p.c + ', x=' + p.x + ', y=' + MX.round(p.y, 2); },
+      ops: ['Multiply by c (\u00D7 c)', 'Subtract b (\u2212 b)', 'Divide by a (\u00F7 a)', 'Add b (+ b)'],
+      steps: [
+        { opLabel: 'Start', lhs: 'y', rhs: '(ax + b) / c', rhsFrac: ['ax + b', 'c'], shortEq: 'y = (ax+b)/c', html: '<i>y</i> = ' + MX.frac('<i>ax</i> + <i>b</i>', '<i>c</i>'), evalL: function(p){ return p.y; }, evalR: function(p){ return (p.a * p.x + p.b) / p.c; }, expectOp: 0, wrongHints: { 1: 'b is inside the fraction numerator! Clear denominator c first (\u00D7 c).', 2: 'Clear denominator c and isolate ax before dividing by a.', 3: 'Clear denominator c first.' } },
+        { opLabel: '\u00D7 c', lhs: 'cy', rhs: 'ax + b', shortEq: 'cy = ax + b', html: '<i>cy</i> = <i>ax</i> + <i>b</i>', evalL: function(p){ return p.c * p.y; }, evalR: function(p){ return p.a * p.x + p.b; }, expectOp: 1, wrongHints: { 0: 'Denominator c is already cleared.', 2: 'Subtract b first before dividing by a.', 3: 'b is added on the RHS, so subtract b (\u2212 b).' } },
+        { opLabel: '\u2212 b', lhs: 'cy \u2212 b', rhs: 'ax', shortEq: 'cy \u2212 b = ax', html: '<i>cy</i> &minus; <i>b</i> = <i>ax</i>', evalL: function(p){ return p.c * p.y - p.b; }, evalR: function(p){ return p.a * p.x; }, expectOp: 2, wrongHints: { 0: 'Already multiplied by c.', 1: 'b was already subtracted.', 3: 'Use \u00F7 a to isolate x.' } },
+        { opLabel: '\u00F7 a', lhs: '(cy \u2212 b) / a', rhs: 'x', lhsFrac: ['cy \u2212 b', 'a'], shortEq: '(cy \u2212 b)/a = x', html: '<i>x</i> = ' + MX.frac('<i>cy</i> &minus; <i>b</i>', '<i>a</i>') + ' &nbsp;(<i>a</i> &ne; 0)', evalL: function(p){ return (p.c * p.y - p.b) / p.a; }, evalR: function(p){ return p.x; }, expectOp: -1, wrongHints: {} }
+      ]
+    },
+    {
+      label: '<i>ax</i>+<i>b</i> = <i>cx</i>+<i>d</i> &rarr; <i>x</i>',
+      target: 'x',
+      slider: { name: 'x', lbl: 'Test <i>x</i>:', min: 1, max: 9, step: 1, val: 4 },
+      initParams: function(v){ return { a: 5, b: 1, c: 2, x: v, d: 5 * v + 1 - 2 * v }; },
+      paramStr: function(p){ return 'a=' + p.a + ', b=' + p.b + ', c=' + p.c + ', d=' + p.d + ', x=' + p.x; },
+      ops: ['Group x-terms on LHS', 'Factorize out x', 'Divide by (a \u2212 c)', 'Divide by a (\u00F7 a)'],
+      steps: [
+        { opLabel: 'Start', lhs: 'ax + b', rhs: 'cx + d', shortEq: 'ax+b = cx+d', html: '<i>ax</i> + <i>b</i> = <i>cx</i> + <i>d</i>', evalL: function(p){ return p.a * p.x + p.b; }, evalR: function(p){ return p.c * p.x + p.d; }, expectOp: 0, wrongHints: { 1: 'x appears on BOTH sides! Move cx to LHS and b to RHS first.', 2: 'Group x-terms and factorize out x before dividing.', 3: 'Dividing by a leaves x on the RHS as well.' } },
+        { opLabel: 'Group x', lhs: 'ax \u2212 cx', rhs: 'd \u2212 b', shortEq: 'ax\u2212cx = d\u2212b', html: '<i>ax</i> &minus; <i>cx</i> = <i>d</i> &minus; <i>b</i>', evalL: function(p){ return p.a * p.x - p.c * p.x; }, evalR: function(p){ return p.d - p.b; }, expectOp: 1, wrongHints: { 0: 'x-terms are already grouped on the LHS.', 2: 'Factorize out the common factor x from ax \u2212 cx first!', 3: 'Factorize x out of ax \u2212 cx instead of dividing by a.' } },
+        { opLabel: 'Factor x', lhs: 'x(a \u2212 c)', rhs: 'd \u2212 b', shortEq: 'x(a\u2212c) = d\u2212b', html: '<i>x</i>(<i>a</i> &minus; <i>c</i>) = <i>d</i> &minus; <i>b</i>', evalL: function(p){ return p.x * (p.a - p.c); }, evalR: function(p){ return p.d - p.b; }, expectOp: 2, wrongHints: { 0: 'Already grouped.', 1: 'Already factorized!', 3: 'x is multiplied by (a \u2212 c), not just a.' } },
+        { opLabel: '\u00F7 (a \u2212 c)', lhs: 'x', rhs: '(d \u2212 b) / (a \u2212 c)', rhsFrac: ['d \u2212 b', 'a \u2212 c'], shortEq: 'x = (d\u2212b)/(a\u2212c)', html: '<i>x</i> = ' + MX.frac('<i>d</i> &minus; <i>b</i>', '<i>a</i> &minus; <i>c</i>') + ' &nbsp;(<i>a</i> &ne; <i>c</i>)', evalL: function(p){ return p.x; }, evalR: function(p){ return (p.d - p.b) / (p.a - p.c); }, expectOp: -1, wrongHints: {} }
+      ]
+    },
+    {
+      label: '1/<i>f</i> = 1/<i>u</i> + 1/<i>v</i> &rarr; <i>u</i>',
+      target: 'u',
+      slider: { name: 'u', lbl: 'Test <i>u</i>:', min: 2, max: 12, step: 1, val: 3 },
+      initParams: function(v){ var vv = 6; return { u: v, v: vv, f: (v * vv) / (v + vv) }; },
+      paramStr: function(p){ return 'u=' + p.u + ', v=' + p.v + ', f=' + MX.round(p.f, 3); },
+      ops: ['\u00D7 L.C.M. (fuv)', 'Group u-terms on LHS', 'Factorize out u', 'Divide by (v \u2212 f)'],
+      steps: [
+        { opLabel: 'Start', lhs: '1 / f', rhs: '1 / u + 1 / v', lhsFrac: ['1', 'f'], shortEq: '1/f = 1/u+1/v', html: MX.frac('1', '<i>f</i>') + ' = ' + MX.frac('1', '<i>u</i>') + ' + ' + MX.frac('1', '<i>v</i>'), evalL: function(p){ return 1 / p.f; }, evalR: function(p){ return 1 / p.u + 1 / p.v; }, expectOp: 0, wrongHints: { 1: 'Clear all fractions first by multiplying every term by the L.C.M. fuv!', 2: 'Clear fractions first before factorizing.', 3: 'Clear fractions first!' } },
+        { opLabel: '\u00D7 fuv', lhs: 'uv', rhs: 'fv + fu', shortEq: 'uv = fv + fu', html: '<i>uv</i> = <i>fv</i> + <i>fu</i>', evalL: function(p){ return p.u * p.v; }, evalR: function(p){ return p.f * p.v + p.f * p.u; }, expectOp: 1, wrongHints: { 0: 'Fractions are already cleared!', 2: 'u appears in uv on LHS and fu on RHS. Move fu to the LHS first!', 3: 'Group u-terms and factorize u before dividing.' } },
+        { opLabel: 'Group u', lhs: 'uv \u2212 fu', rhs: 'fv', shortEq: 'uv \u2212 fu = fv', html: '<i>uv</i> &minus; <i>fu</i> = <i>fv</i>', evalL: function(p){ return p.u * p.v - p.f * p.u; }, evalR: function(p){ return p.f * p.v; }, expectOp: 2, wrongHints: { 0: 'Already cleared fractions.', 1: 'u-terms are already grouped on the LHS.', 3: 'Factorize u out of uv \u2212 fu before dividing!' } },
+        { opLabel: 'Factor u', lhs: 'u(v \u2212 f)', rhs: 'fv', shortEq: 'u(v\u2212f) = fv', html: '<i>u</i>(<i>v</i> &minus; <i>f</i>) = <i>fv</i>', evalL: function(p){ return p.u * (p.v - p.f); }, evalR: function(p){ return p.f * p.v; }, expectOp: 3, wrongHints: { 0: 'Already cleared.', 1: 'Already grouped.', 2: 'Already factorized!' } },
+        { opLabel: '\u00F7 (v \u2212 f)', lhs: 'u', rhs: 'fv / (v \u2212 f)', rhsFrac: ['fv', 'v \u2212 f'], shortEq: 'u = fv/(v\u2212f)', html: '<i>u</i> = ' + MX.frac('<i>fv</i>', '<i>v</i> &minus; <i>f</i>') + ' &nbsp;(<i>v</i> &ne; <i>f</i>)', evalL: function(p){ return p.u; }, evalR: function(p){ return (p.f * p.v) / (p.v - p.f); }, expectOp: -1, wrongHints: {} }
+      ]
+    }
+  ];
+
+  var curIdx = 5, curStep = 0, sliderVal = 3, feedbackMsg = '', feedbackOk = true;
+
+  function buildControls(){
+    MX.clear(ctl);
+    var c = cases[curIdx];
+    sliderVal = c.slider.val;
+    MX.slider(ctl, {
+      label: c.slider.lbl, min: c.slider.min, max: c.slider.max, step: c.slider.step, value: sliderVal, silent: true,
+      format: function(v){ return c.slider.fmt ? c.slider.fmt(v) : MX.num(v, 0); },
+      onInput: function(v){ sliderVal = v; draw(); }
+    });
+  }
+
+  function buildOpButtons(){
+    MX.clear(opsBox);
+    MX.clear(actionsBox);
+    opsBox.appendChild(MX.el('span', { 'class': 'ctl-label' }, 'Next operation:'));
+    var c = cases[curIdx];
+    var done = curStep >= c.steps.length - 1;
+    c.ops.forEach(function(opName, opIdx){
+      var b = MX.el('button', { 'class': 'btn chip', type: 'button' }, opName);
+      if (done) b.disabled = true;
+      b.addEventListener('click', function(){
+        var st = c.steps[curStep];
+        if (opIdx === st.expectOp){
+          curStep++;
+          feedbackOk = true;
+          feedbackMsg = 'Good! Applied "' + opName + '".';
+          if (curStep === c.steps.length - 1){
+            feedbackMsg = 'Subject "' + c.target + '" isolated cleanly!' + (c.steps[curStep].rhs === c.target ? ' Swap sides to write ' + c.target + ' on the LHS.' : '');
+          }
+          buildOpButtons();
+          draw();
+        } else {
+          feedbackOk = false;
+          feedbackMsg = st.wrongHints[opIdx] || 'Try a different operation first.';
+          draw();
+        }
+      });
+      opsBox.appendChild(b);
+    });
+
+    var autoBtn = MX.el('button', { 'class': 'btn ghost sm', type: 'button' }, done ? 'Solved!' : 'Step Forward &rarr;');
+    if (done) autoBtn.disabled = true;
+    autoBtn.addEventListener('click', function(){
+      if (curStep < c.steps.length - 1){
+        curStep++;
+        feedbackOk = true;
+        feedbackMsg = 'Stepped forward (' + c.steps[curStep].opLabel + ').' + (curStep === c.steps.length - 1 && c.steps[curStep].rhs === c.target ? ' Swap sides to write ' + c.target + ' on the LHS.' : '');
+        buildOpButtons();
+        draw();
+      }
+    });
+    actionsBox.appendChild(autoBtn);
+
+    var resetBtn = MX.el('button', { 'class': 'btn ghost sm', type: 'button' }, '&#8634; Reset');
+    resetBtn.addEventListener('click', function(){
+      curStep = 0;
+      feedbackOk = true;
+      feedbackMsg = 'Reset to starting formula. Pick the first operation!';
+      buildOpButtons();
+      draw();
+    });
+    actionsBox.appendChild(resetBtn);
+  }
+
+  function draw(){
+    var c = cases[curIdx];
+    var st = c.steps[curStep];
+    var done = curStep === c.steps.length - 1;
+    var p = c.initParams(sliderVal);
+    MX.clear(svg);
+
+    /* Row 1: Header bar */
+    MX.svg('rect', { x: 10, y: 8, width: 580, height: 34, rx: 8, fill: '#fdf2f8', stroke: '#fbcfe8' }, svg);
+    svgMathText(svg, 24, 30, 'Step ' + curStep + ' / ' + (c.steps.length - 1) + ':  ' + st.opLabel, { anchor: 'start', size: 14, font: '"Segoe UI",sans-serif', fill: '#9d174d' });
+    MX.svg('rect', { x: 430, y: 13, width: 150, height: 24, rx: 12, fill: '#be185d' }, svg);
+    svgMathText(svg, 505, 29, 'Make ' + c.target + ' the subject', { size: 12, font: '"Segoe UI",sans-serif', fill: '#ffffff' });
+
+    /* Row 2: Balance diagram */
+    MX.svg('polygon', { points: '282,174 318,174 300,149', fill: '#cbd5e1', stroke: '#64748b', 'stroke-width': 1.5 }, svg);
+    MX.svg('line', { x1: 95, y1: 148, x2: 505, y2: 148, stroke: '#475569', 'stroke-width': 4, 'stroke-linecap': 'round' }, svg);
+
+    var lhsSolved = done && st.lhs === c.target;
+    var rhsSolved = done && st.rhs === c.target;
+    MX.svg('rect', {
+      x: 28, y: 54, width: 238, height: 86, rx: 10,
+      fill: lhsSolved ? '#dcfce7' : '#eff6ff',
+      stroke: lhsSolved ? '#16a34a' : '#2563eb',
+      'stroke-width': lhsSolved ? 2.4 : 1.8
+    }, svg);
+    svgMathText(svg, 147, 73, lhsSolved ? 'Subject Isolated (LHS)' : 'Left-Hand Side (LHS)', { size: 12, font: '"Segoe UI",sans-serif', fill: lhsSolved ? '#15803d' : '#1d4ed8' });
+    if (st.lhsFrac){
+      svgFrac(svg, 147, 104, st.lhsFrac[0], st.lhsFrac[1], { width: Math.max(72, Math.max(st.lhsFrac[0].length, st.lhsFrac[1].length) * 11 + 22), size: 16 });
+    } else if (st.lhsFracTerm){
+      svgFrac(svg, 126, 104, st.lhsFracTerm[0], st.lhsFracTerm[1], { width: 58, size: 16 });
+      svgMathText(svg, 178, 109, st.lhsFracTerm[2], { size: 17, fill: '#1e293b' });
+    } else {
+      svgMathText(svg, 147, 110, st.lhs, { size: st.lhs.length > 12 ? 17 : 20, fill: '#1e293b' });
+    }
+
+    MX.svg('circle', { cx: 300, cy: 97, r: 17, fill: done ? '#16a34a' : '#be185d' }, svg);
+    svgMathText(svg, 300, 104, '=', { size: 20, fill: '#ffffff' });
+
+    MX.svg('rect', {
+      x: 334, y: 54, width: 238, height: 86, rx: 10,
+      fill: rhsSolved ? '#dcfce7' : '#f5f3ff',
+      stroke: rhsSolved ? '#16a34a' : '#7c3aed',
+      'stroke-width': rhsSolved ? 2.4 : 1.8
+    }, svg);
+    svgMathText(svg, 453, 73, rhsSolved ? 'Subject Isolated (RHS)' : 'Right-Hand Side (RHS)', { size: 12, font: '"Segoe UI",sans-serif', fill: rhsSolved ? '#15803d' : '#6d28d9' });
+    if (st.rhsFrac){
+      svgFrac(svg, 453, 104, st.rhsFrac[0], st.rhsFrac[1], { width: Math.max(72, Math.max(st.rhsFrac[0].length, st.rhsFrac[1].length) * 11 + 22), size: 16 });
+    } else {
+      svgMathText(svg, 453, 110, st.rhs, { size: st.rhs.length > 14 ? 16 : 19, fill: '#1e293b' });
+    }
+    if (rhsSolved){
+      MX.svg('rect', { x: 334, y: 154, width: 238, height: 22, rx: 6, fill: '#dcfce7', stroke: '#86efac' }, svg);
+      svgMathText(svg, 453, 169, 'Swap sides \u2192 ' + c.target + ' = ' + st.lhs, { size: 11, font: '"Segoe UI",sans-serif', fill: '#15803d' });
+    }
+
+    /* Row 3: Transformation flow trail */
+    MX.svg('rect', { x: 10, y: 184, width: 580, height: 72, rx: 8, fill: '#f8fafc', stroke: '#e2e8f0' }, svg);
+    svgMathText(svg, 20, 200, 'Transformation Flow:', { anchor: 'start', size: 11, font: '"Segoe UI",sans-serif', fill: '#64748b' });
+    var nSteps = c.steps.length;
+    var gap = 16;
+    var avail = 560 - (nSteps - 1) * gap;
+    var nodeW = Math.floor(avail / nSteps);
+    var startX = 20;
+    c.steps.forEach(function(item, idx){
+      var nx = startX + idx * (nodeW + gap);
+      var reached = idx <= curStep;
+      var isCur = idx === curStep;
+      MX.svg('rect', {
+        x: nx, y: 207, width: nodeW, height: 40, rx: 7,
+        fill: isCur ? (done ? '#dcfce7' : '#fdf2f8') : (reached ? '#ffffff' : '#f1f5f9'),
+        stroke: isCur ? (done ? '#16a34a' : '#be185d') : (reached ? '#94a3b8' : '#cbd5e1'),
+        'stroke-width': isCur ? 1.8 : 1.2,
+        'stroke-dasharray': reached ? 'none' : '4,3'
+      }, svg);
+      svgMathText(svg, nx + nodeW / 2, 222, reached ? ('Step ' + idx + ': ' + item.opLabel) : ('Step ' + idx + ' (?)'), {
+        size: nodeW < 110 ? 9.5 : 10, font: '"Segoe UI",sans-serif', fill: isCur ? (done ? '#15803d' : '#9d174d') : '#64748b'
+      });
+      var shortEq = item.shortEq || (item.lhs + ' = ' + item.rhs);
+      var eqSize = (nodeW < 110 || (nodeW < 140 && shortEq.length > 13)) ? 9.5 : 11;
+      svgMathText(svg, nx + nodeW / 2, 239, reached ? shortEq : '...', {
+        size: eqSize, fill: reached ? '#1e293b' : '#94a3b8'
+      });
+      if (idx < nSteps - 1){
+        svgMathText(svg, nx + nodeW + gap / 2, 231, '\u2192', { size: 14, font: '"Segoe UI",sans-serif', fill: idx < curStep ? '#be185d' : '#cbd5e1' });
+      }
+    });
+
+    /* Row 4: Live numeric substitution check */
+    var lhsV = st.evalL(p), rhsV = st.evalR(p);
+    var match = !isNaN(lhsV) && !isNaN(rhsV) && Math.abs(lhsV - rhsV) < 1e-6;
+    MX.svg('rect', { x: 10, y: 264, width: 580, height: 38, rx: 8, fill: match ? '#f0fdf4' : '#fef2f2', stroke: match ? '#86efac' : '#fca5a5' }, svg);
+    svgMathText(svg, 300, 287,
+      'Check (' + c.paramStr(p) + '):  LHS = ' + MX.round(lhsV, 3) + '  |  RHS = ' + MX.round(rhsV, 3) + (match ? '  (Equivalent!)' : ''),
+      { size: 12, font: '"Segoe UI",sans-serif', fill: match ? '#15803d' : '#b91c1c' }
+    );
+
+    var listHtml = '<ul class="step-list">';
+    c.steps.forEach(function(item, idx){
+      if (idx <= curStep){
+        var swapTag = (idx === c.steps.length - 1 && item.rhs === c.target) ? ' <span style="font-size:.8rem;color:var(--ok)">(swap sides &rarr; subject on LHS)</span>' : '';
+        listHtml += '<li class="' + (idx === curStep ? 'cur' : '') + '"><span class="step-badge">' + idx + '</span><span class="math">' + item.html + '</span>' + swapTag + '</li>';
+      }
+    });
+    listHtml += '</ul>';
+    var msgHtml = feedbackMsg ? '<div class="op-msg ' + (feedbackOk ? 'ok' : 'bad') + '">' + feedbackMsg + '</div>' : '';
+    var nextHint = !done ? '<div style="font-size:.86rem;color:var(--muted);margin-top:6px">Pick the next operation above to isolate <span class="math"><i>' + c.target + '</i></span>.</div>' : '';
+    out.innerHTML = listHtml + msgHtml + nextHint;
+  }
+
+  makeChips(preBox, cases.map(function(c){ return c.label; }), curIdx, function(i){
+    curIdx = i;
+    curStep = 0;
+    feedbackOk = true;
+    feedbackMsg = 'Select the first operation to rearrange this formula.';
+    buildControls();
+    buildOpButtons();
+    draw();
+  });
+  feedbackMsg = 'Select the first operation to rearrange this formula.';
+  buildControls();
+  buildOpButtons();
+  draw();
+}
+
+[ex31a, ex31b, ex31c, app31c, ex32a, ex32b, ex33, app33, quizzes].forEach(function(f){
   try { f(); } catch (e) { MX.reportError(f.name + ': ' + e.message); }
 });
 })();

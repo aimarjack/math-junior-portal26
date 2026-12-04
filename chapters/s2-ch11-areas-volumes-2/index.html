@@ -35,6 +35,7 @@
   --warn:#b45309;--warn:light-dark(#b45309,#fbbf24);
   --warn-bg:#fef3c7;--warn-bg:light-dark(#fef3c7,#451a03);
   --explore:#7c3aed;--explore:light-dark(#7c3aed,#a78bfa);
+  --explore-btn:#7c3aed;--explore-btn:light-dark(#7c3aed,#6d28d9);
   --explore-bg:#f5f3ff;--explore-bg:light-dark(#f5f3ff,#1e1635);
   --explore-border:#ddd6fe;--explore-border:light-dark(#ddd6fe,#4c1d95);
   --think-border:#e9d5ff;--think-border:light-dark(#e9d5ff,#5b21b6);
@@ -118,8 +119,9 @@ main>.sec:not(:first-child){content-visibility:auto;contain-intrinsic-size:auto 
 @container (max-width:560px){.stage{flex-direction:column}.stage .side{width:100%}}
 .controls{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;margin:10px 0}
 .slider{display:flex;align-items:center;gap:8px;font-size:.95rem}
-.slider input[type=range]{width:170px;accent-color:var(--explore)}
-.sl-val{min-width:3.2em;font-weight:600;font-variant-numeric:tabular-nums}
+.sl-lab{white-space:nowrap}
+.slider input[type=range]{width:145px;max-width:100%;accent-color:var(--explore)}
+.sl-val{min-width:3.2em;font-weight:600;font-variant-numeric:tabular-nums;white-space:nowrap}
 .readout{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:10px 14px;font-variant-numeric:tabular-nums;margin:8px 0}
 .readout table{border-collapse:collapse}
 .readout td,.readout th{padding:3px 10px;border-bottom:1px solid var(--line);text-align:left}
@@ -170,8 +172,9 @@ table.data th{background:var(--surface-2)}
 .ggb-card .btn{background:var(--ggb);border-color:var(--ggb);color:#fff}
 .ggb-card .btn.ghost{background:var(--surface);color:var(--ggb)}
 .ggb-note{color:var(--muted);font-size:.8rem}
-.ggb-frame{margin-top:12px;overflow:auto;background:#ffffff;border-radius:10px}
-.ggb-frame iframe{display:block;border:0;max-width:100%}
+.ggb-frame{margin-top:12px;overflow:hidden;background:#ffffff;border:1px solid var(--line);border-radius:10px;position:relative;max-width:100%}
+.ggb-frame iframe{display:block;border:0;max-width:none;transform-origin:0 0}
+.ggb-scale-note{font-size:.78rem;color:var(--muted);margin-top:6px}
 /* ---------- Quick-check quiz ---------- */
 .quiz{border:1px solid var(--line);border-radius:var(--radius);padding:14px 16px;margin:18px 0;background:var(--surface-2)}
 .quiz-head{font-weight:700;color:var(--ok);margin-bottom:6px}
@@ -209,12 +212,20 @@ table.data th{background:var(--surface-2)}
 .steps{margin:.4em 0;padding-left:1.35em}
 .steps li{margin:.28em 0}
 .mode-bar{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0}
-.mode-btn.active{background:var(--explore);border-color:var(--explore);color:#fff}
+.mode-btn.active{background:var(--explore-btn);border-color:var(--explore-btn);color:#fff}
+.cavalieri-warn{background:var(--warn-bg);border:1px solid var(--warn);border-left:4px solid var(--warn);border-radius:10px;padding:8px 12px;margin:8px 0;font-size:.88rem;line-height:1.45}
+.cavalieri-warn b{color:var(--warn)}
 .formula-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px;margin:10px 0}
 .f-box{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:10px 14px;text-align:center}
 .f-box .f-lbl{font-size:.82rem;color:var(--muted);margin-bottom:2px}
 .svg-note{font:12.5px "Segoe UI",sans-serif;fill:#475569;pointer-events:none}
 .svg-val{font:600 13.5px "Segoe UI",sans-serif;fill:#0e7490;pointer-events:none}
+#card-app113a .controls{gap:8px 12px}
+#card-app113a .slider{gap:6px;font-size:.92rem}
+#card-app113a .slider input[type=range]{width:118px}
+#card-app113a .readout{font-size:.92rem;overflow-x:auto}
+#card-app113a .readout td,#card-app113a .readout th{padding:3px 7px}
+#card-app113a .readout td:first-child,#card-app113a .readout th:first-child,#card-app113a .readout .nw{white-space:nowrap}
 </style>
 </head>
 <body data-chapter="s2-ch11-areas-volumes-2" style="--ch:#06b6d4;--ch2:#0e7490">
@@ -319,12 +330,12 @@ table.data th{background:var(--surface-2)}
         </div>
       </div>
 
-      <div class="ggb-card" data-ggb="cXR3MHsK" data-title="Circumference of Circles" data-author="Anthony OR" data-h="500">
+      <div class="ggb-card" data-ggb="cXR3MHsK" data-w="880" data-h="580" data-stb="1" data-title="Circumference of Circles" data-author="Anthony OR">
         <p>Drag the slider to roll out the circle and compare its circumference against its diameter.</p>
       </div>
 
-      <div class="ggb-card" data-ggb="ptsphpf8" data-title="Circumference String Unwrap" data-author="Irina Boyadzhiev" data-h="500">
-        <p>Unwrap the string wrapped around the circle and check how many diameters long the string is.</p>
+      <div class="ggb-card" data-ggb="trr4R7jF" data-w="960" data-h="660" data-title="Circumference 圓周" data-author="Alex CHIK (gMath)">
+        <p>Measure and roll the circle to relate its circumference <span class="math"><i>C</i></span> to its diameter <span class="math"><i>d</i></span>, and verify that <span class="math">&pi; &approx; <span class="frac"><span><i>C</i></span><span><i>d</i></span></span></span>.</p>
       </div>
 
       <div data-quiz="q11-1a"></div>
@@ -401,11 +412,11 @@ table.data th{background:var(--surface-2)}
         </ol>
       </div>
 
-      <div class="ggb-card" data-ggb="T2rvFuTY" data-title="Arc Length Exploration" data-author="Ben Graber" data-h="500">
+      <div class="ggb-card" data-ggb="T2rvFuTY" data-w="1297" data-h="586" data-title="Arc Length Exploration" data-author="Ben Graber">
         <p>Vary the radius and central angle in the applet and check how the arc length changes proportionally.</p>
       </div>
 
-      <div class="ggb-card" data-ggb="EyaJsH4g" data-title="Arc Lengths (Degrees)" data-author="Toh Wee Teck" data-h="500">
+      <div class="ggb-card" data-ggb="EyaJsH4g" data-w="1366" data-h="568" data-stb="1" data-ai="1" data-title="Arc Lengths (Degrees)" data-author="Toh Wee Teck">
         <p>Practise calculating arc lengths in degrees and compare exact values with decimal approximations.</p>
       </div>
 
@@ -475,12 +486,12 @@ table.data th{background:var(--surface-2)}
         </ol>
       </div>
 
-      <div class="ggb-card" data-ggb="fyqAUV22" data-title="Area of Circles" data-author="Anthony Or" data-h="500">
+      <div class="ggb-card" data-ggb="fyqAUV22" data-w="980" data-h="566" data-title="Area of Circles" data-author="Anthony Or">
         <p>Cut the circle into sectors and rearrange them to justify the formula <span class="math"><i>A</i> = &pi;<i>r</i><sup>2</sup></span>.</p>
       </div>
 
-      <div class="ggb-card" data-ggb="peuwuxja" data-title="Circle Area by Rearranging Sectors" data-author="GeoGebra Content Team" data-h="500">
-        <p>Increase the number of slices and watch the curved boundary straighten into a rectangle.</p>
+      <div class="ggb-card" data-ggb="tmWgmahf" data-w="1000" data-h="690" data-title="Area of Circles 圓面積" data-author="Alex CHIK (gMath)">
+        <p>Cut and rearrange sectors of the circle into an approximate rectangle of length <span class="math">&pi;<i>r</i></span> and width <span class="math"><i>r</i></span> to derive <span class="math"><i>A</i> = &pi;<i>r</i><sup>2</sup></span>.</p>
       </div>
 
       <div data-quiz="q11-2a"></div>
@@ -535,12 +546,12 @@ table.data th{background:var(--surface-2)}
         </ol>
       </div>
 
-      <div class="ggb-card" data-ggb="AwWPUG2q" data-title="Length of an Arc and Area of a Sector" data-author="B Hanson" data-h="500">
-        <p>Adjust the angle and radius to inspect arc length and sector area side by side.</p>
+      <div class="ggb-card" data-ggb="Sw3pTBzQ" data-w="1000" data-h="690" data-title="Sectors 扇形" data-author="Alex CHIK (gMath)">
+        <p>Vary the sector angle <span class="math">&theta;</span> and radius <span class="math"><i>r</i></span> to compare the sector angle, arc length, and sector area as fractions of the full circle.</p>
       </div>
 
-      <div class="ggb-card" data-ggb="nTUe4Nba" data-title="Area of a Sector Exploration" data-author="Tim Brzezinski" data-h="500">
-        <p>Explore how the shaded sector area relates to the full circle as a percentage and as a fraction.</p>
+      <div class="ggb-card" data-ggb="Etd9KyjP" data-w="1000" data-h="690" data-title="Quiz on Sectors 扇形：測驗" data-author="Alex CHIK (gMath)">
+        <p>Practise calculating sector arc length and area interactively and check your solutions step by step.</p>
       </div>
 
       <div data-quiz="q11-2b"></div>
@@ -602,21 +613,33 @@ table.data th{background:var(--surface-2)}
             <path d="M 45 55 L 45 145 A 75 24 0 0 0 195 145 L 195 55 Z" fill="#cffafe" stroke="#0e7490" stroke-width="2"/>
             <ellipse cx="120" cy="55" rx="75" ry="24" fill="#a5f3fc" stroke="#0e7490" stroke-width="2"/>
             <ellipse cx="120" cy="55" rx="45" ry="14.4" fill="#ffffff" stroke="#1e293b" stroke-width="1.8"/>
+            <circle cx="120" cy="55" r="2.2" fill="#1e293b"/>
             <line x1="120" y1="55" x2="165" y2="55" stroke="#2563eb" stroke-width="1.8"/>
-            <line x1="120" y1="55" x2="120" y2="31" stroke="#dc2626" stroke-width="1.8"/>
-            <text x="132" y="51" class="svg-note">3 cm</text>
-            <text x="125" y="45" class="svg-note">5 cm</text>
+            <line x1="146" y1="55" x2="176" y2="29" stroke="#2563eb" stroke-width="1" stroke-dasharray="2.5,2"/>
+            <line x1="120" y1="55" x2="67" y2="38" stroke="#dc2626" stroke-width="1.8"/>
+            <text x="184" y="26" text-anchor="middle" class="svg-note" fill="#2563eb">3 cm</text>
+            <text x="54" y="26" text-anchor="middle" class="svg-note" fill="#dc2626">5 cm</text>
             <text x="200" y="105" class="svg-val">30 cm</text>
           </svg>
         </div>
       </div>
 
-      <div class="ggb-card" data-ggb="vuh6sjug" data-title="Volume of cylinder" data-author="Joseph Marutollo &amp; Duane Habecker" data-h="500">
-        <p>Adjust the cylinder&rsquo;s radius and height to see how unit layers build up its volume.</p>
+      <div class="ggb-card" data-ggb="zPBz8egD" data-w="1000" data-h="690" data-title="Building Cylinders 建造圓柱體" data-author="Alex CHIK (gMath)">
+        <p>Adjust the base radius <span class="math"><i>r</i></span> and height <span class="math"><i>h</i></span> to see how cylinder volume <span class="math"><i>V</i> = &pi;<i>r</i><sup>2</sup><i>h</i></span> changes.</p>
       </div>
 
-      <div class="ggb-card" data-ggb="eBy7aXnK" data-title="Oblique and Right Cylinders Volume" data-author="karen.handy" data-h="500">
-        <p>Tilt the cylinder and verify that an oblique cylinder shares the same volume as a right cylinder of equal base and perpendicular height.</p>
+      <div class="explore" id="card-app113a">
+        <h4>Exploration 11.3A-II &nbsp;Cavalieri&rsquo;s Principle: Right vs Oblique Cylinder Explorer</h4>
+        <p class="task">Compare the <b>Right Cylinder</b> (<span class="math">&alpha; = 0&deg;</span>) and the <b>Oblique Cylinder</b> (tilted by <span class="math">&alpha;</span>) side by side. Move the <b>Slice level <span class="math"><i>z</i></span></b> to check their circular cross-sections at every height, and compare the perpendicular height <span class="math"><i>h</i></span> with the longer slanted edge <span class="math"><i>l</i></span>.</p>
+        <div class="stage">
+          <svg id="app113a" viewBox="0 0 600 320" aria-label="Cavalieri's Principle: Right vs Oblique Cylinder Explorer"></svg>
+          <div class="side">
+            <div class="readout" id="app113a-out"></div>
+            <div class="cavalieri-warn" id="app113a-warn" aria-live="polite" hidden></div>
+            <div class="controls" id="app113a-ctl"></div>
+          </div>
+        </div>
+        <p class="think">At every horizontal slice level <span class="math"><i>z</i></span>, both cylinders have the exact same circular cross-section area <span class="math">&pi;<i>r</i><sup>2</sup></span> and perpendicular height <span class="math"><i>h</i></span>. Why would multiplying <span class="math">&pi;<i>r</i><sup>2</sup></span> by the slanted edge <span class="math"><i>l</i></span> wrongly overestimate the volume?</p>
       </div>
 
       <div data-quiz="q11-3a"></div>
@@ -667,11 +690,11 @@ table.data th{background:var(--surface-2)}
         </ol>
       </div>
 
-      <div class="ggb-card" data-ggb="pmsjjkps" data-title="Unfolding Cylinders" data-author="GeoGebra Content Team" data-h="500">
+      <div class="ggb-card" data-ggb="pmsjjkps" data-w="800" data-h="500" data-title="Unfolding Cylinders" data-author="GeoGebra Content Team">
         <p>Drag the unfold slider to open the cylinder into its net and compare the rectangle&rsquo;s dimensions with the circular bases.</p>
       </div>
 
-      <div class="ggb-card" data-ggb="bynyqwhb" data-title="Unwrapping a Cylinder (surface area)" data-author="Steve Phelps &amp; Tim Brzezinski" data-h="500">
+      <div class="ggb-card" data-ggb="bynyqwhb" data-w="800" data-h="564" data-stb="1" data-title="Unwrapping a Cylinder (surface area)" data-author="Steve Phelps &amp; Tim Brzezinski">
         <p>Unwrap the curved surface and verify how <span class="math">2&pi;<i>rh</i> + 2&pi;<i>r</i><sup>2</sup></span> gives the total surface area.</p>
       </div>
 
@@ -809,10 +832,12 @@ MX.slider = function(parent, o){
   var inp = MX.el('input', { type: 'range', min: o.min, max: o.max, step: o.step || 1, value: o.value });
   var out = MX.el('output', { 'class': 'sl-val' });
   wrap.appendChild(inp); wrap.appendChild(out); p.appendChild(wrap);
-  function upd(){ var v = parseFloat(inp.value); out.innerHTML = o.format ? o.format(v) : String(v); if (o.onInput) o.onInput(v); }
+  function showVal(){ var v = parseFloat(inp.value); out.innerHTML = o.format ? o.format(v) : String(v); }
+  function upd(){ showVal(); if (o.onInput) o.onInput(parseFloat(inp.value)); }
   inp.addEventListener('input', upd);
   inp.refresh = upd;
-  if (!o.silent) upd();
+  showVal();
+  if (!o.silent && o.onInput) o.onInput(parseFloat(inp.value));
   return inp;
 };
 
@@ -905,7 +930,7 @@ MX.quiz = function(id, items){
 };
 
 /* ---- GeoGebra sample cards (lazy-loaded; page works fully offline without them) ----
-   <div class="ggb-card" data-ggb="MATERIAL_ID" data-title="..." data-author="..." data-h="520"><p>Task...</p></div> */
+   <div class="ggb-card" data-ggb="MATERIAL_ID" data-w="1000" data-h="690" data-title="..." data-author="..."><p>Task...</p></div> */
 MX.ggbInit = function(){
   MX.qa('.ggb-card[data-ggb]').forEach(function(c){
     if (c.getAttribute('data-ready')) return;
@@ -913,26 +938,70 @@ MX.ggbInit = function(){
     var id = c.getAttribute('data-ggb');
     var title = c.getAttribute('data-title') || 'GeoGebra applet';
     var author = c.getAttribute('data-author');
-    var h = parseInt(c.getAttribute('data-h') || '520', 10);
+    var rawW = parseInt(c.getAttribute('data-w') || '0', 10);
+    var nh = parseInt(c.getAttribute('data-h') || '520', 10);
+    var stb = c.getAttribute('data-stb') === '1';
+    var ai = c.getAttribute('data-ai') === '1';
+    var mb = c.getAttribute('data-mb') === '1';
+    var sri = c.getAttribute('data-sri') !== '0';
+    var sdz = c.getAttribute('data-sdz') !== '0';
     var url = 'https://www.geogebra.org/m/' + id;
     var task = c.innerHTML;
     c.innerHTML = '<div class="ggb-head"><span class="ggb-badge">GeoGebra</span><b></b>' + (author ? '<span class="ggb-by"></span>' : '') + '</div>' +
       '<div class="ggb-task">' + task + '</div>' +
       '<div class="ggb-actions"><button class="btn ggb-load" type="button">&#9654; Load applet here</button>' +
       '<a class="btn ghost" target="_blank" rel="noopener">Open on geogebra.org &#8599;</a><span class="ggb-note">Requires internet</span></div>' +
-      '<div class="ggb-frame" hidden></div>';
+      '<div class="ggb-frame" hidden></div><div class="ggb-scale-note" hidden></div>';
     c.querySelector('.ggb-head b').textContent = title;
     if (author) c.querySelector('.ggb-by').textContent = 'by ' + author;
     c.querySelector('a.btn').setAttribute('href', url);
     c.querySelector('.ggb-load').addEventListener('click', function(){
       var f = c.querySelector('.ggb-frame');
+      var note = c.querySelector('.ggb-scale-note');
       f.hidden = false;
-      var w = Math.max(300, Math.min(1000, Math.round(c.clientWidth - 34)));
-      var src = 'https://www.geogebra.org/material/iframe/id/' + id + '/width/' + w + '/height/' + h +
-        '/border/888888/sfsb/true/smb/false/stb/false/stbh/false/ai/false/asb/false/sri/false/rc/false/ld/false/sdz/false/ctl/false';
+      var availW = Math.max(260, Math.floor((c.clientWidth || 720) - 34));
+      var nw = rawW > 0 ? rawW : Math.max(850, Math.min(1000, availW));
+      var extraH = (stb ? 54 : 0) + (ai ? 46 : 0) + (mb ? 40 : 0);
+      var totalH = nh + extraH;
+      var src = 'https://www.geogebra.org/material/iframe/id/' + id + '/width/' + nw + '/height/' + totalH +
+        '/border/888888/sfsb/true/smb/' + (mb ? 'true' : 'false') +
+        '/stb/' + (stb ? 'true' : 'false') + '/stbh/false' +
+        '/ai/' + (ai ? 'true' : 'false') + '/asb/false' +
+        '/sri/' + (sri ? 'true' : 'false') + '/rc/false/ld/false' +
+        '/sdz/' + (sdz ? 'true' : 'false') + '/ctl/false';
       MX.clear(f);
-      var fr = MX.el('iframe', { src: src, width: w, height: h, allowfullscreen: '', title: title, loading: 'lazy' });
+      var fr = MX.el('iframe', { src: src, width: nw, height: totalH, allowfullscreen: '', title: title, loading: 'lazy' });
+      fr.style.width = nw + 'px';
+      fr.style.height = totalH + 'px';
       f.appendChild(fr);
+      function fit(){
+        if (f.hidden || !fr.parentNode) return;
+        var cur = Math.max(260, Math.floor((c.clientWidth || nw) - 34));
+        var sc = Math.min(1, cur / nw);
+        f.style.width = Math.round(nw * sc) + 'px';
+        f.style.height = Math.round(totalH * sc) + 'px';
+        fr.style.transform = sc < 0.999 ? 'scale(' + sc.toFixed(4) + ')' : 'none';
+        if (note){
+          if (sc < 0.65){
+            note.hidden = false;
+            note.textContent = 'Scaled to ' + Math.round(sc * 100) + '% to show full figure \u2014 use Fullscreen or Open on geogebra.org for larger controls.';
+          } else {
+            note.hidden = true;
+          }
+        }
+      }
+      c._mxFit = fit;
+      fit();
+      if (!c._mxFitWired){
+        c._mxFitWired = true;
+        if (window.ResizeObserver){
+          var ro = new ResizeObserver(function(){ if (c._mxFit) c._mxFit(); });
+          ro.observe(c);
+        } else {
+          var rt = null;
+          window.addEventListener('resize', function(){ clearTimeout(rt); rt = setTimeout(function(){ if (c._mxFit) c._mxFit(); }, 120); });
+        }
+      }
       this.innerHTML = '&#8635; Reload applet';
     });
   });
@@ -1013,7 +1082,7 @@ document.addEventListener('DOMContentLoaded', function(){
 
 /* Helper: format exact coefficient of pi as reduced integer or fraction */
 function exactPi(num, den){
-  var scale = 4;
+  var scale = 16;
   var N = Math.round(num * scale);
   var D = Math.round(den * scale);
   if (N === 0) return '0';
@@ -1626,6 +1695,217 @@ function ex11_3a(){
   draw();
 }
 
+/* ---------- Exploration 11.3A-II: Cavalieri's Principle (Right vs Oblique) ---------- */
+function app113a(){
+  var svg = document.getElementById('app113a');
+  var out = document.getElementById('app113a-out');
+  var warn = document.getElementById('app113a-warn');
+  var ctl = document.getElementById('app113a-ctl');
+  if (!svg || !out || !warn || !ctl) return;
+
+  var state = { r: 3.5, h: 7, alpha: 35, z: 50 };
+
+  var gBg = MX.svg('g', null, svg);
+  var gLeft = MX.svg('g', null, svg);
+  var gRight = MX.svg('g', null, svg);
+  var gAnn = MX.svg('g', null, svg);
+
+  var slR, slH, slAlpha, slZ, togBtn, resetBtn;
+
+  function syncButtons(){
+    if (togBtn) togBtn.classList.toggle('active', state.alpha === 35);
+    if (resetBtn) resetBtn.classList.toggle('active', state.alpha === 0);
+  }
+
+  function drawCylinderWithSlice(group, bx, tx, by, ty, rx, ry, xSlice, ySlice, rVal){
+    /* Back half of bottom ellipse */
+    MX.svg('path', {
+      d: 'M ' + (bx - rx) + ' ' + by + ' A ' + rx + ' ' + ry + ' 0 0 1 ' + (bx + rx) + ' ' + by,
+      fill: 'none', stroke: '#0e7490', 'stroke-width': 1.3, 'stroke-dasharray': '4,3'
+    }, group);
+
+    /* Translucent cylinder body */
+    var bodyD = 'M ' + (tx - rx) + ' ' + ty + ' L ' + (bx - rx) + ' ' + by +
+      ' A ' + rx + ' ' + ry + ' 0 0 0 ' + (bx + rx) + ' ' + by +
+      ' L ' + (tx + rx) + ' ' + ty + ' Z';
+    MX.svg('path', { d: bodyD, fill: '#cffafe', 'fill-opacity': 0.62, stroke: 'none' }, group);
+
+    /* Highlighted horizontal cross-section disc at height z */
+    MX.svg('ellipse', {
+      cx: xSlice, cy: ySlice, rx: rx, ry: ry,
+      fill: '#fde68a', 'fill-opacity': 0.94, stroke: '#d97706', 'stroke-width': 2
+    }, group);
+    MX.svg('circle', { cx: xSlice, cy: ySlice, r: 2.5, fill: '#b45309' }, group);
+    MX.svg('line', {
+      x1: xSlice, y1: ySlice, x2: xSlice + rx, y2: ySlice,
+      stroke: '#b45309', 'stroke-width': 1.5, 'stroke-dasharray': '3,2'
+    }, group);
+
+    /* Crisp front outline & side edges */
+    MX.svg('path', {
+      d: 'M ' + (bx - rx) + ' ' + by + ' A ' + rx + ' ' + ry + ' 0 0 0 ' + (bx + rx) + ' ' + by,
+      fill: 'none', stroke: '#0e7490', 'stroke-width': 1.8
+    }, group);
+    MX.svg('line', { x1: bx - rx, y1: by, x2: tx - rx, y2: ty, stroke: '#0e7490', 'stroke-width': 1.8 }, group);
+    MX.svg('line', { x1: bx + rx, y1: by, x2: tx + rx, y2: ty, stroke: '#0e7490', 'stroke-width': 1.8 }, group);
+
+    /* Top circular face */
+    MX.svg('ellipse', {
+      cx: tx, cy: ty, rx: rx, ry: ry,
+      fill: '#a5f3fc', 'fill-opacity': 0.78, stroke: '#0e7490', 'stroke-width': 1.8
+    }, group);
+    MX.svg('circle', { cx: tx, cy: ty, r: 2.5, fill: '#1e293b' }, group);
+    MX.svg('line', { x1: tx, y1: ty, x2: tx + rx, y2: ty, stroke: '#2563eb', 'stroke-width': 1.8 }, group);
+    var rLbl = MX.svg('text', {
+      x: tx + rx * 0.5, y: ty - ry - 5, 'text-anchor': 'middle', 'class': 'svg-note', fill: '#1d4ed8',
+      style: 'paint-order:stroke;stroke:#ffffff;stroke-width:3px;stroke-linejoin:round'
+    }, group);
+    rLbl.textContent = 'r=' + rVal;
+  }
+
+  function draw(){
+    MX.clear(gBg); MX.clear(gLeft); MX.clear(gRight); MX.clear(gAnn);
+
+    var r = state.r, h = state.h, alpha = state.alpha, z = state.z;
+    var px = 12.5;
+    var rx = r * px, ry = rx * 0.24;
+    var hp = h * px;
+    var dx = hp * Math.tan(MX.rad(alpha));
+    var by = 258, ty = by - hp;
+    var cxL = 94, cxR = 312, txR = cxR + dx;
+    var zFrac = z / 100;
+    var ySlice = by - zFrac * hp;
+    var xSliceR = cxR + zFrac * dx;
+    var hx = txR + rx + 18;
+
+    /* Parallel plane guides (bottom ground & top plane) */
+    MX.svg('line', { x1: 14, y1: by, x2: hx + 10, y2: by, stroke: '#cbd5e1', 'stroke-width': 1.3, 'stroke-dasharray': '4,4' }, gBg);
+    MX.svg('line', { x1: cxL + rx, y1: ty, x2: hx + 8, y2: ty, stroke: '#fca5a5', 'stroke-width': 1.2, 'stroke-dasharray': '4,3' }, gBg);
+
+    /* Horizontal slice-level alignment guide across both cylinders */
+    MX.svg('line', {
+      x1: cxL + rx, y1: ySlice, x2: xSliceR - rx, y2: ySlice,
+      stroke: '#f59e0b', 'stroke-width': 1.3, 'stroke-dasharray': '4,3', 'stroke-opacity': 0.75
+    }, gBg);
+
+    /* Draw Right Cylinder (left) & Oblique Cylinder (right) */
+    drawCylinderWithSlice(gLeft, cxL, cxL, by, ty, rx, ry, cxL, ySlice, r);
+    drawCylinderWithSlice(gRight, cxR, txR, by, ty, rx, ry, xSliceR, ySlice, r);
+
+    /* Perpendicular height h dimension line on the right */
+    MX.svg('line', { x1: hx, y1: ty, x2: hx, y2: by, stroke: '#dc2626', 'stroke-width': 2.2 }, gAnn);
+    MX.svg('line', { x1: hx - 4, y1: ty, x2: hx + 4, y2: ty, stroke: '#dc2626', 'stroke-width': 1.8 }, gAnn);
+    MX.svg('line', { x1: hx - 4, y1: by, x2: hx + 4, y2: by, stroke: '#dc2626', 'stroke-width': 1.8 }, gAnn);
+    MX.svg('rect', { x: hx - 8, y: by - 8, width: 8, height: 8, fill: 'none', stroke: '#dc2626', 'stroke-width': 1.3 }, gAnn);
+    var hLbl = MX.svg('text', { x: hx + 8, y: (ty + by) / 2 + 4, 'class': 'svg-val', fill: '#dc2626' }, gAnn);
+    hLbl.textContent = 'h = ' + h + ' cm';
+
+    /* Slanted edge l & tilt angle alpha on oblique cylinder */
+    var slant = h / Math.cos(MX.rad(alpha));
+    if (alpha > 0){
+      var sx0 = cxR - rx, sx1 = txR - rx;
+      /* Vertical reference line up from base left corner */
+      MX.svg('line', { x1: sx0, y1: by, x2: sx0, y2: ty, stroke: '#94a3b8', 'stroke-width': 1.3, 'stroke-dasharray': '3,3' }, gAnn);
+      /* Highlighted slanted edge */
+      MX.svg('line', { x1: sx0, y1: by, x2: sx1, y2: ty, stroke: '#7c3aed', 'stroke-width': 2.8 }, gAnn);
+
+      if (alpha >= 5){
+        var smallAlpha = alpha <= 15;
+        var arcR = Math.min(smallAlpha ? 34 : 28, hp * (smallAlpha ? 0.45 : 0.42));
+        var aRad = MX.rad(alpha);
+        var ax1 = sx0, ay1 = by - arcR;
+        var ax2 = sx0 + arcR * Math.sin(aRad), ay2 = by - arcR * Math.cos(aRad);
+        MX.svg('path', {
+          d: 'M ' + ax1 + ' ' + ay1 + ' A ' + arcR + ' ' + arcR + ' 0 0 1 ' + ax2 + ' ' + ay2,
+          fill: 'none', stroke: '#7c3aed', 'stroke-width': 1.6
+        }, gAnn);
+        var alPos = smallAlpha
+          ? { x: sx0 - 6, y: by - arcR * 0.72 }
+          : { x: sx0 + (arcR + 11) * Math.sin(aRad * 0.5), y: by - (arcR + 11) * Math.cos(aRad * 0.5) + 3 };
+        var aLbl = MX.svg('text', {
+          x: alPos.x, y: alPos.y,
+          'text-anchor': smallAlpha ? 'end' : 'middle',
+          'class': 'svg-note', fill: '#6d28d9',
+          style: 'paint-order:stroke;stroke:#ffffff;stroke-width:3px;stroke-linejoin:round'
+        }, gAnn);
+        aLbl.textContent = alpha + '\u00b0';
+      }
+
+      /* Slant length label with white pill backing */
+      var lx = sx0 + (sx1 - sx0) * 0.68 - 8;
+      var ly = by + (ty - by) * 0.68 - 4;
+      MX.svg('rect', { x: lx - 66, y: ly - 13, width: 64, height: 17, rx: 4, fill: '#ffffff', 'fill-opacity': 0.92, stroke: '#ddd6fe', 'stroke-width': 1 }, gAnn);
+      var lLbl = MX.svg('text', { x: lx - 4, y: ly, 'text-anchor': 'end', 'class': 'svg-note', fill: '#6d28d9', 'font-weight': '600' }, gAnn);
+      lLbl.textContent = 'l = ' + slant.toFixed(1) + ' cm';
+    }
+
+    var baseA = Math.PI * r * r;
+    var vol = baseA * h;
+    var wrongVol = baseA * slant;
+    var pctOver = (slant / h - 1) * 100;
+
+    /* Top headers & slice proof banner */
+    var tL = MX.svg('text', { x: cxL, y: 20, 'text-anchor': 'middle', 'class': 'svg-val' }, gAnn);
+    tL.textContent = 'Right Cylinder (\u03b1 = 0\u00b0)';
+    var obMidX = Math.min(460, (cxR + txR) * 0.5);
+    var tR = MX.svg('text', { x: obMidX, y: 20, 'text-anchor': 'middle', 'class': 'svg-val', fill: alpha > 0 ? '#6d28d9' : '#0e7490' }, gAnn);
+    tR.textContent = 'Oblique Cylinder (\u03b1 = ' + alpha + '\u00b0)';
+
+    MX.svg('rect', { x: 120, y: 28, width: 360, height: 22, rx: 11, fill: '#fef3c7', stroke: '#f59e0b', 'stroke-width': 1.2 }, gAnn);
+    var sliceBanner = MX.svg('text', { x: 300, y: 43, 'text-anchor': 'middle', 'class': 'svg-note', fill: '#92400e', 'font-weight': '600' }, gAnn);
+    sliceBanner.textContent = 'Slice at z = ' + z + '% of h: Both Areas = \u03c0r\u00b2 \u2248 ' + baseA.toFixed(1) + ' cm\u00b2';
+
+    /* Bottom volume comparison labels */
+    var bL = MX.svg('text', { x: cxL, y: 302, 'text-anchor': 'middle', 'class': 'svg-val' }, gAnn);
+    bL.textContent = 'V = \u03c0r\u00b2h \u2248 ' + vol.toFixed(1) + ' cm\u00b3';
+    var bR = MX.svg('text', { x: Math.min(445, (cxR + txR) * 0.5), y: 302, 'text-anchor': 'middle', 'class': 'svg-val', fill: alpha > 0 ? '#0f766e' : '#0e7490' }, gAnn);
+    bR.textContent = alpha > 0 ? ('V = \u03c0r\u00b2h \u2248 ' + vol.toFixed(1) + ' cm\u00b3 (NOT \u03c0r\u00b2l!)') : ('V = \u03c0r\u00b2h \u2248 ' + vol.toFixed(1) + ' cm\u00b3');
+
+    out.innerHTML = '<table>' +
+      '<tr><td>Slice area (<i>z</i> = ' + z + '%)</td><td><span class="nw"><b>' + exactPi(r * r, 1) + ' cm<sup>2</sup></b></span> <span class="nw">&approx; ' + MX.fixed(baseA, 2) + ' cm<sup>2</sup></span> <span class="nw">(Equal!)</span></td></tr>' +
+      '<tr><td>Perp. height <i>h</i></td><td><span class="nw"><b>' + MX.num(h, 1) + ' cm</b></span></td></tr>' +
+      '<tr><td>Slanted edge <i>l</i></td><td><span class="nw"><b>' + MX.fixed(slant, 2) + ' cm</b></span>' + (alpha > 0 ? ' <span class="nw">(&gt; <i>h</i>)</span>' : ' <span class="nw">(= <i>h</i>)</span>') + '</td></tr>' +
+      '<tr><th>Right &amp; Oblique <i>V</i></th><th><span class="nw"><b>' + exactPi(r * r * h, 1) + ' cm<sup>3</sup></b></span> <span class="nw">&approx; ' + MX.fixed(vol, 2) + ' cm<sup>3</sup></span></th></tr>' +
+      '</table>';
+
+    if (alpha > 0){
+      warn.hidden = false;
+      warn.innerHTML = '<b>Common Mistake Alert (&alpha; = ' + alpha + '&deg;):</b> Using slanted edge <i>l</i> &approx; ' + MX.fixed(slant, 2) + ' cm instead of perpendicular height <i>h</i> = ' + MX.num(h, 1) + ' cm gives <span class="math">&pi;<i>r</i><sup>2</sup><i>l</i> &approx; ' + MX.fixed(wrongVol, 1) + ' cm<sup>3</sup></span> (+' + MX.fixed(pctOver, 1) + '% overestimate)! True volume stays <span class="math"><i>V</i> = &pi;<i>r</i><sup>2</sup><i>h</i> &approx; ' + MX.fixed(vol, 1) + ' cm<sup>3</sup></span>.';
+    } else {
+      warn.hidden = true;
+      warn.innerHTML = '';
+    }
+    syncButtons();
+  }
+
+  slR = MX.slider(ctl, { label: 'Radius <i>r</i>:', min: 2, max: 6, step: 0.5, value: state.r, silent: true, format: function(v){ return v + ' cm'; }, onInput: function(v){ state.r = v; draw(); } });
+  slH = MX.slider(ctl, { label: 'Height <i>h</i>:', min: 4, max: 10, step: 0.5, value: state.h, silent: true, format: function(v){ return v + ' cm'; }, onInput: function(v){ state.h = v; draw(); } });
+  slAlpha = MX.slider(ctl, { label: 'Tilt &alpha;:', min: 0, max: 40, step: 1, value: state.alpha, silent: true, format: function(v){ return v + '&deg;'; }, onInput: function(v){ state.alpha = v; draw(); } });
+  slZ = MX.slider(ctl, { label: 'Slice <i>z</i>:', min: 10, max: 90, step: 5, value: state.z, silent: true, format: function(v){ return v + '% of <i>h</i>'; }, onInput: function(v){ state.z = v; draw(); } });
+
+  var btnRow = MX.el('div', { 'class': 'mode-bar' });
+  togBtn = MX.el('button', { 'class': 'btn ghost sm mode-btn', type: 'button' }, 'Toggle Right vs 35&deg; Tilted');
+  togBtn.addEventListener('click', function(){
+    var next = state.alpha === 35 ? 0 : 35;
+    state.alpha = next;
+    slAlpha.value = String(next);
+    slAlpha.refresh();
+  });
+  resetBtn = MX.el('button', { 'class': 'btn ghost sm mode-btn', type: 'button' }, 'Reset Tilt 0&deg;');
+  resetBtn.addEventListener('click', function(){
+    state.alpha = 0;
+    slAlpha.value = '0';
+    slAlpha.refresh();
+  });
+  btnRow.appendChild(togBtn); btnRow.appendChild(resetBtn);
+  ctl.appendChild(btnRow);
+
+  slR.refresh();
+  slH.refresh();
+  slAlpha.refresh();
+  slZ.refresh();
+}
+
 /* ---------- Exploration 11.3B: Cylinder-to-2D-net unwrapping slider ---------- */
 function ex11_3b(){
   var svg = document.getElementById('ex11-3b');
@@ -1931,7 +2211,7 @@ function quizzes(){
   ]);
 }
 
-[ex11_1a, ex11_1b, ex11_2a, ex11_2b, ex11_3a, ex11_3b, quizzes].forEach(function(f){
+[ex11_1a, ex11_1b, ex11_2a, ex11_2b, ex11_3a, app113a, ex11_3b, quizzes].forEach(function(f){
   try { f(); } catch (e) { MX.reportError(f.name + ': ' + e.message); }
 });
 })();

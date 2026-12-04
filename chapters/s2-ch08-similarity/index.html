@@ -35,6 +35,7 @@
   --warn:#b45309;--warn:light-dark(#b45309,#fbbf24);
   --warn-bg:#fef3c7;--warn-bg:light-dark(#fef3c7,#451a03);
   --explore:#7c3aed;--explore:light-dark(#7c3aed,#a78bfa);
+  --explore-btn:#7c3aed;--explore-btn:light-dark(#7c3aed,#6d28d9);
   --explore-bg:#f5f3ff;--explore-bg:light-dark(#f5f3ff,#1e1635);
   --explore-border:#ddd6fe;--explore-border:light-dark(#ddd6fe,#4c1d95);
   --think-border:#e9d5ff;--think-border:light-dark(#e9d5ff,#5b21b6);
@@ -118,8 +119,9 @@ main>.sec:not(:first-child){content-visibility:auto;contain-intrinsic-size:auto 
 @container (max-width:560px){.stage{flex-direction:column}.stage .side{width:100%}}
 .controls{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;margin:10px 0}
 .slider{display:flex;align-items:center;gap:8px;font-size:.95rem}
-.slider input[type=range]{width:170px;accent-color:var(--explore)}
-.sl-val{min-width:3.2em;font-weight:600;font-variant-numeric:tabular-nums}
+.sl-lab{white-space:nowrap}
+.slider input[type=range]{width:145px;max-width:100%;accent-color:var(--explore)}
+.sl-val{min-width:3.2em;font-weight:600;font-variant-numeric:tabular-nums;white-space:nowrap}
 .readout{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:10px 14px;font-variant-numeric:tabular-nums;margin:8px 0}
 .readout table{border-collapse:collapse}
 .readout td,.readout th{padding:3px 10px;border-bottom:1px solid var(--line);text-align:left}
@@ -170,8 +172,9 @@ table.data th{background:var(--surface-2)}
 .ggb-card .btn{background:var(--ggb);border-color:var(--ggb);color:#fff}
 .ggb-card .btn.ghost{background:var(--surface);color:var(--ggb)}
 .ggb-note{color:var(--muted);font-size:.8rem}
-.ggb-frame{margin-top:12px;overflow:auto;background:#ffffff;border-radius:10px}
-.ggb-frame iframe{display:block;border:0;max-width:100%}
+.ggb-frame{margin-top:12px;overflow:hidden;background:#ffffff;border:1px solid var(--line);border-radius:10px;position:relative;max-width:100%}
+.ggb-frame iframe{display:block;border:0;max-width:none;transform-origin:0 0}
+.ggb-scale-note{font-size:.78rem;color:var(--muted);margin-top:6px}
 /* ---------- Quick-check quiz ---------- */
 .quiz{border:1px solid var(--line);border-radius:var(--radius);padding:14px 16px;margin:18px 0;background:var(--surface-2)}
 .quiz-head{font-weight:700;color:var(--ok);margin-bottom:6px}
@@ -212,7 +215,7 @@ table.data th{background:var(--surface-2)}
 .badge-ok{display:inline-block;padding:3px 10px;border-radius:8px;background:var(--ok-bg);color:var(--ok);font-weight:700;font-size:.88rem}
 .badge-bad{display:inline-block;padding:3px 10px;border-radius:8px;background:var(--bad-bg);color:var(--bad);font-weight:700;font-size:.88rem}
 .mode-bar{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
-.mode-btn.active{background:var(--explore);border-color:var(--explore);color:#fff}
+.mode-btn.active{background:var(--explore-btn);border-color:var(--explore-btn);color:#fff}
 .side-lbl{font:600 13px "Segoe UI",sans-serif;fill:#1e293b;pointer-events:none}
 .ang-lbl{font:600 13px "Segoe UI",sans-serif;pointer-events:none}
 .check-list{list-style:none;padding:0;margin:6px 0 0;font-size:.92rem}
@@ -288,13 +291,16 @@ table.data th{background:var(--surface-2)}
       <div class="ex-grid">
         <div>
           <p>In the figure, <span class="math">&#9651;<i>ABC</i> ~ &#9651;<i>DEF</i></span>. Find <span class="math">&ang;<i>F</i></span> and the length of <i>EF</i>.</p>
-          <ol class="proof-steps">
-            <li><span class="math">&ang;<i>B</i> = &ang;<i>E</i> = 70&deg;</span> <span class="reason">(corr. &ang;s, ~&#9651;s)</span></li>
-            <li>In <span class="math">&#9651;<i>ABC</i></span>, <span class="math">&ang;<i>C</i> = 180&deg; &minus; 48&deg; &minus; 70&deg; = 62&deg;</span> <span class="reason">(&ang; sum of &#9651;)</span></li>
-            <li><span class="math"><b>&ang;<i>F</i></b> = &ang;<i>C</i> = <b>62&deg;</b></span> <span class="reason">(corr. &ang;s, ~&#9651;s)</span></li>
-            <li><span class="math"><span class="frac"><span><i>EF</i></span><span><i>BC</i></span></span> = <span class="frac"><span><i>DE</i></span><span><i>AB</i></span></span></span> <span class="reason">(corr. sides, ~&#9651;s)</span></li>
-            <li><span class="math"><span class="frac"><span><i>EF</i></span><span>9</span></span> = <span class="frac"><span>10</span><span>6</span></span></span> &rArr; <span class="math"><b><i>EF</i> = 15 cm</b></span></li>
-          </ol>
+          <details class="hint">
+            <summary>Show step-by-step solution</summary>
+            <ol class="proof-steps">
+              <li><span class="math">&ang;<i>B</i> = &ang;<i>E</i> = 70&deg;</span> <span class="reason">(corr. &ang;s, ~&#9651;s)</span></li>
+              <li>In <span class="math">&#9651;<i>ABC</i></span>, <span class="math">&ang;<i>C</i> = 180&deg; &minus; 48&deg; &minus; 70&deg; = 62&deg;</span> <span class="reason">(&ang; sum of &#9651;)</span></li>
+              <li><span class="math"><b>&ang;<i>F</i></b> = &ang;<i>C</i> = <b>62&deg;</b></span> <span class="reason">(corr. &ang;s, ~&#9651;s)</span></li>
+              <li><span class="math"><span class="frac"><span><i>EF</i></span><span><i>BC</i></span></span> = <span class="frac"><span><i>DE</i></span><span><i>AB</i></span></span></span> <span class="reason">(corr. sides, ~&#9651;s)</span></li>
+              <li><span class="math"><span class="frac"><span><i>EF</i></span><span>9</span></span> = <span class="frac"><span>10</span><span>6</span></span></span> &rArr; <span class="math"><b><i>EF</i> = 15 cm</b></span></li>
+            </ol>
+          </details>
         </div>
         <svg class="ex-fig" viewBox="0 0 320 185" aria-label="Similar triangles ABC and DEF">
           <polygon points="25,148 115,148 62,62" fill="#dcfce7" stroke="#1e293b" stroke-width="2"/>
@@ -312,18 +318,21 @@ table.data th{background:var(--surface-2)}
     <div class="example">
       <h4>Example 8.1B &nbsp;Careful with vertex order!</h4>
       <p>Given <span class="math">&#9651;<i>ABC</i> ~ &#9651;<i>RPQ</i></span> with <span class="math"><i>AB</i> = 8 cm</span>, <span class="math"><i>BC</i> = 12 cm</span>, <span class="math"><i>CA</i> = 10 cm</span>, and <span class="math"><i>RP</i> = 12 cm</span>. Find <i>PQ</i> and <i>QR</i>.</p>
-      <ol class="proof-steps">
-        <li>From <span class="math">&#9651;<i>ABC</i> ~ &#9651;<i>RPQ</i></span>, the vertex correspondence is <span class="math"><i>A</i> &harr; <i>R</i></span>, <span class="math"><i>B</i> &harr; <i>P</i></span>, <span class="math"><i>C</i> &harr; <i>Q</i></span>.</li>
-        <li><span class="math"><span class="frac"><span><i>PQ</i></span><span><i>BC</i></span></span> = <span class="frac"><span><i>QR</i></span><span><i>CA</i></span></span> = <span class="frac"><span><i>RP</i></span><span><i>AB</i></span></span></span> <span class="reason">(corr. sides, ~&#9651;s)</span></li>
-        <li>Scale factor <span class="math">= <span class="frac"><span>12</span><span>8</span></span> = <span class="frac"><span>3</span><span>2</span></span></span>, so <span class="math"><b><i>PQ</i></b> = 12 &times; <span class="frac"><span>3</span><span>2</span></span> = <b>18 cm</b></span> and <span class="math"><b><i>QR</i></b> = 10 &times; <span class="frac"><span>3</span><span>2</span></span> = <b>15 cm</b></span>.</li>
-      </ol>
+      <details class="hint">
+        <summary>Show step-by-step solution</summary>
+        <ol class="proof-steps">
+          <li>From <span class="math">&#9651;<i>ABC</i> ~ &#9651;<i>RPQ</i></span>, the vertex correspondence is <span class="math"><i>A</i> &harr; <i>R</i></span>, <span class="math"><i>B</i> &harr; <i>P</i></span>, <span class="math"><i>C</i> &harr; <i>Q</i></span>.</li>
+          <li><span class="math"><span class="frac"><span><i>PQ</i></span><span><i>BC</i></span></span> = <span class="frac"><span><i>QR</i></span><span><i>CA</i></span></span> = <span class="frac"><span><i>RP</i></span><span><i>AB</i></span></span></span> <span class="reason">(corr. sides, ~&#9651;s)</span></li>
+          <li>Scale factor <span class="math">= <span class="frac"><span>12</span><span>8</span></span> = <span class="frac"><span>3</span><span>2</span></span></span>, so <span class="math"><b><i>PQ</i></b> = 12 &times; <span class="frac"><span>3</span><span>2</span></span> = <b>18 cm</b></span> and <span class="math"><b><i>QR</i></b> = 10 &times; <span class="frac"><span>3</span><span>2</span></span> = <b>15 cm</b></span>.</li>
+        </ol>
+      </details>
     </div>
 
-    <div class="ggb-card" data-ggb="wMa7HE9m" data-title="Similar Triangles Exploration" data-author="Ben Graber" data-h="520">
+    <div class="ggb-card" data-ggb="wMa7HE9m" data-w="1297" data-h="542" data-title="Similar Triangles Exploration" data-author="Ben Graber">
       <p>Adjust the vertices and scale factor in GeoGebra to verify that all three corresponding angles stay equal and all three side ratios remain identical.</p>
     </div>
 
-    <div class="ggb-card" data-ggb="jSuh3X9r" data-title="Missing lengths in similar triangles" data-author="GeoGebra" data-h="520">
+    <div class="ggb-card" data-ggb="jSuh3X9r" data-w="600" data-h="400" data-title="Missing lengths in similar triangles" data-author="GeoGebra">
       <p>Practise matching corresponding sides and solving for missing lengths in rotated and scaled similar triangles.</p>
     </div>
 
@@ -364,13 +373,16 @@ table.data th{background:var(--surface-2)}
         <div class="ex-grid">
           <div>
             <p>In the figure, prove <span class="math">&#9651;<i>ABC</i> ~ &#9651;<i>DEF</i></span> and find <i>DF</i>.</p>
-            <ol class="proof-steps">
-              <li><span class="math">&ang;<i>C</i> = 180&deg; &minus; 45&deg; &minus; 75&deg; = 60&deg;</span> <span class="reason">(&ang; sum of &#9651;)</span></li>
-              <li><span class="math">&ang;<i>E</i> = 180&deg; &minus; 45&deg; &minus; 60&deg; = 75&deg;</span> <span class="reason">(&ang; sum of &#9651;)</span></li>
-              <li>Since <span class="math">&ang;<i>A</i> = &ang;<i>D</i> = 45&deg;</span>, <span class="math">&ang;<i>B</i> = &ang;<i>E</i> = 75&deg;</span> and <span class="math">&ang;<i>C</i> = &ang;<i>F</i> = 60&deg;</span>, <span class="math">&#9651;<i>ABC</i> ~ &#9651;<i>DEF</i></span> <span class="reason">(AAA)</span>.</li>
-              <li><span class="math"><span class="frac"><span><i>DF</i></span><span><i>AC</i></span></span> = <span class="frac"><span><i>DE</i></span><span><i>AB</i></span></span></span> <span class="reason">(corr. sides, ~&#9651;s)</span></li>
-              <li><span class="math"><span class="frac"><span><i>DF</i></span><span>12</span></span> = <span class="frac"><span>6</span><span>8</span></span></span> &rArr; <span class="math"><b><i>DF</i> = 9 cm</b></span></li>
-            </ol>
+            <details class="hint">
+              <summary>Show step-by-step solution</summary>
+              <ol class="proof-steps">
+                <li><span class="math">&ang;<i>C</i> = 180&deg; &minus; 45&deg; &minus; 75&deg; = 60&deg;</span> <span class="reason">(&ang; sum of &#9651;)</span></li>
+                <li><span class="math">&ang;<i>E</i> = 180&deg; &minus; 45&deg; &minus; 60&deg; = 75&deg;</span> <span class="reason">(&ang; sum of &#9651;)</span></li>
+                <li>Since <span class="math">&ang;<i>A</i> = &ang;<i>D</i> = 45&deg;</span>, <span class="math">&ang;<i>B</i> = &ang;<i>E</i> = 75&deg;</span> and <span class="math">&ang;<i>C</i> = &ang;<i>F</i> = 60&deg;</span>, <span class="math">&#9651;<i>ABC</i> ~ &#9651;<i>DEF</i></span> <span class="reason">(AAA)</span>.</li>
+                <li><span class="math"><span class="frac"><span><i>DF</i></span><span><i>AC</i></span></span> = <span class="frac"><span><i>DE</i></span><span><i>AB</i></span></span></span> <span class="reason">(corr. sides, ~&#9651;s)</span></li>
+                <li><span class="math"><span class="frac"><span><i>DF</i></span><span>12</span></span> = <span class="frac"><span>6</span><span>8</span></span></span> &rArr; <span class="math"><b><i>DF</i> = 9 cm</b></span></li>
+              </ol>
+            </details>
           </div>
           <svg class="ex-fig" viewBox="0 0 320 180" aria-label="Triangles ABC and DEF for AAA example">
             <polygon points="25,148 135,148 100,45" fill="#fef3c7" stroke="#1e293b" stroke-width="2"/>
@@ -387,11 +399,11 @@ table.data th{background:var(--surface-2)}
         </div>
       </div>
 
-      <div class="ggb-card" data-ggb="Ksvpuvds" data-title="Exploring AA Similarity" data-author="GeoGebra" data-h="520">
-        <p>Experiment with two matching angles in GeoGebra and observe how the third angle and side ratios behave automatically.</p>
+      <div class="ggb-card" data-ggb="Ksvpuvds" data-w="978" data-h="631" data-title="Exploring AA Similarity" data-author="GeoGebra">
+        <p>Experiment with two matching angles in GeoGebra and observe how the third angle and side ratios behave automatically. (Note: US <i>&ldquo;AA Similarity&rdquo;</i> corresponds to <b>(AAA)</b> in Hong Kong notation.)</p>
       </div>
 
-      <div class="ggb-card" data-ggb="jbBcDDhq" data-title="Similar Triangles (AAA)" data-author="GeoGebra" data-h="520">
+      <div class="ggb-card" data-ggb="jbBcDDhq" data-w="1366" data-h="516" data-title="Similar Triangles (AAA)" data-author="GeoGebra">
         <p>Compare triangles with equal angles at different orientations and verify their side proportionality.</p>
       </div>
 
@@ -425,16 +437,19 @@ table.data th{background:var(--surface-2)}
       <div class="example">
         <h4>Example 8.2B &nbsp;Ordering sides before checking ratios</h4>
         <p>In <span class="math">&#9651;<i>ABC</i></span>, <span class="math"><i>AB</i> = 6 cm</span>, <span class="math"><i>BC</i> = 8 cm</span>, <span class="math"><i>AC</i> = 10 cm</span>. In <span class="math">&#9651;<i>PQR</i></span>, <span class="math"><i>PQ</i> = 15 cm</span>, <span class="math"><i>QR</i> = 9 cm</span>, <span class="math"><i>PR</i> = 12 cm</span>. Prove that <span class="math">&#9651;<i>ABC</i></span> and <span class="math">&#9651;<i>PQR</i></span> are similar and state the similarity carefully.</p>
-        <ol class="proof-steps">
-          <li>Order sides shortest &rarr; longest: <span class="math"><i>AB</i> = 6, <i>BC</i> = 8, <i>AC</i> = 10</span> and <span class="math"><i>QR</i> = 9, <i>RP</i> = 12, <i>QP</i> = 15</span>.</li>
-          <li>Compare ratios: <span class="math"><span class="frac"><span><i>AB</i></span><span><i>QR</i></span></span> = <span class="frac"><span>6</span><span>9</span></span> = <span class="frac"><span>2</span><span>3</span></span></span>, &nbsp; <span class="math"><span class="frac"><span><i>BC</i></span><span><i>RP</i></span></span> = <span class="frac"><span>8</span><span>12</span></span> = <span class="frac"><span>2</span><span>3</span></span></span>, &nbsp; <span class="math"><span class="frac"><span><i>AC</i></span><span><i>QP</i></span></span> = <span class="frac"><span>10</span><span>15</span></span> = <span class="frac"><span>2</span><span>3</span></span></span>.</li>
-          <li>Match vertices opposite corresponding sides: <span class="math"><i>A</i> &harr; <i>Q</i></span>, <span class="math"><i>B</i> &harr; <i>R</i></span>, <span class="math"><i>C</i> &harr; <i>P</i></span>.</li>
-          <li>Hence <span class="math"><b>&#9651;<i>ABC</i> ~ &#9651;<i>QRP</i></b></span> <span class="reason">(3 sides prop.)</span>.</li>
-        </ol>
+        <details class="hint">
+          <summary>Show step-by-step solution</summary>
+          <ol class="proof-steps">
+            <li>Order sides shortest &rarr; longest: <span class="math"><i>AB</i> = 6, <i>BC</i> = 8, <i>AC</i> = 10</span> and <span class="math"><i>QR</i> = 9, <i>RP</i> = 12, <i>QP</i> = 15</span>.</li>
+            <li>Compare ratios: <span class="math"><span class="frac"><span><i>AB</i></span><span><i>QR</i></span></span> = <span class="frac"><span>6</span><span>9</span></span> = <span class="frac"><span>2</span><span>3</span></span></span>, &nbsp; <span class="math"><span class="frac"><span><i>BC</i></span><span><i>RP</i></span></span> = <span class="frac"><span>8</span><span>12</span></span> = <span class="frac"><span>2</span><span>3</span></span></span>, &nbsp; <span class="math"><span class="frac"><span><i>AC</i></span><span><i>QP</i></span></span> = <span class="frac"><span>10</span><span>15</span></span> = <span class="frac"><span>2</span><span>3</span></span></span>.</li>
+            <li>Match vertices opposite corresponding sides: <span class="math"><i>A</i> &harr; <i>Q</i></span>, <span class="math"><i>B</i> &harr; <i>R</i></span>, <span class="math"><i>C</i> &harr; <i>P</i></span>.</li>
+            <li>Hence <span class="math"><b>&#9651;<i>ABC</i> ~ &#9651;<i>QRP</i></b></span> <span class="reason">(3 sides prop.)</span>.</li>
+          </ol>
+        </details>
       </div>
 
-      <div class="ggb-card" data-ggb="vqdetdfe" data-title="SSS Similarity Theorem: Exploration" data-author="Tim Brzezinski" data-h="520">
-        <p>Manipulate the three side lengths in this GeoGebra applet to verify why proportional sides force corresponding angles to be equal.</p>
+      <div class="ggb-card" data-ggb="vqdetdfe" data-w="712" data-h="607" data-title="SSS Similarity Theorem: Exploration" data-author="Tim Brzezinski">
+        <p>Manipulate the three side lengths in this GeoGebra applet to verify why proportional sides force corresponding angles to be equal. (Note: US <i>&ldquo;SSS Similarity Theorem&rdquo;</i> corresponds to <b>(3 sides prop.)</b> in Hong Kong notation.)</p>
       </div>
 
       <div data-quiz="q8-2b"></div>
@@ -473,13 +488,16 @@ table.data th{background:var(--surface-2)}
         <div class="ex-grid">
           <div>
             <p>In the figure, <span class="math"><i>AD</i> = 4 cm</span>, <span class="math"><i>DB</i> = 6 cm</span>, <span class="math"><i>AE</i> = 6 cm</span>, <span class="math"><i>EC</i> = 9 cm</span> and <span class="math"><i>DE</i> = 5 cm</span>. Prove <span class="math">&#9651;<i>ADE</i> ~ &#9651;<i>ABC</i></span> and find <i>BC</i>.</p>
-            <ol class="proof-steps">
-              <li><span class="math"><i>AB</i> = 4 + 6 = 10 cm</span>, &nbsp; <span class="math"><i>AC</i> = 6 + 9 = 15 cm</span>.</li>
-              <li><span class="math"><span class="frac"><span><i>AD</i></span><span><i>AB</i></span></span> = <span class="frac"><span>4</span><span>10</span></span> = <span class="frac"><span>2</span><span>5</span></span></span>, &nbsp; <span class="math"><span class="frac"><span><i>AE</i></span><span><i>AC</i></span></span> = <span class="frac"><span>6</span><span>15</span></span> = <span class="frac"><span>2</span><span>5</span></span></span>.</li>
-              <li><span class="math">&ang;<i>DAE</i> = &ang;<i>BAC</i></span> <span class="reason">(common &ang;)</span></li>
-              <li>Therefore, <span class="math">&#9651;<i>ADE</i> ~ &#9651;<i>ABC</i></span> <span class="reason">(ratio of 2 sides, inc. &ang;)</span>.</li>
-              <li><span class="math"><span class="frac"><span><i>DE</i></span><span><i>BC</i></span></span> = <span class="frac"><span>2</span><span>5</span></span></span> <span class="reason">(corr. sides, ~&#9651;s)</span> &rArr; <span class="math"><span class="frac"><span>5</span><span><i>BC</i></span></span> = <span class="frac"><span>2</span><span>5</span></span></span> &rArr; <span class="math"><b><i>BC</i> = 12.5 cm</b></span></li>
-            </ol>
+            <details class="hint">
+              <summary>Show step-by-step solution</summary>
+              <ol class="proof-steps">
+                <li><span class="math"><i>AB</i> = 4 + 6 = 10 cm</span>, &nbsp; <span class="math"><i>AC</i> = 6 + 9 = 15 cm</span>.</li>
+                <li><span class="math"><span class="frac"><span><i>AD</i></span><span><i>AB</i></span></span> = <span class="frac"><span>4</span><span>10</span></span> = <span class="frac"><span>2</span><span>5</span></span></span>, &nbsp; <span class="math"><span class="frac"><span><i>AE</i></span><span><i>AC</i></span></span> = <span class="frac"><span>6</span><span>15</span></span> = <span class="frac"><span>2</span><span>5</span></span></span>.</li>
+                <li><span class="math">&ang;<i>DAE</i> = &ang;<i>BAC</i></span> <span class="reason">(common &ang;)</span></li>
+                <li>Therefore, <span class="math">&#9651;<i>ADE</i> ~ &#9651;<i>ABC</i></span> <span class="reason">(ratio of 2 sides, inc. &ang;)</span>.</li>
+                <li><span class="math"><span class="frac"><span><i>DE</i></span><span><i>BC</i></span></span> = <span class="frac"><span>2</span><span>5</span></span></span> <span class="reason">(corr. sides, ~&#9651;s)</span> &rArr; <span class="math"><span class="frac"><span>5</span><span><i>BC</i></span></span> = <span class="frac"><span>2</span><span>5</span></span></span> &rArr; <span class="math"><b><i>BC</i> = 12.5 cm</b></span></li>
+              </ol>
+            </details>
           </div>
           <svg class="ex-fig" viewBox="0 0 280 190" aria-label="Overlapping triangles ADE and ABC">
             <polygon points="140,22 45,165 240,165" fill="#f0fdf4" stroke="#1e293b" stroke-width="2"/>
@@ -493,8 +511,8 @@ table.data th{background:var(--surface-2)}
         </div>
       </div>
 
-      <div class="ggb-card" data-ggb="vKFCEcZW" data-title="S A S Shortcut Test for Similar Triangles" data-author="Rasha Tarek" data-h="520">
-        <p>Test the SAS similarity condition interactively in GeoGebra by varying the scale factor and included angle.</p>
+      <div class="ggb-card" data-ggb="qjr8r6qr" data-w="1000" data-h="690" data-title="Conditions for Similarity of Triangles (3) 相似三角形的判別條件(3)" data-author="Alex CHIK (gMath)">
+        <p>Adjust the side lengths and included angles (<span class="math"><i>a</i><sub>1</sub>, <i>b</i><sub>1</sub>, &ang;<i>B</i></span> and <span class="math"><i>a</i><sub>2</sub>, <i>b</i><sub>2</sub>, &ang;<i>E</i></span>) in GeoGebra and verify when two triangles are similar by <span class="reason">(ratio of 2 sides, inc. &ang;)</span>.</p>
       </div>
 
       <div data-quiz="q8-2c"></div>
@@ -534,14 +552,17 @@ table.data th{background:var(--surface-2)}
       <div class="ex-grid">
         <div>
           <p>In the figure, <span class="math"><i>DE</i> &parallel; <i>BC</i></span>, <span class="math"><i>AD</i> = 6 cm</span>, <span class="math"><i>DB</i> = 3 cm</span> and <span class="math"><i>DE</i> = 8 cm</span>. Prove <span class="math">&#9651;<i>ADE</i> ~ &#9651;<i>ABC</i></span> and find <i>BC</i>.</p>
-          <ol class="proof-steps">
-            <li><span class="math">&ang;<i>A</i> = &ang;<i>A</i></span> <span class="reason">(common &ang;)</span></li>
-            <li><span class="math">&ang;<i>ADE</i> = &ang;<i>ABC</i></span> <span class="reason">(corr. &ang;s, <i>DE</i> &parallel; <i>BC</i>)</span></li>
-            <li><span class="math">&ang;<i>AED</i> = &ang;<i>ACB</i></span> <span class="reason">(corr. &ang;s, <i>DE</i> &parallel; <i>BC</i>)</span></li>
-            <li>Therefore <span class="math">&#9651;<i>ADE</i> ~ &#9651;<i>ABC</i></span> <span class="reason">(AAA)</span>.</li>
-            <li><span class="math"><i>AB</i> = 6 + 3 = 9 cm</span>, and <span class="math"><span class="frac"><span><i>BC</i></span><span><i>DE</i></span></span> = <span class="frac"><span><i>AB</i></span><span><i>AD</i></span></span></span> <span class="reason">(corr. sides, ~&#9651;s)</span></li>
-            <li><span class="math"><span class="frac"><span><i>BC</i></span><span>8</span></span> = <span class="frac"><span>9</span><span>6</span></span></span> &rArr; <span class="math"><b><i>BC</i> = 12 cm</b></span></li>
-          </ol>
+          <details class="hint">
+            <summary>Show step-by-step solution</summary>
+            <ol class="proof-steps">
+              <li><span class="math">&ang;<i>A</i> = &ang;<i>A</i></span> <span class="reason">(common &ang;)</span></li>
+              <li><span class="math">&ang;<i>ADE</i> = &ang;<i>ABC</i></span> <span class="reason">(corr. &ang;s, <i>DE</i> &parallel; <i>BC</i>)</span></li>
+              <li><span class="math">&ang;<i>AED</i> = &ang;<i>ACB</i></span> <span class="reason">(corr. &ang;s, <i>DE</i> &parallel; <i>BC</i>)</span></li>
+              <li>Therefore <span class="math">&#9651;<i>ADE</i> ~ &#9651;<i>ABC</i></span> <span class="reason">(AAA)</span>.</li>
+              <li><span class="math"><i>AB</i> = 6 + 3 = 9 cm</span>, and <span class="math"><span class="frac"><span><i>BC</i></span><span><i>DE</i></span></span> = <span class="frac"><span><i>AB</i></span><span><i>AD</i></span></span></span> <span class="reason">(corr. sides, ~&#9651;s)</span></li>
+              <li><span class="math"><span class="frac"><span><i>BC</i></span><span>8</span></span> = <span class="frac"><span>9</span><span>6</span></span></span> &rArr; <span class="math"><b><i>BC</i> = 12 cm</b></span></li>
+            </ol>
+          </details>
         </div>
         <svg class="ex-fig" viewBox="0 0 280 185" aria-label="Triangle ABC with DE parallel to BC">
           <polygon points="135,20 40,160 245,160" fill="#f0fdf4" stroke="#1e293b" stroke-width="2"/>
@@ -561,13 +582,16 @@ table.data th{background:var(--surface-2)}
       <div class="ex-grid">
         <div>
           <p>In the figure, <span class="math"><i>AB</i> &parallel; <i>CD</i></span>, and <i>AC</i> intersects <i>BD</i> at <i>E</i>. If <span class="math"><i>AB</i> = 10 cm</span>, <span class="math"><i>CD</i> = 15 cm</span>, <span class="math"><i>AE</i> = 6 cm</span> and <span class="math"><i>BE</i> = 8 cm</span>, find <i>CE</i> and <i>BD</i>.</p>
-          <ol class="proof-steps">
-            <li><span class="math">&ang;<i>BAE</i> = &ang;<i>DCE</i></span> and <span class="math">&ang;<i>ABE</i> = &ang;<i>CDE</i></span> <span class="reason">(alt. &ang;s, <i>AB</i> &parallel; <i>CD</i>)</span></li>
-            <li><span class="math">&ang;<i>AEB</i> = &ang;<i>CED</i></span> <span class="reason">(vert. opp. &ang;s)</span></li>
-            <li>Hence <span class="math">&#9651;<i>ABE</i> ~ &#9651;<i>CDE</i></span> <span class="reason">(AAA)</span>.</li>
-            <li><span class="math"><span class="frac"><span><i>CE</i></span><span><i>AE</i></span></span> = <span class="frac"><span><i>DE</i></span><span><i>BE</i></span></span> = <span class="frac"><span><i>CD</i></span><span><i>AB</i></span></span> = <span class="frac"><span>15</span><span>10</span></span> = <span class="frac"><span>3</span><span>2</span></span></span> <span class="reason">(corr. sides, ~&#9651;s)</span></li>
-            <li><span class="math"><b><i>CE</i></b> = 6 &times; <span class="frac"><span>3</span><span>2</span></span> = <b>9 cm</b></span>, &nbsp; <span class="math"><i>DE</i> = 8 &times; <span class="frac"><span>3</span><span>2</span></span> = 12 cm</span>, so <span class="math"><b><i>BD</i></b> = 8 + 12 = <b>20 cm</b></span>.</li>
-          </ol>
+          <details class="hint">
+            <summary>Show step-by-step solution</summary>
+            <ol class="proof-steps">
+              <li><span class="math">&ang;<i>BAE</i> = &ang;<i>DCE</i></span> and <span class="math">&ang;<i>ABE</i> = &ang;<i>CDE</i></span> <span class="reason">(alt. &ang;s, <i>AB</i> &parallel; <i>CD</i>)</span></li>
+              <li><span class="math">&ang;<i>AEB</i> = &ang;<i>CED</i></span> <span class="reason">(vert. opp. &ang;s)</span></li>
+              <li>Hence <span class="math">&#9651;<i>ABE</i> ~ &#9651;<i>CDE</i></span> <span class="reason">(AAA)</span>.</li>
+              <li><span class="math"><span class="frac"><span><i>CE</i></span><span><i>AE</i></span></span> = <span class="frac"><span><i>DE</i></span><span><i>BE</i></span></span> = <span class="frac"><span><i>CD</i></span><span><i>AB</i></span></span> = <span class="frac"><span>15</span><span>10</span></span> = <span class="frac"><span>3</span><span>2</span></span></span> <span class="reason">(corr. sides, ~&#9651;s)</span></li>
+              <li><span class="math"><b><i>CE</i></b> = 6 &times; <span class="frac"><span>3</span><span>2</span></span> = <b>9 cm</b></span>, &nbsp; <span class="math"><i>DE</i> = 8 &times; <span class="frac"><span>3</span><span>2</span></span> = 12 cm</span>, so <span class="math"><b><i>BD</i></b> = 8 + 12 = <b>20 cm</b></span>.</li>
+            </ol>
+          </details>
         </div>
         <svg class="ex-fig" viewBox="0 0 280 185" aria-label="Bowtie diagram with AB parallel to CD">
           <polygon points="75,35 195,35 125,85" fill="#eff6ff" stroke="#1e293b" stroke-width="2"/>
@@ -583,11 +607,11 @@ table.data th{background:var(--surface-2)}
       </div>
     </div>
 
-    <div class="ggb-card" data-ggb="rusJwsjp" data-title="Similar triangles between parallel lines" data-author="ITfC-Edu-Team" data-h="520">
+    <div class="ggb-card" data-ggb="rusJwsjp" data-w="1368" data-h="551" data-title="Similar triangles between parallel lines" data-author="ITfC-Edu-Team">
       <p>Explore how parallel lines create similar triangles and compare the side ratios dynamically in GeoGebra.</p>
     </div>
 
-    <div class="ggb-card" data-ggb="JqcP7ztP" data-title="ACCESS - Triangles formed by transversals of parallel lines" data-author="Ana Castillo" data-h="520">
+    <div class="ggb-card" data-ggb="JqcP7ztP" data-w="800" data-h="600" data-title="ACCESS - Triangles formed by transversals of parallel lines" data-author="Ana Castillo">
       <p>Move the transversals between parallel lines and observe the resulting angle relationships and similarity.</p>
     </div>
 
@@ -629,14 +653,17 @@ table.data th{background:var(--surface-2)}
       <div class="example">
         <h4>Example 8.4A &nbsp;Using scale factor from a centre of dilation</h4>
         <p>Quadrilateral <i>P</i>'<i>Q</i>'<i>R</i>'<i>S</i>' is an enlargement of <i>PQRS</i> from centre <i>O</i> with scale factor <span class="math"><i>k</i> = 2.5</span>. If <span class="math"><i>OP</i> = 4 cm</span> and <span class="math"><i>QR</i> = 6 cm</span>, find <i>OP</i>' and <i>Q</i>'<i>R</i>'.</p>
-        <ol class="proof-steps">
-          <li><span class="math"><b><i>OP</i>'</b> = <i>k</i> &times; <i>OP</i> = 2.5 &times; 4 = <b>10 cm</b></span></li>
-          <li><span class="math"><b><i>Q</i>'<i>R</i>'</b> = <i>k</i> &times; <i>QR</i> = 2.5 &times; 6 = <b>15 cm</b></span></li>
-        </ol>
+        <details class="hint">
+          <summary>Show step-by-step solution</summary>
+          <ol class="proof-steps">
+            <li><span class="math"><b><i>OP</i>'</b> = <i>k</i> &times; <i>OP</i> = 2.5 &times; 4 = <b>10 cm</b></span></li>
+            <li><span class="math"><b><i>Q</i>'<i>R</i>'</b> = <i>k</i> &times; <i>QR</i> = 2.5 &times; 6 = <b>15 cm</b></span></li>
+          </ol>
+        </details>
       </div>
 
-      <div class="ggb-card" data-ggb="V88c5ZxT" data-title="Enlarging to a Scale Factor and Centre" data-author="GeoGebra" data-h="520">
-        <p>Change the scale factor and centre of enlargement in GeoGebra to see negative, fractional, and whole-number scale factors in action.</p>
+      <div class="ggb-card" data-ggb="V88c5ZxT" data-w="1280" data-h="543" data-title="Enlarging to a Scale Factor and Centre" data-author="GeoGebra">
+        <p>Change the scale factor and centre of enlargement in GeoGebra to see fractional and whole-number scale factors in action. (Note: negative scale factors <span class="math"><i>k</i> &lt; 0</span> shown in the applet are enrichment beyond S2, which considers <span class="math"><i>k</i> &gt; 0</span> only.)</p>
       </div>
 
       <div data-quiz="q8-4a"></div>
@@ -680,11 +707,14 @@ table.data th{background:var(--surface-2)}
         <div class="ex-grid">
           <div>
             <p>In the figure, quadrilaterals <span class="math"><i>ABCD</i> ~ <i>PQRS</i></span>. Find <i>QR</i>, <i>CD</i>, <span class="math">&ang;<i>P</i></span> and <span class="math">&ang;<i>C</i></span>.</p>
-            <ol class="proof-steps">
-              <li>Scale factor <span class="math"><i>k</i> = <span class="frac"><span><i>PQ</i></span><span><i>AB</i></span></span> = <span class="frac"><span>4</span><span>6</span></span> = <span class="frac"><span>2</span><span>3</span></span></span>.</li>
-              <li><span class="math"><span class="frac"><span><i>QR</i></span><span>9</span></span> = <span class="frac"><span>2</span><span>3</span></span></span> &rArr; <span class="math"><b><i>QR</i> = 6 cm</b></span>; &nbsp; <span class="math"><span class="frac"><span>8</span><span><i>CD</i></span></span> = <span class="frac"><span>2</span><span>3</span></span></span> &rArr; <span class="math"><b><i>CD</i> = 12 cm</b></span>.</li>
-              <li>Corresponding angles are equal: <span class="math"><b>&ang;<i>P</i></b> = &ang;<i>A</i> = <b>110&deg;</b></span> and <span class="math"><b>&ang;<i>C</i></b> = &ang;<i>R</i> = <b>75&deg;</b></span>.</li>
-            </ol>
+            <details class="hint">
+              <summary>Show step-by-step solution</summary>
+              <ol class="proof-steps">
+                <li>Scale factor <span class="math"><i>k</i> = <span class="frac"><span><i>PQ</i></span><span><i>AB</i></span></span> = <span class="frac"><span>4</span><span>6</span></span> = <span class="frac"><span>2</span><span>3</span></span></span>.</li>
+                <li><span class="math"><span class="frac"><span><i>QR</i></span><span>9</span></span> = <span class="frac"><span>2</span><span>3</span></span></span> &rArr; <span class="math"><b><i>QR</i> = 6 cm</b></span>; &nbsp; <span class="math"><span class="frac"><span>8</span><span><i>CD</i></span></span> = <span class="frac"><span>2</span><span>3</span></span></span> &rArr; <span class="math"><b><i>CD</i> = 12 cm</b></span>.</li>
+                <li>Corresponding angles are equal: <span class="math"><b>&ang;<i>P</i></b> = &ang;<i>A</i> = <b>110&deg;</b></span> and <span class="math"><b>&ang;<i>C</i></b> = &ang;<i>R</i> = <b>75&deg;</b></span>.</li>
+              </ol>
+            </details>
           </div>
           <svg class="ex-fig" viewBox="0 0 320 185" aria-label="Similar quadrilaterals ABCD and PQRS">
             <polygon points="25,40 120,40 148,148 35,148" fill="#dcfce7" stroke="#1e293b" stroke-width="2"/>
@@ -701,12 +731,12 @@ table.data th{background:var(--surface-2)}
         </div>
       </div>
 
-      <div class="ggb-card" data-ggb="NUU6nMt3" data-title="Similar Polygons" data-author="George A. Kousinioris" data-h="520">
+      <div class="ggb-card" data-ggb="NUU6nMt3" data-w="788" data-h="507" data-title="Similar Polygons" data-author="George A. Kousinioris">
         <p>Explore similar polygons in GeoGebra and check how every pair of corresponding angles and side ratios behaves.</p>
       </div>
 
-      <div class="ggb-card" data-ggb="abwett9h" data-title="Similar Rectangles" data-author="GeoGebra" data-h="520">
-        <p>Compare rectangles of different widths and heights to see when equal angles alone are not enough for similarity.</p>
+      <div class="ggb-card" data-ggb="edu4gnwm" data-w="1000" data-h="690" data-title="Quiz on Finding Unknowns in Similar Rectangles 求相似長方形中的未知量：測驗" data-author="Alex CHIK (gMath)">
+        <p>Practise finding unknown side lengths in similar rectangles using equal corresponding side ratios in this interactive GeoGebra quiz.</p>
       </div>
 
       <div data-quiz="q8-4b"></div>
@@ -843,10 +873,12 @@ MX.slider = function(parent, o){
   var inp = MX.el('input', { type: 'range', min: o.min, max: o.max, step: o.step || 1, value: o.value });
   var out = MX.el('output', { 'class': 'sl-val' });
   wrap.appendChild(inp); wrap.appendChild(out); p.appendChild(wrap);
-  function upd(){ var v = parseFloat(inp.value); out.innerHTML = o.format ? o.format(v) : String(v); if (o.onInput) o.onInput(v); }
+  function showVal(){ var v = parseFloat(inp.value); out.innerHTML = o.format ? o.format(v) : String(v); }
+  function upd(){ showVal(); if (o.onInput) o.onInput(parseFloat(inp.value)); }
   inp.addEventListener('input', upd);
   inp.refresh = upd;
-  if (!o.silent) upd();
+  showVal();
+  if (!o.silent && o.onInput) o.onInput(parseFloat(inp.value));
   return inp;
 };
 
@@ -939,7 +971,7 @@ MX.quiz = function(id, items){
 };
 
 /* ---- GeoGebra sample cards (lazy-loaded; page works fully offline without them) ----
-   <div class="ggb-card" data-ggb="MATERIAL_ID" data-title="..." data-author="..." data-h="520"><p>Task...</p></div> */
+   <div class="ggb-card" data-ggb="MATERIAL_ID" data-w="1000" data-h="690" data-title="..." data-author="..."><p>Task...</p></div> */
 MX.ggbInit = function(){
   MX.qa('.ggb-card[data-ggb]').forEach(function(c){
     if (c.getAttribute('data-ready')) return;
@@ -947,26 +979,70 @@ MX.ggbInit = function(){
     var id = c.getAttribute('data-ggb');
     var title = c.getAttribute('data-title') || 'GeoGebra applet';
     var author = c.getAttribute('data-author');
-    var h = parseInt(c.getAttribute('data-h') || '520', 10);
+    var rawW = parseInt(c.getAttribute('data-w') || '0', 10);
+    var nh = parseInt(c.getAttribute('data-h') || '520', 10);
+    var stb = c.getAttribute('data-stb') === '1';
+    var ai = c.getAttribute('data-ai') === '1';
+    var mb = c.getAttribute('data-mb') === '1';
+    var sri = c.getAttribute('data-sri') !== '0';
+    var sdz = c.getAttribute('data-sdz') !== '0';
     var url = 'https://www.geogebra.org/m/' + id;
     var task = c.innerHTML;
     c.innerHTML = '<div class="ggb-head"><span class="ggb-badge">GeoGebra</span><b></b>' + (author ? '<span class="ggb-by"></span>' : '') + '</div>' +
       '<div class="ggb-task">' + task + '</div>' +
       '<div class="ggb-actions"><button class="btn ggb-load" type="button">&#9654; Load applet here</button>' +
       '<a class="btn ghost" target="_blank" rel="noopener">Open on geogebra.org &#8599;</a><span class="ggb-note">Requires internet</span></div>' +
-      '<div class="ggb-frame" hidden></div>';
+      '<div class="ggb-frame" hidden></div><div class="ggb-scale-note" hidden></div>';
     c.querySelector('.ggb-head b').textContent = title;
     if (author) c.querySelector('.ggb-by').textContent = 'by ' + author;
     c.querySelector('a.btn').setAttribute('href', url);
     c.querySelector('.ggb-load').addEventListener('click', function(){
       var f = c.querySelector('.ggb-frame');
+      var note = c.querySelector('.ggb-scale-note');
       f.hidden = false;
-      var w = Math.max(300, Math.min(1000, Math.round(c.clientWidth - 34)));
-      var src = 'https://www.geogebra.org/material/iframe/id/' + id + '/width/' + w + '/height/' + h +
-        '/border/888888/sfsb/true/smb/false/stb/false/stbh/false/ai/false/asb/false/sri/false/rc/false/ld/false/sdz/false/ctl/false';
+      var availW = Math.max(260, Math.floor((c.clientWidth || 720) - 34));
+      var nw = rawW > 0 ? rawW : Math.max(850, Math.min(1000, availW));
+      var extraH = (stb ? 54 : 0) + (ai ? 46 : 0) + (mb ? 40 : 0);
+      var totalH = nh + extraH;
+      var src = 'https://www.geogebra.org/material/iframe/id/' + id + '/width/' + nw + '/height/' + totalH +
+        '/border/888888/sfsb/true/smb/' + (mb ? 'true' : 'false') +
+        '/stb/' + (stb ? 'true' : 'false') + '/stbh/false' +
+        '/ai/' + (ai ? 'true' : 'false') + '/asb/false' +
+        '/sri/' + (sri ? 'true' : 'false') + '/rc/false/ld/false' +
+        '/sdz/' + (sdz ? 'true' : 'false') + '/ctl/false';
       MX.clear(f);
-      var fr = MX.el('iframe', { src: src, width: w, height: h, allowfullscreen: '', title: title, loading: 'lazy' });
+      var fr = MX.el('iframe', { src: src, width: nw, height: totalH, allowfullscreen: '', title: title, loading: 'lazy' });
+      fr.style.width = nw + 'px';
+      fr.style.height = totalH + 'px';
       f.appendChild(fr);
+      function fit(){
+        if (f.hidden || !fr.parentNode) return;
+        var cur = Math.max(260, Math.floor((c.clientWidth || nw) - 34));
+        var sc = Math.min(1, cur / nw);
+        f.style.width = Math.round(nw * sc) + 'px';
+        f.style.height = Math.round(totalH * sc) + 'px';
+        fr.style.transform = sc < 0.999 ? 'scale(' + sc.toFixed(4) + ')' : 'none';
+        if (note){
+          if (sc < 0.65){
+            note.hidden = false;
+            note.textContent = 'Scaled to ' + Math.round(sc * 100) + '% to show full figure \u2014 use Fullscreen or Open on geogebra.org for larger controls.';
+          } else {
+            note.hidden = true;
+          }
+        }
+      }
+      c._mxFit = fit;
+      fit();
+      if (!c._mxFitWired){
+        c._mxFitWired = true;
+        if (window.ResizeObserver){
+          var ro = new ResizeObserver(function(){ if (c._mxFit) c._mxFit(); });
+          ro.observe(c);
+        } else {
+          var rt = null;
+          window.addEventListener('resize', function(){ clearTimeout(rt); rt = setTimeout(function(){ if (c._mxFit) c._mxFit(); }, 120); });
+        }
+      }
       this.innerHTML = '&#8635; Reload applet';
     });
   });

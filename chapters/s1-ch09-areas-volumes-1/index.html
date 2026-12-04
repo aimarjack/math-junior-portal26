@@ -1,0 +1,1752 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<script>(function(){try{var t=localStorage.getItem('f2math:theme');if(t==='light'||t==='dark'){document.querySelector('meta[name="color-scheme"]').content=t;}}catch(e){}})();</script>
+<title>Chapter 9 – Areas and Volumes (I) | F1 Mathematics Interactive</title>
+<meta name="description" content="Secondary 1 Book 1B Chapter 9 interactive notes on areas of polygons, composite figures, right prisms, volumes, nets and total surface areas.">
+<style>
+/* =====================================================================
+   F2 MATH INTERACTIVE — SHARED DESIGN SYSTEM v1
+   Keep this <style> block IDENTICAL in every chapter (copy verbatim).
+   Chapter-specific CSS goes in a SECOND <style> block below it.
+   ===================================================================== */
+:root{
+  color-scheme:light dark;
+  accent-color:var(--explore);
+  --bg:#f5f7fb;--bg:light-dark(#f5f7fb,#0b1120);
+  --card:#ffffff;--card:light-dark(#ffffff,#131c31);
+  --surface:#ffffff;--surface:light-dark(#ffffff,#1a243b);
+  --surface-2:#f8fafc;--surface-2:light-dark(#f8fafc,#162033);
+  --ink:#1e293b;--ink:light-dark(#1e293b,#e2e8f0);
+  --muted:#64748b;--muted:light-dark(#64748b,#94a3b8);
+  --line:#e2e8f0;--line:light-dark(#e2e8f0,#293548);
+  --border-strong:#cbd5e1;--border-strong:light-dark(#cbd5e1,#3b4a64);
+  --nav-bg:rgba(255,255,255,.96);--nav-bg:light-dark(rgba(255,255,255,.96),rgba(19,28,49,.94));
+  --brand:#2563eb;--brand:light-dark(#2563eb,#60a5fa);
+  --brand-ink:#1e40af;--brand-ink:light-dark(#1e40af,#93c5fd);
+  --tint:#eff6ff;--tint:light-dark(#eff6ff,#172554);
+  --ok:#15803d;--ok:light-dark(#15803d,#4ade80);
+  --ok-bg:#dcfce7;--ok-bg:light-dark(#dcfce7,#14532d);
+  --bad:#b91c1c;--bad:light-dark(#b91c1c,#f87171);
+  --bad-bg:#fee2e2;--bad-bg:light-dark(#fee2e2,#450a0a);
+  --warn:#b45309;--warn:light-dark(#b45309,#fbbf24);
+  --warn-bg:#fef3c7;--warn-bg:light-dark(#fef3c7,#451a03);
+  --explore:#7c3aed;--explore:light-dark(#7c3aed,#a78bfa);
+  --explore-btn:#7c3aed;--explore-btn:light-dark(#7c3aed,#6d28d9);
+  --explore-bg:#f5f3ff;--explore-bg:light-dark(#f5f3ff,#1e1635);
+  --explore-border:#ddd6fe;--explore-border:light-dark(#ddd6fe,#4c1d95);
+  --think-border:#e9d5ff;--think-border:light-dark(#e9d5ff,#5b21b6);
+  --ggb:#0f766e;--ggb:light-dark(#0f766e,#2dd4bf);
+  --ggb-bg:#f0fdfa;--ggb-bg:light-dark(#f0fdfa,#0d2b2a);
+  --ggb-border:#99f6e4;--ggb-border:light-dark(#99f6e4,#115e59);
+  --lv1-bg:#e0f2fe;--lv1-bg:light-dark(#e0f2fe,#0c4a6e);
+  --lv1-ink:#075985;--lv1-ink:light-dark(#075985,#bae6fd);
+  --lv2-bg:#fae8ff;--lv2-bg:light-dark(#fae8ff,#581c87);
+  --lv2-ink:#86198f;--lv2-ink:light-dark(#86198f,#f5d0fe);
+  --c1:#2563eb;--c2:#dc2626;--c3:#16a34a;--c4:#d97706;--c5:#7c3aed;--c6:#0891b2;
+  --ch:#2563eb;--ch2:#7c3aed;
+  --radius:14px;
+  --shadow:0 1px 2px rgba(15,23,42,.06),0 6px 20px rgba(15,23,42,.06);
+  --shadow:light-dark(0 1px 2px rgba(15,23,42,.06),0 6px 20px rgba(15,23,42,.06),0 1px 3px rgba(0,0,0,.45),0 8px 24px rgba(0,0,0,.4));
+}
+:root:has(> head > meta[name="color-scheme"][content="dark"]){color-scheme:dark}
+:root:has(> head > meta[name="color-scheme"][content="light"]){color-scheme:light}
+*{box-sizing:border-box}
+html{scroll-padding-top:70px;font-size:100%}
+@media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+body{margin:0;font-family:"Segoe UI",system-ui,-apple-system,"Noto Sans TC","Microsoft JhengHei",sans-serif;background:var(--bg);color:var(--ink);line-height:1.65}
+a{color:var(--brand)}
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible,[tabindex]:focus-visible{outline:2.5px solid var(--brand);outline-offset:2px}
+.skip-link{position:fixed;left:-9999px;top:8px;z-index:100;background:var(--brand);color:#fff;padding:8px 14px;border-radius:10px;text-decoration:none;font-weight:600}
+.skip-link:focus-visible{left:12px}
+.wrap{max-width:1080px;margin:0 auto;padding:0 18px}
+h1,h2,h3,h4{line-height:1.3;margin:0 0 .5em}
+h1,h2,h3{text-wrap:balance}
+p{margin:.5em 0}
+.hero .lead,.obj,.concept p,.explore .task,.think{text-wrap:pretty}
+/* ---------- top bar & hero ---------- */
+.top{background:#0f172a;color:#e2e8f0;font-size:.85rem}
+.top-in{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:44px;flex-wrap:wrap;padding:6px 0}
+.top a{color:#e2e8f0;text-decoration:none}
+.top a:hover{text-decoration:underline}
+.tools{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.prog-pill{background:rgba(255,255,255,.12);border-radius:999px;padding:2px 10px;white-space:nowrap}
+.hero{background:linear-gradient(135deg,var(--ch),var(--ch2));color:#fff;padding:34px 0 30px}
+.hero .kicker{opacity:.85;font-size:.85rem;letter-spacing:.04em;text-transform:uppercase;margin:0}
+.hero h1{font-size:2rem;margin:.2em 0 .3em}
+.hero .zh{font-weight:500;opacity:.85;font-size:.75em;margin-left:.4em}
+.hero .lead{max-width:760px;opacity:.95}
+.objectives{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.25);border-radius:var(--radius);padding:12px 18px;margin-top:16px}
+.objectives h3{font-size:1rem;margin:0 0 .3em}
+.objectives ul{margin:0;padding-left:1.2em}
+/* ---------- section nav ---------- */
+.secnav{position:sticky;top:0;z-index:20;background:var(--nav-bg);backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
+.secnav .wrap{display:flex;gap:6px;overflow-x:auto;padding-top:8px;padding-bottom:8px;scrollbar-width:thin}
+#secnav-in{scroll-target-group:auto}
+.secnav a{flex:0 0 auto;text-decoration:none;color:var(--muted);font-size:.85rem;padding:5px 12px;border-radius:999px;border:1px solid var(--line);background:var(--surface);white-space:nowrap}
+.secnav a:hover{color:var(--ink);border-color:var(--border-strong)}
+.secnav a:is(:target-current,.on){background:var(--ch);border-color:var(--ch);color:#fff}
+/* ---------- sections ---------- */
+main{padding:22px 0 40px}
+.sec{background:var(--card);border-radius:var(--radius);box-shadow:var(--shadow);padding:24px 26px;margin:0 0 26px}
+main>.sec:not(:first-child){content-visibility:auto;contain-intrinsic-size:auto 48rem}
+.sec-head{display:flex;align-items:center;gap:12px;border-bottom:2px solid var(--line);padding-bottom:10px;margin-bottom:12px}
+.sec-no{background:var(--ch);color:#fff;font-weight:700;border-radius:10px;padding:4px 10px;font-size:1.05rem}
+.sec-head h2{margin:0;font-size:1.45rem}
+.obj{color:var(--muted);font-size:.92rem;margin-top:0}
+.sub{margin-top:22px}
+.sub>h3{font-size:1.15rem;display:flex;align-items:center;gap:8px}
+.tag{display:inline-grid;place-items:center;width:1.7em;height:1.7em;border-radius:8px;background:var(--tint);color:var(--brand-ink);font-size:.85em}
+/* ---------- content boxes ---------- */
+.concept{background:var(--tint);border-left:5px solid var(--brand);border-radius:10px;padding:12px 16px;margin:12px 0}
+.concept h4{color:var(--brand-ink);margin:0 0 .3em;font-size:1rem}
+.concept h4::before{content:"\1F4A1  "}
+.note{background:var(--warn-bg);border-left:5px solid var(--warn);border-radius:10px;padding:10px 16px;margin:12px 0;font-size:.95rem}
+.example{border:1px dashed var(--border-strong);border-radius:10px;padding:12px 16px;margin:12px 0}
+.example h4{margin:0 0 .3em;font-size:1rem}
+.explore{container-type:inline-size;background:var(--explore-bg);border:1px solid var(--explore-border);border-radius:var(--radius);padding:16px 18px;margin:16px 0}
+.explore>h4{color:var(--explore);margin:0 0 .3em;font-size:1.05rem}
+.explore>h4::before{content:"\1F50D  "}
+.explore .task{margin-top:0}
+.think{background:var(--surface);border-radius:10px;padding:8px 12px;border:1px solid var(--think-border);font-size:.95rem}
+.think::before{content:"\1F914  Think: ";font-weight:600;color:var(--explore)}
+.stage{margin:12px 0;display:flex;flex-wrap:wrap;gap:14px;align-items:flex-start}
+.stage svg,.stage canvas{width:100%;max-width:640px;height:auto;background:#ffffff;color:#1e293b;border:1px solid var(--line);border-radius:10px;touch-action:none;user-select:none;-webkit-user-select:none}
+.stage .side{flex:1 1 220px;min-width:200px}
+@container (max-width:560px){.stage{flex-direction:column}.stage .side{width:100%}}
+.controls{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;margin:10px 0}
+.slider{display:flex;align-items:center;gap:8px;font-size:.95rem}
+.sl-lab{white-space:nowrap}
+.slider input[type=range]{width:145px;max-width:100%;accent-color:var(--explore)}
+.sl-val{min-width:3.2em;font-weight:600;font-variant-numeric:tabular-nums;white-space:nowrap}
+.readout{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:10px 14px;font-variant-numeric:tabular-nums;margin:8px 0}
+.readout table{border-collapse:collapse}
+.readout td,.readout th{padding:3px 10px;border-bottom:1px solid var(--line);text-align:left}
+.btn{font:inherit;font-size:.9rem;cursor:pointer;border:1px solid var(--brand);background:var(--brand);color:#fff;border-radius:9px;padding:6px 14px;text-decoration:none;display:inline-flex;align-items:center;gap:6px}
+.btn:hover{filter:brightness(1.08)}
+.btn.ghost{background:var(--surface);color:var(--brand)}
+.btn.sm{padding:2px 9px;font-size:.8rem}
+.top .btn.ghost{background:transparent;color:#e2e8f0;border-color:#475569}
+input[type=number],input[type=text],select{font:inherit;padding:5px 8px;border:1px solid var(--border-strong);border-radius:8px;background:var(--surface);color:var(--ink)}
+input[type=number]{width:7em}
+.ok-text{color:var(--ok);font-weight:600}.bad-text{color:var(--bad);font-weight:600}
+.pill{display:inline-block;padding:1px 9px;border-radius:999px;background:var(--tint);color:var(--brand-ink);font-size:.82rem}
+details.hint{margin:8px 0;background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:6px 12px}
+details.hint summary{cursor:pointer;font-weight:600;color:var(--brand-ink)}
+@media (prefers-reduced-motion:no-preference){
+  details.hint::details-content{interpolate-size:allow-keywords;block-size:0;overflow:clip;transition:block-size .22s ease,content-visibility .22s allow-discrete}
+  details.hint[open]::details-content{block-size:auto}
+}
+table.data{border-collapse:collapse;margin:8px 0;background:var(--surface)}
+table.data th,table.data td{border:1px solid var(--border-strong);padding:4px 10px;text-align:center}
+table.data th{background:var(--surface-2)}
+/* ---------- SVG drawing conventions ---------- */
+.handle{fill:var(--brand);stroke:#fff;stroke-width:2.5;cursor:grab;filter:drop-shadow(0 1px 2px rgba(0,0,0,.35))}
+.handle:hover{fill:var(--brand-ink)}
+.handle.dragging{cursor:grabbing}
+.lbl{font:600 15px "Times New Roman",serif;font-style:italic;fill:#1e293b;pointer-events:none}
+.lbl-s{font:13px "Segoe UI",sans-serif;fill:#64748b;pointer-events:none}
+.gridline{stroke:#eef2f7;stroke-width:1}
+.axis{stroke:#94a3b8;stroke-width:1.3}
+/* ---------- PURE HTML MATH TYPOGRAPHY ---------- */
+.math{font-family:"Cambria Math","Cambria","Times New Roman",serif;font-size:1.06em;white-space:nowrap}
+.math i,i.v{font-family:"Times New Roman",serif;font-style:italic}
+.eq{display:block;text-align:center;margin:.7em 0;font-family:"Cambria Math","Cambria","Times New Roman",serif;font-size:1.12em;line-height:2}
+.frac{display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;margin:0 .12em;line-height:1.2;font-size:.95em}
+.frac>span{display:block;padding:0 .25em;text-align:center}
+.frac>span:first-child{border-bottom:1.5px solid currentColor}
+.sqrt{white-space:nowrap}
+.sqrt>span{border-top:1.5px solid currentColor;padding:0 .12em;margin-left:.05em}
+.box{display:inline-block;min-width:1.6em;border:1.5px dashed var(--border-strong);border-radius:4px;text-align:center;padding:0 .2em}
+.hl1{color:var(--c1);font-weight:600}.hl2{color:var(--c2);font-weight:600}.hl3{color:var(--c3);font-weight:600}.hl4{color:var(--c4);font-weight:600}
+/* ---------- GeoGebra cards ---------- */
+.ggb-card{background:var(--ggb-bg);border:1px solid var(--ggb-border);border-radius:var(--radius);padding:14px 16px;margin:16px 0}
+.ggb-head{display:flex;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:4px}
+.ggb-badge{background:var(--ggb);color:#fff;font-size:.72rem;font-weight:700;letter-spacing:.04em;border-radius:6px;padding:2px 7px;text-transform:uppercase}
+.ggb-by{color:var(--muted);font-size:.85rem}
+.ggb-task{font-size:.95rem}
+.ggb-actions{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:8px}
+.ggb-card .btn{background:var(--ggb);border-color:var(--ggb);color:#fff}
+.ggb-card .btn.ghost{background:var(--surface);color:var(--ggb)}
+.ggb-note{color:var(--muted);font-size:.8rem}
+.ggb-frame{margin-top:12px;overflow:hidden;background:#ffffff;border:1px solid var(--line);border-radius:10px;position:relative;max-width:100%}
+.ggb-frame iframe{display:block;border:0;max-width:none;transform-origin:0 0}
+.ggb-scale-note{font-size:.78rem;color:var(--muted);margin-top:6px}
+/* ---------- Quick-check quiz ---------- */
+.quiz{border:1px solid var(--line);border-radius:var(--radius);padding:14px 16px;margin:18px 0;background:var(--surface-2)}
+.quiz-head{font-weight:700;color:var(--ok);margin-bottom:6px}
+.q-item{border-top:1px solid var(--line);padding:12px 0}
+.q-item:first-of-type{border-top:0}
+.q-top{display:flex;gap:8px;align-items:center;margin-bottom:4px}
+.q-no{font-weight:700;color:var(--muted)}
+.lv{font-size:.72rem;font-weight:700;border-radius:6px;padding:1px 7px}
+.lv1{background:var(--lv1-bg);color:var(--lv1-ink)}.lv2{background:var(--lv2-bg);color:var(--lv2-ink)}
+.q-item.done .q-no::after{content:" \2714";color:var(--ok)}
+.q-opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:8px;margin-top:8px}
+.q-opt{font:inherit;text-align:left;display:flex;gap:8px;align-items:center;background:var(--surface);border:1.5px solid var(--border-strong);border-radius:10px;padding:8px 12px;cursor:pointer;color:var(--ink)}
+.q-opt:hover:not(:disabled){border-color:var(--brand)}
+.q-opt:disabled{cursor:default}
+.q-letter{font-weight:700;color:var(--muted)}
+.q-opt.right{border-color:var(--ok);background:var(--ok-bg)}
+.q-opt.wrong{border-color:var(--bad);background:var(--bad-bg);opacity:.8}
+.q-input{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:8px}
+.q-fb{margin-top:8px;font-weight:600}
+.q-fb.ok{color:var(--ok)}.q-fb.bad{color:var(--bad)}
+.q-sol{margin-top:8px;background:var(--surface);border-left:4px solid var(--ok);border-radius:8px;padding:8px 12px;font-size:.95rem}
+.q-show{margin-left:4px}
+/* ---------- footer ---------- */
+.foot{border-top:1px solid var(--line);background:var(--card);padding:18px 0;font-size:.9rem}
+.foot .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
+#mx-errors{position:fixed;bottom:10px;left:10px;right:10px;background:var(--bad);color:#fff;padding:8px 12px;border-radius:8px;font:13px monospace;z-index:99}
+@media (max-width:640px){.sec{padding:18px 14px}.hero h1{font-size:1.55rem}.slider input[type=range]{width:130px}}
+@media print{.secnav,.top,.ggb-actions,.foot,.skip-link{display:none}.sec{box-shadow:none;border:1px solid #ccc;break-inside:avoid-page;content-visibility:visible}.hero{color:#000;background:none}}
+</style>
+<style>
+/* ---- Chapter-specific CSS ---- */
+.mode-bar{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
+.mode-btn{font:inherit;font-size:.84rem;cursor:pointer;padding:4px 11px;border-radius:8px;border:1px solid var(--border-strong);background:var(--surface);color:var(--ink)}
+.mode-btn:hover{border-color:var(--explore)}
+.mode-btn.on{background:var(--explore);border-color:var(--explore);color:#fff;font-weight:600}
+.fig-svg{width:100%;max-width:360px;height:auto;background:#ffffff;color:#1e293b;border:1px solid var(--line);border-radius:10px;display:block;margin:8px 0}
+.ex-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px;align-items:start}
+.formula-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px;margin:10px 0}
+.formula-card{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:10px 12px}
+.formula-card b{color:var(--brand-ink)}
+</style>
+</head>
+<body data-chapter="s1-ch09-areas-volumes-1" style="--ch:#06b6d4;--ch2:#0e7490">
+<a class="skip-link" href="#main-content">Skip to main content</a>
+
+<header class="top">
+  <div class="wrap top-in">
+    <a href="../../index.html#s1">&larr; S1 Math Hub 總目錄</a>
+    <div class="tools">
+      <span class="prog-pill" id="mx-prog">Quick checks: 0/0</span>
+      <button class="btn ghost sm" type="button" data-fs="-1" title="Smaller text" aria-label="Decrease text size">A&minus;</button>
+      <button class="btn ghost sm" type="button" data-fs="1" title="Larger text (projector)" aria-label="Increase text size">A+</button>
+      <button class="btn ghost sm" type="button" id="mx-theme" title="Switch theme (Auto / Light / Dark)" aria-label="Switch color theme">Theme: Auto</button>
+    </div>
+  </div>
+</header>
+
+<div class="hero">
+  <div class="wrap">
+    <p class="kicker">Secondary 1 &middot; Book 1B &middot; Chapter 9</p>
+    <h1>Areas and Volumes (I) <span class="zh">面積與體積（一）</span></h1>
+    <p class="lead">Revise the area formulas of basic polygons, solve composite figures by splitting and filling, explore 3-D right prisms with uniform cross-sections, and unfold prism nets to calculate volumes and total surface areas.</p>
+    <div class="objectives">
+      <h3>Learning objectives</h3>
+      <ul>
+        <li>Recall and apply area formulas for triangles, parallelograms, trapeziums, kites and rhombuses.</li>
+        <li>Find the areas of composite polygons using the <b>Splitting Method</b> and the <b>Filling Method</b>.</li>
+        <li>Identify right prisms, regular prisms, bases, lateral faces and uniform cross-sections.</li>
+        <li>Calculate the volumes of right prisms (<span class="math"><i>V</i> = Base area &times; height</span>) and solve related inverse problems.</li>
+        <li>Unfold prism nets to compute total lateral area (<span class="math">Base perimeter &times; height</span>) and total surface area.</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<nav class="secnav" aria-label="Chapter sections"><div class="wrap" id="secnav-in"></div></nav>
+
+<main class="wrap" id="main-content" tabindex="-1">
+
+  <!-- ==================== SECTION 9.1 ==================== -->
+  <section class="sec" id="s9-1" data-nav="9.1 Areas of Polygons">
+    <div class="sec-head"><span class="sec-no">9.1</span><h2>Revision on Areas of Polygons</h2></div>
+    <p class="obj">Objective: Review area formulas of special triangles and quadrilaterals, and find areas of composite polygons using the Splitting Method and Filling Method.</p>
+
+    <div class="concept">
+      <h4>Core Area Formulas (基本多邊形面積公式)</h4>
+      <p>Every polygon area formula comes from rearranging or halving a rectangle or parallelogram of base <span class="math"><i>b</i></span> and perpendicular height <span class="math"><i>h</i></span>:</p>
+      <div class="formula-grid">
+        <div class="formula-card">
+          <b>Rectangle &amp; Square</b>
+          <p class="eq"><i>A</i> = <i>l</i> &times; <i>w</i> &nbsp;&nbsp; (<i>A</i> = <i>s</i><sup>2</sup>)</p>
+        </div>
+        <div class="formula-card">
+          <b>Parallelogram (平行四邊形)</b>
+          <p class="eq"><i>A</i> = <i>b</i> &times; <i>h</i></p>
+        </div>
+        <div class="formula-card">
+          <b>Triangle (三角形)</b>
+          <p class="eq"><i>A</i> = <span class="frac"><span>1</span><span>2</span></span> &times; <i>b</i> &times; <i>h</i></p>
+        </div>
+        <div class="formula-card">
+          <b>Trapezium (梯形)</b>
+          <p class="eq"><i>A</i> = <span class="frac"><span>1</span><span>2</span></span>(<i>a</i> + <i>b</i>) &times; <i>h</i></p>
+        </div>
+        <div class="formula-card">
+          <b>Kite / Rhombus (鷂形 / 菱形)</b>
+          <p class="eq"><i>A</i> = <span class="frac"><span>1</span><span>2</span></span> &times; <i>d</i><sub>1</sub> &times; <i>d</i><sub>2</sub></p>
+        </div>
+      </div>
+      <p class="note"><b>Important:</b> The height <span class="math"><i>h</i></span> must always be <b>perpendicular (&perp;)</b> to the chosen base (or parallel bases), never a slanted side! For a kite or rhombus, <span class="math"><i>d</i><sub>1</sub></span> and <span class="math"><i>d</i><sub>2</sub></span> are the two perpendicular diagonals.</p>
+    </div>
+
+    <div class="explore">
+      <h4>Exploration 9.1A &nbsp;Where Do the Area Formulas Come From?</h4>
+      <p class="task">Choose a polygon below, adjust its dimensions, and drag the <b>Dissect &amp; Rearrange</b> slider from <span class="math">0%</span> to <span class="math">100%</span> to see how each shape transforms into a rectangle or parallelogram.</p>
+      <div class="stage">
+        <svg id="ex91a" viewBox="0 0 600 320" aria-label="Interactive area formula dissection explorer"></svg>
+        <div class="side">
+          <div class="mode-bar" id="ex91a-modes"></div>
+          <div class="controls" id="ex91a-ctl"></div>
+          <div class="controls" id="ex91a-dim"></div>
+          <div class="readout" id="ex91a-out"></div>
+        </div>
+      </div>
+      <p class="think">Why does a parallelogram have the exact same area formula as a rectangle? And why do the triangle, trapezium and kite formulas all have a factor of <span class="math"><span class="frac"><span>1</span><span>2</span></span></span>?</p>
+    </div>
+
+    <div class="concept">
+      <h4>Composite Polygons: Splitting Method vs Filling Method</h4>
+      <p>To find the area of an irregular or composite polygon, we have two main strategies:</p>
+      <ul>
+        <li><b>Splitting Method (分割法):</b> Cut the polygon along dashed lines into familiar non-overlapping shapes (rectangles, triangles, trapeziums), then <b>add</b> their areas together.</li>
+        <li><b>Filling Method (填補法):</b> Enclose the polygon inside a larger rectangle (or trapezium), then <b>subtract</b> the areas of the extra cut-out pieces.</li>
+      </ul>
+    </div>
+
+    <div class="explore">
+      <h4>Exploration 9.1B &nbsp;Splitting Method vs Filling Method</h4>
+      <p class="task">Switch between composite polygons and toggle between the <b>Splitting Method</b> and <b>Filling Method</b>. Adjust the sliders and verify that both strategies produce the exact same total area.</p>
+      <div class="stage">
+        <svg id="ex91b" viewBox="0 0 600 330" aria-label="Composite polygon splitting and filling explorer"></svg>
+        <div class="side">
+          <div class="mode-bar" id="ex91b-shapes"></div>
+          <div class="mode-bar" id="ex91b-methods"></div>
+          <div class="controls" id="ex91b-ctl"></div>
+          <div class="readout" id="ex91b-out"></div>
+        </div>
+      </div>
+      <p class="think">When is the Filling Method faster and simpler than the Splitting Method? Look at the Notched Trapezium or an L-shape with one corner missing.</p>
+    </div>
+
+    <div class="example">
+      <h4>Worked Example 1 &nbsp;Basic Polygons &amp; Finding Unknowns</h4>
+      <p><b>(a)</b> Find the area of a trapezium with parallel sides <span class="math">7 cm</span> and <span class="math">13 cm</span>, and height <span class="math">6 cm</span>.</p>
+      <p><b>(b)</b> A rhombus has diagonals <span class="math">10 cm</span> and <span class="math">14 cm</span>. If its area equals that of a triangle with base <span class="math">14 cm</span>, find the height <span class="math"><i>h</i></span> of the triangle.</p>
+      <details class="hint">
+        <summary>Show solution</summary>
+        <p><b>(a)</b> <span class="math">Area = <span class="frac"><span>1</span><span>2</span></span> &times; (7 + 13) &times; 6 = <span class="frac"><span>1</span><span>2</span></span> &times; 20 &times; 6 = <b>60 cm<sup>2</sup></b></span>.</p>
+        <p><b>(b)</b> Area of rhombus = <span class="math"><span class="frac"><span>1</span><span>2</span></span> &times; 10 &times; 14 = 70 cm<sup>2</sup></span>.</p>
+        <p>Since the triangle has the same area: <span class="math"><span class="frac"><span>1</span><span>2</span></span> &times; 14 &times; <i>h</i> = 70</span> &rArr; <span class="math">7<i>h</i> = 70</span> &rArr; <span class="math"><i>h</i> = <b>10 cm</b></span>.</p>
+      </details>
+    </div>
+
+    <div class="example">
+      <h4>Worked Example 2 &nbsp;Composite Polygon by Two Methods</h4>
+      <div class="ex-grid">
+        <div>
+          <p>Find the area of the L-shaped polygon shown on the right (all angles are right angles, measurements in <span class="math">cm</span>).</p>
+          <details class="hint">
+            <summary>Show solution (Splitting &amp; Filling)</summary>
+            <p><b>Method 1 (Splitting horizontally):</b></p>
+            <p>Top rectangle: <span class="math">7 &times; 4 = 28 cm<sup>2</sup></span>.<br>
+               Bottom rectangle: <span class="math">12 &times; (9 &minus; 4) = 12 &times; 5 = 60 cm<sup>2</sup></span>.<br>
+               Total area = <span class="math">28 + 60 = <b>88 cm<sup>2</sup></b></span>.</p>
+            <p><b>Method 2 (Filling):</b></p>
+            <p>Outer <span class="math">12 &times; 9</span> rectangle: <span class="math">12 &times; 9 = 108 cm<sup>2</sup></span>.<br>
+               Missing corner: <span class="math">(12 &minus; 7) &times; 4 = 5 &times; 4 = 20 cm<sup>2</sup></span>.<br>
+               Total area = <span class="math">108 &minus; 20 = <b>88 cm<sup>2</sup></b></span>.</p>
+          </details>
+        </div>
+        <svg class="fig-svg" viewBox="0 0 280 200" aria-label="L-shaped composite polygon with dimensions 12, 9, 7, 4">
+          <polygon points="40,30 168,30 168,94 240,94 240,170 40,170" fill="#cffafe" stroke="#0e7490" stroke-width="2.2"/>
+          <line x1="168" y1="30" x2="240" y2="30" stroke="#94a3b8" stroke-width="1.4" stroke-dasharray="5,4"/>
+          <line x1="240" y1="30" x2="240" y2="94" stroke="#94a3b8" stroke-width="1.4" stroke-dasharray="5,4"/>
+          <rect x="40" y="30" width="9" height="9" fill="none" stroke="#0e7490" stroke-width="1.2"/>
+          <rect x="40" y="161" width="9" height="9" fill="none" stroke="#0e7490" stroke-width="1.2"/>
+          <rect x="231" y="161" width="9" height="9" fill="none" stroke="#0e7490" stroke-width="1.2"/>
+          <text x="104" y="23" text-anchor="middle" class="lbl-s">7 cm</text>
+          <text x="158" y="66" text-anchor="end" class="lbl-s">4 cm</text>
+          <text x="32" y="104" text-anchor="end" class="lbl-s">9 cm</text>
+          <text x="140" y="189" text-anchor="middle" class="lbl-s">12 cm</text>
+        </svg>
+      </div>
+    </div>
+
+    <div class="ggb-card" data-ggb="nxbkAFkN" data-title="Area of triangle, parallelogram, trapezium and kite." data-author="Mr Hardman" data-h="520">
+      <p>Use the GeoGebra sliders and draggable vertices to compare the area formulas of all four basic polygons.</p>
+    </div>
+
+    <div class="ggb-card" data-ggb="WhEFwmKP" data-title="Area of a Trapezium (Derivations)" data-author="Liam Fielder / Andrew Kerr" data-h="500">
+      <p>Explore multiple visual derivations showing why the area of a trapezium equals <span class="math"><span class="frac"><span>1</span><span>2</span></span>(<i>a</i> + <i>b</i>)<i>h</i></span>.</p>
+    </div>
+
+    <div class="ggb-card" data-ggb="wqp8t6pe" data-title="S1 Area of Simple Polygons by Splitting (Tangram)" data-author="KK CHU" data-h="520">
+      <p>Practise splitting composite polygons into triangles and rectangles to compute their total areas.</p>
+    </div>
+
+    <div class="ggb-card" data-ggb="mER4RQSJ" data-title="Area of a Polygon" data-author="Ku, Yin Bon (Albert)" data-h="520">
+      <p>Investigate the areas of irregular polygons by rearranging and dissecting regions on a grid.</p>
+    </div>
+
+    <div data-quiz="q9-1"></div>
+  </section>
+
+  <!-- ==================== SECTION 9.2 ==================== -->
+  <section class="sec" id="s9-2" data-nav="9.2 Prisms">
+    <div class="sec-head"><span class="sec-no">9.2</span><h2>Volumes and Total Surface Areas of Prisms</h2></div>
+    <p class="obj">Objective: Understand the structure of right prisms and uniform cross-sections, calculate volumes of prisms, and find total surface areas using lateral perimeters and prism nets.</p>
+
+    <div class="sub" id="s9-2a">
+      <h3><span class="tag">A</span> Prisms</h3>
+
+      <div class="concept">
+        <h4>Key Properties of a Prism (柱體)</h4>
+        <p>A <b>prism</b> is a polyhedron with two identical (congruent) parallel polygonal faces called <b>bases (底)</b>, connected by flat side faces called <b>lateral faces (側面)</b>.</p>
+        <ul>
+          <li><b>Uniform cross-section (均勻橫截面):</b> Any slice cut parallel to the base has the exact same shape and size as the base.</li>
+          <li><b>Right prism (直立柱體):</b> All lateral edges are <b>perpendicular (&perp;)</b> to the bases, so every lateral face is a <b>rectangle</b>. (In S1, "prism" usually refers to a right prism.)</li>
+          <li><b>Regular prism (正柱體):</b> A right prism whose base is a regular polygon (e.g., an equilateral triangle or a square).</li>
+          <li>For an <span class="math"><i>n</i></span>-sided prism: <b>Faces</b> = <span class="math"><i>n</i> + 2</span>, <b>Edges</b> = <span class="math">3<i>n</i></span>, <b>Vertices</b> = <span class="math">2<i>n</i></span>.</li>
+        </ul>
+      </div>
+
+      <div class="example">
+        <h4>Worked Example 3 &nbsp;Naming &amp; Counting Features of a Prism</h4>
+        <p>A right prism has two congruent pentagonal bases.</p>
+        <p><b>(a)</b> What is the name of this prism, and what shape are all of its lateral faces?<br>
+           <b>(b)</b> Find its total number of faces, edges and vertices.</p>
+        <details class="hint">
+          <summary>Show solution</summary>
+          <p><b>(a)</b> It is a <b>right pentagonal prism</b>. Since it is a right prism, all <span class="math">5</span> lateral faces are <b>rectangles</b>.</p>
+          <p><b>(b)</b> With <span class="math"><i>n</i> = 5</span>: Faces = <span class="math">5 + 2 = <b>7</b></span>, Edges = <span class="math">3 &times; 5 = <b>15</b></span>, Vertices = <span class="math">2 &times; 5 = <b>10</b></span>.</p>
+        </details>
+      </div>
+
+      <div class="ggb-card" data-ggb="fydHPvM2" data-title="Right Triangular Prism" data-author="Susan Argotsinger" data-h="500">
+        <p>Rotate the 3-D right triangular prism and inspect its two triangular bases and three rectangular lateral faces.</p>
+      </div>
+    </div>
+
+    <div class="sub" id="s9-2b">
+      <h3><span class="tag">B</span> Volumes of Prisms</h3>
+
+      <div class="concept">
+        <h4>Volume Formula for Any Right Prism</h4>
+        <p>Think of a right prism as stacking identical slices of its base area <span class="math"><i>A</i></span> up to a height <span class="math"><i>h</i></span>:</p>
+        <p class="eq">Volume of a prism = Base area &times; height &nbsp;&nbsp;&rArr;&nbsp;&nbsp; <i>V</i> = <i>A</i> &times; <i>h</i></p>
+        <p class="note"><b>Unit conversions:</b> <span class="math">1 m<sup>3</sup> = 1 000 000 cm<sup>3</sup></span>, and for liquid capacity <span class="math">1 L = 1000 mL = 1000 cm<sup>3</sup></span>. Always make sure all lengths use the same unit before multiplying!</p>
+      </div>
+
+      <div class="explore">
+        <h4>Exploration 9.2AB &nbsp;3-D Right Prism Cross-Section &amp; Volume Explorer</h4>
+        <p class="task">Choose a base shape, vary the prism height <span class="math"><i>h</i></span> and base size, and drag the <b>Cross-section slice</b> slider to slice the prism parallel to its base.</p>
+        <div class="stage">
+          <svg id="ex92ab" viewBox="0 0 600 340" aria-label="Interactive 3D right prism volume and cross-section explorer"></svg>
+          <div class="side">
+            <div class="mode-bar" id="ex92ab-modes"></div>
+            <div class="controls" id="ex92ab-ctl"></div>
+            <div class="readout" id="ex92ab-out"></div>
+          </div>
+        </div>
+        <p class="think">As you slide the slice up and down, does the cross-sectional area ever change? Why does <span class="math"><i>V</i> = Base area &times; height</span> hold for all four prism shapes, even when the prism stands on a side rather than its base?</p>
+      </div>
+
+      <div class="example">
+        <h4>Worked Example 4 &nbsp;Volume &amp; Water Displacement in a Prism</h4>
+        <div class="ex-grid">
+          <div>
+            <p><b>(a)</b> Find the volume of the right trapezoidal prism shown on the right.</p>
+            <p><b>(b)</b> A rectangular tank <span class="math">25 cm</span> long and <span class="math">16 cm</span> wide holds water to a depth of <span class="math">12 cm</span>. A solid metal prism of base area <span class="math">80 cm<sup>2</sup></span> is completely submerged, and the water level rises to <span class="math">15 cm</span> without overflowing. Find the height of the metal prism.</p>
+            <details class="hint">
+              <summary>Show solution</summary>
+              <p><b>(a)</b> Base area (trapezium) = <span class="math"><span class="frac"><span>1</span><span>2</span></span> &times; (6 + 10) &times; 4 = 32 cm<sup>2</sup></span>.<br>
+                 Volume = <span class="math">32 &times; 15 = <b>480 cm<sup>3</sup></b></span>.</p>
+              <p><b>(b)</b> Volume of metal prism = volume of water risen:<br>
+                 <span class="math"><i>V</i> = 25 &times; 16 &times; (15 &minus; 12) = 400 &times; 3 = 1200 cm<sup>3</sup></span>.<br>
+                 Height of metal prism = <span class="math">1200 &divide; 80 = <b>15 cm</b></span>.</p>
+            </details>
+          </div>
+          <svg class="fig-svg" viewBox="0 0 280 200" aria-label="Right trapezoidal prism with parallel bases 6 and 10, base height 4, prism length 15">
+            <polygon points="35,140 165,140 140,85 60,85" fill="#cffafe" stroke="#0e7490" stroke-width="2"/>
+            <polygon points="140,85 165,140 245,95 220,40" fill="#a5f3fc" stroke="#0e7490" stroke-width="2"/>
+            <polygon points="60,85 140,85 220,40 140,40" fill="#ecfeff" stroke="#0e7490" stroke-width="2"/>
+            <line x1="35" y1="140" x2="115" y2="95" stroke="#64748b" stroke-width="1.3" stroke-dasharray="5,4"/>
+            <line x1="115" y1="95" x2="245" y2="95" stroke="#64748b" stroke-width="1.3" stroke-dasharray="5,4"/>
+            <line x1="115" y1="95" x2="140" y2="40" stroke="#64748b" stroke-width="1.3" stroke-dasharray="5,4"/>
+            <line x1="60" y1="85" x2="60" y2="140" stroke="#dc2626" stroke-width="1.4" stroke-dasharray="3,3"/>
+            <rect x="60" y="132" width="7" height="8" fill="none" stroke="#dc2626" stroke-width="1.1"/>
+            <text x="100" y="78" text-anchor="middle" class="lbl-s">6 cm</text>
+            <text x="100" y="158" text-anchor="middle" class="lbl-s">10 cm</text>
+            <text x="64" y="116" class="lbl-s" style="fill:#dc2626">4 cm</text>
+            <text x="215" y="128" class="lbl-s">15 cm</text>
+          </svg>
+        </div>
+      </div>
+
+      <div class="ggb-card" data-ggb="AUQA4nkZ" data-title="Volume of rectangular prisms" data-author="Hanna Ingham" data-h="500">
+        <p>Pack unit cubes into rectangular prisms and check that counting layers matches <span class="math"><i>V</i> = <i>l</i> &times; <i>w</i> &times; <i>h</i></span>.</p>
+      </div>
+
+      <div class="ggb-card" data-ggb="OGjaZqp8" data-title="Exploration of Volume of a Prism" data-author="riveraaj" data-h="520">
+        <p>Adjust the base polygon and prism height to see how cross-sectional area determines prism volume.</p>
+      </div>
+
+      <div data-quiz="q9-2ab"></div>
+    </div>
+
+    <div class="sub" id="s9-2c">
+      <h3><span class="tag">C</span> Total Surface Areas of Prisms</h3>
+
+      <div class="concept">
+        <h4>Lateral Area, Nets &amp; Total Surface Area</h4>
+        <p>When we cut along the lateral edges of a right prism and unfold its net flat onto a table, all rectangular lateral faces join side by side to form <b>one big rectangle</b>:</p>
+        <ul>
+          <li>The width of this big rectangle is the <b>perimeter of the base</b> (<span class="math"><i>P</i></span>).</li>
+          <li>The height of this big rectangle is the <b>height of the prism</b> (<span class="math"><i>h</i></span>).</li>
+        </ul>
+        <p class="eq">Total lateral area = Base perimeter &times; height = <i>P</i> &times; <i>h</i></p>
+        <p class="eq">Total surface area = 2 &times; Base area + Total lateral area = 2<i>A</i> + <i>Ph</i></p>
+        <p class="note"><b>Watch out for open-top containers!</b> If a tank, box or trough has no lid, only count <b>1 base</b> (not 2), so <span class="math">Surface area = 1 &times; Base area + Total lateral area</span>.</p>
+      </div>
+
+      <div class="explore">
+        <h4>Exploration 9.2C &nbsp;Unfolding a Prism into Its 2-D Net</h4>
+        <p class="task">Select a prism and slide <b>Unfold Net</b> from <span class="math">0%</span> to <span class="math">100%</span>. Watch how the colour-coded lateral faces unroll into one rectangle of width <span class="math">Base perimeter</span> and height <span class="math"><i>h</i></span>.</p>
+        <div class="stage">
+          <svg id="ex92c" viewBox="0 0 640 360" aria-label="Interactive prism to 2D net unfolder and surface area explorer"></svg>
+          <div class="side">
+            <div class="mode-bar" id="ex92c-modes"></div>
+            <div class="controls" id="ex92c-ctl"></div>
+            <div class="readout" id="ex92c-out"></div>
+          </div>
+        </div>
+        <p class="think">Why is calculating <span class="math">Base perimeter &times; height</span> faster and less error-prone than calculating each lateral rectangle one by one?</p>
+      </div>
+
+      <div class="example">
+        <h4>Worked Example 5 &nbsp;Total Surface Area (Closed &amp; Open Prisms)</h4>
+        <p><b>(a)</b> A right triangular prism has a right-angled triangle base with sides <span class="math">5 cm</span>, <span class="math">12 cm</span> and <span class="math">13 cm</span>, and the height of the prism is <span class="math">10 cm</span>. Find its total surface area.</p>
+        <p><b>(b)</b> An open-top cuboid glass aquarium (no lid) measures <span class="math">50 cm &times; 30 cm &times; 40 cm</span> (length &times; width &times; height). Find the total area of glass required.</p>
+        <details class="hint">
+          <summary>Show solution</summary>
+          <p><b>(a)</b> Base area = <span class="math"><span class="frac"><span>1</span><span>2</span></span> &times; 5 &times; 12 = 30 cm<sup>2</sup></span>.<br>
+             Base perimeter = <span class="math">5 + 12 + 13 = 30 cm</span>.<br>
+             Total lateral area = <span class="math">30 &times; 10 = 300 cm<sup>2</sup></span>.<br>
+             Total surface area = <span class="math">2 &times; 30 + 300 = <b>360 cm<sup>2</sup></b></span>.</p>
+          <p><b>(b)</b> Bottom base area = <span class="math">50 &times; 30 = 1500 cm<sup>2</sup></span> (only 1 base since there is no lid).<br>
+             Total lateral area = <span class="math">2 &times; (50 + 30) &times; 40 = 160 &times; 40 = 6400 cm<sup>2</sup></span>.<br>
+             Total glass area = <span class="math">1500 + 6400 = <b>7900 cm<sup>2</sup></b></span>.</p>
+        </details>
+      </div>
+
+      <div class="ggb-card" data-ggb="ta78s5ts" data-title="Net and Surface Area of Triangular Prism" data-author="Binaya Raj Shrestha" data-h="520">
+        <p>Drag the GeoGebra unfold slider to open the triangular prism net in 3-D and inspect each face area.</p>
+      </div>
+
+      <div class="ggb-card" data-ggb="D87S85dS" data-title="Geometry: Surface Area &amp; Volume" data-author="Jenny Secor &amp; Tim Brzezinski" data-h="520">
+        <p>Compare how changing prism dimensions affects both total surface area and volume.</p>
+      </div>
+
+      <div data-quiz="q9-2c"></div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <span>&larr; <a href="../s1-ch08-approximate-values-estimation/index.html">Chapter 8: Approximate Values and Numerical Estimation</a></span>
+    <span><a href="../s1-ch10-simple-polynomials/index.html">Chapter 10: Manipulation of Simple Polynomials</a> &rarr;</span>
+  </div>
+</footer>
+<div id="mx-errors" role="alert" hidden></div>
+
+<script>
+/* =====================================================================
+   F2 MATH INTERACTIVE — SHARED TOOLKIT "MX" v1
+   Keep this <script> block IDENTICAL in every chapter (copy verbatim).
+   RULES: no template literals, no literal dollar sign anywhere.
+   ===================================================================== */
+(function(){
+'use strict';
+var MX = window.MX = {};
+MX.errors = [];
+function showErr(msg){
+  MX.errors.push(msg);
+  var b = document.getElementById('mx-errors');
+  if (b){ b.hidden = false; b.textContent = 'Script error: ' + MX.errors.join(' | '); }
+}
+MX.reportError = showErr;
+window.addEventListener('error', function(e){ showErr(String(e.message || e)); });
+
+/* ---- DOM helpers ---- */
+MX.q = function(s, r){ return (r || document).querySelector(s); };
+MX.qa = function(s, r){ return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
+MX.el = function(tag, attrs, html){
+  var e = document.createElement(tag);
+  if (attrs){ for (var k in attrs){ if (k === 'class') e.className = attrs[k]; else e.setAttribute(k, attrs[k]); } }
+  if (html != null) e.innerHTML = html;
+  return e;
+};
+MX.NS = 'http://www.w3.org/2000/svg';
+MX.svg = function(tag, attrs, parent){
+  var e = document.createElementNS(MX.NS, tag);
+  if (attrs){ for (var k in attrs) e.setAttribute(k, attrs[k]); }
+  if (parent) parent.appendChild(e);
+  return e;
+};
+MX.attr = function(e, attrs){ for (var k in attrs) e.setAttribute(k, attrs[k]); return e; };
+MX.clear = function(e){ while (e.firstChild) e.removeChild(e.firstChild); return e; };
+
+/* ---- number helpers (output HTML strings) ---- */
+MX.clamp = function(x, a, b){ return Math.max(a, Math.min(b, x)); };
+MX.round = function(x, dp){ var p = Math.pow(10, dp || 0); return Math.round(x * p) / p; };
+MX.gcd = function(a, b){ a = Math.abs(a); b = Math.abs(b); while (b){ var t = b; b = a % b; a = t; } return a; };
+MX.lcm = function(a, b){ return Math.abs(a * b) / MX.gcd(a, b); };
+/* MX.num(x, dp): rounds to dp (default 2), drops trailing zeros, uses &minus; */
+MX.num = function(x, dp){
+  if (dp == null) dp = 2;
+  var r = MX.round(x, dp);
+  if (r === 0) return '0';
+  var s = String(Math.abs(r));
+  return (r < 0 ? '&minus;' : '') + s;
+};
+/* MX.fixed(x, dp): fixed decimals, uses &minus; */
+MX.fixed = function(x, dp){
+  var s = Math.abs(x).toFixed(dp);
+  return (x < 0 && Number(s) !== 0 ? '&minus;' : '') + s;
+};
+MX.frac = function(n, d){ return '<span class="frac"><span>' + n + '</span><span>' + d + '</span></span>'; };
+MX.sqrt = function(x){ return '<span class="sqrt">&radic;<span>' + x + '</span></span>'; };
+MX.v = function(name){ return '<i>' + name + '</i>'; };
+/* signed term for building expressions: MX.signed(-3) -> " &minus; 3", MX.signed(3) -> " + 3" */
+MX.signed = function(x, dp){ return (x < 0 ? ' &minus; ' : ' + ') + MX.num(Math.abs(x), dp); };
+
+/* ---- geometry helpers ---- */
+MX.rad = function(d){ return d * Math.PI / 180; };
+MX.deg = function(r){ return r * 180 / Math.PI; };
+MX.dist = function(a, b){ return Math.hypot(a.x - b.x, a.y - b.y); };
+MX.mid = function(a, b){ return { x: (a.x + b.x) / 2, y: (a.y + b.y) / 2 }; };
+/* angle ABC (at vertex B) in degrees, 0..180 */
+MX.angle = function(A, B, C){
+  var v1x = A.x - B.x, v1y = A.y - B.y, v2x = C.x - B.x, v2y = C.y - B.y;
+  var c = (v1x * v2x + v1y * v2y) / (Math.hypot(v1x, v1y) * Math.hypot(v2x, v2y) || 1);
+  return MX.deg(Math.acos(MX.clamp(c, -1, 1)));
+};
+/* SVG path for an angle arc at B between rays BA and BC, radius r */
+MX.arcPath = function(A, B, C, r){
+  var a1 = Math.atan2(A.y - B.y, A.x - B.x), a2 = Math.atan2(C.y - B.y, C.x - B.x);
+  var d = a2 - a1; while (d <= -Math.PI) d += 2 * Math.PI; while (d > Math.PI) d -= 2 * Math.PI;
+  var p1 = { x: B.x + r * Math.cos(a1), y: B.y + r * Math.sin(a1) };
+  var p2 = { x: B.x + r * Math.cos(a1 + d), y: B.y + r * Math.sin(a1 + d) };
+  return 'M' + B.x + ' ' + B.y + ' L' + p1.x + ' ' + p1.y + ' A' + r + ' ' + r + ' 0 0 ' + (d > 0 ? 1 : 0) + ' ' + p2.x + ' ' + p2.y + ' Z';
+};
+/* point on the angle bisector at B, distance r (for placing angle labels) */
+MX.bisectorPoint = function(A, B, C, r){
+  var a1 = Math.atan2(A.y - B.y, A.x - B.x), a2 = Math.atan2(C.y - B.y, C.x - B.x);
+  var d = a2 - a1; while (d <= -Math.PI) d += 2 * Math.PI; while (d > Math.PI) d -= 2 * Math.PI;
+  var m = a1 + d / 2;
+  return { x: B.x + r * Math.cos(m), y: B.y + r * Math.sin(m) };
+};
+
+/* ---- pointer / dragging ---- */
+MX.pointer = function(svg, evt){
+  var pt = svg.createSVGPoint(); pt.x = evt.clientX; pt.y = evt.clientY;
+  var m = svg.getScreenCTM(); if (!m) return { x: 0, y: 0 };
+  var p = pt.matrixTransform(m.inverse());
+  return { x: p.x, y: p.y };
+};
+/* MX.draggable(svg, element, { onMove: function(x,y){}, constrain: function(x,y){ return {x:..,y:..}; }, onEnd: fn }) */
+MX.draggable = function(svg, el, opts){
+  var active = false;
+  el.classList.add('drag'); el.style.touchAction = 'none';
+  el.addEventListener('pointerdown', function(e){ active = true; el.classList.add('dragging'); try { el.setPointerCapture(e.pointerId); } catch (err) {} e.preventDefault(); });
+  el.addEventListener('pointermove', function(e){
+    if (!active) return;
+    var p = MX.pointer(svg, e);
+    if (opts.constrain){ var c = opts.constrain(p.x, p.y); if (c) p = c; }
+    opts.onMove(p.x, p.y);
+  });
+  function end(){ if (active){ active = false; el.classList.remove('dragging'); if (opts.onEnd) opts.onEnd(); } }
+  el.addEventListener('pointerup', end); el.addEventListener('pointercancel', end);
+};
+
+/* ---- sliders ----
+   MX.slider(parentOrSelector, {label, min, max, step, value, format: fn(v)->html, onInput: fn(v)})
+   Calls onInput once immediately (unless silent:true). Returns the <input>. */
+MX.slider = function(parent, o){
+  var p = typeof parent === 'string' ? MX.q(parent) : parent;
+  var wrap = MX.el('label', { 'class': 'slider' });
+  wrap.appendChild(MX.el('span', { 'class': 'sl-lab' }, o.label || ''));
+  var inp = MX.el('input', { type: 'range', min: o.min, max: o.max, step: o.step || 1, value: o.value });
+  var out = MX.el('output', { 'class': 'sl-val' });
+  wrap.appendChild(inp); wrap.appendChild(out); p.appendChild(wrap);
+  function showVal(){ var v = parseFloat(inp.value); out.innerHTML = o.format ? o.format(v) : String(v); }
+  function upd(){ showVal(); if (o.onInput) o.onInput(parseFloat(inp.value)); }
+  inp.addEventListener('input', upd);
+  inp.refresh = upd;
+  showVal();
+  if (!o.silent && o.onInput) o.onInput(parseFloat(inp.value));
+  return inp;
+};
+
+/* ---- storage & progress ---- */
+var store = (function(){ try { var k = '__mx'; localStorage.setItem(k, k); localStorage.removeItem(k); return localStorage; } catch (e) { return null; } })();
+MX.store = store;
+MX.chapter = document.body.getAttribute('data-chapter') || 'unknown';
+var KEY = 'f2math:' + MX.chapter;
+var prog = { done: {} };
+try { if (store){ var saved = JSON.parse(store.getItem(KEY) || 'null'); if (saved && saved.done) prog.done = saved.done; } } catch (e) {}
+function updateProgress(){
+  var items = MX.qa('.q-item');
+  var n = 0;
+  items.forEach(function(it){ if (prog.done[it.getAttribute('data-qid')]){ n++; it.classList.add('done'); } });
+  var pill = document.getElementById('mx-prog');
+  if (pill) pill.textContent = 'Quick checks: ' + n + '/' + items.length;
+  if (store){ try { store.setItem(KEY, JSON.stringify({ done: prog.done, count: n, total: items.length, updated: Date.now() })); } catch (e) {} }
+}
+MX.markDone = function(qid){ prog.done[qid] = 1; updateProgress(); };
+
+/* ---- quick-check quiz ----
+   MX.quiz('q1-2a', [ item, ... ])  renders into <div data-quiz="q1-2a"></div>
+   item (multiple choice): { level:1|2, question_html, options:[html,...], answer: index, solution_html }
+   item (numeric):         { level, question_html, answer: number | [numbers], tol: 0.01, unit_html, solution_html }
+   item (short text):      { level, question_html, accept: ['3:4', ...], solution_html }   (compared ignoring spaces/case)
+   Numeric answers accept decimals, negatives and fractions such as 3/4 or -5/2. */
+function parseNum(s){
+  s = String(s).replace(/\s+/g, '').replace(/\u2212/g, '-');
+  if (s === '') return NaN;
+  if (s.indexOf('/') > 0){ var p = s.split('/'); if (p.length === 2) return parseFloat(p[0]) / parseFloat(p[1]); return NaN; }
+  return Number(s);
+}
+MX.parseNum = parseNum;
+function norm(s){ return String(s).toLowerCase().replace(/\s+/g, '').replace(/\u2212/g, '-'); }
+MX.quiz = function(id, items){
+  var box = MX.q('[data-quiz="' + id + '"]');
+  if (!box){ showErr('Quiz container missing: ' + id); return; }
+  box.classList.add('quiz');
+  box.appendChild(MX.el('div', { 'class': 'quiz-head' }, '&#10003; Quick Check'));
+  items.forEach(function(it, i){
+    var qid = id + '-' + (i + 1);
+    var card = MX.el('div', { 'class': 'q-item', 'data-qid': qid });
+    var lv = it.level ? '<span class="lv lv' + it.level + '">Level ' + it.level + '</span>' : '';
+    card.innerHTML = '<div class="q-top"><span class="q-no">Q' + (i + 1) + '</span>' + lv + '</div><div class="q-text">' + it.question_html + '</div>';
+    var fb = MX.el('div', { 'class': 'q-fb', 'aria-live': 'polite' }); fb.hidden = true;
+    var sol = MX.el('div', { 'class': 'q-sol' }, '<b>Solution</b><div>' + (it.solution_html || '') + '</div>'); sol.hidden = true;
+    var showBtn = MX.el('button', { 'class': 'btn ghost sm q-show', type: 'button' }, 'Show solution'); showBtn.hidden = true;
+    showBtn.addEventListener('click', function(){ sol.hidden = false; showBtn.hidden = true; });
+    function win(){ card.classList.add('answered'); fb.hidden = false; fb.className = 'q-fb ok'; fb.innerHTML = '&#10004; Correct!'; sol.hidden = false; showBtn.hidden = true; MX.markDone(qid); }
+    function lose(msg){ fb.hidden = false; fb.className = 'q-fb bad'; fb.innerHTML = msg || '&#10008; Not quite &mdash; try again.'; if (sol.hidden) showBtn.hidden = false; }
+    if (it.options){
+      var opts = MX.el('div', { 'class': 'q-opts' });
+      it.options.forEach(function(o, j){
+        var b = MX.el('button', { 'class': 'q-opt', type: 'button' }, '<span class="q-letter">' + String.fromCharCode(65 + j) + '</span><span>' + o + '</span>');
+        b.addEventListener('click', function(){
+          if (card.classList.contains('answered')) return;
+          if (j === it.answer){ b.classList.add('right'); MX.qa('.q-opt', opts).forEach(function(x){ x.disabled = true; }); win(); }
+          else { b.classList.add('wrong'); b.disabled = true; lose(); }
+        });
+        opts.appendChild(b);
+      });
+      card.appendChild(opts);
+    } else {
+      var row = MX.el('div', { 'class': 'q-input' });
+      var inp = MX.el('input', { type: 'text', inputmode: it.accept ? 'text' : 'decimal', placeholder: 'Your answer', 'aria-label': 'Answer' });
+      var chk = MX.el('button', { 'class': 'btn sm', type: 'button' }, 'Check');
+      row.appendChild(inp);
+      if (it.unit_html) row.appendChild(MX.el('span', null, it.unit_html));
+      row.appendChild(chk);
+      card.appendChild(row);
+      var check = function(){
+        if (card.classList.contains('answered')) return;
+        var ok = false;
+        if (it.accept){ var u = norm(inp.value); ok = it.accept.some(function(a){ return norm(a) === u; }); }
+        else {
+          var v = parseNum(inp.value);
+          if (isNaN(v)){ lose('Please enter a number (decimals or fractions like 3/4).'); return; }
+          var tol = it.tol != null ? it.tol : 1e-6;
+          var ans = [].concat(it.answer);
+          ok = ans.some(function(a){ return Math.abs(v - a) <= tol; });
+        }
+        if (ok){ inp.disabled = true; chk.disabled = true; win(); } else lose();
+      };
+      chk.addEventListener('click', check);
+      inp.addEventListener('keydown', function(e){ if (e.key === 'Enter' && !e.isComposing && e.keyCode !== 229){ e.preventDefault(); check(); } });
+    }
+    card.appendChild(fb); card.appendChild(showBtn); card.appendChild(sol);
+    box.appendChild(card);
+  });
+};
+
+/* ---- GeoGebra sample cards (lazy-loaded; page works fully offline without them) ----
+   <div class="ggb-card" data-ggb="MATERIAL_ID" data-w="1000" data-h="690" data-title="..." data-author="..."><p>Task...</p></div> */
+MX.ggbInit = function(){
+  MX.qa('.ggb-card[data-ggb]').forEach(function(c){
+    if (c.getAttribute('data-ready')) return;
+    c.setAttribute('data-ready', '1');
+    var id = c.getAttribute('data-ggb');
+    var title = c.getAttribute('data-title') || 'GeoGebra applet';
+    var author = c.getAttribute('data-author');
+    var rawW = parseInt(c.getAttribute('data-w') || '0', 10);
+    var nh = parseInt(c.getAttribute('data-h') || '520', 10);
+    var stb = c.getAttribute('data-stb') === '1';
+    var ai = c.getAttribute('data-ai') === '1';
+    var mb = c.getAttribute('data-mb') === '1';
+    var sri = c.getAttribute('data-sri') !== '0';
+    var sdz = c.getAttribute('data-sdz') !== '0';
+    var url = 'https://www.geogebra.org/m/' + id;
+    var task = c.innerHTML;
+    c.innerHTML = '<div class="ggb-head"><span class="ggb-badge">GeoGebra</span><b></b>' + (author ? '<span class="ggb-by"></span>' : '') + '</div>' +
+      '<div class="ggb-task">' + task + '</div>' +
+      '<div class="ggb-actions"><button class="btn ggb-load" type="button">&#9654; Load applet here</button>' +
+      '<a class="btn ghost" target="_blank" rel="noopener">Open on geogebra.org &#8599;</a><span class="ggb-note">Requires internet</span></div>' +
+      '<div class="ggb-frame" hidden></div><div class="ggb-scale-note" hidden></div>';
+    c.querySelector('.ggb-head b').textContent = title;
+    if (author) c.querySelector('.ggb-by').textContent = 'by ' + author;
+    c.querySelector('a.btn').setAttribute('href', url);
+    c.querySelector('.ggb-load').addEventListener('click', function(){
+      var f = c.querySelector('.ggb-frame');
+      var note = c.querySelector('.ggb-scale-note');
+      f.hidden = false;
+      var availW = Math.max(260, Math.floor((c.clientWidth || 720) - 34));
+      var nw = rawW > 0 ? rawW : Math.max(850, Math.min(1000, availW));
+      var extraH = (stb ? 54 : 0) + (ai ? 46 : 0) + (mb ? 40 : 0);
+      var totalH = nh + extraH;
+      var src = 'https://www.geogebra.org/material/iframe/id/' + id + '/width/' + nw + '/height/' + totalH +
+        '/border/888888/sfsb/true/smb/' + (mb ? 'true' : 'false') +
+        '/stb/' + (stb ? 'true' : 'false') + '/stbh/false' +
+        '/ai/' + (ai ? 'true' : 'false') + '/asb/false' +
+        '/sri/' + (sri ? 'true' : 'false') + '/rc/false/ld/false' +
+        '/sdz/' + (sdz ? 'true' : 'false') + '/ctl/false';
+      MX.clear(f);
+      var fr = MX.el('iframe', { src: src, width: nw, height: totalH, allowfullscreen: '', title: title, loading: 'lazy' });
+      fr.style.width = nw + 'px';
+      fr.style.height = totalH + 'px';
+      f.appendChild(fr);
+      function fit(){
+        if (f.hidden || !fr.parentNode) return;
+        var cur = Math.max(260, Math.floor((c.clientWidth || nw) - 34));
+        var sc = Math.min(1, cur / nw);
+        f.style.width = Math.round(nw * sc) + 'px';
+        f.style.height = Math.round(totalH * sc) + 'px';
+        fr.style.transform = sc < 0.999 ? 'scale(' + sc.toFixed(4) + ')' : 'none';
+        if (note){
+          if (sc < 0.65){
+            note.hidden = false;
+            note.textContent = 'Scaled to ' + Math.round(sc * 100) + '% to show full figure \u2014 use Fullscreen or Open on geogebra.org for larger controls.';
+          } else {
+            note.hidden = true;
+          }
+        }
+      }
+      c._mxFit = fit;
+      fit();
+      if (!c._mxFitWired){
+        c._mxFitWired = true;
+        if (window.ResizeObserver){
+          var ro = new ResizeObserver(function(){ if (c._mxFit) c._mxFit(); });
+          ro.observe(c);
+        } else {
+          var rt = null;
+          window.addEventListener('resize', function(){ clearTimeout(rt); rt = setTimeout(function(){ if (c._mxFit) c._mxFit(); }, 120); });
+        }
+      }
+      this.innerHTML = '&#8635; Reload applet';
+    });
+  });
+};
+
+/* ---- section nav with scroll-spy (native CSS scroll-target-group + IO fallback) ---- */
+MX.navInit = function(){
+  var nav = document.getElementById('secnav-in'); if (!nav) return;
+  var secs = MX.qa('main section.sec[id]');
+  var links = {};
+  secs.forEach(function(s){ var a = MX.el('a', { href: '#' + s.id }); a.textContent = s.getAttribute('data-nav') || s.id; nav.appendChild(a); links[s.id] = a; });
+  if (window.CSS && CSS.supports && CSS.supports('scroll-target-group: auto')) return;
+  if (!('IntersectionObserver' in window)) return;
+  var io = new IntersectionObserver(function(ents){
+    ents.forEach(function(en){
+      if (en.isIntersecting){
+        MX.qa('a', nav).forEach(function(a){ a.classList.remove('on'); });
+        var a = links[en.target.id]; if (a){ a.classList.add('on'); if (a.scrollIntoView && nav.scrollWidth > nav.clientWidth) nav.scrollLeft = a.offsetLeft - 40; }
+      }
+    });
+  }, { rootMargin: '-30% 0px -60% 0px' });
+  secs.forEach(function(s){ io.observe(s); });
+};
+
+/* ---- font size (projector mode, respects OS root font scale via %) ---- */
+function fontInit(){
+  var pct = 100;
+  try { if (store && store.getItem('f2math:fsPct')) pct = parseFloat(store.getItem('f2math:fsPct')) || 100; } catch (e) {}
+  function apply(){ document.documentElement.style.fontSize = pct + '%'; }
+  apply();
+  MX.qa('[data-fs]').forEach(function(b){
+    b.addEventListener('click', function(){
+      pct = MX.clamp(pct + 12.5 * parseInt(b.getAttribute('data-fs'), 10), 75, 175); apply();
+      try { if (store) store.setItem('f2math:fsPct', String(pct)); } catch (e) {}
+    });
+  });
+}
+
+/* ---- theme toggle (syncs meta[name="color-scheme"] and localStorage) ---- */
+function themeInit(){
+  var btn = document.getElementById('mx-theme');
+  var meta = MX.q('meta[name="color-scheme"]');
+  if (!btn || !meta) return;
+  var modes = ['light dark', 'light', 'dark'];
+  var labels = { 'light dark': 'Theme: Auto', 'light': 'Theme: Light', 'dark': 'Theme: Dark' };
+  var cur = meta.getAttribute('content') || 'light dark';
+  if (modes.indexOf(cur) < 0) cur = 'light dark';
+  function apply(){
+    meta.setAttribute('content', cur);
+    btn.textContent = labels[cur];
+  }
+  apply();
+  btn.addEventListener('click', function(){
+    cur = modes[(modes.indexOf(cur) + 1) % modes.length];
+    apply();
+    try { if (store){ if (cur === 'light dark') store.removeItem('f2math:theme'); else store.setItem('f2math:theme', cur); } } catch (e) {}
+  });
+}
+
+MX.navInit();
+fontInit();
+themeInit();
+document.addEventListener('DOMContentLoaded', function(){
+  MX.ggbInit();
+  updateProgress();
+  document.body.setAttribute('data-mx-ready', '1');
+});
+})();
+</script>
+
+<script>
+/* =====================================================================
+   CHAPTER SCRIPT — activities and quizzes for Chapter 9.
+   ===================================================================== */
+(function(){
+'use strict';
+
+function makeModes(wrap, items, initId, onPick){
+  MX.clear(wrap);
+  var btns = {};
+  items.forEach(function(it){
+    var b = MX.el('button', { 'class': 'mode-btn' + (it.id === initId ? ' on' : ''), type: 'button' }, it.label);
+    b.addEventListener('click', function(){
+      Object.keys(btns).forEach(function(k){ btns[k].classList.remove('on'); });
+      b.classList.add('on');
+      onPick(it.id);
+    });
+    btns[it.id] = b;
+    wrap.appendChild(b);
+  });
+}
+
+function drawGrid(g, w, h, step){
+  MX.clear(g);
+  for (var x = step; x < w; x += step) MX.svg('line', { x1: x, y1: 0, x2: x, y2: h, 'class': 'gridline' }, g);
+  for (var y = step; y < h; y += step) MX.svg('line', { x1: 0, y1: y, x2: w, y2: y, 'class': 'gridline' }, g);
+}
+
+function ptsAttr(arr){
+  return arr.map(function(p){ return MX.round(p[0], 1) + ',' + MX.round(p[1], 1); }).join(' ');
+}
+
+function svgText(parent, x, y, txt, cls, align, fill){
+  var t = MX.svg('text', { x: x, y: y, 'class': cls || 'lbl-s', 'text-anchor': align || 'middle' }, parent);
+  if (fill) t.style.fill = fill;
+  t.textContent = txt;
+  return t;
+}
+
+function rightAngleMark(parent, x, y, dx, dy, color){
+  var p = [ [x + dx, y], [x + dx, y + dy], [x, y + dy] ];
+  MX.svg('polyline', { points: ptsAttr(p), fill: 'none', stroke: color || '#dc2626', 'stroke-width': 1.3 }, parent);
+}
+
+/* ---------- Exploration 9.1A: Area Formula Dissection Explorer ---------- */
+function ex91a(){
+  var svg = document.getElementById('ex91a');
+  var gGrid = MX.svg('g', null, svg);
+  drawGrid(gGrid, 600, 320, 30);
+  var gMain = MX.svg('g', null, svg);
+  var gAnno = MX.svg('g', null, svg);
+
+  var modesWrap = document.getElementById('ex91a-modes');
+  var ctlWrap = document.getElementById('ex91a-ctl');
+  var dimWrap = document.getElementById('ex91a-dim');
+  var out = document.getElementById('ex91a-out');
+
+  var mode = 'tri';
+  var dissect = 0;
+  var vals = { a: 4, b: 8, h: 5, d1: 6, d2: 9 };
+  var disSlider = null;
+
+  function rotPt(px, py, cx, cy, deg){
+    var r = MX.rad(deg), c = Math.cos(r), s = Math.sin(r);
+    var dx = px - cx, dy = py - cy;
+    return [cx + dx * c - dy * s, cy + dx * s + dy * c];
+  }
+
+  function buildDimSliders(){
+    MX.clear(dimWrap);
+    if (mode === 'tri'){
+      MX.slider(dimWrap, { label: 'Base <i>b</i>:', min: 5, max: 10, step: 1, value: vals.b, format: function(v){ return v + ' cm'; }, onInput: function(v){ vals.b = v; draw(); }, silent: true });
+      MX.slider(dimWrap, { label: 'Height <i>h</i>:', min: 3, max: 7, step: 1, value: vals.h, format: function(v){ return v + ' cm'; }, onInput: function(v){ vals.h = v; draw(); }, silent: true });
+    } else if (mode === 'para'){
+      MX.slider(dimWrap, { label: 'Base <i>b</i>:', min: 5, max: 10, step: 1, value: vals.b, format: function(v){ return v + ' cm'; }, onInput: function(v){ vals.b = v; draw(); }, silent: true });
+      MX.slider(dimWrap, { label: 'Height <i>h</i>:', min: 3, max: 7, step: 1, value: vals.h, format: function(v){ return v + ' cm'; }, onInput: function(v){ vals.h = v; draw(); }, silent: true });
+    } else if (mode === 'trap'){
+      MX.slider(dimWrap, { label: 'Upper <i>a</i>:', min: 2, max: 6, step: 1, value: vals.a, format: function(v){ return v + ' cm'; }, onInput: function(v){ vals.a = v; draw(); }, silent: true });
+      MX.slider(dimWrap, { label: 'Lower <i>b</i>:', min: 5, max: 9, step: 1, value: vals.b, format: function(v){ return v + ' cm'; }, onInput: function(v){ vals.b = v; draw(); }, silent: true });
+      MX.slider(dimWrap, { label: 'Height <i>h</i>:', min: 3, max: 6, step: 1, value: vals.h, format: function(v){ return v + ' cm'; }, onInput: function(v){ vals.h = v; draw(); }, silent: true });
+    } else {
+      MX.slider(dimWrap, { label: 'Vert. <i>d</i><sub>1</sub>:', min: 4, max: 7, step: 1, value: vals.d1, format: function(v){ return v + ' cm'; }, onInput: function(v){ vals.d1 = v; draw(); }, silent: true });
+      MX.slider(dimWrap, { label: 'Horiz. <i>d</i><sub>2</sub>:', min: 5, max: 10, step: 1, value: vals.d2, format: function(v){ return v + ' cm'; }, onInput: function(v){ vals.d2 = v; draw(); }, silent: true });
+    }
+  }
+
+  function draw(){
+    MX.clear(gMain);
+    MX.clear(gAnno);
+    var t = dissect / 100;
+    var sc = 30;
+    var area = 0, html = '';
+
+    if (mode === 'para'){
+      var b = vals.b, h = vals.h, sl = 2.2;
+      var x0 = 120, y0 = 260;
+      var P0 = [x0, y0], P1 = [x0 + b * sc, y0], P2 = [x0 + (b + sl) * sc, y0 - h * sc], P3 = [x0 + sl * sc, y0 - h * sc];
+      var C0 = [x0 + sl * sc, y0];
+      // Original dashed outline
+      MX.svg('polygon', { points: ptsAttr([P0, P1, P2, P3]), fill: 'none', stroke: '#94a3b8', 'stroke-width': 1.5, 'stroke-dasharray': '5,4' }, gMain);
+      // Fixed body (trapezoid C0-P1-P2-P3)
+      MX.svg('polygon', { points: ptsAttr([C0, P1, P2, P3]), fill: '#bae6fd', stroke: '#0e7490', 'stroke-width': 2 }, gMain);
+      // Sliding left right-triangle (P0-C0-P3)
+      var dx = t * b * sc;
+      var Tpts = [[P0[0] + dx, P0[1]], [C0[0] + dx, C0[1]], [P3[0] + dx, P3[1]]];
+      MX.svg('polygon', { points: ptsAttr(Tpts), fill: '#bbf7d0', stroke: '#15803d', 'stroke-width': 2 }, gMain);
+      // Height line
+      MX.svg('line', { x1: P3[0], y1: P3[1], x2: C0[0], y2: C0[1], stroke: '#dc2626', 'stroke-width': 1.8, 'stroke-dasharray': '4,3' }, gAnno);
+      rightAngleMark(gAnno, C0[0], C0[1], 8, -8, '#dc2626');
+      svgText(gAnno, (P0[0] + P1[0]) / 2, y0 + 22, 'b = ' + b + ' cm', 'lbl-s', 'middle', '#0e7490');
+      svgText(gAnno, C0[0] - 8, (P3[1] + C0[1]) / 2, 'h = ' + h + ' cm', 'lbl-s', 'end', '#dc2626');
+      if (t > 0.85){
+        svgText(gAnno, (C0[0] + P1[0] + sl * sc) / 2, P3[1] - 10, 'Rectangle of width b and height h!', 'lbl-s', 'middle', '#15803d');
+      }
+      area = b * h;
+      html = '<div><b>Parallelogram</b></div>' +
+        '<div style="margin-top:4px"><span class="math"><i>A</i> = <i>b</i> &times; <i>h</i> = ' + b + ' &times; ' + h + ' = <b class="hl1">' + MX.num(area) + ' cm<sup>2</sup></b></span></div>';
+    } else if (mode === 'tri'){
+      var bt = vals.b, ht = vals.h;
+      var xL = 130, yB = 260, ax = xL + bt * sc * 0.35;
+      var A = [xL, yB], B = [xL + bt * sc, yB], C = [ax, yB - ht * sc];
+      // Copy rotated 180 deg around midpoint of BC
+      var mx = (B[0] + C[0]) / 2, my = (B[1] + C[1]) / 2;
+      var ang = 180 * t;
+      var A2 = rotPt(A[0], A[1], mx, my, ang);
+      var B2 = rotPt(B[0], B[1], mx, my, ang);
+      var C2 = rotPt(C[0], C[1], mx, my, ang);
+      if (t > 0.02){
+        MX.svg('polygon', { points: ptsAttr([A2, B2, C2]), fill: '#bbf7d0', 'fill-opacity': 0.78, stroke: '#15803d', 'stroke-width': 2, 'stroke-dasharray': t < 0.99 ? '5,3' : 'none' }, gMain);
+      }
+      MX.svg('polygon', { points: ptsAttr([A, B, C]), fill: '#bae6fd', stroke: '#0e7490', 'stroke-width': 2 }, gMain);
+      MX.svg('line', { x1: C[0], y1: C[1], x2: C[0], y2: yB, stroke: '#dc2626', 'stroke-width': 1.8, 'stroke-dasharray': '4,3' }, gAnno);
+      rightAngleMark(gAnno, C[0], yB, 8, -8, '#dc2626');
+      svgText(gAnno, (A[0] + B[0]) / 2, yB + 22, 'b = ' + bt + ' cm', 'lbl-s', 'middle', '#0e7490');
+      svgText(gAnno, C[0] - 8, (C[1] + yB) / 2, 'h = ' + ht + ' cm', 'lbl-s', 'end', '#dc2626');
+      if (t > 0.85){
+        svgText(gAnno, (C[0] + A2[0]) / 2, C[1] - 10, '2 triangles = 1 parallelogram (Area = b \u00d7 h)', 'lbl-s', 'middle', '#15803d');
+      }
+      area = 0.5 * bt * ht;
+      html = '<div><b>Triangle</b></div>' +
+        '<div style="margin-top:4px"><span class="math"><i>A</i> = ' + MX.frac(1, 2) + ' &times; <i>b</i> &times; <i>h</i> = ' + MX.frac(1, 2) + ' &times; ' + bt + ' &times; ' + ht + ' = <b class="hl1">' + MX.num(area) + ' cm<sup>2</sup></b></span></div>';
+    } else if (mode === 'trap'){
+      var a = vals.a, bz = vals.b, hz = vals.h;
+      var scT = 26;
+      var xL2 = 85, yB2 = 250;
+      var T0 = [xL2, yB2], T1 = [xL2 + bz * scT, yB2], T2 = [xL2 + (bz - 1) * scT, yB2 - hz * scT], T3 = [xL2 + (bz - 1 - a) * scT, yB2 - hz * scT];
+      var mxt = (T1[0] + T2[0]) / 2, myt = (T1[1] + T2[1]) / 2;
+      var angt = 180 * t;
+      var R0 = rotPt(T0[0], T0[1], mxt, myt, angt);
+      var R1 = rotPt(T1[0], T1[1], mxt, myt, angt);
+      var R2 = rotPt(T2[0], T2[1], mxt, myt, angt);
+      var R3 = rotPt(T3[0], T3[1], mxt, myt, angt);
+      if (t > 0.02){
+        MX.svg('polygon', { points: ptsAttr([R0, R1, R2, R3]), fill: '#bbf7d0', 'fill-opacity': 0.78, stroke: '#15803d', 'stroke-width': 2, 'stroke-dasharray': t < 0.99 ? '5,3' : 'none' }, gMain);
+      }
+      MX.svg('polygon', { points: ptsAttr([T0, T1, T2, T3]), fill: '#bae6fd', stroke: '#0e7490', 'stroke-width': 2 }, gMain);
+      MX.svg('line', { x1: T3[0], y1: T3[1], x2: T3[0], y2: yB2, stroke: '#dc2626', 'stroke-width': 1.8, 'stroke-dasharray': '4,3' }, gAnno);
+      rightAngleMark(gAnno, T3[0], yB2, 8, -8, '#dc2626');
+      svgText(gAnno, (T3[0] + T2[0]) / 2, T3[1] - 8, 'a = ' + a + ' cm', 'lbl-s', 'middle', '#0e7490');
+      svgText(gAnno, (T0[0] + T1[0]) / 2, yB2 + 22, 'b = ' + bz + ' cm', 'lbl-s', 'middle', '#0e7490');
+      svgText(gAnno, T3[0] - 6, (T3[1] + yB2) / 2, 'h = ' + hz + ' cm', 'lbl-s', 'end', '#dc2626');
+      if (t > 0.85){
+        svgText(gAnno, (T1[0] + R3[0]) / 2, yB2 + 22, 'a = ' + a + ' cm', 'lbl-s', 'middle', '#15803d');
+        svgText(gAnno, (T0[0] + R3[0]) / 2, yB2 + 40, 'Total base = a + b = ' + (a + bz) + ' cm (2 trapeziums = 1 parallelogram)', 'lbl-s', 'middle', '#15803d');
+      }
+      area = 0.5 * (a + bz) * hz;
+      html = '<div><b>Trapezium</b></div>' +
+        '<div style="margin-top:4px"><span class="math"><i>A</i> = ' + MX.frac(1, 2) + '(' + a + ' + ' + bz + ') &times; ' + hz + ' = <b class="hl1">' + MX.num(area) + ' cm<sup>2</sup></b></span></div>';
+    } else {
+      var d1 = vals.d1, d2 = vals.d2;
+      var scK = 30;
+      var cx = 300, cy = 160;
+      var W = d2 * scK, H = d1 * scK;
+      var Lx = cx - W / 2, Rx = cx + W / 2, Ty = cy - H / 2, By = cy + H / 2;
+      var Kx = cx - W * 0.14;
+      var Top = [Kx, Ty], Bot = [Kx, By], Left = [Lx, cy], Right = [Rx, cy], Mid = [Kx, cy];
+      // Bounding rectangle
+      MX.svg('rect', { x: Lx, y: Ty, width: W, height: H, fill: 'none', stroke: '#94a3b8', 'stroke-width': 1.8, 'stroke-dasharray': '5,4' }, gMain);
+      // 4 rotated copies filling the 4 outer corners
+      var pairs = [
+        [Left, Top, Mid, (Left[0] + Top[0]) / 2, (Left[1] + Top[1]) / 2],
+        [Top, Right, Mid, (Top[0] + Right[0]) / 2, (Top[1] + Right[1]) / 2],
+        [Right, Bot, Mid, (Right[0] + Bot[0]) / 2, (Right[1] + Bot[1]) / 2],
+        [Bot, Left, Mid, (Bot[0] + Left[0]) / 2, (Bot[1] + Left[1]) / 2]
+      ];
+      if (t > 0.02){
+        pairs.forEach(function(pr){
+          var q0 = rotPt(pr[0][0], pr[0][1], pr[3], pr[4], 180 * t);
+          var q1 = rotPt(pr[1][0], pr[1][1], pr[3], pr[4], 180 * t);
+          var q2 = rotPt(pr[2][0], pr[2][1], pr[3], pr[4], 180 * t);
+          MX.svg('polygon', { points: ptsAttr([q0, q1, q2]), fill: '#bbf7d0', 'fill-opacity': 0.78, stroke: '#15803d', 'stroke-width': 1.6 }, gMain);
+        });
+      }
+      // Kite
+      MX.svg('polygon', { points: ptsAttr([Top, Right, Bot, Left]), fill: '#bae6fd', stroke: '#0e7490', 'stroke-width': 2 }, gMain);
+      // Diagonals
+      MX.svg('line', { x1: Top[0], y1: Top[1], x2: Bot[0], y2: Bot[1], stroke: '#dc2626', 'stroke-width': 1.8, 'stroke-dasharray': '4,3' }, gAnno);
+      MX.svg('line', { x1: Left[0], y1: Left[1], x2: Right[0], y2: Right[1], stroke: '#7c3aed', 'stroke-width': 1.8, 'stroke-dasharray': '4,3' }, gAnno);
+      rightAngleMark(gAnno, Mid[0], Mid[1], 8, -8, '#1e293b');
+      svgText(gAnno, cx, By + 22, 'd\u2082 = ' + d2 + ' cm', 'lbl-s', 'middle', '#7c3aed');
+      svgText(gAnno, Lx - 10, cy + 4, 'd\u2081 = ' + d1 + ' cm', 'lbl-s', 'end', '#dc2626');
+      if (t > 0.85){
+        svgText(gAnno, cx, Ty - 10, '2 kites = 1 rectangle (Area = d\u2081 \u00d7 d\u2082)', 'lbl-s', 'middle', '#15803d');
+      }
+      area = 0.5 * d1 * d2;
+      html = '<div><b>Kite / Rhombus</b></div>' +
+        '<div style="margin-top:4px"><span class="math"><i>A</i> = ' + MX.frac(1, 2) + ' &times; <i>d</i><sub>1</sub> &times; <i>d</i><sub>2</sub> = ' + MX.frac(1, 2) + ' &times; ' + d1 + ' &times; ' + d2 + ' = <b class="hl1">' + MX.num(area) + ' cm<sup>2</sup></b></span></div>';
+    }
+    out.innerHTML = html;
+  }
+
+  makeModes(modesWrap, [
+    { id: 'tri', label: 'Triangle' },
+    { id: 'para', label: 'Parallelogram' },
+    { id: 'trap', label: 'Trapezium' },
+    { id: 'kite', label: 'Kite / Rhombus' }
+  ], mode, function(id){
+    mode = id;
+    buildDimSliders();
+    draw();
+  });
+
+  disSlider = MX.slider(ctlWrap, {
+    label: 'Dissect:', min: 0, max: 100, step: 2, value: 0,
+    format: function(v){ return v + '%'; },
+    onInput: function(v){ dissect = v; draw(); },
+    silent: true
+  });
+  var togBtn = MX.el('button', { 'class': 'btn ghost sm', type: 'button' }, 'Jump 0% / 100%');
+  togBtn.addEventListener('click', function(){
+    dissect = dissect < 50 ? 100 : 0;
+    disSlider.value = dissect;
+    disSlider.refresh();
+  });
+  ctlWrap.appendChild(togBtn);
+
+  buildDimSliders();
+  draw();
+}
+
+/* ---------- Exploration 9.1B: Splitting vs Filling Method ---------- */
+function ex91b(){
+  var svg = document.getElementById('ex91b');
+  var gGrid = MX.svg('g', null, svg);
+  drawGrid(gGrid, 600, 330, 30);
+  var gDraw = MX.svg('g', null, svg);
+
+  var shapesWrap = document.getElementById('ex91b-shapes');
+  var methodsWrap = document.getElementById('ex91b-methods');
+  var ctlWrap = document.getElementById('ex91b-ctl');
+  var out = document.getElementById('ex91b-out');
+
+  var shape = 'lshape';
+  var method = 'split';
+  var pA = 12, pB = 9, pC = 5;
+
+  function buildSliders(){
+    MX.clear(ctlWrap);
+    if (shape === 'lshape'){
+      pA = 12; pB = 9; pC = 4;
+      MX.slider(ctlWrap, { label: 'Width <i>W</i>:', min: 9, max: 14, step: 1, value: pA, format: function(v){ return v + ' cm'; }, onInput: function(v){ pA = v; draw(); }, silent: true });
+      MX.slider(ctlWrap, { label: 'Height <i>H</i>:', min: 7, max: 10, step: 1, value: pB, format: function(v){ return v + ' cm'; }, onInput: function(v){ pB = v; draw(); }, silent: true });
+      MX.slider(ctlWrap, { label: 'Notch <i>c</i>:', min: 2, max: 5, step: 1, value: pC, format: function(v){ return v + ' cm'; }, onInput: function(v){ pC = v; draw(); }, silent: true });
+    } else if (shape === 'pent'){
+      pA = 10; pB = 6; pC = 4;
+      MX.slider(ctlWrap, { label: 'Base <i>b</i>:', min: 8, max: 14, step: 1, value: pA, format: function(v){ return v + ' cm'; }, onInput: function(v){ pA = v; draw(); }, silent: true });
+      MX.slider(ctlWrap, { label: 'Box <i>h</i><sub>1</sub>:', min: 4, max: 7, step: 1, value: pB, format: function(v){ return v + ' cm'; }, onInput: function(v){ pB = v; draw(); }, silent: true });
+      MX.slider(ctlWrap, { label: 'Roof <i>h</i><sub>2</sub>:', min: 2, max: 4, step: 1, value: pC, format: function(v){ return v + ' cm'; }, onInput: function(v){ pC = v; draw(); }, silent: true });
+    } else {
+      pA = 12; pB = 8; pC = 3;
+      MX.slider(ctlWrap, { label: 'Width <i>W</i>:', min: 10, max: 14, step: 1, value: pA, format: function(v){ return v + ' cm'; }, onInput: function(v){ pA = v; draw(); }, silent: true });
+      MX.slider(ctlWrap, { label: 'Height <i>H</i>:', min: 6, max: 9, step: 1, value: pB, format: function(v){ return v + ' cm'; }, onInput: function(v){ pB = v; draw(); }, silent: true });
+      MX.slider(ctlWrap, { label: 'Cut <i>c</i>:', min: 2, max: 4, step: 1, value: pC, format: function(v){ return v + ' cm'; }, onInput: function(v){ pC = v; draw(); }, silent: true });
+    }
+  }
+
+  function draw(){
+    MX.clear(gDraw);
+    var sc = 23, x0 = 115, y0 = 290;
+    var html = '', total = 0;
+
+    if (shape === 'lshape'){
+      var W = pA, H = pB, cutW = pC + 1, cutH = pC;
+      var wTop = W - cutW, hBot = H - cutH;
+      var pts = [[x0, y0 - H * sc], [x0 + wTop * sc, y0 - H * sc], [x0 + wTop * sc, y0 - hBot * sc], [x0 + W * sc, y0 - hBot * sc], [x0 + W * sc, y0], [x0, y0]];
+      if (method === 'split'){
+        MX.svg('polygon', { points: ptsAttr([[x0, y0 - H * sc], [x0 + wTop * sc, y0 - H * sc], [x0 + wTop * sc, y0 - hBot * sc], [x0, y0 - hBot * sc]]), fill: '#bae6fd', stroke: '#0284c7', 'stroke-width': 1.5 }, gDraw);
+        MX.svg('polygon', { points: ptsAttr([[x0, y0 - hBot * sc], [x0 + W * sc, y0 - hBot * sc], [x0 + W * sc, y0], [x0, y0]]), fill: '#bbf7d0', stroke: '#16a34a', 'stroke-width': 1.5 }, gDraw);
+        MX.svg('line', { x1: x0, y1: y0 - hBot * sc, x2: x0 + wTop * sc, y2: y0 - hBot * sc, stroke: '#7c3aed', 'stroke-width': 2.2, 'stroke-dasharray': '6,4' }, gDraw);
+        svgText(gDraw, x0 + wTop * sc / 2, y0 - (H - cutH / 2) * sc + 5, 'A1 = ' + (wTop * cutH), 'lbl-s', 'middle', '#0369a1');
+        svgText(gDraw, x0 + W * sc / 2, y0 - (hBot / 2) * sc + 5, 'A2 = ' + (W * hBot), 'lbl-s', 'middle', '#15803d');
+      } else {
+        MX.svg('rect', { x: x0, y: y0 - H * sc, width: W * sc, height: H * sc, fill: '#e0f2fe', stroke: '#0284c7', 'stroke-width': 1.5, 'stroke-dasharray': '5,4' }, gDraw);
+        MX.svg('rect', { x: x0 + wTop * sc, y: y0 - H * sc, width: cutW * sc, height: cutH * sc, fill: '#fee2e2', stroke: '#dc2626', 'stroke-width': 2, 'stroke-dasharray': '5,4' }, gDraw);
+        svgText(gDraw, x0 + (wTop + cutW / 2) * sc, y0 - (H - cutH / 2) * sc + 5, '\u2212' + (cutW * cutH), 'lbl-s', 'middle', '#b91c1c');
+      }
+      MX.svg('polygon', { points: ptsAttr(pts), fill: 'none', stroke: '#1e293b', 'stroke-width': 2.3 }, gDraw);
+      svgText(gDraw, x0 + W * sc / 2, y0 + 22, W + ' cm', 'lbl-s', 'middle');
+      svgText(gDraw, x0 - 10, y0 - H * sc / 2, H + ' cm', 'lbl-s', 'end');
+      svgText(gDraw, x0 + wTop * sc / 2, y0 - H * sc - 8, wTop + ' cm', 'lbl-s', 'middle');
+      svgText(gDraw, x0 + W * sc + 10, y0 - hBot * sc / 2, hBot + ' cm', 'lbl-s', 'start');
+      total = W * H - cutW * cutH;
+      if (method === 'split'){
+        html = '<b>Splitting Method (2 rectangles):</b><br>' +
+          '<span class="math"><i>A</i><sub>1</sub> = ' + wTop + ' &times; ' + cutH + ' = ' + (wTop * cutH) + ' cm<sup>2</sup></span><br>' +
+          '<span class="math"><i>A</i><sub>2</sub> = ' + W + ' &times; ' + hBot + ' = ' + (W * hBot) + ' cm<sup>2</sup></span><br>' +
+          '<span class="math">Total = ' + (wTop * cutH) + ' + ' + (W * hBot) + ' = <b class="hl1">' + total + ' cm<sup>2</sup></b></span>';
+      } else {
+        html = '<b>Filling Method (Box &minus; Corner):</b><br>' +
+          '<span class="math">Outer box = ' + W + ' &times; ' + H + ' = ' + (W * H) + ' cm<sup>2</sup></span><br>' +
+          '<span class="math">Missing corner = ' + cutW + ' &times; ' + cutH + ' = ' + (cutW * cutH) + ' cm<sup>2</sup></span><br>' +
+          '<span class="math">Total = ' + (W * H) + ' &minus; ' + (cutW * cutH) + ' = <b class="hl1">' + total + ' cm<sup>2</sup></b></span>';
+      }
+    } else if (shape === 'pent'){
+      var B = pA, h1 = pB, h2 = pC, Htot = h1 + h2;
+      var cxp = x0 + B * sc / 2;
+      var Ppts = [[x0, y0], [x0 + B * sc, y0], [x0 + B * sc, y0 - h1 * sc], [cxp, y0 - Htot * sc], [x0, y0 - h1 * sc]];
+      if (method === 'split'){
+        MX.svg('rect', { x: x0, y: y0 - h1 * sc, width: B * sc, height: h1 * sc, fill: '#bae6fd', stroke: '#0284c7', 'stroke-width': 1.5 }, gDraw);
+        MX.svg('polygon', { points: ptsAttr([[x0, y0 - h1 * sc], [x0 + B * sc, y0 - h1 * sc], [cxp, y0 - Htot * sc]]), fill: '#bbf7d0', stroke: '#16a34a', 'stroke-width': 1.5 }, gDraw);
+        MX.svg('line', { x1: x0, y1: y0 - h1 * sc, x2: x0 + B * sc, y2: y0 - h1 * sc, stroke: '#7c3aed', 'stroke-width': 2.2, 'stroke-dasharray': '6,4' }, gDraw);
+        svgText(gDraw, cxp, y0 - h1 * sc / 2 + 5, 'Rect = ' + (B * h1), 'lbl-s', 'middle', '#0369a1');
+        svgText(gDraw, cxp, y0 - (h1 + h2 * 0.35) * sc, 'Tri = ' + MX.num(0.5 * B * h2), 'lbl-s', 'middle', '#15803d');
+      } else {
+        MX.svg('rect', { x: x0, y: y0 - Htot * sc, width: B * sc, height: Htot * sc, fill: '#e0f2fe', stroke: '#0284c7', 'stroke-width': 1.5, 'stroke-dasharray': '5,4' }, gDraw);
+        MX.svg('polygon', { points: ptsAttr([[x0, y0 - Htot * sc], [cxp, y0 - Htot * sc], [x0, y0 - h1 * sc]]), fill: '#fee2e2', stroke: '#dc2626', 'stroke-width': 1.8, 'stroke-dasharray': '4,3' }, gDraw);
+        MX.svg('polygon', { points: ptsAttr([[cxp, y0 - Htot * sc], [x0 + B * sc, y0 - Htot * sc], [x0 + B * sc, y0 - h1 * sc]]), fill: '#fee2e2', stroke: '#dc2626', 'stroke-width': 1.8, 'stroke-dasharray': '4,3' }, gDraw);
+        svgText(gDraw, x0 + B * sc * 0.18, y0 - (Htot - h2 * 0.35) * sc, '\u2212' + MX.num(0.25 * B * h2), 'lbl-s', 'middle', '#b91c1c');
+        svgText(gDraw, x0 + B * sc * 0.82, y0 - (Htot - h2 * 0.35) * sc, '\u2212' + MX.num(0.25 * B * h2), 'lbl-s', 'middle', '#b91c1c');
+      }
+      MX.svg('polygon', { points: ptsAttr(Ppts), fill: 'none', stroke: '#1e293b', 'stroke-width': 2.3 }, gDraw);
+      svgText(gDraw, cxp, y0 + 22, B + ' cm', 'lbl-s', 'middle');
+      svgText(gDraw, x0 - 10, y0 - h1 * sc / 2, h1 + ' cm', 'lbl-s', 'end');
+      svgText(gDraw, x0 + B * sc + 10, y0 - Htot * sc / 2, 'Total H = ' + Htot + ' cm', 'lbl-s', 'start');
+      total = B * h1 + 0.5 * B * h2;
+      if (method === 'split'){
+        html = '<b>Splitting Method (Rectangle + Triangle):</b><br>' +
+          '<span class="math">Rect = ' + B + ' &times; ' + h1 + ' = ' + (B * h1) + ' cm<sup>2</sup></span><br>' +
+          '<span class="math">Tri = ' + MX.frac(1, 2) + ' &times; ' + B + ' &times; ' + h2 + ' = ' + MX.num(0.5 * B * h2) + ' cm<sup>2</sup></span><br>' +
+          '<span class="math">Total = <b class="hl1">' + MX.num(total) + ' cm<sup>2</sup></b></span>';
+      } else {
+        html = '<b>Filling Method (Box &minus; 2 Triangles):</b><br>' +
+          '<span class="math">Outer box = ' + B + ' &times; ' + Htot + ' = ' + (B * Htot) + ' cm<sup>2</sup></span><br>' +
+          '<span class="math">2 cut triangles = 2 &times; ' + MX.num(0.25 * B * h2) + ' = ' + MX.num(0.5 * B * h2) + ' cm<sup>2</sup></span><br>' +
+          '<span class="math">Total = ' + (B * Htot) + ' &minus; ' + MX.num(0.5 * B * h2) + ' = <b class="hl1">' + MX.num(total) + ' cm<sup>2</sup></b></span>';
+      }
+    } else {
+      var Wn = pA, Hn = pB, cn = pC;
+      var Npts = [[x0, y0], [x0 + Wn * sc, y0], [x0 + Wn * sc, y0 - (Hn - cn) * sc], [x0 + (Wn - cn - 1) * sc, y0 - Hn * sc], [x0, y0 - Hn * sc]];
+      var xCut = x0 + (Wn - cn - 1) * sc;
+      if (method === 'split'){
+        MX.svg('rect', { x: x0, y: y0 - Hn * sc, width: (Wn - cn - 1) * sc, height: Hn * sc, fill: '#bae6fd', stroke: '#0284c7', 'stroke-width': 1.5 }, gDraw);
+        MX.svg('polygon', { points: ptsAttr([[xCut, y0], [x0 + Wn * sc, y0], [x0 + Wn * sc, y0 - (Hn - cn) * sc], [xCut, y0 - Hn * sc]]), fill: '#bbf7d0', stroke: '#16a34a', 'stroke-width': 1.5 }, gDraw);
+        MX.svg('line', { x1: xCut, y1: y0, x2: xCut, y2: y0 - Hn * sc, stroke: '#7c3aed', 'stroke-width': 2.2, 'stroke-dasharray': '6,4' }, gDraw);
+        svgText(gDraw, (x0 + xCut) / 2, y0 - Hn * sc / 2, 'Rect = ' + ((Wn - cn - 1) * Hn), 'lbl-s', 'middle', '#0369a1');
+        svgText(gDraw, (xCut + x0 + Wn * sc) / 2, y0 - (Hn - cn) * sc / 2, 'Trap = ' + MX.num(0.5 * (Hn + (Hn - cn)) * (cn + 1)), 'lbl-s', 'middle', '#15803d');
+      } else {
+        MX.svg('rect', { x: x0, y: y0 - Hn * sc, width: Wn * sc, height: Hn * sc, fill: '#e0f2fe', stroke: '#0284c7', 'stroke-width': 1.5, 'stroke-dasharray': '5,4' }, gDraw);
+        MX.svg('polygon', { points: ptsAttr([[xCut, y0 - Hn * sc], [x0 + Wn * sc, y0 - Hn * sc], [x0 + Wn * sc, y0 - (Hn - cn) * sc]]), fill: '#fee2e2', stroke: '#dc2626', 'stroke-width': 2, 'stroke-dasharray': '4,3' }, gDraw);
+        svgText(gDraw, x0 + (Wn - (cn + 1) * 0.35) * sc, y0 - (Hn - cn * 0.35) * sc, '\u2212' + MX.num(0.5 * (cn + 1) * cn), 'lbl-s', 'middle', '#b91c1c');
+      }
+      MX.svg('polygon', { points: ptsAttr(Npts), fill: 'none', stroke: '#1e293b', 'stroke-width': 2.3 }, gDraw);
+      svgText(gDraw, x0 + Wn * sc / 2, y0 + 22, Wn + ' cm', 'lbl-s', 'middle');
+      svgText(gDraw, x0 - 10, y0 - Hn * sc / 2, Hn + ' cm', 'lbl-s', 'end');
+      svgText(gDraw, (x0 + xCut) / 2, y0 - Hn * sc - 8, (Wn - cn - 1) + ' cm', 'lbl-s', 'middle');
+      svgText(gDraw, x0 + Wn * sc + 10, y0 - (Hn - cn) * sc / 2, (Hn - cn) + ' cm', 'lbl-s', 'start');
+      total = Wn * Hn - 0.5 * (cn + 1) * cn;
+      if (method === 'split'){
+        var rA = (Wn - cn - 1) * Hn;
+        var tA = 0.5 * (Hn + (Hn - cn)) * (cn + 1);
+        html = '<b>Splitting Method (Rect + Trapezium):</b><br>' +
+          '<span class="math">Rect = ' + (Wn - cn - 1) + ' &times; ' + Hn + ' = ' + rA + ' cm<sup>2</sup></span><br>' +
+          '<span class="math">Trap = ' + MX.frac(1, 2) + '(' + Hn + ' + ' + (Hn - cn) + ') &times; ' + (cn + 1) + ' = ' + MX.num(tA) + ' cm<sup>2</sup></span><br>' +
+          '<span class="math">Total = <b class="hl1">' + MX.num(total) + ' cm<sup>2</sup></b></span>';
+      } else {
+        html = '<b>Filling Method (Box &minus; Corner Triangle):</b><br>' +
+          '<span class="math">Outer box = ' + Wn + ' &times; ' + Hn + ' = ' + (Wn * Hn) + ' cm<sup>2</sup></span><br>' +
+          '<span class="math">Corner tri = ' + MX.frac(1, 2) + ' &times; ' + (cn + 1) + ' &times; ' + cn + ' = ' + MX.num(0.5 * (cn + 1) * cn) + ' cm<sup>2</sup></span><br>' +
+          '<span class="math">Total = ' + (Wn * Hn) + ' &minus; ' + MX.num(0.5 * (cn + 1) * cn) + ' = <b class="hl1">' + MX.num(total) + ' cm<sup>2</sup></b></span>';
+      }
+    }
+    out.innerHTML = html;
+  }
+
+  makeModes(shapesWrap, [
+    { id: 'lshape', label: 'L-Shape' },
+    { id: 'pent', label: 'House Shape' },
+    { id: 'notch', label: 'Chamfered Box' }
+  ], shape, function(id){
+    shape = id;
+    buildSliders();
+    draw();
+  });
+
+  makeModes(methodsWrap, [
+    { id: 'split', label: 'Splitting Method' },
+    { id: 'fill', label: 'Filling Method' }
+  ], method, function(id){
+    method = id;
+    draw();
+  });
+
+  buildSliders();
+  draw();
+}
+
+/* ---------- Exploration 9.2AB: 3-D Right Prism & Volume Explorer ---------- */
+function ex92ab(){
+  var svg = document.getElementById('ex92ab');
+  var gDraw = MX.svg('g', null, svg);
+  var modesWrap = document.getElementById('ex92ab-modes');
+  var ctlWrap = document.getElementById('ex92ab-ctl');
+  var out = document.getElementById('ex92ab-out');
+
+  var kind = 'cuboid';
+  var H = 6;
+  var scale = 1;
+  var slicePct = 55;
+
+  // Isometric projection: x right, y back-right, z up
+  function iso(x, y, z){
+    var sc = 22;
+    return [215 + (x * 0.94 + y * 0.45) * sc, 275 + (-y * 0.40 - z) * sc];
+  }
+
+  function poly2D(pts3){ return pts3.map(function(p){ return iso(p[0], p[1], p[2]); }); }
+
+  function getBase(){
+    var s = scale;
+    if (kind === 'cuboid'){
+      var l = 6 * s, w = 4 * s;
+      return {
+        name: 'Cuboid (Rectangular Prism)',
+        nSides: 4,
+        pts: [[0, 0], [l, 0], [l, w], [0, w]],
+        hiddenIdx: [2, 3],
+        area: l * w,
+        areaFormula: MX.num(l) + ' &times; ' + MX.num(w)
+      };
+    } else if (kind === 'tri'){
+      var b = 6 * s, d = 4.5 * s;
+      return {
+        name: 'Right Triangular Prism',
+        nSides: 3,
+        pts: [[0, 0], [b, 0], [1.8 * s, d]],
+        hiddenIdx: [2],
+        area: 0.5 * b * d,
+        areaFormula: MX.frac(1, 2) + ' &times; ' + MX.num(b) + ' &times; ' + MX.num(d)
+      };
+    } else if (kind === 'trap'){
+      var a = 4 * s, bt = 7 * s, ht = 4 * s;
+      return {
+        name: 'Right Trapezoidal Prism',
+        nSides: 4,
+        pts: [[0, 0], [bt, 0], [bt - 1.2 * s, ht], [1.8 * s, ht]],
+        hiddenIdx: [2, 3],
+        area: 0.5 * (a + bt) * ht,
+        areaFormula: MX.frac(1, 2) + '(' + MX.num(a) + ' + ' + MX.num(bt) + ') &times; ' + MX.num(ht)
+      };
+    } else {
+      var W = 6 * s, D = 5 * s, cW = 2.5 * s, cD = 2.5 * s;
+      return {
+        name: 'L-Shaped Right Prism',
+        nSides: 6,
+        pts: [[0, 0], [W, 0], [W, D - cD], [W - cW, D - cD], [W - cW, D], [0, D]],
+        hiddenIdx: [4, 5],
+        area: W * D - cW * cD,
+        areaFormula: MX.num(W) + '&times;' + MX.num(D) + ' &minus; ' + MX.num(cW) + '&times;' + MX.num(cD)
+      };
+    }
+  }
+
+  function draw(){
+    MX.clear(gDraw);
+    var B = getBase();
+    var P = B.pts;
+    var n = P.length;
+    var zSlice = (slicePct / 100) * H;
+
+    var bot3 = P.map(function(p){ return [p[0], p[1], 0]; });
+    var top3 = P.map(function(p){ return [p[0], p[1], H]; });
+    var slc3 = P.map(function(p){ return [p[0], p[1], zSlice]; });
+
+    // Back / hidden lateral faces subtly shaded
+    for (var i = 0; i < n; i++){
+      var j = (i + 1) % n;
+      var facePts = poly2D([bot3[i], bot3[j], top3[j], top3[i]]);
+      MX.svg('polygon', { points: ptsAttr(facePts), fill: '#e0f2fe', 'fill-opacity': 0.35, stroke: 'none' }, gDraw);
+    }
+
+    // Bottom base
+    MX.svg('polygon', { points: ptsAttr(poly2D(bot3)), fill: '#cffafe', 'fill-opacity': 0.65, stroke: 'none' }, gDraw);
+
+    // Hidden edges on bottom and hidden verticals
+    for (var k = 0; k < n; k++){
+      var kNext = (k + 1) % n;
+      var isHidEdge = (P[k][1] > 0.1 && P[kNext][1] > 0.1) || (k === n - 1 && P[k][1] > 0.1);
+      var bA = iso(bot3[k][0], bot3[k][1], 0), bB = iso(bot3[kNext][0], bot3[kNext][1], 0);
+      MX.svg('line', {
+        x1: bA[0], y1: bA[1], x2: bB[0], y2: bB[1],
+        stroke: isHidEdge ? '#64748b' : '#0e7490',
+        'stroke-width': isHidEdge ? 1.4 : 2,
+        'stroke-dasharray': isHidEdge ? '5,4' : 'none'
+      }, gDraw);
+    }
+
+    // Vertical edges
+    for (var v = 0; v < n; v++){
+      var isHidV = B.hiddenIdx.indexOf(v) >= 0 && (P[v][0] > 0.1 && P[v][1] > 0.1);
+      // Specifically for L-shape/cuboid/trap, back-left vertices have x near 0 or max y
+      if (kind === 'cuboid' && v === 3) isHidV = true;
+      if (kind === 'tri' && v === 2) isHidV = true;
+      if (kind === 'trap' && v === 3) isHidV = true;
+      if (kind === 'lshape' && v === 5) isHidV = true;
+      var pB = iso(bot3[v][0], bot3[v][1], 0), pT = iso(top3[v][0], top3[v][1], H);
+      MX.svg('line', {
+        x1: pB[0], y1: pB[1], x2: pT[0], y2: pT[1],
+        stroke: isHidV ? '#64748b' : '#0e7490',
+        'stroke-width': isHidV ? 1.4 : 2,
+        'stroke-dasharray': isHidV ? '5,4' : 'none'
+      }, gDraw);
+    }
+
+    // Uniform cross-section slice
+    MX.svg('polygon', {
+      points: ptsAttr(poly2D(slc3)),
+      fill: '#7c3aed', 'fill-opacity': 0.35, stroke: '#6d28d9', 'stroke-width': 2.2
+    }, gDraw);
+
+    // Top base
+    MX.svg('polygon', {
+      points: ptsAttr(poly2D(top3)),
+      fill: '#a5f3fc', 'fill-opacity': 0.72, stroke: '#0e7490', 'stroke-width': 2.2
+    }, gDraw);
+
+    // Height dimension arrow on the right
+    var hBot = iso(P[1][0] + 1.1, 0, 0), hTop = iso(P[1][0] + 1.1, 0, H);
+    MX.svg('line', { x1: hBot[0], y1: hBot[1], x2: hTop[0], y2: hTop[1], stroke: '#dc2626', 'stroke-width': 1.8 }, gDraw);
+    MX.svg('line', { x1: hBot[0] - 5, y1: hBot[1], x2: hBot[0] + 5, y2: hBot[1], stroke: '#dc2626', 'stroke-width': 1.8 }, gDraw);
+    MX.svg('line', { x1: hTop[0] - 5, y1: hTop[1], x2: hTop[0] + 5, y2: hTop[1], stroke: '#dc2626', 'stroke-width': 1.8 }, gDraw);
+    svgText(gDraw, hBot[0] + 10, (hBot[1] + hTop[1]) / 2 + 4, 'h = ' + H + ' cm', 'lbl-s', 'start', '#dc2626');
+
+    var slPt = iso(0, 0, zSlice);
+    MX.svg('line', { x1: 185, y1: slPt[1], x2: slPt[0], y2: slPt[1], stroke: '#6d28d9', 'stroke-width': 1.4, 'stroke-dasharray': '3,3' }, gDraw);
+    svgText(gDraw, 180, slPt[1] - 4, 'Cross-section', 'lbl-s', 'end', '#6d28d9');
+    svgText(gDraw, 180, slPt[1] + 13, 'A = ' + MX.num(B.area) + ' cm\u00b2', 'lbl-s', 'end', '#6d28d9');
+
+    var vol = B.area * H;
+    out.innerHTML = '<div><b>' + B.name + '</b></div>' +
+      '<table>' +
+      '<tr><td>Faces / Edges / Vertices</td><td>' + (B.nSides + 2) + ' / ' + (3 * B.nSides) + ' / ' + (2 * B.nSides) + '</td></tr>' +
+      '<tr><td>Base Area (<i>A</i>)</td><td><span class="math">' + B.areaFormula + ' = <b>' + MX.num(B.area) + ' cm<sup>2</sup></b></span></td></tr>' +
+      '<tr><td>Prism Height (<i>h</i>)</td><td><span class="math">' + H + ' cm</span></td></tr>' +
+      '<tr><th>Volume (<i>V</i> = <i>A</i> &times; <i>h</i>)</th><th class="hl1"><span class="math">' + MX.num(vol) + ' cm<sup>3</sup></span></th></tr>' +
+      '</table>';
+  }
+
+  makeModes(modesWrap, [
+    { id: 'cuboid', label: 'Cuboid' },
+    { id: 'tri', label: 'Triangular' },
+    { id: 'trap', label: 'Trapezoidal' },
+    { id: 'lshape', label: 'L-Shaped' }
+  ], kind, function(id){ kind = id; draw(); });
+
+  MX.slider(ctlWrap, { label: 'Height <i>h</i>:', min: 3, max: 9, step: 1, value: H, format: function(v){ return v + ' cm'; }, onInput: function(v){ H = v; draw(); }, silent: true });
+  MX.slider(ctlWrap, { label: 'Base scale:', min: 0.8, max: 1.4, step: 0.2, value: scale, format: function(v){ return MX.num(v, 1) + '&times;'; }, onInput: function(v){ scale = v; draw(); }, silent: true });
+  MX.slider(ctlWrap, { label: 'Slice height:', min: 10, max: 90, step: 5, value: slicePct, format: function(v){ return v + '%'; }, onInput: function(v){ slicePct = v; draw(); }, silent: true });
+  draw();
+}
+
+/* ---------- Exploration 9.2C: Prism-to-Net Unfolder & Surface Area ---------- */
+function ex92c(){
+  var svg = document.getElementById('ex92c');
+  var g3D = MX.svg('g', null, svg);
+  var gNet = MX.svg('g', null, svg);
+
+  var modesWrap = document.getElementById('ex92c-modes');
+  var ctlWrap = document.getElementById('ex92c-ctl');
+  var out = document.getElementById('ex92c-out');
+
+  var kind = 'tri';
+  var unfold = 85;
+  var H = 5;
+  var kScale = 1;
+  var uSlider = null;
+
+  var faceCols = ['#fde68a', '#ddd6fe', '#bbf7d0', '#fbcfe8'];
+  var faceStrokes = ['#b45309', '#6d28d9', '#15803d', '#be185d'];
+
+  function getSpec(){
+    var k = kScale;
+    if (kind === 'tri'){
+      // 3-4-5 right triangle: vertices in base plane [0,0], [4k,0], [0,3k]
+      // Wait: let's put leg 4k at bottom (front), 5k on right, 3k on left
+      var a = 3 * k, b = 4 * k, c = 5 * k;
+      return {
+        name: 'Right Triangular Prism',
+        sides: [a, b, c],
+        perim: a + b + c,
+        baseArea: 0.5 * a * b,
+        baseH: a,
+        basePts2D: [[0, 0], [b, 0], [0, a]],
+        basePts3D: [[0, 0], [b, 0], [0, a * 0.85]],
+        baseLabel: MX.frac(1, 2) + ' &times; ' + MX.num(b) + ' &times; ' + MX.num(a)
+      };
+    } else if (kind === 'cuboid'){
+      var w = 4 * k, d = 3 * k;
+      return {
+        name: 'Cuboid (Rectangular Prism)',
+        sides: [d, w, d, w],
+        perim: 2 * (w + d),
+        baseArea: w * d,
+        baseH: d,
+        basePts2D: [[0, 0], [w, 0], [w, d], [0, d]],
+        basePts3D: [[0, 0], [w, 0], [w, d], [0, d]],
+        baseLabel: MX.num(w) + ' &times; ' + MX.num(d)
+      };
+    } else {
+      // Isosceles trapezium: lower 10*0.5k=5k, upper 4*0.5k=2k, height 4*0.5k=2k, slant 5*0.5k=2.5k
+      var topB = 2 * k, botB = 5 * k, leg = 2.5 * k, hB = 2 * k;
+      return {
+        name: 'Trapezoidal Prism',
+        sides: [leg, botB, leg, topB],
+        perim: leg + botB + leg + topB,
+        baseArea: 0.5 * (topB + botB) * hB,
+        baseH: hB,
+        basePts2D: [[0, 0], [botB, 0], [botB - 1.5 * k, hB], [1.5 * k, hB]],
+        basePts3D: [[0, 0], [botB, 0], [botB - 1.5 * k, hB], [1.5 * k, hB]],
+        baseLabel: MX.frac(1, 2) + '(' + MX.num(topB) + ' + ' + MX.num(botB) + ') &times; ' + MX.num(hB)
+      };
+    }
+  }
+
+  function isoL(x, y, z, sc3){
+    return [45 + (x * 0.92 + y * 0.45) * sc3, 250 + (-y * 0.42 - z) * sc3];
+  }
+
+  function draw(){
+    MX.clear(g3D);
+    MX.clear(gNet);
+    var S = getSpec();
+    var u = unfold / 100;
+
+    // Divider between 3D view and 2D net
+    MX.svg('line', { x1: 235, y1: 18, x2: 235, y2: 342, stroke: '#cbd5e1', 'stroke-width': 1.2, 'stroke-dasharray': '4,4' }, g3D);
+    svgText(g3D, 120, 26, '3-D Prism', 'lbl-s', 'middle', '#0e7490');
+    svgText(gNet, 435, 26, 'Unfolded 2-D Net (' + unfold + '%)', 'lbl-s', 'middle', '#6d28d9');
+
+    // ---- Draw 3D Prism on the left ----
+    var sc3 = Math.min(22, 130 / (S.baseH + H));
+    var P3 = S.basePts3D;
+    var n = P3.length;
+    for (var i = 0; i < n; i++){
+      var j = (i + 1) % n;
+      var q = [
+        isoL(P3[i][0], P3[i][1], 0, sc3),
+        isoL(P3[j][0], P3[j][1], 0, sc3),
+        isoL(P3[j][0], P3[j][1], H, sc3),
+        isoL(P3[i][0], P3[i][1], H, sc3)
+      ];
+      MX.svg('polygon', { points: ptsAttr(q), fill: faceCols[i % 4], 'fill-opacity': 0.55, stroke: '#0e7490', 'stroke-width': 1.6 }, g3D);
+    }
+    var bot2 = P3.map(function(p){ return isoL(p[0], p[1], 0, sc3); });
+    var top2 = P3.map(function(p){ return isoL(p[0], p[1], H, sc3); });
+    MX.svg('polygon', { points: ptsAttr(bot2), fill: '#06b6d4', 'fill-opacity': 0.25, stroke: '#0e7490', 'stroke-width': 1.5, 'stroke-dasharray': '4,3' }, g3D);
+    MX.svg('polygon', { points: ptsAttr(top2), fill: '#67e8f9', 'fill-opacity': 0.85, stroke: '#0e7490', 'stroke-width': 2 }, g3D);
+    svgText(g3D, 120, 295, 'Base Area A = ' + MX.num(S.baseArea) + ' cm\u00b2', 'lbl-s', 'middle', '#0e7490');
+    svgText(g3D, 120, 315, 'Height h = ' + H + ' cm', 'lbl-s', 'middle', '#dc2626');
+
+    // ---- Draw Unfolding 2-D Net on the right ----
+    var maxW = 345, maxH = 225;
+    var scN = Math.min(maxW / S.perim, maxH / (H + 2 * S.baseH));
+    var totalStripW = S.perim * scN;
+    var stripH = H * scN;
+
+    // Lateral faces: index 1 is anchored in the middle
+    // Spread factor for adjacent lateral flaps:
+    var spread = 0.22 + 0.78 * u;
+    var cxNet = 435;
+    var cyTop = 180 - stripH / 2;
+
+    // Compute x offsets relative to strip start
+    var widths = S.sides.map(function(s, idx){ return s * scN * (idx === 1 ? 1 : spread); });
+    var sumW = widths.reduce(function(acc, w){ return acc + w; }, 0);
+    var curX = cxNet - sumW / 2;
+
+    var anchorX = 0, anchorW = widths[1];
+    for (var f = 0; f < S.sides.length; f++){
+      var wF = widths[f];
+      if (f === 1) anchorX = curX;
+      MX.svg('rect', {
+        x: curX, y: cyTop, width: wF, height: stripH,
+        fill: faceCols[f % 4], stroke: faceStrokes[f % 4], 'stroke-width': 1.8
+      }, gNet);
+      if (u > 0.65){
+        svgText(gNet, curX + wF / 2, cyTop + stripH / 2 + 4, MX.num(S.sides[f]), 'lbl-s', 'middle', '#1e293b');
+      }
+      curX += wF;
+    }
+
+    // Two congruent bases attached to the top & bottom of lateral face 1 (anchor)
+    // Scale vertical height of bases by u (fold flat when u=1, tucked when u=0)
+    var bScaleY = Math.max(0.08, u);
+    var bPts = S.basePts2D;
+    // Bottom edge in basePts2D goes from (0,0) to (sides[1], 0). Map x -> anchorX + x * scN
+    var topBasePts = bPts.map(function(p){
+      return [anchorX + p[0] * scN, cyTop - p[1] * scN * bScaleY];
+    });
+    var botBasePts = bPts.map(function(p){
+      return [anchorX + p[0] * scN, cyTop + stripH + p[1] * scN * bScaleY];
+    });
+    MX.svg('polygon', { points: ptsAttr(topBasePts), fill: '#67e8f9', 'fill-opacity': 0.82, stroke: '#0e7490', 'stroke-width': 1.8 }, gNet);
+    MX.svg('polygon', { points: ptsAttr(botBasePts), fill: '#67e8f9', 'fill-opacity': 0.82, stroke: '#0e7490', 'stroke-width': 1.8 }, gNet);
+
+    if (u > 0.7){
+      svgText(gNet, anchorX + anchorW / 2, cyTop - S.baseH * scN * bScaleY * 0.4, 'Base', 'lbl-s', 'middle', '#0e7490');
+      svgText(gNet, anchorX + anchorW / 2, cyTop + stripH + S.baseH * scN * bScaleY * 0.55, 'Base', 'lbl-s', 'middle', '#0e7490');
+    }
+
+    // Perimeter bracket along bottom of strip when unfolded
+    if (u > 0.8){
+      var bx1 = cxNet - sumW / 2, bx2 = cxNet + sumW / 2, by = cyTop + stripH + S.baseH * scN * bScaleY + 18;
+      if (by > 332) by = 332;
+      MX.svg('line', { x1: bx1, y1: by, x2: bx2, y2: by, stroke: '#6d28d9', 'stroke-width': 1.8 }, gNet);
+      MX.svg('line', { x1: bx1, y1: by - 5, x2: bx1, y2: by + 5, stroke: '#6d28d9', 'stroke-width': 1.8 }, gNet);
+      MX.svg('line', { x1: bx2, y1: by - 5, x2: bx2, y2: by + 5, stroke: '#6d28d9', 'stroke-width': 1.8 }, gNet);
+      svgText(gNet, cxNet, by + 16, 'Base Perimeter P = ' + MX.num(S.perim) + ' cm', 'lbl-s', 'middle', '#6d28d9');
+    }
+    svgText(gNet, cxNet + sumW / 2 + 8, cyTop + stripH / 2 + 4, 'h=' + H, 'lbl-s', 'start', '#dc2626');
+
+    var latArea = S.perim * H;
+    var totSA = 2 * S.baseArea + latArea;
+    out.innerHTML = '<div><b>' + S.name + '</b></div>' +
+      '<table>' +
+      '<tr><td>Base Area (<i>A</i>)</td><td><span class="math">' + S.baseLabel + ' = <b>' + MX.num(S.baseArea) + ' cm<sup>2</sup></b></span></td></tr>' +
+      '<tr><td>Base Perimeter (<i>P</i>)</td><td><span class="math">' + S.sides.map(function(s){ return MX.num(s); }).join(' + ') + ' = <b>' + MX.num(S.perim) + ' cm</b></span></td></tr>' +
+      '<tr><td>Lateral Area (<i>P</i> &times; <i>h</i>)</td><td><span class="math">' + MX.num(S.perim) + ' &times; ' + H + ' = <b>' + MX.num(latArea) + ' cm<sup>2</sup></b></span></td></tr>' +
+      '<tr><th>Total SA (2<i>A</i> + <i>Ph</i>)</th><th class="hl1"><span class="math">' + MX.num(totSA) + ' cm<sup>2</sup></span></th></tr>' +
+      '</table>';
+  }
+
+  makeModes(modesWrap, [
+    { id: 'tri', label: 'Triangular (3-4-5)' },
+    { id: 'cuboid', label: 'Cuboid' },
+    { id: 'trap', label: 'Trapezoidal' }
+  ], kind, function(id){ kind = id; draw(); });
+
+  uSlider = MX.slider(ctlWrap, { label: 'Unfold Net:', min: 0, max: 100, step: 2, value: unfold, format: function(v){ return v + '%'; }, onInput: function(v){ unfold = v; draw(); }, silent: true });
+  MX.slider(ctlWrap, { label: 'Height <i>h</i>:', min: 3, max: 8, step: 1, value: H, format: function(v){ return v + ' cm'; }, onInput: function(v){ H = v; draw(); }, silent: true });
+  MX.slider(ctlWrap, { label: 'Base scale:', min: 1, max: 2, step: 0.5, value: kScale, format: function(v){ return MX.num(v, 1) + '&times;'; }, onInput: function(v){ kScale = v; draw(); }, silent: true });
+
+  var togBtn = MX.el('button', { 'class': 'btn ghost sm', type: 'button' }, 'Fold 0% / Unfold 100%');
+  togBtn.addEventListener('click', function(){
+    unfold = unfold < 50 ? 100 : 0;
+    uSlider.value = unfold;
+    uSlider.refresh();
+  });
+  ctlWrap.appendChild(togBtn);
+  draw();
+}
+
+/* ---------- Quick checks ---------- */
+function quizzes(){
+  MX.quiz('q9-1', [
+    { level: 1,
+      question_html: 'Find the area of a triangle with base <span class="math">15 cm</span> and corresponding height <span class="math">8 cm</span>.',
+      answer: 60, unit_html: 'cm<sup>2</sup>',
+      solution_html: 'Area = <span class="math"><span class="frac"><span>1</span><span>2</span></span> &times; 15 &times; 8 = 60 cm<sup>2</sup></span>.' },
+    { level: 1,
+      question_html: 'A trapezium has an area of <span class="math">54 cm<sup>2</sup></span>, height <span class="math">6 cm</span>, and one parallel side of length <span class="math">7 cm</span>. What is the length of the other parallel side?',
+      options: ['9 cm', '11 cm', '12 cm', '18 cm'],
+      answer: 1,
+      solution_html: 'Let the other parallel side be <span class="math"><i>b</i> cm</span>. <span class="math"><span class="frac"><span>1</span><span>2</span></span>(7 + <i>b</i>) &times; 6 = 54</span> &rArr; <span class="math">3(7 + <i>b</i>) = 54</span> &rArr; <span class="math">7 + <i>b</i> = 18</span> &rArr; <span class="math"><i>b</i> = 11 cm</span>.' },
+    { level: 2,
+      question_html: 'A kite has diagonals of lengths <span class="math">12 cm</span> and <span class="math">(<i>x</i> + 4) cm</span>. If its area is <span class="math">96 cm<sup>2</sup></span>, find <span class="math"><i>x</i></span>.',
+      answer: 12,
+      solution_html: '<span class="math"><span class="frac"><span>1</span><span>2</span></span> &times; 12 &times; (<i>x</i> + 4) = 96</span> &rArr; <span class="math">6(<i>x</i> + 4) = 96</span> &rArr; <span class="math"><i>x</i> + 4 = 16</span> &rArr; <span class="math"><i>x</i> = 12</span>.' },
+    { level: 2,
+      question_html: 'A composite pentagon <span class="math"><i>ABCDE</i></span> is formed by joining a rectangle <span class="math"><i>ABDE</i></span> (<span class="math"><i>AB</i> = 14 cm</span>, <span class="math"><i>BD</i> = 8 cm</span>) and a triangle <span class="math">&triangle;<i>BCD</i></span> outside it with base <span class="math"><i>BD</i> = 8 cm</span> and height <span class="math">5 cm</span>. Find the total area of <span class="math"><i>ABCDE</i></span>.',
+      answer: 132, unit_html: 'cm<sup>2</sup>',
+      solution_html: 'Rectangle area = <span class="math">14 &times; 8 = 112 cm<sup>2</sup></span>; Triangle area = <span class="math"><span class="frac"><span>1</span><span>2</span></span> &times; 8 &times; 5 = 20 cm<sup>2</sup></span>. Total area = <span class="math">112 + 20 = 132 cm<sup>2</sup></span>.' }
+  ]);
+
+  MX.quiz('q9-2ab', [
+    { level: 1,
+      question_html: 'Which of the following solids does <b>not</b> have a uniform cross-section when sliced parallel to its base?',
+      options: ['Right triangular prism', 'Cuboid', 'Trapezoidal prism', 'Rectangular pyramid'],
+      answer: 3,
+      solution_html: 'All prisms have a uniform cross-section parallel to their bases. In a <b>rectangular pyramid</b>, parallel slices get smaller towards the apex.' },
+    { level: 1,
+      question_html: 'Find the volume of a right triangular prism whose base is a right-angled triangle with legs <span class="math">6 cm</span> and <span class="math">8 cm</span>, and whose height is <span class="math">12 cm</span>.',
+      answer: 288, unit_html: 'cm<sup>3</sup>',
+      solution_html: 'Base area = <span class="math"><span class="frac"><span>1</span><span>2</span></span> &times; 6 &times; 8 = 24 cm<sup>2</sup></span>. Volume = <span class="math">24 &times; 12 = 288 cm<sup>3</sup></span>.' },
+    { level: 2,
+      question_html: 'The volume of a right prism is <span class="math">540 cm<sup>3</sup></span> and its height is <span class="math">15 cm</span>. If its base is a trapezium with parallel sides <span class="math">5 cm</span> and <span class="math">7 cm</span>, find the height of the trapezium base.',
+      answer: 6, unit_html: 'cm',
+      solution_html: 'Base area = <span class="math">540 &divide; 15 = 36 cm<sup>2</sup></span>. Then <span class="math"><span class="frac"><span>1</span><span>2</span></span>(5 + 7) &times; <i>h</i><sub>base</sub> = 36</span> &rArr; <span class="math">6<i>h</i><sub>base</sub> = 36</span> &rArr; <span class="math"><i>h</i><sub>base</sub> = 6 cm</span>.' },
+    { level: 2,
+      question_html: 'An L-shaped right prism has a cross-section formed by cutting a <span class="math">4 cm &times; 3 cm</span> rectangle from a <span class="math">10 cm &times; 7 cm</span> rectangle. If the prism is <span class="math">8 cm</span> high, find its volume.',
+      answer: 464, unit_html: 'cm<sup>3</sup>',
+      solution_html: 'Base area (Filling Method) = <span class="math">10 &times; 7 &minus; 4 &times; 3 = 70 &minus; 12 = 58 cm<sup>2</sup></span>. Volume = <span class="math">58 &times; 8 = 464 cm<sup>3</sup></span>.' }
+  ]);
+
+  MX.quiz('q9-2c', [
+    { level: 1,
+      question_html: 'A right prism has a base perimeter of <span class="math">24 cm</span> and a height of <span class="math">9 cm</span>. Find its total lateral surface area.',
+      answer: 216, unit_html: 'cm<sup>2</sup>',
+      solution_html: 'Total lateral area = <span class="math">Base perimeter &times; height = 24 &times; 9 = 216 cm<sup>2</sup></span>.' },
+    { level: 1,
+      question_html: 'Find the total surface area of a right triangular prism whose base is a <span class="math">3 cm &ndash; 4 cm &ndash; 5 cm</span> right-angled triangle and whose height is <span class="math">10 cm</span>.',
+      answer: 132, unit_html: 'cm<sup>2</sup>',
+      solution_html: 'Base area = <span class="math"><span class="frac"><span>1</span><span>2</span></span> &times; 3 &times; 4 = 6 cm<sup>2</sup></span>. Lateral area = <span class="math">(3 + 4 + 5) &times; 10 = 120 cm<sup>2</sup></span>. Total SA = <span class="math">2 &times; 6 + 120 = 132 cm<sup>2</sup></span>.' },
+    { level: 2,
+      question_html: 'The total surface area of a closed right prism is <span class="math">296 cm<sup>2</sup></span>. If the area of each base is <span class="math">28 cm<sup>2</sup></span> and the base perimeter is <span class="math">24 cm</span>, find the height of the prism.',
+      answer: 10, unit_html: 'cm',
+      solution_html: 'Lateral area = <span class="math">296 &minus; 2 &times; 28 = 240 cm<sup>2</sup></span>. Height = <span class="math">240 &divide; 24 = 10 cm</span>.' },
+    { level: 2,
+      question_html: 'A closed cuboid has dimensions <span class="math">8 cm &times; 5 cm &times; <i>h</i> cm</span> and a total surface area of <span class="math">236 cm<sup>2</sup></span>. Find <span class="math"><i>h</i></span>.',
+      options: ['4 cm', '5 cm', '6 cm', '7 cm'],
+      answer: 2,
+      solution_html: 'Base area = <span class="math">8 &times; 5 = 40 cm<sup>2</sup></span>, perimeter = <span class="math">2(8 + 5) = 26 cm</span>. So <span class="math">2(40) + 26<i>h</i> = 236</span> &rArr; <span class="math">26<i>h</i> = 156</span> &rArr; <span class="math"><i>h</i> = 6 cm</span>.' }
+  ]);
+}
+
+[ex91a, ex91b, ex92ab, ex92c, quizzes].forEach(function(f){
+  try { f(); } catch (e) { MX.reportError(f.name + ': ' + e.message); }
+});
+})();
+</script>
+</body>
+</html>
