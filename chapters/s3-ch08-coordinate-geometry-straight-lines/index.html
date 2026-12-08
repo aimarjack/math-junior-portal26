@@ -1,0 +1,2147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<script>(function(){try{var t=localStorage.getItem('f2math:theme');if(t==='light'||t==='dark'){document.querySelector('meta[name="color-scheme"]').content=t;}}catch(e){}})();</script>
+<title>Chapter 8 &ndash; Coordinate Geometry of Straight Lines | S3 Mathematics Interactive</title>
+<meta name="description" content="Interactive S3 Mathematics chapter on Coordinate Geometry of Straight Lines: distance formula, slope and intercepts, parallel and perpendicular lines, point of division (NF), and coordinate geometric proofs.">
+<style>
+/* =====================================================================
+   F2 MATH INTERACTIVE — SHARED DESIGN SYSTEM v1
+   Keep this <style> block IDENTICAL in every chapter (copy verbatim).
+   Chapter-specific CSS goes in a SECOND <style> block below it.
+   ===================================================================== */
+:root{
+  color-scheme:light dark;
+  accent-color:var(--explore);
+  --bg:#f5f7fb;--bg:light-dark(#f5f7fb,#0b1120);
+  --card:#ffffff;--card:light-dark(#ffffff,#131c31);
+  --surface:#ffffff;--surface:light-dark(#ffffff,#1a243b);
+  --surface-2:#f8fafc;--surface-2:light-dark(#f8fafc,#162033);
+  --ink:#1e293b;--ink:light-dark(#1e293b,#e2e8f0);
+  --muted:#64748b;--muted:light-dark(#64748b,#94a3b8);
+  --line:#e2e8f0;--line:light-dark(#e2e8f0,#293548);
+  --border-strong:#cbd5e1;--border-strong:light-dark(#cbd5e1,#3b4a64);
+  --nav-bg:rgba(255,255,255,.96);--nav-bg:light-dark(rgba(255,255,255,.96),rgba(19,28,49,.94));
+  --brand:#2563eb;--brand:light-dark(#2563eb,#60a5fa);
+  --brand-btn:#2563eb;--brand-btn:light-dark(#2563eb,#1d4ed8);
+  --brand-ink:#1e40af;--brand-ink:light-dark(#1e40af,#93c5fd);
+  --tint:#eff6ff;--tint:light-dark(#eff6ff,#172554);
+  --ok:#15803d;--ok:light-dark(#15803d,#4ade80);
+  --ok-bg:#dcfce7;--ok-bg:light-dark(#dcfce7,#14532d);
+  --bad:#b91c1c;--bad:light-dark(#b91c1c,#f87171);
+  --bad-bg:#fee2e2;--bad-bg:light-dark(#fee2e2,#450a0a);
+  --warn:#b45309;--warn:light-dark(#b45309,#fbbf24);
+  --warn-bg:#fef3c7;--warn-bg:light-dark(#fef3c7,#451a03);
+  --explore:#7c3aed;--explore:light-dark(#7c3aed,#a78bfa);
+  --explore-btn:#7c3aed;--explore-btn:light-dark(#7c3aed,#6d28d9);
+  --explore-bg:#f5f3ff;--explore-bg:light-dark(#f5f3ff,#1e1635);
+  --explore-border:#ddd6fe;--explore-border:light-dark(#ddd6fe,#4c1d95);
+  --think-border:#e9d5ff;--think-border:light-dark(#e9d5ff,#5b21b6);
+  --ggb:#0f766e;--ggb:light-dark(#0f766e,#2dd4bf);
+  --ggb-btn:#0f766e;--ggb-btn:light-dark(#0f766e,#0f766e);
+  --ggb-bg:#f0fdfa;--ggb-bg:light-dark(#f0fdfa,#0d2b2a);
+  --ggb-border:#99f6e4;--ggb-border:light-dark(#99f6e4,#115e59);
+  --lv1-bg:#e0f2fe;--lv1-bg:light-dark(#e0f2fe,#0c4a6e);
+  --lv1-ink:#075985;--lv1-ink:light-dark(#075985,#bae6fd);
+  --lv2-bg:#fae8ff;--lv2-bg:light-dark(#fae8ff,#581c87);
+  --lv2-ink:#86198f;--lv2-ink:light-dark(#86198f,#f5d0fe);
+  --c1:#2563eb;--c2:#dc2626;--c3:#16a34a;--c4:#d97706;--c5:#7c3aed;--c6:#0891b2;
+  --ch:#2563eb;--ch2:#7c3aed;
+  --radius:14px;
+  --shadow:0 1px 2px rgba(15,23,42,.06),0 6px 20px rgba(15,23,42,.06);
+  --shadow:light-dark(0 1px 2px rgba(15,23,42,.06),0 6px 20px rgba(15,23,42,.06),0 1px 3px rgba(0,0,0,.45),0 8px 24px rgba(0,0,0,.4));
+}
+:root:has(> head > meta[name="color-scheme"][content="dark"]){color-scheme:dark}
+:root:has(> head > meta[name="color-scheme"][content="light"]){color-scheme:light}
+*{box-sizing:border-box}
+html{scroll-padding-top:70px;font-size:100%}
+@media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+body{margin:0;font-family:"Segoe UI",system-ui,-apple-system,"Noto Sans TC","Microsoft JhengHei",sans-serif;background:var(--bg);color:var(--ink);line-height:1.65}
+a{color:var(--brand)}
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible,[tabindex]:focus-visible{outline:2.5px solid var(--brand);outline-offset:2px}
+.skip-link{position:fixed;left:-9999px;top:8px;z-index:100;background:var(--brand-btn);color:#fff;padding:8px 14px;border-radius:10px;text-decoration:none;font-weight:600}
+.skip-link:focus-visible{left:12px}
+.wrap{max-width:1080px;margin:0 auto;padding:0 18px}
+h1,h2,h3,h4{line-height:1.3;margin:0 0 .5em}
+h1,h2,h3{text-wrap:balance}
+p{margin:.5em 0}
+.hero .lead,.obj,.concept p,.explore .task,.think{text-wrap:pretty}
+/* ---------- top bar & hero ---------- */
+.top{background:#0f172a;color:#e2e8f0;font-size:.85rem}
+.top-in{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:44px;flex-wrap:wrap;padding:6px 0}
+.top a{color:#e2e8f0;text-decoration:none}
+.top a:hover{text-decoration:underline}
+.tools{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.prog-pill{background:rgba(255,255,255,.12);border-radius:999px;padding:2px 10px;white-space:nowrap}
+.hero{background:linear-gradient(135deg,var(--ch),var(--ch2));color:#fff;padding:34px 0 30px}
+.hero .kicker{opacity:.85;font-size:.85rem;letter-spacing:.04em;text-transform:uppercase;margin:0}
+.hero h1{font-size:2rem;margin:.2em 0 .3em}
+.hero .zh{font-weight:500;opacity:.85;font-size:.75em;margin-left:.4em}
+.hero .lead{max-width:760px;opacity:.95}
+.objectives{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.25);border-radius:var(--radius);padding:12px 18px;margin-top:16px}
+.objectives h3{font-size:1rem;margin:0 0 .3em}
+.objectives ul{margin:0;padding-left:1.2em}
+/* ---------- section nav ---------- */
+.secnav{position:sticky;top:0;z-index:20;background:var(--nav-bg);backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
+.secnav .wrap{display:flex;gap:6px;overflow-x:auto;padding-top:8px;padding-bottom:8px;scrollbar-width:thin}
+#secnav-in{scroll-target-group:auto}
+.secnav a{flex:0 0 auto;text-decoration:none;color:var(--muted);font-size:.85rem;padding:5px 12px;border-radius:999px;border:1px solid var(--line);background:var(--surface);white-space:nowrap}
+.secnav a:hover{color:var(--ink);border-color:var(--border-strong)}
+.secnav a:is(:target-current,.on){background:var(--ch);border-color:var(--ch);color:#fff}
+/* ---------- sections ---------- */
+main{padding:22px 0 40px}
+.sec{background:var(--card);border-radius:var(--radius);box-shadow:var(--shadow);padding:24px 26px;margin:0 0 26px}
+main>.sec:not(:first-child){content-visibility:auto;contain-intrinsic-size:auto 48rem}
+.sec-head{display:flex;align-items:center;gap:12px;border-bottom:2px solid var(--line);padding-bottom:10px;margin-bottom:12px}
+.sec-no{background:var(--ch);color:#fff;font-weight:700;border-radius:10px;padding:4px 10px;font-size:1.05rem}
+.sec-head h2{margin:0;font-size:1.45rem}
+.obj{color:var(--muted);font-size:.92rem;margin-top:0}
+.sub{margin-top:22px}
+.sub>h3{font-size:1.15rem;display:flex;align-items:center;gap:8px}
+.tag{display:inline-grid;place-items:center;width:1.7em;height:1.7em;border-radius:8px;background:var(--tint);color:var(--brand-ink);font-size:.85em}
+/* ---------- content boxes ---------- */
+.concept{background:var(--tint);border-left:5px solid var(--brand);border-radius:10px;padding:12px 16px;margin:12px 0}
+.concept h4{color:var(--brand-ink);margin:0 0 .3em;font-size:1rem}
+.concept h4::before{content:"\1F4A1  "}
+.note{background:var(--warn-bg);border-left:5px solid var(--warn);border-radius:10px;padding:10px 16px;margin:12px 0;font-size:.95rem}
+.example{border:1px dashed var(--border-strong);border-radius:10px;padding:12px 16px;margin:12px 0}
+.example h4{margin:0 0 .3em;font-size:1rem}
+.explore{container-type:inline-size;background:var(--explore-bg);border:1px solid var(--explore-border);border-radius:var(--radius);padding:16px 18px;margin:16px 0}
+.explore>h4{color:var(--explore);margin:0 0 .3em;font-size:1.05rem}
+.explore>h4::before{content:"\1F50D  "}
+.explore .task{margin-top:0}
+.think{background:var(--surface);border-radius:10px;padding:8px 12px;border:1px solid var(--think-border);font-size:.95rem}
+.think::before{content:"\1F914  Think: ";font-weight:600;color:var(--explore)}
+.stage{margin:12px 0;display:flex;flex-wrap:wrap;gap:14px;align-items:flex-start}
+.stage svg,.stage canvas{width:100%;max-width:640px;height:auto;background:#ffffff;color:#1e293b;border:1px solid var(--line);border-radius:10px;touch-action:none;user-select:none;-webkit-user-select:none}
+.stage .side{flex:1 1 220px;min-width:200px}
+@container (max-width:560px){.stage{flex-direction:column}.stage .side{width:100%}}
+.controls{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;margin:10px 0}
+.slider{display:flex;align-items:center;gap:8px;font-size:.95rem}
+.sl-lab{white-space:nowrap}
+.slider input[type=range]{width:145px;max-width:100%;accent-color:var(--explore)}
+.sl-val{min-width:3.2em;font-weight:600;font-variant-numeric:tabular-nums;white-space:nowrap}
+.readout{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:10px 14px;font-variant-numeric:tabular-nums;margin:8px 0}
+.readout table{border-collapse:collapse}
+.readout td,.readout th{padding:3px 10px;border-bottom:1px solid var(--line);text-align:left}
+.btn{font:inherit;font-size:.9rem;cursor:pointer;border:1px solid var(--brand-btn);background:var(--brand-btn);color:#fff;border-radius:9px;padding:6px 14px;text-decoration:none;display:inline-flex;align-items:center;gap:6px}
+.btn:hover{filter:brightness(1.08)}
+.btn.ghost{background:var(--surface);color:var(--brand)}
+.btn.sm{padding:2px 9px;font-size:.8rem}
+.top .btn.ghost{background:transparent;color:#e2e8f0;border-color:#475569}
+input[type=number],input[type=text],select{font:inherit;padding:5px 8px;border:1px solid var(--border-strong);border-radius:8px;background:var(--surface);color:var(--ink)}
+input[type=number]{width:7em}
+.ok-text{color:var(--ok);font-weight:600}.bad-text{color:var(--bad);font-weight:600}
+.pill{display:inline-block;padding:1px 9px;border-radius:999px;background:var(--tint);color:var(--brand-ink);font-size:.82rem}
+details.hint{margin:8px 0;background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:6px 12px}
+details.hint summary{cursor:pointer;font-weight:600;color:var(--brand-ink)}
+@media (prefers-reduced-motion:no-preference){
+  details.hint::details-content{interpolate-size:allow-keywords;block-size:0;overflow:clip;transition:block-size .22s ease,content-visibility .22s allow-discrete}
+  details.hint[open]::details-content{block-size:auto}
+}
+table.data{border-collapse:collapse;margin:8px 0;background:var(--surface)}
+table.data th,table.data td{border:1px solid var(--border-strong);padding:4px 10px;text-align:center}
+table.data th{background:var(--surface-2)}
+/* ---------- SVG drawing conventions ---------- */
+.handle{fill:var(--brand);stroke:#fff;stroke-width:2.5;cursor:grab;filter:drop-shadow(0 1px 2px rgba(0,0,0,.35))}
+.handle:hover{fill:var(--brand-ink)}
+.handle.dragging{cursor:grabbing}
+.lbl{font:600 15px "Times New Roman",serif;font-style:italic;fill:#1e293b;pointer-events:none}
+.lbl-s{font:13px "Segoe UI",sans-serif;fill:#64748b;pointer-events:none}
+.gridline{stroke:#eef2f7;stroke-width:1}
+.axis{stroke:#94a3b8;stroke-width:1.3}
+/* ---------- PURE HTML MATH TYPOGRAPHY ---------- */
+.math{font-family:"Cambria Math","Cambria","Times New Roman",serif;font-size:1.06em;white-space:nowrap}
+.math i,i.v{font-family:"Times New Roman",serif;font-style:italic}
+.eq{display:block;text-align:center;margin:.7em 0;font-family:"Cambria Math","Cambria","Times New Roman",serif;font-size:1.12em;line-height:2}
+.frac{display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;margin:0 .12em;line-height:1.2;font-size:.95em}
+.frac>span{display:block;padding:0 .25em;text-align:center}
+.frac>span:first-child{border-bottom:1.5px solid currentColor}
+.sqrt{white-space:nowrap}
+.sqrt>span{border-top:1.5px solid currentColor;padding:0 .12em;margin-left:.05em}
+.box{display:inline-block;min-width:1.6em;border:1.5px dashed var(--border-strong);border-radius:4px;text-align:center;padding:0 .2em}
+.hl1{color:var(--c1);font-weight:600}.hl2{color:var(--c2);font-weight:600}.hl3{color:var(--c3);font-weight:600}.hl4{color:var(--c4);font-weight:600}
+/* ---------- GeoGebra cards ---------- */
+.ggb-card{background:var(--ggb-bg);border:1px solid var(--ggb-border);border-radius:var(--radius);padding:14px 16px;margin:16px 0}
+.ggb-head{display:flex;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:4px}
+.ggb-badge{background:var(--ggb-btn);color:#fff;font-size:.72rem;font-weight:700;letter-spacing:.04em;border-radius:6px;padding:2px 7px;text-transform:uppercase}
+.ggb-by{color:var(--muted);font-size:.85rem}
+.ggb-task{font-size:.95rem}
+.ggb-actions{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:8px}
+.ggb-card .btn{background:var(--ggb-btn);border-color:var(--ggb-btn);color:#fff}
+.ggb-card .btn.ghost{background:var(--surface);color:var(--ggb)}
+.ggb-note{color:var(--muted);font-size:.8rem}
+.ggb-frame{margin-top:12px;overflow:hidden;background:#ffffff;border:1px solid var(--line);border-radius:10px;position:relative;max-width:100%}
+.ggb-frame iframe{display:block;border:0;max-width:none;transform-origin:0 0}
+.ggb-scale-note{font-size:.78rem;color:var(--muted);margin-top:6px}
+/* ---------- Quick-check quiz ---------- */
+.quiz{border:1px solid var(--line);border-radius:var(--radius);padding:14px 16px;margin:18px 0;background:var(--surface-2)}
+.quiz-head{font-weight:700;color:var(--ok);margin-bottom:6px}
+.q-item{border-top:1px solid var(--line);padding:12px 0}
+.q-item:first-of-type{border-top:0}
+.q-top{display:flex;gap:8px;align-items:center;margin-bottom:4px}
+.q-no{font-weight:700;color:var(--muted)}
+.lv{font-size:.72rem;font-weight:700;border-radius:6px;padding:1px 7px}
+.lv1{background:var(--lv1-bg);color:var(--lv1-ink)}.lv2{background:var(--lv2-bg);color:var(--lv2-ink)}
+.q-item.done .q-no::after{content:" \2714";color:var(--ok)}
+.q-opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:8px;margin-top:8px}
+.q-opt{font:inherit;text-align:left;display:flex;gap:8px;align-items:center;background:var(--surface);border:1.5px solid var(--border-strong);border-radius:10px;padding:8px 12px;cursor:pointer;color:var(--ink)}
+.q-opt:hover:not(:disabled){border-color:var(--brand)}
+.q-opt:disabled{cursor:default}
+.q-letter{font-weight:700;color:var(--muted)}
+.q-opt.right{border-color:var(--ok);background:var(--ok-bg)}
+.q-opt.wrong{border-color:var(--bad);background:var(--bad-bg);opacity:.8}
+.q-input{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:8px}
+.q-fb{margin-top:8px;font-weight:600}
+.q-fb.ok{color:var(--ok)}.q-fb.bad{color:var(--bad)}
+.q-sol{margin-top:8px;background:var(--surface);border-left:4px solid var(--ok);border-radius:8px;padding:8px 12px;font-size:.95rem}
+.q-show{margin-left:4px}
+/* ---------- footer ---------- */
+.foot{border-top:1px solid var(--line);background:var(--card);padding:18px 0;font-size:.9rem}
+.foot .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
+#mx-errors{position:fixed;bottom:10px;left:10px;right:10px;background:var(--bad);color:#fff;padding:8px 12px;border-radius:8px;font:13px monospace;z-index:99}
+@media (max-width:640px){.sec{padding:18px 14px}.hero h1{font-size:1.55rem}.slider input[type=range]{width:130px}}
+@media print{.secnav,.top,.ggb-actions,.foot,.skip-link{display:none}.sec{box-shadow:none;border:1px solid #ccc;break-inside:avoid-page;content-visibility:visible}.hero{color:#000;background:none}}
+</style>
+<style>
+/* ---- Chapter 8: Coordinate Geometry of Straight Lines ---- */
+.seg{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
+.seg button{font:inherit;font-size:.84rem;cursor:pointer;border:1px solid var(--border-strong);background:var(--surface);color:var(--ink);border-radius:8px;padding:4px 10px}
+.seg button:hover{border-color:var(--ch)}
+.seg button.on{background:var(--ch);border-color:var(--ch);color:#fff;font-weight:600}
+.seg button.ex-on{background:var(--explore-btn);border-color:var(--explore-btn);color:#fff;font-weight:600}
+.two-col{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:12px;margin:10px 0}
+.card-mini{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:11px 14px}
+.card-mini h5{margin:0 0 4px;font-size:.96rem;color:var(--brand-ink)}
+.fig-row{display:flex;flex-wrap:wrap;gap:14px;align-items:center;margin:10px 0}
+.fig-svg{width:100%;max-width:340px;height:auto;background:#ffffff;color:#1e293b;border:1px solid var(--line);border-radius:10px;display:block;flex:0 0 auto}
+.fig-body{flex:1 1 260px;min-width:220px}
+.badge-ok,.badge-bad,.badge-warn,.badge-ch{display:inline-block;padding:2px 9px;border-radius:999px;font-weight:700;font-size:.82rem;margin:2px 0}
+.badge-ok{background:var(--ok-bg);color:var(--ok)}
+.badge-bad{background:var(--bad-bg);color:var(--bad)}
+.badge-warn{background:var(--warn-bg);color:var(--warn)}
+.badge-ch{background:var(--ch2);color:#fff}
+.chk-pill{display:inline-flex;align-items:center;gap:6px;font-size:.85rem;background:var(--surface);border:1px solid var(--border-strong);border-radius:8px;padding:4px 10px;cursor:pointer}
+.chk-pill input{accent-color:var(--explore)}
+.ex-steps{margin:6px 0 0;padding-left:1.3em}
+.ex-steps li{margin:4px 0}
+.step-box{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:10px 14px;margin:8px 0;font-size:.94rem}
+.step-box.active{border-left:4px solid var(--ch);background:var(--tint)}
+.proof-grid{width:100%;border-collapse:collapse;background:var(--surface);border:1px solid var(--line);border-radius:10px;overflow:hidden;font-size:.9rem;margin:8px 0}
+.proof-grid th,.proof-grid td{padding:6px 10px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+.proof-grid th{background:var(--surface-2);font-weight:700}
+.proof-grid tr:last-child td{border-bottom:0}
+.handle-b{fill:var(--c2);stroke:#fff;stroke-width:2.5;cursor:grab;filter:drop-shadow(0 1px 2px rgba(0,0,0,.35))}
+.handle-b:hover{fill:#991b1b}
+.handle-c{fill:var(--c4);stroke:#fff;stroke-width:2.5;cursor:grab;filter:drop-shadow(0 1px 2px rgba(0,0,0,.35))}
+.handle-c:hover{fill:#92400e}
+.handle-b.dragging,.handle-c.dragging{cursor:grabbing}
+.pill-nf{background:var(--ch2);color:#fff;font-weight:700}
+</style>
+</head>
+<body data-chapter="s3-ch08-coordinate-geometry-straight-lines" style="--ch:#15803d;--ch2:#166534">
+<a class="skip-link" href="#main-content">Skip to main content</a>
+
+<header class="top">
+  <div class="wrap top-in">
+    <a href="../../index.html#s3">&larr; S3 Math Hub 總目錄</a>
+    <div class="tools">
+      <span class="prog-pill" id="mx-prog">Quick checks: 0/0</span>
+      <button class="btn ghost sm" type="button" data-fs="-1" title="Smaller text" aria-label="Decrease text size">A&minus;</button>
+      <button class="btn ghost sm" type="button" data-fs="1" title="Larger text (projector)" aria-label="Increase text size">A+</button>
+      <button class="btn ghost sm" type="button" id="mx-theme" title="Switch theme (Auto / Light / Dark)" aria-label="Switch color theme">Theme: Auto</button>
+    </div>
+  </div>
+</header>
+
+<div class="hero">
+  <div class="wrap">
+    <p class="kicker">Secondary 3 &middot; Book 3B &middot; Chapter 8</p>
+    <h1>Coordinate Geometry of Straight Lines <span class="zh">直線的坐標幾何</span></h1>
+    <p class="lead">Measure exact distances on the coordinate plane, quantify steepness with slope and scalar intercepts, test parallel and perpendicular lines algebraically, locate mid-points and internal points of division, and write clean coordinate geometric proofs.</p>
+    <div class="objectives">
+      <h3>Learning objectives</h3>
+      <ul>
+        <li>Derive and apply the distance formula between any two points on a rectangular coordinate plane, leaving exact surds when appropriate.</li>
+        <li>Find the slope of a straight line, test collinearity of three points, and state scalar <i>x</i>- and <i>y</i>-intercepts accurately.</li>
+        <li>Use slope conditions to determine whether two lines are parallel (<span class="math"><i>m</i><sub>1</sub> = <i>m</i><sub>2</sub></span>) or perpendicular (<span class="math"><i>m</i><sub>1</sub> &middot; <i>m</i><sub>2</sub> = &minus;1</span>).</li>
+        <li>Find mid-points and internal points of division in a given ratio <span class="math"><i>r</i> : <i>s</i></span> <span class="pill">NF</span>.</li>
+        <li>Place convenient axes and use coordinate geometry to perform simple geometric proofs.</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<nav class="secnav" aria-label="Chapter sections"><div class="wrap" id="secnav-in"></div></nav>
+
+<main class="wrap" id="main-content" tabindex="-1">
+
+  <!-- ==================== SECTION 8.1 ==================== -->
+  <section class="sec" id="s8-1" data-nav="8.1 Distance">
+    <div class="sec-head"><span class="sec-no">8.1</span><h2>Distance between Any Two Points on a Plane</h2></div>
+    <p class="obj">Objective: Derive the distance formula from Pythagoras&rsquo; theorem and calculate exact distances between points on the coordinate plane.</p>
+
+    <div class="sub" id="s8-1a">
+      <h3><span class="tag">A</span> Horizontal and Vertical Segments (Recap)</h3>
+      <div class="two-col">
+        <div class="concept">
+          <h4>Horizontal line segment</h4>
+          <p>For two points <span class="math"><i>A</i>(<i>x</i><sub>1</sub>, <i>y</i><sub>1</sub>)</span> and <span class="math"><i>B</i>(<i>x</i><sub>2</sub>, <i>y</i><sub>1</sub>)</span> with the same <i>y</i>-coordinate:</p>
+          <p class="eq"><span class="math"><i>AB</i> = |<i>x</i><sub>2</sub> &minus; <i>x</i><sub>1</sub>|</span></p>
+        </div>
+        <div class="concept">
+          <h4>Vertical line segment</h4>
+          <p>For two points <span class="math"><i>C</i>(<i>x</i><sub>1</sub>, <i>y</i><sub>1</sub>)</span> and <span class="math"><i>D</i>(<i>x</i><sub>1</sub>, <i>y</i><sub>2</sub>)</span> with the same <i>x</i>-coordinate:</p>
+          <p class="eq"><span class="math"><i>CD</i> = |<i>y</i><sub>2</sub> &minus; <i>y</i><sub>1</sub>|</span></p>
+        </div>
+      </div>
+    </div>
+
+    <div class="sub" id="s8-1b">
+      <h3><span class="tag">B</span> The Distance Formula</h3>
+      <div class="fig-row">
+        <svg class="fig-svg" viewBox="0 0 320 220" aria-label="Right triangle showing horizontal leg, vertical leg, and hypotenuse AB">
+          <line x1="25" y1="190" x2="300" y2="190" stroke="#94a3b8" stroke-width="1.3"/>
+          <line x1="40" y1="205" x2="40" y2="15" stroke="#94a3b8" stroke-width="1.3"/>
+          <text x="292" y="182" class="lbl">x</text>
+          <text x="48" y="24" class="lbl">y</text>
+          <polygon points="85,155 255,155 255,50" fill="#eff6ff" stroke="none"/>
+          <line x1="85" y1="155" x2="255" y2="155" stroke="#2563eb" stroke-width="2.5" stroke-dasharray="5,4"/>
+          <line x1="255" y1="155" x2="255" y2="50" stroke="#16a34a" stroke-width="2.5" stroke-dasharray="5,4"/>
+          <line x1="85" y1="155" x2="255" y2="50" stroke="#dc2626" stroke-width="3"/>
+          <polyline points="241,155 241,141 255,141" fill="none" stroke="#1e293b" stroke-width="1.5"/>
+          <circle cx="85" cy="155" r="5" fill="#2563eb"/>
+          <circle cx="255" cy="50" r="5" fill="#dc2626"/>
+          <circle cx="255" cy="155" r="4" fill="#475569"/>
+          <text x="64" y="176" class="lbl-s" font-weight="600">A(x&#8321;, y&#8321;)</text>
+          <text x="218" y="40" class="lbl-s" font-weight="600">B(x&#8322;, y&#8322;)</text>
+          <text x="261" y="168" class="lbl-s">C(x&#8322;, y&#8321;)</text>
+          <text x="142" y="173" class="lbl-s" fill="#2563eb">|x&#8322; &minus; x&#8321;|</text>
+          <text x="262" y="106" class="lbl-s" fill="#16a34a">|y&#8322; &minus; y&#8321;|</text>
+          <text x="142" y="92" class="lbl-s" fill="#dc2626" font-weight="700">AB</text>
+        </svg>
+        <div class="fig-body">
+          <div class="concept">
+            <h4>Distance Formula</h4>
+            <p>Consider any two points <span class="math"><i>A</i>(<i>x</i><sub>1</sub>, <i>y</i><sub>1</sub>)</span> and <span class="math"><i>B</i>(<i>x</i><sub>2</sub>, <i>y</i><sub>2</sub>)</span>. Constructing a right-angled triangle <span class="math">△<i>ACB</i></span> with <span class="math"><i>C</i>(<i>x</i><sub>2</sub>, <i>y</i><sub>1</sub>)</span>:</p>
+            <p class="eq"><span class="math"><i>AB</i> = <span class="sqrt">&radic;<span>(<i>x</i><sub>2</sub> &minus; <i>x</i><sub>1</sub>)<sup>2</sup> + (<i>y</i><sub>2</sub> &minus; <i>y</i><sub>1</sub>)<sup>2</sup></span></span></span></p>
+            <p>Notice that <span class="math">(<i>x</i><sub>2</sub> &minus; <i>x</i><sub>1</sub>)<sup>2</sup> = (<i>x</i><sub>1</sub> &minus; <i>x</i><sub>2</sub>)<sup>2</sup></span>, so the order of <i>A</i> and <i>B</i> does not change the distance.</p>
+          </div>
+          <div class="note">
+            <strong>Exact form:</strong> When <span class="math">(<i>x</i><sub>2</sub> &minus; <i>x</i><sub>1</sub>)<sup>2</sup> + (<i>y</i><sub>2</sub> &minus; <i>y</i><sub>1</sub>)<sup>2</sup></span> is not a square number, leave your answer in <strong>surd form</strong> (e.g. <span class="math"><span class="sqrt">&radic;<span>34</span></span></span> or <span class="math">2<span class="sqrt">&radic;<span>5</span></span></span>) unless asked to round off.
+          </div>
+        </div>
+      </div>
+
+      <div class="explore">
+        <h4>Exploration 8.1 &nbsp;Distance Formula Right-Triangle Lab</h4>
+        <p class="task">Drag <span class="hl1"><i>A</i></span> and <span class="hl2"><i>B</i></span> on the coordinate grid to inspect the horizontal leg <span class="math">|<i>x</i><sub>2</sub> &minus; <i>x</i><sub>1</sub>|</span>, vertical leg <span class="math">|<i>y</i><sub>2</sub> &minus; <i>y</i><sub>1</sub>|</span>, and exact distance <span class="math"><i>AB</i></span>. Switch to <strong>3-Point △ Test</strong> to drag a third point <span class="hl4"><i>P</i></span> and test whether <span class="math">△<i>ABP</i></span> is isosceles or right-angled.</p>
+        <div class="stage">
+          <svg id="ex81a" viewBox="0 0 600 400" aria-label="Interactive coordinate plane for distance formula and triangle test"></svg>
+          <div class="side">
+            <div class="seg" id="ex81a-modes"></div>
+            <div class="controls" id="ex81a-ctl"></div>
+            <div class="readout" id="ex81a-out"></div>
+          </div>
+        </div>
+        <p class="think">Why does <span class="math">(<i>x</i><sub>2</sub> &minus; <i>x</i><sub>1</sub>)<sup>2</sup> + (<i>y</i><sub>2</sub> &minus; <i>y</i><sub>1</sub>)<sup>2</sup></span> never become negative even when both coordinates of <i>A</i> or <i>B</i> are negative?</p>
+      </div>
+
+      <div class="example">
+        <h4>Worked Example 8.1 &nbsp;Finding exact distances</h4>
+        <p>Find the exact distance between: (a) <span class="math"><i>A</i>(&minus;3, 2)</span> and <span class="math"><i>B</i>(5, &minus;4)</span>; &nbsp;(b) <span class="math"><i>P</i>(1, &minus;2)</span> and <span class="math"><i>Q</i>(4, 3)</span>.</p>
+        <details class="hint">
+          <summary>Show solution</summary>
+          <ol class="ex-steps">
+            <li>(a) <span class="math"><i>AB</i> = <span class="sqrt">&radic;<span>(5 &minus; (&minus;3))<sup>2</sup> + (&minus;4 &minus; 2)<sup>2</sup></span></span> = <span class="sqrt">&radic;<span>8<sup>2</sup> + (&minus;6)<sup>2</sup></span></span> = <span class="sqrt">&radic;<span>64 + 36</span></span> = <span class="sqrt">&radic;<span>100</span></span> = 10</span>.</li>
+            <li>(b) <span class="math"><i>PQ</i> = <span class="sqrt">&radic;<span>(4 &minus; 1)<sup>2</sup> + (3 &minus; (&minus;2))<sup>2</sup></span></span> = <span class="sqrt">&radic;<span>3<sup>2</sup> + 5<sup>2</sup></span></span> = <span class="sqrt">&radic;<span>9 + 25</span></span> = <span class="sqrt">&radic;<span>34</span></span></span>.</li>
+          </ol>
+        </details>
+      </div>
+
+      <div class="example">
+        <h4>Worked Example 8.2 &nbsp;Classifying a triangle by side lengths</h4>
+        <p>Given <span class="math"><i>A</i>(&minus;1, 2)</span>, <span class="math"><i>B</i>(3, 5)</span>, and <span class="math"><i>C</i>(6, 1)</span>, prove that <span class="math">△<i>ABC</i></span> is a right-angled isosceles triangle.</p>
+        <details class="hint">
+          <summary>Show solution</summary>
+          <ol class="ex-steps">
+            <li><span class="math"><i>AB</i> = <span class="sqrt">&radic;<span>(3 &minus; (&minus;1))<sup>2</sup> + (5 &minus; 2)<sup>2</sup></span></span> = <span class="sqrt">&radic;<span>4<sup>2</sup> + 3<sup>2</sup></span></span> = 5</span>.</li>
+            <li><span class="math"><i>BC</i> = <span class="sqrt">&radic;<span>(6 &minus; 3)<sup>2</sup> + (1 &minus; 5)<sup>2</sup></span></span> = <span class="sqrt">&radic;<span>3<sup>2</sup> + (&minus;4)<sup>2</sup></span></span> = 5</span>.</li>
+            <li><span class="math"><i>AC</i> = <span class="sqrt">&radic;<span>(6 &minus; (&minus;1))<sup>2</sup> + (1 &minus; 2)<sup>2</sup></span></span> = <span class="sqrt">&radic;<span>7<sup>2</sup> + (&minus;1)<sup>2</sup></span></span> = <span class="sqrt">&radic;<span>50</span></span></span>.</li>
+            <li>Since <span class="math"><i>AB</i> = <i>BC</i> = 5</span>, <span class="math">△<i>ABC</i></span> is isosceles. Also, <span class="math"><i>AB</i><sup>2</sup> + <i>BC</i><sup>2</sup> = 25 + 25 = 50 = <i>AC</i><sup>2</sup></span>, so <span class="math">&ang;<i>ABC</i> = 90&deg;</span> (converse of Pythagoras&rsquo; theorem). Hence <span class="math">△<i>ABC</i></span> is a right-angled isosceles triangle.</li>
+          </ol>
+        </details>
+      </div>
+
+      <div class="ggb-card" data-ggb="JwTgqn22" data-w="1000" data-h="690" data-title="Distance between Two Points" data-author="Alex CHIK (gMath)">
+        <p>Move the two points on the coordinate plane and check how the horizontal and vertical differences form the distance formula.</p>
+      </div>
+
+      <div class="ggb-card" data-ggb="taX573GH" data-w="960" data-h="660" data-sri="0" data-sdz="0" data-title="Quiz on Distance between Two Points" data-author="Alex CHIK (gMath)">
+        <p>Practise computing distances between random coordinate pairs with immediate feedback.</p>
+      </div>
+
+      <div class="ggb-card" data-ggb="vHyNRbwA" data-w="758" data-h="523" data-title="Distance in the Coordinate Plane" data-author="geogebra.org">
+        <p>Explore the Pythagoras right triangle formed by any two points on the grid.</p>
+      </div>
+
+      <div data-quiz="q8-1"></div>
+    </div>
+  </section>
+
+  <!-- ==================== SECTION 8.2 ==================== -->
+  <section class="sec" id="s8-2" data-nav="8.2 Slope &amp; Intercepts">
+    <div class="sec-head"><span class="sec-no">8.2</span><h2>Slope of a Straight Line</h2></div>
+    <p class="obj">Objective: Calculate the slope of a straight line, test collinearity of three points, and state scalar <i>x</i>- and <i>y</i>-intercepts correctly.</p>
+
+    <div class="sub" id="s8-2a">
+      <h3><span class="tag">A</span> Meaning of Slope and Collinearity</h3>
+      <div class="concept">
+        <h4>Slope Formula</h4>
+        <p>The <strong>slope</strong> (or gradient) <span class="math"><i>m</i></span> of a straight line passing through <span class="math"><i>A</i>(<i>x</i><sub>1</sub>, <i>y</i><sub>1</sub>)</span> and <span class="math"><i>B</i>(<i>x</i><sub>2</sub>, <i>y</i><sub>2</sub>)</span> (where <span class="math"><i>x</i><sub>1</sub> &ne; <i>x</i><sub>2</sub></span>) measures the vertical change per unit horizontal change:</p>
+        <p class="eq"><span class="math"><i>m</i> = <span class="frac"><span><i>y</i><sub>2</sub> &minus; <i>y</i><sub>1</sub></span><span><i>x</i><sub>2</sub> &minus; <i>x</i><sub>1</sub></span></span> = <span class="frac"><span><i>y</i><sub>1</sub> &minus; <i>y</i><sub>2</sub></span><span><i>x</i><sub>1</sub> &minus; <i>x</i><sub>2</sub></span></span></span></p>
+      </div>
+
+      <div class="two-col">
+        <div class="card-mini">
+          <h5>Four Types of Slope</h5>
+          <ul>
+            <li><span class="math"><i>m</i> &gt; 0</span>: slopes <strong>upwards</strong> from left to right.</li>
+            <li><span class="math"><i>m</i> &lt; 0</span>: slopes <strong>downwards</strong> from left to right.</li>
+            <li><span class="math"><i>m</i> = 0</span>: <strong>horizontal</strong> line (<span class="math"><i>y</i><sub>1</sub> = <i>y</i><sub>2</sub></span>).</li>
+            <li><strong>Undefined</strong>: <strong>vertical</strong> line (<span class="math"><i>x</i><sub>1</sub> = <i>x</i><sub>2</sub></span>; cannot divide by 0).</li>
+          </ul>
+        </div>
+        <div class="card-mini">
+          <h5>Collinearity of Three Points</h5>
+          <p>Three distinct points <span class="math"><i>A</i></span>, <span class="math"><i>B</i></span>, and <span class="math"><i>C</i></span> are <strong>collinear</strong> (lie on the same straight line) if and only if:</p>
+          <p class="eq"><span class="math"><i>m</i><sub><i>AB</i></sub> = <i>m</i><sub><i>BC</i></sub></span></p>
+          <p>(or both <span class="math"><i>AB</i></span> and <span class="math"><i>BC</i></span> are vertical).</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="sub" id="s8-2b">
+      <h3><span class="tag">B</span> <i>x</i>-intercept and <i>y</i>-intercept</h3>
+      <div class="concept">
+        <h4>Intercepts are Scalar Numbers, Not Coordinates</h4>
+        <p>If a straight line cuts the <i>x</i>-axis at <span class="math">(<i>a</i>, 0)</span> and the <i>y</i>-axis at <span class="math">(0, <i>b</i>)</span>:</p>
+        <ul>
+          <li>The <strong><i>x</i>-intercept</strong> is the number <span class="math"><i>a</i></span> (the <i>x</i>-coordinate of the intersection with the <i>x</i>-axis).</li>
+          <li>The <strong><i>y</i>-intercept</strong> is the number <span class="math"><i>b</i></span> (the <i>y</i>-coordinate of the intersection with the <i>y</i>-axis).</li>
+        </ul>
+      </div>
+      <div class="note">
+        <strong>Common mistake:</strong> Writing &ldquo;the <i>y</i>-intercept is <span class="math">(0, &minus;3)</span>&rdquo; is inaccurate &mdash; the <i>y</i>-intercept is simply <span class="math">&minus;3</span>, while <span class="math">(0, &minus;3)</span> is the <em>point</em> where the line cuts the <i>y</i>-axis.
+      </div>
+
+      <div class="explore">
+        <h4>Exploration 8.2 &nbsp;Slope (&Delta;<i>y</i> / &Delta;<i>x</i>), Intercepts &amp; Collinearity Lab</h4>
+        <p class="task">Drag <span class="hl1"><i>A</i></span> and <span class="hl2"><i>B</i></span> to observe the rise/run triangle, exact slope <span class="math"><i>m</i></span>, and scalar <i>x</i>- and <i>y</i>-intercepts. Toggle <span class="hl4">Point <i>C</i></span> to test collinearity (<span class="math"><i>m</i><sub><i>AB</i></sub> = <i>m</i><sub><i>BC</i></sub></span>).</p>
+        <div class="stage">
+          <svg id="ex82a" viewBox="0 0 600 400" aria-label="Interactive slope, intercepts and collinearity coordinate plane"></svg>
+          <div class="side">
+            <div class="seg" id="ex82a-presets"></div>
+            <div class="controls" id="ex82a-ctl"></div>
+            <div class="readout" id="ex82a-out"></div>
+          </div>
+        </div>
+        <p class="think">When you line up <span class="hl1"><i>A</i></span> and <span class="hl2"><i>B</i></span> vertically, why does the slope become undefined instead of <span class="math">0</span>? And what is the slope of a line with equal non-zero <i>x</i>-intercept and <i>y</i>-intercept (<span class="math"><i>a</i> = <i>b</i> &ne; 0</span>)?</p>
+      </div>
+
+      <div class="example">
+        <h4>Worked Example 8.3 &nbsp;Slope and intercepts of a straight line</h4>
+        <p>A straight line passes through <span class="math"><i>A</i>(&minus;2, 5)</span> and <span class="math"><i>B</i>(4, &minus;3)</span>. Find: (a) the slope of <span class="math"><i>AB</i></span>; &nbsp;(b) its <i>x</i>-intercept and <i>y</i>-intercept.</p>
+        <details class="hint">
+          <summary>Show solution</summary>
+          <ol class="ex-steps">
+            <li>(a) <span class="math"><i>m</i><sub><i>AB</i></sub> = <span class="frac"><span>&minus;3 &minus; 5</span><span>4 &minus; (&minus;2)</span></span> = <span class="frac"><span>&minus;8</span><span>6</span></span> = &minus;<span class="frac"><span>4</span><span>3</span></span></span>.</li>
+            <li>(b) Let the <i>x</i>-intercept be <span class="math"><i>a</i></span>, so the line passes through <span class="math">(<i>a</i>, 0)</span>. Since slope is constant along the line:
+              <span class="math"><span class="frac"><span>0 &minus; (&minus;3)</span><span><i>a</i> &minus; 4</span></span> = &minus;<span class="frac"><span>4</span><span>3</span></span> &rArr; 9 = &minus;4<i>a</i> + 16 &rArr; <i>a</i> = <span class="frac"><span>7</span><span>4</span></span></span>.
+              Hence the <i>x</i>-intercept is <span class="math"><span class="frac"><span>7</span><span>4</span></span></span>.</li>
+            <li>Let the <i>y</i>-intercept be <span class="math"><i>b</i></span>, so the line passes through <span class="math">(0, <i>b</i>)</span>:
+              <span class="math"><span class="frac"><span><i>b</i> &minus; 5</span><span>0 &minus; (&minus;2)</span></span> = &minus;<span class="frac"><span>4</span><span>3</span></span> &rArr; 3<i>b</i> &minus; 15 = &minus;8 &rArr; <i>b</i> = <span class="frac"><span>7</span><span>3</span></span></span>.
+              Hence the <i>y</i>-intercept is <span class="math"><span class="frac"><span>7</span><span>3</span></span></span>.</li>
+          </ol>
+        </details>
+      </div>
+
+      <div class="example">
+        <h4>Worked Example 8.4 &nbsp;Testing collinearity</h4>
+        <p>If <span class="math"><i>P</i>(&minus;1, 3)</span>, <span class="math"><i>Q</i>(2, &minus;3)</span>, and <span class="math"><i>R</i>(<i>k</i>, 7)</span> are collinear, find the value of <span class="math"><i>k</i></span>.</p>
+        <details class="hint">
+          <summary>Show solution</summary>
+          <ol class="ex-steps">
+            <li><span class="math"><i>m</i><sub><i>PQ</i></sub> = <span class="frac"><span>&minus;3 &minus; 3</span><span>2 &minus; (&minus;1)</span></span> = <span class="frac"><span>&minus;6</span><span>3</span></span> = &minus;2</span>.</li>
+            <li>Since <span class="math"><i>P</i>, <i>Q</i>, <i>R</i></span> are collinear, <span class="math"><i>m</i><sub><i>QR</i></sub> = <i>m</i><sub><i>PQ</i></sub> = &minus;2</span>.</li>
+            <li><span class="math"><span class="frac"><span>7 &minus; (&minus;3)</span><span><i>k</i> &minus; 2</span></span> = &minus;2 &rArr; 10 = &minus;2(<i>k</i> &minus; 2) &rArr; <i>k</i> &minus; 2 = &minus;5 &rArr; <i>k</i> = &minus;3</span>.</li>
+          </ol>
+        </details>
+      </div>
+
+      <div class="ggb-card" data-ggb="m42YxfpP" data-w="1000" data-h="690" data-sdz="0" data-title="Meaning of Slope" data-author="Alex CHIK (gMath)">
+        <p>Compare lines of different steepness and observe how positive, negative, zero, and undefined slopes look on the grid.</p>
+      </div>
+
+      <div class="ggb-card" data-ggb="xqrcancc" data-w="950" data-h="500" data-title="Slope: Run and Rise" data-author="Alex CHIK (gMath)">
+        <p>Adjust run and rise to see why the ratio rise &divide; run remains constant anywhere along a straight line.</p>
+      </div>
+
+      <div class="ggb-card" data-ggb="wjvewrsk" data-w="1000" data-h="690" data-sri="0" data-sdz="0" data-title="Quiz on Slope (1)" data-author="Alex CHIK (gMath)">
+        <p>Test your speed and accuracy at calculating slopes of line segments from two given points.</p>
+      </div>
+
+      <div class="ggb-card" data-ggb="AJga2UDb" data-w="993" data-h="516" data-sri="0" data-sdz="0" data-title="Making Three Points Colinear (構作三點共線)" data-author="Alex CHIK (gMath)">
+        <p>Adjust points on the coordinate plane to make three points collinear and verify that pairs share the same slope.</p>
+      </div>
+
+      <div data-quiz="q8-2"></div>
+    </div>
+  </section>
+
+  <!-- ==================== SECTION 8.3 ==================== -->
+  <section class="sec" id="s8-3" data-nav="8.3 Parallel &amp; &perp;">
+    <div class="sec-head"><span class="sec-no">8.3</span><h2>Parallel and Perpendicular Lines</h2></div>
+    <p class="obj">Objective: Determine whether two straight lines are parallel or perpendicular using their slopes, including the horizontal &perp; vertical special case.</p>
+
+    <div class="sub" id="s8-3a">
+      <h3><span class="tag">A</span> Parallel Lines</h3>
+      <div class="concept">
+        <h4>Slope Condition for Parallel Lines</h4>
+        <p>For two non-vertical straight lines <span class="math"><i>L</i><sub>1</sub></span> and <span class="math"><i>L</i><sub>2</sub></span> with slopes <span class="math"><i>m</i><sub>1</sub></span> and <span class="math"><i>m</i><sub>2</sub></span>:</p>
+        <p class="eq"><span class="math"><i>L</i><sub>1</sub> // <i>L</i><sub>2</sub> &hArr; <i>m</i><sub>1</sub> = <i>m</i><sub>2</sub></span></p>
+        <p><em>Special case:</em> Any two vertical lines (both with undefined slopes) are also parallel to each other.</p>
+      </div>
+    </div>
+
+    <div class="sub" id="s8-3b">
+      <h3><span class="tag">B</span> Perpendicular Lines</h3>
+      <div class="concept">
+        <h4>Slope Condition for Perpendicular Lines</h4>
+        <p>For two non-vertical straight lines <span class="math"><i>L</i><sub>1</sub></span> and <span class="math"><i>L</i><sub>2</sub></span> with slopes <span class="math"><i>m</i><sub>1</sub></span> and <span class="math"><i>m</i><sub>2</sub></span>:</p>
+        <p class="eq"><span class="math"><i>L</i><sub>1</sub> &perp; <i>L</i><sub>2</sub> &hArr; <i>m</i><sub>1</sub> &middot; <i>m</i><sub>2</sub> = &minus;1</span> &nbsp; (or <span class="math"><i>m</i><sub>2</sub> = &minus;<span class="frac"><span>1</span><span><i>m</i><sub>1</sub></span></span></span>)</p>
+        <p>Why? Rotating a slope triangle with horizontal run <span class="math"><i>p</i></span> and vertical rise <span class="math"><i>q</i></span> by <span class="math">90&deg;</span> anticlockwise turns <span class="math">(<i>p</i>, <i>q</i>)</span> into <span class="math">(&minus;<i>q</i>, <i>p</i>)</span>. Thus <span class="math"><i>m</i><sub>1</sub> = <i>q</i>/<i>p</i></span> and <span class="math"><i>m</i><sub>2</sub> = <i>p</i>/(&minus;<i>q</i>)</span>, giving <span class="math"><i>m</i><sub>1</sub> &middot; <i>m</i><sub>2</sub> = &minus;1</span>.</p>
+      </div>
+      <div class="note">
+        <strong>Special case:</strong> A <strong>horizontal line</strong> (<span class="math"><i>m</i><sub>1</sub> = 0</span>) and a <strong>vertical line</strong> (undefined slope) are perpendicular to each other, even though <span class="math"><i>m</i><sub>1</sub> &middot; <i>m</i><sub>2</sub></span> cannot be multiplied.
+      </div>
+
+      <div class="explore">
+        <h4>Exploration 8.3 &nbsp;Parallel (<span class="math"><i>m</i><sub>1</sub> = <i>m</i><sub>2</sub></span>) &amp; Perpendicular (<span class="math"><i>m</i><sub>1</sub> &middot; <i>m</i><sub>2</sub> = &minus;1</span>) Gradient Explorer</h4>
+        <p class="task">Adjust the run <span class="math"><i>p</i></span> and rise <span class="math"><i>q</i></span> of <span class="hl1"><i>L</i><sub>1</sub></span> (<span class="math"><i>m</i><sub>1</sub> = <i>q</i>/<i>p</i></span>), and toggle between <strong>Parallel</strong>, <strong>Perpendicular</strong>, and <strong>Custom <i>m</i><sub>2</sub></strong>. Watch the congruent <span class="math">90&deg;</span>-rotated slope triangle <span class="math">(&minus;<i>q</i>, <i>p</i>)</span> appear in Perpendicular mode!</p>
+        <div class="stage">
+          <svg id="ex83a" viewBox="0 0 600 380" aria-label="Interactive parallel and perpendicular slope triangle explorer"></svg>
+          <div class="side">
+            <div class="seg" id="ex83a-modes"></div>
+            <div class="controls" id="ex83a-ctl"></div>
+            <div class="readout" id="ex83a-out"></div>
+          </div>
+        </div>
+        <p class="think">If <span class="math"><i>L</i><sub>1</sub></span> slopes upwards (<span class="math"><i>m</i><sub>1</sub> &gt; 0</span>), which direction must a perpendicular line <span class="math"><i>L</i><sub>2</sub></span> slope? Why can <span class="math"><i>m</i><sub>1</sub> &middot; <i>m</i><sub>2</sub></span> never equal <span class="math">+1</span> for perpendicular lines?</p>
+      </div>
+
+      <div class="example">
+        <h4>Worked Example 8.5 &nbsp;Checking parallel and perpendicular lines</h4>
+        <p>Given <span class="math"><i>A</i>(&minus;1, 2)</span>, <span class="math"><i>B</i>(3, 4)</span>, <span class="math"><i>C</i>(1, &minus;3)</span>, and <span class="math"><i>D</i>(5, &minus;1)</span>: (a) determine whether <span class="math"><i>AB</i> // <i>CD</i></span>; &nbsp;(b) if <span class="math"><i>EF</i> &perp; <i>AB</i></span> where <span class="math"><i>E</i>(2, 5)</span> and <span class="math"><i>F</i>(4, <i>k</i>)</span>, find <span class="math"><i>k</i></span>.</p>
+        <details class="hint">
+          <summary>Show solution</summary>
+          <ol class="ex-steps">
+            <li>(a) <span class="math"><i>m</i><sub><i>AB</i></sub> = <span class="frac"><span>4 &minus; 2</span><span>3 &minus; (&minus;1)</span></span> = <span class="frac"><span>2</span><span>4</span></span> = <span class="frac"><span>1</span><span>2</span></span></span>, &nbsp;and <span class="math"><i>m</i><sub><i>CD</i></sub> = <span class="frac"><span>&minus;1 &minus; (&minus;3)</span><span>5 &minus; 1</span></span> = <span class="frac"><span>2</span><span>4</span></span> = <span class="frac"><span>1</span><span>2</span></span></span>. Since <span class="math"><i>m</i><sub><i>AB</i></sub> = <i>m</i><sub><i>CD</i></sub></span>, <span class="math"><i>AB</i> // <i>CD</i></span>.</li>
+            <li>(b) Since <span class="math"><i>EF</i> &perp; <i>AB</i></span>, <span class="math"><i>m</i><sub><i>EF</i></sub> &middot; <i>m</i><sub><i>AB</i></sub> = &minus;1</span>. Thus <span class="math"><span class="frac"><span><i>k</i> &minus; 5</span><span>4 &minus; 2</span></span> &middot; <span class="frac"><span>1</span><span>2</span></span> = &minus;1 &rArr; <span class="frac"><span><i>k</i> &minus; 5</span><span>4</span></span> = &minus;1 &rArr; <i>k</i> = 1</span>.</li>
+          </ol>
+        </details>
+      </div>
+
+      <div class="example">
+        <h4>Worked Example 8.6 &nbsp;Proving a right-angled triangle using slopes</h4>
+        <p>Using slopes, show that <span class="math">△<i>PQR</i></span> with <span class="math"><i>P</i>(&minus;2, 1)</span>, <span class="math"><i>Q</i>(1, 5)</span>, and <span class="math"><i>R</i>(5, 2)</span> is a right-angled triangle, and state which angle is <span class="math">90&deg;</span>.</p>
+        <details class="hint">
+          <summary>Show solution</summary>
+          <ol class="ex-steps">
+            <li><span class="math"><i>m</i><sub><i>PQ</i></sub> = <span class="frac"><span>5 &minus; 1</span><span>1 &minus; (&minus;2)</span></span> = <span class="frac"><span>4</span><span>3</span></span></span>.</li>
+            <li><span class="math"><i>m</i><sub><i>QR</i></sub> = <span class="frac"><span>2 &minus; 5</span><span>5 &minus; 1</span></span> = &minus;<span class="frac"><span>3</span><span>4</span></span></span>.</li>
+            <li><span class="math"><i>m</i><sub><i>PQ</i></sub> &middot; <i>m</i><sub><i>QR</i></sub> = <span class="frac"><span>4</span><span>3</span></span> &times; (&minus;<span class="frac"><span>3</span><span>4</span></span>) = &minus;1</span>, so <span class="math"><i>PQ</i> &perp; <i>QR</i></span>. Hence <span class="math">△<i>PQR</i></span> is right-angled at <span class="math">&ang;<i>PQR</i> = 90&deg;</span>.</li>
+          </ol>
+        </details>
+      </div>
+
+      <div class="ggb-card" data-ggb="XBTU21vE" data-w="1000" data-h="690" data-sri="0" data-sdz="0" data-title="Quiz on Slope of Parallel Lines and Perpendicular Lines" data-author="Alex CHIK (gMath)">
+        <p>Practise identifying parallel and perpendicular slopes and solving for unknown coordinates.</p>
+      </div>
+
+      <div data-quiz="q8-3"></div>
+    </div>
+  </section>
+
+  <!-- ==================== SECTION 8.4 ==================== -->
+  <section class="sec" id="s8-4" data-nav="8.4 Point of Division">
+    <div class="sec-head"><span class="sec-no">8.4</span><h2>Point of Division</h2></div>
+    <p class="obj">Objective: Find the mid-point of a line segment (and a missing endpoint), and locate an internal point of division in a given ratio <span class="math"><i>r</i> : <i>s</i></span> (NF).</p>
+
+    <div class="sub" id="s8-4a">
+      <h3><span class="tag">A</span> Mid-point Formula</h3>
+      <div class="concept">
+        <h4>Mid-point of a Line Segment</h4>
+        <p>If <span class="math"><i>M</i>(<i>x</i>, <i>y</i>)</span> is the mid-point of the line segment joining <span class="math"><i>A</i>(<i>x</i><sub>1</sub>, <i>y</i><sub>1</sub>)</span> and <span class="math"><i>B</i>(<i>x</i><sub>2</sub>, <i>y</i><sub>2</sub>)</span>, then <span class="math"><i>x</i></span> and <span class="math"><i>y</i></span> are the averages of the endpoints&rsquo; coordinates:</p>
+        <p class="eq"><span class="math"><i>M</i> = (<span class="frac"><span><i>x</i><sub>1</sub> + <i>x</i><sub>2</sub></span><span>2</span></span>, &nbsp;<span class="frac"><span><i>y</i><sub>1</sub> + <i>y</i><sub>2</sub></span><span>2</span></span>)</span></p>
+      </div>
+    </div>
+
+    <div class="sub" id="s8-4b">
+      <h3><span class="tag">B</span> Internal Point of Division <span class="pill">NF</span></h3>
+      <div class="fig-row">
+        <svg class="fig-svg" viewBox="0 0 320 175" aria-label="Cross-pairing diagram for internal point of division in ratio r to s">
+          <line x1="35" y1="85" x2="285" y2="85" stroke="#1e293b" stroke-width="2.5"/>
+          <circle cx="35" cy="85" r="6" fill="#2563eb"/>
+          <circle cx="135" cy="85" r="6" fill="#7c3aed"/>
+          <circle cx="285" cy="85" r="6" fill="#dc2626"/>
+          <text x="14" y="68" class="lbl-s" font-weight="700" fill="#2563eb">A(x&#8321;, y&#8321;)</text>
+          <text x="115" y="68" class="lbl-s" font-weight="700" fill="#7c3aed">P(x, y)</text>
+          <text x="248" y="68" class="lbl-s" font-weight="700" fill="#dc2626">B(x&#8322;, y&#8322;)</text>
+          <text x="80" y="77" class="lbl" fill="#2563eb">r</text>
+          <text x="206" y="77" class="lbl" fill="#dc2626">s</text>
+          <path d="M 38 98 Q 120 148 205 102" fill="none" stroke="#dc2626" stroke-width="1.8" stroke-dasharray="4,3"/>
+          <path d="M 282 98 Q 185 152 86 102" fill="none" stroke="#2563eb" stroke-width="1.8" stroke-dasharray="4,3"/>
+          <text x="88" y="138" class="lbl-s" fill="#dc2626" font-weight="600">s pairs with A</text>
+          <text x="180" y="156" class="lbl-s" fill="#2563eb" font-weight="600">r pairs with B</text>
+        </svg>
+        <div class="fig-body">
+          <div class="concept">
+            <h4>Section Formula for Internal Division <span class="pill">NF</span></h4>
+            <p>If point <span class="math"><i>P</i>(<i>x</i>, <i>y</i>)</span> divides <span class="math"><i>AB</i></span> internally in the ratio <span class="math"><i>AP</i> : <i>PB</i> = <i>r</i> : <i>s</i></span>, then by the Intercept Theorem:</p>
+            <p class="eq"><span class="math"><i>P</i> = (<span class="frac"><span><i>s x</i><sub>1</sub> + <i>r x</i><sub>2</sub></span><span><i>r</i> + <i>s</i></span></span>, &nbsp;<span class="frac"><span><i>s y</i><sub>1</sub> + <i>r y</i><sub>2</sub></span><span><i>r</i> + <i>s</i></span></span>)</span></p>
+            <p><strong>Why does <span class="math"><i>s</i></span> pair with <span class="math"><i>A</i></span> and <span class="math"><i>r</i></span> pair with <span class="math"><i>B</i></span>?</strong> When <span class="math"><i>r</i> &lt; <i>s</i></span>, <span class="math"><i>P</i></span> is closer to <span class="math"><i>A</i></span> than to <span class="math"><i>B</i></span>, so <span class="math"><i>A</i></span> must carry the <em>larger</em> weight <span class="math"><i>s</i></span>! When <span class="math"><i>r</i> = <i>s</i> = 1</span>, this reduces directly to the mid-point formula.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="explore">
+        <h4>Exploration 8.4 &nbsp;Mid-point &amp; Weighted Section Formula (<span class="math"><i>r</i> : <i>s</i></span>) Lab</h4>
+        <p class="task">Drag <span class="hl1"><i>A</i></span> and <span class="hl2"><i>B</i></span>, and adjust the ratio <span class="math"><i>r</i> : <i>s</i></span>. Watch how the horizontal <i>x</i>-projection bar and vertical <i>y</i>-projection bar both divide in the exact same ratio <span class="math"><i>r</i> : <i>s</i></span>!</p>
+        <div class="stage">
+          <svg id="ex84a" viewBox="0 0 600 400" aria-label="Interactive mid-point and internal point of division coordinate lab"></svg>
+          <div class="side">
+            <div class="seg" id="ex84a-presets"></div>
+            <div class="controls" id="ex84a-ctl"></div>
+            <div class="readout" id="ex84a-out"></div>
+          </div>
+        </div>
+        <p class="think">Set <span class="math"><i>r</i> = 1</span> and <span class="math"><i>s</i> = 4</span>. Which endpoint is <span class="math"><i>P</i></span> closer to, and why must <span class="math"><i>s</i> = 4</span> multiply <span class="math"><i>A</i></span>&rsquo;s coordinates instead of <span class="math"><i>B</i></span>&rsquo;s?</p>
+      </div>
+
+      <div class="example">
+        <h4>Worked Example 8.7 &nbsp;Finding a missing endpoint from the mid-point</h4>
+        <p><span class="math"><i>M</i>(2, &minus;1)</span> is the mid-point of line segment <span class="math"><i>AB</i></span>. If <span class="math"><i>A</i></span> is <span class="math">(&minus;3, 4)</span>, find the coordinates of <span class="math"><i>B</i></span>.</p>
+        <details class="hint">
+          <summary>Show solution</summary>
+          <ol class="ex-steps">
+            <li>Let <span class="math"><i>B</i> = (<i>x</i>, <i>y</i>)</span>. By the mid-point formula:</li>
+            <li><span class="math"><span class="frac"><span>&minus;3 + <i>x</i></span><span>2</span></span> = 2 &rArr; &minus;3 + <i>x</i> = 4 &rArr; <i>x</i> = 7</span>.</li>
+            <li><span class="math"><span class="frac"><span>4 + <i>y</i></span><span>2</span></span> = &minus;1 &rArr; 4 + <i>y</i> = &minus;2 &rArr; <i>y</i> = &minus;6</span>.</li>
+            <li>Therefore, <span class="math"><i>B</i> = (7, &minus;6)</span>.</li>
+          </ol>
+        </details>
+      </div>
+
+      <div class="example">
+        <h4>Worked Example 8.8 &nbsp;Internal point of division <span class="pill">NF</span></h4>
+        <p>(a) Point <span class="math"><i>P</i></span> lies on <span class="math"><i>AB</i></span> joining <span class="math"><i>A</i>(&minus;4, 5)</span> and <span class="math"><i>B</i>(6, &minus;10)</span> such that <span class="math"><i>AP</i> : <i>PB</i> = 2 : 3</span>. Find the coordinates of <span class="math"><i>P</i></span>.<br>
+        (b) The line segment joining <span class="math"><i>C</i>(&minus;2, 3)</span> and <span class="math"><i>D</i>(4, &minus;6)</span> cuts the <i>x</i>-axis at <span class="math"><i>K</i></span>. Find <span class="math"><i>CK</i> : <i>KD</i></span> and the coordinates of <span class="math"><i>K</i></span>.</p>
+        <details class="hint">
+          <summary>Show solution</summary>
+          <ol class="ex-steps">
+            <li>(a) Using <span class="math"><i>r</i> = 2</span> and <span class="math"><i>s</i> = 3</span> (so 3 pairs with <span class="math"><i>A</i></span>, 2 pairs with <span class="math"><i>B</i></span>):
+              <br><span class="math"><i>x</i> = <span class="frac"><span>3(&minus;4) + 2(6)</span><span>2 + 3</span></span> = <span class="frac"><span>0</span><span>5</span></span> = 0</span>, &nbsp;
+              <span class="math"><i>y</i> = <span class="frac"><span>3(5) + 2(&minus;10)</span><span>2 + 3</span></span> = <span class="frac"><span>&minus;5</span><span>5</span></span> = &minus;1</span>.
+              Hence <span class="math"><i>P</i> = (0, &minus;1)</span>.</li>
+            <li>(b) Let <span class="math"><i>CK</i> : <i>KD</i> = <i>r</i> : <i>s</i></span> and <span class="math"><i>K</i> = (<i>x</i>, 0)</span> (since <span class="math"><i>K</i></span> lies on the <i>x</i>-axis).</li>
+            <li>By the <i>y</i>-coordinate formula: <span class="math"><span class="frac"><span><i>s</i>(3) + <i>r</i>(&minus;6)</span><span><i>r</i> + <i>s</i></span></span> = 0 &rArr; 3<i>s</i> = 6<i>r</i> &rArr; <span class="frac"><span><i>r</i></span><span><i>s</i></span></span> = <span class="frac"><span>1</span><span>2</span></span></span>. So <span class="math"><i>CK</i> : <i>KD</i> = 1 : 2</span>.</li>
+            <li>Then <span class="math"><i>x</i> = <span class="frac"><span>2(&minus;2) + 1(4)</span><span>1 + 2</span></span> = 0</span>, so <span class="math"><i>K</i> = (0, 0)</span>.</li>
+          </ol>
+        </details>
+      </div>
+
+      <div class="ggb-card" data-ggb="zhfPABdz" data-w="1000" data-h="690" data-sri="0" data-sdz="0" data-title="Quiz on Mid-point" data-author="Alex CHIK (gMath)">
+        <p>Practise finding mid-points and missing endpoints on the coordinate plane.</p>
+      </div>
+
+      <div data-quiz="q8-4"></div>
+    </div>
+  </section>
+
+  <!-- ==================== SECTION 8.5 ==================== -->
+  <section class="sec" id="s8-5" data-nav="8.5 Geometric Proofs">
+    <div class="sec-head"><span class="sec-no">8.5</span><h2>Use Coordinate Geometry to Perform Simple Geometric Proofs</h2></div>
+    <p class="obj">Objective: Place convenient coordinate axes, assign general symbolic coordinates, and prove geometric theorems algebraically.</p>
+
+    <div class="sub" id="s8-5a">
+      <h3><span class="tag">A</span> Choosing Convenient Coordinate Axes</h3>
+      <div class="concept">
+        <h4>Three Golden Rules for Placing Axes</h4>
+        <p>When proving a general geometric property (for <em>all</em> triangles, rectangles, or rhombuses), we introduce a rectangular coordinate system first:</p>
+        <ul>
+          <li><strong>Rule 1 (Origin):</strong> Place a key vertex at the origin <span class="math"><i>O</i>(0, 0)</span>.</li>
+          <li><strong>Rule 2 (Axis alignment):</strong> Place one side along the <i>x</i>-axis (e.g. <span class="math"><i>B</i>(<i>a</i>, 0)</span>) or use symmetry about the <i>y</i>-axis (e.g. <span class="math">(&minus;<i>a</i>, 0)</span> and <span class="math">(<i>a</i>, 0)</span> for an isosceles triangle).</li>
+          <li><strong>Rule 3 (Even coordinates for mid-points):</strong> Whenever mid-points are involved, label vertices with <span class="math">2<i>a</i>, 2<i>b</i>, 2<i>c</i></span> so mid-point coordinates like <span class="math">(<i>a</i>, <i>b</i>)</span> stay free of fractions!</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="sub" id="s8-5b">
+      <h3><span class="tag">B</span> Algebraic Toolkit for Geometric Proofs</h3>
+      <table class="proof-grid">
+        <thead>
+          <tr><th>Geometric Property to Prove</th><th>Algebraic Check in Coordinates</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Equal lengths (<span class="math"><i>AB</i> = <i>CD</i></span>)</td><td>Distance formula: <span class="math"><i>AB</i><sup>2</sup> = <i>CD</i><sup>2</sup></span> (or <span class="math"><i>AB</i> = <i>CD</i></span>)</td></tr>
+          <tr><td>Parallel lines (<span class="math"><i>AB</i> // <i>CD</i></span>)</td><td>Equal slopes: <span class="math"><i>m</i><sub><i>AB</i></sub> = <i>m</i><sub><i>CD</i></sub></span> (or both horizontal/vertical)</td></tr>
+          <tr><td>Perpendicular lines (<span class="math"><i>AB</i> &perp; <i>CD</i></span>)</td><td>Slope product: <span class="math"><i>m</i><sub><i>AB</i></sub> &middot; <i>m</i><sub><i>CD</i></sub> = &minus;1</span> (or horizontal &perp; vertical, or converse of Pythagoras)</td></tr>
+          <tr><td>Segments bisect each other</td><td>Mid-point of diagonal 1 <span class="math">=</span> Mid-point of diagonal 2</td></tr>
+          <tr><td>Three points are collinear</td><td>Equal slopes: <span class="math"><i>m</i><sub><i>AB</i></sub> = <i>m</i><sub><i>BC</i></sub></span></td></tr>
+        </tbody>
+      </table>
+
+      <div class="explore">
+        <h4>Exploration 8.5 &nbsp;Coordinate Proof Canvas</h4>
+        <p class="task">Choose one of three classic proofs, step through <strong>Place Axes &rarr; Key Coordinates &rarr; Algebraic Proof</strong>, and drag the sliders (<span class="math"><i>a</i>, <i>b</i>, <i>c</i></span>) to verify that the symbolic proof works for <em>every</em> shape, not just one fixed drawing.</p>
+        <div class="stage">
+          <svg id="ex85a" viewBox="0 0 600 380" aria-label="Interactive coordinate proof canvas"></svg>
+          <div class="side">
+            <div class="seg" id="ex85a-proofs"></div>
+            <div class="seg" id="ex85a-steps"></div>
+            <div class="controls" id="ex85a-ctl"></div>
+            <div class="readout" id="ex85a-out"></div>
+          </div>
+        </div>
+        <p class="think">In Proof 1 (Mid-point Theorem), why did we label the vertices <span class="math"><i>C</i>(2<i>a</i>, 0)</span> and <span class="math"><i>A</i>(2<i>b</i>, 2<i>c</i>)</span> instead of <span class="math"><i>C</i>(<i>a</i>, 0)</span> and <span class="math"><i>A</i>(<i>b</i>, <i>c</i>)</span>? Would the proof still be true if we used <span class="math">(<i>a</i>, 0)</span> and <span class="math">(<i>b</i>, <i>c</i>)</span>?</p>
+      </div>
+
+      <div class="example">
+        <h4>Worked Example 8.9 &nbsp;Proving a property of a rectangle</h4>
+        <p>Using coordinate geometry, prove that the line segment joining the mid-points of two adjacent sides of a rectangle is half the length of a diagonal.</p>
+        <details class="hint">
+          <summary>Show solution</summary>
+          <ol class="ex-steps">
+            <li>Introduce a rectangular coordinate system with the rectangle <span class="math"><i>OABC</i></span> placed at <span class="math"><i>O</i>(0, 0)</span>, <span class="math"><i>A</i>(2<i>a</i>, 0)</span>, <span class="math"><i>B</i>(2<i>a</i>, 2<i>b</i>)</span>, and <span class="math"><i>C</i>(0, 2<i>b</i>)</span>, where <span class="math"><i>a</i> &gt; 0</span> and <span class="math"><i>b</i> &gt; 0</span>.</li>
+            <li>Let <span class="math"><i>M</i></span> and <span class="math"><i>N</i></span> be the mid-points of adjacent sides <span class="math"><i>OA</i></span> and <span class="math"><i>OC</i></span>. Then <span class="math"><i>M</i> = (<i>a</i>, 0)</span> and <span class="math"><i>N</i> = (0, <i>b</i>)</span>.</li>
+            <li>By the distance formula:
+              <br><span class="math"><i>MN</i> = <span class="sqrt">&radic;<span>(0 &minus; <i>a</i>)<sup>2</sup> + (<i>b</i> &minus; 0)<sup>2</sup></span></span> = <span class="sqrt">&radic;<span><i>a</i><sup>2</sup> + <i>b</i><sup>2</sup></span></span></span>,
+              <br><span class="math"><i>AC</i> = <span class="sqrt">&radic;<span>(0 &minus; 2<i>a</i>)<sup>2</sup> + (2<i>b</i> &minus; 0)<sup>2</sup></span></span> = <span class="sqrt">&radic;<span>4(<i>a</i><sup>2</sup> + <i>b</i><sup>2</sup>)</span></span> = 2<span class="sqrt">&radic;<span><i>a</i><sup>2</sup> + <i>b</i><sup>2</sup></span></span></span>.</li>
+            <li>Therefore <span class="math"><i>MN</i> = <span class="frac"><span>1</span><span>2</span></span><i>AC</i></span>, completing the proof.</li>
+          </ol>
+        </details>
+      </div>
+
+      <div class="example">
+        <h4>Worked Example 8.10 &nbsp;Diagonals of a parallelogram bisect each other</h4>
+        <p>A parallelogram <span class="math"><i>OABC</i></span> has vertices <span class="math"><i>O</i>(0, 0)</span>, <span class="math"><i>A</i>(<i>a</i>, 0)</span>, <span class="math"><i>B</i>(<i>a</i> + <i>b</i>, <i>c</i>)</span>, and <span class="math"><i>C</i>(<i>b</i>, <i>c</i>)</span> (with <span class="math"><i>a</i>, <i>c</i> &gt; 0</span>). Prove by coordinate geometry that the diagonals <span class="math"><i>OB</i></span> and <span class="math"><i>AC</i></span> bisect each other.</p>
+        <details class="hint">
+          <summary>Show solution</summary>
+          <ol class="ex-steps">
+            <li>Mid-point of diagonal <span class="math"><i>OB</i></span> <span class="math">= (<span class="frac"><span>0 + (<i>a</i> + <i>b</i>)</span><span>2</span></span>, <span class="frac"><span>0 + <i>c</i></span><span>2</span></span>) = (<span class="frac"><span><i>a</i> + <i>b</i></span><span>2</span></span>, <span class="frac"><span><i>c</i></span><span>2</span></span>)</span>.</li>
+            <li>Mid-point of diagonal <span class="math"><i>AC</i></span> <span class="math">= (<span class="frac"><span><i>a</i> + <i>b</i></span><span>2</span></span>, <span class="frac"><span>0 + <i>c</i></span><span>2</span></span>) = (<span class="frac"><span><i>a</i> + <i>b</i></span><span>2</span></span>, <span class="frac"><span><i>c</i></span><span>2</span></span>)</span>.</li>
+            <li>Since <span class="math"><i>OB</i></span> and <span class="math"><i>AC</i></span> have the same mid-point, the diagonals bisect each other.</li>
+          </ol>
+        </details>
+      </div>
+
+      <div data-quiz="q8-5"></div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <span>&larr; <a href="../../index.html#s3">Back to S3 Math Hub</a></span>
+    <span><a href="../s3-ch09-trigonometric-relations/index.html">Next: Ch 9 Trigonometric Relations</a> &rarr;</span>
+  </div>
+</footer>
+<div id="mx-errors" role="alert" hidden></div>
+
+<script>
+/* =====================================================================
+   F2 MATH INTERACTIVE — SHARED TOOLKIT "MX" v1
+   Keep this <script> block IDENTICAL in every chapter (copy verbatim).
+   RULES: no template literals, no literal dollar sign anywhere.
+   ===================================================================== */
+(function(){
+'use strict';
+var MX = window.MX = {};
+MX.errors = [];
+function showErr(msg){
+  MX.errors.push(msg);
+  var b = document.getElementById('mx-errors');
+  if (b){ b.hidden = false; b.textContent = 'Script error: ' + MX.errors.join(' | '); }
+}
+MX.reportError = showErr;
+window.addEventListener('error', function(e){ showErr(String(e.message || e)); });
+
+/* ---- DOM helpers ---- */
+MX.q = function(s, r){ return (r || document).querySelector(s); };
+MX.qa = function(s, r){ return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
+MX.el = function(tag, attrs, html){
+  var e = document.createElement(tag);
+  if (attrs){ for (var k in attrs){ if (k === 'class') e.className = attrs[k]; else e.setAttribute(k, attrs[k]); } }
+  if (html != null) e.innerHTML = html;
+  return e;
+};
+MX.NS = 'http://www.w3.org/2000/svg';
+MX.svg = function(tag, attrs, parent){
+  var e = document.createElementNS(MX.NS, tag);
+  if (attrs){ for (var k in attrs) e.setAttribute(k, attrs[k]); }
+  if (parent) parent.appendChild(e);
+  return e;
+};
+MX.attr = function(e, attrs){ for (var k in attrs) e.setAttribute(k, attrs[k]); return e; };
+MX.clear = function(e){ while (e.firstChild) e.removeChild(e.firstChild); return e; };
+
+/* ---- number helpers (output HTML strings) ---- */
+MX.clamp = function(x, a, b){ return Math.max(a, Math.min(b, x)); };
+MX.round = function(x, dp){ var p = Math.pow(10, dp || 0); return Math.round(x * p) / p; };
+MX.gcd = function(a, b){ a = Math.abs(a); b = Math.abs(b); while (b){ var t = b; b = a % b; a = t; } return a; };
+MX.lcm = function(a, b){ return Math.abs(a * b) / MX.gcd(a, b); };
+/* MX.num(x, dp): rounds to dp (default 2), drops trailing zeros, uses &minus; */
+MX.num = function(x, dp){
+  if (dp == null) dp = 2;
+  var r = MX.round(x, dp);
+  if (r === 0) return '0';
+  var s = String(Math.abs(r));
+  return (r < 0 ? '&minus;' : '') + s;
+};
+/* MX.fixed(x, dp): fixed decimals, uses &minus; */
+MX.fixed = function(x, dp){
+  var s = Math.abs(x).toFixed(dp);
+  return (x < 0 && Number(s) !== 0 ? '&minus;' : '') + s;
+};
+MX.frac = function(n, d){ return '<span class="frac"><span>' + n + '</span><span>' + d + '</span></span>'; };
+MX.sqrt = function(x){ return '<span class="sqrt">&radic;<span>' + x + '</span></span>'; };
+MX.v = function(name){ return '<i>' + name + '</i>'; };
+/* signed term for building expressions: MX.signed(-3) -> " &minus; 3", MX.signed(3) -> " + 3" */
+MX.signed = function(x, dp){ return (x < 0 ? ' &minus; ' : ' + ') + MX.num(Math.abs(x), dp); };
+
+/* ---- geometry helpers ---- */
+MX.rad = function(d){ return d * Math.PI / 180; };
+MX.deg = function(r){ return r * 180 / Math.PI; };
+MX.dist = function(a, b){ return Math.hypot(a.x - b.x, a.y - b.y); };
+MX.mid = function(a, b){ return { x: (a.x + b.x) / 2, y: (a.y + b.y) / 2 }; };
+/* angle ABC (at vertex B) in degrees, 0..180 */
+MX.angle = function(A, B, C){
+  var v1x = A.x - B.x, v1y = A.y - B.y, v2x = C.x - B.x, v2y = C.y - B.y;
+  var c = (v1x * v2x + v1y * v2y) / (Math.hypot(v1x, v1y) * Math.hypot(v2x, v2y) || 1);
+  return MX.deg(Math.acos(MX.clamp(c, -1, 1)));
+};
+/* SVG path for an angle arc at B between rays BA and BC, radius r */
+MX.arcPath = function(A, B, C, r){
+  var a1 = Math.atan2(A.y - B.y, A.x - B.x), a2 = Math.atan2(C.y - B.y, C.x - B.x);
+  var d = a2 - a1; while (d <= -Math.PI) d += 2 * Math.PI; while (d > Math.PI) d -= 2 * Math.PI;
+  var p1 = { x: B.x + r * Math.cos(a1), y: B.y + r * Math.sin(a1) };
+  var p2 = { x: B.x + r * Math.cos(a1 + d), y: B.y + r * Math.sin(a1 + d) };
+  return 'M' + B.x + ' ' + B.y + ' L' + p1.x + ' ' + p1.y + ' A' + r + ' ' + r + ' 0 0 ' + (d > 0 ? 1 : 0) + ' ' + p2.x + ' ' + p2.y + ' Z';
+};
+/* point on the angle bisector at B, distance r (for placing angle labels) */
+MX.bisectorPoint = function(A, B, C, r){
+  var a1 = Math.atan2(A.y - B.y, A.x - B.x), a2 = Math.atan2(C.y - B.y, C.x - B.x);
+  var d = a2 - a1; while (d <= -Math.PI) d += 2 * Math.PI; while (d > Math.PI) d -= 2 * Math.PI;
+  var m = a1 + d / 2;
+  return { x: B.x + r * Math.cos(m), y: B.y + r * Math.sin(m) };
+};
+
+/* ---- pointer / dragging ---- */
+MX.pointer = function(svg, evt){
+  var pt = svg.createSVGPoint(); pt.x = evt.clientX; pt.y = evt.clientY;
+  var m = svg.getScreenCTM(); if (!m) return { x: 0, y: 0 };
+  var p = pt.matrixTransform(m.inverse());
+  return { x: p.x, y: p.y };
+};
+/* MX.draggable(svg, element, { onMove: function(x,y){}, constrain: function(x,y){ return {x:..,y:..}; }, onEnd: fn }) */
+MX.draggable = function(svg, el, opts){
+  var active = false;
+  el.classList.add('drag'); el.style.touchAction = 'none';
+  el.addEventListener('pointerdown', function(e){ active = true; el.classList.add('dragging'); try { el.setPointerCapture(e.pointerId); } catch (err) {} e.preventDefault(); });
+  el.addEventListener('pointermove', function(e){
+    if (!active) return;
+    var p = MX.pointer(svg, e);
+    if (opts.constrain){ var c = opts.constrain(p.x, p.y); if (c) p = c; }
+    opts.onMove(p.x, p.y);
+  });
+  function end(){ if (active){ active = false; el.classList.remove('dragging'); if (opts.onEnd) opts.onEnd(); } }
+  el.addEventListener('pointerup', end); el.addEventListener('pointercancel', end);
+};
+
+/* ---- sliders ----
+   MX.slider(parentOrSelector, {label, min, max, step, value, format: fn(v)->html, onInput: fn(v)})
+   Calls onInput once immediately (unless silent:true). Returns the <input>. */
+MX.slider = function(parent, o){
+  var p = typeof parent === 'string' ? MX.q(parent) : parent;
+  var wrap = MX.el('label', { 'class': 'slider' });
+  wrap.appendChild(MX.el('span', { 'class': 'sl-lab' }, o.label || ''));
+  var inp = MX.el('input', { type: 'range', min: o.min, max: o.max, step: o.step || 1, value: o.value });
+  var out = MX.el('output', { 'class': 'sl-val' });
+  wrap.appendChild(inp); wrap.appendChild(out); p.appendChild(wrap);
+  function showVal(){ var v = parseFloat(inp.value); out.innerHTML = o.format ? o.format(v) : String(v); }
+  function upd(){ showVal(); if (o.onInput) o.onInput(parseFloat(inp.value)); }
+  inp.addEventListener('input', upd);
+  inp.refresh = upd;
+  showVal();
+  if (!o.silent && o.onInput) o.onInput(parseFloat(inp.value));
+  return inp;
+};
+
+/* ---- storage & progress ---- */
+var store = (function(){ try { var k = '__mx'; localStorage.setItem(k, k); localStorage.removeItem(k); return localStorage; } catch (e) { return null; } })();
+MX.store = store;
+MX.chapter = document.body.getAttribute('data-chapter') || 'unknown';
+var KEY = 'f2math:' + MX.chapter;
+var prog = { done: {} };
+try { if (store){ var saved = JSON.parse(store.getItem(KEY) || 'null'); if (saved && saved.done) prog.done = saved.done; } } catch (e) {}
+function updateProgress(){
+  var items = MX.qa('.q-item');
+  var n = 0;
+  items.forEach(function(it){ if (prog.done[it.getAttribute('data-qid')]){ n++; it.classList.add('done'); } });
+  var pill = document.getElementById('mx-prog');
+  if (pill) pill.textContent = 'Quick checks: ' + n + '/' + items.length;
+  if (store){ try { store.setItem(KEY, JSON.stringify({ done: prog.done, count: n, total: items.length, updated: Date.now() })); } catch (e) {} }
+}
+MX.markDone = function(qid){ prog.done[qid] = 1; updateProgress(); };
+
+/* ---- quick-check quiz ----
+   MX.quiz('q1-2a', [ item, ... ])  renders into <div data-quiz="q1-2a"></div>
+   item (multiple choice): { level:1|2, question_html, options:[html,...], answer: index, solution_html }
+   item (numeric):         { level, question_html, answer: number | [numbers], tol: 0.01, unit_html, solution_html }
+   item (short text):      { level, question_html, accept: ['3:4', ...], solution_html }   (compared ignoring spaces/case)
+   Numeric answers accept decimals, negatives and fractions such as 3/4 or -5/2. */
+function parseNum(s){
+  s = String(s).replace(/\s+/g, '').replace(/\u2212/g, '-');
+  if (s === '') return NaN;
+  if (s.indexOf('/') > 0){ var p = s.split('/'); if (p.length === 2) return parseFloat(p[0]) / parseFloat(p[1]); return NaN; }
+  return Number(s);
+}
+MX.parseNum = parseNum;
+function norm(s){ return String(s).toLowerCase().replace(/\s+/g, '').replace(/\u2212/g, '-'); }
+MX.quiz = function(id, items){
+  var box = MX.q('[data-quiz="' + id + '"]');
+  if (!box){ showErr('Quiz container missing: ' + id); return; }
+  box.classList.add('quiz');
+  box.appendChild(MX.el('div', { 'class': 'quiz-head' }, '&#10003; Quick Check'));
+  items.forEach(function(it, i){
+    var qid = id + '-' + (i + 1);
+    var card = MX.el('div', { 'class': 'q-item', 'data-qid': qid });
+    var lv = it.level ? '<span class="lv lv' + it.level + '">Level ' + it.level + '</span>' : '';
+    card.innerHTML = '<div class="q-top"><span class="q-no">Q' + (i + 1) + '</span>' + lv + '</div><div class="q-text">' + it.question_html + '</div>';
+    var fb = MX.el('div', { 'class': 'q-fb', 'aria-live': 'polite' }); fb.hidden = true;
+    var sol = MX.el('div', { 'class': 'q-sol' }, '<b>Solution</b><div>' + (it.solution_html || '') + '</div>'); sol.hidden = true;
+    var showBtn = MX.el('button', { 'class': 'btn ghost sm q-show', type: 'button' }, 'Show solution'); showBtn.hidden = true;
+    showBtn.addEventListener('click', function(){ sol.hidden = false; showBtn.hidden = true; });
+    function win(){ card.classList.add('answered'); fb.hidden = false; fb.className = 'q-fb ok'; fb.innerHTML = '&#10004; Correct!'; sol.hidden = false; showBtn.hidden = true; MX.markDone(qid); }
+    function lose(msg){ fb.hidden = false; fb.className = 'q-fb bad'; fb.innerHTML = msg || '&#10008; Not quite &mdash; try again.'; if (sol.hidden) showBtn.hidden = false; }
+    if (it.options){
+      var opts = MX.el('div', { 'class': 'q-opts' });
+      it.options.forEach(function(o, j){
+        var b = MX.el('button', { 'class': 'q-opt', type: 'button' }, '<span class="q-letter">' + String.fromCharCode(65 + j) + '</span><span>' + o + '</span>');
+        b.addEventListener('click', function(){
+          if (card.classList.contains('answered')) return;
+          if (j === it.answer){ b.classList.add('right'); MX.qa('.q-opt', opts).forEach(function(x){ x.disabled = true; }); win(); }
+          else { b.classList.add('wrong'); b.disabled = true; lose(); }
+        });
+        opts.appendChild(b);
+      });
+      card.appendChild(opts);
+    } else {
+      var row = MX.el('div', { 'class': 'q-input' });
+      var inp = MX.el('input', { type: 'text', inputmode: it.accept ? 'text' : 'decimal', placeholder: 'Your answer', 'aria-label': 'Answer' });
+      var chk = MX.el('button', { 'class': 'btn sm', type: 'button' }, 'Check');
+      row.appendChild(inp);
+      if (it.unit_html) row.appendChild(MX.el('span', null, it.unit_html));
+      row.appendChild(chk);
+      card.appendChild(row);
+      var check = function(){
+        if (card.classList.contains('answered')) return;
+        var ok = false;
+        if (it.accept){ var u = norm(inp.value); ok = it.accept.some(function(a){ return norm(a) === u; }); }
+        else {
+          var v = parseNum(inp.value);
+          if (isNaN(v)){ lose('Please enter a number (decimals or fractions like 3/4).'); return; }
+          var tol = it.tol != null ? it.tol : 1e-6;
+          var ans = [].concat(it.answer);
+          ok = ans.some(function(a){ return Math.abs(v - a) <= tol; });
+        }
+        if (ok){ inp.disabled = true; chk.disabled = true; win(); } else lose();
+      };
+      chk.addEventListener('click', check);
+      inp.addEventListener('keydown', function(e){ if (e.key === 'Enter' && !e.isComposing && e.keyCode !== 229){ e.preventDefault(); check(); } });
+    }
+    card.appendChild(fb); card.appendChild(showBtn); card.appendChild(sol);
+    box.appendChild(card);
+  });
+};
+
+/* ---- GeoGebra sample cards (lazy-loaded; page works fully offline without them) ----
+   <div class="ggb-card" data-ggb="MATERIAL_ID" data-w="1000" data-h="690" data-title="..." data-author="..."><p>Task...</p></div> */
+MX.ggbInit = function(){
+  MX.qa('.ggb-card[data-ggb]').forEach(function(c){
+    if (c.getAttribute('data-ready')) return;
+    c.setAttribute('data-ready', '1');
+    var id = c.getAttribute('data-ggb');
+    var title = c.getAttribute('data-title') || 'GeoGebra applet';
+    var author = c.getAttribute('data-author');
+    var rawW = parseInt(c.getAttribute('data-w') || '0', 10);
+    var nh = parseInt(c.getAttribute('data-h') || '520', 10);
+    var stb = c.getAttribute('data-stb') === '1';
+    var ai = c.getAttribute('data-ai') === '1';
+    var mb = c.getAttribute('data-mb') === '1';
+    var sri = c.getAttribute('data-sri') !== '0';
+    var sdz = c.getAttribute('data-sdz') !== '0';
+    var url = 'https://www.geogebra.org/m/' + id;
+    var task = c.innerHTML;
+    c.innerHTML = '<div class="ggb-head"><span class="ggb-badge">GeoGebra</span><b></b>' + (author ? '<span class="ggb-by"></span>' : '') + '</div>' +
+      '<div class="ggb-task">' + task + '</div>' +
+      '<div class="ggb-actions"><button class="btn ggb-load" type="button">&#9654; Load applet here</button>' +
+      '<a class="btn ghost" target="_blank" rel="noopener">Open on geogebra.org &#8599;</a><span class="ggb-note">Requires internet</span></div>' +
+      '<div class="ggb-frame" hidden></div><div class="ggb-scale-note" hidden></div>';
+    c.querySelector('.ggb-head b').textContent = title;
+    if (author) c.querySelector('.ggb-by').textContent = 'by ' + author;
+    c.querySelector('a.btn').setAttribute('href', url);
+    c.querySelector('.ggb-load').addEventListener('click', function(){
+      var f = c.querySelector('.ggb-frame');
+      var note = c.querySelector('.ggb-scale-note');
+      f.hidden = false;
+      var availW = Math.max(260, Math.floor((c.clientWidth || 720) - 34));
+      var nw = rawW > 0 ? rawW : Math.max(850, Math.min(1000, availW));
+      var extraH = (stb ? 54 : 0) + (ai ? 46 : 0) + (mb ? 40 : 0);
+      var totalH = nh + extraH;
+      var src = 'https://www.geogebra.org/material/iframe/id/' + id + '/width/' + nw + '/height/' + totalH +
+        '/border/888888/sfsb/true/smb/' + (mb ? 'true' : 'false') +
+        '/stb/' + (stb ? 'true' : 'false') + '/stbh/false' +
+        '/ai/' + (ai ? 'true' : 'false') + '/asb/false' +
+        '/sri/' + (sri ? 'true' : 'false') + '/rc/false/ld/false' +
+        '/sdz/' + (sdz ? 'true' : 'false') + '/ctl/false';
+      MX.clear(f);
+      var fr = MX.el('iframe', { src: src, width: nw, height: totalH, allowfullscreen: '', title: title, loading: 'lazy' });
+      fr.style.width = nw + 'px';
+      fr.style.height = totalH + 'px';
+      f.appendChild(fr);
+      function fit(){
+        if (f.hidden || !fr.parentNode) return;
+        var cur = Math.max(260, Math.floor((c.clientWidth || nw) - 34));
+        var sc = Math.min(1, cur / nw);
+        f.style.width = Math.round(nw * sc) + 'px';
+        f.style.height = Math.round(totalH * sc) + 'px';
+        fr.style.transform = sc < 0.999 ? 'scale(' + sc.toFixed(4) + ')' : 'none';
+        if (note){
+          if (sc < 0.65){
+            note.hidden = false;
+            note.textContent = 'Scaled to ' + Math.round(sc * 100) + '% to show full figure \u2014 use Fullscreen or Open on geogebra.org for larger controls.';
+          } else {
+            note.hidden = true;
+          }
+        }
+      }
+      c._mxFit = fit;
+      fit();
+      if (!c._mxFitWired){
+        c._mxFitWired = true;
+        if (window.ResizeObserver){
+          var ro = new ResizeObserver(function(){ if (c._mxFit) c._mxFit(); });
+          ro.observe(c);
+        } else {
+          var rt = null;
+          window.addEventListener('resize', function(){ clearTimeout(rt); rt = setTimeout(function(){ if (c._mxFit) c._mxFit(); }, 120); });
+        }
+      }
+      this.innerHTML = '&#8635; Reload applet';
+    });
+  });
+};
+
+/* ---- section nav with scroll-spy (native CSS scroll-target-group + IO fallback) ---- */
+MX.navInit = function(){
+  var nav = document.getElementById('secnav-in'); if (!nav) return;
+  var secs = MX.qa('main section.sec[id]');
+  var links = {};
+  secs.forEach(function(s){ var a = MX.el('a', { href: '#' + s.id }); a.textContent = s.getAttribute('data-nav') || s.id; nav.appendChild(a); links[s.id] = a; });
+  if (window.CSS && CSS.supports && CSS.supports('scroll-target-group: auto')) return;
+  if (!('IntersectionObserver' in window)) return;
+  var io = new IntersectionObserver(function(ents){
+    ents.forEach(function(en){
+      if (en.isIntersecting){
+        MX.qa('a', nav).forEach(function(a){ a.classList.remove('on'); });
+        var a = links[en.target.id]; if (a){ a.classList.add('on'); if (a.scrollIntoView && nav.scrollWidth > nav.clientWidth) nav.scrollLeft = a.offsetLeft - 40; }
+      }
+    });
+  }, { rootMargin: '-30% 0px -60% 0px' });
+  secs.forEach(function(s){ io.observe(s); });
+};
+
+/* ---- font size (projector mode, respects OS root font scale via %) ---- */
+function fontInit(){
+  var pct = 100;
+  try { if (store && store.getItem('f2math:fsPct')) pct = parseFloat(store.getItem('f2math:fsPct')) || 100; } catch (e) {}
+  function apply(){ document.documentElement.style.fontSize = pct + '%'; }
+  apply();
+  MX.qa('[data-fs]').forEach(function(b){
+    b.addEventListener('click', function(){
+      pct = MX.clamp(pct + 12.5 * parseInt(b.getAttribute('data-fs'), 10), 75, 175); apply();
+      try { if (store) store.setItem('f2math:fsPct', String(pct)); } catch (e) {}
+    });
+  });
+}
+
+/* ---- theme toggle (syncs meta[name="color-scheme"] and localStorage) ---- */
+function themeInit(){
+  var btn = document.getElementById('mx-theme');
+  var meta = MX.q('meta[name="color-scheme"]');
+  if (!btn || !meta) return;
+  var modes = ['light dark', 'light', 'dark'];
+  var labels = { 'light dark': 'Theme: Auto', 'light': 'Theme: Light', 'dark': 'Theme: Dark' };
+  var cur = meta.getAttribute('content') || 'light dark';
+  if (modes.indexOf(cur) < 0) cur = 'light dark';
+  function apply(){
+    meta.setAttribute('content', cur);
+    btn.textContent = labels[cur];
+  }
+  apply();
+  btn.addEventListener('click', function(){
+    cur = modes[(modes.indexOf(cur) + 1) % modes.length];
+    apply();
+    try { if (store){ if (cur === 'light dark') store.removeItem('f2math:theme'); else store.setItem('f2math:theme', cur); } } catch (e) {}
+  });
+}
+
+MX.navInit();
+fontInit();
+themeInit();
+document.addEventListener('DOMContentLoaded', function(){
+  MX.ggbInit();
+  updateProgress();
+  document.body.setAttribute('data-mx-ready', '1');
+});
+})();
+</script>
+
+<script>
+/* =====================================================================
+   CHAPTER 8 SCRIPT — Coordinate Geometry of Straight Lines (ES5 only)
+   ===================================================================== */
+(function(){
+'use strict';
+
+/* ---- Shared SVG coordinate-plane helpers ---- */
+function makeMapper(w, h, xmin, xmax, ymin, ymax, pad){
+  var pl = pad || 36;
+  var sx = (w - 2 * pl) / (xmax - xmin);
+  var sy = (h - 2 * pl) / (ymax - ymin);
+  var scale = Math.min(sx, sy);
+  var ox = w / 2 - ((xmin + xmax) / 2) * scale;
+  var oy = h / 2 + ((ymin + ymax) / 2) * scale;
+  return {
+    xmin: xmin, xmax: xmax, ymin: ymin, ymax: ymax, scale: scale, ox: ox, oy: oy,
+    toSvg: function(mx, my){ return { x: ox + mx * scale, y: oy - my * scale }; },
+    toMath: function(px, py){ return { x: (px - ox) / scale, y: (oy - py) / scale }; }
+  };
+}
+
+function drawGrid(parent, M, step){
+  var s = step || 1;
+  var x, y, p1, p2;
+  for (x = Math.ceil(M.xmin); x <= Math.floor(M.xmax); x += s){
+    p1 = M.toSvg(x, M.ymin); p2 = M.toSvg(x, M.ymax);
+    MX.svg('line', { x1: p1.x, y1: p1.y, x2: p2.x, y2: p2.y, 'class': x === 0 ? 'axis' : 'gridline' }, parent);
+    if (x !== 0 && (x % 2 === 0 || (M.xmax - M.xmin) <= 10)){
+      var tx = M.toSvg(x, 0);
+      var t = MX.svg('text', { x: tx.x, y: tx.y + 14, 'text-anchor': 'middle', 'font-size': '11', fill: '#64748b' }, parent);
+      t.textContent = String(x).replace('-', '\u2212');
+    }
+  }
+  for (y = Math.ceil(M.ymin); y <= Math.floor(M.ymax); y += s){
+    p1 = M.toSvg(M.xmin, y); p2 = M.toSvg(M.xmax, y);
+    MX.svg('line', { x1: p1.x, y1: p1.y, x2: p2.x, y2: p2.y, 'class': y === 0 ? 'axis' : 'gridline' }, parent);
+    if (y !== 0 && (y % 2 === 0 || (M.ymax - M.ymin) <= 10)){
+      var ty = M.toSvg(0, y);
+      var tl = MX.svg('text', { x: ty.x - 8, y: ty.y + 4, 'text-anchor': 'end', 'font-size': '11', fill: '#64748b' }, parent);
+      tl.textContent = String(y).replace('-', '\u2212');
+    }
+  }
+  var o = M.toSvg(0, 0);
+  var oLbl = MX.svg('text', { x: o.x - 8, y: o.y + 14, 'text-anchor': 'end', 'font-size': '12', 'font-style': 'italic', fill: '#475569' }, parent);
+  oLbl.textContent = 'O';
+  var xEnd = M.toSvg(M.xmax, 0);
+  var yEnd = M.toSvg(0, M.ymax);
+  MX.svg('polygon', { points: (xEnd.x + 6) + ',' + xEnd.y + ' ' + (xEnd.x - 2) + ',' + (xEnd.y - 4) + ' ' + (xEnd.x - 2) + ',' + (xEnd.y + 4), fill: '#64748b' }, parent);
+  MX.svg('polygon', { points: yEnd.x + ',' + (yEnd.y - 6) + ' ' + (yEnd.x - 4) + ',' + (yEnd.y + 2) + ' ' + (yEnd.x + 4) + ',' + (yEnd.y + 2), fill: '#64748b' }, parent);
+  var xLab = MX.svg('text', { x: xEnd.x + 10, y: xEnd.y + 4, 'class': 'lbl', 'font-size': '14' }, parent); xLab.textContent = 'x';
+  var yLab = MX.svg('text', { x: yEnd.x + 8, y: yEnd.y - 4, 'class': 'lbl', 'font-size': '14' }, parent); yLab.textContent = 'y';
+}
+
+function fmtExactSurd(n){
+  if (n === 0) return '0';
+  var sq = 1, rem = n, f = 2;
+  while (f * f <= rem){
+    while (rem % (f * f) === 0){ sq *= f; rem /= (f * f); }
+    f++;
+  }
+  if (rem === 1) return String(sq);
+  if (sq === 1) return MX.sqrt(n);
+  return sq + MX.sqrt(rem);
+}
+
+function fmtFrac(num, den){
+  if (den === 0) return 'undefined';
+  if (num === 0) return '0';
+  var sgn = (num * den < 0) ? '&minus;' : '';
+  var a = Math.abs(num), b = Math.abs(den);
+  var g = MX.gcd(a, b);
+  a /= g; b /= g;
+  if (b === 1) return sgn + a;
+  return sgn + MX.frac(a, b);
+}
+
+function fmtFracPlain(num, den){
+  if (den === 0) return 'undefined';
+  if (num === 0) return '0';
+  var sgn = (num * den < 0) ? '\u2212' : '';
+  var a = Math.abs(num), b = Math.abs(den);
+  var g = MX.gcd(a, b);
+  a /= g; b /= g;
+  if (b === 1) return sgn + a;
+  return sgn + a + '/' + b;
+}
+
+function fmtPt(x, y){
+  return '(' + MX.num(x, 2) + ', ' + MX.num(y, 2) + ')';
+}
+
+function clipLineSegment(M, x1, y1, x2, y2){
+  var dx = x2 - x1, dy = y2 - y1;
+  if (Math.abs(dx) < 1e-9 && Math.abs(dy) < 1e-9) return null;
+  var tMin = -1e9, tMax = 1e9;
+  function check(p, q){
+    if (Math.abs(p) < 1e-9) return q >= 0;
+    var r = q / p;
+    if (p < 0){ if (r > tMax) return false; if (r > tMin) tMin = r; }
+    else { if (r < tMin) return false; if (r < tMax) tMax = r; }
+    return true;
+  }
+  if (!check(-dx, x1 - M.xmin)) return null;
+  if (!check(dx, M.xmax - x1)) return null;
+  if (!check(-dy, y1 - M.ymin)) return null;
+  if (!check(dy, M.ymax - y1)) return null;
+  return {
+    p1: M.toSvg(x1 + tMin * dx, y1 + tMin * dy),
+    p2: M.toSvg(x1 + tMax * dx, y1 + tMax * dy)
+  };
+}
+
+function rightAngleSquare(parent, vx, vy, ux1, uy1, ux2, uy2, size){
+  var L1 = Math.hypot(ux1, uy1) || 1, L2 = Math.hypot(ux2, uy2) || 1;
+  var a1x = ux1 / L1 * size, a1y = uy1 / L1 * size;
+  var a2x = ux2 / L2 * size, a2y = uy2 / L2 * size;
+  var pts = (vx + a1x) + ',' + (vy + a1y) + ' ' + (vx + a1x + a2x) + ',' + (vy + a1y + a2y) + ' ' + (vx + a2x) + ',' + (vy + a2y);
+  return MX.svg('polyline', { points: pts, fill: 'none', stroke: '#1e293b', 'stroke-width': '1.5' }, parent);
+}
+
+/* ---------- Exploration 8.1: Distance Formula & Triangle Test Lab ---------- */
+function ex81a(){
+  var svg = document.getElementById('ex81a');
+  var modesEl = document.getElementById('ex81a-modes');
+  var ctlEl = document.getElementById('ex81a-ctl');
+  var outEl = document.getElementById('ex81a-out');
+  var M = makeMapper(600, 400, -6, 6, -4, 4, 34);
+  var mode = 'dist'; // 'dist' or 'tri'
+  var A = { x: -3, y: -1 }, B = { x: 3, y: 2 }, P = { x: 0, y: 3 };
+
+  var gGrid = MX.svg('g', null, svg);
+  drawGrid(gGrid, M, 1);
+  var gDraw = MX.svg('g', null, svg);
+
+  var triPoly = MX.svg('polygon', { fill: '#eff6ff', 'fill-opacity': '0.7', stroke: 'none' }, gDraw);
+  var legH = MX.svg('line', { stroke: '#2563eb', 'stroke-width': '2.5', 'stroke-dasharray': '6,4' }, gDraw);
+  var legV = MX.svg('line', { stroke: '#16a34a', 'stroke-width': '2.5', 'stroke-dasharray': '6,4' }, gDraw);
+  var segAB = MX.svg('line', { stroke: '#dc2626', 'stroke-width': '3' }, gDraw);
+  var segAP = MX.svg('line', { stroke: '#d97706', 'stroke-width': '2.4' }, gDraw);
+  var segBP = MX.svg('line', { stroke: '#7c3aed', 'stroke-width': '2.4' }, gDraw);
+  var gRa = MX.svg('g', null, gDraw);
+
+  var ptC = MX.svg('circle', { r: '4.5', fill: '#475569' }, gDraw);
+  var lblC = MX.svg('text', { 'class': 'lbl-s', fill: '#475569' }, gDraw);
+  var lblH = MX.svg('text', { 'class': 'lbl-s', fill: '#2563eb', 'font-weight': '700' }, gDraw);
+  var lblV = MX.svg('text', { 'class': 'lbl-s', fill: '#16a34a', 'font-weight': '700' }, gDraw);
+  var lblD = MX.svg('text', { 'class': 'lbl-s', fill: '#dc2626', 'font-weight': '700' }, gDraw);
+
+  var hA = MX.svg('circle', { r: '10', 'class': 'handle' }, svg);
+  var hB = MX.svg('circle', { r: '10', 'class': 'handle-b' }, svg);
+  var hP = MX.svg('circle', { r: '10', 'class': 'handle-c' }, svg);
+  var lblA = MX.svg('text', { 'class': 'lbl' }, svg);
+  var lblB = MX.svg('text', { 'class': 'lbl' }, svg);
+  var lblP = MX.svg('text', { 'class': 'lbl' }, svg);
+
+  function bindPoint(handle, pt){
+    MX.draggable(svg, handle, {
+      constrain: function(px, py){
+        var m = M.toMath(px, py);
+        var nx = MX.clamp(Math.round(m.x), -6, 6);
+        var ny = MX.clamp(Math.round(m.y), -4, 4);
+        return M.toSvg(nx, ny);
+      },
+      onMove: function(px, py){
+        var m = M.toMath(px, py);
+        pt.x = MX.clamp(Math.round(m.x), -6, 6);
+        pt.y = MX.clamp(Math.round(m.y), -4, 4);
+        render();
+      }
+    });
+  }
+  bindPoint(hA, A);
+  bindPoint(hB, B);
+  bindPoint(hP, P);
+
+  function render(){
+    var sA = M.toSvg(A.x, A.y), sB = M.toSvg(B.x, B.y), sP = M.toSvg(P.x, P.y);
+    var sC = M.toSvg(B.x, A.y);
+    MX.attr(hA, { cx: sA.x, cy: sA.y });
+    MX.attr(hB, { cx: sB.x, cy: sB.y });
+    MX.attr(hP, { cx: sP.x, cy: sP.y });
+
+    lblA.textContent = 'A(' + A.x + ', ' + A.y + ')';
+    MX.attr(lblA, { x: sA.x - 14, y: sA.y + (A.y <= B.y ? 22 : -14) });
+    lblB.textContent = 'B(' + B.x + ', ' + B.y + ')';
+    MX.attr(lblB, { x: sB.x + 12, y: sB.y + (B.y >= A.y ? -12 : 22) });
+
+    var dx = B.x - A.x, dy = B.y - A.y;
+    var d2 = dx * dx + dy * dy;
+    var exactAB = fmtExactSurd(d2);
+    var decAB = Math.sqrt(d2);
+
+    MX.clear(gRa);
+
+    if (mode === 'dist'){
+      hP.style.display = 'none'; lblP.style.display = 'none';
+      segAP.style.display = 'none'; segBP.style.display = 'none';
+      legH.style.display = ''; legV.style.display = ''; ptC.style.display = ''; lblC.style.display = '';
+      lblH.style.display = ''; lblV.style.display = '';
+
+      if (dx !== 0 && dy !== 0){
+        triPoly.style.display = '';
+        triPoly.setAttribute('points', sA.x + ',' + sA.y + ' ' + sC.x + ',' + sC.y + ' ' + sB.x + ',' + sB.y);
+        rightAngleSquare(gRa, sC.x, sC.y, sA.x - sC.x, sA.y - sC.y, sB.x - sC.x, sB.y - sC.y, 12);
+        ptC.setAttribute('cx', sC.x); ptC.setAttribute('cy', sC.y);
+        lblC.textContent = 'C(' + B.x + ', ' + A.y + ')';
+        MX.attr(lblC, { x: sC.x + (dx > 0 ? 8 : -72), y: sC.y + (dy > 0 ? 18 : -10) });
+      } else {
+        triPoly.style.display = 'none';
+        ptC.style.display = 'none'; lblC.style.display = 'none';
+      }
+      MX.attr(legH, { x1: sA.x, y1: sA.y, x2: sC.x, y2: sC.y });
+      MX.attr(legV, { x1: sC.x, y1: sC.y, x2: sB.x, y2: sB.y });
+      MX.attr(segAB, { x1: sA.x, y1: sA.y, x2: sB.x, y2: sB.y });
+
+      lblH.textContent = dx !== 0 ? ('|x\u2082\u2212x\u2081| = ' + Math.abs(dx)) : '';
+      MX.attr(lblH, { x: (sA.x + sC.x) / 2 - 28, y: sA.y + (dy >= 0 ? 18 : -10) });
+      lblV.textContent = dy !== 0 ? ('|y\u2082\u2212y\u2081| = ' + Math.abs(dy)) : '';
+      MX.attr(lblV, { x: sC.x + (dx >= 0 ? 8 : -72), y: (sC.y + sB.y) / 2 + 4 });
+      lblD.textContent = 'AB';
+      MX.attr(lblD, { x: (sA.x + sB.x) / 2 - 12, y: (sA.y + sB.y) / 2 - 10 });
+
+      var html = '<table>' +
+        '<tr><th><span class="hl1"><i>A</i></span>, <span class="hl2"><i>B</i></span></th><td>' + fmtPt(A.x, A.y) + ', ' + fmtPt(B.x, B.y) + '</td></tr>' +
+        '<tr><th>Horizontal leg</th><td>|<i>x</i><sub>2</sub> &minus; <i>x</i><sub>1</sub>| = ' + Math.abs(dx) + '</td></tr>' +
+        '<tr><th>Vertical leg</th><td>|<i>y</i><sub>2</sub> &minus; <i>y</i><sub>1</sub>| = ' + Math.abs(dy) + '</td></tr>' +
+        '<tr><th>(<i>x</i><sub>2</sub>&minus;<i>x</i><sub>1</sub>)<sup>2</sup> + (<i>y</i><sub>2</sub>&minus;<i>y</i><sub>1</sub>)<sup>2</sup></th><td>' + (dx * dx) + ' + ' + (dy * dy) + ' = <b>' + d2 + '</b></td></tr>' +
+        '<tr><th>Exact <i>AB</i></th><td>' + MX.sqrt(d2) + (exactAB !== MX.sqrt(d2) ? (' = <b>' + exactAB + '</b>') : '') + ' &approx; ' + MX.num(decAB, 2) + '</td></tr>' +
+        '</table>';
+      outEl.innerHTML = html;
+    } else {
+      hP.style.display = ''; lblP.style.display = '';
+      segAP.style.display = ''; segBP.style.display = '';
+      legH.style.display = 'none'; legV.style.display = 'none'; ptC.style.display = 'none'; lblC.style.display = 'none';
+      lblH.style.display = 'none'; lblV.style.display = 'none'; lblD.textContent = '';
+
+      lblP.textContent = 'P(' + P.x + ', ' + P.y + ')';
+      MX.attr(lblP, { x: sP.x + 12, y: sP.y - 10 });
+      triPoly.style.display = '';
+      triPoly.setAttribute('points', sA.x + ',' + sA.y + ' ' + sB.x + ',' + sB.y + ' ' + sP.x + ',' + sP.y);
+      MX.attr(segAB, { x1: sA.x, y1: sA.y, x2: sB.x, y2: sB.y });
+      MX.attr(segAP, { x1: sA.x, y1: sA.y, x2: sP.x, y2: sP.y });
+      MX.attr(segBP, { x1: sB.x, y1: sB.y, x2: sP.x, y2: sP.y });
+
+      var ab2 = d2;
+      var ap2 = (P.x - A.x) * (P.x - A.x) + (P.y - A.y) * (P.y - A.y);
+      var bp2 = (P.x - B.x) * (P.x - B.x) + (P.y - B.y) * (P.y - B.y);
+      var area2 = Math.abs((B.x - A.x) * (P.y - A.y) - (P.x - A.x) * (B.y - A.y));
+      var badges = '';
+      if (area2 === 0){
+        badges = '<span class="badge-warn">Collinear (no triangle)</span>';
+      } else {
+        var isIso = (ab2 === ap2 || ab2 === bp2 || ap2 === bp2);
+        var isRight = (ab2 + ap2 === bp2 || ab2 + bp2 === ap2 || ap2 + bp2 === ab2);
+        if (isRight) badges += '<span class="badge-ok">Right-angled &#9651;</span> ';
+        if (isIso) badges += '<span class="badge-ch">Isosceles &#9651;</span> ';
+        if (!isRight && !isIso) badges = '<span class="badge-warn">Scalene (non-right) &#9651;</span>';
+      }
+      outEl.innerHTML = '<div style="margin-bottom:6px">' + badges + '</div>' +
+        '<table>' +
+        '<tr><th><i>AB</i><sup>2</sup>, <i>AB</i></th><td>' + ab2 + ', &nbsp;' + fmtExactSurd(ab2) + '</td></tr>' +
+        '<tr><th><i>AP</i><sup>2</sup>, <i>AP</i></th><td>' + ap2 + ', &nbsp;' + fmtExactSurd(ap2) + '</td></tr>' +
+        '<tr><th><i>BP</i><sup>2</sup>, <i>BP</i></th><td>' + bp2 + ', &nbsp;' + fmtExactSurd(bp2) + '</td></tr>' +
+        '</table>';
+    }
+  }
+
+  var btnDist = MX.el('button', { type: 'button', 'class': 'on' }, '2-Point Distance');
+  var btnTri = MX.el('button', { type: 'button' }, '3-Point \u25B3 Test');
+  btnDist.addEventListener('click', function(){ mode = 'dist'; btnDist.className = 'on'; btnTri.className = ''; render(); });
+  btnTri.addEventListener('click', function(){ mode = 'tri'; btnTri.className = 'on'; btnDist.className = ''; render(); });
+  modesEl.appendChild(btnDist); modesEl.appendChild(btnTri);
+
+  var presets = [
+    { label: '3-4-5 Right \u25B3', fn: function(){ A.x = -1; A.y = -2; B.x = 3; B.y = 1; P.x = -1; P.y = 1; } },
+    { label: 'Right Isosceles', fn: function(){ mode = 'tri'; btnTri.className = 'on'; btnDist.className = ''; A.x = -2; A.y = -1; B.x = 2; B.y = 2; P.x = -1; P.y = 3; } },
+    { label: 'Horizontal', fn: function(){ mode = 'dist'; btnDist.className = 'on'; btnTri.className = ''; A.x = -4; A.y = 2; B.x = 3; B.y = 2; } }
+  ];
+  presets.forEach(function(pr){
+    var b = MX.el('button', { type: 'button', 'class': 'btn ghost sm' }, pr.label);
+    b.addEventListener('click', function(){ pr.fn(); render(); });
+    ctlEl.appendChild(b);
+  });
+
+  render();
+}
+
+/* ---------- Exploration 8.2: Slope, Intercepts & Collinearity Lab ---------- */
+function ex82a(){
+  var svg = document.getElementById('ex82a');
+  var preEl = document.getElementById('ex82a-presets');
+  var ctlEl = document.getElementById('ex82a-ctl');
+  var outEl = document.getElementById('ex82a-out');
+  var M = makeMapper(600, 400, -6, 6, -4, 4, 34);
+  var A = { x: -2, y: -1 }, B = { x: 2, y: 3 }, C = { x: 4, y: 5 };
+  var showC = false;
+
+  var gGrid = MX.svg('g', null, svg);
+  drawGrid(gGrid, M, 1);
+
+  var lineAB = MX.svg('line', { stroke: '#15803d', 'stroke-width': '2.6' }, svg);
+  var segBC = MX.svg('line', { stroke: '#d97706', 'stroke-width': '2.2', 'stroke-dasharray': '5,4' }, svg);
+  var runLine = MX.svg('line', { stroke: '#2563eb', 'stroke-width': '2', 'stroke-dasharray': '4,3' }, svg);
+  var riseLine = MX.svg('line', { stroke: '#dc2626', 'stroke-width': '2', 'stroke-dasharray': '4,3' }, svg);
+  var lblRun = MX.svg('text', { 'class': 'lbl-s', fill: '#2563eb', 'font-weight': '700' }, svg);
+  var lblRise = MX.svg('text', { 'class': 'lbl-s', fill: '#dc2626', 'font-weight': '700' }, svg);
+
+  var dotXint = MX.svg('circle', { r: '5', fill: '#0891b2', stroke: '#fff', 'stroke-width': '1.5' }, svg);
+  var dotYint = MX.svg('circle', { r: '5', fill: '#7c3aed', stroke: '#fff', 'stroke-width': '1.5' }, svg);
+  var lblXint = MX.svg('text', { 'class': 'lbl-s', fill: '#0891b2', 'font-weight': '700' }, svg);
+  var lblYint = MX.svg('text', { 'class': 'lbl-s', fill: '#7c3aed', 'font-weight': '700' }, svg);
+
+  var hA = MX.svg('circle', { r: '10', 'class': 'handle' }, svg);
+  var hB = MX.svg('circle', { r: '10', 'class': 'handle-b' }, svg);
+  var hC = MX.svg('circle', { r: '10', 'class': 'handle-c' }, svg);
+  var lblA = MX.svg('text', { 'class': 'lbl' }, svg);
+  var lblB = MX.svg('text', { 'class': 'lbl' }, svg);
+  var lblC = MX.svg('text', { 'class': 'lbl' }, svg);
+
+  function bindPt(handle, pt){
+    MX.draggable(svg, handle, {
+      constrain: function(px, py){
+        var m = M.toMath(px, py);
+        return M.toSvg(MX.clamp(Math.round(m.x), -6, 6), MX.clamp(Math.round(m.y), -4, 4));
+      },
+      onMove: function(px, py){
+        var m = M.toMath(px, py);
+        pt.x = MX.clamp(Math.round(m.x), -6, 6);
+        pt.y = MX.clamp(Math.round(m.y), -4, 4);
+        render();
+      }
+    });
+  }
+  bindPt(hA, A); bindPt(hB, B); bindPt(hC, C);
+
+  function render(){
+    var sA = M.toSvg(A.x, A.y), sB = M.toSvg(B.x, B.y), sC = M.toSvg(C.x, C.y);
+    var sCorner = M.toSvg(B.x, A.y);
+    MX.attr(hA, { cx: sA.x, cy: sA.y });
+    MX.attr(hB, { cx: sB.x, cy: sB.y });
+    MX.attr(hC, { cx: sC.x, cy: sC.y });
+    lblA.textContent = 'A(' + A.x + ',' + A.y + ')'; MX.attr(lblA, { x: sA.x - 14, y: sA.y + 22 });
+    lblB.textContent = 'B(' + B.x + ',' + B.y + ')'; MX.attr(lblB, { x: sB.x + 12, y: sB.y - 12 });
+
+    var dx = B.x - A.x, dy = B.y - A.y;
+    var seg = clipLineSegment(M, A.x, A.y, B.x, B.y);
+    if (seg){
+      lineAB.style.display = '';
+      MX.attr(lineAB, { x1: seg.p1.x, y1: seg.p1.y, x2: seg.p2.x, y2: seg.p2.y });
+    } else {
+      lineAB.style.display = 'none';
+    }
+
+    if (dx !== 0 && dy !== 0){
+      runLine.style.display = ''; riseLine.style.display = '';
+      MX.attr(runLine, { x1: sA.x, y1: sA.y, x2: sCorner.x, y2: sCorner.y });
+      MX.attr(riseLine, { x1: sCorner.x, y1: sCorner.y, x2: sB.x, y2: sB.y });
+      lblRun.textContent = '\u0394x = ' + String(dx).replace('-', '\u2212');
+      MX.attr(lblRun, { x: (sA.x + sCorner.x) / 2 - 18, y: sA.y + (dy > 0 ? 16 : -8) });
+      lblRise.textContent = '\u0394y = ' + String(dy).replace('-', '\u2212');
+      MX.attr(lblRise, { x: sCorner.x + (dx > 0 ? 8 : -54), y: (sCorner.y + sB.y) / 2 + 4 });
+    } else {
+      runLine.style.display = 'none'; riseLine.style.display = 'none';
+      lblRun.textContent = ''; lblRise.textContent = '';
+    }
+
+    // Intercepts
+    var xIntHtml = 'none', yIntHtml = 'none';
+    dotXint.style.display = 'none'; lblXint.textContent = '';
+    dotYint.style.display = 'none'; lblYint.textContent = '';
+
+    if (dx === 0 && dy === 0){
+      xIntHtml = 'N/A (A = B)'; yIntHtml = 'N/A';
+    } else if (dx === 0){
+      // vertical line x = A.x
+      xIntHtml = '<b>' + MX.num(A.x, 2) + '</b> (cuts at (' + MX.num(A.x, 2) + ', 0))';
+      yIntHtml = (A.x === 0) ? 'entire <i>y</i>-axis' : 'none (parallel to <i>y</i>-axis)';
+      var pxv = M.toSvg(A.x, 0);
+      dotXint.style.display = ''; MX.attr(dotXint, { cx: pxv.x, cy: pxv.y });
+    } else if (dy === 0){
+      // horizontal line y = A.y
+      xIntHtml = (A.y === 0) ? 'entire <i>x</i>-axis' : 'none (parallel to <i>x</i>-axis)';
+      yIntHtml = '<b>' + MX.num(A.y, 2) + '</b> (cuts at (0, ' + MX.num(A.y, 2) + '))';
+      var pyh = M.toSvg(0, A.y);
+      dotYint.style.display = ''; MX.attr(dotYint, { cx: pyh.x, cy: pyh.y });
+    } else {
+      var xInt = A.x - A.y * dx / dy;
+      var yInt = A.y - A.x * dy / dx;
+      var xNum = A.x * dy - A.y * dx, yNum = A.y * dx - A.x * dy;
+      xIntHtml = '<b>' + fmtFrac(xNum, dy) + '</b> (at (' + fmtFrac(xNum, dy) + ', 0))';
+      yIntHtml = '<b>' + fmtFrac(yNum, dx) + '</b> (at (0, ' + fmtFrac(yNum, dx) + '))';
+      if (xInt >= M.xmin && xInt <= M.xmax){
+        var sx0 = M.toSvg(xInt, 0);
+        dotXint.style.display = ''; MX.attr(dotXint, { cx: sx0.x, cy: sx0.y });
+        lblXint.textContent = 'x-int: ' + fmtFracPlain(xNum, dy);
+        MX.attr(lblXint, { x: sx0.x + 6, y: sx0.y - 8 });
+      }
+      if (yInt >= M.ymin && yInt <= M.ymax){
+        var sy0 = M.toSvg(0, yInt);
+        dotYint.style.display = ''; MX.attr(dotYint, { cx: sy0.x, cy: sy0.y });
+        lblYint.textContent = 'y-int: ' + fmtFracPlain(yNum, dx);
+        MX.attr(lblYint, { x: sy0.x + 8, y: sy0.y - 6 });
+      }
+    }
+
+    var slopeHtml = (dx === 0 && dy === 0) ? 'N/A (same point)' :
+      (dx === 0 ? '<span class="bad-text">undefined</span> (vertical)' :
+      (dy === 0 ? '<b>0</b> (horizontal)' : '<b>' + fmtFrac(dy, dx) + '</b> (' + (dy / dx > 0 ? 'upward' : 'downward') + ')'));
+
+    var colRow = '';
+    if (showC){
+      hC.style.display = ''; lblC.style.display = ''; segBC.style.display = '';
+      lblC.textContent = 'C(' + C.x + ',' + C.y + ')'; MX.attr(lblC, { x: sC.x + 12, y: sC.y + 16 });
+      MX.attr(segBC, { x1: sB.x, y1: sB.y, x2: sC.x, y2: sC.y });
+      var dx2 = C.x - B.x, dy2 = C.y - B.y;
+      var m2Html = (dx2 === 0 && dy2 === 0) ? 'B = C' : (dx2 === 0 ? 'undefined' : fmtFrac(dy2, dx2));
+      var collinear = (dx === 0 && dx2 === 0) || (dx !== 0 && dx2 !== 0 && dy * dx2 === dy2 * dx);
+      colRow = '<tr><th><i>m</i><sub><i>BC</i></sub></th><td>' + m2Html + '</td></tr>' +
+        '<tr><th>Collinear?</th><td>' + (collinear ? '<span class="badge-ok">Yes (<i>m</i><sub><i>AB</i></sub> = <i>m</i><sub><i>BC</i></sub>)</span>' : '<span class="badge-bad">No (<i>m</i><sub><i>AB</i></sub> &ne; <i>m</i><sub><i>BC</i></sub>)</span>') + '</td></tr>';
+    } else {
+      hC.style.display = 'none'; lblC.style.display = 'none'; segBC.style.display = 'none';
+    }
+
+    outEl.innerHTML = '<table>' +
+      '<tr><th><i>m</i><sub><i>AB</i></sub></th><td>' + slopeHtml + '</td></tr>' +
+      '<tr><th><i>x</i>-intercept</th><td>' + xIntHtml + '</td></tr>' +
+      '<tr><th><i>y</i>-intercept</th><td>' + yIntHtml + '</td></tr>' +
+      colRow + '</table>';
+  }
+
+  var presets = [
+    { label: 'm > 0', fn: function(){ A.x = -2; A.y = -1; B.x = 2; B.y = 3; } },
+    { label: 'm < 0', fn: function(){ A.x = -3; A.y = 3; B.x = 3; B.y = -1; } },
+    { label: 'm = 0', fn: function(){ A.x = -3; A.y = 2; B.x = 3; B.y = 2; } },
+    { label: 'Undefined', fn: function(){ A.x = 2; A.y = -2; B.x = 2; B.y = 3; } },
+    { label: 'Collinear A-B-C', fn: function(){ showC = true; chkC.checked = true; A.x = -4; A.y = -2; B.x = 0; B.y = 0; C.x = 4; C.y = 2; } }
+  ];
+  presets.forEach(function(pr){
+    var b = MX.el('button', { type: 'button' }, pr.label);
+    b.addEventListener('click', function(){ pr.fn(); render(); });
+    preEl.appendChild(b);
+  });
+
+  var labC = MX.el('label', { 'class': 'chk-pill' });
+  var chkC = MX.el('input', { type: 'checkbox' });
+  chkC.addEventListener('change', function(){ showC = chkC.checked; render(); });
+  labC.appendChild(chkC);
+  labC.appendChild(document.createTextNode('Show point C (collinearity test)'));
+  ctlEl.appendChild(labC);
+
+  render();
+}
+
+/* ---------- Exploration 8.3: Parallel & Perpendicular Gradient Explorer ---------- */
+function ex83a(){
+  var svg = document.getElementById('ex83a');
+  var modesEl = document.getElementById('ex83a-modes');
+  var ctlEl = document.getElementById('ex83a-ctl');
+  var outEl = document.getElementById('ex83a-out');
+  var M = makeMapper(600, 380, -6, 6, -4, 4, 32);
+
+  var p = 3, q = 2;
+  var mode = 'perp'; // 'para' | 'perp' | 'custom' | 'hv'
+  var p2 = 2, q2 = -3;
+
+  var gGrid = MX.svg('g', null, svg);
+  drawGrid(gGrid, M, 1);
+
+  var line1 = MX.svg('line', { stroke: '#2563eb', 'stroke-width': '2.8' }, svg);
+  var line2 = MX.svg('line', { stroke: '#dc2626', 'stroke-width': '2.8' }, svg);
+  var tri1 = MX.svg('polygon', { fill: '#2563eb', 'fill-opacity': '0.16', stroke: '#2563eb', 'stroke-width': '1.6', 'stroke-dasharray': '4,3' }, svg);
+  var tri2 = MX.svg('polygon', { fill: '#dc2626', 'fill-opacity': '0.16', stroke: '#dc2626', 'stroke-width': '1.6', 'stroke-dasharray': '4,3' }, svg);
+  var gRa = MX.svg('g', null, svg);
+  var lbl1 = MX.svg('text', { 'class': 'lbl-s', fill: '#2563eb', 'font-weight': '700' }, svg);
+  var lbl2 = MX.svg('text', { 'class': 'lbl-s', fill: '#dc2626', 'font-weight': '700' }, svg);
+  var lblTri1 = MX.svg('text', { 'class': 'lbl-s', fill: '#1e40af', 'font-weight': '600' }, svg);
+  var lblTri2 = MX.svg('text', { 'class': 'lbl-s', fill: '#991b1b', 'font-weight': '600' }, svg);
+
+  var slP, slQ, slP2, slQ2;
+  var wrapCustom = MX.el('div', { 'class': 'controls' });
+
+  function render(){
+    MX.clear(gRa);
+    var m1x = p, m1y = q;
+    var o1 = { x: 0, y: 0 };
+    var o2 = (mode === 'para') ? { x: 0, y: 1.5 } : { x: 0, y: 0 };
+    var m2x, m2y;
+    if (mode === 'para'){ m2x = p; m2y = q; }
+    else if (mode === 'perp'){ m2x = -q; m2y = p; }
+    else if (mode === 'hv'){ m1x = 4; m1y = 0; m2x = 0; m2y = 4; }
+    else { m2x = p2; m2y = q2; }
+
+    var s1 = clipLineSegment(M, o1.x, o1.y, o1.x + m1x, o1.y + m1y);
+    var s2 = clipLineSegment(M, o2.x, o2.y, o2.x + m2x, o2.y + m2y);
+    if (s1) MX.attr(line1, { x1: s1.p1.x, y1: s1.p1.y, x2: s1.p2.x, y2: s1.p2.y });
+    if (s2) MX.attr(line2, { x1: s2.p1.x, y1: s2.p1.y, x2: s2.p2.x, y2: s2.p2.y });
+
+    var A0 = M.toSvg(o1.x, o1.y);
+    var A1 = M.toSvg(o1.x + m1x, o1.y);
+    var A2 = M.toSvg(o1.x + m1x, o1.y + m1y);
+    if (m1x !== 0 && m1y !== 0){
+      tri1.style.display = '';
+      tri1.setAttribute('points', A0.x + ',' + A0.y + ' ' + A1.x + ',' + A1.y + ' ' + A2.x + ',' + A2.y);
+      lblTri1.textContent = '(' + m1x + ', ' + String(m1y).replace('-', '\u2212') + ')';
+      MX.attr(lblTri1, { x: A2.x + 6, y: A2.y + (m1y > 0 ? -6 : 14) });
+    } else {
+      tri1.style.display = 'none'; lblTri1.textContent = '';
+    }
+
+    var B0 = M.toSvg(o2.x, o2.y);
+    var B1 = M.toSvg(o2.x + m2x, o2.y);
+    var B2 = M.toSvg(o2.x + m2x, o2.y + m2y);
+    if (m2x !== 0 && m2y !== 0){
+      tri2.style.display = '';
+      tri2.setAttribute('points', B0.x + ',' + B0.y + ' ' + B1.x + ',' + B1.y + ' ' + B2.x + ',' + B2.y);
+      lblTri2.textContent = '(' + String(m2x).replace('-', '\u2212') + ', ' + String(m2y).replace('-', '\u2212') + ')';
+      MX.attr(lblTri2, { x: B2.x + (m2x < 0 ? -56 : 8), y: B2.y - 8 });
+    } else {
+      tri2.style.display = 'none'; lblTri2.textContent = '';
+    }
+
+    var isPara = (m1x * m2y === m1y * m2x);
+    var isPerp = (m1x * m2x + m1y * m2y === 0);
+    if (isPerp){
+      rightAngleSquare(gRa, A0.x, A0.y, m1x, -m1y, m2x, -m2y, 13);
+    }
+
+    lbl1.textContent = 'L\u2081'; MX.attr(lbl1, { x: A2.x - 16, y: A2.y + (m1y >= 0 ? -10 : 18) });
+    lbl2.textContent = 'L\u2082'; MX.attr(lbl2, { x: B2.x + 6, y: B2.y + (m2y >= 0 ? 16 : -10) });
+
+    var m1Html = (m1x === 0) ? 'undefined' : fmtFrac(m1y, m1x);
+    var m2Html = (m2x === 0) ? 'undefined' : fmtFrac(m2y, m2x);
+    var prodHtml = (m1x === 0 || m2x === 0) ? 'N/A (vertical line)' : fmtFrac(m1y * m2y, m1x * m2x);
+
+    var statusHtml = isPerp ? '<span class="badge-ok">L<sub>1</sub> &perp; L<sub>2</sub></span>' :
+      (isPara ? '<span class="badge-ch">L<sub>1</sub> // L<sub>2</sub></span>' :
+      '<span class="badge-warn">Intersecting (neither // nor &perp;)</span>');
+
+    outEl.innerHTML = '<div style="margin-bottom:6px">' + statusHtml + '</div>' +
+      '<table>' +
+      '<tr><th><span class="hl1"><i>m</i><sub>1</sub></span></th><td>' + m1Html + '</td></tr>' +
+      '<tr><th><span class="hl2"><i>m</i><sub>2</sub></span></th><td>' + m2Html + '</td></tr>' +
+      '<tr><th><i>m</i><sub>1</sub> &middot; <i>m</i><sub>2</sub></th><td>' + prodHtml + '</td></tr>' +
+      '</table>';
+  }
+
+  var modeDefs = [
+    { id: 'perp', label: 'Perpendicular' },
+    { id: 'para', label: 'Parallel' },
+    { id: 'custom', label: 'Custom m\u2082' },
+    { id: 'hv', label: 'Horiz \u22A5 Vert' }
+  ];
+  var btns = {};
+  modeDefs.forEach(function(md){
+    var b = MX.el('button', { type: 'button', 'class': md.id === mode ? 'on' : '' }, md.label);
+    b.addEventListener('click', function(){
+      mode = md.id;
+      modeDefs.forEach(function(x){ btns[x.id].className = x.id === mode ? 'on' : ''; });
+      wrapCustom.style.display = (mode === 'custom') ? 'flex' : 'none';
+      ctlSliders.style.display = (mode === 'hv') ? 'none' : 'flex';
+      render();
+    });
+    btns[md.id] = b;
+    modesEl.appendChild(b);
+  });
+
+  var ctlSliders = MX.el('div', { 'class': 'controls' });
+  ctlEl.appendChild(ctlSliders);
+  slP = MX.slider(ctlSliders, { label: '<i>L</i><sub>1</sub> run <i>p</i>:', min: 1, max: 4, step: 1, value: p, onInput: function(v){ p = v; render(); } });
+  slQ = MX.slider(ctlSliders, { label: '<i>L</i><sub>1</sub> rise <i>q</i>:', min: -4, max: 4, step: 1, value: q, onInput: function(v){ q = v; render(); } });
+
+  wrapCustom.style.display = 'none';
+  ctlEl.appendChild(wrapCustom);
+  slP2 = MX.slider(wrapCustom, { label: '<i>L</i><sub>2</sub> run:', min: 1, max: 4, step: 1, value: p2, onInput: function(v){ p2 = v; render(); } });
+  slQ2 = MX.slider(wrapCustom, { label: '<i>L</i><sub>2</sub> rise:', min: -4, max: 4, step: 1, value: q2, onInput: function(v){ q2 = v; render(); } });
+
+  render();
+}
+
+/* ---------- Exploration 8.4: Mid-point & Weighted Section Formula (r : s) Lab ---------- */
+function ex84a(){
+  var svg = document.getElementById('ex84a');
+  var preEl = document.getElementById('ex84a-presets');
+  var ctlEl = document.getElementById('ex84a-ctl');
+  var outEl = document.getElementById('ex84a-out');
+  var M = makeMapper(600, 400, -6, 6, -4, 4, 38);
+
+  var A = { x: -4, y: -2 }, B = { x: 4, y: 3 };
+  var r = 1, s = 1;
+
+  var gGrid = MX.svg('g', null, svg);
+  drawGrid(gGrid, M, 1);
+
+  // Projection guide lines & bars
+  var dropAx = MX.svg('line', { stroke: '#94a3b8', 'stroke-width': '1.2', 'stroke-dasharray': '3,3' }, svg);
+  var dropPx = MX.svg('line', { stroke: '#7c3aed', 'stroke-width': '1.4', 'stroke-dasharray': '3,3' }, svg);
+  var dropBx = MX.svg('line', { stroke: '#94a3b8', 'stroke-width': '1.2', 'stroke-dasharray': '3,3' }, svg);
+  var dropAy = MX.svg('line', { stroke: '#94a3b8', 'stroke-width': '1.2', 'stroke-dasharray': '3,3' }, svg);
+  var dropPy = MX.svg('line', { stroke: '#7c3aed', 'stroke-width': '1.4', 'stroke-dasharray': '3,3' }, svg);
+  var dropBy = MX.svg('line', { stroke: '#94a3b8', 'stroke-width': '1.2', 'stroke-dasharray': '3,3' }, svg);
+
+  var barX1 = MX.svg('line', { stroke: '#2563eb', 'stroke-width': '5', 'stroke-linecap': 'round' }, svg);
+  var barX2 = MX.svg('line', { stroke: '#dc2626', 'stroke-width': '5', 'stroke-linecap': 'round' }, svg);
+  var barY1 = MX.svg('line', { stroke: '#2563eb', 'stroke-width': '5', 'stroke-linecap': 'round' }, svg);
+  var barY2 = MX.svg('line', { stroke: '#dc2626', 'stroke-width': '5', 'stroke-linecap': 'round' }, svg);
+
+  var segAP = MX.svg('line', { stroke: '#2563eb', 'stroke-width': '3.5' }, svg);
+  var segPB = MX.svg('line', { stroke: '#dc2626', 'stroke-width': '3.5' }, svg);
+  var lblR = MX.svg('text', { 'class': 'lbl-s', fill: '#2563eb', 'font-weight': '700' }, svg);
+  var lblS = MX.svg('text', { 'class': 'lbl-s', fill: '#dc2626', 'font-weight': '700' }, svg);
+
+  var dotP = MX.svg('circle', { r: '7.5', fill: '#7c3aed', stroke: '#fff', 'stroke-width': '2' }, svg);
+  var lblP = MX.svg('text', { 'class': 'lbl', fill: '#6d28d9' }, svg);
+
+  var hA = MX.svg('circle', { r: '10', 'class': 'handle' }, svg);
+  var hB = MX.svg('circle', { r: '10', 'class': 'handle-b' }, svg);
+  var lblA = MX.svg('text', { 'class': 'lbl' }, svg);
+  var lblB = MX.svg('text', { 'class': 'lbl' }, svg);
+
+  function bindPt(handle, pt){
+    MX.draggable(svg, handle, {
+      constrain: function(px, py){
+        var m = M.toMath(px, py);
+        return M.toSvg(MX.clamp(Math.round(m.x), -5, 5), MX.clamp(Math.round(m.y), -3, 3));
+      },
+      onMove: function(px, py){
+        var m = M.toMath(px, py);
+        pt.x = MX.clamp(Math.round(m.x), -5, 5);
+        pt.y = MX.clamp(Math.round(m.y), -3, 3);
+        render();
+      }
+    });
+  }
+  bindPt(hA, A); bindPt(hB, B);
+
+  function render(){
+    var px = (s * A.x + r * B.x) / (r + s);
+    var py = (s * A.y + r * B.y) / (r + s);
+    var sA = M.toSvg(A.x, A.y), sB = M.toSvg(B.x, B.y), sP = M.toSvg(px, py);
+
+    MX.attr(hA, { cx: sA.x, cy: sA.y });
+    MX.attr(hB, { cx: sB.x, cy: sB.y });
+    MX.attr(dotP, { cx: sP.x, cy: sP.y });
+
+    MX.attr(segAP, { x1: sA.x, y1: sA.y, x2: sP.x, y2: sP.y });
+    MX.attr(segPB, { x1: sP.x, y1: sP.y, x2: sB.x, y2: sB.y });
+
+    lblA.textContent = 'A(' + A.x + ',' + A.y + ')'; MX.attr(lblA, { x: sA.x - 16, y: sA.y + 22 });
+    lblB.textContent = 'B(' + B.x + ',' + B.y + ')'; MX.attr(lblB, { x: sB.x + 12, y: sB.y - 10 });
+    lblP.textContent = (r === s ? 'M' : 'P') + '(' + fmtFracPlain(s * A.x + r * B.x, r + s) + ', ' + fmtFracPlain(s * A.y + r * B.y, r + s) + ')';
+    MX.attr(lblP, { x: sP.x + 10, y: sP.y + 18 });
+
+    lblR.textContent = 'r=' + r; MX.attr(lblR, { x: (sA.x + sP.x) / 2 - 12, y: (sA.y + sP.y) / 2 - 10 });
+    lblS.textContent = 's=' + s; MX.attr(lblS, { x: (sP.x + sB.x) / 2 - 12, y: (sP.y + sB.y) / 2 - 10 });
+
+    // Projection bars at bottom y = -3.7 and left x = -5.7
+    var barYPos = M.toSvg(0, -3.7).y;
+    var barXPos = M.toSvg(-5.7, 0).x;
+    MX.attr(dropAx, { x1: sA.x, y1: sA.y, x2: sA.x, y2: barYPos });
+    MX.attr(dropPx, { x1: sP.x, y1: sP.y, x2: sP.x, y2: barYPos });
+    MX.attr(dropBx, { x1: sB.x, y1: sB.y, x2: sB.x, y2: barYPos });
+    MX.attr(barX1, { x1: sA.x, y1: barYPos, x2: sP.x, y2: barYPos });
+    MX.attr(barX2, { x1: sP.x, y1: barYPos, x2: sB.x, y2: barYPos });
+
+    MX.attr(dropAy, { x1: sA.x, y1: sA.y, x2: barXPos, y2: sA.y });
+    MX.attr(dropPy, { x1: sP.x, y1: sP.y, x2: barXPos, y2: sP.y });
+    MX.attr(dropBy, { x1: sB.x, y1: sB.y, x2: barXPos, y2: sB.y });
+    MX.attr(barY1, { x1: barXPos, y1: sA.y, x2: barXPos, y2: sP.y });
+    MX.attr(barY2, { x1: barXPos, y1: sP.y, x2: barXPos, y2: sB.y });
+
+    var xNum = s * A.x + r * B.x, yNum = s * A.y + r * B.y, den = r + s;
+    outEl.innerHTML = '<table>' +
+      '<tr><th>Ratio <span class="hl1"><i>r</i></span> : <span class="hl2"><i>s</i></span></th><td><b>' + r + ' : ' + s + '</b>' + (r === s ? ' <span class="pill">Mid-point</span>' : ' <span class="pill">NF</span>') + '</td></tr>' +
+      '<tr><th><i>x</i>-coord</th><td>' + MX.frac(s + '(' + MX.num(A.x, 0) + ') + ' + r + '(' + MX.num(B.x, 0) + ')', r + ' + ' + s) + ' = <b>' + fmtFrac(xNum, den) + '</b></td></tr>' +
+      '<tr><th><i>y</i>-coord</th><td>' + MX.frac(s + '(' + MX.num(A.y, 0) + ') + ' + r + '(' + MX.num(B.y, 0) + ')', r + ' + ' + s) + ' = <b>' + fmtFrac(yNum, den) + '</b></td></tr>' +
+      '<tr><th>Point ' + (r === s ? '<i>M</i>' : '<i>P</i>') + '</th><td><b>(' + fmtFrac(xNum, den) + ', ' + fmtFrac(yNum, den) + ')</b> &approx; ' + fmtPt(px, py) + '</td></tr>' +
+      '</table>';
+  }
+
+  var slR, slS;
+  var presets = [
+    { label: '1 : 1 (Mid)', r: 1, s: 1 },
+    { label: '1 : 3', r: 1, s: 3 },
+    { label: '2 : 1', r: 2, s: 1 },
+    { label: '3 : 2', r: 3, s: 2 }
+  ];
+  presets.forEach(function(pr){
+    var b = MX.el('button', { type: 'button' }, pr.label);
+    b.addEventListener('click', function(){
+      r = pr.r; s = pr.s;
+      slR.value = r; slS.value = s;
+      slR.refresh(); slS.refresh();
+    });
+    preEl.appendChild(b);
+  });
+
+  slR = MX.slider(ctlEl, { label: '<span class="hl1"><i>r</i></span> (AP):', min: 1, max: 5, step: 1, value: r, onInput: function(v){ r = v; render(); } });
+  slS = MX.slider(ctlEl, { label: '<span class="hl2"><i>s</i></span> (PB):', min: 1, max: 5, step: 1, value: s, onInput: function(v){ s = v; render(); } });
+
+  render();
+}
+
+/* ---------- Exploration 8.5: Coordinate Proof Canvas ---------- */
+function ex85a(){
+  var svg = document.getElementById('ex85a');
+  var proofsEl = document.getElementById('ex85a-proofs');
+  var stepsEl = document.getElementById('ex85a-steps');
+  var ctlEl = document.getElementById('ex85a-ctl');
+  var outEl = document.getElementById('ex85a-out');
+  var M = makeMapper(600, 380, -4, 8, -1.5, 6.5, 32);
+
+  var proofIdx = 0; // 0: Mid-point Theorem, 1: Isosceles Median perp Base, 2: Rhombus Diagonals perp
+  var stepIdx = 3;  // 1, 2, or 3
+  var paramA = 3, paramB = 1.5, paramC = 2.5;
+
+  var gGrid = MX.svg('g', null, svg);
+  var gScene = MX.svg('g', null, svg);
+
+  function addText(x, y, txt, color, anchor){
+    var t = MX.svg('text', { x: x, y: y, 'class': 'lbl-s', fill: color || '#1e293b', 'font-weight': '700', 'text-anchor': anchor || 'start' }, gScene);
+    t.textContent = txt;
+    return t;
+  }
+
+  function addDot(pt, color, r){
+    var s = M.toSvg(pt.x, pt.y);
+    MX.svg('circle', { cx: s.x, cy: s.y, r: r || 5.5, fill: color || '#15803d', stroke: '#fff', 'stroke-width': '1.8' }, gScene);
+    return s;
+  }
+
+  function render(){
+    MX.clear(gGrid);
+    MX.clear(gScene);
+
+    if (proofIdx === 1){
+      M = makeMapper(600, 380, -5, 5, -1.5, 6.5, 32);
+    } else {
+      M = makeMapper(600, 380, -2, 10, -1.5, 6.5, 32);
+    }
+    drawGrid(gGrid, M, 1);
+
+    var stepsHtml = '';
+
+    if (proofIdx === 0){
+      // Mid-point Theorem: B(0,0), C(2a,0), A(2b,2c)
+      var a = paramA, b = paramB, c = paramC;
+      var B = { x: 0, y: 0 }, C = { x: 2 * a, y: 0 }, A = { x: 2 * b, y: 2 * c };
+      var Mpt = { x: b, y: c }, Npt = { x: a + b, y: c };
+
+      var sB = M.toSvg(B.x, B.y), sC = M.toSvg(C.x, C.y), sA = M.toSvg(A.x, A.y);
+      MX.svg('polygon', { points: sB.x + ',' + sB.y + ' ' + sC.x + ',' + sC.y + ' ' + sA.x + ',' + sA.y, fill: '#f0fdf4', stroke: '#15803d', 'stroke-width': '2.4' }, gScene);
+      addDot(B, '#15803d'); addDot(C, '#15803d'); addDot(A, '#15803d');
+      addText(sB.x - 4, sB.y + 18, 'B(0, 0)', '#15803d', 'end');
+      addText(sC.x + 6, sC.y + 18, 'C(2a, 0) = (' + MX.num(2 * a, 1) + ', 0)', '#15803d');
+      addText(sA.x, sA.y - 12, 'A(2b, 2c) = (' + MX.num(2 * b, 1) + ', ' + MX.num(2 * c, 1) + ')', '#15803d', 'middle');
+
+      if (stepIdx >= 2){
+        var sM = addDot(Mpt, '#2563eb', 6), sN = addDot(Npt, '#2563eb', 6);
+        addText(sM.x - 10, sM.y - 8, 'M(b, c)', '#2563eb', 'end');
+        addText(sN.x + 10, sN.y - 8, 'N(a+b, c)', '#2563eb');
+      }
+      if (stepIdx >= 3){
+        var sM2 = M.toSvg(Mpt.x, Mpt.y), sN2 = M.toSvg(Npt.x, Npt.y);
+        MX.svg('line', { x1: sM2.x, y1: sM2.y, x2: sN2.x, y2: sN2.y, stroke: '#dc2626', 'stroke-width': '3' }, gScene);
+      }
+
+      stepsHtml += '<div class="step-box' + (stepIdx === 1 ? ' active' : '') + '"><b>1. Place axes:</b> <i>B</i>(0, 0), <i>C</i>(2<i>a</i>, 0), <i>A</i>(2<i>b</i>, 2<i>c</i>).</div>';
+      if (stepIdx >= 2) stepsHtml += '<div class="step-box' + (stepIdx === 2 ? ' active' : '') + '"><b>2. Mid-points:</b> <i>M</i> = (<i>b</i>, <i>c</i>) = (' + MX.num(b, 1) + ', ' + MX.num(c, 1) + '), &nbsp;<i>N</i> = (<i>a</i> + <i>b</i>, <i>c</i>) = (' + MX.num(a + b, 1) + ', ' + MX.num(c, 1) + ').</div>';
+      if (stepIdx >= 3) stepsHtml += '<div class="step-box active"><b>3. Slopes &amp; length:</b> <i>m</i><sub><i>MN</i></sub> = ' + MX.frac('<i>c</i> &minus; <i>c</i>', '(<i>a</i>+<i>b</i>) &minus; <i>b</i>') + ' = 0 = <i>m</i><sub><i>BC</i></sub> &rArr; <b><i>MN</i> // <i>BC</i></b>.<br><i>MN</i> = (<i>a</i> + <i>b</i>) &minus; <i>b</i> = <i>a</i> = ' + MX.num(a, 1) + ' = &frac12;(2<i>a</i>) = <b>&frac12;<i>BC</i></b>.</div>';
+    } else if (proofIdx === 1){
+      // Isosceles Median perp Base: B(-a,0), C(a,0), A(0,b)
+      var aa = paramA, bb = paramB;
+      var B1 = { x: -aa, y: 0 }, C1 = { x: aa, y: 0 }, A1 = { x: 0, y: bb }, M1 = { x: 0, y: 0 };
+      var sB1 = M.toSvg(B1.x, B1.y), sC1 = M.toSvg(C1.x, C1.y), sA1 = M.toSvg(A1.x, A1.y), sM1 = M.toSvg(M1.x, M1.y);
+      MX.svg('polygon', { points: sB1.x + ',' + sB1.y + ' ' + sC1.x + ',' + sC1.y + ' ' + sA1.x + ',' + sA1.y, fill: '#f0fdf4', stroke: '#15803d', 'stroke-width': '2.4' }, gScene);
+      addDot(B1, '#15803d'); addDot(C1, '#15803d'); addDot(A1, '#15803d');
+      addText(sB1.x, sB1.y + 18, 'B(\u2212a, 0)', '#15803d', 'middle');
+      addText(sC1.x, sC1.y + 18, 'C(a, 0)', '#15803d', 'middle');
+      addText(sA1.x + 10, sA1.y - 6, 'A(0, b) = (0, ' + MX.num(bb, 1) + ')', '#15803d');
+
+      if (stepIdx >= 2){
+        addDot(M1, '#2563eb', 6);
+        addText(sM1.x + 10, sM1.y + 18, 'M(0, 0)', '#2563eb');
+      }
+      if (stepIdx >= 3){
+        MX.svg('line', { x1: sA1.x, y1: sA1.y, x2: sM1.x, y2: sM1.y, stroke: '#dc2626', 'stroke-width': '3' }, gScene);
+        rightAngleSquare(gScene, sM1.x, sM1.y, 1, 0, 0, -1, 12);
+      }
+
+      stepsHtml += '<div class="step-box' + (stepIdx === 1 ? ' active' : '') + '"><b>1. Symmetric axes:</b> <i>B</i>(&minus;<i>a</i>, 0), <i>C</i>(<i>a</i>, 0), <i>A</i>(0, <i>b</i>). Check: <i>AB</i> = <i>AC</i> = ' + MX.sqrt('<i>a</i><sup>2</sup> + <i>b</i><sup>2</sup>') + ' = ' + MX.num(Math.hypot(aa, bb), 2) + '.</div>';
+      if (stepIdx >= 2) stepsHtml += '<div class="step-box' + (stepIdx === 2 ? ' active' : '') + '"><b>2. Mid-point of <i>BC</i>:</b> <i>M</i> = (' + MX.frac('&minus;<i>a</i> + <i>a</i>', '2') + ', 0) = <b>(0, 0)</b>.</div>';
+      if (stepIdx >= 3) stepsHtml += '<div class="step-box active"><b>3. Perpendicularity:</b> <i>BC</i> lies on the <i>x</i>-axis (horizontal) and <i>AM</i> lies on the <i>y</i>-axis (vertical) &rArr; <b><i>AM</i> &perp; <i>BC</i></b>!</div>';
+    } else {
+      // Rhombus Diagonals perp: A(0,0), B(a,0), D(b,c) with b^2+c^2=a^2 => c = sqrt(a^2-b^2)
+      var ar = paramA;
+      var br = MX.clamp(paramB, 0.5, ar - 0.5);
+      var cr = Math.sqrt(ar * ar - br * br);
+      var Ar = { x: 0, y: 0 }, Br = { x: ar, y: 0 }, Dr = { x: br, y: cr }, Cr = { x: ar + br, y: cr };
+      var sAr = M.toSvg(Ar.x, Ar.y), sBr = M.toSvg(Br.x, Br.y), sCr = M.toSvg(Cr.x, Cr.y), sDr = M.toSvg(Dr.x, Dr.y);
+      MX.svg('polygon', { points: sAr.x + ',' + sAr.y + ' ' + sBr.x + ',' + sBr.y + ' ' + sCr.x + ',' + sCr.y + ' ' + sDr.x + ',' + sDr.y, fill: '#f0fdf4', stroke: '#15803d', 'stroke-width': '2.4' }, gScene);
+      addDot(Ar, '#15803d'); addDot(Br, '#15803d'); addDot(Cr, '#15803d'); addDot(Dr, '#15803d');
+      addText(sAr.x - 6, sAr.y + 18, 'A(0, 0)', '#15803d', 'end');
+      addText(sBr.x, sBr.y + 18, 'B(a, 0)', '#15803d', 'middle');
+      addText(sDr.x - 6, sDr.y - 10, 'D(b, c)', '#15803d', 'end');
+      addText(sCr.x + 8, sCr.y - 8, 'C(a+b, c)', '#15803d');
+
+      if (stepIdx >= 2){
+        MX.svg('line', { x1: sAr.x, y1: sAr.y, x2: sCr.x, y2: sCr.y, stroke: '#2563eb', 'stroke-width': '2.4' }, gScene);
+        MX.svg('line', { x1: sBr.x, y1: sBr.y, x2: sDr.x, y2: sDr.y, stroke: '#dc2626', 'stroke-width': '2.4' }, gScene);
+      }
+      if (stepIdx >= 3){
+        var midDiag = M.toSvg((ar + br) / 2, cr / 2);
+        rightAngleSquare(gScene, midDiag.x, midDiag.y, ar + br, -cr, br - ar, -cr, 11);
+      }
+
+      var mAC = cr / (ar + br), mBD = cr / (br - ar);
+      stepsHtml += '<div class="step-box' + (stepIdx === 1 ? ' active' : '') + '"><b>1. Rhombus axes:</b> <i>A</i>(0,0), <i>B</i>(<i>a</i>,0), <i>D</i>(<i>b</i>,<i>c</i>), <i>C</i>(<i>a</i>+<i>b</i>,<i>c</i>) with <i>AD</i> = <i>AB</i> &rArr; <b><i>b</i><sup>2</sup> + <i>c</i><sup>2</sup> = <i>a</i><sup>2</sup></b> (here <i>a</i>=' + MX.num(ar, 2) + ', <i>b</i>=' + MX.num(br, 2) + ', <i>c</i>=' + MX.num(cr, 2) + ').</div>';
+      if (stepIdx >= 2) stepsHtml += '<div class="step-box' + (stepIdx === 2 ? ' active' : '') + '"><b>2. Slopes of diagonals:</b> <span class="hl1"><i>m</i><sub><i>AC</i></sub></span> = ' + MX.frac('<i>c</i>', '<i>a</i> + <i>b</i>') + ' = ' + MX.num(mAC, 2) + ', &nbsp;<span class="hl2"><i>m</i><sub><i>BD</i></sub></span> = ' + MX.frac('<i>c</i>', '<i>b</i> &minus; <i>a</i>') + ' = ' + MX.num(mBD, 2) + '.</div>';
+      if (stepIdx >= 3) stepsHtml += '<div class="step-box active"><b>3. Product:</b> <i>m</i><sub><i>AC</i></sub> &middot; <i>m</i><sub><i>BD</i></sub> = ' + MX.frac('<i>c</i><sup>2</sup>', '<i>b</i><sup>2</sup> &minus; <i>a</i><sup>2</sup>') + ' = ' + MX.frac('<i>c</i><sup>2</sup>', '&minus;<i>c</i><sup>2</sup>') + ' = <b>&minus;1</b> (' + MX.num(mAC * mBD, 2) + ') &rArr; <b><i>AC</i> &perp; <i>BD</i></b>!</div>';
+    }
+
+    outEl.innerHTML = stepsHtml;
+  }
+
+  var proofDefs = ['1. Mid-point Theorem', '2. Isosceles Median \u22A5', '3. Rhombus Diagonals \u22A5'];
+  var pBtns = [];
+  var slA = MX.slider(ctlEl, { label: '<i>a</i>:', min: 1.5, max: 3.5, step: 0.5, value: paramA, silent: true, onInput: function(v){ paramA = v; render(); } });
+  var slB = MX.slider(ctlEl, { label: '<i>b</i>:', min: 0.5, max: 2.5, step: 0.5, value: paramB, silent: true, onInput: function(v){ paramB = v; render(); } });
+  var slC = MX.slider(ctlEl, { label: '<i>c</i>:', min: 1.5, max: 3, step: 0.5, value: paramC, silent: true, onInput: function(v){ paramC = v; render(); } });
+
+  function setSliderBounds(inp, min, max, val){
+    inp.min = String(min);
+    inp.max = String(max);
+    inp.value = String(val);
+    var out = inp.parentNode.querySelector('.sl-val');
+    if (out) out.textContent = String(val);
+  }
+
+  function syncSliders(){
+    if (proofIdx === 0){
+      paramA = MX.clamp(paramA, 1.5, 3.5);
+      paramB = MX.clamp(paramB, 0.5, 2.5);
+      setSliderBounds(slA, 1.5, 3.5, paramA);
+      setSliderBounds(slB, 0.5, 2.5, paramB);
+      setSliderBounds(slC, 1.5, 3, paramC);
+      slC.disabled = false;
+      slC.parentNode.style.display = '';
+    } else if (proofIdx === 1){
+      paramA = MX.clamp(paramA, 1.5, 3.5);
+      paramB = MX.clamp(paramB, 1, 4);
+      setSliderBounds(slA, 1.5, 3.5, paramA);
+      setSliderBounds(slB, 1, 4, paramB);
+      slC.disabled = true;
+      slC.parentNode.style.display = 'none';
+    } else {
+      paramA = MX.clamp(paramA, 3, 5);
+      paramB = MX.clamp(paramB, 0.5, 2.5);
+      setSliderBounds(slA, 3, 5, paramA);
+      setSliderBounds(slB, 0.5, 2.5, paramB);
+      slC.disabled = true;
+      slC.parentNode.style.display = 'none';
+    }
+  }
+
+  proofDefs.forEach(function(nm, idx){
+    var b = MX.el('button', { type: 'button', 'class': idx === proofIdx ? 'on' : '' }, nm);
+    b.addEventListener('click', function(){
+      proofIdx = idx;
+      pBtns.forEach(function(x, j){ x.className = j === proofIdx ? 'on' : ''; });
+      syncSliders();
+      render();
+    });
+    pBtns.push(b);
+    proofsEl.appendChild(b);
+  });
+
+  var sBtns = [];
+  [1, 2, 3].forEach(function(st){
+    var b = MX.el('button', { type: 'button', 'class': st === stepIdx ? 'ex-on' : '' }, 'Step ' + st);
+    b.addEventListener('click', function(){
+      stepIdx = st;
+      sBtns.forEach(function(x, j){ x.className = (j + 1) === stepIdx ? 'ex-on' : ''; });
+      render();
+    });
+    sBtns.push(b);
+    stepsEl.appendChild(b);
+  });
+
+  syncSliders();
+  render();
+}
+
+/* ---------- Quick Checks ---------- */
+function quizzes(){
+  MX.quiz('q8-1', [
+    { level: 1,
+      question_html: 'Find the distance between <span class="math"><i>A</i>(&minus;2, 3)</span> and <span class="math"><i>B</i>(4, 3)</span>.',
+      answer: 6, unit_html: 'units',
+      solution_html: 'Since both points have the same <i>y</i>-coordinate 3, <span class="math"><i>AB</i> = |4 &minus; (&minus;2)| = 6</span>.' },
+    { level: 1,
+      question_html: 'Find the distance between <span class="math"><i>P</i>(&minus;1, 2)</span> and <span class="math"><i>Q</i>(2, 6)</span>.',
+      options: ['3', '4', '5', '7'],
+      answer: 2,
+      solution_html: '<span class="math"><i>PQ</i> = <span class="sqrt">&radic;<span>(2 &minus; (&minus;1))<sup>2</sup> + (6 &minus; 2)<sup>2</sup></span></span> = <span class="sqrt">&radic;<span>3<sup>2</sup> + 4<sup>2</sup></span></span> = <span class="sqrt">&radic;<span>25</span></span> = 5</span>.' },
+    { level: 2,
+      question_html: 'Find the exact distance between <span class="math"><i>A</i>(3, &minus;2)</span> and <span class="math"><i>B</i>(&minus;1, 4)</span>.',
+      options: ['<span class="math">2<span class="sqrt">&radic;<span>13</span></span></span>', '<span class="math"><span class="sqrt">&radic;<span>20</span></span></span>', '<span class="math"><span class="sqrt">&radic;<span>10</span></span></span>', '10'],
+      answer: 0,
+      solution_html: '<span class="math"><i>AB</i> = <span class="sqrt">&radic;<span>(&minus;1 &minus; 3)<sup>2</sup> + (4 &minus; (&minus;2))<sup>2</sup></span></span> = <span class="sqrt">&radic;<span>16 + 36</span></span> = <span class="sqrt">&radic;<span>52</span></span> = 2<span class="sqrt">&radic;<span>13</span></span></span>.' },
+    { level: 2,
+      question_html: 'Point <span class="math"><i>P</i>(<i>k</i>, 1)</span> is equidistant from <span class="math"><i>A</i>(1, 4)</span> and <span class="math"><i>B</i>(5, 2)</span>. Find <span class="math"><i>k</i></span>.',
+      options: ['1', '2', '3', '4'],
+      answer: 1,
+      solution_html: '<span class="math"><i>PA</i><sup>2</sup> = <i>PB</i><sup>2</sup> &rArr; (<i>k</i> &minus; 1)<sup>2</sup> + (1 &minus; 4)<sup>2</sup> = (<i>k</i> &minus; 5)<sup>2</sup> + (1 &minus; 2)<sup>2</sup> &rArr; <i>k</i><sup>2</sup> &minus; 2<i>k</i> + 10 = <i>k</i><sup>2</sup> &minus; 10<i>k</i> + 26 &rArr; 8<i>k</i> = 16 &rArr; <i>k</i> = 2</span>.' }
+  ]);
+
+  MX.quiz('q8-2', [
+    { level: 1,
+      question_html: 'Find the slope of the straight line passing through <span class="math">(1, 5)</span> and <span class="math">(4, &minus;1)</span>.',
+      options: ['2', '<span class="frac"><span>1</span><span>2</span></span>', '&minus;<span class="frac"><span>1</span><span>2</span></span>', '&minus;2'],
+      answer: 3,
+      solution_html: '<span class="math"><i>m</i> = <span class="frac"><span>&minus;1 &minus; 5</span><span>4 &minus; 1</span></span> = <span class="frac"><span>&minus;6</span><span>3</span></span> = &minus;2</span>.' },
+    { level: 1,
+      question_html: 'A straight line cuts the <i>x</i>-axis at <span class="math">(6, 0)</span> and the <i>y</i>-axis at <span class="math">(0, &minus;4)</span>. What are its <i>x</i>-intercept and <i>y</i>-intercept?',
+      options: ['<i>x</i>-intercept = 6, <i>y</i>-intercept = &minus;4', '<i>x</i>-intercept = (6, 0), <i>y</i>-intercept = (0, &minus;4)', '<i>x</i>-intercept = &minus;4, <i>y</i>-intercept = 6', '<i>x</i>-intercept = &minus;6, <i>y</i>-intercept = 4'],
+      answer: 0,
+      solution_html: 'Intercepts are scalar values (not coordinate pairs): the <i>x</i>-intercept is 6 and the <i>y</i>-intercept is &minus;4.' },
+    { level: 2,
+      question_html: 'The three points <span class="math"><i>A</i>(&minus;2, 1)</span>, <span class="math"><i>B</i>(1, 3)</span>, and <span class="math"><i>C</i>(7, <i>k</i>)</span> are collinear. Find <span class="math"><i>k</i></span>.',
+      answer: 7,
+      solution_html: '<span class="math"><i>m</i><sub><i>AB</i></sub> = <span class="frac"><span>3 &minus; 1</span><span>1 &minus; (&minus;2)</span></span> = <span class="frac"><span>2</span><span>3</span></span></span>. Equating <span class="math"><i>m</i><sub><i>BC</i></sub> = <span class="frac"><span><i>k</i> &minus; 3</span><span>7 &minus; 1</span></span> = <span class="frac"><span>2</span><span>3</span></span> &rArr; <i>k</i> &minus; 3 = 4 &rArr; <i>k</i> = 7</span>.' },
+    { level: 2,
+      question_html: 'Which statement is TRUE about the vertical line passing through <span class="math">(5, &minus;2)</span> and <span class="math">(5, 4)</span>?',
+      options: ['Slope is 0 and <i>y</i>-intercept is 5', 'Slope is undefined and <i>x</i>-intercept is 5', 'Slope is 1 and <i>x</i>-intercept is (5, 0)', 'Slope is undefined and <i>y</i>-intercept is 5'],
+      answer: 1,
+      solution_html: 'Since <span class="math"><i>x</i><sub>2</sub> &minus; <i>x</i><sub>1</sub> = 5 &minus; 5 = 0</span>, the slope is undefined. It cuts the <i>x</i>-axis at (5, 0), so its <i>x</i>-intercept is 5 (and it has no <i>y</i>-intercept).' }
+  ]);
+
+  MX.quiz('q8-3', [
+    { level: 1,
+      question_html: 'Line <span class="math"><i>L</i><sub>1</sub></span> has slope <span class="math">&minus;<span class="frac"><span>3</span><span>4</span></span></span>. What is the slope of a line <span class="math"><i>L</i><sub>2</sub></span> perpendicular to <span class="math"><i>L</i><sub>1</sub></span>?',
+      options: ['&minus;<span class="frac"><span>4</span><span>3</span></span>', '&minus;<span class="frac"><span>3</span><span>4</span></span>', '<span class="frac"><span>4</span><span>3</span></span>', '<span class="frac"><span>3</span><span>4</span></span>'],
+      answer: 2,
+      solution_html: '<span class="math"><i>m</i><sub>1</sub> &middot; <i>m</i><sub>2</sub> = &minus;1 &rArr; (&minus;<span class="frac"><span>3</span><span>4</span></span>) <i>m</i><sub>2</sub> = &minus;1 &rArr; <i>m</i><sub>2</sub> = <span class="frac"><span>4</span><span>3</span></span></span>.' },
+    { level: 1,
+      question_html: 'Line <span class="math"><i>AB</i></span> joins <span class="math"><i>A</i>(2, &minus;1)</span> and <span class="math"><i>B</i>(5, 5)</span>. Line <span class="math"><i>CD</i></span> joins <span class="math"><i>C</i>(&minus;1, 3)</span> and <span class="math"><i>D</i>(1, <i>k</i>)</span>. If <span class="math"><i>AB</i> // <i>CD</i></span>, find <span class="math"><i>k</i></span>.',
+      options: ['4', '5', '6', '7'],
+      answer: 3,
+      solution_html: '<span class="math"><i>m</i><sub><i>AB</i></sub> = <span class="frac"><span>5 &minus; (&minus;1)</span><span>5 &minus; 2</span></span> = 2</span>. Since <span class="math"><i>AB</i> // <i>CD</i></span>, <span class="math"><span class="frac"><span><i>k</i> &minus; 3</span><span>1 &minus; (&minus;1)</span></span> = 2 &rArr; <i>k</i> &minus; 3 = 4 &rArr; <i>k</i> = 7</span>.' },
+    { level: 2,
+      question_html: 'Given <span class="math"><i>P</i>(&minus;2, 4)</span>, <span class="math"><i>Q</i>(2, 2)</span>, and <span class="math"><i>R</i>(4, <i>k</i>)</span>. If <span class="math"><i>PQ</i> &perp; <i>QR</i></span>, find <span class="math"><i>k</i></span>.',
+      answer: 6,
+      solution_html: '<span class="math"><i>m</i><sub><i>PQ</i></sub> = <span class="frac"><span>2 &minus; 4</span><span>2 &minus; (&minus;2)</span></span> = &minus;<span class="frac"><span>1</span><span>2</span></span></span>. So <span class="math"><i>m</i><sub><i>QR</i></sub> = 2 &rArr; <span class="frac"><span><i>k</i> &minus; 2</span><span>4 &minus; 2</span></span> = 2 &rArr; <i>k</i> = 6</span>.' },
+    { level: 2,
+      question_html: 'Line <span class="math"><i>L</i><sub>1</sub></span> passes through <span class="math">(3, &minus;2)</span> and <span class="math">(3, 7)</span>. Which line is perpendicular to <span class="math"><i>L</i><sub>1</sub></span>?',
+      options: ['A line passing through (1, 4) and (5, 4)', 'A line passing through (0, 2) and (0, 8)', 'A line with slope 1', 'A line with slope &minus;1'],
+      answer: 0,
+      solution_html: '<span class="math"><i>L</i><sub>1</sub></span> is vertical (both <i>x</i>-coordinates are 3), so a perpendicular line must be horizontal (<span class="math"><i>m</i> = 0</span>), such as the line through (1, 4) and (5, 4).' }
+  ]);
+
+  MX.quiz('q8-4', [
+    { level: 1,
+      question_html: 'Find the coordinates of the mid-point of <span class="math"><i>A</i>(&minus;5, 8)</span> and <span class="math"><i>B</i>(3, &minus;2)</span>.',
+      options: ['(&minus;4, 5)', '(&minus;1, 3)', '(4, &minus;5)', '(&minus;2, 6)'],
+      answer: 1,
+      solution_html: '<span class="math"><i>M</i> = (<span class="frac"><span>&minus;5 + 3</span><span>2</span></span>, <span class="frac"><span>8 + (&minus;2)</span><span>2</span></span>) = (&minus;1, 3)</span>.' },
+    { level: 1,
+      question_html: '<span class="math"><i>M</i>(4, &minus;3)</span> is the mid-point of <span class="math"><i>PQ</i></span>. If <span class="math"><i>P</i></span> is <span class="math">(1, 2)</span>, find the <i>y</i>-coordinate of <span class="math"><i>Q</i></span>.',
+      answer: -8,
+      solution_html: '<span class="math"><span class="frac"><span>2 + <i>y</i></span><span>2</span></span> = &minus;3 &rArr; 2 + <i>y</i> = &minus;6 &rArr; <i>y</i> = &minus;8</span>.' },
+    { level: 2,
+      question_html: '<span class="pill">NF</span> Point <span class="math"><i>P</i></span> divides <span class="math"><i>AB</i></span> internally in the ratio <span class="math"><i>AP</i> : <i>PB</i> = 1 : 3</span>, where <span class="math"><i>A</i>(&minus;2, 6)</span> and <span class="math"><i>B</i>(6, &minus;2)</span>. Find the coordinates of <span class="math"><i>P</i></span>.',
+      options: ['(4, 0)', '(2, 2)', '(0, 4)', '(3, 1)'],
+      answer: 2,
+      solution_html: 'With <span class="math"><i>r</i> = 1, <i>s</i> = 3</span>: <span class="math"><i>x</i> = <span class="frac"><span>3(&minus;2) + 1(6)</span><span>1 + 3</span></span> = 0</span>, <span class="math"><i>y</i> = <span class="frac"><span>3(6) + 1(&minus;2)</span><span>1 + 3</span></span> = 4</span>. So <span class="math"><i>P</i> = (0, 4)</span>.' },
+    { level: 2,
+      question_html: '<span class="pill">NF</span> Point <span class="math"><i>P</i>(2, 0)</span> lies on the line segment joining <span class="math"><i>A</i>(&minus;1, 6)</span> and <span class="math"><i>B</i>(4, &minus;4)</span>. Find <span class="math"><i>AP</i> : <i>PB</i></span>.',
+      options: ['2 : 3', '1 : 2', '3 : 1', '3 : 2'],
+      answer: 3,
+      solution_html: 'Let <span class="math"><i>AP</i> : <i>PB</i> = <i>r</i> : <i>s</i></span>. Using the <i>x</i>-coordinate: <span class="math"><span class="frac"><span>&minus;<i>s</i> + 4<i>r</i></span><span><i>r</i> + <i>s</i></span></span> = 2 &rArr; &minus;<i>s</i> + 4<i>r</i> = 2<i>r</i> + 2<i>s</i> &rArr; 2<i>r</i> = 3<i>s</i> &rArr; <i>r</i> : <i>s</i> = 3 : 2</span>.' }
+  ]);
+
+  MX.quiz('q8-5', [
+    { level: 1,
+      question_html: 'To prove a property about the <strong>mid-point</strong> of side <span class="math"><i>AB</i></span> of <span class="math">△<i>OAB</i></span> using coordinate geometry, which vertex placement avoids fractions best?',
+      options: [
+        '<span class="math"><i>O</i>(0, 0), <i>A</i>(2<i>a</i>, 2<i>b</i>), <i>B</i>(2<i>c</i>, 0)</span>',
+        '<span class="math"><i>O</i>(0, 0), <i>A</i>(<i>a</i>, <i>b</i>), <i>B</i>(<i>c</i>, 0)</span>',
+        '<span class="math"><i>O</i>(1, 1), <i>A</i>(<i>a</i>, <i>b</i>), <i>B</i>(<i>c</i>, 1)</span>',
+        '<span class="math"><i>O</i>(0, 0), <i>A</i>(<i>a</i>/2, <i>b</i>/2), <i>B</i>(<i>c</i>, 0)</span>'
+      ],
+      answer: 0,
+      solution_html: 'Using even multiples <span class="math">2<i>a</i>, 2<i>b</i>, 2<i>c</i></span> makes mid-point coordinates like <span class="math">(<i>a</i> + <i>c</i>, <i>b</i>)</span> fraction-free.' },
+    { level: 1,
+      question_html: 'In a coordinate proof, a quadrilateral <span class="math"><i>ABCD</i></span> satisfies <span class="math"><i>m</i><sub><i>AB</i></sub> = <i>m</i><sub><i>CD</i></sub></span>, <span class="math"><i>m</i><sub><i>BC</i></sub> = <i>m</i><sub><i>DA</i></sub></span>, and <span class="math"><i>m</i><sub><i>AB</i></sub> &middot; <i>m</i><sub><i>BC</i></sub> = &minus;1</span>. What have you proved <span class="math"><i>ABCD</i></span> to be?',
+      options: ['A general trapezium', 'A rectangle', 'A rhombus (without right angles)', 'A kite'],
+      answer: 1,
+      solution_html: 'Equal slopes on both pairs of opposite sides prove <span class="math"><i>ABCD</i></span> is a parallelogram; <span class="math"><i>m</i><sub><i>AB</i></sub> &middot; <i>m</i><sub><i>BC</i></sub> = &minus;1</span> proves <span class="math"><i>AB</i> &perp; <i>BC</i></span>, so it is a rectangle.' },
+    { level: 2,
+      question_html: 'In a coordinate proof for <span class="math">△<i>ABC</i></span>, we place <span class="math"><i>B</i>(&minus;2<i>a</i>, 0)</span>, <span class="math"><i>C</i>(2<i>a</i>, 0)</span>, and <span class="math"><i>A</i>(0, 2<i>b</i>)</span>. If <span class="math"><i>N</i></span> is the mid-point of <span class="math"><i>AC</i></span>, what are the coordinates of <span class="math"><i>N</i></span>?',
+      options: ['(&minus;<i>a</i>, <i>b</i>)', '(0, <i>b</i>)', '(<i>a</i>, <i>b</i>)', '(2<i>a</i>, <i>b</i>)'],
+      answer: 2,
+      solution_html: '<span class="math"><i>N</i> = (<span class="frac"><span>0 + 2<i>a</i></span><span>2</span></span>, <span class="frac"><span>2<i>b</i> + 0</span><span>2</span></span>) = (<i>a</i>, <i>b</i>)</span>.' },
+    { level: 2,
+      question_html: 'A parallelogram has vertices <span class="math"><i>O</i>(0, 0)</span>, <span class="math"><i>A</i>(<i>a</i>, 0)</span>, <span class="math"><i>B</i>(<i>a</i> + <i>b</i>, <i>c</i>)</span>, and <span class="math"><i>C</i>(<i>b</i>, <i>c</i>)</span> where <span class="math"><i>a</i><sup>2</sup> = <i>b</i><sup>2</sup> + <i>c</i><sup>2</sup></span> (<span class="math"><i>a</i>, <i>c</i> &gt; 0</span>). Which step proves that <span class="math"><i>OABC</i></span> is a <strong>rhombus</strong>?',
+      options: [
+        'Mid-point of <i>OB</i> = Mid-point of <i>AC</i>',
+        '<span class="math"><i>m</i><sub><i>OA</i></sub> = <i>m</i><sub><i>CB</i></sub> = 0</span>',
+        '<span class="math"><i>OC</i> = <i>AB</i> = <span class="sqrt">&radic;<span><i>b</i><sup>2</sup> + <i>c</i><sup>2</sup></span></span></span>',
+        '<span class="math"><i>OA</i> = <i>a</i></span> and <span class="math"><i>OC</i> = <span class="sqrt">&radic;<span><i>b</i><sup>2</sup> + <i>c</i><sup>2</sup></span></span> = <i>a</i></span>, so adjacent sides are equal'
+      ],
+      answer: 3,
+      solution_html: 'Since <span class="math"><i>OABC</i></span> is already a parallelogram, showing one pair of adjacent sides are equal (<span class="math"><i>OA</i> = <i>OC</i> = <i>a</i></span>) proves it is a rhombus.' }
+  ]);
+}
+
+[ex81a, ex82a, ex83a, ex84a, ex85a, quizzes].forEach(function(f){ try { f(); } catch (e) { MX.reportError(f.name + ': ' + e.message); } });
+})();
+</script>
+</body>
+</html>

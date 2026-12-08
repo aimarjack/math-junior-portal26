@@ -1,0 +1,1822 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<script>(function(){try{var t=localStorage.getItem('f2math:theme');if(t==='light'||t==='dark'){document.querySelector('meta[name="color-scheme"]').content=t;}}catch(e){}})();</script>
+<title>Chapter 4 – Percentages (II) | S3 Mathematics Interactive</title>
+<meta name="description" content="Interactive S3 Mathematics chapter on Percentages (II): successive and component percentage changes, constant-rate growth and depreciation, simple and compound interest, and Hong Kong Salaries Tax.">
+<style>
+/* =====================================================================
+   F2 MATH INTERACTIVE — SHARED DESIGN SYSTEM v1
+   Keep this <style> block IDENTICAL in every chapter (copy verbatim).
+   Chapter-specific CSS goes in a SECOND <style> block below it.
+   ===================================================================== */
+:root{
+  color-scheme:light dark;
+  accent-color:var(--explore);
+  --bg:#f5f7fb;--bg:light-dark(#f5f7fb,#0b1120);
+  --card:#ffffff;--card:light-dark(#ffffff,#131c31);
+  --surface:#ffffff;--surface:light-dark(#ffffff,#1a243b);
+  --surface-2:#f8fafc;--surface-2:light-dark(#f8fafc,#162033);
+  --ink:#1e293b;--ink:light-dark(#1e293b,#e2e8f0);
+  --muted:#64748b;--muted:light-dark(#64748b,#94a3b8);
+  --line:#e2e8f0;--line:light-dark(#e2e8f0,#293548);
+  --border-strong:#cbd5e1;--border-strong:light-dark(#cbd5e1,#3b4a64);
+  --nav-bg:rgba(255,255,255,.96);--nav-bg:light-dark(rgba(255,255,255,.96),rgba(19,28,49,.94));
+  --brand:#2563eb;--brand:light-dark(#2563eb,#60a5fa);
+  --brand-btn:#2563eb;--brand-btn:light-dark(#2563eb,#1d4ed8);
+  --brand-ink:#1e40af;--brand-ink:light-dark(#1e40af,#93c5fd);
+  --tint:#eff6ff;--tint:light-dark(#eff6ff,#172554);
+  --ok:#15803d;--ok:light-dark(#15803d,#4ade80);
+  --ok-bg:#dcfce7;--ok-bg:light-dark(#dcfce7,#14532d);
+  --bad:#b91c1c;--bad:light-dark(#b91c1c,#f87171);
+  --bad-bg:#fee2e2;--bad-bg:light-dark(#fee2e2,#450a0a);
+  --warn:#b45309;--warn:light-dark(#b45309,#fbbf24);
+  --warn-bg:#fef3c7;--warn-bg:light-dark(#fef3c7,#451a03);
+  --explore:#7c3aed;--explore:light-dark(#7c3aed,#a78bfa);
+  --explore-btn:#7c3aed;--explore-btn:light-dark(#7c3aed,#6d28d9);
+  --explore-bg:#f5f3ff;--explore-bg:light-dark(#f5f3ff,#1e1635);
+  --explore-border:#ddd6fe;--explore-border:light-dark(#ddd6fe,#4c1d95);
+  --think-border:#e9d5ff;--think-border:light-dark(#e9d5ff,#5b21b6);
+  --ggb:#0f766e;--ggb:light-dark(#0f766e,#2dd4bf);
+  --ggb-btn:#0f766e;--ggb-btn:light-dark(#0f766e,#0f766e);
+  --ggb-bg:#f0fdfa;--ggb-bg:light-dark(#f0fdfa,#0d2b2a);
+  --ggb-border:#99f6e4;--ggb-border:light-dark(#99f6e4,#115e59);
+  --lv1-bg:#e0f2fe;--lv1-bg:light-dark(#e0f2fe,#0c4a6e);
+  --lv1-ink:#075985;--lv1-ink:light-dark(#075985,#bae6fd);
+  --lv2-bg:#fae8ff;--lv2-bg:light-dark(#fae8ff,#581c87);
+  --lv2-ink:#86198f;--lv2-ink:light-dark(#86198f,#f5d0fe);
+  --c1:#2563eb;--c2:#dc2626;--c3:#16a34a;--c4:#d97706;--c5:#7c3aed;--c6:#0891b2;
+  --ch:#2563eb;--ch2:#7c3aed;
+  --radius:14px;
+  --shadow:0 1px 2px rgba(15,23,42,.06),0 6px 20px rgba(15,23,42,.06);
+  --shadow:light-dark(0 1px 2px rgba(15,23,42,.06),0 6px 20px rgba(15,23,42,.06),0 1px 3px rgba(0,0,0,.45),0 8px 24px rgba(0,0,0,.4));
+}
+:root:has(> head > meta[name="color-scheme"][content="dark"]){color-scheme:dark}
+:root:has(> head > meta[name="color-scheme"][content="light"]){color-scheme:light}
+*{box-sizing:border-box}
+html{scroll-padding-top:70px;font-size:100%}
+@media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+body{margin:0;font-family:"Segoe UI",system-ui,-apple-system,"Noto Sans TC","Microsoft JhengHei",sans-serif;background:var(--bg);color:var(--ink);line-height:1.65}
+a{color:var(--brand)}
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible,[tabindex]:focus-visible{outline:2.5px solid var(--brand);outline-offset:2px}
+.skip-link{position:fixed;left:-9999px;top:8px;z-index:100;background:var(--brand-btn);color:#fff;padding:8px 14px;border-radius:10px;text-decoration:none;font-weight:600}
+.skip-link:focus-visible{left:12px}
+.wrap{max-width:1080px;margin:0 auto;padding:0 18px}
+h1,h2,h3,h4{line-height:1.3;margin:0 0 .5em}
+h1,h2,h3{text-wrap:balance}
+p{margin:.5em 0}
+.hero .lead,.obj,.concept p,.explore .task,.think{text-wrap:pretty}
+/* ---------- top bar & hero ---------- */
+.top{background:#0f172a;color:#e2e8f0;font-size:.85rem}
+.top-in{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:44px;flex-wrap:wrap;padding:6px 0}
+.top a{color:#e2e8f0;text-decoration:none}
+.top a:hover{text-decoration:underline}
+.tools{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.prog-pill{background:rgba(255,255,255,.12);border-radius:999px;padding:2px 10px;white-space:nowrap}
+.hero{background:linear-gradient(135deg,var(--ch),var(--ch2));color:#fff;padding:34px 0 30px}
+.hero .kicker{opacity:.85;font-size:.85rem;letter-spacing:.04em;text-transform:uppercase;margin:0}
+.hero h1{font-size:2rem;margin:.2em 0 .3em}
+.hero .zh{font-weight:500;opacity:.85;font-size:.75em;margin-left:.4em}
+.hero .lead{max-width:760px;opacity:.95}
+.objectives{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.25);border-radius:var(--radius);padding:12px 18px;margin-top:16px}
+.objectives h3{font-size:1rem;margin:0 0 .3em}
+.objectives ul{margin:0;padding-left:1.2em}
+/* ---------- section nav ---------- */
+.secnav{position:sticky;top:0;z-index:20;background:var(--nav-bg);backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
+.secnav .wrap{display:flex;gap:6px;overflow-x:auto;padding-top:8px;padding-bottom:8px;scrollbar-width:thin}
+#secnav-in{scroll-target-group:auto}
+.secnav a{flex:0 0 auto;text-decoration:none;color:var(--muted);font-size:.85rem;padding:5px 12px;border-radius:999px;border:1px solid var(--line);background:var(--surface);white-space:nowrap}
+.secnav a:hover{color:var(--ink);border-color:var(--border-strong)}
+.secnav a:is(:target-current,.on){background:var(--ch);border-color:var(--ch);color:#fff}
+/* ---------- sections ---------- */
+main{padding:22px 0 40px}
+.sec{background:var(--card);border-radius:var(--radius);box-shadow:var(--shadow);padding:24px 26px;margin:0 0 26px}
+main>.sec:not(:first-child){content-visibility:auto;contain-intrinsic-size:auto 48rem}
+.sec-head{display:flex;align-items:center;gap:12px;border-bottom:2px solid var(--line);padding-bottom:10px;margin-bottom:12px}
+.sec-no{background:var(--ch);color:#fff;font-weight:700;border-radius:10px;padding:4px 10px;font-size:1.05rem}
+.sec-head h2{margin:0;font-size:1.45rem}
+.obj{color:var(--muted);font-size:.92rem;margin-top:0}
+.sub{margin-top:22px}
+.sub>h3{font-size:1.15rem;display:flex;align-items:center;gap:8px}
+.tag{display:inline-grid;place-items:center;width:1.7em;height:1.7em;border-radius:8px;background:var(--tint);color:var(--brand-ink);font-size:.85em}
+/* ---------- content boxes ---------- */
+.concept{background:var(--tint);border-left:5px solid var(--brand);border-radius:10px;padding:12px 16px;margin:12px 0}
+.concept h4{color:var(--brand-ink);margin:0 0 .3em;font-size:1rem}
+.concept h4::before{content:"\1F4A1  "}
+.note{background:var(--warn-bg);border-left:5px solid var(--warn);border-radius:10px;padding:10px 16px;margin:12px 0;font-size:.95rem}
+.example{border:1px dashed var(--border-strong);border-radius:10px;padding:12px 16px;margin:12px 0}
+.example h4{margin:0 0 .3em;font-size:1rem}
+.explore{container-type:inline-size;background:var(--explore-bg);border:1px solid var(--explore-border);border-radius:var(--radius);padding:16px 18px;margin:16px 0}
+.explore>h4{color:var(--explore);margin:0 0 .3em;font-size:1.05rem}
+.explore>h4::before{content:"\1F50D  "}
+.explore .task{margin-top:0}
+.think{background:var(--surface);border-radius:10px;padding:8px 12px;border:1px solid var(--think-border);font-size:.95rem}
+.think::before{content:"\1F914  Think: ";font-weight:600;color:var(--explore)}
+.stage{margin:12px 0;display:flex;flex-wrap:wrap;gap:14px;align-items:flex-start}
+.stage svg,.stage canvas{width:100%;max-width:640px;height:auto;background:#ffffff;color:#1e293b;border:1px solid var(--line);border-radius:10px;touch-action:none;user-select:none;-webkit-user-select:none}
+.stage .side{flex:1 1 220px;min-width:200px}
+@container (max-width:560px){.stage{flex-direction:column}.stage .side{width:100%}}
+.controls{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;margin:10px 0}
+.slider{display:flex;align-items:center;gap:8px;font-size:.95rem}
+.sl-lab{white-space:nowrap}
+.slider input[type=range]{width:145px;max-width:100%;accent-color:var(--explore)}
+.sl-val{min-width:3.2em;font-weight:600;font-variant-numeric:tabular-nums;white-space:nowrap}
+.readout{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:10px 14px;font-variant-numeric:tabular-nums;margin:8px 0}
+.readout table{border-collapse:collapse}
+.readout td,.readout th{padding:3px 10px;border-bottom:1px solid var(--line);text-align:left}
+.btn{font:inherit;font-size:.9rem;cursor:pointer;border:1px solid var(--brand-btn);background:var(--brand-btn);color:#fff;border-radius:9px;padding:6px 14px;text-decoration:none;display:inline-flex;align-items:center;gap:6px}
+.btn:hover{filter:brightness(1.08)}
+.btn.ghost{background:var(--surface);color:var(--brand)}
+.btn.sm{padding:2px 9px;font-size:.8rem}
+.top .btn.ghost{background:transparent;color:#e2e8f0;border-color:#475569}
+input[type=number],input[type=text],select{font:inherit;padding:5px 8px;border:1px solid var(--border-strong);border-radius:8px;background:var(--surface);color:var(--ink)}
+input[type=number]{width:7em}
+.ok-text{color:var(--ok);font-weight:600}.bad-text{color:var(--bad);font-weight:600}
+.pill{display:inline-block;padding:1px 9px;border-radius:999px;background:var(--tint);color:var(--brand-ink);font-size:.82rem}
+details.hint{margin:8px 0;background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:6px 12px}
+details.hint summary{cursor:pointer;font-weight:600;color:var(--brand-ink)}
+@media (prefers-reduced-motion:no-preference){
+  details.hint::details-content{interpolate-size:allow-keywords;block-size:0;overflow:clip;transition:block-size .22s ease,content-visibility .22s allow-discrete}
+  details.hint[open]::details-content{block-size:auto}
+}
+table.data{border-collapse:collapse;margin:8px 0;background:var(--surface)}
+table.data th,table.data td{border:1px solid var(--border-strong);padding:4px 10px;text-align:center}
+table.data th{background:var(--surface-2)}
+/* ---------- SVG drawing conventions ---------- */
+.handle{fill:var(--brand);stroke:#fff;stroke-width:2.5;cursor:grab;filter:drop-shadow(0 1px 2px rgba(0,0,0,.35))}
+.handle:hover{fill:var(--brand-ink)}
+.handle.dragging{cursor:grabbing}
+.lbl{font:600 15px "Times New Roman",serif;font-style:italic;fill:#1e293b;pointer-events:none}
+.lbl-s{font:13px "Segoe UI",sans-serif;fill:#64748b;pointer-events:none}
+.gridline{stroke:#eef2f7;stroke-width:1}
+.axis{stroke:#94a3b8;stroke-width:1.3}
+/* ---------- PURE HTML MATH TYPOGRAPHY ---------- */
+.math{font-family:"Cambria Math","Cambria","Times New Roman",serif;font-size:1.06em;white-space:nowrap}
+.math i,i.v{font-family:"Times New Roman",serif;font-style:italic}
+.eq{display:block;text-align:center;margin:.7em 0;font-family:"Cambria Math","Cambria","Times New Roman",serif;font-size:1.12em;line-height:2}
+.frac{display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;margin:0 .12em;line-height:1.2;font-size:.95em}
+.frac>span{display:block;padding:0 .25em;text-align:center}
+.frac>span:first-child{border-bottom:1.5px solid currentColor}
+.sqrt{white-space:nowrap}
+.sqrt>span{border-top:1.5px solid currentColor;padding:0 .12em;margin-left:.05em}
+.box{display:inline-block;min-width:1.6em;border:1.5px dashed var(--border-strong);border-radius:4px;text-align:center;padding:0 .2em}
+.hl1{color:var(--c1);font-weight:600}.hl2{color:var(--c2);font-weight:600}.hl3{color:var(--c3);font-weight:600}.hl4{color:var(--c4);font-weight:600}
+/* ---------- GeoGebra cards ---------- */
+.ggb-card{background:var(--ggb-bg);border:1px solid var(--ggb-border);border-radius:var(--radius);padding:14px 16px;margin:16px 0}
+.ggb-head{display:flex;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:4px}
+.ggb-badge{background:var(--ggb-btn);color:#fff;font-size:.72rem;font-weight:700;letter-spacing:.04em;border-radius:6px;padding:2px 7px;text-transform:uppercase}
+.ggb-by{color:var(--muted);font-size:.85rem}
+.ggb-task{font-size:.95rem}
+.ggb-actions{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:8px}
+.ggb-card .btn{background:var(--ggb-btn);border-color:var(--ggb-btn);color:#fff}
+.ggb-card .btn.ghost{background:var(--surface);color:var(--ggb)}
+.ggb-note{color:var(--muted);font-size:.8rem}
+.ggb-frame{margin-top:12px;overflow:hidden;background:#ffffff;border:1px solid var(--line);border-radius:10px;position:relative;max-width:100%}
+.ggb-frame iframe{display:block;border:0;max-width:none;transform-origin:0 0}
+.ggb-scale-note{font-size:.78rem;color:var(--muted);margin-top:6px}
+/* ---------- Quick-check quiz ---------- */
+.quiz{border:1px solid var(--line);border-radius:var(--radius);padding:14px 16px;margin:18px 0;background:var(--surface-2)}
+.quiz-head{font-weight:700;color:var(--ok);margin-bottom:6px}
+.q-item{border-top:1px solid var(--line);padding:12px 0}
+.q-item:first-of-type{border-top:0}
+.q-top{display:flex;gap:8px;align-items:center;margin-bottom:4px}
+.q-no{font-weight:700;color:var(--muted)}
+.lv{font-size:.72rem;font-weight:700;border-radius:6px;padding:1px 7px}
+.lv1{background:var(--lv1-bg);color:var(--lv1-ink)}.lv2{background:var(--lv2-bg);color:var(--lv2-ink)}
+.q-item.done .q-no::after{content:" \2714";color:var(--ok)}
+.q-opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:8px;margin-top:8px}
+.q-opt{font:inherit;text-align:left;display:flex;gap:8px;align-items:center;background:var(--surface);border:1.5px solid var(--border-strong);border-radius:10px;padding:8px 12px;cursor:pointer;color:var(--ink)}
+.q-opt:hover:not(:disabled){border-color:var(--brand)}
+.q-opt:disabled{cursor:default}
+.q-letter{font-weight:700;color:var(--muted)}
+.q-opt.right{border-color:var(--ok);background:var(--ok-bg)}
+.q-opt.wrong{border-color:var(--bad);background:var(--bad-bg);opacity:.8}
+.q-input{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:8px}
+.q-fb{margin-top:8px;font-weight:600}
+.q-fb.ok{color:var(--ok)}.q-fb.bad{color:var(--bad)}
+.q-sol{margin-top:8px;background:var(--surface);border-left:4px solid var(--ok);border-radius:8px;padding:8px 12px;font-size:.95rem}
+.q-show{margin-left:4px}
+/* ---------- footer ---------- */
+.foot{border-top:1px solid var(--line);background:var(--card);padding:18px 0;font-size:.9rem}
+.foot .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
+#mx-errors{position:fixed;bottom:10px;left:10px;right:10px;background:var(--bad);color:#fff;padding:8px 12px;border-radius:8px;font:13px monospace;z-index:99}
+@media (max-width:640px){.sec{padding:18px 14px}.hero h1{font-size:1.55rem}.slider input[type=range]{width:130px}}
+@media print{.secnav,.top,.ggb-actions,.foot,.skip-link{display:none}.sec{box-shadow:none;border:1px solid #ccc;break-inside:avoid-page;content-visibility:visible}.hero{color:#000;background:none}}
+</style>
+<style>
+/* ---- Chapter-specific CSS ---- */
+:root{
+  --ch-ink:#9a3412;--ch-ink:light-dark(#9a3412,#fdba74);
+  --ch-tint:#fff7ed;--ch-tint:light-dark(#fff7ed,#2a1408);
+}
+.btn-group{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
+.btn.chip{background:var(--surface);color:var(--ink);border:1.5px solid var(--border-strong);border-radius:999px;padding:4px 12px;font-size:.86rem}
+.btn.chip:hover{border-color:var(--ch-ink);color:var(--ch-ink)}
+.btn.chip.on{background:var(--ch);border-color:var(--ch);color:#fff;font-weight:600}
+.btn.mode{background:var(--surface);color:var(--ink);border:1.5px solid var(--border-strong);border-radius:9px;padding:5px 12px;font-size:.88rem;font-weight:600}
+.btn.mode:hover{border-color:var(--explore-btn);color:var(--explore)}
+.btn.mode.on{background:var(--explore-btn);border-color:var(--explore-btn);color:#fff}
+.badge-ch{display:inline-block;padding:2px 9px;border-radius:999px;background:var(--ch);color:#fff;font-size:.8rem;font-weight:700}
+.badge-ok{display:inline-block;padding:2px 9px;border-radius:999px;background:var(--ok-bg);color:var(--ok);font-size:.82rem;font-weight:700}
+.badge-bad{display:inline-block;padding:2px 9px;border-radius:999px;background:var(--bad-bg);color:var(--bad);font-size:.82rem;font-weight:700}
+.prop-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:10px;margin:10px 0}
+.prop-card{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:10px 14px}
+.prop-card h5{margin:0 0 4px;font-size:.95rem;color:var(--brand-ink)}
+.eq-align{display:grid;grid-template-columns:max-content auto minmax(0,max-content) 1fr;gap:3px 8px;align-items:baseline;font-family:"Cambria Math","Cambria","Times New Roman",serif;font-size:1.04em;overflow-x:auto;margin:6px 0}
+.eq-align .lhs{text-align:right;white-space:nowrap}
+.eq-align .eqs{text-align:center}
+.eq-align .rhs{text-align:left;white-space:nowrap}
+.eq-align .enote{font-family:"Segoe UI",system-ui,sans-serif;font-size:.82rem;color:var(--muted);padding-left:8px}
+.chk-inline{display:inline-flex;align-items:center;gap:6px;font-size:.9rem;cursor:pointer;user-select:none}
+.chk-inline input{accent-color:var(--explore);width:16px;height:16px}
+.readout table{width:100%}
+.readout th,.readout td{font-size:.92rem}
+.readout tr.total-row th,.readout tr.total-row td{border-top:2px solid var(--border-strong);border-bottom:0;font-weight:700}
+</style>
+</head>
+<body data-chapter="s3-ch04-percentages-2" style="--ch:#c2410c;--ch2:#9a3412">
+<a class="skip-link" href="#main-content">Skip to main content</a>
+
+<header class="top">
+  <div class="wrap top-in">
+    <a href="../../index.html#s3">&larr; S3 Math Hub 總目錄</a>
+    <div class="tools">
+      <span class="prog-pill" id="mx-prog">Quick checks: 0/0</span>
+      <button class="btn ghost sm" type="button" data-fs="-1" title="Smaller text" aria-label="Decrease text size">A&minus;</button>
+      <button class="btn ghost sm" type="button" data-fs="1" title="Larger text (projector)" aria-label="Increase text size">A+</button>
+      <button class="btn ghost sm" type="button" id="mx-theme" title="Switch theme (Auto / Light / Dark)" aria-label="Switch color theme">Theme: Auto</button>
+    </div>
+  </div>
+</header>
+
+<div class="hero">
+  <div class="wrap">
+    <p class="kicker">Secondary 3 &middot; Book 3A &middot; Chapter 4</p>
+    <h1>Percentages (II) <span class="zh">百分法（二）</span></h1>
+    <p class="lead">Go beyond single-step percentages to analyse successive and component-based percentage changes, model constant-rate growth and depreciation, compare simple and compound interest across compounding frequencies, and compute Hong Kong Salaries Tax step by step.</p>
+    <div class="objectives">
+      <h3>Learning objectives</h3>
+      <ul>
+        <li>Solve problems involving successive percentage changes and changes in individual components of a total.</li>
+        <li>Apply the constant-rate growth and decay formulas <span class="math"><i>A</i> = <i>P</i>(1 &plusmn; <i>r</i>%)<sup><i>n</i></sup></span> to populations and asset depreciation.</li>
+        <li>Calculate simple interest and compound interest (yearly, half-yearly, quarterly and monthly) and compare their long-term behaviour.</li>
+        <li>Determine Net Chargeable Income and compute Hong Kong Salaries Tax using the progressive tax brackets.</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<nav class="secnav" aria-label="Chapter sections"><div class="wrap" id="secnav-in"></div></nav>
+
+<main class="wrap" id="main-content" tabindex="-1">
+
+  <!-- ==================== SECTION 4.1 ==================== -->
+  <section class="sec" id="s4-1" data-nav="4.1 % Changes">
+    <div class="sec-head"><span class="sec-no">4.1</span><h2>More about Percentage Changes</h2></div>
+    <p class="obj">Objective: Review basic percentage change, master successive percentage multipliers, and calculate overall percentage changes from weighted components.</p>
+
+    <div class="sub" id="s4-1a">
+      <h3><span class="tag">A</span> Revision on Percentage Change</h3>
+
+      <div class="concept">
+        <h4>Key idea &mdash; Percentage change &amp; multiplier</h4>
+        <p>When a quantity changes from an <b>original value</b> to a <b>new value</b>:</p>
+        <p class="eq">Percentage change = <span class="frac"><span>New value &minus; Original value</span><span>Original value</span></span> &times; 100%</p>
+        <p>Using a multiplier for a percentage change of <span class="math"><i>r</i>%</span>:</p>
+        <ul>
+          <li><b>Increase by <span class="math"><i>r</i>%</span>:</b> <span class="math">New value = Original value &times; (1 + <i>r</i>%)</span></li>
+          <li><b>Decrease by <span class="math"><i>r</i>%</span>:</b> <span class="math">New value = Original value &times; (1 &minus; <i>r</i>%)</span></li>
+          <li><b>Finding Original value:</b> <span class="math">Original value = <span class="frac"><span>New value</span><span>1 &plusmn; <i>r</i>%</span></span></span> (never multiply the new value by <span class="math">1 &mp; <i>r</i>%</span>!).</li>
+        </ul>
+      </div>
+
+      <div class="example">
+        <h4>Worked Example 4.1A &nbsp;Finding new and original values</h4>
+        <p>(a) A laptop priced at HK&#36;6 400 is sold at a 15% discount. Find the selling price.<br>
+           (b) After an 8% increase, the monthly rent of a flat becomes HK&#36;16 200. Find the original monthly rent.</p>
+        <details class="hint">
+          <summary>Show solution</summary>
+          <p><b>(a)</b> Selling price = <span class="math">HK&#36;6 400 &times; (1 &minus; 15%) = HK&#36;6 400 &times; 0.85 = <b>HK&#36;5 440</b></span>.</p>
+          <p><b>(b)</b> Let the original monthly rent be <span class="math">HK&#36;<i>P</i></span>.</p>
+          <div class="eq-align">
+            <span class="lhs"><i>P</i> &times; (1 + 8%)</span><span class="eqs">=</span><span class="rhs">16 200</span><span class="enote">(multiplier is 1.08)</span>
+            <span class="lhs">1.08<i>P</i></span><span class="eqs">=</span><span class="rhs">16 200</span><span class="enote"></span>
+            <span class="lhs"><i>P</i></span><span class="eqs">=</span><span class="rhs"><span class="frac"><span>16 200</span><span>1.08</span></span> = <b>15 000</b></span><span class="enote"></span>
+          </div>
+          <p>The original monthly rent was <b>HK&#36;15 000</b>.</p>
+        </details>
+      </div>
+    </div>
+
+    <div class="sub" id="s4-1b">
+      <h3><span class="tag">B</span> Successive Percentage Changes</h3>
+
+      <div class="concept">
+        <h4>Key idea &mdash; Multiplying successive factors</h4>
+        <p>If an original value <span class="math"><i>P</i></span> changes first by <span class="math"><i>r</i><sub>1</sub>%</span> and then by <span class="math"><i>r</i><sub>2</sub>%</span> (where a decrease uses a negative rate):</p>
+        <p class="eq">New value = <i>P</i> &times; (1 + <i>r</i><sub>1</sub>%) &times; (1 + <i>r</i><sub>2</sub>%)</p>
+        <p class="eq">Overall percentage change = [(1 + <i>r</i><sub>1</sub>%)(1 + <i>r</i><sub>2</sub>%) &minus; 1] &times; 100%</p>
+      </div>
+
+      <div class="note">
+        <b>Classic Trap: +20% then &minus;20% is NOT 0%!</b>
+        Suppose an item costs HK&#36;100. Increasing by 20% raises it to HK&#36;120. Decreasing by 20% then takes 20% of the <b>new base HK&#36;120</b> (which is HK&#36;24), leaving <span class="math">HK&#36;120 &minus; HK&#36;24 = HK&#36;96</span>!
+        The combined multiplier is <span class="math">1.20 &times; 0.80 = 0.96</span>, which is an overall <b>decrease of 4%</b>. Also notice that <span class="math">1.20 &times; 0.80 = 0.80 &times; 1.20</span>, so the order of two successive changes does not affect the final value.
+      </div>
+
+      <div class="example">
+        <h4>Worked Example 4.1B &nbsp;Successive changes &amp; reverse calculation</h4>
+        <p>(a) The marked price of a camera is HK&#36;4 000. Its price is first increased by 20%, and then decreased by 25% during a clearance sale. Find the final price and the overall percentage change.<br>
+           (b) The value of a collectible watch increases by 10% in the first year and decreases by 15% in the second year. If its final value is HK&#36;18 700, find its original value.</p>
+        <details class="hint">
+          <summary>Show solution</summary>
+          <p><b>(a)</b> Final price = <span class="math">HK&#36;4 000 &times; (1 + 20%) &times; (1 &minus; 25%) = 4 000 &times; 1.20 &times; 0.75 = <b>HK&#36;3 600</b></span>.<br>
+             Overall percentage change = <span class="math">(1.20 &times; 0.75 &minus; 1) &times; 100% = (0.90 &minus; 1) &times; 100% = <b>&minus;10%</b></span> (a decrease of 10%).</p>
+          <p><b>(b)</b> Let the original value be <span class="math">HK&#36;<i>P</i></span>.</p>
+          <div class="eq-align">
+            <span class="lhs"><i>P</i> &times; (1 + 10%) &times; (1 &minus; 15%)</span><span class="eqs">=</span><span class="rhs">18 700</span><span class="enote"></span>
+            <span class="lhs"><i>P</i> &times; 1.10 &times; 0.85</span><span class="eqs">=</span><span class="rhs">18 700</span><span class="enote"></span>
+            <span class="lhs">0.935<i>P</i></span><span class="eqs">=</span><span class="rhs">18 700</span><span class="enote"></span>
+            <span class="lhs"><i>P</i></span><span class="eqs">=</span><span class="rhs"><b>20 000</b></span><span class="enote"></span>
+          </div>
+          <p>The original value of the watch was <b>HK&#36;20 000</b>.</p>
+        </details>
+      </div>
+    </div>
+
+    <div class="sub" id="s4-1c">
+      <h3><span class="tag">C</span> Percentage Changes in Components</h3>
+
+      <div class="concept">
+        <h4>Key idea &mdash; Adding changed parts, not adding percentages</h4>
+        <p>When a total quantity <span class="math"><i>T</i></span> is the sum of separate components (e.g. Fixed cost + Variable cost, or Rent + Wages + Materials), and each component changes by a different percentage:</p>
+        <p class="eq">New Total = <i>C</i><sub>1</sub>(1 + <i>p</i><sub>1</sub>%) + <i>C</i><sub>2</sub>(1 + <i>p</i><sub>2</sub>%) + <i>C</i><sub>3</sub>(1 + <i>p</i><sub>3</sub>%)</p>
+        <p>If only the percentage shares (weights <span class="math"><i>w</i><sub>1</sub>, <i>w</i><sub>2</sub>, <i>w</i><sub>3</sub></span>) are given, let the original total be <b>100</b> (or <span class="math"><i>T</i></span>). Then each part contributes <span class="math"><i>w</i><sub><i>i</i></sub> &times; <i>p</i><sub><i>i</i></sub>%</span> to the overall percentage change!</p>
+      </div>
+
+      <div class="explore">
+        <h4>Exploration 4.1 &nbsp;Successive vs. Component Percentage Change Lab</h4>
+        <p class="task">Switch between <b>Mode 1 (Successive Changes)</b> and <b>Mode 2 (Component Cost-Split)</b> to compare how multipliers behave.</p>
+        <div class="btn-group" id="ex41a-modes"></div>
+        <div class="controls" id="ex41a-presets"></div>
+        <div class="stage">
+          <svg id="ex41a-svg" viewBox="0 0 600 320" aria-label="Successive and component percentage change comparison"></svg>
+          <div class="side">
+            <div class="controls" id="ex41a-ctl"></div>
+            <div class="readout" id="ex41a-out"></div>
+          </div>
+        </div>
+        <p class="think">In Mode 1, why does +20% followed by &minus;20% yield &minus;4% instead of 0%? In Mode 2, why does a 20% drop in Materials fail to cancel a 20% rise in Rent when their cost shares are unequal?</p>
+      </div>
+
+      <div class="example">
+        <h4>Worked Example 4.1C &nbsp;Component percentage change in operating costs</h4>
+        <p>A caf&eacute;&rsquo;s monthly operating cost is made up of Rent (40%), Staff Wages (35%) and Ingredients (25%). Next month, Rent increases by 15%, Staff Wages increase by 8%, and Ingredients decrease by 12%. Find the overall percentage change in the monthly operating cost.</p>
+        <details class="hint">
+          <summary>Show solution</summary>
+          <p>Let the original monthly operating cost be <b>HK&#36;100</b>. Then:</p>
+          <ul>
+            <li>Original Rent = HK&#36;40 &rarr; New Rent = <span class="math">40 &times; 1.15 = HK&#36;46</span></li>
+            <li>Original Wages = HK&#36;35 &rarr; New Wages = <span class="math">35 &times; 1.08 = HK&#36;37.8</span></li>
+            <li>Original Ingredients = HK&#36;25 &rarr; New Ingredients = <span class="math">25 &times; 0.88 = HK&#36;22</span></li>
+          </ul>
+          <p>New total cost = <span class="math">46 + 37.8 + 22 = HK&#36;105.8</span>.<br>
+             Overall percentage change = <span class="math"><span class="frac"><span>105.8 &minus; 100</span><span>100</span></span> &times; 100% = <b>+5.8%</b></span> (an increase of <b>5.8%</b>).</p>
+        </details>
+      </div>
+
+      <div class="ggb-card" data-ggb="srxmghvm" data-w="900" data-h="700" data-stb="1" data-title="Successive Percentage Changes" data-author="Alex CHIK (gMath)">
+        <p>Test successive percentage increases and decreases step by step in this gMath GeoGebra worksheet.</p>
+      </div>
+
+      <div data-quiz="q4-1"></div>
+    </div>
+  </section>
+
+  <!-- ==================== SECTION 4.2 ==================== -->
+  <section class="sec" id="s4-2" data-nav="4.2 Constant Rate">
+    <div class="sec-head"><span class="sec-no">4.2</span><h2>Increase or Decrease at a Constant Rate</h2></div>
+    <p class="obj">Objective: Model repeated growth and decay/depreciation using a constant growth or decay factor over multiple periods.</p>
+
+    <div class="sub" id="s4-2a">
+      <h3><span class="tag">A</span> Growth at a Constant Rate</h3>
+
+      <div class="concept">
+        <h4>Key idea &mdash; Growth formula</h4>
+        <p>If an initial quantity <span class="math"><i>P</i></span> increases at a constant rate of <span class="math"><i>r</i>%</span> per period for <span class="math"><i>n</i></span> periods, the new value <span class="math"><i>A</i></span> is:</p>
+        <p class="eq"><i>A</i> = <i>P</i>(1 + <i>r</i>%)<sup><i>n</i></sup></p>
+        <p>The multiplier <span class="math">(1 + <i>r</i>%)</span> is called the <b>growth factor</b> (greater than 1). Notice that each period&rsquo;s increase is calculated on the <em>updated</em> amount, so the numerical gain gets larger every period!</p>
+      </div>
+
+      <div class="example">
+        <h4>Worked Example 4.2A &nbsp;Town population growth (forward &amp; backward)</h4>
+        <p>The population of a town is 40 000 in 2024 and increases at a constant rate of 5% per year.<br>
+           (a) Find its population in 2027.<br>
+           (b) Assuming the same growth rate applied previously, find its population in 2022 (correct to 3 significant figures).</p>
+        <details class="hint">
+          <summary>Show solution</summary>
+          <p><b>(a)</b> Number of years <span class="math"><i>n</i> = 2027 &minus; 2024 = 3</span>.<br>
+             Population in 2027 = <span class="math">40 000 &times; (1 + 5%)<sup>3</sup> = 40 000 &times; 1.05<sup>3</sup> = <b>46 305</b></span>.</p>
+          <p><b>(b)</b> Let the population in 2022 be <span class="math"><i>P</i></span> (<span class="math"><i>n</i> = 2024 &minus; 2022 = 2</span>).</p>
+          <div class="eq-align">
+            <span class="lhs"><i>P</i> &times; (1 + 5%)<sup>2</sup></span><span class="eqs">=</span><span class="rhs">40 000</span><span class="enote"></span>
+            <span class="lhs">1.1025<i>P</i></span><span class="eqs">=</span><span class="rhs">40 000</span><span class="enote"></span>
+            <span class="lhs"><i>P</i></span><span class="eqs">=</span><span class="rhs"><span class="frac"><span>40 000</span><span>1.1025</span></span> &asymp; <b>36 300</b></span><span class="enote">(corr. to 3 sig. fig.)</span>
+          </div>
+        </details>
+      </div>
+    </div>
+
+    <div class="sub" id="s4-2b">
+      <h3><span class="tag">B</span> Decay and Depreciation at a Constant Rate</h3>
+
+      <div class="concept">
+        <h4>Key idea &mdash; Decay / Depreciation formula</h4>
+        <p>If an initial quantity <span class="math"><i>P</i></span> decreases at a constant rate of <span class="math"><i>r</i>%</span> per period for <span class="math"><i>n</i></span> periods, the new value <span class="math"><i>A</i></span> is:</p>
+        <p class="eq"><i>A</i> = <i>P</i>(1 &minus; <i>r</i>%)<sup><i>n</i></sup></p>
+        <p>The multiplier <span class="math">(1 &minus; <i>r</i>%)</span> is called the <b>decay factor</b> (between 0 and 1). In real life, the fall in value of cars, computers or machinery is called <b>depreciation</b>. Because the base shrinks each year, the dollar amount lost gets smaller every year.</p>
+      </div>
+
+      <div class="explore">
+        <h4>Exploration 4.2 &nbsp;Constant-Rate Growth &amp; Depreciation Curve Explorer</h4>
+        <p class="task">Toggle between <b>Growth</b> and <b>Depreciation</b>, adjust <span class="math"><i>P</i></span>, <span class="math"><i>r</i>%</span> and <span class="math"><i>n</i></span>, and compare the curved constant-rate graph against a naive straight-line change.</p>
+        <div class="btn-group" id="ex42a-modes"></div>
+        <div class="stage">
+          <svg id="ex42a-svg" viewBox="0 0 600 320" aria-label="Constant rate growth and depreciation curve"></svg>
+          <div class="side">
+            <div class="controls" id="ex42a-ctl"></div>
+            <div class="readout" id="ex42a-out"></div>
+          </div>
+        </div>
+        <p class="think">Why does the gap between the curved constant-rate graph and the straight line widen as <span class="math"><i>n</i></span> increases? Under constant-rate depreciation, why does the value never reach zero?</p>
+      </div>
+
+      <div class="example">
+        <h4>Worked Example 4.2B &nbsp;Car depreciation over 3 years</h4>
+        <p>A car is bought for HK&#36;250 000 and depreciates at a constant rate of 10% per year.<br>
+           (a) Find its value after 3 years.<br>
+           (b) Find the total depreciation and the overall percentage decrease over the 3 years.</p>
+        <details class="hint">
+          <summary>Show solution</summary>
+          <p><b>(a)</b> Value after 3 years = <span class="math">HK&#36;250 000 &times; (1 &minus; 10%)<sup>3</sup> = 250 000 &times; 0.9<sup>3</sup> = <b>HK&#36;182 250</b></span>.</p>
+          <p><b>(b)</b> Total depreciation = <span class="math">HK&#36;250 000 &minus; HK&#36;182 250 = <b>HK&#36;67 750</b></span>.<br>
+             Overall percentage decrease = <span class="math">(1 &minus; 0.9<sup>3</sup>) &times; 100% = (1 &minus; 0.729) &times; 100% = <b>27.1%</b></span> (note: NOT <span class="math">3 &times; 10% = 30%</span>!).</p>
+        </details>
+      </div>
+
+      <div data-quiz="q4-2"></div>
+    </div>
+  </section>
+
+  <!-- ==================== SECTION 4.3 ==================== -->
+  <section class="sec" id="s4-3" data-nav="4.3 Interest">
+    <div class="sec-head"><span class="sec-no">4.3</span><h2>Interest</h2></div>
+    <p class="obj">Objective: Calculate simple interest and compound interest across different compounding frequencies, and see how "interest on interest" accelerates growth.</p>
+
+    <div class="sub" id="s4-3a">
+      <h3><span class="tag">A</span> Simple Interest</h3>
+
+      <div class="concept">
+        <h4>Key idea &mdash; Simple interest formulas</h4>
+        <p>When a principal <span class="math">HK&#36;<i>P</i></span> is deposited or borrowed at a simple interest rate of <span class="math"><i>r</i>%</span> per annum (p.a.) for <span class="math"><i>t</i></span> <b>years</b>:</p>
+        <p class="eq">Simple Interest: <i>I</i> = <span class="frac"><span><i>P</i> &times; <i>r</i> &times; <i>t</i></span><span>100</span></span> &nbsp;&nbsp;&nbsp;&nbsp; Amount: <i>A</i> = <i>P</i> + <i>I</i> = <i>P</i><span style="font-size:1.15em">(</span>1 + <span class="frac"><span><i>rt</i></span><span>100</span></span><span style="font-size:1.15em">)</span></p>
+        <p>With simple interest, interest is calculated <b>only on the original principal <span class="math"><i>P</i></span></b>, so the same dollar interest is earned every year.</p>
+      </div>
+
+      <div class="note">
+        <b>Time <span class="math"><i>t</i></span> MUST be in years!</b>
+        If the duration is given in months or days, convert it to years first: e.g. <span class="math">9 months = <span class="frac"><span>9</span><span>12</span></span> = 0.75 years</span>, and <span class="math">73 days = <span class="frac"><span>73</span><span>365</span></span> = 0.2 years</span>.
+      </div>
+
+      <div class="example">
+        <h4>Worked Example 4.3A &nbsp;Simple interest in months &amp; finding principal</h4>
+        <p>(a) Miss Chan deposits HK&#36;18 000 in a bank at a simple interest rate of 4% p.a. for 9 months. Find the simple interest and the amount received.<br>
+           (b) Mr Lee invests a sum of money at a simple interest rate of 3.5% p.a. After 4 years, he receives an amount of HK&#36;28 500. Find the principal.</p>
+        <details class="hint">
+          <summary>Show solution</summary>
+          <p><b>(a)</b> Convert 9 months to years: <span class="math"><i>t</i> = <span class="frac"><span>9</span><span>12</span></span> = 0.75</span> years.<br>
+             Simple interest <span class="math"><i>I</i> = 18 000 &times; 4% &times; 0.75 = <b>HK&#36;540</b></span>.<br>
+             Amount <span class="math"><i>A</i> = 18 000 + 540 = <b>HK&#36;18 540</b></span>.</p>
+          <p><b>(b)</b> Let the principal be <span class="math">HK&#36;<i>P</i></span>.</p>
+          <div class="eq-align">
+            <span class="lhs"><i>P</i>(1 + 3.5% &times; 4)</span><span class="eqs">=</span><span class="rhs">28 500</span><span class="enote"></span>
+            <span class="lhs">1.14<i>P</i></span><span class="eqs">=</span><span class="rhs">28 500</span><span class="enote"></span>
+            <span class="lhs"><i>P</i></span><span class="eqs">=</span><span class="rhs"><b>25 000</b></span><span class="enote"></span>
+          </div>
+          <p>The principal was <b>HK&#36;25 000</b>.</p>
+        </details>
+      </div>
+    </div>
+
+    <div class="sub" id="s4-3b">
+      <h3><span class="tag">B</span> Compound Interest</h3>
+
+      <div class="concept">
+        <h4>Key idea &mdash; Interest on interest &amp; compounding frequency</h4>
+        <p>With <b>compound interest</b>, the interest earned in each period is added to the principal to earn more interest in the next period. If the nominal annual rate is <span class="math"><i>r</i>%</span> p.a. and interest is compounded <span class="math"><i>k</i></span> times per year for <span class="math"><i>t</i></span> years:</p>
+        <p class="eq"><i>A</i> = <i>P</i><span style="font-size:1.15em">(</span>1 + <span class="frac"><span><i>r</i>%</span><span><i>k</i></span></span><span style="font-size:1.15em">)</span><sup><i>kt</i></sup> &nbsp;&nbsp;&nbsp;&nbsp; Compound Interest: <i>I</i> = <i>A</i> &minus; <i>P</i></p>
+        <table class="data" style="width:100%;max-width:680px">
+          <thead>
+            <tr><th>Compounding frequency</th><th>Periods per year (<span class="math"><i>k</i></span>)</th><th>Rate per period</th><th>Total periods (<span class="math"><i>n</i> = <i>kt</i></span>)</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Yearly (annually)</td><td>1</td><td><span class="math"><i>r</i>%</span></td><td><span class="math"><i>t</i></span></td></tr>
+            <tr><td>Half-yearly (semi-annually)</td><td>2</td><td><span class="math"><i>r</i>% &divide; 2</span></td><td><span class="math">2<i>t</i></span></td></tr>
+            <tr><td>Quarterly</td><td>4</td><td><span class="math"><i>r</i>% &divide; 4</span></td><td><span class="math">4<i>t</i></span></td></tr>
+            <tr><td>Monthly</td><td>12</td><td><span class="math"><i>r</i>% &divide; 12</span></td><td><span class="math">12<i>t</i></span></td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="explore">
+        <h4>Exploration 4.3 &nbsp;Simple vs. Compound Interest &amp; Compounding Frequency Lab</h4>
+        <p class="task">Adjust Principal <span class="math"><i>P</i></span>, Annual Rate <span class="math"><i>r</i>%</span>, Years <span class="math"><i>t</i></span> and the compounding frequency <span class="math"><i>k</i></span>. Watch the orange <b>&ldquo;interest on interest&rdquo;</b> slice grow year by year.</p>
+        <div class="btn-group" id="ex43a-freq"></div>
+        <div class="stage">
+          <svg id="ex43a-svg" viewBox="0 0 600 330" aria-label="Year-by-year stacked simple and compound interest bar chart"></svg>
+          <div class="side">
+            <div class="controls" id="ex43a-ctl"></div>
+            <div class="readout" id="ex43a-out"></div>
+          </div>
+        </div>
+        <p class="think">For the same annual rate and time, what happens to the compound interest as you switch from Yearly to Monthly? Why does the orange &ldquo;interest on interest&rdquo; block expand rapidly in later years?</p>
+      </div>
+
+      <div class="example">
+        <h4>Worked Example 4.3B &nbsp;Comparing compounding frequencies</h4>
+        <p>HK&#36;20 000 is deposited in a bank at 6% p.a. for 2 years. Find the compound interest (correct to the nearest dollar) if interest is compounded:<br>
+           (a) yearly, &nbsp;&nbsp; (b) half-yearly, &nbsp;&nbsp; (c) quarterly.</p>
+        <details class="hint">
+          <summary>Show solution</summary>
+          <p><b>(a) Yearly (<span class="math"><i>k</i> = 1</span>):</b> Rate per period = 6%, periods = 2.<br>
+             <span class="math"><i>A</i> = 20 000 &times; (1 + 6%)<sup>2</sup> = 20 000 &times; 1.1236 = HK&#36;22 472</span>.<br>
+             Compound interest = <span class="math">22 472 &minus; 20 000 = <b>HK&#36;2 472</b></span>.</p>
+          <p><b>(b) Half-yearly (<span class="math"><i>k</i> = 2</span>):</b> Rate per period = <span class="math">6% &divide; 2 = 3%</span>, periods = <span class="math">2 &times; 2 = 4</span>.<br>
+             <span class="math"><i>A</i> = 20 000 &times; (1 + 3%)<sup>4</sup> &asymp; HK&#36;22 510.18</span>.<br>
+             Compound interest &asymp; <span class="math">22 510.18 &minus; 20 000 &asymp; <b>HK&#36;2 510</b></span>.</p>
+          <p><b>(c) Quarterly (<span class="math"><i>k</i> = 4</span>):</b> Rate per period = <span class="math">6% &divide; 4 = 1.5%</span>, periods = <span class="math">4 &times; 2 = 8</span>.<br>
+             <span class="math"><i>A</i> = 20 000 &times; (1 + 1.5%)<sup>8</sup> &asymp; HK&#36;22 529.85</span>.<br>
+             Compound interest &asymp; <span class="math">22 529.85 &minus; 20 000 &asymp; <b>HK&#36;2 530</b></span>.</p>
+        </details>
+      </div>
+
+      <div class="ggb-card" data-ggb="wWYdbK0r" data-w="960" data-h="660" data-title="Simple Interest" data-author="Alex CHIK (gMath)">
+        <p>Explore how principal, interest rate and time in years determine simple interest and total amount.</p>
+      </div>
+
+      <div class="ggb-card" data-ggb="C2l45LMS" data-w="960" data-h="660" data-title="Compound Interest" data-author="Alex CHIK (gMath)">
+        <p>Investigate compound interest period by period and verify how interest is added to the principal.</p>
+      </div>
+
+      <div class="ggb-card" data-ggb="donVQSbm" data-w="960" data-h="660" data-title="Quiz on Interest" data-author="Alex CHIK (gMath)">
+        <p>Test yourself with randomized simple and compound interest problems in this gMath practice quiz.</p>
+      </div>
+
+      <div data-quiz="q4-3"></div>
+    </div>
+  </section>
+
+  <!-- ==================== SECTION 4.4 ==================== -->
+  <section class="sec" id="s4-4" data-nav="4.4 Salaries Tax">
+    <div class="sec-head"><span class="sec-no">4.4</span><h2>Salaries Tax</h2></div>
+    <p class="obj">Objective: Compute Net Chargeable Income from annual income and allowances, and calculate Hong Kong Salaries Tax using progressive tax brackets.</p>
+
+    <div class="sub" id="s4-4a">
+      <h3><span class="tag">A</span> Net Chargeable Income &amp; Progressive Tax Brackets</h3>
+
+      <div class="concept">
+        <h4>Key idea &mdash; Hong Kong Salaries Tax</h4>
+        <p>In Hong Kong, every taxpayer receives personal and family <b>tax allowances</b> (such as Basic Allowance, Married Person&rsquo;s Allowance, Child Allowance, etc.). Only the income left over after deducting allowances is taxed:</p>
+        <p class="eq">Net Chargeable Income = Total Annual Income &minus; Total Allowances</p>
+        <p><i>(If Total Annual Income &le; Total Allowances, then Net Chargeable Income is HK&#36;0 and no Salaries Tax is payable.)</i></p>
+        <p>The Net Chargeable Income is split into consecutive slices (<b>brackets</b>), each taxed at a higher <b>progressive tax rate</b>:</p>
+        <table class="data" style="width:100%;max-width:680px">
+          <thead>
+            <tr><th>Net Chargeable Income Bracket</th><th>Tax Rate</th><th>Maximum Tax in This Bracket</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>First HK&#36;50 000</td><td>2%</td><td>HK&#36;1 000</td></tr>
+            <tr><td>Next HK&#36;50 000</td><td>6%</td><td>HK&#36;3 000</td></tr>
+            <tr><td>Next HK&#36;50 000</td><td>10%</td><td>HK&#36;5 000</td></tr>
+            <tr><td>Next HK&#36;50 000</td><td>14%</td><td>HK&#36;7 000</td></tr>
+            <tr><td>Remainder (above HK&#36;200 000)</td><td>17%</td><td>&mdash;</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="note">
+        <b>Progressive means slice by slice!</b>
+        If your Net Chargeable Income is HK&#36;80 000, you do <b>NOT</b> pay 6% on the whole HK&#36;80 000! Instead, the first HK&#36;50 000 is taxed at 2% (HK&#36;1 000) and only the remaining HK&#36;30 000 is taxed at 6% (HK&#36;1 800), giving HK&#36;2 800 in total.
+      </div>
+
+      <div class="explore">
+        <h4>Exploration 4.4 &nbsp;HK Salaries Tax Progressive Bracket Staircase Calculator</h4>
+        <p class="task">Adjust <b>Total Annual Income</b> and <b>Total Allowances</b> (or pick a household allowance preset) to watch each HK&#36;50 000 tranche fill up as staircase blocks.</p>
+        <div class="btn-group" id="ex44a-presets"></div>
+        <div class="controls" id="ex44a-ctl"></div>
+        <div class="stage">
+          <svg id="ex44a-svg" viewBox="0 0 600 240" aria-label="Hong Kong Salaries Tax progressive bracket staircase"></svg>
+          <div class="side">
+            <div class="readout" id="ex44a-out"></div>
+          </div>
+        </div>
+        <p class="think">Why does earning HK&#36;1 extra that pushes your Net Chargeable Income into the 10% bracket NOT raise the tax on your first HK&#36;100 000? What happens when Total Allowances exceed Total Annual Income?</p>
+      </div>
+
+      <div class="example">
+        <h4>Worked Example 4.4A &nbsp;Computing Salaries Tax &amp; reverse-finding annual income</h4>
+        <p>(a) Peter&rsquo;s annual income is HK&#36;342 000 and his total allowance is HK&#36;132 000. Find his Net Chargeable Income and Salaries Tax payable.<br>
+           (b) Mary has total allowances of HK&#36;132 000 and pays HK&#36;12 500 in Salaries Tax. Find her annual income.</p>
+        <details class="hint">
+          <summary>Show solution</summary>
+          <p><b>(a)</b> Net Chargeable Income = <span class="math">HK&#36;342 000 &minus; HK&#36;132 000 = <b>HK&#36;210 000</b></span>.</p>
+          <table class="data" style="width:100%;max-width:560px">
+            <thead><tr><th>Bracket</th><th>Taxable Amount</th><th>Rate</th><th>Tax Payable</th></tr></thead>
+            <tbody>
+              <tr><td>First HK&#36;50 000</td><td>HK&#36;50 000</td><td>2%</td><td>HK&#36;1 000</td></tr>
+              <tr><td>Next HK&#36;50 000</td><td>HK&#36;50 000</td><td>6%</td><td>HK&#36;3 000</td></tr>
+              <tr><td>Next HK&#36;50 000</td><td>HK&#36;50 000</td><td>10%</td><td>HK&#36;5 000</td></tr>
+              <tr><td>Next HK&#36;50 000</td><td>HK&#36;50 000</td><td>14%</td><td>HK&#36;7 000</td></tr>
+              <tr><td>Remainder</td><td>HK&#36;10 000</td><td>17%</td><td>HK&#36;1 700</td></tr>
+            </tbody>
+          </table>
+          <p>Total Salaries Tax = <span class="math">1 000 + 3 000 + 5 000 + 7 000 + 1 700 = <b>HK&#36;17 700</b></span>.</p>
+          <p><b>(b)</b> Check the cumulative tax after each full HK&#36;50 000 bracket:<br>
+             After 3 brackets (HK&#36;150 000): <span class="math">1 000 + 3 000 + 5 000 = HK&#36;9 000</span>.<br>
+             After 4 brackets (HK&#36;200 000): <span class="math">9 000 + 7 000 = HK&#36;16 000</span>.<br>
+             Since <span class="math">9 000 &lt; 12 500 &lt; 16 000</span>, Mary&rsquo;s Net Chargeable Income reaches the <b>4th bracket (14%)</b>.<br>
+             Tax in the 4th bracket = <span class="math">12 500 &minus; 9 000 = HK&#36;3 500</span>.<br>
+             Income in the 4th bracket = <span class="math">3 500 &divide; 14% = HK&#36;25 000</span>.<br>
+             Net Chargeable Income = <span class="math">150 000 + 25 000 = HK&#36;175 000</span>.<br>
+             Annual income = <span class="math">175 000 + 132 000 = <b>HK&#36;307 000</b></span>.</p>
+        </details>
+      </div>
+
+      <div data-quiz="q4-4"></div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <span>&larr; <a href="../../index.html#s3">Back to S3 Math Hub</a></span>
+    <span><a href="../../index.html#s3">More S3 Chapters</a> &rarr;</span>
+  </div>
+</footer>
+<div id="mx-errors" role="alert" hidden></div>
+
+<script>
+/* =====================================================================
+   F2 MATH INTERACTIVE — SHARED TOOLKIT "MX" v1
+   Keep this <script> block IDENTICAL in every chapter (copy verbatim).
+   RULES: no template literals, no literal dollar sign anywhere.
+   ===================================================================== */
+(function(){
+'use strict';
+var MX = window.MX = {};
+MX.errors = [];
+function showErr(msg){
+  MX.errors.push(msg);
+  var b = document.getElementById('mx-errors');
+  if (b){ b.hidden = false; b.textContent = 'Script error: ' + MX.errors.join(' | '); }
+}
+MX.reportError = showErr;
+window.addEventListener('error', function(e){ showErr(String(e.message || e)); });
+
+/* ---- DOM helpers ---- */
+MX.q = function(s, r){ return (r || document).querySelector(s); };
+MX.qa = function(s, r){ return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
+MX.el = function(tag, attrs, html){
+  var e = document.createElement(tag);
+  if (attrs){ for (var k in attrs){ if (k === 'class') e.className = attrs[k]; else e.setAttribute(k, attrs[k]); } }
+  if (html != null) e.innerHTML = html;
+  return e;
+};
+MX.NS = 'http://www.w3.org/2000/svg';
+MX.svg = function(tag, attrs, parent){
+  var e = document.createElementNS(MX.NS, tag);
+  if (attrs){ for (var k in attrs) e.setAttribute(k, attrs[k]); }
+  if (parent) parent.appendChild(e);
+  return e;
+};
+MX.attr = function(e, attrs){ for (var k in attrs) e.setAttribute(k, attrs[k]); return e; };
+MX.clear = function(e){ while (e.firstChild) e.removeChild(e.firstChild); return e; };
+
+/* ---- number helpers (output HTML strings) ---- */
+MX.clamp = function(x, a, b){ return Math.max(a, Math.min(b, x)); };
+MX.round = function(x, dp){ var p = Math.pow(10, dp || 0); return Math.round(x * p) / p; };
+MX.gcd = function(a, b){ a = Math.abs(a); b = Math.abs(b); while (b){ var t = b; b = a % b; a = t; } return a; };
+MX.lcm = function(a, b){ return Math.abs(a * b) / MX.gcd(a, b); };
+/* MX.num(x, dp): rounds to dp (default 2), drops trailing zeros, uses &minus; */
+MX.num = function(x, dp){
+  if (dp == null) dp = 2;
+  var r = MX.round(x, dp);
+  if (r === 0) return '0';
+  var s = String(Math.abs(r));
+  return (r < 0 ? '&minus;' : '') + s;
+};
+/* MX.fixed(x, dp): fixed decimals, uses &minus; */
+MX.fixed = function(x, dp){
+  var s = Math.abs(x).toFixed(dp);
+  return (x < 0 && Number(s) !== 0 ? '&minus;' : '') + s;
+};
+MX.frac = function(n, d){ return '<span class="frac"><span>' + n + '</span><span>' + d + '</span></span>'; };
+MX.sqrt = function(x){ return '<span class="sqrt">&radic;<span>' + x + '</span></span>'; };
+MX.v = function(name){ return '<i>' + name + '</i>'; };
+/* signed term for building expressions: MX.signed(-3) -> " &minus; 3", MX.signed(3) -> " + 3" */
+MX.signed = function(x, dp){ return (x < 0 ? ' &minus; ' : ' + ') + MX.num(Math.abs(x), dp); };
+
+/* ---- geometry helpers ---- */
+MX.rad = function(d){ return d * Math.PI / 180; };
+MX.deg = function(r){ return r * 180 / Math.PI; };
+MX.dist = function(a, b){ return Math.hypot(a.x - b.x, a.y - b.y); };
+MX.mid = function(a, b){ return { x: (a.x + b.x) / 2, y: (a.y + b.y) / 2 }; };
+/* angle ABC (at vertex B) in degrees, 0..180 */
+MX.angle = function(A, B, C){
+  var v1x = A.x - B.x, v1y = A.y - B.y, v2x = C.x - B.x, v2y = C.y - B.y;
+  var c = (v1x * v2x + v1y * v2y) / (Math.hypot(v1x, v1y) * Math.hypot(v2x, v2y) || 1);
+  return MX.deg(Math.acos(MX.clamp(c, -1, 1)));
+};
+/* SVG path for an angle arc at B between rays BA and BC, radius r */
+MX.arcPath = function(A, B, C, r){
+  var a1 = Math.atan2(A.y - B.y, A.x - B.x), a2 = Math.atan2(C.y - B.y, C.x - B.x);
+  var d = a2 - a1; while (d <= -Math.PI) d += 2 * Math.PI; while (d > Math.PI) d -= 2 * Math.PI;
+  var p1 = { x: B.x + r * Math.cos(a1), y: B.y + r * Math.sin(a1) };
+  var p2 = { x: B.x + r * Math.cos(a1 + d), y: B.y + r * Math.sin(a1 + d) };
+  return 'M' + B.x + ' ' + B.y + ' L' + p1.x + ' ' + p1.y + ' A' + r + ' ' + r + ' 0 0 ' + (d > 0 ? 1 : 0) + ' ' + p2.x + ' ' + p2.y + ' Z';
+};
+/* point on the angle bisector at B, distance r (for placing angle labels) */
+MX.bisectorPoint = function(A, B, C, r){
+  var a1 = Math.atan2(A.y - B.y, A.x - B.x), a2 = Math.atan2(C.y - B.y, C.x - B.x);
+  var d = a2 - a1; while (d <= -Math.PI) d += 2 * Math.PI; while (d > Math.PI) d -= 2 * Math.PI;
+  var m = a1 + d / 2;
+  return { x: B.x + r * Math.cos(m), y: B.y + r * Math.sin(m) };
+};
+
+/* ---- pointer / dragging ---- */
+MX.pointer = function(svg, evt){
+  var pt = svg.createSVGPoint(); pt.x = evt.clientX; pt.y = evt.clientY;
+  var m = svg.getScreenCTM(); if (!m) return { x: 0, y: 0 };
+  var p = pt.matrixTransform(m.inverse());
+  return { x: p.x, y: p.y };
+};
+/* MX.draggable(svg, element, { onMove: function(x,y){}, constrain: function(x,y){ return {x:..,y:..}; }, onEnd: fn }) */
+MX.draggable = function(svg, el, opts){
+  var active = false;
+  el.classList.add('drag'); el.style.touchAction = 'none';
+  el.addEventListener('pointerdown', function(e){ active = true; el.classList.add('dragging'); try { el.setPointerCapture(e.pointerId); } catch (err) {} e.preventDefault(); });
+  el.addEventListener('pointermove', function(e){
+    if (!active) return;
+    var p = MX.pointer(svg, e);
+    if (opts.constrain){ var c = opts.constrain(p.x, p.y); if (c) p = c; }
+    opts.onMove(p.x, p.y);
+  });
+  function end(){ if (active){ active = false; el.classList.remove('dragging'); if (opts.onEnd) opts.onEnd(); } }
+  el.addEventListener('pointerup', end); el.addEventListener('pointercancel', end);
+};
+
+/* ---- sliders ----
+   MX.slider(parentOrSelector, {label, min, max, step, value, format: fn(v)->html, onInput: fn(v)})
+   Calls onInput once immediately (unless silent:true). Returns the <input>. */
+MX.slider = function(parent, o){
+  var p = typeof parent === 'string' ? MX.q(parent) : parent;
+  var wrap = MX.el('label', { 'class': 'slider' });
+  wrap.appendChild(MX.el('span', { 'class': 'sl-lab' }, o.label || ''));
+  var inp = MX.el('input', { type: 'range', min: o.min, max: o.max, step: o.step || 1, value: o.value });
+  var out = MX.el('output', { 'class': 'sl-val' });
+  wrap.appendChild(inp); wrap.appendChild(out); p.appendChild(wrap);
+  function showVal(){ var v = parseFloat(inp.value); out.innerHTML = o.format ? o.format(v) : String(v); }
+  function upd(){ showVal(); if (o.onInput) o.onInput(parseFloat(inp.value)); }
+  inp.addEventListener('input', upd);
+  inp.refresh = upd;
+  showVal();
+  if (!o.silent && o.onInput) o.onInput(parseFloat(inp.value));
+  return inp;
+};
+
+/* ---- storage & progress ---- */
+var store = (function(){ try { var k = '__mx'; localStorage.setItem(k, k); localStorage.removeItem(k); return localStorage; } catch (e) { return null; } })();
+MX.store = store;
+MX.chapter = document.body.getAttribute('data-chapter') || 'unknown';
+var KEY = 'f2math:' + MX.chapter;
+var prog = { done: {} };
+try { if (store){ var saved = JSON.parse(store.getItem(KEY) || 'null'); if (saved && saved.done) prog.done = saved.done; } } catch (e) {}
+function updateProgress(){
+  var items = MX.qa('.q-item');
+  var n = 0;
+  items.forEach(function(it){ if (prog.done[it.getAttribute('data-qid')]){ n++; it.classList.add('done'); } });
+  var pill = document.getElementById('mx-prog');
+  if (pill) pill.textContent = 'Quick checks: ' + n + '/' + items.length;
+  if (store){ try { store.setItem(KEY, JSON.stringify({ done: prog.done, count: n, total: items.length, updated: Date.now() })); } catch (e) {} }
+}
+MX.markDone = function(qid){ prog.done[qid] = 1; updateProgress(); };
+
+/* ---- quick-check quiz ----
+   MX.quiz('q1-2a', [ item, ... ])  renders into <div data-quiz="q1-2a"></div>
+   item (multiple choice): { level:1|2, question_html, options:[html,...], answer: index, solution_html }
+   item (numeric):         { level, question_html, answer: number | [numbers], tol: 0.01, unit_html, solution_html }
+   item (short text):      { level, question_html, accept: ['3:4', ...], solution_html }   (compared ignoring spaces/case)
+   Numeric answers accept decimals, negatives and fractions such as 3/4 or -5/2. */
+function parseNum(s){
+  s = String(s).replace(/\s+/g, '').replace(/\u2212/g, '-');
+  if (s === '') return NaN;
+  if (s.indexOf('/') > 0){ var p = s.split('/'); if (p.length === 2) return parseFloat(p[0]) / parseFloat(p[1]); return NaN; }
+  return Number(s);
+}
+MX.parseNum = parseNum;
+function norm(s){ return String(s).toLowerCase().replace(/\s+/g, '').replace(/\u2212/g, '-'); }
+MX.quiz = function(id, items){
+  var box = MX.q('[data-quiz="' + id + '"]');
+  if (!box){ showErr('Quiz container missing: ' + id); return; }
+  box.classList.add('quiz');
+  box.appendChild(MX.el('div', { 'class': 'quiz-head' }, '&#10003; Quick Check'));
+  items.forEach(function(it, i){
+    var qid = id + '-' + (i + 1);
+    var card = MX.el('div', { 'class': 'q-item', 'data-qid': qid });
+    var lv = it.level ? '<span class="lv lv' + it.level + '">Level ' + it.level + '</span>' : '';
+    card.innerHTML = '<div class="q-top"><span class="q-no">Q' + (i + 1) + '</span>' + lv + '</div><div class="q-text">' + it.question_html + '</div>';
+    var fb = MX.el('div', { 'class': 'q-fb', 'aria-live': 'polite' }); fb.hidden = true;
+    var sol = MX.el('div', { 'class': 'q-sol' }, '<b>Solution</b><div>' + (it.solution_html || '') + '</div>'); sol.hidden = true;
+    var showBtn = MX.el('button', { 'class': 'btn ghost sm q-show', type: 'button' }, 'Show solution'); showBtn.hidden = true;
+    showBtn.addEventListener('click', function(){ sol.hidden = false; showBtn.hidden = true; });
+    function win(){ card.classList.add('answered'); fb.hidden = false; fb.className = 'q-fb ok'; fb.innerHTML = '&#10004; Correct!'; sol.hidden = false; showBtn.hidden = true; MX.markDone(qid); }
+    function lose(msg){ fb.hidden = false; fb.className = 'q-fb bad'; fb.innerHTML = msg || '&#10008; Not quite &mdash; try again.'; if (sol.hidden) showBtn.hidden = false; }
+    if (it.options){
+      var opts = MX.el('div', { 'class': 'q-opts' });
+      it.options.forEach(function(o, j){
+        var b = MX.el('button', { 'class': 'q-opt', type: 'button' }, '<span class="q-letter">' + String.fromCharCode(65 + j) + '</span><span>' + o + '</span>');
+        b.addEventListener('click', function(){
+          if (card.classList.contains('answered')) return;
+          if (j === it.answer){ b.classList.add('right'); MX.qa('.q-opt', opts).forEach(function(x){ x.disabled = true; }); win(); }
+          else { b.classList.add('wrong'); b.disabled = true; lose(); }
+        });
+        opts.appendChild(b);
+      });
+      card.appendChild(opts);
+    } else {
+      var row = MX.el('div', { 'class': 'q-input' });
+      var inp = MX.el('input', { type: 'text', inputmode: it.accept ? 'text' : 'decimal', placeholder: 'Your answer', 'aria-label': 'Answer' });
+      var chk = MX.el('button', { 'class': 'btn sm', type: 'button' }, 'Check');
+      row.appendChild(inp);
+      if (it.unit_html) row.appendChild(MX.el('span', null, it.unit_html));
+      row.appendChild(chk);
+      card.appendChild(row);
+      var check = function(){
+        if (card.classList.contains('answered')) return;
+        var ok = false;
+        if (it.accept){ var u = norm(inp.value); ok = it.accept.some(function(a){ return norm(a) === u; }); }
+        else {
+          var v = parseNum(inp.value);
+          if (isNaN(v)){ lose('Please enter a number (decimals or fractions like 3/4).'); return; }
+          var tol = it.tol != null ? it.tol : 1e-6;
+          var ans = [].concat(it.answer);
+          ok = ans.some(function(a){ return Math.abs(v - a) <= tol; });
+        }
+        if (ok){ inp.disabled = true; chk.disabled = true; win(); } else lose();
+      };
+      chk.addEventListener('click', check);
+      inp.addEventListener('keydown', function(e){ if (e.key === 'Enter' && !e.isComposing && e.keyCode !== 229){ e.preventDefault(); check(); } });
+    }
+    card.appendChild(fb); card.appendChild(showBtn); card.appendChild(sol);
+    box.appendChild(card);
+  });
+};
+
+/* ---- GeoGebra sample cards (lazy-loaded; page works fully offline without them) ----
+   <div class="ggb-card" data-ggb="MATERIAL_ID" data-w="1000" data-h="690" data-title="..." data-author="..."><p>Task...</p></div> */
+MX.ggbInit = function(){
+  MX.qa('.ggb-card[data-ggb]').forEach(function(c){
+    if (c.getAttribute('data-ready')) return;
+    c.setAttribute('data-ready', '1');
+    var id = c.getAttribute('data-ggb');
+    var title = c.getAttribute('data-title') || 'GeoGebra applet';
+    var author = c.getAttribute('data-author');
+    var rawW = parseInt(c.getAttribute('data-w') || '0', 10);
+    var nh = parseInt(c.getAttribute('data-h') || '520', 10);
+    var stb = c.getAttribute('data-stb') === '1';
+    var ai = c.getAttribute('data-ai') === '1';
+    var mb = c.getAttribute('data-mb') === '1';
+    var sri = c.getAttribute('data-sri') !== '0';
+    var sdz = c.getAttribute('data-sdz') !== '0';
+    var url = 'https://www.geogebra.org/m/' + id;
+    var task = c.innerHTML;
+    c.innerHTML = '<div class="ggb-head"><span class="ggb-badge">GeoGebra</span><b></b>' + (author ? '<span class="ggb-by"></span>' : '') + '</div>' +
+      '<div class="ggb-task">' + task + '</div>' +
+      '<div class="ggb-actions"><button class="btn ggb-load" type="button">&#9654; Load applet here</button>' +
+      '<a class="btn ghost" target="_blank" rel="noopener">Open on geogebra.org &#8599;</a><span class="ggb-note">Requires internet</span></div>' +
+      '<div class="ggb-frame" hidden></div><div class="ggb-scale-note" hidden></div>';
+    c.querySelector('.ggb-head b').textContent = title;
+    if (author) c.querySelector('.ggb-by').textContent = 'by ' + author;
+    c.querySelector('a.btn').setAttribute('href', url);
+    c.querySelector('.ggb-load').addEventListener('click', function(){
+      var f = c.querySelector('.ggb-frame');
+      var note = c.querySelector('.ggb-scale-note');
+      f.hidden = false;
+      var availW = Math.max(260, Math.floor((c.clientWidth || 720) - 34));
+      var nw = rawW > 0 ? rawW : Math.max(850, Math.min(1000, availW));
+      var extraH = (stb ? 54 : 0) + (ai ? 46 : 0) + (mb ? 40 : 0);
+      var totalH = nh + extraH;
+      var src = 'https://www.geogebra.org/material/iframe/id/' + id + '/width/' + nw + '/height/' + totalH +
+        '/border/888888/sfsb/true/smb/' + (mb ? 'true' : 'false') +
+        '/stb/' + (stb ? 'true' : 'false') + '/stbh/false' +
+        '/ai/' + (ai ? 'true' : 'false') + '/asb/false' +
+        '/sri/' + (sri ? 'true' : 'false') + '/rc/false/ld/false' +
+        '/sdz/' + (sdz ? 'true' : 'false') + '/ctl/false';
+      MX.clear(f);
+      var fr = MX.el('iframe', { src: src, width: nw, height: totalH, allowfullscreen: '', title: title, loading: 'lazy' });
+      fr.style.width = nw + 'px';
+      fr.style.height = totalH + 'px';
+      f.appendChild(fr);
+      function fit(){
+        if (f.hidden || !fr.parentNode) return;
+        var cur = Math.max(260, Math.floor((c.clientWidth || nw) - 34));
+        var sc = Math.min(1, cur / nw);
+        f.style.width = Math.round(nw * sc) + 'px';
+        f.style.height = Math.round(totalH * sc) + 'px';
+        fr.style.transform = sc < 0.999 ? 'scale(' + sc.toFixed(4) + ')' : 'none';
+        if (note){
+          if (sc < 0.65){
+            note.hidden = false;
+            note.textContent = 'Scaled to ' + Math.round(sc * 100) + '% to show full figure \u2014 use Fullscreen or Open on geogebra.org for larger controls.';
+          } else {
+            note.hidden = true;
+          }
+        }
+      }
+      c._mxFit = fit;
+      fit();
+      if (!c._mxFitWired){
+        c._mxFitWired = true;
+        if (window.ResizeObserver){
+          var ro = new ResizeObserver(function(){ if (c._mxFit) c._mxFit(); });
+          ro.observe(c);
+        } else {
+          var rt = null;
+          window.addEventListener('resize', function(){ clearTimeout(rt); rt = setTimeout(function(){ if (c._mxFit) c._mxFit(); }, 120); });
+        }
+      }
+      this.innerHTML = '&#8635; Reload applet';
+    });
+  });
+};
+
+/* ---- section nav with scroll-spy (native CSS scroll-target-group + IO fallback) ---- */
+MX.navInit = function(){
+  var nav = document.getElementById('secnav-in'); if (!nav) return;
+  var secs = MX.qa('main section.sec[id]');
+  var links = {};
+  secs.forEach(function(s){ var a = MX.el('a', { href: '#' + s.id }); a.textContent = s.getAttribute('data-nav') || s.id; nav.appendChild(a); links[s.id] = a; });
+  if (window.CSS && CSS.supports && CSS.supports('scroll-target-group: auto')) return;
+  if (!('IntersectionObserver' in window)) return;
+  var io = new IntersectionObserver(function(ents){
+    ents.forEach(function(en){
+      if (en.isIntersecting){
+        MX.qa('a', nav).forEach(function(a){ a.classList.remove('on'); });
+        var a = links[en.target.id]; if (a){ a.classList.add('on'); if (a.scrollIntoView && nav.scrollWidth > nav.clientWidth) nav.scrollLeft = a.offsetLeft - 40; }
+      }
+    });
+  }, { rootMargin: '-30% 0px -60% 0px' });
+  secs.forEach(function(s){ io.observe(s); });
+};
+
+/* ---- font size (projector mode, respects OS root font scale via %) ---- */
+function fontInit(){
+  var pct = 100;
+  try { if (store && store.getItem('f2math:fsPct')) pct = parseFloat(store.getItem('f2math:fsPct')) || 100; } catch (e) {}
+  function apply(){ document.documentElement.style.fontSize = pct + '%'; }
+  apply();
+  MX.qa('[data-fs]').forEach(function(b){
+    b.addEventListener('click', function(){
+      pct = MX.clamp(pct + 12.5 * parseInt(b.getAttribute('data-fs'), 10), 75, 175); apply();
+      try { if (store) store.setItem('f2math:fsPct', String(pct)); } catch (e) {}
+    });
+  });
+}
+
+/* ---- theme toggle (syncs meta[name="color-scheme"] and localStorage) ---- */
+function themeInit(){
+  var btn = document.getElementById('mx-theme');
+  var meta = MX.q('meta[name="color-scheme"]');
+  if (!btn || !meta) return;
+  var modes = ['light dark', 'light', 'dark'];
+  var labels = { 'light dark': 'Theme: Auto', 'light': 'Theme: Light', 'dark': 'Theme: Dark' };
+  var cur = meta.getAttribute('content') || 'light dark';
+  if (modes.indexOf(cur) < 0) cur = 'light dark';
+  function apply(){
+    meta.setAttribute('content', cur);
+    btn.textContent = labels[cur];
+  }
+  apply();
+  btn.addEventListener('click', function(){
+    cur = modes[(modes.indexOf(cur) + 1) % modes.length];
+    apply();
+    try { if (store){ if (cur === 'light dark') store.removeItem('f2math:theme'); else store.setItem('f2math:theme', cur); } } catch (e) {}
+  });
+}
+
+MX.navInit();
+fontInit();
+themeInit();
+document.addEventListener('DOMContentLoaded', function(){
+  MX.ggbInit();
+  updateProgress();
+  document.body.setAttribute('data-mx-ready', '1');
+});
+})();
+</script>
+
+<script>
+/* =====================================================================
+   CHAPTER SCRIPT — S3 Chapter 4: Percentages (II)
+   Pure ES5 JS only (var, function). Zero literal dollar sign, zero backticks.
+   ===================================================================== */
+(function(){
+'use strict';
+
+function fmtSpacedInt(n){
+  var neg = n < 0;
+  var s = String(Math.round(Math.abs(n)));
+  var out = '';
+  var cnt = 0;
+  for (var i = s.length - 1; i >= 0; i--){
+    if (cnt > 0 && cnt % 3 === 0) out = ' ' + out;
+    out = s.charAt(i) + out;
+    cnt++;
+  }
+  return (neg ? '\u2212' : '') + out;
+}
+
+function fmtMoney(x, dp){
+  var neg = x < -1e-9;
+  var abs = Math.abs(x);
+  if (dp == null){
+    if (Math.abs(abs - Math.round(abs)) < 1e-6) return (neg ? '\u2212' : '') + 'HK\x24' + fmtSpacedInt(Math.round(abs));
+    dp = 2;
+  }
+  var fixed = abs.toFixed(dp);
+  var parts = fixed.split('.');
+  var intStr = fmtSpacedInt(parseInt(parts[0], 10));
+  return (neg ? '\u2212' : '') + 'HK\x24' + intStr + (parts[1] ? '.' + parts[1] : '');
+}
+
+function fmtSignedPct(v, dp){
+  var r = MX.round(v, dp == null ? 2 : dp);
+  if (r === 0) return '0%';
+  return (r > 0 ? '+' : '\u2212') + String(Math.abs(r)) + '%';
+}
+
+function svgText(parent, x, y, txt, attrs){
+  var a = { x: x, y: y };
+  if (attrs){ for (var k in attrs) a[k] = attrs[k]; }
+  var el = MX.svg('text', a, parent);
+  el.textContent = txt;
+  return el;
+}
+
+/* ---------- Exploration 4.1: Successive vs Component Percentage Change Lab ---------- */
+function ex41a(){
+  var svg = document.getElementById('ex41a-svg');
+  var modesEl = document.getElementById('ex41a-modes');
+  var preEl = document.getElementById('ex41a-presets');
+  var ctl = document.getElementById('ex41a-ctl');
+  var out = document.getElementById('ex41a-out');
+
+  var mode = 1;
+  var succ = { r1: 20, r2: -20 };
+  var comp = { wRent: 40, wWages: 35, pRent: 15, pWages: 8, pMat: -12 };
+
+  var modeBtns = [
+    { id: 1, label: 'Mode 1: Successive Changes' },
+    { id: 2, label: 'Mode 2: Component Cost-Split' }
+  ];
+
+  function rebuildControls(){
+    MX.clear(preEl);
+    MX.clear(ctl);
+    Array.prototype.forEach.call(modesEl.children, function(b, idx){
+      b.classList.toggle('on', modeBtns[idx].id === mode);
+    });
+
+    if (mode === 1){
+      var presets = [
+        { label: '+20%, \u221220% (Trap!)', r1: 20, r2: -20 },
+        { label: '+10%, +10%', r1: 10, r2: 10 },
+        { label: '\u221230%, +30%', r1: -30, r2: 30 },
+        { label: '+25%, \u221220%', r1: 25, r2: -20 }
+      ];
+      var s1, s2;
+      presets.forEach(function(p){
+        var b = MX.el('button', { 'class': 'btn chip', type: 'button' }, p.label);
+        b.addEventListener('click', function(){
+          succ.r1 = p.r1; succ.r2 = p.r2;
+          s1.value = p.r1; s2.value = p.r2;
+          s1.refresh(); s2.refresh();
+          draw();
+        });
+        preEl.appendChild(b);
+      });
+      s1 = MX.slider(ctl, {
+        label: '1st change <i>r</i><sub>1</sub>:', min: -50, max: 50, step: 5, value: succ.r1, silent: true,
+        format: function(v){ return (v > 0 ? '+' : '') + MX.num(v, 0) + '%'; },
+        onInput: function(v){ succ.r1 = v; draw(); }
+      });
+      s2 = MX.slider(ctl, {
+        label: '2nd change <i>r</i><sub>2</sub>:', min: -50, max: 50, step: 5, value: succ.r2, silent: true,
+        format: function(v){ return (v > 0 ? '+' : '') + MX.num(v, 0) + '%'; },
+        onInput: function(v){ succ.r2 = v; draw(); }
+      });
+    } else {
+      var cPresets = [
+        { label: 'Balanced (40 / 35 / 25)', wRent: 40, wWages: 35, pRent: 15, pWages: 8, pMat: -12 },
+        { label: 'Rent-Heavy (60 / 25 / 15)', wRent: 60, wWages: 25, pRent: 20, pWages: 0, pMat: -20 },
+        { label: 'Wages-Heavy (20 / 60 / 20)', wRent: 20, wWages: 60, pRent: 10, pWages: 15, pMat: -10 }
+      ];
+      var sw1, sw2, sp1, sp2, sp3;
+      cPresets.forEach(function(p){
+        var b = MX.el('button', { 'class': 'btn chip', type: 'button' }, p.label);
+        b.addEventListener('click', function(){
+          comp.wRent = p.wRent; comp.wWages = p.wWages;
+          comp.pRent = p.pRent; comp.pWages = p.pWages; comp.pMat = p.pMat;
+          sw1.value = p.wRent; sw2.value = p.wWages;
+          sp1.value = p.pRent; sp2.value = p.pWages; sp3.value = p.pMat;
+          sw1.refresh(); sw2.refresh(); sp1.refresh(); sp2.refresh(); sp3.refresh();
+          draw();
+        });
+        preEl.appendChild(b);
+      });
+      sw1 = MX.slider(ctl, {
+        label: 'Rent share:', min: 10, max: 70, step: 5, value: comp.wRent, silent: true,
+        format: function(v){ return v + '%'; },
+        onInput: function(v){
+          comp.wRent = v;
+          if (comp.wRent + comp.wWages > 90){ comp.wWages = 90 - comp.wRent; sw2.value = comp.wWages; sw2.refresh(); }
+          draw();
+        }
+      });
+      sw2 = MX.slider(ctl, {
+        label: 'Wages share:', min: 10, max: 70, step: 5, value: comp.wWages, silent: true,
+        format: function(v){ return v + '%'; },
+        onInput: function(v){
+          comp.wWages = v;
+          if (comp.wRent + comp.wWages > 90){ comp.wRent = 90 - comp.wWages; sw1.value = comp.wRent; sw1.refresh(); }
+          draw();
+        }
+      });
+      sp1 = MX.slider(ctl, {
+        label: 'Rent % change:', min: -30, max: 40, step: 2, value: comp.pRent, silent: true,
+        format: function(v){ return (v > 0 ? '+' : '') + MX.num(v, 0) + '%'; },
+        onInput: function(v){ comp.pRent = v; draw(); }
+      });
+      sp2 = MX.slider(ctl, {
+        label: 'Wages % change:', min: -30, max: 40, step: 2, value: comp.pWages, silent: true,
+        format: function(v){ return (v > 0 ? '+' : '') + MX.num(v, 0) + '%'; },
+        onInput: function(v){ comp.pWages = v; draw(); }
+      });
+      sp3 = MX.slider(ctl, {
+        label: 'Materials % change:', min: -30, max: 40, step: 2, value: comp.pMat, silent: true,
+        format: function(v){ return (v > 0 ? '+' : '') + MX.num(v, 0) + '%'; },
+        onInput: function(v){ comp.pMat = v; draw(); }
+      });
+    }
+    draw();
+  }
+
+  modeBtns.forEach(function(m){
+    var b = MX.el('button', { 'class': 'btn mode', type: 'button' }, m.label);
+    b.addEventListener('click', function(){ mode = m.id; rebuildControls(); });
+    modesEl.appendChild(b);
+  });
+
+  function draw(){
+    MX.clear(svg);
+    if (mode === 1){
+      var m1 = 1 + succ.r1 / 100;
+      var m2 = 1 + succ.r2 / 100;
+      var v0 = 100;
+      var v1 = v0 * m1;
+      var v2 = v1 * m2;
+      var vNaive = v0 * (1 + (succ.r1 + succ.r2) / 100);
+      var overallPct = (m1 * m2 - 1) * 100;
+      var naivePct = succ.r1 + succ.r2;
+
+      svgText(svg, 20, 26, 'Starting Value = 100  |  Successive Multiplier = ' + m1.toFixed(2) + ' \u00d7 ' + m2.toFixed(2) + ' = ' + (m1 * m2).toFixed(4), {
+        'font-size': 13.5, 'font-weight': '700', fill: '#1e293b'
+      });
+
+      var X0 = 138, X1 = 470, MAXV = 225;
+      function xOf(val){ return X0 + MX.clamp(val, 0, MAXV) / MAXV * (X1 - X0); }
+
+      [0, 50, 100, 150, 200].forEach(function(tk){
+        var tx = xOf(tk);
+        MX.svg('line', { x1: tx, y1: 48, x2: tx, y2: 268, stroke: tk === 100 ? '#94a3b8' : '#eef2f7', 'stroke-width': tk === 100 ? 1.5 : 1, 'stroke-dasharray': tk === 100 ? '4,3' : '' }, svg);
+        svgText(svg, tx, 286, String(tk), { 'text-anchor': 'middle', 'font-size': 12, fill: '#475569' });
+      });
+
+      var bars = [
+        { label: 'Original', val: v0, y: 58, fill: '#1d4ed8', note: '100' },
+        { label: 'After Step 1', val: v1, y: 112, fill: '#0f766e', note: MX.round(v1, 2) + ' (' + fmtSignedPct(succ.r1, 0) + ')' },
+        { label: 'True Final', val: v2, y: 166, fill: overallPct >= 0 ? '#15803d' : '#c2410c', note: MX.round(v2, 2) + ' (' + fmtSignedPct(overallPct, 2) + ')' },
+        { label: 'Naive Sum Trap', val: Math.max(0, vNaive), y: 220, fill: '#e2e8f0', stroke: '#64748b', dash: '5,3', note: MX.round(vNaive, 2) + ' (' + fmtSignedPct(naivePct, 0) + ')' }
+      ];
+
+      bars.forEach(function(b){
+        svgText(svg, X0 - 10, b.y + 22, b.label, { 'text-anchor': 'end', 'font-size': 13, 'font-weight': '600', fill: '#1e293b' });
+        var w = Math.max(2, xOf(b.val) - X0);
+        var rectAttr = { x: X0, y: b.y, width: w, height: 32, rx: 6, fill: b.fill };
+        if (b.stroke){ rectAttr.stroke = b.stroke; rectAttr['stroke-width'] = 1.5; rectAttr['stroke-dasharray'] = b.dash; }
+        MX.svg('rect', rectAttr, svg);
+        svgText(svg, X0 + w + 8, b.y + 21, b.note, {
+          'font-size': 12.5, 'font-weight': '700', fill: b.stroke ? '#475569' : '#1e293b'
+        });
+      });
+
+      var diff = MX.round(v2 - vNaive, 2);
+      svgText(svg, 20, 308, diff === 0 ? 'True change equals naive sum only when one step is 0%.' : 'Gap vs. naive sum: ' + (diff > 0 ? '+' : '\u2212') + Math.abs(diff) + ' units (because 2nd % acts on Step 1 base ' + MX.round(v1, 2) + ', not 100!)', {
+        'font-size': 12.5, 'font-weight': '600', fill: '#9a3412'
+      });
+
+      out.innerHTML = '<table>' +
+        '<tr><th>Step</th><th>Value</th></tr>' +
+        '<tr><td>Original</td><td>100</td></tr>' +
+        '<tr><td>After 1st (' + fmtSignedPct(succ.r1, 0) + ')</td><td>100 &times; ' + m1.toFixed(2) + ' = <b>' + MX.num(v1, 2) + '</b></td></tr>' +
+        '<tr><td>After 2nd (' + fmtSignedPct(succ.r2, 0) + ')</td><td>' + MX.num(v1, 2) + ' &times; ' + m2.toFixed(2) + ' = <b>' + MX.num(v2, 2) + '</b></td></tr>' +
+        '<tr class="total-row"><th>True Overall %</th><td class="' + (overallPct >= 0 ? 'ok-text' : 'bad-text') + '">' + fmtSignedPct(overallPct, 2) + '</td></tr>' +
+        '<tr><td>Naive sum (<i>r</i><sub>1</sub> + <i>r</i><sub>2</sub>)</td><td>' + fmtSignedPct(naivePct, 0) + '</td></tr>' +
+        '</table>';
+    } else {
+      var wMat = 100 - comp.wRent - comp.wWages;
+      var newRent = comp.wRent * (1 + comp.pRent / 100);
+      var newWages = comp.wWages * (1 + comp.pWages / 100);
+      var newMat = wMat * (1 + comp.pMat / 100);
+      var newTotal = newRent + newWages + newMat;
+      var ovPct = newTotal - 100;
+
+      svgText(svg, 20, 26, 'Let Original Total Cost = HK\x24100  (Rent ' + comp.wRent + '% + Wages ' + comp.wWages + '% + Materials ' + wMat + '%)', {
+        'font-size': 13, 'font-weight': '700', fill: '#1e293b'
+      });
+
+      var BX0 = 98, BX1 = 500, BMAX = 150;
+      function bxOf(v){ return BX0 + MX.clamp(v, 0, BMAX) / BMAX * (BX1 - BX0); }
+
+      [0, 25, 50, 75, 100, 125].forEach(function(tk){
+        var tx = bxOf(tk);
+        MX.svg('line', { x1: tx, y1: 52, x2: tx, y2: 192, stroke: tk === 100 ? '#94a3b8' : '#eef2f7', 'stroke-width': tk === 100 ? 1.5 : 1, 'stroke-dasharray': tk === 100 ? '4,3' : '' }, svg);
+        svgText(svg, tx, 208, String(tk), { 'text-anchor': 'middle', 'font-size': 12, fill: '#475569' });
+      });
+
+      var segsOld = [
+        { name: 'Rent', val: comp.wRent, fill: '#0369a1' },
+        { name: 'Wages', val: comp.wWages, fill: '#7c3aed' },
+        { name: 'Materials', val: wMat, fill: '#b45309' }
+      ];
+      var segsNew = [
+        { name: 'Rent', val: newRent, fill: '#0369a1' },
+        { name: 'Wages', val: newWages, fill: '#7c3aed' },
+        { name: 'Materials', val: newMat, fill: '#b45309' }
+      ];
+
+      function drawStacked(segs, y, label, totalLabel){
+        svgText(svg, BX0 - 10, y + 25, label, { 'text-anchor': 'end', 'font-size': 13, 'font-weight': '700', fill: '#1e293b' });
+        var cur = BX0;
+        segs.forEach(function(s){
+          var w = Math.max(0, bxOf(s.val) - BX0);
+          MX.svg('rect', { x: cur, y: y, width: w, height: 38, fill: s.fill, stroke: '#ffffff', 'stroke-width': 1.5 }, svg);
+          if (w > 40){
+            svgText(svg, cur + w / 2, y + 24, MX.round(s.val, 1), { 'text-anchor': 'middle', 'font-size': 12, 'font-weight': '700', fill: '#ffffff' });
+          }
+          cur += w;
+        });
+        svgText(svg, cur + 8, y + 24, totalLabel, { 'font-size': 12.5, 'font-weight': '700', fill: '#1e293b' });
+      }
+
+      drawStacked(segsOld, 68, 'Original', '100');
+      drawStacked(segsNew, 132, 'New Cost', String(MX.round(newTotal, 2)));
+
+      /* Legend + contribution breakdown */
+      var lx = 40;
+      var items = [
+        { name: 'Rent', fill: '#0369a1', oldV: comp.wRent, pct: comp.pRent, newV: newRent },
+        { name: 'Wages', fill: '#7c3aed', oldV: comp.wWages, pct: comp.pWages, newV: newWages },
+        { name: 'Materials', fill: '#b45309', oldV: wMat, pct: comp.pMat, newV: newMat }
+      ];
+      items.forEach(function(it, idx){
+        var y = 234 + idx * 24;
+        MX.svg('rect', { x: lx, y: y - 11, width: 14, height: 14, rx: 3, fill: it.fill }, svg);
+        var dV = MX.round(it.newV - it.oldV, 2);
+        var dTxt = (dV >= 0 ? '+' : '\u2212') + Math.abs(dV);
+        svgText(svg, lx + 22, y, it.name + ': ' + it.oldV + ' \u00d7 ' + (1 + it.pct / 100).toFixed(2) + ' = ' + MX.round(it.newV, 2) + '  (change: ' + dTxt + ')', {
+          'font-size': 12.5, fill: '#1e293b', 'font-weight': '600'
+        });
+      });
+
+      svgText(svg, 560, 266, 'Overall: ' + fmtSignedPct(ovPct, 2), {
+        'text-anchor': 'end', 'font-size': 15, 'font-weight': '700', fill: ovPct >= 0 ? '#15803d' : '#c2410c'
+      });
+
+      out.innerHTML = '<table>' +
+        '<tr><th>Part</th><th>Old</th><th>Change</th><th>New</th></tr>' +
+        '<tr><td>Rent</td><td>' + comp.wRent + '</td><td>' + fmtSignedPct(comp.pRent, 0) + '</td><td>' + MX.num(newRent, 2) + '</td></tr>' +
+        '<tr><td>Wages</td><td>' + comp.wWages + '</td><td>' + fmtSignedPct(comp.pWages, 0) + '</td><td>' + MX.num(newWages, 2) + '</td></tr>' +
+        '<tr><td>Materials</td><td>' + wMat + '</td><td>' + fmtSignedPct(comp.pMat, 0) + '</td><td>' + MX.num(newMat, 2) + '</td></tr>' +
+        '<tr class="total-row"><th>Total</th><th>100</th><th class="' + (ovPct >= 0 ? 'ok-text' : 'bad-text') + '">' + fmtSignedPct(ovPct, 2) + '</th><th>' + MX.num(newTotal, 2) + '</th></tr>' +
+        '</table>';
+    }
+  }
+
+  rebuildControls();
+}
+
+/* ---------- Exploration 4.2: Constant-Rate Growth & Depreciation Curve Explorer ---------- */
+function ex42a(){
+  var svg = document.getElementById('ex42a-svg');
+  var modesEl = document.getElementById('ex42a-modes');
+  var ctl = document.getElementById('ex42a-ctl');
+  var out = document.getElementById('ex42a-out');
+
+  var state = { decay: false, P: 500, r: 15, n: 6, showLinear: true };
+
+  var bGrow = MX.el('button', { 'class': 'btn mode on', type: 'button' }, 'Growth: <i>P</i>(1 + <i>r</i>%)<sup><i>n</i></sup>');
+  var bDecay = MX.el('button', { 'class': 'btn mode', type: 'button' }, 'Depreciation: <i>P</i>(1 &minus; <i>r</i>%)<sup><i>n</i></sup>');
+  bGrow.addEventListener('click', function(){ state.decay = false; bGrow.classList.add('on'); bDecay.classList.remove('on'); draw(); });
+  bDecay.addEventListener('click', function(){ state.decay = true; bDecay.classList.add('on'); bGrow.classList.remove('on'); draw(); });
+  modesEl.appendChild(bGrow);
+  modesEl.appendChild(bDecay);
+
+  MX.slider(ctl, {
+    label: 'Initial <i>P</i>:', min: 100, max: 1000, step: 50, value: state.P, silent: true,
+    format: function(v){ return fmtMoney(v, 0); },
+    onInput: function(v){ state.P = v; draw(); }
+  });
+  MX.slider(ctl, {
+    label: 'Rate <i>r</i>%:', min: 2, max: 30, step: 1, value: state.r, silent: true,
+    format: function(v){ return v + '%'; },
+    onInput: function(v){ state.r = v; draw(); }
+  });
+  MX.slider(ctl, {
+    label: 'Periods <i>n</i>:', min: 1, max: 10, step: 1, value: state.n, silent: true,
+    format: function(v){ return String(v); },
+    onInput: function(v){ state.n = v; draw(); }
+  });
+
+  var chkWrap = MX.el('label', { 'class': 'chk-inline' });
+  var chk = MX.el('input', { type: 'checkbox', checked: 'checked' });
+  chkWrap.appendChild(chk);
+  chkWrap.appendChild(MX.el('span', null, 'Compare with linear <i>P</i>(1 &plusmn; <i>n</i>&middot;<i>r</i>%)'));
+  chk.addEventListener('change', function(){ state.showLinear = chk.checked; draw(); });
+  ctl.appendChild(chkWrap);
+
+  function draw(){
+    MX.clear(svg);
+    var sign = state.decay ? -1 : 1;
+    var factor = 1 + sign * state.r / 100;
+    var vals = [], linVals = [];
+    var maxV = state.P;
+    for (var t = 0; t <= state.n; t++){
+      var gv = state.P * Math.pow(factor, t);
+      var lv = state.P * (1 + sign * t * state.r / 100);
+      vals.push(gv);
+      linVals.push(lv);
+      if (gv > maxV) maxV = gv;
+      if (state.showLinear && lv > maxV) maxV = lv;
+    }
+    var yCeil = Math.ceil(maxV * 1.15 / 100) * 100;
+    if (yCeil < 200) yCeil = 200;
+
+    var X0 = 66, X1 = 562, Y0 = 272, Y1 = 42;
+    function xOf(t){ return X0 + (t + 0.5) / (state.n + 1) * (X1 - X0); }
+    function yOf(v){ return Y0 - MX.clamp(v, 0, yCeil) / yCeil * (Y0 - Y1); }
+
+    svgText(svg, 20, 24, (state.decay ? 'Depreciation' : 'Growth') + ' factor = ' + factor.toFixed(2) + ' per period', {
+      'font-size': 13.5, 'font-weight': '700', fill: state.decay ? '#c2410c' : '#15803d'
+    });
+
+    /* Gridlines */
+    for (var g = 0; g <= 4; g++){
+      var gvVal = yCeil * g / 4;
+      var gy = yOf(gvVal);
+      MX.svg('line', { x1: X0, y1: gy, x2: X1, y2: gy, stroke: g === 0 ? '#64748b' : '#eef2f7', 'stroke-width': g === 0 ? 1.5 : 1 }, svg);
+      svgText(svg, X0 - 8, gy + 4, String(Math.round(gvVal)), { 'text-anchor': 'end', 'font-size': 11.5, fill: '#475569' });
+    }
+    MX.svg('line', { x1: X0, y1: Y1, x2: X0, y2: Y0, stroke: '#64748b', 'stroke-width': 1.5 }, svg);
+
+    var barW = Math.min(34, (X1 - X0) / (state.n + 1) * 0.54);
+    var curvePts = [];
+    var linPts = [];
+
+    for (var i = 0; i <= state.n; i++){
+      var cx = xOf(i);
+      var cy = yOf(vals[i]);
+      curvePts.push(cx + ',' + cy);
+      MX.svg('rect', {
+        x: cx - barW / 2, y: cy, width: barW, height: Math.max(1, Y0 - cy),
+        rx: 4, fill: state.decay ? '#ffedd5' : '#dcfce7', stroke: state.decay ? '#c2410c' : '#15803d', 'stroke-width': 1.5
+      }, svg);
+      svgText(svg, cx, Y0 + 18, String(i), { 'text-anchor': 'middle', 'font-size': 12, fill: '#334155' });
+      if (state.showLinear){
+        linPts.push(cx + ',' + yOf(Math.max(0, linVals[i])));
+      }
+    }
+    svgText(svg, (X0 + X1) / 2, 308, 'Period t', { 'text-anchor': 'middle', 'font-size': 12.5, 'font-weight': '600', fill: '#475569' });
+
+    if (state.showLinear && linPts.length > 1){
+      MX.svg('polyline', { points: linPts.join(' '), fill: 'none', stroke: '#64748b', 'stroke-width': 2, 'stroke-dasharray': '6,4' }, svg);
+      for (var j = 0; j <= state.n; j++){
+        MX.svg('circle', { cx: xOf(j), cy: yOf(Math.max(0, linVals[j])), r: 4, fill: '#ffffff', stroke: '#64748b', 'stroke-width': 1.8 }, svg);
+      }
+    }
+
+    if (curvePts.length > 1){
+      MX.svg('polyline', { points: curvePts.join(' '), fill: 'none', stroke: state.decay ? '#c2410c' : '#15803d', 'stroke-width': 2.5 }, svg);
+    }
+    for (var k = 0; k <= state.n; k++){
+      MX.svg('circle', { cx: xOf(k), cy: yOf(vals[k]), r: 4.5, fill: state.decay ? '#c2410c' : '#15803d', stroke: '#ffffff', 'stroke-width': 1.5 }, svg);
+    }
+
+    /* Endpoints labels */
+    svgText(svg, xOf(0), yOf(vals[0]) - 10, String(Math.round(vals[0])), { 'text-anchor': 'middle', 'font-size': 11.5, 'font-weight': '700', fill: '#1e293b' });
+    svgText(svg, xOf(state.n), yOf(vals[state.n]) - 10, String(MX.round(vals[state.n], 1)), {
+      'text-anchor': 'middle', 'font-size': 11.5, 'font-weight': '700', fill: state.decay ? '#9a3412' : '#15803d'
+    });
+
+    /* Legend */
+    MX.svg('line', { x1: 350, y1: 20, x2: 374, y2: 20, stroke: state.decay ? '#c2410c' : '#15803d', 'stroke-width': 2.5 }, svg);
+    svgText(svg, 380, 24, 'Constant-rate curve', { 'font-size': 12, fill: '#1e293b', 'font-weight': '600' });
+    if (state.showLinear){
+      MX.svg('line', { x1: 350, y1: 37, x2: 374, y2: 37, stroke: '#64748b', 'stroke-width': 2, 'stroke-dasharray': '5,3' }, svg);
+      svgText(svg, 380, 41, 'Naive linear step', { 'font-size': 12, fill: '#475569' });
+    }
+
+    var finalA = vals[state.n];
+    var linA = linVals[state.n];
+    var totalPct = (finalA / state.P - 1) * 100;
+    out.innerHTML = '<table>' +
+      '<tr><td>Formula</td><td>' + fmtMoney(state.P, 0) + ' &times; (' + factor.toFixed(2) + ')<sup>' + state.n + '</sup></td></tr>' +
+      '<tr><td>Final Value <i>A</i></td><td><b>' + fmtMoney(finalA, 2) + '</b></td></tr>' +
+      '<tr><td>Overall % change</td><td class="' + (totalPct >= 0 ? 'ok-text' : 'bad-text') + '">' + fmtSignedPct(totalPct, 2) + '</td></tr>' +
+      '<tr><td>Linear comparison</td><td>' + (linA < 0 ? 'Drops below 0 (' + fmtMoney(linA, 0) + ')' : fmtMoney(linA, 2)) + '</td></tr>' +
+      '</table>';
+  }
+
+  draw();
+}
+
+/* ---------- Exploration 4.3: Simple vs Compound Interest & Frequency Lab ---------- */
+function ex43a(){
+  var svg = document.getElementById('ex43a-svg');
+  var freqEl = document.getElementById('ex43a-freq');
+  var ctl = document.getElementById('ex43a-ctl');
+  var out = document.getElementById('ex43a-out');
+
+  var state = { P: 10000, r: 6, t: 5, k: 1 };
+  var FREQS = [
+    { k: 1, name: 'Yearly (k=1)' },
+    { k: 2, name: 'Half-Yearly (k=2)' },
+    { k: 4, name: 'Quarterly (k=4)' },
+    { k: 12, name: 'Monthly (k=12)' }
+  ];
+
+  FREQS.forEach(function(f){
+    var b = MX.el('button', { 'class': 'btn chip' + (f.k === state.k ? ' on' : ''), type: 'button' }, f.name);
+    b.addEventListener('click', function(){
+      state.k = f.k;
+      Array.prototype.forEach.call(freqEl.children, function(x, idx){ x.classList.toggle('on', FREQS[idx].k === state.k); });
+      draw();
+    });
+    freqEl.appendChild(b);
+  });
+
+  MX.slider(ctl, {
+    label: 'Principal <i>P</i>:', min: 5000, max: 50000, step: 5000, value: state.P, silent: true,
+    format: function(v){ return fmtMoney(v, 0); },
+    onInput: function(v){ state.P = v; draw(); }
+  });
+  MX.slider(ctl, {
+    label: 'Annual Rate <i>r</i>%:', min: 2, max: 12, step: 1, value: state.r, silent: true,
+    format: function(v){ return v + '%'; },
+    onInput: function(v){ state.r = v; draw(); }
+  });
+  MX.slider(ctl, {
+    label: 'Years <i>t</i>:', min: 1, max: 10, step: 1, value: state.t, silent: true,
+    format: function(v){ return v + (v === 1 ? ' yr' : ' yrs'); },
+    onInput: function(v){ state.t = v; draw(); }
+  });
+
+  function draw(){
+    MX.clear(svg);
+    var rPer = state.r / 100 / state.k;
+    var rows = [];
+    var maxA = state.P;
+    for (var yr = 1; yr <= state.t; yr++){
+      var iSimp = state.P * (state.r / 100) * yr;
+      var aComp = state.P * Math.pow(1 + rPer, state.k * yr);
+      var iExtra = Math.max(0, aComp - (state.P + iSimp));
+      rows.push({ yr: yr, P: state.P, iSimp: iSimp, iExtra: iExtra, aComp: aComp });
+      if (aComp > maxA) maxA = aComp;
+    }
+
+    var yCeil = Math.ceil(maxA * 1.12 / 5000) * 5000;
+    var X0 = 76, X1 = 566, Y0 = 276, Y1 = 58;
+    function xOf(yr){ return X0 + (yr - 0.5) / state.t * (X1 - X0); }
+    function yOf(v){ return Y0 - v / yCeil * (Y0 - Y1); }
+
+    svgText(svg, 20, 24, 'Period rate = ' + state.r + '% \u00f7 ' + state.k + ' = ' + MX.round(state.r / state.k, 3) + '%   |   Total periods = ' + (state.k * state.t), {
+      'font-size': 13, 'font-weight': '700', fill: '#1e293b'
+    });
+
+    /* Legend */
+    var leg = [
+      { x: 20, col: '#1d4ed8', txt: 'Principal P' },
+      { x: 138, col: '#0f766e', txt: 'Simple Interest' },
+      { x: 274, col: '#ea580c', txt: 'Extra "Interest on Interest"' }
+    ];
+    leg.forEach(function(lg){
+      MX.svg('rect', { x: lg.x, y: 34, width: 12, height: 12, rx: 2, fill: lg.col }, svg);
+      svgText(svg, lg.x + 17, 44, lg.txt, { 'font-size': 11.5, fill: '#334155', 'font-weight': '600' });
+    });
+
+    for (var g = 0; g <= 4; g++){
+      var gv = yCeil * g / 4;
+      var gy = yOf(gv);
+      MX.svg('line', { x1: X0, y1: gy, x2: X1, y2: gy, stroke: g === 0 ? '#64748b' : '#eef2f7', 'stroke-width': g === 0 ? 1.5 : 1 }, svg);
+      svgText(svg, X0 - 8, gy + 4, fmtSpacedInt(gv), { 'text-anchor': 'end', 'font-size': 11, fill: '#475569' });
+    }
+    MX.svg('line', { x1: X0, y1: Y1, x2: X0, y2: Y0, stroke: '#64748b', 'stroke-width': 1.5 }, svg);
+
+    var barW = Math.min(36, (X1 - X0) / state.t * 0.6);
+    var simpPts = [];
+    rows.forEach(function(r){
+      var cx = xOf(r.yr);
+      var yP = yOf(r.P);
+      var yS = yOf(r.P + r.iSimp);
+      var yC = yOf(r.aComp);
+      simpPts.push(cx + ',' + yS);
+
+      MX.svg('rect', { x: cx - barW / 2, y: yP, width: barW, height: Y0 - yP, fill: '#1d4ed8' }, svg);
+      MX.svg('rect', { x: cx - barW / 2, y: yS, width: barW, height: Math.max(0, yP - yS), fill: '#0f766e' }, svg);
+      if (yS - yC > 0.5){
+        MX.svg('rect', { x: cx - barW / 2, y: yC, width: barW, height: yS - yC, fill: '#ea580c' }, svg);
+      }
+      svgText(svg, cx, Y0 + 18, 'Y' + r.yr, { 'text-anchor': 'middle', 'font-size': 12, fill: '#334155' });
+    });
+
+    if (simpPts.length > 1){
+      MX.svg('polyline', { points: simpPts.join(' '), fill: 'none', stroke: '#0f172a', 'stroke-width': 1.8, 'stroke-dasharray': '4,3' }, svg);
+    }
+
+    var last = rows[rows.length - 1];
+    svgText(svg, xOf(last.yr), yOf(last.aComp) - 8, fmtSpacedInt(Math.round(last.aComp)), {
+      'text-anchor': 'middle', 'font-size': 11.5, 'font-weight': '700', fill: '#9a3412'
+    });
+    svgText(svg, (X0 + X1) / 2, 314, 'Year (t)', { 'text-anchor': 'middle', 'font-size': 12, 'font-weight': '600', fill: '#475569' });
+
+    var simpTotalI = last.iSimp;
+    var compTotalI = last.aComp - state.P;
+    var bonus = compTotalI - simpTotalI;
+    out.innerHTML = '<table>' +
+      '<tr><td>Simple Interest <i>I</i><sub>s</sub></td><td>' + fmtMoney(simpTotalI, 2) + '</td></tr>' +
+      '<tr><td>Simple Amount <i>A</i><sub>s</sub></td><td>' + fmtMoney(state.P + simpTotalI, 2) + '</td></tr>' +
+      '<tr><td>Compound Interest <i>I</i><sub>c</sub></td><td><b>' + fmtMoney(compTotalI, 2) + '</b></td></tr>' +
+      '<tr><td>Compound Amount <i>A</i><sub>c</sub></td><td><b>' + fmtMoney(last.aComp, 2) + '</b></td></tr>' +
+      '<tr class="total-row"><th>Extra Compound Bonus</th><th class="ok-text">+' + fmtMoney(bonus, 2) + '</th></tr>' +
+      '</table>';
+  }
+
+  draw();
+}
+
+/* ---------- Exploration 4.4: HK Salaries Tax Progressive Bracket Staircase ---------- */
+function ex44a(){
+  var svg = document.getElementById('ex44a-svg');
+  var preEl = document.getElementById('ex44a-presets');
+  var ctl = document.getElementById('ex44a-ctl');
+  var out = document.getElementById('ex44a-out');
+
+  var state = { income: 320000, allow: 132000 };
+  var sInc, sAllow;
+
+  var presets = [
+    { label: 'Single (HK\x24132 000)', allow: 132000 },
+    { label: 'Married (HK\x24264 000)', allow: 264000 },
+    { label: 'Single + 1 Child (HK\x24262 000)', allow: 262000 }
+  ];
+  presets.forEach(function(p){
+    var b = MX.el('button', { 'class': 'btn chip', type: 'button' }, p.label);
+    b.addEventListener('click', function(){
+      state.allow = p.allow;
+      sAllow.value = p.allow;
+      sAllow.refresh();
+      draw();
+    });
+    preEl.appendChild(b);
+  });
+
+  sInc = MX.slider(ctl, {
+    label: 'Annual Income:', min: 100000, max: 600000, step: 10000, value: state.income, silent: true,
+    format: function(v){ return fmtMoney(v, 0); },
+    onInput: function(v){ state.income = v; draw(); }
+  });
+  sAllow = MX.slider(ctl, {
+    label: 'Total Allowances:', min: 132000, max: 350000, step: 2000, value: state.allow, silent: true,
+    format: function(v){ return fmtMoney(v, 0); },
+    onInput: function(v){ state.allow = v; draw(); }
+  });
+
+  var BRACKETS = [
+    { name: '1st 50k', cap: 50000, rate: 0.02, col: '#0369a1', h: 54 },
+    { name: '2nd 50k', cap: 50000, rate: 0.06, col: '#0f766e', h: 78 },
+    { name: '3rd 50k', cap: 50000, rate: 0.10, col: '#b45309', h: 102 },
+    { name: '4th 50k', cap: 50000, rate: 0.14, col: '#c2410c', h: 126 },
+    { name: 'Remainder', cap: Infinity, rate: 0.17, col: '#b91c1c', h: 150 }
+  ];
+
+  function draw(){
+    MX.clear(svg);
+    var nci = Math.max(0, state.income - state.allow);
+    var rem = nci;
+    var totalTax = 0;
+    var slices = [];
+    BRACKETS.forEach(function(br){
+      var taxable = br.cap === Infinity ? rem : Math.min(rem, br.cap);
+      var tax = taxable * br.rate;
+      rem -= taxable;
+      totalTax += tax;
+      slices.push({ br: br, taxable: taxable, tax: tax });
+    });
+
+    /* Top summary strip */
+    MX.svg('rect', { x: 14, y: 10, width: 572, height: 32, rx: 8, fill: '#fff7ed', stroke: '#fdba74', 'stroke-width': 1 }, svg);
+    svgText(svg, 26, 30, 'Net Chargeable Income = ' + fmtMoney(nci, 0) + '   |   Total Salaries Tax = ' + fmtMoney(totalTax, 0), {
+      'font-size': 13, 'font-weight': '700', fill: '#9a3412'
+    });
+
+    var baseY = 204;
+    var colW = 92, gap = 18, startX = 32;
+
+    slices.forEach(function(sl, i){
+      var bx = startX + i * (colW + gap);
+      var bh = sl.br.h;
+      var by = baseY - bh;
+
+      /* Outline of full bracket step */
+      MX.svg('rect', {
+        x: bx, y: by, width: colW, height: bh, rx: 6,
+        fill: '#f8fafc', stroke: '#cbd5e1', 'stroke-width': 1.5, 'stroke-dasharray': sl.br.cap === Infinity ? '4,3' : ''
+      }, svg);
+
+      /* Filled proportion */
+      var frac = sl.br.cap === Infinity ? (sl.taxable > 0 ? Math.min(1, sl.taxable / 100000) : 0) : (sl.taxable / sl.br.cap);
+      var fh = frac > 0 ? Math.max(4, bh * frac) : 0;
+      if (fh > 0){
+        MX.svg('rect', {
+          x: bx, y: baseY - fh, width: colW, height: fh, rx: 5, fill: sl.br.col
+        }, svg);
+      }
+
+      /* Rate badge above column */
+      svgText(svg, bx + colW / 2, by - 8, Math.round(sl.br.rate * 100) + '%', {
+        'text-anchor': 'middle', 'font-size': 13.5, 'font-weight': '700', fill: sl.taxable > 0 ? sl.br.col : '#64748b'
+      });
+
+      /* Tax inside fill or cleanly above shallow fill */
+      if (sl.taxable > 0){
+        var inside = fh >= 26;
+        svgText(svg, bx + colW / 2, inside ? baseY - 10 : baseY - fh - 6, fmtMoney(sl.tax, 0), {
+          'text-anchor': 'middle', 'font-size': 11.5, 'font-weight': '700', fill: inside ? '#ffffff' : '#1e293b'
+        });
+      } else {
+        svgText(svg, bx + colW / 2, baseY - 10, 'HK\x240', {
+          'text-anchor': 'middle', 'font-size': 11, fill: '#94a3b8'
+        });
+      }
+
+      /* Bottom labels */
+      svgText(svg, bx + colW / 2, baseY + 16, sl.br.name, { 'text-anchor': 'middle', 'font-size': 11.5, 'font-weight': '600', fill: '#334155' });
+      svgText(svg, bx + colW / 2, baseY + 30, fmtSpacedInt(sl.taxable), { 'text-anchor': 'middle', 'font-size': 10.5, fill: '#64748b' });
+    });
+
+    var effRate = state.income > 0 ? (totalTax / state.income * 100) : 0;
+    var html = '<table><tr><th>Bracket</th><th>Taxable</th><th>Rate</th><th>Tax</th></tr>';
+    slices.forEach(function(sl){
+      html += '<tr><td>' + sl.br.name + '</td><td>' + fmtMoney(sl.taxable, 0) + '</td><td>' + Math.round(sl.br.rate * 100) + '%</td><td>' + fmtMoney(sl.tax, 0) + '</td></tr>';
+    });
+    html += '<tr class="total-row"><th colspan="3">Total Salaries Tax (Effective: ' + MX.num(effRate, 2) + '% of income)</th><th>' + fmtMoney(totalTax, 0) + '</th></tr></table>';
+    out.innerHTML = html;
+  }
+
+  draw();
+}
+
+/* ---------- Quick checks ---------- */
+function quizzes(){
+  MX.quiz('q4-1', [
+    { level: 1,
+      question_html: 'A pair of shoes is marked up by 30% and then sold at a 30% discount. What is the overall percentage change in price?',
+      options: ['0% (no change)', 'Increase of 9%', 'Decrease of 9%', 'Decrease of 6%'],
+      answer: 2,
+      solution_html: 'Combined multiplier = <span class="math">(1 + 30%)(1 &minus; 30%) = 1.30 &times; 0.70 = 0.91</span>. Overall change = <span class="math">(0.91 &minus; 1) &times; 100% = &minus;9%</span> (a decrease of 9%).' },
+    { level: 1,
+      question_html: 'After a 12% decrease, the price of a tablet becomes HK&#36;3 520. Find its original price.',
+      options: ['HK&#36;4 000', 'HK&#36;3 942.40', 'HK&#36;3 100', 'HK&#36;4 400'],
+      answer: 0,
+      solution_html: '<span class="math">Original price &times; (1 &minus; 12%) = 3 520</span> &rArr; <span class="math">Original price = <span class="frac"><span>3 520</span><span>0.88</span></span> = <b>HK&#36;4 000</b></span>.' },
+    { level: 2,
+      question_html: 'A concert ticket&rsquo;s price decreases by 20% and then increases by 15%. If the final price is HK&#36;460, find the original price.',
+      options: ['HK&#36;483', 'HK&#36;437', 'HK&#36;520', 'HK&#36;500'],
+      answer: 3,
+      solution_html: '<span class="math"><i>P</i> &times; 0.80 &times; 1.15 = 460</span> &rArr; <span class="math">0.92<i>P</i> = 460</span> &rArr; <span class="math"><i>P</i> = <span class="frac"><span>460</span><span>0.92</span></span> = <b>HK&#36;500</b></span>.' },
+    { level: 2,
+      question_html: 'The production cost of a chair consists of 60% materials and 40% labour. If material cost increases by 15% and labour cost decreases by 10%, find the overall percentage change in the production cost.',
+      options: ['Increase of 2.5%', 'Increase of 5%', 'Decrease of 5%', 'Increase of 13%'],
+      answer: 1,
+      solution_html: 'Let original cost be 100: new cost = <span class="math">60 &times; 1.15 + 40 &times; 0.90 = 69 + 36 = 105</span>. Overall change = <b>Increase of 5%</b>.' }
+  ]);
+
+  MX.quiz('q4-2', [
+    { level: 1,
+      question_html: 'A bacteria culture starts with 2 000 cells and grows at a constant rate of 20% per hour. How many cells are there after 3 hours?',
+      options: ['3 200', '3 456', '3 600', '2 880'],
+      answer: 1,
+      solution_html: '<span class="math"><i>A</i> = 2 000 &times; (1 + 20%)<sup>3</sup> = 2 000 &times; 1.2<sup>3</sup> = 2 000 &times; 1.728 = <b>3 456</b></span>.' },
+    { level: 1,
+      question_html: 'A smartphone bought for HK&#36;8 000 depreciates at 25% per year. Find its value after 2 years.',
+      options: ['HK&#36;4 000', 'HK&#36;6 000', 'HK&#36;4 250', 'HK&#36;4 500'],
+      answer: 3,
+      solution_html: '<span class="math"><i>A</i> = 8 000 &times; (1 &minus; 25%)<sup>2</sup> = 8 000 &times; 0.75<sup>2</sup> = 8 000 &times; 0.5625 = <b>HK&#36;4 500</b></span>.' },
+    { level: 2,
+      question_html: 'A flat&rsquo;s value increased at a constant rate of 8% per year for 2 years to reach HK&#36;5 832 000. Find its value 2 years ago.',
+      options: ['HK&#36;5 000 000', 'HK&#36;4 900 000', 'HK&#36;5 200 000', 'HK&#36;4 937 000'],
+      answer: 0,
+      solution_html: '<span class="math"><i>P</i> &times; 1.08<sup>2</sup> = 5 832 000</span> &rArr; <span class="math"><i>P</i> = <span class="frac"><span>5 832 000</span><span>1.1664</span></span> = <b>HK&#36;5 000 000</b></span>.' },
+    { level: 2,
+      question_html: 'A machine depreciates from HK&#36;50 000 to HK&#36;32 000 in 2 years at a constant annual rate of <span class="math"><i>r</i>%</span>. Find <span class="math"><i>r</i></span>.',
+      options: ['18', '16', '20', '36'],
+      answer: 2,
+      solution_html: '<span class="math">50 000(1 &minus; <i>r</i>%)<sup>2</sup> = 32 000</span> &rArr; <span class="math">(1 &minus; <i>r</i>%)<sup>2</sup> = 0.64</span> &rArr; <span class="math">1 &minus; <i>r</i>% = 0.8</span> &rArr; <span class="math"><i>r</i> = <b>20</b></span>.' }
+  ]);
+
+  MX.quiz('q4-3', [
+    { level: 1,
+      question_html: 'Find the simple interest on HK&#36;12 000 at 5% p.a. for 8 months.',
+      options: ['HK&#36;4 800', 'HK&#36;600', 'HK&#36;300', 'HK&#36;400'],
+      answer: 3,
+      solution_html: 'Convert 8 months to <span class="math"><span class="frac"><span>8</span><span>12</span></span></span> years: <span class="math"><i>I</i> = 12 000 &times; 5% &times; <span class="frac"><span>8</span><span>12</span></span> = <b>HK&#36;400</b></span>.' },
+    { level: 1,
+      question_html: 'HK&#36;10 000 is deposited at 8% p.a. for 2 years, compounded half-yearly. Which expression gives the compound amount (in HK&#36;)?',
+      options: [
+        '<span class="math">10 000(1 + 8%)<sup>2</sup></span>',
+        '<span class="math">10 000(1 + 4%)<sup>4</sup></span>',
+        '<span class="math">10 000(1 + 8%)<sup>4</sup></span>',
+        '<span class="math">10 000(1 + 2%)<sup>4</sup></span>'
+      ],
+      answer: 1,
+      solution_html: 'Half-yearly (<span class="math"><i>k</i> = 2</span>): rate per period = <span class="math">8% &divide; 2 = 4%</span>, total periods = <span class="math">2 &times; 2 = 4</span>, so <span class="math"><i>A</i> = <b>10 000(1 + 4%)<sup>4</sup></b></span>.' },
+    { level: 2,
+      question_html: 'How much more interest does HK&#36;50 000 earn in 2 years at 6% p.a. when compounded yearly compared to simple interest?',
+      options: ['HK&#36;90', 'HK&#36;360', 'HK&#36;180', 'HK&#36;6 180'],
+      answer: 2,
+      solution_html: 'Simple interest = <span class="math">50 000 &times; 6% &times; 2 = HK&#36;6 000</span>. Compound interest = <span class="math">50 000(1.06<sup>2</sup> &minus; 1) = HK&#36;6 180</span>. Difference = <span class="math">6 180 &minus; 6 000 = <b>HK&#36;180</b></span>.' },
+    { level: 2,
+      question_html: 'HK&#36;30 000 is invested at 4% p.a. compounded quarterly for 1.5 years. Find the total number of compounding periods and the interest rate per period.',
+      options: [
+        '6 periods, 1% per period',
+        '6 periods, 4% per period',
+        '4 periods, 1% per period',
+        '18 periods, 1% per period'
+      ],
+      answer: 0,
+      solution_html: 'Quarterly (<span class="math"><i>k</i> = 4</span>): total periods = <span class="math">4 &times; 1.5 = <b>6</b></span>, rate per period = <span class="math">4% &divide; 4 = <b>1%</b></span>.' }
+  ]);
+
+  MX.quiz('q4-4', [
+    { level: 1,
+      question_html: 'David&rsquo;s annual income is HK&#36;212 000 and his total allowance is HK&#36;132 000. What is his Net Chargeable Income?',
+      options: ['HK&#36;80 000', 'HK&#36;344 000', 'HK&#36;132 000', 'HK&#36;50 000'],
+      answer: 0,
+      solution_html: 'Net Chargeable Income = <span class="math">212 000 &minus; 132 000 = <b>HK&#36;80 000</b></span>.' },
+    { level: 1,
+      question_html: 'Using the progressive tax table, find the Salaries Tax payable on a Net Chargeable Income of HK&#36;80 000.',
+      options: ['HK&#36;4 800', 'HK&#36;1 600', 'HK&#36;2 800', 'HK&#36;4 000'],
+      answer: 2,
+      solution_html: 'First HK&#36;50 000 at 2% = HK&#36;1 000; next HK&#36;30 000 at 6% = HK&#36;1 800. Total = <span class="math">1 000 + 1 800 = <b>HK&#36;2 800</b></span>.' },
+    { level: 2,
+      question_html: 'Amy&rsquo;s Net Chargeable Income is HK&#36;170 000. Find her Salaries Tax payable.',
+      options: ['HK&#36;16 000', 'HK&#36;11 800', 'HK&#36;11 000', 'HK&#36;23 800'],
+      answer: 1,
+      solution_html: 'Tax = <span class="math">50 000(2%) + 50 000(6%) + 50 000(10%) + 20 000(14%) = 1 000 + 3 000 + 5 000 + 2 800 = <b>HK&#36;11 800</b></span>.' },
+    { level: 2,
+      question_html: 'Kevin&rsquo;s total allowance is HK&#36;264 000 and he pays HK&#36;6 500 in Salaries Tax. Find his annual income.',
+      options: ['HK&#36;329 000', 'HK&#36;364 000', 'HK&#36;125 000', 'HK&#36;389 000'],
+      answer: 3,
+      solution_html: 'First two brackets (HK&#36;100 000) give HK&#36;1 000 + HK&#36;3 000 = HK&#36;4 000. Remaining tax in the 10% bracket = <span class="math">6 500 &minus; 4 000 = HK&#36;2 500</span>, corresponding to <span class="math">2 500 &divide; 10% = HK&#36;25 000</span>. Net Chargeable Income = HK&#36;125 000, so annual income = <span class="math">125 000 + 264 000 = <b>HK&#36;389 000</b></span>.' }
+  ]);
+}
+
+[ex41a, ex42a, ex43a, ex44a, quizzes].forEach(function(f){ try { f(); } catch (e) { MX.reportError(f.name + ': ' + e.message); } });
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,2038 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<script>(function(){try{var t=localStorage.getItem('f2math:theme');if(t==='light'||t==='dark'){document.querySelector('meta[name="color-scheme"]').content=t;}}catch(e){}})();</script>
+<title>Chapter 6 – Special Lines and Centres in a Triangle | S3 Mathematics Interactive</title>
+<meta name="description" content="Interactive S3 Mathematics chapter on Angle Bisectors, Perpendicular Bisectors, Incentre, Circumcentre, Centroid, and Orthocentre of a Triangle.">
+<style>
+/* =====================================================================
+   F2 MATH INTERACTIVE — SHARED DESIGN SYSTEM v1
+   Keep this <style> block IDENTICAL in every chapter (copy verbatim).
+   Chapter-specific CSS goes in a SECOND <style> block below it.
+   ===================================================================== */
+:root{
+  color-scheme:light dark;
+  accent-color:var(--explore);
+  --bg:#f5f7fb;--bg:light-dark(#f5f7fb,#0b1120);
+  --card:#ffffff;--card:light-dark(#ffffff,#131c31);
+  --surface:#ffffff;--surface:light-dark(#ffffff,#1a243b);
+  --surface-2:#f8fafc;--surface-2:light-dark(#f8fafc,#162033);
+  --ink:#1e293b;--ink:light-dark(#1e293b,#e2e8f0);
+  --muted:#64748b;--muted:light-dark(#64748b,#94a3b8);
+  --line:#e2e8f0;--line:light-dark(#e2e8f0,#293548);
+  --border-strong:#cbd5e1;--border-strong:light-dark(#cbd5e1,#3b4a64);
+  --nav-bg:rgba(255,255,255,.96);--nav-bg:light-dark(rgba(255,255,255,.96),rgba(19,28,49,.94));
+  --brand:#2563eb;--brand:light-dark(#2563eb,#60a5fa);
+  --brand-btn:#2563eb;--brand-btn:light-dark(#2563eb,#1d4ed8);
+  --brand-ink:#1e40af;--brand-ink:light-dark(#1e40af,#93c5fd);
+  --tint:#eff6ff;--tint:light-dark(#eff6ff,#172554);
+  --ok:#15803d;--ok:light-dark(#15803d,#4ade80);
+  --ok-bg:#dcfce7;--ok-bg:light-dark(#dcfce7,#14532d);
+  --bad:#b91c1c;--bad:light-dark(#b91c1c,#f87171);
+  --bad-bg:#fee2e2;--bad-bg:light-dark(#fee2e2,#450a0a);
+  --warn:#b45309;--warn:light-dark(#b45309,#fbbf24);
+  --warn-bg:#fef3c7;--warn-bg:light-dark(#fef3c7,#451a03);
+  --explore:#7c3aed;--explore:light-dark(#7c3aed,#a78bfa);
+  --explore-btn:#7c3aed;--explore-btn:light-dark(#7c3aed,#6d28d9);
+  --explore-bg:#f5f3ff;--explore-bg:light-dark(#f5f3ff,#1e1635);
+  --explore-border:#ddd6fe;--explore-border:light-dark(#ddd6fe,#4c1d95);
+  --think-border:#e9d5ff;--think-border:light-dark(#e9d5ff,#5b21b6);
+  --ggb:#0f766e;--ggb:light-dark(#0f766e,#2dd4bf);
+  --ggb-btn:#0f766e;--ggb-btn:light-dark(#0f766e,#0f766e);
+  --ggb-bg:#f0fdfa;--ggb-bg:light-dark(#f0fdfa,#0d2b2a);
+  --ggb-border:#99f6e4;--ggb-border:light-dark(#99f6e4,#115e59);
+  --lv1-bg:#e0f2fe;--lv1-bg:light-dark(#e0f2fe,#0c4a6e);
+  --lv1-ink:#075985;--lv1-ink:light-dark(#075985,#bae6fd);
+  --lv2-bg:#fae8ff;--lv2-bg:light-dark(#fae8ff,#581c87);
+  --lv2-ink:#86198f;--lv2-ink:light-dark(#86198f,#f5d0fe);
+  --c1:#2563eb;--c2:#dc2626;--c3:#16a34a;--c4:#d97706;--c5:#7c3aed;--c6:#0891b2;
+  --ch:#2563eb;--ch2:#7c3aed;
+  --radius:14px;
+  --shadow:0 1px 2px rgba(15,23,42,.06),0 6px 20px rgba(15,23,42,.06);
+  --shadow:light-dark(0 1px 2px rgba(15,23,42,.06),0 6px 20px rgba(15,23,42,.06),0 1px 3px rgba(0,0,0,.45),0 8px 24px rgba(0,0,0,.4));
+}
+:root:has(> head > meta[name="color-scheme"][content="dark"]){color-scheme:dark}
+:root:has(> head > meta[name="color-scheme"][content="light"]){color-scheme:light}
+*{box-sizing:border-box}
+html{scroll-padding-top:70px;font-size:100%}
+@media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+body{margin:0;font-family:"Segoe UI",system-ui,-apple-system,"Noto Sans TC","Microsoft JhengHei",sans-serif;background:var(--bg);color:var(--ink);line-height:1.65}
+a{color:var(--brand)}
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible,[tabindex]:focus-visible{outline:2.5px solid var(--brand);outline-offset:2px}
+.skip-link{position:fixed;left:-9999px;top:8px;z-index:100;background:var(--brand-btn);color:#fff;padding:8px 14px;border-radius:10px;text-decoration:none;font-weight:600}
+.skip-link:focus-visible{left:12px}
+.wrap{max-width:1080px;margin:0 auto;padding:0 18px}
+h1,h2,h3,h4{line-height:1.3;margin:0 0 .5em}
+h1,h2,h3{text-wrap:balance}
+p{margin:.5em 0}
+.hero .lead,.obj,.concept p,.explore .task,.think{text-wrap:pretty}
+/* ---------- top bar & hero ---------- */
+.top{background:#0f172a;color:#e2e8f0;font-size:.85rem}
+.top-in{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:44px;flex-wrap:wrap;padding:6px 0}
+.top a{color:#e2e8f0;text-decoration:none}
+.top a:hover{text-decoration:underline}
+.tools{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.prog-pill{background:rgba(255,255,255,.12);border-radius:999px;padding:2px 10px;white-space:nowrap}
+.hero{background:linear-gradient(135deg,var(--ch),var(--ch2));color:#fff;padding:34px 0 30px}
+.hero .kicker{opacity:.85;font-size:.85rem;letter-spacing:.04em;text-transform:uppercase;margin:0}
+.hero h1{font-size:2rem;margin:.2em 0 .3em}
+.hero .zh{font-weight:500;opacity:.85;font-size:.75em;margin-left:.4em}
+.hero .lead{max-width:760px;opacity:.95}
+.objectives{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.25);border-radius:var(--radius);padding:12px 18px;margin-top:16px}
+.objectives h3{font-size:1rem;margin:0 0 .3em}
+.objectives ul{margin:0;padding-left:1.2em}
+/* ---------- section nav ---------- */
+.secnav{position:sticky;top:0;z-index:20;background:var(--nav-bg);backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
+.secnav .wrap{display:flex;gap:6px;overflow-x:auto;padding-top:8px;padding-bottom:8px;scrollbar-width:thin}
+#secnav-in{scroll-target-group:auto}
+.secnav a{flex:0 0 auto;text-decoration:none;color:var(--muted);font-size:.85rem;padding:5px 12px;border-radius:999px;border:1px solid var(--line);background:var(--surface);white-space:nowrap}
+.secnav a:hover{color:var(--ink);border-color:var(--border-strong)}
+.secnav a:is(:target-current,.on){background:var(--ch);border-color:var(--ch);color:#fff}
+/* ---------- sections ---------- */
+main{padding:22px 0 40px}
+.sec{background:var(--card);border-radius:var(--radius);box-shadow:var(--shadow);padding:24px 26px;margin:0 0 26px}
+main>.sec:not(:first-child){content-visibility:auto;contain-intrinsic-size:auto 48rem}
+.sec-head{display:flex;align-items:center;gap:12px;border-bottom:2px solid var(--line);padding-bottom:10px;margin-bottom:12px}
+.sec-no{background:var(--ch);color:#fff;font-weight:700;border-radius:10px;padding:4px 10px;font-size:1.05rem}
+.sec-head h2{margin:0;font-size:1.45rem}
+.obj{color:var(--muted);font-size:.92rem;margin-top:0}
+.sub{margin-top:22px}
+.sub>h3{font-size:1.15rem;display:flex;align-items:center;gap:8px}
+.tag{display:inline-grid;place-items:center;width:1.7em;height:1.7em;border-radius:8px;background:var(--tint);color:var(--brand-ink);font-size:.85em}
+/* ---------- content boxes ---------- */
+.concept{background:var(--tint);border-left:5px solid var(--brand);border-radius:10px;padding:12px 16px;margin:12px 0}
+.concept h4{color:var(--brand-ink);margin:0 0 .3em;font-size:1rem}
+.concept h4::before{content:"\1F4A1  "}
+.note{background:var(--warn-bg);border-left:5px solid var(--warn);border-radius:10px;padding:10px 16px;margin:12px 0;font-size:.95rem}
+.example{border:1px dashed var(--border-strong);border-radius:10px;padding:12px 16px;margin:12px 0}
+.example h4{margin:0 0 .3em;font-size:1rem}
+.explore{container-type:inline-size;background:var(--explore-bg);border:1px solid var(--explore-border);border-radius:var(--radius);padding:16px 18px;margin:16px 0}
+.explore>h4{color:var(--explore);margin:0 0 .3em;font-size:1.05rem}
+.explore>h4::before{content:"\1F50D  "}
+.explore .task{margin-top:0}
+.think{background:var(--surface);border-radius:10px;padding:8px 12px;border:1px solid var(--think-border);font-size:.95rem}
+.think::before{content:"\1F914  Think: ";font-weight:600;color:var(--explore)}
+.stage{margin:12px 0;display:flex;flex-wrap:wrap;gap:14px;align-items:flex-start}
+.stage svg,.stage canvas{width:100%;max-width:640px;height:auto;background:#ffffff;color:#1e293b;border:1px solid var(--line);border-radius:10px;touch-action:none;user-select:none;-webkit-user-select:none}
+.stage .side{flex:1 1 220px;min-width:200px}
+@container (max-width:560px){.stage{flex-direction:column}.stage .side{width:100%}}
+.controls{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;margin:10px 0}
+.slider{display:flex;align-items:center;gap:8px;font-size:.95rem}
+.sl-lab{white-space:nowrap}
+.slider input[type=range]{width:145px;max-width:100%;accent-color:var(--explore)}
+.sl-val{min-width:3.2em;font-weight:600;font-variant-numeric:tabular-nums;white-space:nowrap}
+.readout{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:10px 14px;font-variant-numeric:tabular-nums;margin:8px 0}
+.readout table{border-collapse:collapse}
+.readout td,.readout th{padding:3px 10px;border-bottom:1px solid var(--line);text-align:left}
+.btn{font:inherit;font-size:.9rem;cursor:pointer;border:1px solid var(--brand-btn);background:var(--brand-btn);color:#fff;border-radius:9px;padding:6px 14px;text-decoration:none;display:inline-flex;align-items:center;gap:6px}
+.btn:hover{filter:brightness(1.08)}
+.btn.ghost{background:var(--surface);color:var(--brand)}
+.btn.sm{padding:2px 9px;font-size:.8rem}
+.top .btn.ghost{background:transparent;color:#e2e8f0;border-color:#475569}
+input[type=number],input[type=text],select{font:inherit;padding:5px 8px;border:1px solid var(--border-strong);border-radius:8px;background:var(--surface);color:var(--ink)}
+input[type=number]{width:7em}
+.ok-text{color:var(--ok);font-weight:600}.bad-text{color:var(--bad);font-weight:600}
+.pill{display:inline-block;padding:1px 9px;border-radius:999px;background:var(--tint);color:var(--brand-ink);font-size:.82rem}
+details.hint{margin:8px 0;background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:6px 12px}
+details.hint summary{cursor:pointer;font-weight:600;color:var(--brand-ink)}
+@media (prefers-reduced-motion:no-preference){
+  details.hint::details-content{interpolate-size:allow-keywords;block-size:0;overflow:clip;transition:block-size .22s ease,content-visibility .22s allow-discrete}
+  details.hint[open]::details-content{block-size:auto}
+}
+table.data{border-collapse:collapse;margin:8px 0;background:var(--surface)}
+table.data th,table.data td{border:1px solid var(--border-strong);padding:4px 10px;text-align:center}
+table.data th{background:var(--surface-2)}
+/* ---------- SVG drawing conventions ---------- */
+.handle{fill:var(--brand);stroke:#fff;stroke-width:2.5;cursor:grab;filter:drop-shadow(0 1px 2px rgba(0,0,0,.35))}
+.handle:hover{fill:var(--brand-ink)}
+.handle.dragging{cursor:grabbing}
+.lbl{font:600 15px "Times New Roman",serif;font-style:italic;fill:#1e293b;pointer-events:none}
+.lbl-s{font:13px "Segoe UI",sans-serif;fill:#64748b;pointer-events:none}
+.gridline{stroke:#eef2f7;stroke-width:1}
+.axis{stroke:#94a3b8;stroke-width:1.3}
+/* ---------- PURE HTML MATH TYPOGRAPHY ---------- */
+.math{font-family:"Cambria Math","Cambria","Times New Roman",serif;font-size:1.06em;white-space:nowrap}
+.math i,i.v{font-family:"Times New Roman",serif;font-style:italic}
+.eq{display:block;text-align:center;margin:.7em 0;font-family:"Cambria Math","Cambria","Times New Roman",serif;font-size:1.12em;line-height:2}
+.frac{display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;margin:0 .12em;line-height:1.2;font-size:.95em}
+.frac>span{display:block;padding:0 .25em;text-align:center}
+.frac>span:first-child{border-bottom:1.5px solid currentColor}
+.sqrt{white-space:nowrap}
+.sqrt>span{border-top:1.5px solid currentColor;padding:0 .12em;margin-left:.05em}
+.box{display:inline-block;min-width:1.6em;border:1.5px dashed var(--border-strong);border-radius:4px;text-align:center;padding:0 .2em}
+.hl1{color:var(--c1);font-weight:600}.hl2{color:var(--c2);font-weight:600}.hl3{color:var(--c3);font-weight:600}.hl4{color:var(--c4);font-weight:600}
+/* ---------- GeoGebra cards ---------- */
+.ggb-card{background:var(--ggb-bg);border:1px solid var(--ggb-border);border-radius:var(--radius);padding:14px 16px;margin:16px 0}
+.ggb-head{display:flex;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:4px}
+.ggb-badge{background:var(--ggb-btn);color:#fff;font-size:.72rem;font-weight:700;letter-spacing:.04em;border-radius:6px;padding:2px 7px;text-transform:uppercase}
+.ggb-by{color:var(--muted);font-size:.85rem}
+.ggb-task{font-size:.95rem}
+.ggb-actions{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:8px}
+.ggb-card .btn{background:var(--ggb-btn);border-color:var(--ggb-btn);color:#fff}
+.ggb-card .btn.ghost{background:var(--surface);color:var(--ggb)}
+.ggb-note{color:var(--muted);font-size:.8rem}
+.ggb-frame{margin-top:12px;overflow:hidden;background:#ffffff;border:1px solid var(--line);border-radius:10px;position:relative;max-width:100%}
+.ggb-frame iframe{display:block;border:0;max-width:none;transform-origin:0 0}
+.ggb-scale-note{font-size:.78rem;color:var(--muted);margin-top:6px}
+/* ---------- Quick-check quiz ---------- */
+.quiz{border:1px solid var(--line);border-radius:var(--radius);padding:14px 16px;margin:18px 0;background:var(--surface-2)}
+.quiz-head{font-weight:700;color:var(--ok);margin-bottom:6px}
+.q-item{border-top:1px solid var(--line);padding:12px 0}
+.q-item:first-of-type{border-top:0}
+.q-top{display:flex;gap:8px;align-items:center;margin-bottom:4px}
+.q-no{font-weight:700;color:var(--muted)}
+.lv{font-size:.72rem;font-weight:700;border-radius:6px;padding:1px 7px}
+.lv1{background:var(--lv1-bg);color:var(--lv1-ink)}.lv2{background:var(--lv2-bg);color:var(--lv2-ink)}
+.q-item.done .q-no::after{content:" \2714";color:var(--ok)}
+.q-opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:8px;margin-top:8px}
+.q-opt{font:inherit;text-align:left;display:flex;gap:8px;align-items:center;background:var(--surface);border:1.5px solid var(--border-strong);border-radius:10px;padding:8px 12px;cursor:pointer;color:var(--ink)}
+.q-opt:hover:not(:disabled){border-color:var(--brand)}
+.q-opt:disabled{cursor:default}
+.q-letter{font-weight:700;color:var(--muted)}
+.q-opt.right{border-color:var(--ok);background:var(--ok-bg)}
+.q-opt.wrong{border-color:var(--bad);background:var(--bad-bg);opacity:.8}
+.q-input{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:8px}
+.q-fb{margin-top:8px;font-weight:600}
+.q-fb.ok{color:var(--ok)}.q-fb.bad{color:var(--bad)}
+.q-sol{margin-top:8px;background:var(--surface);border-left:4px solid var(--ok);border-radius:8px;padding:8px 12px;font-size:.95rem}
+.q-show{margin-left:4px}
+/* ---------- footer ---------- */
+.foot{border-top:1px solid var(--line);background:var(--card);padding:18px 0;font-size:.9rem}
+.foot .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
+#mx-errors{position:fixed;bottom:10px;left:10px;right:10px;background:var(--bad);color:#fff;padding:8px 12px;border-radius:8px;font:13px monospace;z-index:99}
+@media (max-width:640px){.sec{padding:18px 14px}.hero h1{font-size:1.55rem}.slider input[type=range]{width:130px}}
+@media print{.secnav,.top,.ggb-actions,.foot,.skip-link{display:none}.sec{box-shadow:none;border:1px solid #ccc;break-inside:avoid-page;content-visibility:visible}.hero{color:#000;background:none}}
+</style>
+<style>
+/* ---- Chapter 6: Special Lines and Centres in a Triangle ---- */
+.nf-badge{display:inline-block;background:var(--ch2);color:#fff;font-size:.72rem;font-weight:700;letter-spacing:.04em;border-radius:6px;padding:2px 7px;vertical-align:middle}
+.two-col{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:12px;margin:10px 0}
+.fig-row{display:flex;flex-wrap:wrap;gap:14px;align-items:center;margin:10px 0}
+.fig-svg{width:100%;max-width:340px;height:auto;background:#ffffff;color:#1e293b;border:1px solid var(--line);border-radius:10px;display:block;flex:0 0 auto}
+.fig-body{flex:1 1 260px;min-width:220px}
+.seg{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0}
+.seg button{font:inherit;font-size:.84rem;cursor:pointer;border:1px solid var(--border-strong);background:var(--surface);color:var(--ink);border-radius:8px;padding:4px 10px}
+.seg button:hover{border-color:var(--explore)}
+.seg button.on{background:var(--explore-btn);border-color:var(--explore-btn);color:#fff;font-weight:600}
+.seg button.ch-on{background:var(--ch);border-color:var(--ch);color:#fff;font-weight:600}
+.chk-pill{display:inline-flex;align-items:center;gap:6px;font-size:.85rem;background:var(--surface);border:1px solid var(--border-strong);border-radius:8px;padding:4px 10px;cursor:pointer}
+.chk-pill input{accent-color:var(--explore)}
+.badge-ok,.badge-bad,.badge-warn{display:inline-block;padding:2px 9px;border-radius:999px;font-weight:700;font-size:.82rem;margin:4px 0}
+.badge-ok{background:var(--ok-bg);color:var(--ok)}
+.badge-bad{background:var(--bad-bg);color:var(--bad)}
+.badge-warn{background:var(--warn-bg);color:var(--warn)}
+.ex-steps{margin:6px 0 0;padding-left:1.3em}
+.ex-steps li{margin:4px 0}
+.tbl-wrap{overflow-x:auto;margin:10px 0}
+.cmp-table{width:100%;border-collapse:collapse;background:var(--surface);font-size:.9rem;min-width:560px}
+.cmp-table th,.cmp-table td{border:1px solid var(--border-strong);padding:6px 10px;text-align:left;vertical-align:top}
+.cmp-table th{background:var(--surface-2);font-weight:700}
+.centre-dot{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:5px;vertical-align:middle}
+.handle-alt{fill:var(--explore-btn);stroke:#fff;stroke-width:2.5;cursor:grab;filter:drop-shadow(0 1px 2px rgba(0,0,0,.35))}
+.handle-alt:hover{fill:var(--ch2)}
+.handle-alt.dragging{cursor:grabbing}
+</style>
+</head>
+<body data-chapter="s3-ch06-special-lines-centres-triangle" style="--ch:#0f766e;--ch2:#115e59">
+<a class="skip-link" href="#main-content">Skip to main content</a>
+
+<header class="top">
+  <div class="wrap top-in">
+    <a href="../../index.html#s3">&larr; S3 Math Hub 總目錄</a>
+    <div class="tools">
+      <span class="prog-pill" id="mx-prog">Quick checks: 0/0</span>
+      <button class="btn ghost sm" type="button" data-fs="-1" title="Smaller text" aria-label="Decrease text size">A&minus;</button>
+      <button class="btn ghost sm" type="button" data-fs="1" title="Larger text (projector)" aria-label="Increase text size">A+</button>
+      <button class="btn ghost sm" type="button" id="mx-theme" title="Switch theme (Auto / Light / Dark)" aria-label="Switch color theme">Theme: Auto</button>
+    </div>
+  </div>
+</header>
+
+<div class="hero">
+  <div class="wrap">
+    <p class="kicker">Secondary 3 &middot; Book 3A &middot; Chapter 6</p>
+    <h1>Special Lines and Centres in a Triangle <span class="zh">三角形的特殊線和中心</span></h1>
+    <p class="lead">Investigate the equidistance properties and converses of angle bisectors and perpendicular bisectors, then discover how four families of special lines concur at the four classic centres of a triangle: Incentre, Circumcentre, Centroid, and Orthocentre.</p>
+    <div class="objectives">
+      <h3>Learning objectives</h3>
+      <ul>
+        <li>Apply the <strong>angle bisector property</strong>, the <strong>perpendicular bisector property</strong>, and their <strong>converses</strong> to solve problems and geometric proofs.</li>
+        <li>Understand the concurrency of angle bisectors and perpendicular bisectors, and apply the properties of the <strong>incentre</strong> (<span class="math"><i>I</i></span>) and <strong>circumcentre</strong> (<span class="math"><i>O</i></span>) of a triangle <span class="nf-badge">NF</span>.</li>
+        <li>Identify <strong>medians</strong> and <strong>altitudes</strong>, and apply the <span class="math">2 : 1</span> division property of the <strong>centroid</strong> (<span class="math"><i>G</i></span>) and position properties of the <strong>orthocentre</strong> (<span class="math"><i>H</i></span>) <span class="nf-badge">NF</span>.</li>
+        <li>Compare the locations of <span class="math"><i>I</i></span>, <span class="math"><i>O</i></span>, <span class="math"><i>G</i></span>, and <span class="math"><i>H</i></span> across acute, right-angled, obtuse, isosceles, and equilateral triangles.</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<nav class="secnav" aria-label="Chapter sections"><div class="wrap" id="secnav-in"></div></nav>
+
+<main class="wrap" id="main-content" tabindex="-1">
+
+  <!-- =========================================================
+       SECTION 6.1 : ANGLE BISECTORS & PERPENDICULAR BISECTORS
+       ========================================================= -->
+  <section class="sec" id="s6-1" data-nav="6.1 Angle &amp; &perp; Bisectors">
+    <div class="sec-head"><span class="sec-no">6.1</span><h2>Angle Bisectors and Perpendicular Bisectors</h2></div>
+    <p class="obj">Objective: Master the equidistance properties of angle bisectors and perpendicular bisectors together with their converses.</p>
+
+    <div class="sub" id="s6-1a">
+      <h3><span class="tag">A</span> Angle Bisector Property &amp; Its Converse</h3>
+
+      <div class="two-col">
+        <div class="concept">
+          <h4>Angle Bisector Property</h4>
+          <p>Any point <span class="math"><i>P</i></span> on the angle bisector of <span class="math">&ang;<i>AOB</i></span> is <strong>equidistant from the two sides</strong> <span class="math"><i>OA</i></span> and <span class="math"><i>OB</i></span>.</p>
+          <p>If <span class="math"><i>OP</i></span> bisects <span class="math">&ang;<i>AOB</i></span>, <span class="math"><i>PM</i> &perp; <i>OA</i></span> and <span class="math"><i>PN</i> &perp; <i>OB</i></span>, then:</p>
+          <p class="eq"><span class="math"><i>PM</i> = <i>PN</i></span> &nbsp; <span class="pill">angle bisector property</span></p>
+          <p><em>Proof idea:</em> <span class="math">△<i>OPM</i> &cong; △<i>OPN</i></span> (<strong>AAS</strong>: equal bisected angles, <span class="math">90&deg;</span> angles, common side <span class="math"><i>OP</i></span>).</p>
+        </div>
+
+        <div class="concept">
+          <h4>Converse of Angle Bisector Property</h4>
+          <p>If a point <span class="math"><i>P</i></span> inside <span class="math">&ang;<i>AOB</i></span> is equidistant from <span class="math"><i>OA</i></span> and <span class="math"><i>OB</i></span>, then <span class="math"><i>P</i></span> <strong>lies on the angle bisector</strong> of <span class="math">&ang;<i>AOB</i></span>.</p>
+          <p>If <span class="math"><i>PM</i> &perp; <i>OA</i></span>, <span class="math"><i>PN</i> &perp; <i>OB</i></span> and <span class="math"><i>PM</i> = <i>PN</i></span>, then:</p>
+          <p class="eq"><span class="math">&ang;<i>AOP</i> = &ang;<i>BOP</i></span> &nbsp; <span class="pill">converse of &ang; bisector prop.</span></p>
+          <p><em>Proof idea:</em> <span class="math">△<i>OPM</i> &cong; △<i>OPN</i></span> (<strong>RHS</strong>: <span class="math">90&deg;</span> angles, common hypotenuse <span class="math"><i>OP</i></span>, <span class="math"><i>PM</i> = <i>PN</i></span>).</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="sub" id="s6-1b">
+      <h3><span class="tag">B</span> Perpendicular Bisector Property &amp; Its Converse</h3>
+
+      <div class="two-col">
+        <div class="concept">
+          <h4>Perpendicular Bisector Property</h4>
+          <p>Any point <span class="math"><i>P</i></span> on the perpendicular bisector of a line segment <span class="math"><i>AB</i></span> is <strong>equidistant from its two endpoints</strong> <span class="math"><i>A</i></span> and <span class="math"><i>B</i></span>.</p>
+          <p>If <span class="math"><i>L</i></span> is the perpendicular bisector of <span class="math"><i>AB</i></span> and <span class="math"><i>P</i></span> lies on <span class="math"><i>L</i></span>, then:</p>
+          <p class="eq"><span class="math"><i>PA</i> = <i>PB</i></span> &nbsp; <span class="pill">&perp; bisector property</span></p>
+          <p><em>Proof idea:</em> Let <span class="math"><i>M</i></span> be the mid-point of <span class="math"><i>AB</i></span>. Then <span class="math">△<i>PMA</i> &cong; △<i>PMB</i></span> (<strong>SAS</strong>: <span class="math"><i>MA</i> = <i>MB</i></span>, <span class="math">&ang;<i>PMA</i> = &ang;<i>PMB</i> = 90&deg;</span>, common <span class="math"><i>PM</i></span>).</p>
+        </div>
+
+        <div class="concept">
+          <h4>Converse of Perpendicular Bisector Property</h4>
+          <p>If a point <span class="math"><i>P</i></span> is equidistant from <span class="math"><i>A</i></span> and <span class="math"><i>B</i></span>, then <span class="math"><i>P</i></span> <strong>lies on the perpendicular bisector</strong> of <span class="math"><i>AB</i></span>.</p>
+          <p>If <span class="math"><i>PA</i> = <i>PB</i></span>, then <span class="math"><i>P</i></span> lies on the <span class="math">&perp;</span> bisector of <span class="math"><i>AB</i></span>. &nbsp; <span class="pill">converse of &perp; bisector prop.</span></p>
+          <p><em>Proof idea:</em> Join <span class="math"><i>P</i></span> to the mid-point <span class="math"><i>M</i></span> of <span class="math"><i>AB</i></span>. Then <span class="math">△<i>PMA</i> &cong; △<i>PMB</i></span> (<strong>SSS</strong>), so <span class="math">&ang;<i>PMA</i> = &ang;<i>PMB</i> = 90&deg;</span>.</p>
+        </div>
+      </div>
+
+      <div class="note">
+        <strong>Distance from a point to a line vs to a point:</strong> In the angle bisector property, <span class="math"><i>PM</i></span> and <span class="math"><i>PN</i></span> must be <strong>perpendicular distances</strong> (<span class="math">90&deg;</span>) to the two sides. In the perpendicular bisector property, <span class="math"><i>PA</i></span> and <span class="math"><i>PB</i></span> are straight-line distances to the two endpoints <span class="math"><i>A</i></span> and <span class="math"><i>B</i></span> (forming an isosceles <span class="math">△<i>PAB</i></span>).
+      </div>
+
+      <div class="explore">
+        <h4>Exploration 6.1 &nbsp;Angle Bisector &amp; Perpendicular Bisector Equidistance Microscope</h4>
+        <p class="task">Switch between <strong>Angle Bisector</strong> and <strong>Perpendicular Bisector</strong> modes. Drag point <span class="math"><i>P</i></span> onto and off the dashed bisector, and toggle the congruent proof triangles to inspect both the direct property and its converse.</p>
+        <div class="seg" id="ex61a-modes"></div>
+        <div class="stage">
+          <svg id="ex61a" viewBox="0 0 600 360" aria-label="Angle bisector and perpendicular bisector interactive diagram"></svg>
+          <div class="side">
+            <div class="readout" id="ex61a-out"></div>
+            <div class="controls" id="ex61a-ctl"></div>
+          </div>
+        </div>
+        <p class="think">In Mode 1, drag <span class="math"><i>P</i></span> off the angle bisector: which becomes larger, <span class="math"><i>PM</i></span> or <span class="math"><i>PN</i></span>, and why? In Mode 2, when <span class="math"><i>PA</i> = <i>PB</i></span>, what kind of triangle is <span class="math">△<i>PAB</i></span>, and why must <span class="math"><i>PM</i> &perp; <i>AB</i></span>?</p>
+      </div>
+
+      <div class="example">
+        <h4>Worked Example 6.1 &nbsp;(Angle Bisector Property &amp; Converse)</h4>
+        <div class="fig-row">
+          <svg class="fig-svg" viewBox="0 0 340 210" aria-label="Triangle ABC with angle bisector BD and perpendiculars DE and DF">
+            <polygon points="55,178 280,178 130,36" fill="#f0fdfa" stroke="#1e293b" stroke-width="2"/>
+            <line x1="55" y1="178" x2="192.5" y2="95.1" stroke="#0f766e" stroke-width="2.2"/>
+            <line x1="192.5" y1="95.1" x2="119.2" y2="56.4" stroke="#2563eb" stroke-width="1.8" stroke-dasharray="5,3"/>
+            <line x1="192.5" y1="95.1" x2="192.5" y2="178" stroke="#dc2626" stroke-width="1.8" stroke-dasharray="5,3"/>
+            <polyline points="115.0,64.4 123.0,68.6 127.2,60.6" fill="none" stroke="#2563eb" stroke-width="1.5"/>
+            <polyline points="183.5,178 183.5,169 192.5,169" fill="none" stroke="#dc2626" stroke-width="1.5"/>
+            <path d="M55,178 L83,178 A28,28 0 0 0 79.0,163.5 Z" fill="#0f766e" fill-opacity=".2" stroke="#0f766e" stroke-width="1.4"/>
+            <path d="M55,178 L79.0,163.5 A28,28 0 0 0 68.1,153.2 Z" fill="#0f766e" fill-opacity=".2" stroke="#0f766e" stroke-width="1.4"/>
+            <text x="124" y="26" class="lbl">A</text>
+            <text x="38" y="184" class="lbl">B</text>
+            <text x="286" y="184" class="lbl">C</text>
+            <text x="199" y="91" class="lbl">D</text>
+            <text x="101" y="56" class="lbl">E</text>
+            <text x="187" y="196" class="lbl">F</text>
+            <text x="150" y="68" class="lbl-s">6 cm</text>
+          </svg>
+          <div class="fig-body">
+            <p>In the figure, <span class="math"><i>BD</i></span> bisects <span class="math">&ang;<i>ABC</i></span>, <span class="math"><i>DE</i> &perp; <i>AB</i></span>, and <span class="math"><i>DF</i> &perp; <i>BC</i></span>. Given <span class="math"><i>DE</i> = 6 cm</span>, <span class="math"><i>AB</i> = 10 cm</span>, and <span class="math"><i>BC</i> = 14 cm</span>.</p>
+            <ol class="ex-steps">
+              <li>Find <span class="math"><i>DF</i></span> and the area of <span class="math">△<i>ABC</i></span>.</li>
+              <li>Suppose another point <span class="math"><i>P</i></span> inside <span class="math">&ang;<i>ABC</i></span> satisfies <span class="math"><i>PM</i> &perp; <i>AB</i></span>, <span class="math"><i>PN</i> &perp; <i>BC</i></span>, and <span class="math"><i>PM</i> = <i>PN</i> = 4 cm</span>. If <span class="math">&ang;<i>ABC</i> = 68&deg;</span>, find <span class="math">&ang;<i>PBC</i></span>.</li>
+            </ol>
+          </div>
+        </div>
+        <details class="hint">
+          <summary>Show solution</summary>
+          <ol class="ex-steps">
+            <li>Since <span class="math"><i>BD</i></span> bisects <span class="math">&ang;<i>ABC</i></span>, <span class="math"><i>DE</i> &perp; <i>AB</i></span> and <span class="math"><i>DF</i> &perp; <i>BC</i></span>:<br>
+              <span class="math"><i>DF</i> = <i>DE</i> = <b>6 cm</b></span> &nbsp; (<span class="pill">angle bisector property</span>)<br>
+              Area of <span class="math">△<i>ABC</i> = Area(△<i>ABD</i>) + Area(△<i>CBD</i>)</span><br>
+              <span class="math">= <span class="frac"><span>1</span><span>2</span></span>(10)(6) + <span class="frac"><span>1</span><span>2</span></span>(14)(6) = 30 + 42 = <b>72 cm<sup>2</sup></b></span>.</li>
+            <li>Since <span class="math"><i>PM</i> = <i>PN</i></span> with <span class="math"><i>PM</i> &perp; <i>AB</i></span> and <span class="math"><i>PN</i> &perp; <i>BC</i></span>, <span class="math"><i>BP</i></span> bisects <span class="math">&ang;<i>ABC</i></span> &nbsp; (<span class="pill">converse of &ang; bisector prop.</span>).<br>
+              Therefore, <span class="math">&ang;<i>PBC</i> = <span class="frac"><span>1</span><span>2</span></span> &times; 68&deg; = <b>34&deg;</b></span>.</li>
+          </ol>
+        </details>
+      </div>
+
+      <div class="example">
+        <h4>Worked Example 6.2 &nbsp;(Perpendicular Bisector Property)</h4>
+        <div class="fig-row">
+          <svg class="fig-svg" viewBox="0 0 340 210" aria-label="Triangle ABC with perpendicular bisector MN of BC meeting AC at D">
+            <polygon points="45,175 295,175 110,45" fill="#eff6ff" stroke="#1e293b" stroke-width="2"/>
+            <line x1="170" y1="22" x2="170" y2="198" stroke="#0f766e" stroke-width="2" stroke-dasharray="6,4"/>
+            <line x1="45" y1="175" x2="170" y2="87" stroke="#dc2626" stroke-width="2"/>
+            <polyline points="170,165 180,165 180,175" fill="none" stroke="#0f766e" stroke-width="1.6"/>
+            <line x1="106" y1="170" x2="106" y2="180" stroke="#1e293b" stroke-width="1.6"/>
+            <line x1="232" y1="170" x2="232" y2="180" stroke="#1e293b" stroke-width="1.6"/>
+            <text x="103" y="36" class="lbl">A</text>
+            <text x="29" y="182" class="lbl">B</text>
+            <text x="302" y="182" class="lbl">C</text>
+            <text x="176" y="83" class="lbl">D</text>
+            <text x="176" y="194" class="lbl">M</text>
+            <text x="155" y="25" class="lbl">N</text>
+            <text x="148" y="65" class="lbl-s">4 cm</text>
+            <text x="92" y="128" class="lbl-s">7 cm</text>
+          </svg>
+          <div class="fig-body">
+            <p>In <span class="math">△<i>ABC</i></span>, <span class="math"><i>MN</i></span> is the perpendicular bisector of <span class="math"><i>BC</i></span>, meeting <span class="math"><i>BC</i></span> at <span class="math"><i>M</i></span> and <span class="math"><i>AC</i></span> at <span class="math"><i>D</i></span>. Given <span class="math"><i>BD</i> = 7 cm</span>, <span class="math"><i>AD</i> = 4 cm</span>, and <span class="math">&ang;<i>DBC</i> = 32&deg;</span>, find:</p>
+            <ol class="ex-steps">
+              <li>the length of <span class="math"><i>AC</i></span>;</li>
+              <li><span class="math">&ang;<i>ADB</i></span>.</li>
+            </ol>
+          </div>
+        </div>
+        <details class="hint">
+          <summary>Show solution</summary>
+          <ol class="ex-steps">
+            <li>Since <span class="math"><i>D</i></span> lies on the perpendicular bisector of <span class="math"><i>BC</i></span>, <span class="math"><i>DC</i> = <i>DB</i> = 7 cm</span> &nbsp; (<span class="pill">&perp; bisector property</span>).<br>
+              Hence <span class="math"><i>AC</i> = <i>AD</i> + <i>DC</i> = 4 + 7 = <b>11 cm</b></span>.</li>
+            <li>In <span class="math">△<i>DBC</i></span>, since <span class="math"><i>DC</i> = <i>DB</i></span>, <span class="math">&ang;<i>C</i> = &ang;<i>DBC</i> = 32&deg;</span> &nbsp; (<span class="pill">base &ang;s, isos. △</span>).<br>
+              By the exterior angle of <span class="math">△<i>DBC</i></span>, <span class="math">&ang;<i>ADB</i> = &ang;<i>DBC</i> + &ang;<i>C</i> = 32&deg; + 32&deg; = <b>64&deg;</b></span> &nbsp; (<span class="pill">ext. &ang; of △</span>).</li>
+          </ol>
+        </details>
+      </div>
+
+      <div class="ggb-card" data-ggb="wEEFPjeJ" data-w="1024" data-h="652" data-title="Perpendicular Bisector Theorem" data-author="GeoGebra Materials">
+        <p>Move point <span class="math"><i>C</i></span> along the perpendicular bisector of <span class="math"><i>AB</i></span> and compare distances <span class="math"><i>CA</i></span> and <span class="math"><i>CB</i></span>.</p>
+      </div>
+
+      <div data-quiz="q6-1"></div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       SECTION 6.2 : INCENTRE & CIRCUMCENTRE OF A TRIANGLE
+       ========================================================= -->
+  <section class="sec" id="s6-2" data-nav="6.2 Incentre &amp; Circumcentre (NF)">
+    <div class="sec-head"><span class="sec-no">6.2</span><h2>Incentre and Circumcentre of a Triangle</h2></div>
+    <p class="obj">Objective: Understand why the 3 angle bisectors and 3 perpendicular bisectors of a triangle are concurrent, and apply the properties of the incentre and circumcentre.</p>
+
+    <div class="sub" id="s6-2a">
+      <h3><span class="tag">A</span> Concurrency of Angle Bisectors &amp; Perpendicular Bisectors <span class="nf-badge">NF</span></h3>
+      <div class="concept">
+        <h4>Why Do Three Bisectors Always Meet at One Point?</h4>
+        <p>Three or more lines that pass through the same single point are called <strong>concurrent</strong>.</p>
+        <ul class="ex-steps">
+          <li><strong>3 Angle Bisectors:</strong> Suppose the bisectors of <span class="math">&ang;<i>A</i></span> and <span class="math">&ang;<i>B</i></span> meet at <span class="math"><i>I</i></span>. By the angle bisector property, <span class="math"><i>I</i></span> is equidistant from sides <span class="math"><i>AB</i></span> &amp; <span class="math"><i>AC</i></span>, and also from <span class="math"><i>AB</i></span> &amp; <span class="math"><i>BC</i></span>. Hence <span class="math"><i>I</i></span> is equidistant from <span class="math"><i>AC</i></span> &amp; <span class="math"><i>BC</i></span> &mdash; so by the <strong>converse</strong> of the angle bisector property, <span class="math"><i>I</i></span> must also lie on the bisector of <span class="math">&ang;<i>C</i></span>!</li>
+          <li><strong>3 Perpendicular Bisectors:</strong> Suppose the <span class="math">&perp;</span> bisectors of <span class="math"><i>AB</i></span> and <span class="math"><i>BC</i></span> meet at <span class="math"><i>O</i></span>. Then <span class="math"><i>OA</i> = <i>OB</i></span> and <span class="math"><i>OB</i> = <i>OC</i></span>, so <span class="math"><i>OA</i> = <i>OC</i></span>. By the <strong>converse</strong> of the <span class="math">&perp;</span> bisector property, <span class="math"><i>O</i></span> must lie on the <span class="math">&perp;</span> bisector of <span class="math"><i>AC</i></span>!</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="sub" id="s6-2b">
+      <h3><span class="tag">B</span> Incentre (<span class="math"><i>I</i></span>) <span class="nf-badge">NF</span></h3>
+      <div class="concept">
+        <h4>Properties of the Incentre <span class="math"><i>I</i></span></h4>
+        <p>The intersection of the <strong>three angle bisectors</strong> of <span class="math">△<i>ABC</i></span> is called the <strong>incentre</strong> (<span class="math"><i>I</i></span>).</p>
+        <ul class="ex-steps">
+          <li><strong>Equidistant from all 3 sides:</strong> If <span class="math"><i>ID</i> &perp; <i>BC</i></span>, <span class="math"><i>IE</i> &perp; <i>AC</i></span>, and <span class="math"><i>IF</i> &perp; <i>AB</i></span>, then <span class="math"><i>ID</i> = <i>IE</i> = <i>IF</i> = <i>r</i></span>.</li>
+          <li><strong>Centre of the inscribed circle (incircle):</strong> The circle centred at <span class="math"><i>I</i></span> with radius <span class="math"><i>r</i></span> touches all three sides internally.</li>
+          <li><strong>Position:</strong> The incentre <span class="math"><i>I</i></span> <strong>ALWAYS lies inside</strong> the triangle (acute, right-angled, or obtuse).</li>
+          <li><strong>Area formula link:</strong> Splitting <span class="math">△<i>ABC</i></span> into <span class="math">△<i>IAB</i></span>, <span class="math">△<i>IBC</i></span>, and <span class="math">△<i>ICA</i></span> of height <span class="math"><i>r</i></span> gives <span class="math">Area(△<i>ABC</i>) = <span class="frac"><span>1</span><span>2</span></span><i>r</i>(<i>a</i> + <i>b</i> + <i>c</i>)</span>.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="sub" id="s6-2c">
+      <h3><span class="tag">C</span> Circumcentre (<span class="math"><i>O</i></span>) <span class="nf-badge">NF</span></h3>
+      <div class="concept">
+        <h4>Properties of the Circumcentre <span class="math"><i>O</i></span></h4>
+        <p>The intersection of the <strong>three perpendicular bisectors</strong> of the sides of <span class="math">△<i>ABC</i></span> is called the <strong>circumcentre</strong> (<span class="math"><i>O</i></span>).</p>
+        <ul class="ex-steps">
+          <li><strong>Equidistant from all 3 vertices:</strong> <span class="math"><i>OA</i> = <i>OB</i> = <i>OC</i> = <i>R</i></span>.</li>
+          <li><strong>Centre of the circumscribed circle (circumcircle):</strong> The circle centred at <span class="math"><i>O</i></span> with radius <span class="math"><i>R</i></span> passes through all three vertices <span class="math"><i>A</i></span>, <span class="math"><i>B</i></span>, and <span class="math"><i>C</i></span>.</li>
+          <li><strong>Position depends on the triangle:</strong>
+            <ul>
+              <li><strong>Acute-angled △:</strong> <span class="math"><i>O</i></span> lies <strong>inside</strong> the triangle.</li>
+              <li><strong>Right-angled △:</strong> <span class="math"><i>O</i></span> lies <strong>on the mid-point of the hypotenuse</strong> (so <span class="math"><i>R</i> = <span class="frac"><span>1</span><span>2</span></span> &times; hypotenuse</span>).</li>
+              <li><strong>Obtuse-angled △:</strong> <span class="math"><i>O</i></span> lies <strong>outside</strong> the triangle (beyond the longest side).</li>
+            </ul>
+          </li>
+        </ul>
+      </div>
+
+      <div class="explore">
+        <h4>Exploration 6.2 &nbsp;Live Incentre (<span class="math"><i>I</i></span>) &amp; Circumcentre (<span class="math"><i>O</i></span>) Explorer</h4>
+        <p class="task">Drag vertices <span class="math"><i>A</i></span>, <span class="math"><i>B</i></span>, and <span class="math"><i>C</i></span>, or pick a preset triangle. Toggle the <strong>Incircle (<span class="math"><i>I</i></span>)</strong> and <strong>Circumcircle (<span class="math"><i>O</i></span>)</strong> to compare their radii and watch where <span class="math"><i>I</i></span> and <span class="math"><i>O</i></span> sit.</p>
+        <div class="seg" id="ex62a-presets"></div>
+        <div class="stage">
+          <svg id="ex62a" viewBox="0 0 600 380" aria-label="Interactive triangle incentre and circumcentre explorer"></svg>
+          <div class="side">
+            <div class="readout" id="ex62a-out"></div>
+            <div class="controls" id="ex62a-ctl"></div>
+          </div>
+        </div>
+        <p class="think">Slowly drag vertex <span class="math"><i>A</i></span> downwards until <span class="math">&ang;<i>A</i></span> crosses <span class="math">90&deg;</span>. What happens to the circumcentre <span class="math"><i>O</i></span> right at <span class="math">90&deg;</span>? Does the incentre <span class="math"><i>I</i></span> ever leave the triangle?</p>
+      </div>
+
+      <div class="example">
+        <h4>Worked Example 6.3 &nbsp;(Incentre Angle &amp; Inradius) <span class="nf-badge">NF</span></h4>
+        <div class="fig-row">
+          <svg class="fig-svg" viewBox="0 0 340 210" aria-label="Incentre I inside triangle ABC and incircle of 6-8-10 right triangle">
+            <polygon points="60,175 280,175 160,26" fill="#f5f3ff" stroke="#1e293b" stroke-width="2"/>
+            <circle cx="164.1" cy="119.5" r="55.5" fill="none" stroke="#7c3aed" stroke-width="1.8" stroke-dasharray="5,3"/>
+            <line x1="60" y1="175" x2="164.1" y2="119.5" stroke="#0f766e" stroke-width="2"/>
+            <line x1="280" y1="175" x2="164.1" y2="119.5" stroke="#0f766e" stroke-width="2"/>
+            <line x1="160" y1="26" x2="164.1" y2="119.5" stroke="#0f766e" stroke-width="1.4" stroke-dasharray="4,3"/>
+            <line x1="164.1" y1="119.5" x2="164.1" y2="175" stroke="#dc2626" stroke-width="1.8"/>
+            <polyline points="164.1,166 173.1,166 173.1,175" fill="none" stroke="#dc2626" stroke-width="1.4"/>
+            <circle cx="164.1" cy="119.5" r="4" fill="#7c3aed"/>
+            <text x="155" y="19" class="lbl">A</text>
+            <text x="44" y="182" class="lbl">B</text>
+            <text x="286" y="182" class="lbl">C</text>
+            <text x="173" y="118" class="lbl">I</text>
+            <text x="166" y="58" class="lbl-s">72&deg;</text>
+            <text x="170" y="152" class="lbl-s">r</text>
+          </svg>
+          <div class="fig-body">
+            <ol class="ex-steps">
+              <li>In <span class="math">△<i>ABC</i></span>, <span class="math"><i>I</i></span> is the incentre and <span class="math">&ang;<i>A</i> = 72&deg;</span>. Find <span class="math">&ang;<i>BIC</i></span>.</li>
+              <li>In a right-angled triangle <span class="math">△<i>PQR</i></span> with <span class="math">&ang;<i>Q</i> = 90&deg;</span>, <span class="math"><i>PQ</i> = 6 cm</span>, <span class="math"><i>QR</i> = 8 cm</span>, and <span class="math"><i>PR</i> = 10 cm</span>, find the radius <span class="math"><i>r</i></span> of its inscribed circle.</li>
+            </ol>
+          </div>
+        </div>
+        <details class="hint">
+          <summary>Show solution</summary>
+          <ol class="ex-steps">
+            <li>In <span class="math">△<i>ABC</i></span>, <span class="math">&ang;<i>ABC</i> + &ang;<i>ACB</i> = 180&deg; &minus; 72&deg; = 108&deg;</span> &nbsp; (<span class="pill">&ang; sum of △</span>).<br>
+              Since <span class="math"><i>BI</i></span> and <span class="math"><i>CI</i></span> bisect <span class="math">&ang;<i>ABC</i></span> and <span class="math">&ang;<i>ACB</i></span>:<br>
+              <span class="math">&ang;<i>IBC</i> + &ang;<i>ICB</i> = <span class="frac"><span>1</span><span>2</span></span>(108&deg;) = 54&deg;</span>.<br>
+              In <span class="math">△<i>IBC</i></span>, <span class="math">&ang;<i>BIC</i> = 180&deg; &minus; 54&deg; = <b>126&deg;</b></span>.</li>
+            <li><span class="math">Area(△<i>PQR</i>) = <span class="frac"><span>1</span><span>2</span></span> &times; 6 &times; 8 = 24 cm<sup>2</sup></span>.<br>
+              Also <span class="math">Area(△<i>PQR</i>) = <span class="frac"><span>1</span><span>2</span></span><i>r</i>(6 + 8 + 10) = 12<i>r</i></span>.<br>
+              Hence <span class="math">12<i>r</i> = 24</span>, so <span class="math"><i>r</i> = <b>2 cm</b></span>.</li>
+          </ol>
+        </details>
+      </div>
+
+      <div class="example">
+        <h4>Worked Example 6.4 &nbsp;(Circumcentre Calculations) <span class="nf-badge">NF</span></h4>
+        <div class="fig-row">
+          <svg class="fig-svg" viewBox="0 0 340 210" aria-label="Right triangle ABC with circumcentre O at hypotenuse midpoint">
+            <circle cx="175" cy="115" r="85" fill="none" stroke="#0891b2" stroke-width="1.6" stroke-dasharray="5,3"/>
+            <polygon points="103,161 247,69 103,69" fill="#ecfeff" fill-opacity=".6" stroke="#1e293b" stroke-width="2"/>
+            <line x1="103" y1="69" x2="175" y2="115" stroke="#0891b2" stroke-width="2"/>
+            <polyline points="103,80 114,80 114,69" fill="none" stroke="#1e293b" stroke-width="1.5"/>
+            <circle cx="175" cy="115" r="4" fill="#0891b2"/>
+            <text x="87" y="172" class="lbl">A</text>
+            <text x="253" y="72" class="lbl">B</text>
+            <text x="88" y="64" class="lbl">C</text>
+            <text x="181" y="128" class="lbl">O</text>
+            <text x="72" y="118" class="lbl-s">9 cm</text>
+            <text x="165" y="60" class="lbl-s">12 cm</text>
+          </svg>
+          <div class="fig-body">
+            <ol class="ex-steps">
+              <li>In <span class="math">△<i>ABC</i></span>, <span class="math">&ang;<i>C</i> = 90&deg;</span>, <span class="math"><i>AC</i> = 9 cm</span>, and <span class="math"><i>BC</i> = 12 cm</span>. If <span class="math"><i>O</i></span> is the circumcentre of <span class="math">△<i>ABC</i></span>, find <span class="math"><i>OC</i></span>.</li>
+              <li>In another triangle <span class="math">△<i>PQR</i></span>, <span class="math"><i>O</i></span> is the circumcentre with circumradius <span class="math"><i>OP</i> = 10 cm</span>. If <span class="math"><i>OM</i> &perp; <i>PQ</i></span> at <span class="math"><i>M</i></span> and <span class="math"><i>PQ</i> = 16 cm</span>, find <span class="math"><i>OM</i></span>.</li>
+            </ol>
+          </div>
+        </div>
+        <details class="hint">
+          <summary>Show solution</summary>
+          <ol class="ex-steps">
+            <li>By Pythagoras' Theorem, <span class="math"><i>AB</i> = <span class="sqrt">&radic;<span>9<sup>2</sup> + 12<sup>2</sup></span></span> = 15 cm</span>.<br>
+              Since <span class="math">&ang;<i>C</i> = 90&deg;</span>, the circumcentre <span class="math"><i>O</i></span> is the mid-point of hypotenuse <span class="math"><i>AB</i></span>.<br>
+              Since <span class="math"><i>OA</i> = <i>OB</i> = <i>OC</i></span>, <span class="math"><i>OC</i> = <span class="frac"><span>1</span><span>2</span></span>(15) = <b>7.5 cm</b></span>.</li>
+            <li>Since <span class="math"><i>OM</i></span> lies on the perpendicular bisector of <span class="math"><i>PQ</i></span>, <span class="math"><i>PM</i> = <span class="frac"><span>1</span><span>2</span></span>(16) = 8 cm</span>.<br>
+              In right-angled <span class="math">△<i>OPM</i></span>, <span class="math"><i>OM</i> = <span class="sqrt">&radic;<span>10<sup>2</sup> &minus; 8<sup>2</sup></span></span> = <b>6 cm</b></span> &nbsp; (<span class="pill">Pyth. theorem</span>).</li>
+          </ol>
+        </details>
+      </div>
+
+      <div class="ggb-card" data-ggb="b8cumS00" data-w="1000" data-h="690" data-stb="1" data-title="Special Lines &amp; Centres of Triangles" data-author="Alex CHIK (gMath)">
+        <p>Toggle angle bisectors, perpendicular bisectors, medians, and altitudes to see how each centre moves when the triangle changes shape.</p>
+      </div>
+
+      <div data-quiz="q6-2"></div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       SECTION 6.3 : CENTROID & ORTHOCENTRE OF A TRIANGLE
+       ========================================================= -->
+  <section class="sec" id="s6-3" data-nav="6.3 Centroid &amp; Orthocentre (NF)">
+    <div class="sec-head"><span class="sec-no">6.3</span><h2>Centroid and Orthocentre of a Triangle</h2></div>
+    <p class="obj">Objective: Distinguish medians and altitudes, apply the 2 : 1 ratio property of the centroid, locate the orthocentre, and compare all four centres of a triangle.</p>
+
+    <div class="sub" id="s6-3a">
+      <h3><span class="tag">A</span> Medians and Altitudes of a Triangle</h3>
+      <div class="two-col">
+        <div class="concept">
+          <h4>Median of a Triangle</h4>
+          <p>A <strong>median</strong> is a line segment joining a <strong>vertex</strong> to the <strong>mid-point</strong> of the opposite side.</p>
+          <ul class="ex-steps">
+            <li>Every triangle has <strong>3 medians</strong>.</li>
+            <li>Every median <strong>always lies inside</strong> the triangle.</li>
+            <li>Each median splits the triangle into two triangles of <strong>equal area</strong> (same base, same height).</li>
+          </ul>
+        </div>
+
+        <div class="concept">
+          <h4>Altitude of a Triangle</h4>
+          <p>An <strong>altitude</strong> is a <strong>perpendicular</strong> line segment from a <strong>vertex</strong> to the opposite side (or the opposite side produced).</p>
+          <ul class="ex-steps">
+            <li>Every triangle has <strong>3 altitudes</strong>.</li>
+            <li>In an <strong>acute △</strong>, all 3 altitudes lie inside.</li>
+            <li>In a <strong>right-angled △</strong>, the two legs are altitudes themselves.</li>
+            <li>In an <strong>obtuse △</strong>, <strong>two altitudes lie outside</strong> the triangle (meeting extensions of the sides).</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="sub" id="s6-3b">
+      <h3><span class="tag">B</span> Centroid (<span class="math"><i>G</i></span>), Orthocentre (<span class="math"><i>H</i></span>), and Comparing All 4 Centres <span class="nf-badge">NF</span></h3>
+
+      <div class="two-col">
+        <div class="concept">
+          <h4>Centroid (<span class="math"><i>G</i></span>) &mdash; The 2 : 1 Centre</h4>
+          <p>The <strong>3 medians</strong> of <span class="math">△<i>ABC</i></span> are concurrent at the <strong>centroid</strong> (<span class="math"><i>G</i></span>).</p>
+          <ul class="ex-steps">
+            <li><strong>2 : 1 Division Property:</strong> <span class="math"><i>G</i></span> divides each median in the ratio <span class="math"><b>2 : 1</b></span> from the vertex to the mid-point:<br>
+              <span class="math"><i>AG</i> : <i>GM<sub>a</sub></i> = <i>BG</i> : <i>GM<sub>b</sub></i> = <i>CG</i> : <i>GM<sub>c</sub></i> = 2 : 1</span>.</li>
+            <li><strong>Position:</strong> <span class="math"><i>G</i></span> <strong>ALWAYS lies inside</strong> the triangle (it is the balance point / centre of gravity).</li>
+            <li><strong>Area split:</strong> The 3 medians divide <span class="math">△<i>ABC</i></span> into <strong>6 small triangles of equal area</strong> (<span class="math"><span class="frac"><span>1</span><span>6</span></span></span> of <span class="math">△<i>ABC</i></span> each).</li>
+          </ul>
+        </div>
+
+        <div class="concept">
+          <h4>Orthocentre (<span class="math"><i>H</i></span>)</h4>
+          <p>The <strong>3 altitudes</strong> (or their extensions) of <span class="math">△<i>ABC</i></span> are concurrent at the <strong>orthocentre</strong> (<span class="math"><i>H</i></span>).</p>
+          <ul class="ex-steps">
+            <li><strong>Acute-angled △:</strong> <span class="math"><i>H</i></span> lies <strong>inside</strong> the triangle.</li>
+            <li><strong>Right-angled △:</strong> <span class="math"><i>H</i></span> lies <strong>at the right-angle vertex</strong>.</li>
+            <li><strong>Obtuse-angled △:</strong> <span class="math"><i>H</i></span> lies <strong>outside</strong> the triangle (beyond the obtuse vertex).</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="explore">
+        <h4>Exploration 6.3 &nbsp;Centroid (<span class="math"><i>G</i></span>) <span class="math">2 : 1</span> Ratio &amp; Orthocentre (<span class="math"><i>H</i></span>) Lab</h4>
+        <p class="task">Choose a triangle preset or drag <span class="math"><i>A</i></span>, <span class="math"><i>B</i></span>, and <span class="math"><i>C</i></span>. Inspect the live <span class="math"><i>AG</i> : <i>GM<sub>a</sub></i> = 2 : 1</span> ratio, watch <span class="math"><i>H</i></span> cross the triangle boundary at <span class="math">90&deg;</span>, and toggle <strong>Compare All 4 Centres</strong> to view the <strong>Euler Line</strong> (<span class="math"><i>O</i></span>, <span class="math"><i>G</i></span>, <span class="math"><i>H</i></span>).</p>
+        <div class="seg" id="ex63a-presets"></div>
+        <div class="stage">
+          <svg id="ex63a" viewBox="0 0 600 380" aria-label="Interactive centroid, orthocentre, and four centres comparison lab"></svg>
+          <div class="side">
+            <div class="readout" id="ex63a-out"></div>
+            <div class="controls" id="ex63a-ctl"></div>
+          </div>
+        </div>
+        <p class="think">Drag vertex <span class="math"><i>A</i></span> across the <span class="math">90&deg;</span> threshold while comparing all 4 centres. At <span class="math">&ang;<i>A</i> = 90&deg;</span>, where do <span class="math"><i>O</i></span> and <span class="math"><i>H</i></span> sit, and where does <span class="math"><i>G</i></span> lie on segment <span class="math"><i>HO</i></span>? Which centre is NOT generally on the Euler line unless the triangle is isosceles?</p>
+      </div>
+
+      <h4>Summary Comparison of the Four Centres <span class="nf-badge">NF</span></h4>
+      <div class="tbl-wrap">
+        <table class="cmp-table">
+          <thead>
+            <tr>
+              <th>Centre</th>
+              <th>Concurrent Lines</th>
+              <th>Key Property</th>
+              <th>Acute △</th>
+              <th>Right-angled △</th>
+              <th>Obtuse △</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><span class="centre-dot" style="background:#7c3aed"></span><strong>Incentre (<span class="math"><i>I</i></span>)</strong></td>
+              <td>3 angle bisectors</td>
+              <td>Equidistant from all <strong>3 sides</strong> (centre of incircle)</td>
+              <td>Inside</td>
+              <td>Inside</td>
+              <td>Inside</td>
+            </tr>
+            <tr>
+              <td><span class="centre-dot" style="background:#0891b2"></span><strong>Circumcentre (<span class="math"><i>O</i></span>)</strong></td>
+              <td>3 <span class="math">&perp;</span> bisectors of sides</td>
+              <td>Equidistant from all <strong>3 vertices</strong> (centre of circumcircle)</td>
+              <td>Inside</td>
+              <td><strong>Mid-point of hypotenuse</strong></td>
+              <td><strong>Outside</strong> (beyond longest side)</td>
+            </tr>
+            <tr>
+              <td><span class="centre-dot" style="background:#16a34a"></span><strong>Centroid (<span class="math"><i>G</i></span>)</strong></td>
+              <td>3 medians</td>
+              <td>Divides each median in <strong><span class="math">2 : 1</span></strong> (vertex : mid-pt)</td>
+              <td>Inside</td>
+              <td>Inside</td>
+              <td>Inside</td>
+            </tr>
+            <tr>
+              <td><span class="centre-dot" style="background:#dc2626"></span><strong>Orthocentre (<span class="math"><i>H</i></span>)</strong></td>
+              <td>3 altitudes (or extensions)</td>
+              <td>Intersection of altitudes</td>
+              <td>Inside</td>
+              <td><strong>At right-angle vertex</strong></td>
+              <td><strong>Outside</strong> (beyond obtuse vertex)</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="note">
+        <strong>Special Triangles &amp; Euler Line:</strong>
+        <ul class="ex-steps">
+          <li><strong>Equilateral △:</strong> <span class="math"><i>I</i></span>, <span class="math"><i>O</i></span>, <span class="math"><i>G</i></span>, and <span class="math"><i>H</i></span> all <strong>coincide</strong> at the exact same point.</li>
+          <li><strong>Isosceles △:</strong> <span class="math"><i>I</i></span>, <span class="math"><i>O</i></span>, <span class="math"><i>G</i></span>, and <span class="math"><i>H</i></span> are all <strong>collinear</strong> along the axis of symmetry.</li>
+          <li><strong>Any triangle (Euler Line):</strong> <span class="math"><i>O</i></span>, <span class="math"><i>G</i></span>, and <span class="math"><i>H</i></span> are always collinear with <span class="math"><i>HG</i> : <i>GO</i> = 2 : 1</span> (in an equilateral △ they coincide).</li>
+        </ul>
+      </div>
+
+      <div class="example">
+        <h4>Worked Example 6.5 &nbsp;(Centroid <span class="math">2 : 1</span> Ratio &amp; Area) <span class="nf-badge">NF</span></h4>
+        <div class="fig-row">
+          <svg class="fig-svg" viewBox="0 0 340 210" aria-label="Triangle ABC with medians BE and CF intersecting at centroid G">
+            <polygon points="45,175 295,175 180,35" fill="#f0fdf4" stroke="#1e293b" stroke-width="2"/>
+            <line x1="295" y1="175" x2="112.5" y2="105" stroke="#16a34a" stroke-width="2"/>
+            <line x1="45" y1="175" x2="237.5" y2="105" stroke="#0f766e" stroke-width="2"/>
+            <line x1="180" y1="35" x2="170" y2="175" stroke="#64748b" stroke-width="1.5" stroke-dasharray="4,3"/>
+            <circle cx="173.3" cy="128.3" r="4.5" fill="#16a34a"/>
+            <text x="174" y="25" class="lbl">A</text>
+            <text x="29" y="182" class="lbl">B</text>
+            <text x="301" y="182" class="lbl">C</text>
+            <text x="242" y="102" class="lbl">E</text>
+            <text x="96" y="102" class="lbl">F</text>
+            <text x="178" y="143" class="lbl">G</text>
+            <text x="106" y="160" class="lbl-s">8 cm</text>
+          </svg>
+          <div class="fig-body">
+            <p>In <span class="math">△<i>ABC</i></span>, <span class="math"><i>G</i></span> is the centroid, and <span class="math"><i>BE</i></span> and <span class="math"><i>CF</i></span> are medians. Given <span class="math"><i>BG</i> = 8 cm</span>, <span class="math"><i>CF</i> = 9 cm</span>, and <span class="math">Area(△<i>ABC</i>) = 36 cm<sup>2</sup></span>, find:</p>
+            <ol class="ex-steps">
+              <li><span class="math"><i>GE</i></span> and <span class="math"><i>CG</i></span>;</li>
+              <li><span class="math">Area(△<i>GBC</i>)</span> and <span class="math">Area(△<i>GEC</i>)</span>.</li>
+            </ol>
+          </div>
+        </div>
+        <details class="hint">
+          <summary>Show solution</summary>
+          <ol class="ex-steps">
+            <li>Since <span class="math"><i>G</i></span> is the centroid, <span class="math"><i>BG</i> : <i>GE</i> = 2 : 1</span>, so <span class="math"><i>GE</i> = <span class="frac"><span>8</span><span>2</span></span> = <b>4 cm</b></span>.<br>
+              Also <span class="math"><i>CG</i> : <i>GF</i> = 2 : 1</span>, so <span class="math"><i>CG</i> = <span class="frac"><span>2</span><span>3</span></span><i>CF</i> = <span class="frac"><span>2</span><span>3</span></span>(9) = <b>6 cm</b></span>.</li>
+            <li>The 3 medians divide <span class="math">△<i>ABC</i></span> into 6 equal-area triangles, each of area <span class="math"><span class="frac"><span>36</span><span>6</span></span> = 6 cm<sup>2</sup></span>.<br>
+              Hence <span class="math">Area(△<i>GBC</i>) = 2 &times; 6 = <b>12 cm<sup>2</sup></b></span>, and <span class="math">Area(△<i>GEC</i>) = <b>6 cm<sup>2</sup></b></span>.<br>
+              (Check: <span class="math">△<i>GBC</i></span> and <span class="math">△<i>GEC</i></span> share the same height from <span class="math"><i>C</i></span> with bases <span class="math"><i>BG</i> : <i>GE</i> = 2 : 1</span>.)</li>
+          </ol>
+        </details>
+      </div>
+
+      <div class="example">
+        <h4>Worked Example 6.6 &nbsp;(Orthocentre &amp; Centres of a Right-Angled Triangle) <span class="nf-badge">NF</span></h4>
+        <div class="fig-row">
+          <svg class="fig-svg" viewBox="0 0 340 210" aria-label="Right triangle PQR with orthocentre H at Q, centroid G, and circumcentre O">
+            <polygon points="55,170 55,45 275,170" fill="#fef2f2" stroke="#1e293b" stroke-width="2"/>
+            <line x1="55" y1="170" x2="165" y2="107.5" stroke="#0891b2" stroke-width="2" stroke-dasharray="5,3"/>
+            <polyline points="55,157 68,157 68,170" fill="none" stroke="#1e293b" stroke-width="1.6"/>
+            <circle cx="55" cy="170" r="4.5" fill="#dc2626"/>
+            <circle cx="128.3" cy="128.3" r="4.5" fill="#16a34a"/>
+            <circle cx="165" cy="107.5" r="4.5" fill="#0891b2"/>
+            <text x="38" y="45" class="lbl">P</text>
+            <text x="34" y="180" class="lbl">Q(H)</text>
+            <text x="282" y="178" class="lbl">R</text>
+            <text x="128" y="146" class="lbl">G</text>
+            <text x="169" y="102" class="lbl">O</text>
+            <text x="14" y="112" class="lbl-s">12 cm</text>
+            <text x="150" y="188" class="lbl-s">16 cm</text>
+            <text x="180" y="92" class="lbl-s">20 cm</text>
+          </svg>
+          <div class="fig-body">
+            <p>In <span class="math">△<i>PQR</i></span>, <span class="math"><i>PQ</i> = 12 cm</span>, <span class="math"><i>QR</i> = 16 cm</span>, and <span class="math"><i>PR</i> = 20 cm</span>.</p>
+            <ol class="ex-steps">
+              <li>Show that <span class="math">&ang;<i>Q</i> = 90&deg;</span>, and state the locations of the <strong>orthocentre <span class="math"><i>H</i></span></strong> and <strong>circumcentre <span class="math"><i>O</i></span></strong> of <span class="math">△<i>PQR</i></span>.</li>
+              <li>Find the distances <span class="math"><i>HO</i></span> and <span class="math"><i>HG</i></span>, where <span class="math"><i>G</i></span> is the centroid of <span class="math">△<i>PQR</i></span>.</li>
+            </ol>
+          </div>
+        </div>
+        <details class="hint">
+          <summary>Show solution</summary>
+          <ol class="ex-steps">
+            <li><span class="math"><i>PQ</i><sup>2</sup> + <i>QR</i><sup>2</sup> = 12<sup>2</sup> + 16<sup>2</sup> = 144 + 256 = 400 = 20<sup>2</sup> = <i>PR</i><sup>2</sup></span>.<br>
+              By the converse of Pythagoras' Theorem, <span class="math">&ang;<i>Q</i> = 90&deg;</span>.<br>
+              Hence <strong><span class="math"><i>H</i></span> is at vertex <span class="math"><i>Q</i></span></strong>, and <strong><span class="math"><i>O</i></span> is the mid-point of hypotenuse <span class="math"><i>PR</i></span></strong>.</li>
+            <li>Since <span class="math"><i>O</i></span> is the circumcentre, <span class="math"><i>OQ</i> = <i>OP</i> = <i>OR</i> = <span class="frac"><span>1</span><span>2</span></span>(20) = 10 cm</span>.<br>
+              Because <span class="math"><i>H</i></span> coincides with <span class="math"><i>Q</i></span>, <span class="math"><i>HO</i> = <i>QO</i> = <b>10 cm</b></span>.<br>
+              Also <span class="math"><i>QO</i></span> is the median to <span class="math"><i>PR</i></span>, so <span class="math"><i>G</i></span> lies on <span class="math"><i>QO</i></span> with <span class="math"><i>QG</i> : <i>GO</i> = 2 : 1</span>:<br>
+              <span class="math"><i>HG</i> = <i>QG</i> = <span class="frac"><span>2</span><span>3</span></span>(10) = <b><span class="frac"><span>20</span><span>3</span></span> cm</b></span>.</li>
+          </ol>
+        </details>
+      </div>
+
+      <div class="ggb-card" data-ggb="zxqMlulc" data-w="1000" data-h="690" data-sri="0" data-sdz="0" data-title="Quiz on Special Lines in Triangles" data-author="Alex CHIK (gMath)">
+        <p>Test your recognition of angle bisectors, perpendicular bisectors, medians, and altitudes in triangle diagrams.</p>
+      </div>
+
+      <div class="ggb-card" data-ggb="GhId1SpG" data-w="1000" data-h="690" data-sri="0" data-sdz="0" data-title="Quiz on Centres of Triangles" data-author="Alex CHIK (gMath)">
+        <p>Practise identifying the incentre, circumcentre, centroid, and orthocentre and their geometric properties.</p>
+      </div>
+
+      <div data-quiz="q6-3"></div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <span>&larr; <a href="../../index.html#s3">Back to S3 Math Hub</a></span>
+    <span><a href="../../index.html#s3">More S3 Chapters</a> &rarr;</span>
+  </div>
+</footer>
+<div id="mx-errors" role="alert" hidden></div>
+
+<script>
+/* =====================================================================
+   F2 MATH INTERACTIVE — SHARED TOOLKIT "MX" v1
+   Keep this <script> block IDENTICAL in every chapter (copy verbatim).
+   RULES: no template literals, no literal dollar sign anywhere.
+   ===================================================================== */
+(function(){
+'use strict';
+var MX = window.MX = {};
+MX.errors = [];
+function showErr(msg){
+  MX.errors.push(msg);
+  var b = document.getElementById('mx-errors');
+  if (b){ b.hidden = false; b.textContent = 'Script error: ' + MX.errors.join(' | '); }
+}
+MX.reportError = showErr;
+window.addEventListener('error', function(e){ showErr(String(e.message || e)); });
+
+/* ---- DOM helpers ---- */
+MX.q = function(s, r){ return (r || document).querySelector(s); };
+MX.qa = function(s, r){ return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
+MX.el = function(tag, attrs, html){
+  var e = document.createElement(tag);
+  if (attrs){ for (var k in attrs){ if (k === 'class') e.className = attrs[k]; else e.setAttribute(k, attrs[k]); } }
+  if (html != null) e.innerHTML = html;
+  return e;
+};
+MX.NS = 'http://www.w3.org/2000/svg';
+MX.svg = function(tag, attrs, parent){
+  var e = document.createElementNS(MX.NS, tag);
+  if (attrs){ for (var k in attrs) e.setAttribute(k, attrs[k]); }
+  if (parent) parent.appendChild(e);
+  return e;
+};
+MX.attr = function(e, attrs){ for (var k in attrs) e.setAttribute(k, attrs[k]); return e; };
+MX.clear = function(e){ while (e.firstChild) e.removeChild(e.firstChild); return e; };
+
+/* ---- number helpers (output HTML strings) ---- */
+MX.clamp = function(x, a, b){ return Math.max(a, Math.min(b, x)); };
+MX.round = function(x, dp){ var p = Math.pow(10, dp || 0); return Math.round(x * p) / p; };
+MX.gcd = function(a, b){ a = Math.abs(a); b = Math.abs(b); while (b){ var t = b; b = a % b; a = t; } return a; };
+MX.lcm = function(a, b){ return Math.abs(a * b) / MX.gcd(a, b); };
+/* MX.num(x, dp): rounds to dp (default 2), drops trailing zeros, uses &minus; */
+MX.num = function(x, dp){
+  if (dp == null) dp = 2;
+  var r = MX.round(x, dp);
+  if (r === 0) return '0';
+  var s = String(Math.abs(r));
+  return (r < 0 ? '&minus;' : '') + s;
+};
+/* MX.fixed(x, dp): fixed decimals, uses &minus; */
+MX.fixed = function(x, dp){
+  var s = Math.abs(x).toFixed(dp);
+  return (x < 0 && Number(s) !== 0 ? '&minus;' : '') + s;
+};
+MX.frac = function(n, d){ return '<span class="frac"><span>' + n + '</span><span>' + d + '</span></span>'; };
+MX.sqrt = function(x){ return '<span class="sqrt">&radic;<span>' + x + '</span></span>'; };
+MX.v = function(name){ return '<i>' + name + '</i>'; };
+/* signed term for building expressions: MX.signed(-3) -> " &minus; 3", MX.signed(3) -> " + 3" */
+MX.signed = function(x, dp){ return (x < 0 ? ' &minus; ' : ' + ') + MX.num(Math.abs(x), dp); };
+
+/* ---- geometry helpers ---- */
+MX.rad = function(d){ return d * Math.PI / 180; };
+MX.deg = function(r){ return r * 180 / Math.PI; };
+MX.dist = function(a, b){ return Math.hypot(a.x - b.x, a.y - b.y); };
+MX.mid = function(a, b){ return { x: (a.x + b.x) / 2, y: (a.y + b.y) / 2 }; };
+/* angle ABC (at vertex B) in degrees, 0..180 */
+MX.angle = function(A, B, C){
+  var v1x = A.x - B.x, v1y = A.y - B.y, v2x = C.x - B.x, v2y = C.y - B.y;
+  var c = (v1x * v2x + v1y * v2y) / (Math.hypot(v1x, v1y) * Math.hypot(v2x, v2y) || 1);
+  return MX.deg(Math.acos(MX.clamp(c, -1, 1)));
+};
+/* SVG path for an angle arc at B between rays BA and BC, radius r */
+MX.arcPath = function(A, B, C, r){
+  var a1 = Math.atan2(A.y - B.y, A.x - B.x), a2 = Math.atan2(C.y - B.y, C.x - B.x);
+  var d = a2 - a1; while (d <= -Math.PI) d += 2 * Math.PI; while (d > Math.PI) d -= 2 * Math.PI;
+  var p1 = { x: B.x + r * Math.cos(a1), y: B.y + r * Math.sin(a1) };
+  var p2 = { x: B.x + r * Math.cos(a1 + d), y: B.y + r * Math.sin(a1 + d) };
+  return 'M' + B.x + ' ' + B.y + ' L' + p1.x + ' ' + p1.y + ' A' + r + ' ' + r + ' 0 0 ' + (d > 0 ? 1 : 0) + ' ' + p2.x + ' ' + p2.y + ' Z';
+};
+/* point on the angle bisector at B, distance r (for placing angle labels) */
+MX.bisectorPoint = function(A, B, C, r){
+  var a1 = Math.atan2(A.y - B.y, A.x - B.x), a2 = Math.atan2(C.y - B.y, C.x - B.x);
+  var d = a2 - a1; while (d <= -Math.PI) d += 2 * Math.PI; while (d > Math.PI) d -= 2 * Math.PI;
+  var m = a1 + d / 2;
+  return { x: B.x + r * Math.cos(m), y: B.y + r * Math.sin(m) };
+};
+
+/* ---- pointer / dragging ---- */
+MX.pointer = function(svg, evt){
+  var pt = svg.createSVGPoint(); pt.x = evt.clientX; pt.y = evt.clientY;
+  var m = svg.getScreenCTM(); if (!m) return { x: 0, y: 0 };
+  var p = pt.matrixTransform(m.inverse());
+  return { x: p.x, y: p.y };
+};
+/* MX.draggable(svg, element, { onMove: function(x,y){}, constrain: function(x,y){ return {x:..,y:..}; }, onEnd: fn }) */
+MX.draggable = function(svg, el, opts){
+  var active = false;
+  el.classList.add('drag'); el.style.touchAction = 'none';
+  el.addEventListener('pointerdown', function(e){ active = true; el.classList.add('dragging'); try { el.setPointerCapture(e.pointerId); } catch (err) {} e.preventDefault(); });
+  el.addEventListener('pointermove', function(e){
+    if (!active) return;
+    var p = MX.pointer(svg, e);
+    if (opts.constrain){ var c = opts.constrain(p.x, p.y); if (c) p = c; }
+    opts.onMove(p.x, p.y);
+  });
+  function end(){ if (active){ active = false; el.classList.remove('dragging'); if (opts.onEnd) opts.onEnd(); } }
+  el.addEventListener('pointerup', end); el.addEventListener('pointercancel', end);
+};
+
+/* ---- sliders ----
+   MX.slider(parentOrSelector, {label, min, max, step, value, format: fn(v)->html, onInput: fn(v)})
+   Calls onInput once immediately (unless silent:true). Returns the <input>. */
+MX.slider = function(parent, o){
+  var p = typeof parent === 'string' ? MX.q(parent) : parent;
+  var wrap = MX.el('label', { 'class': 'slider' });
+  wrap.appendChild(MX.el('span', { 'class': 'sl-lab' }, o.label || ''));
+  var inp = MX.el('input', { type: 'range', min: o.min, max: o.max, step: o.step || 1, value: o.value });
+  var out = MX.el('output', { 'class': 'sl-val' });
+  wrap.appendChild(inp); wrap.appendChild(out); p.appendChild(wrap);
+  function showVal(){ var v = parseFloat(inp.value); out.innerHTML = o.format ? o.format(v) : String(v); }
+  function upd(){ showVal(); if (o.onInput) o.onInput(parseFloat(inp.value)); }
+  inp.addEventListener('input', upd);
+  inp.refresh = upd;
+  showVal();
+  if (!o.silent && o.onInput) o.onInput(parseFloat(inp.value));
+  return inp;
+};
+
+/* ---- storage & progress ---- */
+var store = (function(){ try { var k = '__mx'; localStorage.setItem(k, k); localStorage.removeItem(k); return localStorage; } catch (e) { return null; } })();
+MX.store = store;
+MX.chapter = document.body.getAttribute('data-chapter') || 'unknown';
+var KEY = 'f2math:' + MX.chapter;
+var prog = { done: {} };
+try { if (store){ var saved = JSON.parse(store.getItem(KEY) || 'null'); if (saved && saved.done) prog.done = saved.done; } } catch (e) {}
+function updateProgress(){
+  var items = MX.qa('.q-item');
+  var n = 0;
+  items.forEach(function(it){ if (prog.done[it.getAttribute('data-qid')]){ n++; it.classList.add('done'); } });
+  var pill = document.getElementById('mx-prog');
+  if (pill) pill.textContent = 'Quick checks: ' + n + '/' + items.length;
+  if (store){ try { store.setItem(KEY, JSON.stringify({ done: prog.done, count: n, total: items.length, updated: Date.now() })); } catch (e) {} }
+}
+MX.markDone = function(qid){ prog.done[qid] = 1; updateProgress(); };
+
+/* ---- quick-check quiz ----
+   MX.quiz('q1-2a', [ item, ... ])  renders into <div data-quiz="q1-2a"></div>
+   item (multiple choice): { level:1|2, question_html, options:[html,...], answer: index, solution_html }
+   item (numeric):         { level, question_html, answer: number | [numbers], tol: 0.01, unit_html, solution_html }
+   item (short text):      { level, question_html, accept: ['3:4', ...], solution_html }   (compared ignoring spaces/case)
+   Numeric answers accept decimals, negatives and fractions such as 3/4 or -5/2. */
+function parseNum(s){
+  s = String(s).replace(/\s+/g, '').replace(/\u2212/g, '-');
+  if (s === '') return NaN;
+  if (s.indexOf('/') > 0){ var p = s.split('/'); if (p.length === 2) return parseFloat(p[0]) / parseFloat(p[1]); return NaN; }
+  return Number(s);
+}
+MX.parseNum = parseNum;
+function norm(s){ return String(s).toLowerCase().replace(/\s+/g, '').replace(/\u2212/g, '-'); }
+MX.quiz = function(id, items){
+  var box = MX.q('[data-quiz="' + id + '"]');
+  if (!box){ showErr('Quiz container missing: ' + id); return; }
+  box.classList.add('quiz');
+  box.appendChild(MX.el('div', { 'class': 'quiz-head' }, '&#10003; Quick Check'));
+  items.forEach(function(it, i){
+    var qid = id + '-' + (i + 1);
+    var card = MX.el('div', { 'class': 'q-item', 'data-qid': qid });
+    var lv = it.level ? '<span class="lv lv' + it.level + '">Level ' + it.level + '</span>' : '';
+    card.innerHTML = '<div class="q-top"><span class="q-no">Q' + (i + 1) + '</span>' + lv + '</div><div class="q-text">' + it.question_html + '</div>';
+    var fb = MX.el('div', { 'class': 'q-fb', 'aria-live': 'polite' }); fb.hidden = true;
+    var sol = MX.el('div', { 'class': 'q-sol' }, '<b>Solution</b><div>' + (it.solution_html || '') + '</div>'); sol.hidden = true;
+    var showBtn = MX.el('button', { 'class': 'btn ghost sm q-show', type: 'button' }, 'Show solution'); showBtn.hidden = true;
+    showBtn.addEventListener('click', function(){ sol.hidden = false; showBtn.hidden = true; });
+    function win(){ card.classList.add('answered'); fb.hidden = false; fb.className = 'q-fb ok'; fb.innerHTML = '&#10004; Correct!'; sol.hidden = false; showBtn.hidden = true; MX.markDone(qid); }
+    function lose(msg){ fb.hidden = false; fb.className = 'q-fb bad'; fb.innerHTML = msg || '&#10008; Not quite &mdash; try again.'; if (sol.hidden) showBtn.hidden = false; }
+    if (it.options){
+      var opts = MX.el('div', { 'class': 'q-opts' });
+      it.options.forEach(function(o, j){
+        var b = MX.el('button', { 'class': 'q-opt', type: 'button' }, '<span class="q-letter">' + String.fromCharCode(65 + j) + '</span><span>' + o + '</span>');
+        b.addEventListener('click', function(){
+          if (card.classList.contains('answered')) return;
+          if (j === it.answer){ b.classList.add('right'); MX.qa('.q-opt', opts).forEach(function(x){ x.disabled = true; }); win(); }
+          else { b.classList.add('wrong'); b.disabled = true; lose(); }
+        });
+        opts.appendChild(b);
+      });
+      card.appendChild(opts);
+    } else {
+      var row = MX.el('div', { 'class': 'q-input' });
+      var inp = MX.el('input', { type: 'text', inputmode: it.accept ? 'text' : 'decimal', placeholder: 'Your answer', 'aria-label': 'Answer' });
+      var chk = MX.el('button', { 'class': 'btn sm', type: 'button' }, 'Check');
+      row.appendChild(inp);
+      if (it.unit_html) row.appendChild(MX.el('span', null, it.unit_html));
+      row.appendChild(chk);
+      card.appendChild(row);
+      var check = function(){
+        if (card.classList.contains('answered')) return;
+        var ok = false;
+        if (it.accept){ var u = norm(inp.value); ok = it.accept.some(function(a){ return norm(a) === u; }); }
+        else {
+          var v = parseNum(inp.value);
+          if (isNaN(v)){ lose('Please enter a number (decimals or fractions like 3/4).'); return; }
+          var tol = it.tol != null ? it.tol : 1e-6;
+          var ans = [].concat(it.answer);
+          ok = ans.some(function(a){ return Math.abs(v - a) <= tol; });
+        }
+        if (ok){ inp.disabled = true; chk.disabled = true; win(); } else lose();
+      };
+      chk.addEventListener('click', check);
+      inp.addEventListener('keydown', function(e){ if (e.key === 'Enter' && !e.isComposing && e.keyCode !== 229){ e.preventDefault(); check(); } });
+    }
+    card.appendChild(fb); card.appendChild(showBtn); card.appendChild(sol);
+    box.appendChild(card);
+  });
+};
+
+/* ---- GeoGebra sample cards (lazy-loaded; page works fully offline without them) ----
+   <div class="ggb-card" data-ggb="MATERIAL_ID" data-w="1000" data-h="690" data-title="..." data-author="..."><p>Task...</p></div> */
+MX.ggbInit = function(){
+  MX.qa('.ggb-card[data-ggb]').forEach(function(c){
+    if (c.getAttribute('data-ready')) return;
+    c.setAttribute('data-ready', '1');
+    var id = c.getAttribute('data-ggb');
+    var title = c.getAttribute('data-title') || 'GeoGebra applet';
+    var author = c.getAttribute('data-author');
+    var rawW = parseInt(c.getAttribute('data-w') || '0', 10);
+    var nh = parseInt(c.getAttribute('data-h') || '520', 10);
+    var stb = c.getAttribute('data-stb') === '1';
+    var ai = c.getAttribute('data-ai') === '1';
+    var mb = c.getAttribute('data-mb') === '1';
+    var sri = c.getAttribute('data-sri') !== '0';
+    var sdz = c.getAttribute('data-sdz') !== '0';
+    var url = 'https://www.geogebra.org/m/' + id;
+    var task = c.innerHTML;
+    c.innerHTML = '<div class="ggb-head"><span class="ggb-badge">GeoGebra</span><b></b>' + (author ? '<span class="ggb-by"></span>' : '') + '</div>' +
+      '<div class="ggb-task">' + task + '</div>' +
+      '<div class="ggb-actions"><button class="btn ggb-load" type="button">&#9654; Load applet here</button>' +
+      '<a class="btn ghost" target="_blank" rel="noopener">Open on geogebra.org &#8599;</a><span class="ggb-note">Requires internet</span></div>' +
+      '<div class="ggb-frame" hidden></div><div class="ggb-scale-note" hidden></div>';
+    c.querySelector('.ggb-head b').textContent = title;
+    if (author) c.querySelector('.ggb-by').textContent = 'by ' + author;
+    c.querySelector('a.btn').setAttribute('href', url);
+    c.querySelector('.ggb-load').addEventListener('click', function(){
+      var f = c.querySelector('.ggb-frame');
+      var note = c.querySelector('.ggb-scale-note');
+      f.hidden = false;
+      var availW = Math.max(260, Math.floor((c.clientWidth || 720) - 34));
+      var nw = rawW > 0 ? rawW : Math.max(850, Math.min(1000, availW));
+      var extraH = (stb ? 54 : 0) + (ai ? 46 : 0) + (mb ? 40 : 0);
+      var totalH = nh + extraH;
+      var src = 'https://www.geogebra.org/material/iframe/id/' + id + '/width/' + nw + '/height/' + totalH +
+        '/border/888888/sfsb/true/smb/' + (mb ? 'true' : 'false') +
+        '/stb/' + (stb ? 'true' : 'false') + '/stbh/false' +
+        '/ai/' + (ai ? 'true' : 'false') + '/asb/false' +
+        '/sri/' + (sri ? 'true' : 'false') + '/rc/false/ld/false' +
+        '/sdz/' + (sdz ? 'true' : 'false') + '/ctl/false';
+      MX.clear(f);
+      var fr = MX.el('iframe', { src: src, width: nw, height: totalH, allowfullscreen: '', title: title, loading: 'lazy' });
+      fr.style.width = nw + 'px';
+      fr.style.height = totalH + 'px';
+      f.appendChild(fr);
+      function fit(){
+        if (f.hidden || !fr.parentNode) return;
+        var cur = Math.max(260, Math.floor((c.clientWidth || nw) - 34));
+        var sc = Math.min(1, cur / nw);
+        f.style.width = Math.round(nw * sc) + 'px';
+        f.style.height = Math.round(totalH * sc) + 'px';
+        fr.style.transform = sc < 0.999 ? 'scale(' + sc.toFixed(4) + ')' : 'none';
+        if (note){
+          if (sc < 0.65){
+            note.hidden = false;
+            note.textContent = 'Scaled to ' + Math.round(sc * 100) + '% to show full figure \u2014 use Fullscreen or Open on geogebra.org for larger controls.';
+          } else {
+            note.hidden = true;
+          }
+        }
+      }
+      c._mxFit = fit;
+      fit();
+      if (!c._mxFitWired){
+        c._mxFitWired = true;
+        if (window.ResizeObserver){
+          var ro = new ResizeObserver(function(){ if (c._mxFit) c._mxFit(); });
+          ro.observe(c);
+        } else {
+          var rt = null;
+          window.addEventListener('resize', function(){ clearTimeout(rt); rt = setTimeout(function(){ if (c._mxFit) c._mxFit(); }, 120); });
+        }
+      }
+      this.innerHTML = '&#8635; Reload applet';
+    });
+  });
+};
+
+/* ---- section nav with scroll-spy (native CSS scroll-target-group + IO fallback) ---- */
+MX.navInit = function(){
+  var nav = document.getElementById('secnav-in'); if (!nav) return;
+  var secs = MX.qa('main section.sec[id]');
+  var links = {};
+  secs.forEach(function(s){ var a = MX.el('a', { href: '#' + s.id }); a.textContent = s.getAttribute('data-nav') || s.id; nav.appendChild(a); links[s.id] = a; });
+  if (window.CSS && CSS.supports && CSS.supports('scroll-target-group: auto')) return;
+  if (!('IntersectionObserver' in window)) return;
+  var io = new IntersectionObserver(function(ents){
+    ents.forEach(function(en){
+      if (en.isIntersecting){
+        MX.qa('a', nav).forEach(function(a){ a.classList.remove('on'); });
+        var a = links[en.target.id]; if (a){ a.classList.add('on'); if (a.scrollIntoView && nav.scrollWidth > nav.clientWidth) nav.scrollLeft = a.offsetLeft - 40; }
+      }
+    });
+  }, { rootMargin: '-30% 0px -60% 0px' });
+  secs.forEach(function(s){ io.observe(s); });
+};
+
+/* ---- font size (projector mode, respects OS root font scale via %) ---- */
+function fontInit(){
+  var pct = 100;
+  try { if (store && store.getItem('f2math:fsPct')) pct = parseFloat(store.getItem('f2math:fsPct')) || 100; } catch (e) {}
+  function apply(){ document.documentElement.style.fontSize = pct + '%'; }
+  apply();
+  MX.qa('[data-fs]').forEach(function(b){
+    b.addEventListener('click', function(){
+      pct = MX.clamp(pct + 12.5 * parseInt(b.getAttribute('data-fs'), 10), 75, 175); apply();
+      try { if (store) store.setItem('f2math:fsPct', String(pct)); } catch (e) {}
+    });
+  });
+}
+
+/* ---- theme toggle (syncs meta[name="color-scheme"] and localStorage) ---- */
+function themeInit(){
+  var btn = document.getElementById('mx-theme');
+  var meta = MX.q('meta[name="color-scheme"]');
+  if (!btn || !meta) return;
+  var modes = ['light dark', 'light', 'dark'];
+  var labels = { 'light dark': 'Theme: Auto', 'light': 'Theme: Light', 'dark': 'Theme: Dark' };
+  var cur = meta.getAttribute('content') || 'light dark';
+  if (modes.indexOf(cur) < 0) cur = 'light dark';
+  function apply(){
+    meta.setAttribute('content', cur);
+    btn.textContent = labels[cur];
+  }
+  apply();
+  btn.addEventListener('click', function(){
+    cur = modes[(modes.indexOf(cur) + 1) % modes.length];
+    apply();
+    try { if (store){ if (cur === 'light dark') store.removeItem('f2math:theme'); else store.setItem('f2math:theme', cur); } } catch (e) {}
+  });
+}
+
+MX.navInit();
+fontInit();
+themeInit();
+document.addEventListener('DOMContentLoaded', function(){
+  MX.ggbInit();
+  updateProgress();
+  document.body.setAttribute('data-mx-ready', '1');
+});
+})();
+</script>
+
+<script>
+/* =====================================================================
+   CHAPTER 6 SCRIPT — Special Lines and Centres in a Triangle
+   Pure ES5 JS only (var, function). Zero template literals, zero dollar sign.
+   ===================================================================== */
+(function(){
+'use strict';
+
+/* ---- Shared SVG geometry utilities ---- */
+function projOnLine(P, A, B){
+  var dx = B.x - A.x, dy = B.y - A.y;
+  var L2 = dx * dx + dy * dy || 1;
+  var t = ((P.x - A.x) * dx + (P.y - A.y) * dy) / L2;
+  return { x: A.x + t * dx, y: A.y + t * dy, t: t };
+}
+
+function rightAnglePts(vertex, arm1Pt, arm2Pt, size){
+  var d1x = arm1Pt.x - vertex.x, d1y = arm1Pt.y - vertex.y;
+  var l1 = Math.hypot(d1x, d1y) || 1;
+  var d2x = arm2Pt.x - vertex.x, d2y = arm2Pt.y - vertex.y;
+  var l2 = Math.hypot(d2x, d2y) || 1;
+  var u1x = d1x / l1 * size, u1y = d1y / l1 * size;
+  var u2x = d2x / l2 * size, u2y = d2y / l2 * size;
+  var p1x = vertex.x + u1x, p1y = vertex.y + u1y;
+  var p2x = vertex.x + u1x + u2x, p2y = vertex.y + u1y + u2y;
+  var p3x = vertex.x + u2x, p3y = vertex.y + u2y;
+  return p1x + ',' + p1y + ' ' + p2x + ',' + p2y + ' ' + p3x + ',' + p3y;
+}
+
+function triArea2(A, B, C){
+  return Math.abs((B.x - A.x) * (C.y - A.y) - (B.y - A.y) * (C.x - A.x));
+}
+
+function computeCentres(A, B, C){
+  var a = MX.dist(B, C), b = MX.dist(A, C), c = MX.dist(A, B);
+  var perim = a + b + c || 1;
+  var area2 = triArea2(A, B, C);
+  var I = {
+    x: (a * A.x + b * B.x + c * C.x) / perim,
+    y: (a * A.y + b * B.y + c * C.y) / perim
+  };
+  var r = area2 / perim;
+
+  var D_ = 2 * (A.x * (B.y - C.y) + B.x * (C.y - A.y) + C.x * (A.y - B.y));
+  if (Math.abs(D_) < 1e-4) D_ = 1e-4;
+  var A2 = A.x * A.x + A.y * A.y;
+  var B2 = B.x * B.x + B.y * B.y;
+  var C2 = C.x * C.x + C.y * C.y;
+  var O = {
+    x: (A2 * (B.y - C.y) + B2 * (C.y - A.y) + C2 * (A.y - B.y)) / D_,
+    y: (A2 * (C.x - B.x) + B2 * (A.x - C.x) + C2 * (B.x - A.x)) / D_
+  };
+  var R = MX.dist(O, A);
+  var G = { x: (A.x + B.x + C.x) / 3, y: (A.y + B.y + C.y) / 3 };
+  var H = { x: A.x + B.x + C.x - 2 * O.x, y: A.y + B.y + C.y - 2 * O.y };
+  return { a: a, b: b, c: c, I: I, r: r, O: O, R: R, G: G, H: H };
+}
+
+function drawTick(parent, p1, p2, count, color){
+  var mx = (p1.x + p2.x) / 2, my = (p1.y + p2.y) / 2;
+  var dx = p2.x - p1.x, dy = p2.y - p1.y;
+  var L = Math.hypot(dx, dy) || 1;
+  var tx = dx / L, ty = dy / L;
+  var nx = -ty, ny = tx;
+  var i, off;
+  for (i = 0; i < count; i++){
+    off = (i - (count - 1) / 2) * 5;
+    MX.svg('line', {
+      x1: mx + tx * off - nx * 5, y1: my + ty * off - ny * 5,
+      x2: mx + tx * off + nx * 5, y2: my + ty * off + ny * 5,
+      stroke: color || '#1e293b', 'stroke-width': 1.7
+    }, parent);
+  }
+}
+
+/* =========================================================
+   EXPLORATION 6.1 : Angle Bisector & Perpendicular Bisector
+   ========================================================= */
+function ex61a(){
+  var svg = document.getElementById('ex61a');
+  var modesEl = document.getElementById('ex61a-modes');
+  var out = document.getElementById('ex61a-out');
+  var ctl = document.getElementById('ex61a-ctl');
+  if (!svg || !modesEl || !out || !ctl) return;
+
+  var mode = 1; // 1 = Angle Bisector, 2 = Perpendicular Bisector
+  var showProof = true;
+  var thetaDeg = 64;
+  var abCm = 6.0;
+  var PX1 = 360, PY1 = 180; // Mode 1 P starts on bisector y=180
+  var PX2 = 300, PY2 = 95;  // Mode 2 P starts on perp bisector x=300
+
+  var btnM1 = MX.el('button', { type: 'button', 'class': 'on' }, 'Mode 1: Angle Bisector (PM vs PN)');
+  var btnM2 = MX.el('button', { type: 'button' }, 'Mode 2: \u22A5 Bisector (PA vs PB)');
+  modesEl.appendChild(btnM1);
+  modesEl.appendChild(btnM2);
+
+  var gGrid = MX.svg('g', {}, svg);
+  var gMain = MX.svg('g', {}, svg);
+  var gTop = MX.svg('g', {}, svg);
+  var handleP = MX.svg('circle', { r: 11, 'class': 'handle-alt' }, svg);
+  var lblP = MX.svg('text', { 'class': 'lbl' }, svg);
+  lblP.textContent = 'P';
+
+  // Light subtle grid
+  var gx, gy;
+  for (gx = 40; gx < 600; gx += 40) MX.svg('line', { x1: gx, y1: 0, x2: gx, y2: 360, 'class': 'gridline' }, gGrid);
+  for (gy = 40; gy < 360; gy += 40) MX.svg('line', { x1: 0, y1: gy, x2: 600, y2: gy, 'class': 'gridline' }, gGrid);
+
+  var sliderWrap = MX.el('div', { style: 'width:100%' });
+  var btnWrap = MX.el('div', { 'class': 'controls', style: 'margin:4px 0' });
+  ctl.appendChild(sliderWrap);
+  ctl.appendChild(btnWrap);
+
+  var snapBtn = MX.el('button', { type: 'button', 'class': 'btn sm' }, 'Snap P onto bisector');
+  var offBtn = MX.el('button', { type: 'button', 'class': 'btn ghost sm' }, 'Move P off bisector');
+  var proofLbl = MX.el('label', { 'class': 'chk-pill' });
+  var proofChk = MX.el('input', { type: 'checkbox' });
+  proofChk.checked = true;
+  proofLbl.appendChild(proofChk);
+  proofLbl.appendChild(document.createTextNode('Show \u2245 proof triangles'));
+  btnWrap.appendChild(snapBtn);
+  btnWrap.appendChild(offBtn);
+  btnWrap.appendChild(proofLbl);
+
+  function buildSlider(){
+    MX.clear(sliderWrap);
+    if (mode === 1){
+      MX.slider(sliderWrap, {
+        label: '&ang;<i>AOB</i>', min: 36, max: 106, step: 2, value: thetaDeg,
+        format: function(v){ return v + '&deg;'; },
+        onInput: function(v){ thetaDeg = v; draw(); }
+      });
+    } else {
+      MX.slider(sliderWrap, {
+        label: 'Length <i>AB</i>', min: 4.0, max: 9.0, step: 0.5, value: abCm,
+        format: function(v){ return MX.fixed(v, 1) + ' cm'; },
+        onInput: function(v){ abCm = v; draw(); }
+      });
+    }
+  }
+
+  MX.draggable(svg, handleP, {
+    constrain: function(x, y){
+      if (mode === 1){
+        var cx = MX.clamp(x, 150, 520);
+        var cy = MX.clamp(y, 35, 325);
+        if (Math.abs(cy - 180) < 9) cy = 180;
+        return { x: cx, y: cy };
+      } else {
+        var cx2 = MX.clamp(x, 60, 540);
+        var cy2 = MX.clamp(y, 35, 225);
+        if (Math.abs(cx2 - 300) < 9) cx2 = 300;
+        return { x: cx2, y: cy2 };
+      }
+    },
+    onMove: function(x, y){
+      if (mode === 1){ PX1 = x; PY1 = y; }
+      else { PX2 = x; PY2 = y; }
+      draw();
+    }
+  });
+
+  function draw(){
+    MX.clear(gMain);
+    MX.clear(gTop);
+    if (mode === 1){
+      var O = { x: 85, y: 180 };
+      var half = MX.rad(thetaDeg / 2);
+      var cosH = Math.cos(half), sinH = Math.sin(half);
+      var rayLen = Math.min((555 - O.x) / cosH, (O.y - 30) / sinH);
+      var A = { x: O.x + rayLen * cosH, y: O.y - rayLen * sinH };
+      var B = { x: O.x + rayLen * cosH, y: O.y + rayLen * sinH };
+      var P = { x: PX1, y: PY1 };
+      var M = projOnLine(P, O, A);
+      var N = projOnLine(P, O, B);
+
+      if (showProof){
+        MX.svg('polygon', {
+          points: O.x + ',' + O.y + ' ' + P.x + ',' + P.y + ' ' + M.x + ',' + M.y,
+          fill: '#2563eb', 'fill-opacity': 0.12, stroke: 'none'
+        }, gMain);
+        MX.svg('polygon', {
+          points: O.x + ',' + O.y + ' ' + P.x + ',' + P.y + ' ' + N.x + ',' + N.y,
+          fill: '#dc2626', 'fill-opacity': 0.12, stroke: 'none'
+        }, gMain);
+      }
+
+      // Angle arcs at O
+      MX.svg('path', { d: MX.arcPath(A, O, P, 34), fill: '#2563eb', 'fill-opacity': 0.18, stroke: '#2563eb', 'stroke-width': 1.4 }, gMain);
+      MX.svg('path', { d: MX.arcPath(P, O, B, 40), fill: '#dc2626', 'fill-opacity': 0.18, stroke: '#dc2626', 'stroke-width': 1.4 }, gMain);
+
+      // Angle bisector ray (dashed)
+      MX.svg('line', { x1: O.x, y1: O.y, x2: 555, y2: 180, stroke: '#0f766e', 'stroke-width': 2, 'stroke-dasharray': '7,5' }, gMain);
+      var bisLbl = MX.svg('text', { x: 475, y: 172, 'class': 'lbl-s', fill: '#0f766e' }, gMain);
+      bisLbl.textContent = 'Angle bisector';
+
+      // Rays OA and OB + dashed extensions if M or N falls outside [0, 1]
+      if (M.t < 0){
+        MX.svg('line', { x1: O.x, y1: O.y, x2: M.x, y2: M.y, stroke: '#94a3b8', 'stroke-width': 1.6, 'stroke-dasharray': '5,3' }, gMain);
+      } else if (M.t > 1){
+        MX.svg('line', { x1: A.x, y1: A.y, x2: M.x, y2: M.y, stroke: '#94a3b8', 'stroke-width': 1.6, 'stroke-dasharray': '5,3' }, gMain);
+      }
+      if (N.t < 0){
+        MX.svg('line', { x1: O.x, y1: O.y, x2: N.x, y2: N.y, stroke: '#94a3b8', 'stroke-width': 1.6, 'stroke-dasharray': '5,3' }, gMain);
+      } else if (N.t > 1){
+        MX.svg('line', { x1: B.x, y1: B.y, x2: N.x, y2: N.y, stroke: '#94a3b8', 'stroke-width': 1.6, 'stroke-dasharray': '5,3' }, gMain);
+      }
+      MX.svg('line', { x1: O.x, y1: O.y, x2: A.x, y2: A.y, stroke: '#1e293b', 'stroke-width': 2.2 }, gMain);
+      MX.svg('line', { x1: O.x, y1: O.y, x2: B.x, y2: B.y, stroke: '#1e293b', 'stroke-width': 2.2 }, gMain);
+
+      // Ray OP
+      MX.svg('line', { x1: O.x, y1: O.y, x2: P.x, y2: P.y, stroke: '#7c3aed', 'stroke-width': 2 }, gMain);
+
+      // Perpendiculars PM and PN
+      MX.svg('line', { x1: P.x, y1: P.y, x2: M.x, y2: M.y, stroke: '#2563eb', 'stroke-width': 2.4 }, gMain);
+      MX.svg('line', { x1: P.x, y1: P.y, x2: N.x, y2: N.y, stroke: '#dc2626', 'stroke-width': 2.4 }, gMain);
+
+      // Right angle marks
+      MX.svg('polyline', { points: rightAnglePts(M, MX.dist(M, O) > 4 ? O : A, P, 10), fill: 'none', stroke: '#2563eb', 'stroke-width': 1.6 }, gTop);
+      MX.svg('polyline', { points: rightAnglePts(N, MX.dist(N, O) > 4 ? O : B, P, 10), fill: 'none', stroke: '#dc2626', 'stroke-width': 1.6 }, gTop);
+
+      // Points & Labels
+      MX.svg('circle', { cx: O.x, cy: O.y, r: 4, fill: '#1e293b' }, gTop);
+      MX.svg('circle', { cx: M.x, cy: M.y, r: 4, fill: '#2563eb' }, gTop);
+      MX.svg('circle', { cx: N.x, cy: N.y, r: 4, fill: '#dc2626' }, gTop);
+
+      var tO = MX.svg('text', { x: O.x - 20, y: O.y + 5, 'class': 'lbl' }, gTop); tO.textContent = 'O';
+      var tA = MX.svg('text', { x: A.x + 8, y: A.y + 8, 'class': 'lbl' }, gTop); tA.textContent = 'A';
+      var tB = MX.svg('text', { x: B.x + 8, y: B.y + 4, 'class': 'lbl' }, gTop); tB.textContent = 'B';
+      var tM = MX.svg('text', { x: MX.clamp(M.x - 6, 16, 580), y: M.y < 34 ? M.y + 18 : M.y - 12, 'class': 'lbl' }, gTop); tM.textContent = 'M';
+      var tN = MX.svg('text', { x: MX.clamp(N.x - 6, 16, 580), y: N.y > 328 ? N.y - 12 : N.y + 20, 'class': 'lbl' }, gTop); tN.textContent = 'N';
+
+      MX.attr(handleP, { cx: P.x, cy: P.y });
+      MX.attr(lblP, { x: P.x + 14, y: P.y + 5 });
+
+      var scale = 40;
+      var pm = MX.dist(P, M) / scale;
+      var pn = MX.dist(P, N) / scale;
+      var angA = MX.angle(A, O, P);
+      var angB = MX.angle(P, O, B);
+      var onBis = Math.abs(PY1 - 180) < 1;
+
+      var statusHtml = onBis
+        ? '<span class="badge-ok"><i>PM</i> = <i>PN</i> &rArr; <i>P</i> lies on angle bisector!</span>'
+        : '<span class="badge-bad"><i>PM</i> &ne; <i>PN</i> &rArr; <i>P</i> is NOT on angle bisector</span>';
+      var proofHtml = onBis && showProof
+        ? '<div style="font-size:.86rem;margin-top:4px;color:var(--muted)">Direct (AAS) &amp; Converse (RHS): <span class="math">△<i>OPM</i> &cong; △<i>OPN</i></span></div>'
+        : '';
+
+      out.innerHTML = '<table>' +
+        '<tr><td class="hl1"><i>PM</i> (&perp; <i>OA</i>)</td><td><b>' + MX.fixed(pm, 2) + ' cm</b></td></tr>' +
+        '<tr><td class="hl2"><i>PN</i> (&perp; <i>OB</i>)</td><td><b>' + MX.fixed(pn, 2) + ' cm</b></td></tr>' +
+        '<tr><td class="hl1">&ang;<i>AOP</i></td><td>' + MX.fixed(angA, 1) + '&deg;</td></tr>' +
+        '<tr><td class="hl2">&ang;<i>BOP</i></td><td>' + MX.fixed(angB, 1) + '&deg;</td></tr>' +
+        '</table>' + statusHtml + proofHtml;
+    } else {
+      var pxPerCm = 48;
+      var halfAB = (abCm * pxPerCm) / 2;
+      var A2 = { x: 300 - halfAB, y: 265 };
+      var B2 = { x: 300 + halfAB, y: 265 };
+      var M2 = { x: 300, y: 265 };
+      var P2 = { x: PX2, y: PY2 };
+
+      if (showProof){
+        MX.svg('polygon', {
+          points: P2.x + ',' + P2.y + ' ' + M2.x + ',' + M2.y + ' ' + A2.x + ',' + A2.y,
+          fill: '#2563eb', 'fill-opacity': 0.12, stroke: 'none'
+        }, gMain);
+        MX.svg('polygon', {
+          points: P2.x + ',' + P2.y + ' ' + M2.x + ',' + M2.y + ' ' + B2.x + ',' + B2.y,
+          fill: '#dc2626', 'fill-opacity': 0.12, stroke: 'none'
+        }, gMain);
+      }
+
+      // Perpendicular bisector line L
+      MX.svg('line', { x1: 300, y1: 25, x2: 300, y2: 335, stroke: '#0f766e', 'stroke-width': 2, 'stroke-dasharray': '7,5' }, gMain);
+      var lLbl = MX.svg('text', { x: 308, y: 40, 'class': 'lbl-s', fill: '#0f766e' }, gMain);
+      lLbl.textContent = '\u22A5 bisector of AB';
+      MX.svg('polyline', { points: rightAnglePts(M2, B2, { x: 300, y: 200 }, 10), fill: 'none', stroke: '#0f766e', 'stroke-width': 1.5 }, gMain);
+
+      // Segment AB + equal ticks on AM and MB
+      MX.svg('line', { x1: A2.x, y1: A2.y, x2: B2.x, y2: B2.y, stroke: '#1e293b', 'stroke-width': 2.5 }, gMain);
+      drawTick(gMain, A2, M2, 1, '#1e293b');
+      drawTick(gMain, M2, B2, 1, '#1e293b');
+
+      // Segments PA, PB, PM
+      MX.svg('line', { x1: P2.x, y1: P2.y, x2: M2.x, y2: M2.y, stroke: '#7c3aed', 'stroke-width': 1.8, 'stroke-dasharray': '4,3' }, gMain);
+      MX.svg('line', { x1: P2.x, y1: P2.y, x2: A2.x, y2: A2.y, stroke: '#2563eb', 'stroke-width': 2.4 }, gMain);
+      MX.svg('line', { x1: P2.x, y1: P2.y, x2: B2.x, y2: B2.y, stroke: '#dc2626', 'stroke-width': 2.4 }, gMain);
+
+      MX.svg('circle', { cx: A2.x, cy: A2.y, r: 4.5, fill: '#2563eb' }, gTop);
+      MX.svg('circle', { cx: B2.x, cy: B2.y, r: 4.5, fill: '#dc2626' }, gTop);
+      MX.svg('circle', { cx: M2.x, cy: M2.y, r: 4, fill: '#0f766e' }, gTop);
+
+      var tA2 = MX.svg('text', { x: A2.x - 16, y: A2.y + 18, 'class': 'lbl' }, gTop); tA2.textContent = 'A';
+      var tB2 = MX.svg('text', { x: B2.x + 6, y: B2.y + 18, 'class': 'lbl' }, gTop); tB2.textContent = 'B';
+      var tM2 = MX.svg('text', { x: M2.x + 6, y: M2.y + 20, 'class': 'lbl' }, gTop); tM2.textContent = 'M';
+
+      MX.attr(handleP, { cx: P2.x, cy: P2.y });
+      MX.attr(lblP, { x: P2.x + 14, y: P2.y + 5 });
+
+      var pa = MX.dist(P2, A2) / pxPerCm;
+      var pb = MX.dist(P2, B2) / pxPerCm;
+      var angPMA = MX.angle(P2, M2, A2);
+      var angPMB = MX.angle(P2, M2, B2);
+      var onL = Math.abs(PX2 - 300) < 1;
+
+      var status2 = onL
+        ? '<span class="badge-ok"><i>PA</i> = <i>PB</i> &rArr; <i>P</i> lies on &perp; bisector!</span>'
+        : '<span class="badge-bad"><i>PA</i> &ne; <i>PB</i> &rArr; <i>P</i> is NOT on &perp; bisector</span>';
+      var proof2 = onL && showProof
+        ? '<div style="font-size:.86rem;margin-top:4px;color:var(--muted)">Direct (SAS) &amp; Converse (SSS): <span class="math">△<i>PMA</i> &cong; △<i>PMB</i></span></div>'
+        : '';
+
+      out.innerHTML = '<table>' +
+        '<tr><td class="hl1"><i>PA</i></td><td><b>' + MX.fixed(pa, 2) + ' cm</b></td></tr>' +
+        '<tr><td class="hl2"><i>PB</i></td><td><b>' + MX.fixed(pb, 2) + ' cm</b></td></tr>' +
+        '<tr><td>&ang;<i>PMA</i></td><td>' + MX.fixed(angPMA, 1) + '&deg;</td></tr>' +
+        '<tr><td>&ang;<i>PMB</i></td><td>' + MX.fixed(angPMB, 1) + '&deg;</td></tr>' +
+        '</table>' + status2 + proof2;
+    }
+  }
+
+  btnM1.addEventListener('click', function(){
+    mode = 1; btnM1.className = 'on'; btnM2.className = '';
+    buildSlider(); draw();
+  });
+  btnM2.addEventListener('click', function(){
+    mode = 2; btnM2.className = 'on'; btnM1.className = '';
+    buildSlider(); draw();
+  });
+  snapBtn.addEventListener('click', function(){
+    if (mode === 1){ PY1 = 180; } else { PX2 = 300; }
+    draw();
+  });
+  offBtn.addEventListener('click', function(){
+    if (mode === 1){ PX1 = 360; PY1 = 132; } else { PX2 = 375; PY2 = 95; }
+    draw();
+  });
+  proofChk.addEventListener('change', function(){
+    showProof = proofChk.checked;
+    draw();
+  });
+
+  buildSlider();
+  draw();
+}
+
+/* =========================================================
+   EXPLORATION 6.2 : Incentre (I) & Circumcentre (O) Explorer
+   ========================================================= */
+function ex62a(){
+  var svg = document.getElementById('ex62a');
+  var presEl = document.getElementById('ex62a-presets');
+  var out = document.getElementById('ex62a-out');
+  var ctl = document.getElementById('ex62a-ctl');
+  if (!svg || !presEl || !out || !ctl) return;
+
+  var presets = {
+    'Acute':       { A: { x: 265, y: 75 },  B: { x: 135, y: 295 }, C: { x: 455, y: 295 } },
+    'Right':       { A: { x: 180, y: 110 }, B: { x: 180, y: 290 }, C: { x: 420, y: 290 } },
+    'Obtuse':      { A: { x: 270, y: 175 }, B: { x: 140, y: 270 }, C: { x: 430, y: 270 } },
+    'Equilateral': { A: { x: 300, y: 75 },  B: { x: 170, y: 300 }, C: { x: 430, y: 300 } }
+  };
+
+  var P = { A: { x: 265, y: 75 }, B: { x: 135, y: 295 }, C: { x: 455, y: 295 } };
+  var showIn = true, showCir = true, showLines = true;
+
+  var gGrid = MX.svg('g', {}, svg);
+  var gMain = MX.svg('g', {}, svg);
+  var gTop = MX.svg('g', {}, svg);
+
+  var gx, gy;
+  for (gx = 40; gx < 600; gx += 40) MX.svg('line', { x1: gx, y1: 0, x2: gx, y2: 380, 'class': 'gridline' }, gGrid);
+  for (gy = 40; gy < 380; gy += 40) MX.svg('line', { x1: 0, y1: gy, x2: 600, y2: gy, 'class': 'gridline' }, gGrid);
+
+  var handles = {}, labels = {};
+  ['A', 'B', 'C'].forEach(function(k){
+    labels[k] = MX.svg('text', { 'class': 'lbl' }, svg);
+    labels[k].textContent = k;
+    handles[k] = MX.svg('circle', { r: 10, 'class': 'handle' }, svg);
+    MX.draggable(svg, handles[k], {
+      constrain: function(x, y){
+        var nx = MX.clamp(x, 35, 565), ny = MX.clamp(y, 35, 345);
+        var test = { A: P.A, B: P.B, C: P.C };
+        test[k] = { x: nx, y: ny };
+        if (triArea2(test.A, test.B, test.C) < 3500) return { x: P[k].x, y: P[k].y };
+        return { x: nx, y: ny };
+      },
+      onMove: function(x, y){ P[k].x = x; P[k].y = y; clearPresetActive(); draw(); }
+    });
+  });
+
+  var presBtns = {};
+  Object.keys(presets).forEach(function(name){
+    var b = MX.el('button', { type: 'button' }, name + ' \u25B3');
+    b.addEventListener('click', function(){
+      var src = presets[name];
+      P.A = { x: src.A.x, y: src.A.y };
+      P.B = { x: src.B.x, y: src.B.y };
+      P.C = { x: src.C.x, y: src.C.y };
+      setPresetActive(name);
+      draw();
+    });
+    presEl.appendChild(b);
+    presBtns[name] = b;
+  });
+  function setPresetActive(name){
+    Object.keys(presBtns).forEach(function(k){ presBtns[k].className = k === name ? 'ch-on' : ''; });
+  }
+  function clearPresetActive(){
+    Object.keys(presBtns).forEach(function(k){ presBtns[k].className = ''; });
+  }
+  setPresetActive('Acute');
+
+  function makeChk(txt, checked, fn){
+    var lb = MX.el('label', { 'class': 'chk-pill' });
+    var ip = MX.el('input', { type: 'checkbox' });
+    ip.checked = checked;
+    ip.addEventListener('change', function(){ fn(ip.checked); draw(); });
+    lb.appendChild(ip);
+    lb.appendChild(document.createTextNode(txt));
+    ctl.appendChild(lb);
+  }
+  makeChk('Show Incircle (I)', true, function(v){ showIn = v; });
+  makeChk('Show Circumcircle (O)', true, function(v){ showCir = v; });
+  makeChk('Show bisectors', true, function(v){ showLines = v; });
+
+  function draw(){
+    MX.clear(gMain);
+    MX.clear(gTop);
+    var c = computeCentres(P.A, P.B, P.C);
+    var A = P.A, B = P.B, C = P.C;
+
+    // Triangle polygon
+    MX.svg('polygon', {
+      points: A.x + ',' + A.y + ' ' + B.x + ',' + B.y + ' ' + C.x + ',' + C.y,
+      fill: '#f8fafc', stroke: '#1e293b', 'stroke-width': 2.2
+    }, gMain);
+
+    var angA = MX.angle(B, A, C);
+    var angB = MX.angle(A, B, C);
+    var angC = MX.angle(A, C, B);
+    var maxAng = Math.max(angA, angB, angC);
+
+    // Right angle mark if nearly 90 deg
+    if (Math.abs(angA - 90) < 0.8) MX.svg('polyline', { points: rightAnglePts(A, B, C, 11), fill: 'none', stroke: '#1e293b', 'stroke-width': 1.5 }, gMain);
+    if (Math.abs(angB - 90) < 0.8) MX.svg('polyline', { points: rightAnglePts(B, A, C, 11), fill: 'none', stroke: '#1e293b', 'stroke-width': 1.5 }, gMain);
+    if (Math.abs(angC - 90) < 0.8) MX.svg('polyline', { points: rightAnglePts(C, A, B, 11), fill: 'none', stroke: '#1e293b', 'stroke-width': 1.5 }, gMain);
+
+    // Circumcircle & perp bisectors
+    if (showCir){
+      MX.svg('circle', {
+        cx: c.O.x, cy: c.O.y, r: c.R,
+        fill: '#0891b2', 'fill-opacity': 0.05, stroke: '#0891b2', 'stroke-width': 2, 'stroke-dasharray': '6,4'
+      }, gMain);
+      var Ma = MX.mid(B, C), Mb = MX.mid(A, C), Mc = MX.mid(A, B);
+      if (showLines){
+        MX.svg('line', { x1: Ma.x, y1: Ma.y, x2: c.O.x, y2: c.O.y, stroke: '#0891b2', 'stroke-width': 1.4, 'stroke-dasharray': '4,3' }, gMain);
+        MX.svg('line', { x1: Mb.x, y1: Mb.y, x2: c.O.x, y2: c.O.y, stroke: '#0891b2', 'stroke-width': 1.4, 'stroke-dasharray': '4,3' }, gMain);
+        MX.svg('line', { x1: Mc.x, y1: Mc.y, x2: c.O.x, y2: c.O.y, stroke: '#0891b2', 'stroke-width': 1.4, 'stroke-dasharray': '4,3' }, gMain);
+        if (MX.dist(Ma, c.O) > 10) MX.svg('polyline', { points: rightAnglePts(Ma, B, c.O, 8), fill: 'none', stroke: '#0891b2', 'stroke-width': 1.3 }, gMain);
+        if (MX.dist(Mb, c.O) > 10) MX.svg('polyline', { points: rightAnglePts(Mb, A, c.O, 8), fill: 'none', stroke: '#0891b2', 'stroke-width': 1.3 }, gMain);
+        if (MX.dist(Mc, c.O) > 10) MX.svg('polyline', { points: rightAnglePts(Mc, A, c.O, 8), fill: 'none', stroke: '#0891b2', 'stroke-width': 1.3 }, gMain);
+      }
+      // Radii OA, OB, OC (faint)
+      MX.svg('line', { x1: c.O.x, y1: c.O.y, x2: A.x, y2: A.y, stroke: '#0891b2', 'stroke-width': 1.2, 'stroke-opacity': 0.5 }, gMain);
+      MX.svg('line', { x1: c.O.x, y1: c.O.y, x2: B.x, y2: B.y, stroke: '#0891b2', 'stroke-width': 1.2, 'stroke-opacity': 0.5 }, gMain);
+      MX.svg('line', { x1: c.O.x, y1: c.O.y, x2: C.x, y2: C.y, stroke: '#0891b2', 'stroke-width': 1.2, 'stroke-opacity': 0.5 }, gMain);
+      MX.svg('circle', { cx: c.O.x, cy: c.O.y, r: 5, fill: '#0891b2', stroke: '#fff', 'stroke-width': 1.5 }, gTop);
+      var lblO = MX.svg('text', { x: c.O.x + 8, y: c.O.y + 15, 'class': 'lbl', fill: '#0891b2' }, gTop);
+      lblO.textContent = 'O';
+    }
+
+    // Incircle & angle bisectors
+    if (showIn){
+      MX.svg('circle', {
+        cx: c.I.x, cy: c.I.y, r: c.r,
+        fill: '#7c3aed', 'fill-opacity': 0.08, stroke: '#7c3aed', 'stroke-width': 2
+      }, gMain);
+      var D = projOnLine(c.I, B, C), E = projOnLine(c.I, A, C), F = projOnLine(c.I, A, B);
+      if (showLines){
+        MX.svg('line', { x1: A.x, y1: A.y, x2: c.I.x, y2: c.I.y, stroke: '#7c3aed', 'stroke-width': 1.5, 'stroke-dasharray': '4,3' }, gMain);
+        MX.svg('line', { x1: B.x, y1: B.y, x2: c.I.x, y2: c.I.y, stroke: '#7c3aed', 'stroke-width': 1.5, 'stroke-dasharray': '4,3' }, gMain);
+        MX.svg('line', { x1: C.x, y1: C.y, x2: c.I.x, y2: c.I.y, stroke: '#7c3aed', 'stroke-width': 1.5, 'stroke-dasharray': '4,3' }, gMain);
+      }
+      // Inradii ID, IE, IF
+      MX.svg('line', { x1: c.I.x, y1: c.I.y, x2: D.x, y2: D.y, stroke: '#7c3aed', 'stroke-width': 1.4 }, gMain);
+      MX.svg('line', { x1: c.I.x, y1: c.I.y, x2: E.x, y2: E.y, stroke: '#7c3aed', 'stroke-width': 1.4 }, gMain);
+      MX.svg('line', { x1: c.I.x, y1: c.I.y, x2: F.x, y2: F.y, stroke: '#7c3aed', 'stroke-width': 1.4 }, gMain);
+      MX.svg('circle', { cx: c.I.x, cy: c.I.y, r: 5, fill: '#7c3aed', stroke: '#fff', 'stroke-width': 1.5 }, gTop);
+      var lblI = MX.svg('text', { x: c.I.x + 8, y: c.I.y - 6, 'class': 'lbl', fill: '#7c3aed' }, gTop);
+      lblI.textContent = 'I';
+    }
+
+    // Labels & handles for A, B, C
+    var gxC = (A.x + B.x + C.x) / 3, gyC = (A.y + B.y + C.y) / 3;
+    ['A', 'B', 'C'].forEach(function(k){
+      var pt = P[k];
+      var dx = pt.x - gxC, dy = pt.y - gyC, L = Math.hypot(dx, dy) || 1;
+      MX.attr(labels[k], { x: pt.x + dx / L * 22 - 5, y: pt.y + dy / L * 22 + 5 });
+      MX.attr(handles[k], { cx: pt.x, cy: pt.y });
+    });
+
+    var pxPerCm = 40;
+    var triType, oPos, oBadge;
+    if (Math.abs(maxAng - 90) < 0.8){
+      triType = 'Right-angled \u25B3';
+      oPos = 'On hypotenuse mid-point';
+      oBadge = 'badge-warn';
+    } else if (maxAng > 90){
+      triType = 'Obtuse-angled \u25B3';
+      oPos = 'Outside \u25B3ABC';
+      oBadge = 'badge-bad';
+    } else {
+      triType = 'Acute-angled \u25B3';
+      oPos = 'Inside \u25B3ABC';
+      oBadge = 'badge-ok';
+    }
+
+    var offCanvas = (c.O.x < 5 || c.O.x > 595 || c.O.y < 5 || c.O.y > 375)
+      ? '<div style="font-size:.8rem;color:var(--muted)">(Note: <i>O</i> is far outside the canvas)</div>' : '';
+
+    out.innerHTML = '<div><b>' + triType + '</b> &nbsp; (' +
+      Math.round(angA) + '&deg;, ' + Math.round(angB) + '&deg;, ' + Math.round(angC) + '&deg;)</div>' +
+      '<table style="margin-top:4px">' +
+      '<tr><td><span class="centre-dot" style="background:#7c3aed"></span><b>Incentre <i>I</i></b></td><td><i>r</i> = <b>' + MX.fixed(c.r / pxPerCm, 2) + ' cm</b></td></tr>' +
+      '<tr><td colspan="2"><span class="badge-ok"><i>I</i>: Always inside \u25B3ABC</span></td></tr>' +
+      '<tr><td><span class="centre-dot" style="background:#0891b2"></span><b>Circumcentre <i>O</i></b></td><td><i>R</i> = <b>' + MX.fixed(c.R / pxPerCm, 2) + ' cm</b></td></tr>' +
+      '<tr><td colspan="2"><span class="' + oBadge + '"><i>O</i>: ' + oPos + '</span>' + offCanvas + '</td></tr>' +
+      '</table>';
+  }
+
+  draw();
+}
+
+/* =========================================================
+   EXPLORATION 6.3 : Centroid (G) 2:1 & Orthocentre (H) Lab
+   ========================================================= */
+function ex63a(){
+  var svg = document.getElementById('ex63a');
+  var presEl = document.getElementById('ex63a-presets');
+  var out = document.getElementById('ex63a-out');
+  var ctl = document.getElementById('ex63a-ctl');
+  if (!svg || !presEl || !out || !ctl) return;
+
+  var presets = {
+    'Acute':       { A: { x: 265, y: 75 },  B: { x: 135, y: 295 }, C: { x: 455, y: 295 } },
+    'Right':       { A: { x: 180, y: 110 }, B: { x: 180, y: 290 }, C: { x: 420, y: 290 } },
+    'Obtuse':      { A: { x: 270, y: 175 }, B: { x: 140, y: 270 }, C: { x: 430, y: 270 } },
+    'Isosceles':   { A: { x: 300, y: 75 },  B: { x: 160, y: 295 }, C: { x: 440, y: 295 } },
+    'Equilateral': { A: { x: 300, y: 75 },  B: { x: 170, y: 300 }, C: { x: 430, y: 300 } }
+  };
+
+  var P = { A: { x: 265, y: 75 }, B: { x: 135, y: 295 }, C: { x: 455, y: 295 } };
+  var showMed = true, showAlt = true, showEuler = false;
+
+  var gGrid = MX.svg('g', {}, svg);
+  var gMain = MX.svg('g', {}, svg);
+  var gTop = MX.svg('g', {}, svg);
+
+  var gx, gy;
+  for (gx = 40; gx < 600; gx += 40) MX.svg('line', { x1: gx, y1: 0, x2: gx, y2: 380, 'class': 'gridline' }, gGrid);
+  for (gy = 40; gy < 380; gy += 40) MX.svg('line', { x1: 0, y1: gy, x2: 600, y2: gy, 'class': 'gridline' }, gGrid);
+
+  var handles = {}, labels = {};
+  ['A', 'B', 'C'].forEach(function(k){
+    labels[k] = MX.svg('text', { 'class': 'lbl' }, svg);
+    labels[k].textContent = k;
+    handles[k] = MX.svg('circle', { r: 10, 'class': 'handle' }, svg);
+    MX.draggable(svg, handles[k], {
+      constrain: function(x, y){
+        var nx = MX.clamp(x, 35, 565), ny = MX.clamp(y, 35, 345);
+        var test = { A: P.A, B: P.B, C: P.C };
+        test[k] = { x: nx, y: ny };
+        if (triArea2(test.A, test.B, test.C) < 3500) return { x: P[k].x, y: P[k].y };
+        return { x: nx, y: ny };
+      },
+      onMove: function(x, y){ P[k].x = x; P[k].y = y; clearPresetActive(); draw(); }
+    });
+  });
+
+  var presBtns = {};
+  Object.keys(presets).forEach(function(name){
+    var b = MX.el('button', { type: 'button' }, name + ' \u25B3');
+    b.addEventListener('click', function(){
+      var src = presets[name];
+      P.A = { x: src.A.x, y: src.A.y };
+      P.B = { x: src.B.x, y: src.B.y };
+      P.C = { x: src.C.x, y: src.C.y };
+      setPresetActive(name);
+      draw();
+    });
+    presEl.appendChild(b);
+    presBtns[name] = b;
+  });
+  function setPresetActive(name){
+    Object.keys(presBtns).forEach(function(k){ presBtns[k].className = k === name ? 'ch-on' : ''; });
+  }
+  function clearPresetActive(){
+    Object.keys(presBtns).forEach(function(k){ presBtns[k].className = ''; });
+  }
+  setPresetActive('Acute');
+
+  function makeChk(txt, checked, fn){
+    var lb = MX.el('label', { 'class': 'chk-pill' });
+    var ip = MX.el('input', { type: 'checkbox' });
+    ip.checked = checked;
+    ip.addEventListener('change', function(){ fn(ip.checked); draw(); });
+    lb.appendChild(ip);
+    lb.appendChild(document.createTextNode(txt));
+    ctl.appendChild(lb);
+  }
+  makeChk('Medians & Centroid G', true, function(v){ showMed = v; });
+  makeChk('Altitudes & Orthocentre H', true, function(v){ showAlt = v; });
+  makeChk('Compare All 4 Centres (I, O, G, H) & Euler Line', false, function(v){ showEuler = v; });
+
+  function drawSideExt(p1, p2, foot){
+    if (foot.t < 0){
+      MX.svg('line', { x1: p1.x, y1: p1.y, x2: foot.x, y2: foot.y, stroke: '#94a3b8', 'stroke-width': 1.4, 'stroke-dasharray': '4,3' }, gMain);
+    } else if (foot.t > 1){
+      MX.svg('line', { x1: p2.x, y1: p2.y, x2: foot.x, y2: foot.y, stroke: '#94a3b8', 'stroke-width': 1.4, 'stroke-dasharray': '4,3' }, gMain);
+    }
+  }
+
+  function draw(){
+    MX.clear(gMain);
+    MX.clear(gTop);
+    var A = P.A, B = P.B, C = P.C;
+    var c = computeCentres(A, B, C);
+
+    MX.svg('polygon', {
+      points: A.x + ',' + A.y + ' ' + B.x + ',' + B.y + ' ' + C.x + ',' + C.y,
+      fill: '#f8fafc', stroke: '#1e293b', 'stroke-width': 2.2
+    }, gMain);
+
+    var angA = MX.angle(B, A, C);
+    var angB = MX.angle(A, B, C);
+    var angC = MX.angle(A, C, B);
+    var maxAng = Math.max(angA, angB, angC);
+
+    var Ma = MX.mid(B, C), Mb = MX.mid(A, C), Mc = MX.mid(A, B);
+
+    // Medians & Centroid G
+    if (showMed){
+      MX.svg('line', { x1: B.x, y1: B.y, x2: Mb.x, y2: Mb.y, stroke: '#16a34a', 'stroke-width': 1.6, 'stroke-opacity': 0.7 }, gMain);
+      MX.svg('line', { x1: C.x, y1: C.y, x2: Mc.x, y2: Mc.y, stroke: '#16a34a', 'stroke-width': 1.6, 'stroke-opacity': 0.7 }, gMain);
+      // Highlight median A-Ma split 2:1
+      MX.svg('line', { x1: A.x, y1: A.y, x2: c.G.x, y2: c.G.y, stroke: '#16a34a', 'stroke-width': 2.6 }, gMain);
+      MX.svg('line', { x1: c.G.x, y1: c.G.y, x2: Ma.x, y2: Ma.y, stroke: '#d97706', 'stroke-width': 2.6, 'stroke-dasharray': '5,3' }, gMain);
+      drawTick(gMain, B, Ma, 1, '#16a34a');
+      drawTick(gMain, Ma, C, 1, '#16a34a');
+      MX.svg('circle', { cx: Ma.x, cy: Ma.y, r: 3.5, fill: '#16a34a' }, gTop);
+      var lblMa = MX.svg('text', { x: Ma.x + 5, y: Ma.y + 16, 'class': 'lbl-s', fill: '#16a34a' }, gTop);
+      lblMa.textContent = 'M\u2090';
+      MX.svg('circle', { cx: c.G.x, cy: c.G.y, r: 5, fill: '#16a34a', stroke: '#fff', 'stroke-width': 1.5 }, gTop);
+      var lblG = MX.svg('text', { x: c.G.x + 8, y: c.G.y - 6, 'class': 'lbl', fill: '#16a34a' }, gTop);
+      lblG.textContent = 'G';
+    }
+
+    // Altitudes & Orthocentre H
+    if (showAlt){
+      var Ha = projOnLine(A, B, C), Hb = projOnLine(B, A, C), Hc = projOnLine(C, A, B);
+      drawSideExt(B, C, Ha);
+      drawSideExt(A, C, Hb);
+      drawSideExt(A, B, Hc);
+
+      MX.svg('line', { x1: A.x, y1: A.y, x2: Ha.x, y2: Ha.y, stroke: '#dc2626', 'stroke-width': 1.7 }, gMain);
+      MX.svg('line', { x1: B.x, y1: B.y, x2: Hb.x, y2: Hb.y, stroke: '#dc2626', 'stroke-width': 1.7 }, gMain);
+      MX.svg('line', { x1: C.x, y1: C.y, x2: Hc.x, y2: Hc.y, stroke: '#dc2626', 'stroke-width': 1.7 }, gMain);
+
+      // Connect feet/vertices to H when H is outside
+      if (maxAng > 90.8){
+        MX.svg('line', { x1: A.x, y1: A.y, x2: c.H.x, y2: c.H.y, stroke: '#dc2626', 'stroke-width': 1.3, 'stroke-dasharray': '4,3' }, gMain);
+        MX.svg('line', { x1: B.x, y1: B.y, x2: c.H.x, y2: c.H.y, stroke: '#dc2626', 'stroke-width': 1.3, 'stroke-dasharray': '4,3' }, gMain);
+        MX.svg('line', { x1: C.x, y1: C.y, x2: c.H.x, y2: c.H.y, stroke: '#dc2626', 'stroke-width': 1.3, 'stroke-dasharray': '4,3' }, gMain);
+      }
+
+      if (MX.dist(A, Ha) > 8) MX.svg('polyline', { points: rightAnglePts(Ha, (Ha.t < 0.5 ? C : B), A, 8), fill: 'none', stroke: '#dc2626', 'stroke-width': 1.3 }, gMain);
+      if (MX.dist(B, Hb) > 8) MX.svg('polyline', { points: rightAnglePts(Hb, (Hb.t < 0.5 ? C : A), B, 8), fill: 'none', stroke: '#dc2626', 'stroke-width': 1.3 }, gMain);
+      if (MX.dist(C, Hc) > 8) MX.svg('polyline', { points: rightAnglePts(Hc, (Hc.t < 0.5 ? B : A), C, 8), fill: 'none', stroke: '#dc2626', 'stroke-width': 1.3 }, gMain);
+
+      MX.svg('circle', { cx: c.H.x, cy: c.H.y, r: 5, fill: '#dc2626', stroke: '#fff', 'stroke-width': 1.5 }, gTop);
+      var lblH = MX.svg('text', { x: c.H.x + 8, y: c.H.y + 15, 'class': 'lbl', fill: '#dc2626' }, gTop);
+      lblH.textContent = 'H';
+    }
+
+    // Compare All 4 Centres & Euler Line
+    if (showEuler){
+      MX.svg('line', { x1: c.O.x, y1: c.O.y, x2: c.H.x, y2: c.H.y, stroke: '#0f766e', 'stroke-width': 2, 'stroke-dasharray': '6,4' }, gMain);
+      if (!showMed){
+        MX.svg('circle', { cx: c.G.x, cy: c.G.y, r: 5, fill: '#16a34a', stroke: '#fff', 'stroke-width': 1.5 }, gTop);
+        var lG2 = MX.svg('text', { x: c.G.x + 8, y: c.G.y - 6, 'class': 'lbl', fill: '#16a34a' }, gTop); lG2.textContent = 'G';
+      }
+      if (!showAlt){
+        MX.svg('circle', { cx: c.H.x, cy: c.H.y, r: 5, fill: '#dc2626', stroke: '#fff', 'stroke-width': 1.5 }, gTop);
+        var lH2 = MX.svg('text', { x: c.H.x + 8, y: c.H.y + 15, 'class': 'lbl', fill: '#dc2626' }, gTop); lH2.textContent = 'H';
+      }
+      MX.svg('circle', { cx: c.O.x, cy: c.O.y, r: 5, fill: '#0891b2', stroke: '#fff', 'stroke-width': 1.5 }, gTop);
+      var lO2 = MX.svg('text', { x: c.O.x + 8, y: c.O.y + 15, 'class': 'lbl', fill: '#0891b2' }, gTop); lO2.textContent = 'O';
+      MX.svg('circle', { cx: c.I.x, cy: c.I.y, r: 5, fill: '#7c3aed', stroke: '#fff', 'stroke-width': 1.5 }, gTop);
+      var lI2 = MX.svg('text', { x: c.I.x - 16, y: c.I.y - 6, 'class': 'lbl', fill: '#7c3aed' }, gTop); lI2.textContent = 'I';
+    }
+
+    // Labels & handles for A, B, C
+    var gxC = (A.x + B.x + C.x) / 3, gyC = (A.y + B.y + C.y) / 3;
+    ['A', 'B', 'C'].forEach(function(k){
+      var pt = P[k];
+      var dx = pt.x - gxC, dy = pt.y - gyC, L = Math.hypot(dx, dy) || 1;
+      MX.attr(labels[k], { x: pt.x + dx / L * 22 - 5, y: pt.y + dy / L * 22 + 5 });
+      MX.attr(handles[k], { cx: pt.x, cy: pt.y });
+    });
+
+    var pxPerCm = 40;
+    var ag = MX.dist(A, c.G) / pxPerCm;
+    var gm = MX.dist(c.G, Ma) / pxPerCm;
+    var hg = MX.dist(c.H, c.G) / pxPerCm;
+    var go = MX.dist(c.G, c.O) / pxPerCm;
+
+    var hPos, hBadge;
+    if (Math.abs(maxAng - 90) < 0.8){
+      hPos = 'At right-angle vertex';
+      hBadge = 'badge-warn';
+    } else if (maxAng > 90){
+      hPos = 'Outside \u25B3ABC';
+      hBadge = 'badge-bad';
+    } else {
+      hPos = 'Inside \u25B3ABC';
+      hBadge = 'badge-ok';
+    }
+
+    var eulerHtml = showEuler
+      ? '<tr><td>Euler line <i>HG</i> : <i>GO</i></td><td>' +
+        (go < 0.05 ? '<b>Coincide!</b>' : '<b>' + MX.fixed(hg, 2) + ' : ' + MX.fixed(go, 2) + ' = 2 : 1</b>') + '</td></tr>'
+      : '';
+
+    var offH = (c.H.x < 5 || c.H.x > 595 || c.H.y < 5 || c.H.y > 375)
+      ? '<div style="font-size:.8rem;color:var(--muted)">(Note: <i>H</i> is off-canvas)</div>' : '';
+
+    out.innerHTML = '<table>' +
+      '<tr><td class="hl3"><i>AG</i></td><td><b>' + MX.fixed(ag, 2) + ' cm</b></td></tr>' +
+      '<tr><td class="hl4"><i>GM<sub>a</sub></i></td><td><b>' + MX.fixed(gm, 2) + ' cm</b></td></tr>' +
+      '<tr><th>Ratio <i>AG</i> : <i>GM<sub>a</sub></i></th><th>2 : 1</th></tr>' +
+      eulerHtml +
+      '</table>' +
+      '<div><span class="badge-ok"><i>G</i>: Always inside \u25B3ABC</span></div>' +
+      '<div><span class="' + hBadge + '"><i>H</i>: ' + hPos + '</span>' + offH + '</div>';
+  }
+
+  draw();
+}
+
+/* =========================================================
+   QUIZZES (4 items per section, balanced answer indices 0,1,2,3)
+   ========================================================= */
+function quizzes(){
+  /* Section 6.1 Quiz — answers: 2, 0, 3, 1 */
+  MX.quiz('q6-1', [
+    { level: 1,
+      question_html: 'In <span class="math">&ang;<i>AOB</i></span>, point <span class="math"><i>P</i></span> lies on the angle bisector of <span class="math">&ang;<i>AOB</i></span>. If <span class="math"><i>PM</i> &perp; <i>OA</i></span>, <span class="math"><i>PN</i> &perp; <i>OB</i></span>, and <span class="math"><i>PM</i> = 5.5 cm</span>, what is <span class="math"><i>PN</i></span>?',
+      options: ['2.75 cm', '11 cm', '5.5 cm', 'Cannot be determined'],
+      answer: 2,
+      solution_html: 'By the <b>angle bisector property</b>, any point on the angle bisector is equidistant from the two sides, so <span class="math"><i>PN</i> = <i>PM</i> = 5.5 cm</span>.' },
+    { level: 1,
+      question_html: 'Line <span class="math"><i>L</i></span> is the perpendicular bisector of segment <span class="math"><i>AB</i></span>, and point <span class="math"><i>P</i></span> lies on <span class="math"><i>L</i></span>. If <span class="math"><i>PA</i> = 9 cm</span> and <span class="math">&ang;<i>PAB</i> = 50&deg;</span>, find <span class="math"><i>PB</i></span> and <span class="math">&ang;<i>APB</i></span>.',
+      options: [
+        '<span class="math"><i>PB</i> = 9 cm</span>, <span class="math">&ang;<i>APB</i> = 80&deg;</span>',
+        '<span class="math"><i>PB</i> = 9 cm</span>, <span class="math">&ang;<i>APB</i> = 50&deg;</span>',
+        '<span class="math"><i>PB</i> = 4.5 cm</span>, <span class="math">&ang;<i>APB</i> = 80&deg;</span>',
+        '<span class="math"><i>PB</i> = 9 cm</span>, <span class="math">&ang;<i>APB</i> = 100&deg;</span>'
+      ],
+      answer: 0,
+      solution_html: 'By the <b>&perp; bisector property</b>, <span class="math"><i>PB</i> = <i>PA</i> = 9 cm</span>. Hence <span class="math">△<i>PAB</i></span> is isosceles with <span class="math">&ang;<i>PBA</i> = &ang;<i>PAB</i> = 50&deg;</span>, giving <span class="math">&ang;<i>APB</i> = 180&deg; &minus; 50&deg; &minus; 50&deg; = 80&deg;</span>.' },
+    { level: 2,
+      question_html: 'Inside <span class="math">&ang;<i>XYZ</i> = 76&deg;</span>, point <span class="math"><i>Q</i></span> satisfies <span class="math"><i>QM</i> &perp; <i>XY</i></span>, <span class="math"><i>QN</i> &perp; <i>YZ</i></span>, and <span class="math"><i>QM</i> = <i>QN</i> = 4 cm</span>. What is <span class="math">&ang;<i>XYQ</i></span>, and which theorem justifies it?',
+      options: [
+        '<span class="math">76&deg;</span>, angle bisector property',
+        '<span class="math">38&deg;</span>, angle bisector property',
+        '<span class="math">19&deg;</span>, &perp; bisector property',
+        '<span class="math">38&deg;</span>, converse of angle bisector property'
+      ],
+      answer: 3,
+      solution_html: 'Since <span class="math"><i>QM</i> = <i>QN</i></span> (perpendicular distances are equal), by the <b>converse of angle bisector property</b>, <span class="math"><i>YQ</i></span> bisects <span class="math">&ang;<i>XYZ</i></span>. Thus <span class="math">&ang;<i>XYQ</i> = 76&deg; &divide; 2 = 38&deg;</span>.' },
+    { level: 2,
+      question_html: 'In <span class="math">△<i>ABC</i></span>, the perpendicular bisector of <span class="math"><i>BC</i></span> meets <span class="math"><i>AC</i></span> at <span class="math"><i>D</i></span>. If <span class="math"><i>AB</i> = 7 cm</span>, <span class="math"><i>AC</i> = 13 cm</span>, and <span class="math"><i>BC</i> = 10 cm</span>, find the perimeter of <span class="math">△<i>ABD</i></span>.',
+      options: ['17 cm', '20 cm', '23 cm', '30 cm'],
+      answer: 1,
+      solution_html: 'By the <b>&perp; bisector property</b>, <span class="math"><i>DB</i> = <i>DC</i></span>. Thus the perimeter of <span class="math">△<i>ABD</i></span> is <span class="math"><i>AB</i> + <i>AD</i> + <i>DB</i> = <i>AB</i> + <i>AD</i> + <i>DC</i> = <i>AB</i> + <i>AC</i> = 7 + 13 = 20 cm</span>.' }
+  ]);
+
+  /* Section 6.2 Quiz — answers: 1, 3, 0, 2 */
+  MX.quiz('q6-2', [
+    { level: 1,
+      question_html: 'Which centre of a triangle is equidistant from all three <strong>sides</strong>, and which centre is equidistant from all three <strong>vertices</strong>? <span class="nf-badge">NF</span>',
+      options: [
+        'Circumcentre from sides; Incentre from vertices',
+        'Incentre from sides; Circumcentre from vertices',
+        'Centroid from sides; Incentre from vertices',
+        'Incentre from sides; Orthocentre from vertices'
+      ],
+      answer: 1,
+      solution_html: 'The <b>incentre</b> (<span class="math"><i>I</i></span>) is the centre of the inscribed circle (equidistant from all 3 sides), while the <b>circumcentre</b> (<span class="math"><i>O</i></span>) is the centre of the circumscribed circle (equidistant from all 3 vertices).' },
+    { level: 1,
+      question_html: 'In <span class="math">△<i>PQR</i></span>, <span class="math">&ang;<i>P</i> = 35&deg;</span> and <span class="math">&ang;<i>Q</i> = 40&deg;</span>. Where does its circumcentre <span class="math"><i>O</i></span> lie? <span class="nf-badge">NF</span>',
+      options: [
+        'Inside <span class="math">△<i>PQR</i></span>',
+        'At vertex <span class="math"><i>R</i></span>',
+        'On the mid-point of <span class="math"><i>PQ</i></span>',
+        'Outside <span class="math">△<i>PQR</i></span>'
+      ],
+      answer: 3,
+      solution_html: '<span class="math">&ang;<i>R</i> = 180&deg; &minus; 35&deg; &minus; 40&deg; = 105&deg; &gt; 90&deg;</span>, so <span class="math">△<i>PQR</i></span> is obtuse-angled. Therefore, the circumcentre <span class="math"><i>O</i></span> lies <b>outside</b> the triangle.' },
+    { level: 2,
+      question_html: '<span class="math"><i>I</i></span> is the incentre of <span class="math">△<i>ABC</i></span>. If <span class="math">&ang;<i>A</i> = 64&deg;</span>, find <span class="math">&ang;<i>BIC</i></span>. <span class="nf-badge">NF</span>',
+      options: ['122&deg;', '116&deg;', '128&deg;', '58&deg;'],
+      answer: 0,
+      solution_html: '<span class="math">&ang;<i>ABC</i> + &ang;<i>ACB</i> = 180&deg; &minus; 64&deg; = 116&deg;</span>. Since <span class="math"><i>BI</i></span> and <span class="math"><i>CI</i></span> bisect <span class="math">&ang;<i>B</i></span> and <span class="math">&ang;<i>C</i></span>, <span class="math">&ang;<i>IBC</i> + &ang;<i>ICB</i> = 58&deg;</span>, so <span class="math">&ang;<i>BIC</i> = 180&deg; &minus; 58&deg; = 122&deg;</span>.' },
+    { level: 2,
+      question_html: 'In <span class="math">△<i>ABC</i></span>, <span class="math">&ang;<i>B</i> = 90&deg;</span>, <span class="math"><i>AB</i> = 5 cm</span>, and <span class="math"><i>BC</i> = 12 cm</span>. Find the circumradius <span class="math"><i>R</i></span> and inradius <span class="math"><i>r</i></span> of <span class="math">△<i>ABC</i></span>. <span class="nf-badge">NF</span>',
+      options: [
+        '<span class="math"><i>R</i> = 13 cm</span>, <span class="math"><i>r</i> = 2 cm</span>',
+        '<span class="math"><i>R</i> = 6.5 cm</span>, <span class="math"><i>r</i> = 3 cm</span>',
+        '<span class="math"><i>R</i> = 6.5 cm</span>, <span class="math"><i>r</i> = 2 cm</span>',
+        '<span class="math"><i>R</i> = 6 cm</span>, <span class="math"><i>r</i> = 2.5 cm</span>'
+      ],
+      answer: 2,
+      solution_html: 'Hypotenuse <span class="math"><i>AC</i> = <span class="sqrt">&radic;<span>5<sup>2</sup> + 12<sup>2</sup></span></span> = 13 cm</span>, so <span class="math"><i>R</i> = <span class="frac"><span>13</span><span>2</span></span> = 6.5 cm</span>. Also <span class="math">Area = <span class="frac"><span>1</span><span>2</span></span>(5)(12) = 30 cm<sup>2</sup> = <span class="frac"><span>1</span><span>2</span></span><i>r</i>(5 + 12 + 13) = 15<i>r</i></span>, giving <span class="math"><i>r</i> = 2 cm</span>.' }
+  ]);
+
+  /* Section 6.3 Quiz — answers: 3, 1, 2, 0 */
+  MX.quiz('q6-3', [
+    { level: 1,
+      question_html: 'Which two centres of a triangle <strong>always</strong> lie strictly inside the triangle, regardless of whether the triangle is acute, right-angled, or obtuse? <span class="nf-badge">NF</span>',
+      options: [
+        'Circumcentre and Orthocentre',
+        'Incentre and Circumcentre',
+        'Centroid and Orthocentre',
+        'Incentre and Centroid'
+      ],
+      answer: 3,
+      solution_html: 'Both the <b>incentre</b> (<span class="math"><i>I</i></span>) and the <b>centroid</b> (<span class="math"><i>G</i></span>) always lie inside the triangle. Both <span class="math"><i>O</i></span> and <span class="math"><i>H</i></span> lie on the boundary for right-angled triangles and outside for obtuse triangles.' },
+    { level: 1,
+      question_html: 'In <span class="math">△<i>ABC</i></span>, <span class="math"><i>G</i></span> is the centroid and <span class="math"><i>AM</i></span> is a median. If <span class="math"><i>GM</i> = 3.5 cm</span>, find the length of <span class="math"><i>AM</i></span>. <span class="nf-badge">NF</span>',
+      options: ['7 cm', '10.5 cm', '5.25 cm', '14 cm'],
+      answer: 1,
+      solution_html: 'Since <span class="math"><i>AG</i> : <i>GM</i> = 2 : 1</span>, we have <span class="math"><i>AG</i> = 2 &times; 3.5 = 7 cm</span>, so <span class="math"><i>AM</i> = <i>AG</i> + <i>GM</i> = 7 + 3.5 = 10.5 cm</span>.' },
+    { level: 2,
+      question_html: 'In an equilateral triangle, which statement about its four centres (<span class="math"><i>I</i></span>, <span class="math"><i>O</i></span>, <span class="math"><i>G</i></span>, <span class="math"><i>H</i></span>) is true? <span class="nf-badge">NF</span>',
+      options: [
+        'They form a square inside the triangle.',
+        '<span class="math"><i>O</i></span> and <span class="math"><i>H</i></span> lie outside while <span class="math"><i>I</i></span> and <span class="math"><i>G</i></span> coincide.',
+        'All four centres coincide at the same single point.',
+        '<span class="math"><i>I</i></span>, <span class="math"><i>O</i></span>, <span class="math"><i>G</i></span>, and <span class="math"><i>H</i></span> are four distinct collinear points.'
+      ],
+      answer: 2,
+      solution_html: 'In an equilateral triangle, every angle bisector is also a perpendicular bisector, median, and altitude, so <span class="math"><i>I</i></span>, <span class="math"><i>O</i></span>, <span class="math"><i>G</i></span>, and <span class="math"><i>H</i></span> all coincide at the same point.' },
+    { level: 2,
+      question_html: 'In <span class="math">△<i>XYZ</i></span>, <span class="math">&ang;<i>Y</i> = 90&deg;</span>, <span class="math"><i>XY</i> = 9 cm</span>, and <span class="math"><i>YZ</i> = 12 cm</span>. What is the distance between its <strong>orthocentre <span class="math"><i>H</i></span></strong> and <strong>centroid <span class="math"><i>G</i></span></strong>? <span class="nf-badge">NF</span>',
+      options: ['5 cm', '7.5 cm', '2.5 cm', '15 cm'],
+      answer: 0,
+      solution_html: 'Hypotenuse <span class="math"><i>XZ</i> = <span class="sqrt">&radic;<span>9<sup>2</sup> + 12<sup>2</sup></span></span> = 15 cm</span>. Because <span class="math">&ang;<i>Y</i> = 90&deg;</span>, <span class="math"><i>H</i></span> is at <span class="math"><i>Y</i></span> and circumcentre <span class="math"><i>O</i></span> is the mid-point of <span class="math"><i>XZ</i></span>, so <span class="math"><i>YO</i> = <span class="frac"><span>15</span><span>2</span></span> = 7.5 cm</span>. Centroid <span class="math"><i>G</i></span> lies on median <span class="math"><i>YO</i></span> with <span class="math"><i>YG</i> : <i>GO</i> = 2 : 1</span>, so <span class="math"><i>HG</i> = <i>YG</i> = <span class="frac"><span>2</span><span>3</span></span>(7.5) = 5 cm</span>.' }
+  ]);
+}
+
+[ex61a, ex62a, ex63a, quizzes].forEach(function(f){ try { f(); } catch (e) { MX.reportError(f.name + ': ' + e.message); } });
+})();
+</script>
+</body>
+</html>

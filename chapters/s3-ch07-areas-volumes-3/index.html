@@ -1,0 +1,2250 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<script>(function(){try{var t=localStorage.getItem('f2math:theme');if(t==='light'||t==='dark'){document.querySelector('meta[name="color-scheme"]').content=t;}}catch(e){}})();</script>
+<title>Chapter 7 – Areas and Volumes (III) | S3 Mathematics Interactive</title>
+<meta name="description" content="Interactive S3 Mathematics chapter on Pyramids, Circular Cones, Frustums, Spheres, and Similar Shapes.">
+<style>
+/* =====================================================================
+   F2 MATH INTERACTIVE — SHARED DESIGN SYSTEM v1
+   Keep this <style> block IDENTICAL in every chapter (copy verbatim).
+   Chapter-specific CSS goes in a SECOND <style> block below it.
+   ===================================================================== */
+:root{
+  color-scheme:light dark;
+  accent-color:var(--explore);
+  --bg:#f5f7fb;--bg:light-dark(#f5f7fb,#0b1120);
+  --card:#ffffff;--card:light-dark(#ffffff,#131c31);
+  --surface:#ffffff;--surface:light-dark(#ffffff,#1a243b);
+  --surface-2:#f8fafc;--surface-2:light-dark(#f8fafc,#162033);
+  --ink:#1e293b;--ink:light-dark(#1e293b,#e2e8f0);
+  --muted:#64748b;--muted:light-dark(#64748b,#94a3b8);
+  --line:#e2e8f0;--line:light-dark(#e2e8f0,#293548);
+  --border-strong:#cbd5e1;--border-strong:light-dark(#cbd5e1,#3b4a64);
+  --nav-bg:rgba(255,255,255,.96);--nav-bg:light-dark(rgba(255,255,255,.96),rgba(19,28,49,.94));
+  --brand:#2563eb;--brand:light-dark(#2563eb,#60a5fa);
+  --brand-btn:#2563eb;--brand-btn:light-dark(#2563eb,#1d4ed8);
+  --brand-ink:#1e40af;--brand-ink:light-dark(#1e40af,#93c5fd);
+  --tint:#eff6ff;--tint:light-dark(#eff6ff,#172554);
+  --ok:#15803d;--ok:light-dark(#15803d,#4ade80);
+  --ok-bg:#dcfce7;--ok-bg:light-dark(#dcfce7,#14532d);
+  --bad:#b91c1c;--bad:light-dark(#b91c1c,#f87171);
+  --bad-bg:#fee2e2;--bad-bg:light-dark(#fee2e2,#450a0a);
+  --warn:#b45309;--warn:light-dark(#b45309,#fbbf24);
+  --warn-bg:#fef3c7;--warn-bg:light-dark(#fef3c7,#451a03);
+  --explore:#7c3aed;--explore:light-dark(#7c3aed,#a78bfa);
+  --explore-btn:#7c3aed;--explore-btn:light-dark(#7c3aed,#6d28d9);
+  --explore-bg:#f5f3ff;--explore-bg:light-dark(#f5f3ff,#1e1635);
+  --explore-border:#ddd6fe;--explore-border:light-dark(#ddd6fe,#4c1d95);
+  --think-border:#e9d5ff;--think-border:light-dark(#e9d5ff,#5b21b6);
+  --ggb:#0f766e;--ggb:light-dark(#0f766e,#2dd4bf);
+  --ggb-btn:#0f766e;--ggb-btn:light-dark(#0f766e,#0f766e);
+  --ggb-bg:#f0fdfa;--ggb-bg:light-dark(#f0fdfa,#0d2b2a);
+  --ggb-border:#99f6e4;--ggb-border:light-dark(#99f6e4,#115e59);
+  --lv1-bg:#e0f2fe;--lv1-bg:light-dark(#e0f2fe,#0c4a6e);
+  --lv1-ink:#075985;--lv1-ink:light-dark(#075985,#bae6fd);
+  --lv2-bg:#fae8ff;--lv2-bg:light-dark(#fae8ff,#581c87);
+  --lv2-ink:#86198f;--lv2-ink:light-dark(#86198f,#f5d0fe);
+  --c1:#2563eb;--c2:#dc2626;--c3:#16a34a;--c4:#d97706;--c5:#7c3aed;--c6:#0891b2;
+  --ch:#2563eb;--ch2:#7c3aed;
+  --radius:14px;
+  --shadow:0 1px 2px rgba(15,23,42,.06),0 6px 20px rgba(15,23,42,.06);
+  --shadow:light-dark(0 1px 2px rgba(15,23,42,.06),0 6px 20px rgba(15,23,42,.06),0 1px 3px rgba(0,0,0,.45),0 8px 24px rgba(0,0,0,.4));
+}
+:root:has(> head > meta[name="color-scheme"][content="dark"]){color-scheme:dark}
+:root:has(> head > meta[name="color-scheme"][content="light"]){color-scheme:light}
+*{box-sizing:border-box}
+html{scroll-padding-top:70px;font-size:100%}
+@media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+body{margin:0;font-family:"Segoe UI",system-ui,-apple-system,"Noto Sans TC","Microsoft JhengHei",sans-serif;background:var(--bg);color:var(--ink);line-height:1.65}
+a{color:var(--brand)}
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible,[tabindex]:focus-visible{outline:2.5px solid var(--brand);outline-offset:2px}
+.skip-link{position:fixed;left:-9999px;top:8px;z-index:100;background:var(--brand-btn);color:#fff;padding:8px 14px;border-radius:10px;text-decoration:none;font-weight:600}
+.skip-link:focus-visible{left:12px}
+.wrap{max-width:1080px;margin:0 auto;padding:0 18px}
+h1,h2,h3,h4{line-height:1.3;margin:0 0 .5em}
+h1,h2,h3{text-wrap:balance}
+p{margin:.5em 0}
+.hero .lead,.obj,.concept p,.explore .task,.think{text-wrap:pretty}
+/* ---------- top bar & hero ---------- */
+.top{background:#0f172a;color:#e2e8f0;font-size:.85rem}
+.top-in{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:44px;flex-wrap:wrap;padding:6px 0}
+.top a{color:#e2e8f0;text-decoration:none}
+.top a:hover{text-decoration:underline}
+.tools{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.prog-pill{background:rgba(255,255,255,.12);border-radius:999px;padding:2px 10px;white-space:nowrap}
+.hero{background:linear-gradient(135deg,var(--ch),var(--ch2));color:#fff;padding:34px 0 30px}
+.hero .kicker{opacity:.85;font-size:.85rem;letter-spacing:.04em;text-transform:uppercase;margin:0}
+.hero h1{font-size:2rem;margin:.2em 0 .3em}
+.hero .zh{font-weight:500;opacity:.85;font-size:.75em;margin-left:.4em}
+.hero .lead{max-width:760px;opacity:.95}
+.objectives{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.25);border-radius:var(--radius);padding:12px 18px;margin-top:16px}
+.objectives h3{font-size:1rem;margin:0 0 .3em}
+.objectives ul{margin:0;padding-left:1.2em}
+/* ---------- section nav ---------- */
+.secnav{position:sticky;top:0;z-index:20;background:var(--nav-bg);backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
+.secnav .wrap{display:flex;gap:6px;overflow-x:auto;padding-top:8px;padding-bottom:8px;scrollbar-width:thin}
+#secnav-in{scroll-target-group:auto}
+.secnav a{flex:0 0 auto;text-decoration:none;color:var(--muted);font-size:.85rem;padding:5px 12px;border-radius:999px;border:1px solid var(--line);background:var(--surface);white-space:nowrap}
+.secnav a:hover{color:var(--ink);border-color:var(--border-strong)}
+.secnav a:is(:target-current,.on){background:var(--ch);border-color:var(--ch);color:#fff}
+/* ---------- sections ---------- */
+main{padding:22px 0 40px}
+.sec{background:var(--card);border-radius:var(--radius);box-shadow:var(--shadow);padding:24px 26px;margin:0 0 26px}
+main>.sec:not(:first-child){content-visibility:auto;contain-intrinsic-size:auto 48rem}
+.sec-head{display:flex;align-items:center;gap:12px;border-bottom:2px solid var(--line);padding-bottom:10px;margin-bottom:12px}
+.sec-no{background:var(--ch);color:#fff;font-weight:700;border-radius:10px;padding:4px 10px;font-size:1.05rem}
+.sec-head h2{margin:0;font-size:1.45rem}
+.obj{color:var(--muted);font-size:.92rem;margin-top:0}
+.sub{margin-top:22px}
+.sub>h3{font-size:1.15rem;display:flex;align-items:center;gap:8px}
+.tag{display:inline-grid;place-items:center;width:1.7em;height:1.7em;border-radius:8px;background:var(--tint);color:var(--brand-ink);font-size:.85em}
+/* ---------- content boxes ---------- */
+.concept{background:var(--tint);border-left:5px solid var(--brand);border-radius:10px;padding:12px 16px;margin:12px 0}
+.concept h4{color:var(--brand-ink);margin:0 0 .3em;font-size:1rem}
+.concept h4::before{content:"\1F4A1  "}
+.note{background:var(--warn-bg);border-left:5px solid var(--warn);border-radius:10px;padding:10px 16px;margin:12px 0;font-size:.95rem}
+.example{border:1px dashed var(--border-strong);border-radius:10px;padding:12px 16px;margin:12px 0}
+.example h4{margin:0 0 .3em;font-size:1rem}
+.explore{container-type:inline-size;background:var(--explore-bg);border:1px solid var(--explore-border);border-radius:var(--radius);padding:16px 18px;margin:16px 0}
+.explore>h4{color:var(--explore);margin:0 0 .3em;font-size:1.05rem}
+.explore>h4::before{content:"\1F50D  "}
+.explore .task{margin-top:0}
+.think{background:var(--surface);border-radius:10px;padding:8px 12px;border:1px solid var(--think-border);font-size:.95rem}
+.think::before{content:"\1F914  Think: ";font-weight:600;color:var(--explore)}
+.stage{margin:12px 0;display:flex;flex-wrap:wrap;gap:14px;align-items:flex-start}
+.stage svg,.stage canvas{width:100%;max-width:640px;height:auto;background:#ffffff;color:#1e293b;border:1px solid var(--line);border-radius:10px;touch-action:none;user-select:none;-webkit-user-select:none}
+.stage .side{flex:1 1 220px;min-width:200px}
+@container (max-width:560px){.stage{flex-direction:column}.stage .side{width:100%}}
+.controls{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;margin:10px 0}
+.slider{display:flex;align-items:center;gap:8px;font-size:.95rem}
+.sl-lab{white-space:nowrap}
+.slider input[type=range]{width:145px;max-width:100%;accent-color:var(--explore)}
+.sl-val{min-width:3.2em;font-weight:600;font-variant-numeric:tabular-nums;white-space:nowrap}
+.readout{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:10px 14px;font-variant-numeric:tabular-nums;margin:8px 0}
+.readout table{border-collapse:collapse}
+.readout td,.readout th{padding:3px 10px;border-bottom:1px solid var(--line);text-align:left}
+.btn{font:inherit;font-size:.9rem;cursor:pointer;border:1px solid var(--brand-btn);background:var(--brand-btn);color:#fff;border-radius:9px;padding:6px 14px;text-decoration:none;display:inline-flex;align-items:center;gap:6px}
+.btn:hover{filter:brightness(1.08)}
+.btn.ghost{background:var(--surface);color:var(--brand)}
+.btn.sm{padding:2px 9px;font-size:.8rem}
+.top .btn.ghost{background:transparent;color:#e2e8f0;border-color:#475569}
+input[type=number],input[type=text],select{font:inherit;padding:5px 8px;border:1px solid var(--border-strong);border-radius:8px;background:var(--surface);color:var(--ink)}
+input[type=number]{width:7em}
+.ok-text{color:var(--ok);font-weight:600}.bad-text{color:var(--bad);font-weight:600}
+.pill{display:inline-block;padding:1px 9px;border-radius:999px;background:var(--tint);color:var(--brand-ink);font-size:.82rem}
+details.hint{margin:8px 0;background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:6px 12px}
+details.hint summary{cursor:pointer;font-weight:600;color:var(--brand-ink)}
+@media (prefers-reduced-motion:no-preference){
+  details.hint::details-content{interpolate-size:allow-keywords;block-size:0;overflow:clip;transition:block-size .22s ease,content-visibility .22s allow-discrete}
+  details.hint[open]::details-content{block-size:auto}
+}
+table.data{border-collapse:collapse;margin:8px 0;background:var(--surface)}
+table.data th,table.data td{border:1px solid var(--border-strong);padding:4px 10px;text-align:center}
+table.data th{background:var(--surface-2)}
+/* ---------- SVG drawing conventions ---------- */
+.handle{fill:var(--brand);stroke:#fff;stroke-width:2.5;cursor:grab;filter:drop-shadow(0 1px 2px rgba(0,0,0,.35))}
+.handle:hover{fill:var(--brand-ink)}
+.handle.dragging{cursor:grabbing}
+.lbl{font:600 15px "Times New Roman",serif;font-style:italic;fill:#1e293b;pointer-events:none}
+.lbl-s{font:13px "Segoe UI",sans-serif;fill:#64748b;pointer-events:none}
+.gridline{stroke:#eef2f7;stroke-width:1}
+.axis{stroke:#94a3b8;stroke-width:1.3}
+/* ---------- PURE HTML MATH TYPOGRAPHY ---------- */
+.math{font-family:"Cambria Math","Cambria","Times New Roman",serif;font-size:1.06em;white-space:nowrap}
+.math i,i.v{font-family:"Times New Roman",serif;font-style:italic}
+.eq{display:block;text-align:center;margin:.7em 0;font-family:"Cambria Math","Cambria","Times New Roman",serif;font-size:1.12em;line-height:2}
+.frac{display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;margin:0 .12em;line-height:1.2;font-size:.95em}
+.frac>span{display:block;padding:0 .25em;text-align:center}
+.frac>span:first-child{border-bottom:1.5px solid currentColor}
+.sqrt{white-space:nowrap}
+.sqrt>span{border-top:1.5px solid currentColor;padding:0 .12em;margin-left:.05em}
+.box{display:inline-block;min-width:1.6em;border:1.5px dashed var(--border-strong);border-radius:4px;text-align:center;padding:0 .2em}
+.hl1{color:var(--c1);font-weight:600}.hl2{color:var(--c2);font-weight:600}.hl3{color:var(--c3);font-weight:600}.hl4{color:var(--c4);font-weight:600}
+/* ---------- GeoGebra cards ---------- */
+.ggb-card{background:var(--ggb-bg);border:1px solid var(--ggb-border);border-radius:var(--radius);padding:14px 16px;margin:16px 0}
+.ggb-head{display:flex;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:4px}
+.ggb-badge{background:var(--ggb-btn);color:#fff;font-size:.72rem;font-weight:700;letter-spacing:.04em;border-radius:6px;padding:2px 7px;text-transform:uppercase}
+.ggb-by{color:var(--muted);font-size:.85rem}
+.ggb-task{font-size:.95rem}
+.ggb-actions{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:8px}
+.ggb-card .btn{background:var(--ggb-btn);border-color:var(--ggb-btn);color:#fff}
+.ggb-card .btn.ghost{background:var(--surface);color:var(--ggb)}
+.ggb-note{color:var(--muted);font-size:.8rem}
+.ggb-frame{margin-top:12px;overflow:hidden;background:#ffffff;border:1px solid var(--line);border-radius:10px;position:relative;max-width:100%}
+.ggb-frame iframe{display:block;border:0;max-width:none;transform-origin:0 0}
+.ggb-scale-note{font-size:.78rem;color:var(--muted);margin-top:6px}
+/* ---------- Quick-check quiz ---------- */
+.quiz{border:1px solid var(--line);border-radius:var(--radius);padding:14px 16px;margin:18px 0;background:var(--surface-2)}
+.quiz-head{font-weight:700;color:var(--ok);margin-bottom:6px}
+.q-item{border-top:1px solid var(--line);padding:12px 0}
+.q-item:first-of-type{border-top:0}
+.q-top{display:flex;gap:8px;align-items:center;margin-bottom:4px}
+.q-no{font-weight:700;color:var(--muted)}
+.lv{font-size:.72rem;font-weight:700;border-radius:6px;padding:1px 7px}
+.lv1{background:var(--lv1-bg);color:var(--lv1-ink)}.lv2{background:var(--lv2-bg);color:var(--lv2-ink)}
+.q-item.done .q-no::after{content:" \2714";color:var(--ok)}
+.q-opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:8px;margin-top:8px}
+.q-opt{font:inherit;text-align:left;display:flex;gap:8px;align-items:center;background:var(--surface);border:1.5px solid var(--border-strong);border-radius:10px;padding:8px 12px;cursor:pointer;color:var(--ink)}
+.q-opt:hover:not(:disabled){border-color:var(--brand)}
+.q-opt:disabled{cursor:default}
+.q-letter{font-weight:700;color:var(--muted)}
+.q-opt.right{border-color:var(--ok);background:var(--ok-bg)}
+.q-opt.wrong{border-color:var(--bad);background:var(--bad-bg);opacity:.8}
+.q-input{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:8px}
+.q-fb{margin-top:8px;font-weight:600}
+.q-fb.ok{color:var(--ok)}.q-fb.bad{color:var(--bad)}
+.q-sol{margin-top:8px;background:var(--surface);border-left:4px solid var(--ok);border-radius:8px;padding:8px 12px;font-size:.95rem}
+.q-show{margin-left:4px}
+/* ---------- footer ---------- */
+.foot{border-top:1px solid var(--line);background:var(--card);padding:18px 0;font-size:.9rem}
+.foot .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
+#mx-errors{position:fixed;bottom:10px;left:10px;right:10px;background:var(--bad);color:#fff;padding:8px 12px;border-radius:8px;font:13px monospace;z-index:99}
+@media (max-width:640px){.sec{padding:18px 14px}.hero h1{font-size:1.55rem}.slider input[type=range]{width:130px}}
+@media print{.secnav,.top,.ggb-actions,.foot,.skip-link{display:none}.sec{box-shadow:none;border:1px solid #ccc;break-inside:avoid-page;content-visibility:visible}.hero{color:#000;background:none}}
+</style>
+<style>
+/* ---- Chapter 7: Areas and Volumes (III) ---- */
+.seg{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0}
+.seg button{font:inherit;font-size:.84rem;cursor:pointer;border:1px solid var(--border-strong);background:var(--surface);color:var(--ink);border-radius:8px;padding:4px 10px}
+.seg button:hover{border-color:var(--explore)}
+.seg button.on{background:var(--explore-btn);border-color:var(--explore-btn);color:#fff;font-weight:600}
+.seg button.ch-on{background:var(--ch);border-color:var(--ch);color:#fff;font-weight:600}
+.chk-pill{display:inline-flex;align-items:center;gap:6px;font-size:.85rem;background:var(--surface);border:1px solid var(--border-strong);border-radius:8px;padding:4px 10px;cursor:pointer}
+.chk-pill input{accent-color:var(--explore)}
+.formula-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:10px;margin:10px 0}
+.f-box{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:10px 14px;text-align:center}
+.f-box .f-lbl{font-size:.82rem;color:var(--muted);margin-bottom:2px}
+.ex-steps{margin:6px 0 0;padding-left:1.35em}
+.ex-steps li{margin:4px 0}
+.ex-grid{display:grid;grid-template-columns:1fr auto;gap:16px;align-items:center}
+@media (max-width:680px){.ex-grid{grid-template-columns:1fr}}
+.ex-fig{display:block;max-width:270px;width:100%;height:auto;background:#ffffff;color:#1e293b;border:1px solid var(--line);border-radius:10px;margin:6px auto}
+.ex-fig svg{display:block;width:100%;height:auto}
+.svg-cap{font:600 13px "Segoe UI",sans-serif;fill:#1e293b;pointer-events:none}
+.svg-sub{font:12px "Segoe UI",sans-serif;fill:#475569;pointer-events:none}
+.readout{font-size:.92rem;overflow-x:auto}
+.readout table{width:100%}
+.readout td,.readout th{padding:3px 8px}
+.readout td:first-child,.readout th:first-child{white-space:nowrap}
+.hl5{color:var(--c5);font-weight:600}.hl6{color:var(--c6);font-weight:600}
+</style>
+</head>
+<body data-chapter="s3-ch07-areas-volumes-3" style="--ch:#b45309;--ch2:#92400e">
+<a class="skip-link" href="#main-content">Skip to main content</a>
+
+<header class="top">
+  <div class="wrap top-in">
+    <a href="../../index.html#s3">&larr; S3 Math Hub 總目錄</a>
+    <div class="tools">
+      <span class="prog-pill" id="mx-prog">Quick checks: 0/0</span>
+      <button class="btn ghost sm" type="button" data-fs="-1" title="Smaller text" aria-label="Decrease text size">A&minus;</button>
+      <button class="btn ghost sm" type="button" data-fs="1" title="Larger text (projector)" aria-label="Increase text size">A+</button>
+      <button class="btn ghost sm" type="button" id="mx-theme" title="Switch theme (Auto / Light / Dark)" aria-label="Switch color theme">Theme: Auto</button>
+    </div>
+  </div>
+</header>
+
+<div class="hero">
+  <div class="wrap">
+    <p class="kicker">Secondary 3 &middot; Book 3B &middot; Chapter 7</p>
+    <h1>Areas and Volumes (III) <span class="zh">面積與體積（三）</span></h1>
+    <p class="lead">Connect 3-D vertical heights and slant heights with Pythagoras&rsquo; theorem, unfold cones into circular sectors, slice pyramids and cones into frustums using similar triangles, explore spheres and hemispheres, and master how lengths, areas and volumes scale under similarity.</p>
+    <div class="objectives">
+      <h3>Learning objectives</h3>
+      <ul>
+        <li>Calculate volumes and total surface areas of right <strong>pyramids</strong>, distinguishing vertical height, slant height, and slant edge.</li>
+        <li>Calculate volumes, curved surface areas, and total surface areas of right <strong>circular cones</strong> by unfolding their curved surfaces into circular sectors.</li>
+        <li>Find volumes and surface areas of <strong>frustums</strong> of pyramids and cones using similar triangles and subtraction.</li>
+        <li>Calculate volumes and surface areas of <strong>spheres</strong>, open hemispheres, and solid hemispheres.</li>
+        <li>Apply the linear (<span class="math"><i>k</i></span>), area (<span class="math"><i>k</i><sup>2</sup></span>), and volume (<span class="math"><i>k</i><sup>3</sup></span>) ratios of <strong>similar figures and solids</strong>, and contrast them with equal-height triangles (<span class="math"><i>b</i><sub>1</sub> : <i>b</i><sub>2</sub></span>).</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<nav class="secnav" aria-label="Chapter sections"><div class="wrap" id="secnav-in"></div></nav>
+
+<main class="wrap" id="main-content" tabindex="-1">
+
+  <!-- ==================== SECTION 7.1 : PYRAMIDS ==================== -->
+  <section class="sec" id="s7-1" data-nav="7.1 Pyramids">
+    <div class="sec-head"><span class="sec-no">7.1</span><h2>Pyramids</h2></div>
+    <p class="obj">Objective: Understand the geometry of right pyramids, relate vertical height, slant height, and slant edge via Pythagoras&rsquo; theorem, and calculate volumes and total surface areas.</p>
+
+    <div class="sub" id="s7-1a">
+      <h3><span class="tag">A</span> Volumes &amp; Three Heights of a Pyramid</h3>
+
+      <div class="concept">
+        <h4>Key Concept: Perpendicular to a Plane &amp; Volume of a Pyramid</h4>
+        <p>A pyramid has one polygonal <b>base</b> and triangular <b>lateral faces</b> meeting at an <b>apex</b> <span class="math"><i>V</i></span>. The <b>vertical height</b> <span class="math"><i>h</i></span> is the perpendicular distance from <span class="math"><i>V</i></span> to the base plane (if <span class="math"><i>VO</i> &perp;</span> base plane, then <span class="math"><i>VO</i></span> is perpendicular to every straight line in the base passing through <span class="math"><i>O</i></span>).</p>
+        <p>In a <b>right pyramid</b> with a regular base, <span class="math"><i>O</i></span> is the centre of the base, and all slant edges are equal. Notice the <b>1 : 3 volume ratio</b> compared with a prism of the same base area <span class="math"><i>A</i></span> and vertical height <span class="math"><i>h</i></span>:</p>
+        <p class="eq"><span class="math"><i>V</i> = <span class="frac"><span>1</span><span>3</span></span><i>Ah</i></span></p>
+        <p>For a right square pyramid of base side <span class="math"><i>b</i></span> and vertical height <span class="math"><i>h</i></span>, Pythagoras&rsquo; theorem links the three key lengths:</p>
+        <div class="formula-grid">
+          <div class="f-box"><div class="f-lbl">Slant height <span class="math"><i>h</i><sub>s</sub></span> (altitude of face)</div><span class="math"><i>h</i><sub>s</sub><sup>2</sup> = <i>h</i><sup>2</sup> + (<span class="frac"><span><i>b</i></span><span>2</span></span>)<sup>2</sup></span></div>
+          <div class="f-box"><div class="f-lbl">Slant edge <span class="math"><i>e</i></span> (from <span class="math"><i>V</i></span> to corner)</div><span class="math"><i>e</i><sup>2</sup> = <i>h</i><sub>s</sub><sup>2</sup> + (<span class="frac"><span><i>b</i></span><span>2</span></span>)<sup>2</sup> = <i>h</i><sup>2</sup> + 2(<span class="frac"><span><i>b</i></span><span>2</span></span>)<sup>2</sup></span></div>
+        </div>
+      </div>
+
+      <div class="note">
+        <b>Do not confuse slant height with vertical height or slant edge!</b><br>
+        Always identify the right-angled triangles first: <span class="math">&triangle;<i>VOM</i></span> (with legs <span class="math"><i>h</i></span> and <span class="math"><i>b</i>/2</span>, hypotenuse <span class="math"><i>h</i><sub>s</sub></span>) is used for vertical height &harr; slant height, whereas <span class="math">&triangle;<i>VMC</i></span> (with legs <span class="math"><i>h</i><sub>s</sub></span> and <span class="math"><i>b</i>/2</span>, hypotenuse <span class="math"><i>e</i></span>) lies on a triangular lateral face.
+      </div>
+    </div>
+
+    <div class="sub" id="s7-1b">
+      <h3><span class="tag">B</span> Total Surface Area of a Pyramid</h3>
+
+      <div class="concept">
+        <h4>Total Surface Area = Base Area + Sum of Lateral Triangles</h4>
+        <p>Unfolding a pyramid gives its base polygon plus one triangle for each base edge. Each lateral face has area <span class="math"><span class="frac"><span>1</span><span>2</span></span> &times; (base edge) &times; (slant height)</span>:</p>
+        <p class="eq"><span class="math">Total Surface Area = Base Area + Sum of areas of all lateral faces</span></p>
+        <p>For a <b>right rectangular pyramid</b> (<span class="math"><i>a</i> &times; <i>b</i></span>), opposite pairs of lateral faces have <em>different</em> slant heights: faces along side <span class="math"><i>a</i></span> sit at distance <span class="math"><i>b</i>/2</span> from the centre, while faces along side <span class="math"><i>b</i></span> sit at distance <span class="math"><i>a</i>/2</span> from the centre!</p>
+      </div>
+
+      <div class="explore">
+        <h4>Exploration 7.1 &nbsp;Pyramid Height vs. Slant-Height &amp; Volume Ratio Explorer</h4>
+        <p class="task">Adjust the base side <span class="math"><i>b</i></span> and vertical height <span class="math"><i>h</i></span> of a right square pyramid. Toggle the enclosing prism and internal right triangles to compare <span class="math"><i>h</i></span>, <span class="math"><i>h</i><sub>s</sub></span>, <span class="math"><i>e</i></span>, and the <span class="math">1 : 3</span> volume ratio.</p>
+        <div class="stage">
+          <svg id="ex71a" viewBox="0 0 600 360" aria-label="3D square pyramid height, slant height, and prism volume ratio explorer"></svg>
+          <div class="side">
+            <div class="readout" id="ex71a-out"></div>
+            <div class="controls" id="ex71a-ctl"></div>
+          </div>
+        </div>
+        <p class="think">Why is the slant height <span class="math"><i>h</i><sub>s</sub></span> always strictly greater than the vertical height <span class="math"><i>h</i></span>, and the slant edge <span class="math"><i>e</i></span> always greater than <span class="math"><i>h</i><sub>s</sub></span>? If <span class="math"><i>b</i></span> doubles while <span class="math"><i>h</i></span> stays fixed, by what factor does the volume change?</p>
+      </div>
+
+      <div class="example">
+        <h4>Worked Example 7.1A &nbsp;Vertical Height from Slant Height &amp; Volume</h4>
+        <div class="ex-grid">
+          <div>
+            <p>The figure shows a right square pyramid <span class="math"><i>VABCD</i></span> with base side <span class="math"><i>BC</i> = 12 cm</span> and slant height <span class="math"><i>VM</i> = 10 cm</span>. Find (a) its vertical height <span class="math"><i>VO</i></span>, and (b) its volume.</p>
+            <details class="hint">
+              <summary>Show solution</summary>
+              <ol class="ex-steps">
+                <li>Let <span class="math"><i>O</i></span> be the centre of the square base and <span class="math"><i>M</i></span> be the mid-point of <span class="math"><i>BC</i></span>. Then <span class="math"><i>OM</i> = <span class="frac"><span>12</span><span>2</span></span> = 6 cm</span> and <span class="math">&ang;<i>VOM</i> = 90&deg;</span>.</li>
+                <li>In <span class="math">&triangle;<i>VOM</i></span>, by Pythagoras&rsquo; theorem:<br>
+                  <span class="math"><i>VO</i> = <span class="sqrt">&radic;<span>10<sup>2</sup> &minus; 6<sup>2</sup></span></span> = <span class="sqrt">&radic;<span>64</span></span> = 8 cm</span>.</li>
+                <li>Volume <span class="math"><i>V</i> = <span class="frac"><span>1</span><span>3</span></span> &times; (12 &times; 12) &times; 8 = <span class="frac"><span>1</span><span>3</span></span> &times; 144 &times; 8 = <b>384 cm<sup>3</sup></b></span>.</li>
+              </ol>
+            </details>
+          </div>
+          <div class="ex-fig">
+            <svg viewBox="0 0 260 210" width="260" height="210" aria-label="Right square pyramid VABCD with BC = 12 cm and slant height VM = 10 cm">
+              <polygon points="98,139 210,139 163,171 51,171" fill="#fef9c3" fill-opacity="0.6"/>
+              <polygon points="130,40 51,171 163,171" fill="#fef3c7" fill-opacity="0.45"/>
+              <polygon points="130,40 163,171 210,139" fill="#fde68a" fill-opacity="0.4"/>
+              <line x1="98" y1="139" x2="210" y2="139" stroke="#64748b" stroke-width="1.5" stroke-dasharray="4,4"/>
+              <line x1="98" y1="139" x2="51" y2="171" stroke="#64748b" stroke-width="1.5" stroke-dasharray="4,4"/>
+              <line x1="130" y1="40" x2="98" y2="139" stroke="#64748b" stroke-width="1.5" stroke-dasharray="4,4"/>
+              <line x1="51" y1="171" x2="163" y2="171" stroke="#1e293b" stroke-width="2"/>
+              <line x1="163" y1="171" x2="210" y2="139" stroke="#1e293b" stroke-width="2"/>
+              <line x1="130" y1="40" x2="51" y2="171" stroke="#1e293b" stroke-width="2"/>
+              <line x1="130" y1="40" x2="163" y2="171" stroke="#1e293b" stroke-width="2"/>
+              <line x1="130" y1="40" x2="210" y2="139" stroke="#1e293b" stroke-width="2"/>
+              <line x1="106" y1="167" x2="108" y2="175" stroke="#1e293b" stroke-width="1.4"/>
+              <line x1="183" y1="152" x2="190" y2="158" stroke="#1e293b" stroke-width="1.4"/>
+              <line x1="130" y1="40" x2="130" y2="155" stroke="#2563eb" stroke-width="2" stroke-dasharray="4,3"/>
+              <line x1="130" y1="155" x2="186.5" y2="155" stroke="#0891b2" stroke-width="1.8" stroke-dasharray="4,3"/>
+              <line x1="130" y1="40" x2="186.5" y2="155" stroke="#dc2626" stroke-width="2.2"/>
+              <polyline points="130,145 140,145 140,155" fill="none" stroke="#2563eb" stroke-width="1.4"/>
+              <polyline points="182.5,146.9 175.1,152.0 179.1,160.1" fill="none" stroke="#dc2626" stroke-width="1.4"/>
+              <circle cx="130" cy="155" r="2.5" fill="#2563eb"/>
+              <circle cx="186.5" cy="155" r="2.5" fill="#dc2626"/>
+              <text x="130" y="30" text-anchor="middle" class="lbl">V</text>
+              <text x="88" y="135" text-anchor="end" class="lbl">A</text>
+              <text x="217" y="139" class="lbl">B</text>
+              <text x="167" y="187" class="lbl">C</text>
+              <text x="41" y="182" text-anchor="end" class="lbl">D</text>
+              <text x="122" y="166" text-anchor="end" class="lbl">O</text>
+              <text x="195" y="162" class="lbl">M</text>
+              <text x="172" y="94" class="svg-cap" fill="#dc2626">10 cm</text>
+              <text x="200" y="177" class="svg-cap">12 cm</text>
+            </svg>
+          </div>
+        </div>
+      </div>
+
+      <div class="example">
+        <h4>Worked Example 7.1B &nbsp;Total Surface Area of a Rectangular Pyramid</h4>
+        <div class="ex-grid">
+          <div>
+            <p>A right rectangular pyramid <span class="math"><i>VABCD</i></span> has rectangular base <span class="math"><i>AB</i> = 30 cm</span>, <span class="math"><i>BC</i> = 12 cm</span>, and vertical height <span class="math"><i>VO</i> = 8 cm</span>. Find its total surface area.</p>
+            <details class="hint">
+              <summary>Show solution</summary>
+              <ol class="ex-steps">
+                <li>For the two triangular faces with base <span class="math"><i>AB</i> = 30 cm</span>, the perpendicular distance from <span class="math"><i>O</i></span> to <span class="math"><i>AB</i></span> is <span class="math"><span class="frac"><span>12</span><span>2</span></span> = 6 cm</span>.<br>
+                  Slant height <span class="math"><i>h</i><sub>1</sub> = <span class="sqrt">&radic;<span>8<sup>2</sup> + 6<sup>2</sup></span></span> = 10 cm</span>.<br>
+                  Area of each such face = <span class="math"><span class="frac"><span>1</span><span>2</span></span> &times; 30 &times; 10 = 150 cm<sup>2</sup></span>.</li>
+                <li>For the two triangular faces with base <span class="math"><i>BC</i> = 12 cm</span>, the distance from <span class="math"><i>O</i></span> to <span class="math"><i>BC</i></span> is <span class="math"><span class="frac"><span>30</span><span>2</span></span> = 15 cm</span>.<br>
+                  Slant height <span class="math"><i>h</i><sub>2</sub> = <span class="sqrt">&radic;<span>8<sup>2</sup> + 15<sup>2</sup></span></span> = <span class="sqrt">&radic;<span>289</span></span> = 17 cm</span>.<br>
+                  Area of each such face = <span class="math"><span class="frac"><span>1</span><span>2</span></span> &times; 12 &times; 17 = 102 cm<sup>2</sup></span>.</li>
+                <li>Base area = <span class="math">30 &times; 12 = 360 cm<sup>2</sup></span>.</li>
+                <li>Total surface area = <span class="math">360 + 2(150) + 2(102) = 360 + 300 + 204 = <b>864 cm<sup>2</sup></b></span>.</li>
+              </ol>
+            </details>
+          </div>
+          <div class="ex-fig">
+            <svg viewBox="0 0 270 218" width="270" height="218" aria-label="Right rectangular pyramid VABCD with AB = 30 cm, BC = 12 cm, VO = 8 cm, and slant heights VM and VN">
+              <polygon points="34,172 174,172 222,136 82,136" fill="#fef9c3" fill-opacity="0.6"/>
+              <polygon points="128,42 34,172 174,172" fill="#fef3c7" fill-opacity="0.45"/>
+              <polygon points="128,42 174,172 222,136" fill="#fde68a" fill-opacity="0.4"/>
+              <line x1="82" y1="136" x2="222" y2="136" stroke="#64748b" stroke-width="1.5" stroke-dasharray="4,4"/>
+              <line x1="82" y1="136" x2="34" y2="172" stroke="#64748b" stroke-width="1.5" stroke-dasharray="4,4"/>
+              <line x1="128" y1="42" x2="82" y2="136" stroke="#64748b" stroke-width="1.5" stroke-dasharray="4,4"/>
+              <line x1="34" y1="172" x2="174" y2="172" stroke="#1e293b" stroke-width="2"/>
+              <line x1="174" y1="172" x2="222" y2="136" stroke="#1e293b" stroke-width="2"/>
+              <line x1="128" y1="42" x2="34" y2="172" stroke="#1e293b" stroke-width="2"/>
+              <line x1="128" y1="42" x2="174" y2="172" stroke="#1e293b" stroke-width="2"/>
+              <line x1="128" y1="42" x2="222" y2="136" stroke="#1e293b" stroke-width="2"/>
+              <line x1="128" y1="42" x2="128" y2="154" stroke="#2563eb" stroke-width="2" stroke-dasharray="4,3"/>
+              <line x1="128" y1="154" x2="104" y2="172" stroke="#0891b2" stroke-width="1.6" stroke-dasharray="4,3"/>
+              <line x1="128" y1="154" x2="198" y2="154" stroke="#0891b2" stroke-width="1.6" stroke-dasharray="4,3"/>
+              <line x1="128" y1="42" x2="104" y2="172" stroke="#dc2626" stroke-width="2.1"/>
+              <line x1="128" y1="42" x2="198" y2="154" stroke="#7c3aed" stroke-width="2.1"/>
+              <polyline points="128,145 137,145 137,154" fill="none" stroke="#2563eb" stroke-width="1.4"/>
+              <polyline points="105.5,164.1 113.5,164.1 112,172" fill="none" stroke="#dc2626" stroke-width="1.3"/>
+              <polyline points="193.8,147.2 200.2,142.4 204.4,149.2" fill="none" stroke="#7c3aed" stroke-width="1.3"/>
+              <circle cx="128" cy="154" r="2.4" fill="#2563eb"/>
+              <circle cx="104" cy="172" r="2.4" fill="#dc2626"/>
+              <circle cx="198" cy="154" r="2.4" fill="#7c3aed"/>
+              <text x="128" y="32" text-anchor="middle" class="lbl">V</text>
+              <text x="24" y="178" text-anchor="end" class="lbl">A</text>
+              <text x="178" y="185" class="lbl">B</text>
+              <text x="230" y="139" class="lbl">C</text>
+              <text x="72" y="132" text-anchor="end" class="lbl">D</text>
+              <text x="136" y="166" class="lbl">O</text>
+              <text x="101" y="187" text-anchor="middle" class="lbl" fill="#dc2626">M</text>
+              <text x="206" y="163" class="lbl" fill="#7c3aed">N</text>
+              <text x="134" y="114" class="svg-cap" fill="#2563eb">8 cm</text>
+              <text x="97" y="114" text-anchor="end" class="lbl" fill="#dc2626">h&#8321;</text>
+              <text x="174" y="96" class="lbl" fill="#7c3aed">h&#8322;</text>
+              <text x="104" y="207" text-anchor="middle" class="svg-cap">30 cm</text>
+              <text x="218" y="173" class="svg-cap">12 cm</text>
+            </svg>
+          </div>
+        </div>
+      </div>
+
+      <div class="ggb-card" data-ggb="DeZeUb7A" data-w="800" data-h="600" data-title="Trisecting the Cube into 3 Pyramids" data-author="Alex CHIK (gMath)">
+        <p>Rotate and unfold the three congruent oblique pyramids inside a cube to see directly why each pyramid has volume <span class="math"><span class="frac"><span>1</span><span>3</span></span><i>Ah</i></span>.</p>
+      </div>
+
+      <div class="ggb-card" data-ggb="dVlVlVVI" data-w="1050" data-h="700" data-title="Building Pyramids" data-author="Alex CHIK (gMath)">
+        <p>Explore how the base polygon, vertical height, and position of the apex affect the shape and volume of a pyramid.</p>
+      </div>
+
+      <div class="ggb-card" data-ggb="fT8wFXJm" data-w="1125" data-h="568" data-title="Rectangular Pyramid" data-author="geogebra.org">
+        <p>Inspect a 3-D right rectangular pyramid alongside its two distinct slant heights and base dimensions.</p>
+      </div>
+
+      <div data-quiz="q7-1"></div>
+    </div>
+  </section>
+
+  <!-- ==================== SECTION 7.2 : CIRCULAR CONES ==================== -->
+  <section class="sec" id="s7-2" data-nav="7.2 Circular Cones">
+    <div class="sec-head"><span class="sec-no">7.2</span><h2>Circular Cones</h2></div>
+    <p class="obj">Objective: Calculate the volumes of circular cones, relate radius, vertical height, and slant height, and derive the curved surface area formula by unfolding a cone into a sector.</p>
+
+    <div class="sub" id="s7-2a">
+      <h3><span class="tag">A</span> Volumes of Circular Cones</h3>
+
+      <div class="concept">
+        <h4>Volume of a Circular Cone</h4>
+        <p>A circular cone with base radius <span class="math"><i>r</i></span> and vertical height <span class="math"><i>h</i></span> has base area <span class="math"><i>A</i> = &pi;<i>r</i><sup>2</sup></span>. Just like a pyramid, its volume is <span class="math"><span class="frac"><span>1</span><span>3</span></span></span> of a cylinder with the same base and height:</p>
+        <p class="eq"><span class="math"><i>V</i> = <span class="frac"><span>1</span><span>3</span></span>&pi;<i>r</i><sup>2</sup><i>h</i></span></p>
+        <p>In a <b>right circular cone</b>, the apex <span class="math"><i>V</i></span> lies vertically above the base centre <span class="math"><i>O</i></span>, so the slant height <span class="math"><i>l</i></span> satisfies Pythagoras&rsquo; theorem:</p>
+        <p class="eq"><span class="math"><i>l</i><sup>2</sup> = <i>r</i><sup>2</sup> + <i>h</i><sup>2</sup></span></p>
+      </div>
+    </div>
+
+    <div class="sub" id="s7-2b">
+      <h3><span class="tag">B</span> Curved Surface Area &amp; Sector Net</h3>
+
+      <div class="concept">
+        <h4>Unfolding a Right Circular Cone into a Circular Sector</h4>
+        <p>Cutting the curved surface along a slant edge <span class="math"><i>l</i></span> and laying it flat produces a <b>circular sector</b> whose:</p>
+        <ul>
+          <li><b>Sector radius</b> equals the cone&rsquo;s <b>slant height <span class="math"><i>l</i></span></b>;</li>
+          <li><b>Arc length</b> equals the cone&rsquo;s <b>base circumference <span class="math">2&pi;<i>r</i></span></b>.</li>
+        </ul>
+        <p>Comparing the arc length to the full circle of radius <span class="math"><i>l</i></span> gives the central angle <span class="math">&theta;</span> of the sector:</p>
+        <p class="eq"><span class="math"><span class="frac"><span>&theta;</span><span>360&deg;</span></span> = <span class="frac"><span>2&pi;<i>r</i></span><span>2&pi;<i>l</i></span></span> = <span class="frac"><span><i>r</i></span><span><i>l</i></span></span> &nbsp;&rArr;&nbsp; &theta; = 360&deg; &times; <span class="frac"><span><i>r</i></span><span><i>l</i></span></span></span></p>
+        <p>Therefore, the <b>curved surface area (CSA)</b> and <b>total surface area (TSA)</b> are:</p>
+        <div class="formula-grid">
+          <div class="f-box"><div class="f-lbl">Curved Surface Area</div><span class="math">CSA = &pi;<i>r</i><i>l</i></span></div>
+          <div class="f-box"><div class="f-lbl">Total Surface Area</div><span class="math">TSA = &pi;<i>r</i><i>l</i> + &pi;<i>r</i><sup>2</sup> = &pi;<i>r</i>(<i>l</i> + <i>r</i>)</span></div>
+        </div>
+      </div>
+
+      <div class="explore">
+        <h4>Exploration 7.2 &nbsp;Cone Sector-Net Unfolding &amp; Slant-Height Lab</h4>
+        <p class="task">Adjust the base radius <span class="math"><i>r</i></span> and vertical height <span class="math"><i>h</i></span>. Watch how the 3-D cone unfolds into a 2-D circular sector of radius <span class="math"><i>l</i></span> and angle <span class="math">&theta; = 360&deg; &middot; <i>r</i>/<i>l</i></span>, matching the teal base circumference <span class="math">2&pi;<i>r</i></span>.</p>
+        <div class="stage">
+          <svg id="ex72a" viewBox="0 0 600 350" aria-label="Cone 3D figure and unfolded 2D circular sector net"></svg>
+          <div class="side">
+            <div class="readout" id="ex72a-out"></div>
+            <div class="controls" id="ex72a-ctl"></div>
+          </div>
+        </div>
+        <p class="think">Why is the radius of the unfolded sector equal to <span class="math"><i>l</i></span> rather than <span class="math"><i>h</i></span> or <span class="math"><i>r</i></span>? As you keep <span class="math"><i>r</i></span> constant and increase <span class="math"><i>h</i></span>, why does the sector angle <span class="math">&theta;</span> become smaller?</p>
+      </div>
+
+      <div class="example">
+        <h4>Worked Example 7.2A &nbsp;Volume and Surface Area of a Cone</h4>
+        <div class="ex-grid">
+          <div>
+            <p>A solid right circular cone has base radius <span class="math">6 cm</span> and vertical height <span class="math">8 cm</span>. Expressing answers in terms of <span class="math">&pi;</span>, find (a) its volume, (b) its curved surface area, and (c) its total surface area.</p>
+            <details class="hint">
+              <summary>Show solution</summary>
+              <ol class="ex-steps">
+                <li>Volume <span class="math"><i>V</i> = <span class="frac"><span>1</span><span>3</span></span>&pi;(6<sup>2</sup>)(8) = <span class="frac"><span>1</span><span>3</span></span>&pi;(36)(8) = <b>96&pi; cm<sup>3</sup></b></span>.</li>
+                <li>Slant height <span class="math"><i>l</i> = <span class="sqrt">&radic;<span>6<sup>2</sup> + 8<sup>2</sup></span></span> = <span class="sqrt">&radic;<span>100</span></span> = 10 cm</span>.<br>
+                  Curved surface area <span class="math">= &pi;(6)(10) = <b>60&pi; cm<sup>2</sup></b></span>.</li>
+                <li>Total surface area <span class="math">= 60&pi; + &pi;(6<sup>2</sup>) = 60&pi; + 36&pi; = <b>96&pi; cm<sup>2</sup></b></span>.</li>
+              </ol>
+            </details>
+          </div>
+          <div class="ex-fig">
+            <svg viewBox="0 0 260 205" width="260" height="205" aria-label="Right circular cone with radius 6 cm, height 8 cm, and slant height l">
+              <path d="M 58 155 A 72 22 0 0 0 202 155 L 130 38 Z" fill="#e0f2fe" fill-opacity="0.65"/>
+              <path d="M 58 155 A 72 22 0 0 1 202 155" fill="none" stroke="#64748b" stroke-width="1.5" stroke-dasharray="4,4"/>
+              <path d="M 58 155 A 72 22 0 0 0 202 155" fill="none" stroke="#1e293b" stroke-width="2"/>
+              <line x1="58" y1="155" x2="130" y2="38" stroke="#1e293b" stroke-width="2"/>
+              <line x1="202" y1="155" x2="130" y2="38" stroke="#dc2626" stroke-width="2.2"/>
+              <line x1="130" y1="38" x2="130" y2="155" stroke="#2563eb" stroke-width="2" stroke-dasharray="4,3"/>
+              <line x1="130" y1="155" x2="202" y2="155" stroke="#0891b2" stroke-width="2"/>
+              <polyline points="130,145 140,145 140,155" fill="none" stroke="#2563eb" stroke-width="1.4"/>
+              <circle cx="130" cy="155" r="2.5" fill="#2563eb"/>
+              <text x="130" y="28" text-anchor="middle" class="lbl">V</text>
+              <text x="122" y="167" text-anchor="end" class="lbl">O</text>
+              <text x="123" y="102" text-anchor="end" class="svg-cap" fill="#2563eb">8 cm</text>
+              <text x="166" y="170" text-anchor="middle" class="svg-cap" fill="#0891b2">6 cm</text>
+              <text x="175" y="94" class="lbl" fill="#dc2626">l</text>
+            </svg>
+          </div>
+        </div>
+      </div>
+
+      <div class="example">
+        <h4>Worked Example 7.2B &nbsp;Forming a Cone from a Circular Sector</h4>
+        <div class="ex-grid">
+          <div>
+            <p>A paper sector of radius <span class="math">15 cm</span> and central angle <span class="math">216&deg;</span> is rolled to form a right circular cone (without overlap). Find (a) the base radius <span class="math"><i>r</i></span>, (b) the vertical height <span class="math"><i>h</i></span>, and (c) the volume of the cone in terms of <span class="math">&pi;</span>.</p>
+            <details class="hint">
+              <summary>Show solution</summary>
+              <ol class="ex-steps">
+                <li>The slant height of the cone is the sector radius: <span class="math"><i>l</i> = 15 cm</span>.<br>
+                  Base circumference = arc length &rArr; <span class="math">2&pi;<i>r</i> = 2&pi;(15) &times; <span class="frac"><span>216&deg;</span><span>360&deg;</span></span></span><br>
+                  <span class="math"><i>r</i> = 15 &times; <span class="frac"><span>3</span><span>5</span></span> = <b>9 cm</b></span>.</li>
+                <li>Vertical height <span class="math"><i>h</i> = <span class="sqrt">&radic;<span>15<sup>2</sup> &minus; 9<sup>2</sup></span></span> = <span class="sqrt">&radic;<span>144</span></span> = <b>12 cm</b></span>.</li>
+                <li>Volume <span class="math"><i>V</i> = <span class="frac"><span>1</span><span>3</span></span>&pi;(9<sup>2</sup>)(12) = <b>324&pi; cm<sup>3</sup></b></span>.</li>
+              </ol>
+            </details>
+          </div>
+          <div class="ex-fig">
+            <svg viewBox="0 0 270 195" width="270" height="195" aria-label="Sector of radius 15 cm and angle 216 degrees rolled into a right circular cone">
+              <path d="M 76 92 L 93.3 145.3 A 56 56 0 1 1 93.3 38.7 Z" fill="#fef3c7" stroke="#1e293b" stroke-width="1.8"/>
+              <path d="M 93.3 145.3 A 56 56 0 1 1 93.3 38.7" fill="none" stroke="#0891b2" stroke-width="3"/>
+              <path d="M 80.6 106.3 A 15 15 0 1 1 80.6 77.7" fill="none" stroke="#dc2626" stroke-width="1.7"/>
+              <text x="45" y="96" text-anchor="middle" class="svg-cap" fill="#dc2626">216&deg;</text>
+              <text x="95" y="62" class="svg-cap">15 cm</text>
+              <path d="M 118 92 Q 134 84 148 92" fill="none" stroke="#475569" stroke-width="1.8"/>
+              <polygon points="152,93 144,88 145,95" fill="#475569"/>
+              <text x="134" y="80" text-anchor="middle" class="svg-sub">rolled</text>
+              <path d="M 164 146 A 42 14 0 0 0 248 146 L 206 36 Z" fill="#e0f2fe" fill-opacity="0.7"/>
+              <path d="M 164 146 A 42 14 0 0 1 248 146" fill="none" stroke="#0891b2" stroke-width="1.6" stroke-dasharray="3,3"/>
+              <path d="M 164 146 A 42 14 0 0 0 248 146" fill="none" stroke="#0891b2" stroke-width="2.6"/>
+              <line x1="164" y1="146" x2="206" y2="36" stroke="#1e293b" stroke-width="1.8"/>
+              <line x1="206" y1="36" x2="248" y2="146" stroke="#1e293b" stroke-width="1.8"/>
+              <line x1="206" y1="36" x2="206" y2="146" stroke="#2563eb" stroke-width="1.8" stroke-dasharray="4,3"/>
+              <line x1="206" y1="146" x2="248" y2="146" stroke="#0891b2" stroke-width="1.8"/>
+              <polyline points="206,138 214,138 214,146" fill="none" stroke="#2563eb" stroke-width="1.3"/>
+              <text x="199" y="102" text-anchor="end" class="lbl" fill="#2563eb">h</text>
+              <text x="227" y="141" text-anchor="middle" class="lbl" fill="#0891b2">r</text>
+              <text x="234" y="84" class="svg-cap">15 cm</text>
+              <text x="135" y="180" text-anchor="middle" class="svg-sub">Arc length = Base circumference</text>
+            </svg>
+          </div>
+        </div>
+      </div>
+
+      <div class="ggb-card" data-ggb="j9yyv3md" data-w="855" data-h="558" data-title="Cone Anatomy (剖釋圓錐體)" data-author="Alex CHIK (gMath)">
+        <p>Explore the 3D cross-section of a right circular cone to distinguish base radius <i>r</i>, vertical height <i>h</i>, and slant height <i>l</i>.</p>
+      </div>
+
+      <div class="ggb-card" data-ggb="aRRBIeMd" data-w="1000" data-h="690" data-title="Building Cones" data-author="Alex CHIK (gMath)">
+        <p>Adjust the base radius and vertical height of a circular cone and compare its volume with the circumscribed cylinder.</p>
+      </div>
+
+      <div class="ggb-card" data-ggb="NitMG39V" data-w="1000" data-h="690" data-title="Curved Surface Area of a Cone" data-author="Alex CHIK (gMath)">
+        <p>Watch the curved surface of a cone flatten into a sector and observe how <span class="math">CSA = &pi;<i>rl</i></span> is formed.</p>
+      </div>
+
+      <div data-quiz="q7-2"></div>
+    </div>
+  </section>
+
+  <!-- ==================== SECTION 7.3 : FRUSTUMS ==================== -->
+  <section class="sec" id="s7-3" data-nav="7.3 Frustums">
+    <div class="sec-head"><span class="sec-no">7.3</span><h2>Frustums</h2></div>
+    <p class="obj">Objective: Understand how a frustum is formed by slicing off the top of a pyramid or cone parallel to its base, and compute its volume and surface area using similar triangles and subtraction.</p>
+
+    <div class="sub" id="s7-3a">
+      <h3><span class="tag">A</span> Finding the Missing Apex Height &amp; Subtraction Method</h3>
+
+      <div class="concept">
+        <h4>Frustum = Original Large Pyramid / Cone &minus; Removed Small Top</h4>
+        <p>When a plane parallel to the base cuts off the top portion of a pyramid or circular cone, the remaining solid is called a <b>frustum</b>. Because the cut is parallel to the base, the cross-section contains <b>two similar triangles</b>:</p>
+        <p class="eq"><span class="math"><span class="frac"><span><i>r</i><sub>1</sub></span><span><i>r</i><sub>2</sub></span></span> = <span class="frac"><span><i>h</i><sub>small</sub></span><span><i>h</i><sub>small</sub> + <i>h</i><sub>f</sub></span></span> = <span class="frac"><span><i>l</i><sub>small</sub></span><span><i>l</i><sub>small</sub> + <i>l</i><sub>f</sub></span></span></span></p>
+        <p>Once you find <span class="math"><i>h</i><sub>small</sub></span> (and <span class="math"><i>H</i> = <i>h</i><sub>small</sub> + <i>h</i><sub>f</sub></span>), subtract the removed top from the original solid:</p>
+        <div class="formula-grid">
+          <div class="f-box"><div class="f-lbl">Volume of Frustum</div><span class="math"><i>V</i><sub>frustum</sub> = <i>V</i><sub>large</sub> &minus; <i>V</i><sub>small</sub></span></div>
+          <div class="f-box"><div class="f-lbl">Curved / Lateral Area</div><span class="math"><i>A</i><sub>lat</sub> = <i>A</i><sub>large</sub> &minus; <i>A</i><sub>small</sub></span></div>
+          <div class="f-box"><div class="f-lbl">Total Surface Area (closed)</div><span class="math">TSA = <i>A</i><sub>lat</sub> + <i>A</i><sub>top</sub> + <i>A</i><sub>bottom</sub></span></div>
+        </div>
+      </div>
+
+      <div class="note">
+        <b>Watch out for open vs. closed frustums!</b> A lampshade or bucket has no top cover (or is open at both ends). Always check whether the problem asks for curved/lateral surface area only, or total surface area including one or both circular/polygonal ends.
+      </div>
+
+      <div class="explore">
+        <h4>Exploration 7.3 &nbsp;Frustum Cross-Section &amp; Similar-Triangle Subtraction Lab</h4>
+        <p class="task">Switch between a <b>Circular Cone Frustum</b> and a <b>Square Pyramid Frustum</b>. Adjust the bottom size, top cut ratio <span class="math"><i>k</i></span>, and frustum height <span class="math"><i>h</i><sub>f</sub></span> to see how similar triangles recover the missing apex height <span class="math"><i>h</i><sub>small</sub></span>.</p>
+        <div class="stage">
+          <svg id="ex73a" viewBox="0 0 600 340" aria-label="Frustum 3D subtraction diagram and 2D similar-triangle cross-section"></svg>
+          <div class="side">
+            <div class="readout" id="ex73a-out"></div>
+            <div class="controls" id="ex73a-ctl"></div>
+          </div>
+        </div>
+        <p class="think">Why does using the average radius <span class="math">(<span class="frac"><span><i>R</i> + <i>r</i></span><span>2</span></span>)</span> inside <span class="math">&pi;<i>r</i><sub>avg</sub><sup>2</sup><i>h</i><sub>f</sub></span> give the <em>wrong</em> volume for a frustum? How does the proportion <span class="math"><i>r</i>/<i>R</i> = <i>h</i><sub>small</sub>/(<i>h</i><sub>small</sub> + <i>h</i><sub>f</sub>)</span> always recover the full cone or pyramid?</p>
+      </div>
+
+      <div class="example">
+        <h4>Worked Example 7.3A &nbsp;Volume and TSA of a Cone Frustum</h4>
+        <div class="ex-grid">
+          <div>
+            <p>A frustum of a right circular cone has upper radius <span class="math">3 cm</span>, lower radius <span class="math">9 cm</span>, and vertical height <span class="math">8 cm</span>. Expressing answers in terms of <span class="math">&pi;</span>, find (a) its volume and (b) its total surface area.</p>
+            <details class="hint">
+              <summary>Show solution</summary>
+              <ol class="ex-steps">
+                <li>Let the height of the removed top cone be <span class="math"><i>h</i><sub>small</sub></span>. By similar triangles:<br>
+                  <span class="math"><span class="frac"><span><i>h</i><sub>small</sub></span><span><i>h</i><sub>small</sub> + 8</span></span> = <span class="frac"><span>3</span><span>9</span></span> = <span class="frac"><span>1</span><span>3</span></span> &rArr; 3<i>h</i><sub>small</sub> = <i>h</i><sub>small</sub> + 8 &rArr; <i>h</i><sub>small</sub> = 4 cm</span>.<br>
+                  Full cone height <span class="math"><i>H</i> = 4 + 8 = 12 cm</span>.</li>
+                <li>Volume <span class="math"><i>V</i> = <span class="frac"><span>1</span><span>3</span></span>&pi;(9<sup>2</sup>)(12) &minus; <span class="frac"><span>1</span><span>3</span></span>&pi;(3<sup>2</sup>)(4) = 324&pi; &minus; 12&pi; = <b>312&pi; cm<sup>3</sup></b></span>.</li>
+                <li>Slant height of top cone <span class="math"><i>l</i><sub>small</sub> = <span class="sqrt">&radic;<span>3<sup>2</sup> + 4<sup>2</sup></span></span> = 5 cm</span>.<br>
+                  Slant height of full cone <span class="math"><i>L</i> = <span class="sqrt">&radic;<span>9<sup>2</sup> + 12<sup>2</sup></span></span> = 15 cm</span> (or <span class="math">3 &times; 5 = 15 cm</span> by similarity).<br>
+                  Curved surface area <span class="math">= &pi;(9)(15) &minus; &pi;(3)(5) = 135&pi; &minus; 15&pi; = 120&pi; cm<sup>2</sup></span>.</li>
+                <li>Total surface area <span class="math">= 120&pi; + &pi;(3<sup>2</sup>) + &pi;(9<sup>2</sup>) = 120&pi; + 9&pi; + 81&pi; = <b>210&pi; cm<sup>2</sup></b></span>.</li>
+              </ol>
+            </details>
+          </div>
+          <div class="ex-fig">
+            <svg viewBox="0 0 260 205" width="260" height="205" aria-label="Conical frustum with upper radius 3 cm, lower radius 9 cm, height 8 cm, and dashed removed top cone">
+              <polygon points="118,72 162,72 140,24" fill="#f1f5f9" fill-opacity="0.7"/>
+              <path d="M 118 72 L 74 168 A 66 20 0 0 0 206 168 L 162 72 Z" fill="#e0f2fe" fill-opacity="0.65"/>
+              <ellipse cx="140" cy="72" rx="22" ry="8" fill="#bae6fd" stroke="#1e293b" stroke-width="1.8"/>
+              <path d="M 74 168 A 66 20 0 0 1 206 168" fill="none" stroke="#64748b" stroke-width="1.5" stroke-dasharray="4,4"/>
+              <path d="M 74 168 A 66 20 0 0 0 206 168" fill="none" stroke="#1e293b" stroke-width="2"/>
+              <line x1="118" y1="72" x2="74" y2="168" stroke="#1e293b" stroke-width="2"/>
+              <line x1="162" y1="72" x2="206" y2="168" stroke="#1e293b" stroke-width="2"/>
+              <line x1="118" y1="72" x2="140" y2="24" stroke="#94a3b8" stroke-width="1.5" stroke-dasharray="4,3"/>
+              <line x1="162" y1="72" x2="140" y2="24" stroke="#94a3b8" stroke-width="1.5" stroke-dasharray="4,3"/>
+              <line x1="140" y1="24" x2="140" y2="168" stroke="#2563eb" stroke-width="1.8" stroke-dasharray="4,3"/>
+              <line x1="140" y1="72" x2="162" y2="72" stroke="#dc2626" stroke-width="1.8"/>
+              <line x1="140" y1="168" x2="206" y2="168" stroke="#0891b2" stroke-width="2"/>
+              <polyline points="140,64 148,64 148,72" fill="none" stroke="#2563eb" stroke-width="1.2"/>
+              <polyline points="140,159 149,159 149,168" fill="none" stroke="#2563eb" stroke-width="1.2"/>
+              <line x1="56" y1="24" x2="64" y2="24" stroke="#64748b" stroke-width="1.2"/>
+              <line x1="56" y1="72" x2="64" y2="72" stroke="#64748b" stroke-width="1.2"/>
+              <line x1="56" y1="168" x2="64" y2="168" stroke="#64748b" stroke-width="1.2"/>
+              <line x1="60" y1="24" x2="60" y2="168" stroke="#64748b" stroke-width="1.2"/>
+              <text x="51" y="52" text-anchor="end" class="svg-sub">h<tspan dy="3" font-size="9">small</tspan></text>
+              <text x="51" y="124" text-anchor="end" class="svg-cap">8 cm</text>
+              <text x="171" y="74" class="svg-cap" fill="#dc2626">3 cm</text>
+              <text x="173" y="183" text-anchor="middle" class="svg-cap" fill="#0891b2">9 cm</text>
+            </svg>
+          </div>
+        </div>
+      </div>
+
+      <div class="example">
+        <h4>Worked Example 7.3B &nbsp;Volume of a Square Pyramid Frustum</h4>
+        <div class="ex-grid">
+          <div>
+            <p>A frustum of a right square pyramid has an upper square of side <span class="math">4 cm</span>, a lower square of side <span class="math">10 cm</span>, and vertical height <span class="math">9 cm</span>. Find the volume of the frustum.</p>
+            <details class="hint">
+              <summary>Show solution</summary>
+              <ol class="ex-steps">
+                <li>Let <span class="math"><i>h</i><sub>small</sub></span> be the vertical height of the removed small pyramid:<br>
+                  <span class="math"><span class="frac"><span><i>h</i><sub>small</sub></span><span><i>h</i><sub>small</sub> + 9</span></span> = <span class="frac"><span>4</span><span>10</span></span> = <span class="frac"><span>2</span><span>5</span></span> &rArr; 5<i>h</i><sub>small</sub> = 2<i>h</i><sub>small</sub> + 18 &rArr; <i>h</i><sub>small</sub> = 6 cm</span>.<br>
+                  Full pyramid height <span class="math"><i>H</i> = 6 + 9 = 15 cm</span>.</li>
+                <li>Volume <span class="math"><i>V</i> = <span class="frac"><span>1</span><span>3</span></span>(10<sup>2</sup>)(15) &minus; <span class="frac"><span>1</span><span>3</span></span>(4<sup>2</sup>)(6) = 500 &minus; 32 = <b>468 cm<sup>3</sup></b></span>.</li>
+              </ol>
+            </details>
+          </div>
+          <div class="ex-fig">
+            <svg viewBox="0 0 260 205" width="260" height="205" aria-label="Square pyramid frustum with upper side 4 cm, lower side 10 cm, height 9 cm, and dashed removed top pyramid">
+              <polygon points="114.8,82.2 158.8,82.2 177.9,166.4 67.9,166.4" fill="#fef3c7" fill-opacity="0.55"/>
+              <polygon points="158.8,82.2 177.2,69.8 224.1,135.6 177.9,166.4" fill="#fde68a" fill-opacity="0.5"/>
+              <polygon points="133.2,69.8 177.2,69.8 158.8,82.2 114.8,82.2" fill="#fde68a" fill-opacity="0.8"/>
+              <line x1="114.1" y1="135.6" x2="224.1" y2="135.6" stroke="#64748b" stroke-width="1.4" stroke-dasharray="4,4"/>
+              <line x1="114.1" y1="135.6" x2="67.9" y2="166.4" stroke="#64748b" stroke-width="1.4" stroke-dasharray="4,4"/>
+              <line x1="133.2" y1="69.8" x2="114.1" y2="135.6" stroke="#64748b" stroke-width="1.4" stroke-dasharray="4,4"/>
+              <line x1="146" y1="26" x2="133.2" y2="69.8" stroke="#94a3b8" stroke-width="1.3" stroke-dasharray="4,3"/>
+              <line x1="146" y1="26" x2="177.2" y2="69.8" stroke="#94a3b8" stroke-width="1.4" stroke-dasharray="4,3"/>
+              <line x1="146" y1="26" x2="158.8" y2="82.2" stroke="#94a3b8" stroke-width="1.4" stroke-dasharray="4,3"/>
+              <line x1="146" y1="26" x2="114.8" y2="82.2" stroke="#94a3b8" stroke-width="1.4" stroke-dasharray="4,3"/>
+              <line x1="146" y1="26" x2="146" y2="151" stroke="#2563eb" stroke-width="1.8" stroke-dasharray="4,3"/>
+              <polygon points="133.2,69.8 177.2,69.8 158.8,82.2 114.8,82.2" fill="none" stroke="#1e293b" stroke-width="1.8"/>
+              <line x1="67.9" y1="166.4" x2="177.9" y2="166.4" stroke="#1e293b" stroke-width="2"/>
+              <line x1="177.9" y1="166.4" x2="224.1" y2="135.6" stroke="#1e293b" stroke-width="2"/>
+              <line x1="114.8" y1="82.2" x2="67.9" y2="166.4" stroke="#1e293b" stroke-width="2"/>
+              <line x1="158.8" y1="82.2" x2="177.9" y2="166.4" stroke="#1e293b" stroke-width="2"/>
+              <line x1="177.2" y1="69.8" x2="224.1" y2="135.6" stroke="#1e293b" stroke-width="2"/>
+              <line x1="48" y1="26" x2="56" y2="26" stroke="#64748b" stroke-width="1.2"/>
+              <line x1="48" y1="76" x2="56" y2="76" stroke="#64748b" stroke-width="1.2"/>
+              <line x1="48" y1="151" x2="56" y2="151" stroke="#64748b" stroke-width="1.2"/>
+              <line x1="52" y1="26" x2="52" y2="151" stroke="#64748b" stroke-width="1.2"/>
+              <text x="45" y="55" text-anchor="end" class="svg-sub">h<tspan dy="3" font-size="9">small</tspan></text>
+              <text x="45" y="118" text-anchor="end" class="svg-cap">9 cm</text>
+              <text x="180" y="78" class="svg-cap">4 cm</text>
+              <text x="123" y="183" text-anchor="middle" class="svg-cap">10 cm</text>
+            </svg>
+          </div>
+        </div>
+      </div>
+
+      <div class="ggb-card" data-ggb="ACVkzZ3V" data-w="1000" data-h="690" data-title="Frustum | 平截頭體" data-author="Alex CHIK (gMath)">
+        <p>Slice a pyramid or cone horizontally and observe how the removed top portion and the remaining frustum combine.</p>
+      </div>
+
+      <div data-quiz="q7-3"></div>
+    </div>
+  </section>
+
+  <!-- ==================== SECTION 7.4 : SPHERES ==================== -->
+  <section class="sec" id="s7-4" data-nav="7.4 Spheres">
+    <div class="sec-head"><span class="sec-no">7.4</span><h2>Spheres</h2></div>
+    <p class="obj">Objective: Calculate volumes and surface areas of spheres, and distinguish carefully between hollow (open) hemispheres and solid hemispheres.</p>
+
+    <div class="sub" id="s7-4a">
+      <h3><span class="tag">A</span> Volumes of Spheres &amp; Archimedes&rsquo; 2 : 3 Relation</h3>
+
+      <div class="concept">
+        <h4>Volume of a Sphere &amp; Hemisphere</h4>
+        <p>For a sphere of radius <span class="math"><i>r</i></span>:</p>
+        <div class="formula-grid">
+          <div class="f-box"><div class="f-lbl">Sphere Volume</div><span class="math"><i>V</i> = <span class="frac"><span>4</span><span>3</span></span>&pi;<i>r</i><sup>3</sup></span></div>
+          <div class="f-box"><div class="f-lbl">Hemisphere Volume (half-sphere)</div><span class="math"><i>V</i> = <span class="frac"><span>2</span><span>3</span></span>&pi;<i>r</i><sup>3</sup></span></div>
+        </div>
+        <p><b>Archimedes&rsquo; discovery:</b> When a sphere of radius <span class="math"><i>r</i></span> fits snugly inside a circular cylinder of radius <span class="math"><i>r</i></span> and height <span class="math">2<i>r</i></span>, the cylinder&rsquo;s volume is <span class="math">&pi;<i>r</i><sup>2</sup>(2<i>r</i>) = 2&pi;<i>r</i><sup>3</sup></span>. Thus <span class="math"><i>V</i><sub>sphere</sub> : <i>V</i><sub>cylinder</sub> = <span class="frac"><span>4</span><span>3</span></span> : 2 = <b>2 : 3</b></span>!</p>
+      </div>
+    </div>
+
+    <div class="sub" id="s7-4b">
+      <h3><span class="tag">B</span> Surface Areas of Spheres &amp; Hemispheres</h3>
+
+      <div class="concept">
+        <h4>Surface Area Formulae</h4>
+        <p>A sphere of radius <span class="math"><i>r</i></span> has surface area equal to <b>4 times</b> the area of its great circle (<span class="math">&pi;<i>r</i><sup>2</sup></span>), which also equals the curved surface area of its enclosing cylinder (<span class="math">2&pi;<i>r</i> &times; 2<i>r</i></span>):</p>
+        <div class="formula-grid">
+          <div class="f-box"><div class="f-lbl">Full Sphere</div><span class="math"><i>A</i> = 4&pi;<i>r</i><sup>2</sup></span></div>
+          <div class="f-box"><div class="f-lbl">Open / Hollow Hemisphere (curved only)</div><span class="math">CSA = 2&pi;<i>r</i><sup>2</sup></span></div>
+          <div class="f-box"><div class="f-lbl">Solid Hemisphere (curved + flat circle)</div><span class="math">TSA = 2&pi;<i>r</i><sup>2</sup> + &pi;<i>r</i><sup>2</sup> = <b>3&pi;<i>r</i><sup>2</sup></b></span></div>
+        </div>
+      </div>
+
+      <div class="note">
+        <b>Classic exam trap:</b> Cutting a solid sphere in half exposes a flat circular cross-section of area <span class="math">&pi;<i>r</i><sup>2</sup></span>! So a <b>solid hemisphere</b> has total surface area <span class="math">3&pi;<i>r</i><sup>2</sup></span>, whereas a thin <b>open hemispherical bowl</b> (ignoring thickness) has outer curved surface area <span class="math">2&pi;<i>r</i><sup>2</sup></span>.
+      </div>
+
+      <div class="explore">
+        <h4>Exploration 7.4 &nbsp;Sphere &amp; Open vs. Solid Hemisphere Lab</h4>
+        <p class="task">Change the radius <span class="math"><i>r</i></span> and switch between <b>Sphere</b>, <b>Open Hemisphere</b>, <b>Solid Hemisphere</b>, and <b>Archimedes Cylinder</b>. Watch how the number of <span class="math">&pi;<i>r</i><sup>2</sup></span> discs in the surface area changes between 4, 2, and 3.</p>
+        <div class="stage">
+          <svg id="ex74a" viewBox="0 0 600 320" aria-label="Sphere, open hemisphere, solid hemisphere, and Archimedes cylinder lab"></svg>
+          <div class="side">
+            <div class="readout" id="ex74a-out"></div>
+            <div class="controls" id="ex74a-ctl"></div>
+          </div>
+        </div>
+        <p class="think">Why is the total surface area of two separate solid hemispheres equal to <span class="math">6&pi;<i>r</i><sup>2</sup></span> rather than <span class="math">4&pi;<i>r</i><sup>2</sup></span>? How does Archimedes&rsquo; enclosing cylinder help you remember both <span class="math">4&pi;<i>r</i><sup>2</sup></span> and <span class="math"><span class="frac"><span>4</span><span>3</span></span>&pi;<i>r</i><sup>3</sup></span>?</p>
+      </div>
+
+      <div class="example">
+        <h4>Worked Example 7.4A &nbsp;Radius and Volume from Surface Area</h4>
+        <p>The surface area of a solid sphere is <span class="math">100&pi; cm<sup>2</sup></span>. Find (a) its radius and (b) its volume in terms of <span class="math">&pi;</span>.</p>
+        <details class="hint">
+          <summary>Show solution</summary>
+          <ol class="ex-steps">
+            <li><span class="math">4&pi;<i>r</i><sup>2</sup> = 100&pi; &rArr; <i>r</i><sup>2</sup> = 25 &rArr; <i>r</i> = <b>5 cm</b></span>.</li>
+            <li>Volume <span class="math"><i>V</i> = <span class="frac"><span>4</span><span>3</span></span>&pi;(5<sup>3</sup>) = <b><span class="frac"><span>500</span><span>3</span></span>&pi; cm<sup>3</sup></b></span>.</li>
+          </ol>
+        </details>
+      </div>
+
+      <div class="example">
+        <h4>Worked Example 7.4B &nbsp;Solid Hemisphere &amp; Melting/Recasting</h4>
+        <p>(a) Find the total surface area of a solid hemisphere of radius <span class="math">6 cm</span> in terms of <span class="math">&pi;</span>.<br>
+        (b) If this solid metal hemisphere is melted and recast into identical solid spheres of radius <span class="math">2 cm</span>, how many spheres are formed?</p>
+        <details class="hint">
+          <summary>Show solution</summary>
+          <ol class="ex-steps">
+            <li>Total surface area of solid hemisphere <span class="math">= 3&pi;<i>r</i><sup>2</sup> = 3&pi;(6<sup>2</sup>) = <b>108&pi; cm<sup>2</sup></b></span>.</li>
+            <li>Volume of hemisphere <span class="math">= <span class="frac"><span>2</span><span>3</span></span>&pi;(6<sup>3</sup>) = 144&pi; cm<sup>3</sup></span>.<br>
+              Volume of one small sphere <span class="math">= <span class="frac"><span>4</span><span>3</span></span>&pi;(2<sup>3</sup>) = <span class="frac"><span>32</span><span>3</span></span>&pi; cm<sup>3</sup></span>.<br>
+              Number of small spheres <span class="math">= <span class="frac"><span>144&pi;</span><span>32&pi;/3</span></span> = 144 &times; <span class="frac"><span>3</span><span>32</span></span> = 13.5</span> &rArr; at most <b>13</b> complete spheres (with metal left over for half a sphere).</li>
+          </ol>
+        </details>
+      </div>
+
+      <div class="ggb-card" data-ggb="axh7t7wa" data-w="1000" data-h="690" data-title="Surface Area of a Sphere" data-author="Alex CHIK (gMath)">
+        <p>Visualize how the curved surface of a sphere corresponds to four great circles (<span class="math">4&pi;<i>r</i><sup>2</sup></span>) and the cylinder&rsquo;s curved surface.</p>
+      </div>
+
+      <div class="ggb-card" data-ggb="UH31afUR" data-w="1000" data-h="690" data-title="Relationship between Volume and Surface Area of a Sphere" data-author="Alex CHIK (gMath)">
+        <p>Divide a sphere into thin pyramids meeting at the centre to see why <span class="math"><i>V</i> = <span class="frac"><span>1</span><span>3</span></span><i>r</i> &times; (4&pi;<i>r</i><sup>2</sup>) = <span class="frac"><span>4</span><span>3</span></span>&pi;<i>r</i><sup>3</sup></span>.</p>
+      </div>
+
+      <div data-quiz="q7-4"></div>
+    </div>
+  </section>
+
+  <!-- ==================== SECTION 7.5 : SIMILAR SHAPES ==================== -->
+  <section class="sec" id="s7-5" data-nav="7.5 Similar Shapes">
+    <div class="sec-head"><span class="sec-no">7.5</span><h2>Similar Shapes</h2></div>
+    <p class="obj">Objective: Apply the area and volume ratios of similar plane figures and similar solids, and contrast similar triangles with triangles that share an equal height.</p>
+
+    <div class="sub" id="s7-5a">
+      <h3><span class="tag">A</span> Similar Plane Figures &amp; Equal-Height Triangles</h3>
+
+      <div class="concept">
+        <h4>Area Ratio of Similar Figures vs. Equal-Height Triangles</h4>
+        <div class="formula-grid">
+          <div class="f-box">
+            <div class="f-lbl">1. Similar Plane Figures (<span class="math"><i>l</i><sub>1</sub> : <i>l</i><sub>2</sub> = <i>k</i></span>)</div>
+            <span class="math"><span class="frac"><span><i>A</i><sub>1</sub></span><span><i>A</i><sub>2</sub></span></span> = (<span class="frac"><span><i>l</i><sub>1</sub></span><span><i>l</i><sub>2</sub></span></span>)<sup>2</sup> = <i>k</i><sup>2</sup></span>
+          </div>
+          <div class="f-box">
+            <div class="f-lbl">2. Triangles with <b>Equal Height</b> (NOT similar!)</div>
+            <span class="math"><span class="frac"><span>Area of &triangle;<sub>1</sub></span><span>Area of &triangle;<sub>2</sub></span></span> = <span class="frac"><span><i>b</i><sub>1</sub></span><span><i>b</i><sub>2</sub></span></span></span>
+          </div>
+        </div>
+        <p>When two triangles share the same altitude <span class="math"><i>h</i></span> (for instance, sharing a vertex with bases on the same straight line), <span class="math"><span class="frac"><span>1</span><span>2</span></span><i>b</i><sub>1</sub><i>h</i> : <span class="frac"><span>1</span><span>2</span></span><i>b</i><sub>2</sub><i>h</i> = <i>b</i><sub>1</sub> : <i>b</i><sub>2</sub></span>. Do <b>not</b> square the ratio unless the two triangles are actually <em>similar</em>!</p>
+      </div>
+    </div>
+
+    <div class="sub" id="s7-5b">
+      <h3><span class="tag">B</span> Surface Area &amp; Volume Ratios of Similar Solids</h3>
+
+      <div class="concept">
+        <h4>Scaling Law for Similar Solids</h4>
+        <p>If two 3-D solids are similar (same shape, all corresponding lengths scaled by <span class="math"><i>k</i> = <i>l</i><sub>1</sub> / <i>l</i><sub>2</sub></span>), then:</p>
+        <p class="eq"><span class="math"><span class="frac"><span><i>A</i><sub>1</sub></span><span><i>A</i><sub>2</sub></span></span> = (<span class="frac"><span><i>l</i><sub>1</sub></span><span><i>l</i><sub>2</sub></span></span>)<sup>2</sup> = <i>k</i><sup>2</sup></span> &nbsp;&nbsp;and&nbsp;&nbsp; <span class="math"><span class="frac"><span><i>V</i><sub>1</sub></span><span><i>V</i><sub>2</sub></span></span> = (<span class="frac"><span><i>l</i><sub>1</sub></span><span><i>l</i><sub>2</sub></span></span>)<sup>3</sup> = <i>k</i><sup>3</sup></span></p>
+        <p>This applies to any corresponding lengths (radii, heights, slant heights, perimeters), any corresponding areas (base area, curved surface area, total surface area), and volumes (or capacities and masses of uniform material).</p>
+      </div>
+
+      <div class="explore">
+        <h4>Exploration 7.5 &nbsp;Linear <span class="math"><i>k</i></span> vs. Area <span class="math"><i>k</i><sup>2</sup></span> vs. Volume <span class="math"><i>k</i><sup>3</sup></span> Scaling Explorer</h4>
+        <p class="task">Slide the linear scale factor <span class="math"><i>k</i></span> to watch how surface area (<span class="math"><i>k</i><sup>2</sup></span>) and volume (<span class="math"><i>k</i><sup>3</sup></span>) explode compared with length (<span class="math"><i>k</i></span>). Then switch to <b>Equal-Height Triangles</b> to compare <span class="math"><i>b</i><sub>1</sub> : <i>b</i><sub>2</sub></span> directly against <span class="math"><i>k</i><sup>2</sup></span>.</p>
+        <div class="stage">
+          <svg id="ex75a" viewBox="0 0 600 340" aria-label="Similar solids scaling k, k squared, k cubed and equal-height triangles explorer"></svg>
+          <div class="side">
+            <div class="readout" id="ex75a-out"></div>
+            <div class="controls" id="ex75a-ctl"></div>
+          </div>
+        </div>
+        <p class="think">If a scale model is <span class="math">1 : 10</span> of a bronze statue, how many times as much paint does the full statue require (<span class="math"><i>k</i><sup>2</sup></span>), and how many times as heavy is it (<span class="math"><i>k</i><sup>3</sup></span>)? Why do two triangles between parallel lines scale in area by <span class="math"><i>b</i><sub>1</sub> : <i>b</i><sub>2</sub></span> instead of <span class="math"><i>b</i><sub>1</sub><sup>2</sup> : <i>b</i><sub>2</sub><sup>2</sup></span>?</p>
+      </div>
+
+      <div class="example">
+        <h4>Worked Example 7.5A &nbsp;From Surface Area Ratio to Volume Ratio</h4>
+        <div class="ex-grid">
+          <div>
+            <p>Two similar right circular cones have curved surface areas <span class="math">18&pi; cm<sup>2</sup></span> and <span class="math">50&pi; cm<sup>2</sup></span>. If the volume of the smaller cone is <span class="math">54 cm<sup>3</sup></span>, find (a) the ratio of their vertical heights and (b) the volume of the larger cone.</p>
+            <details class="hint">
+              <summary>Show solution</summary>
+              <ol class="ex-steps">
+                <li><span class="math">(<span class="frac"><span><i>h</i><sub>small</sub></span><span><i>h</i><sub>large</sub></span></span>)<sup>2</sup> = <span class="frac"><span>18&pi;</span><span>50&pi;</span></span> = <span class="frac"><span>9</span><span>25</span></span></span> &rArr; taking positive square roots, <span class="math"><span class="frac"><span><i>h</i><sub>small</sub></span><span><i>h</i><sub>large</sub></span></span> = <b>3 : 5</b></span>.</li>
+                <li>Volume ratio: <span class="math"><span class="frac"><span><i>V</i><sub>small</sub></span><span><i>V</i><sub>large</sub></span></span> = (<span class="frac"><span>3</span><span>5</span></span>)<sup>3</sup> = <span class="frac"><span>27</span><span>125</span></span></span>.<br>
+                  <span class="math"><i>V</i><sub>large</sub> = 54 &times; <span class="frac"><span>125</span><span>27</span></span> = <b>250 cm<sup>3</sup></b></span>.</li>
+              </ol>
+            </details>
+          </div>
+          <div class="ex-fig">
+            <svg viewBox="0 0 270 190" width="270" height="190" aria-label="Two similar cones with curved surface areas 18 pi and 50 pi square cm">
+              <path d="M 36 134 A 30 10 0 0 0 96 134 L 66 62 Z" fill="#e0f2fe" fill-opacity="0.75"/>
+              <path d="M 36 134 A 30 10 0 0 1 96 134" fill="none" stroke="#64748b" stroke-width="1.3" stroke-dasharray="3,3"/>
+              <path d="M 36 134 A 30 10 0 0 0 96 134" fill="none" stroke="#1e293b" stroke-width="1.8"/>
+              <line x1="36" y1="134" x2="66" y2="62" stroke="#1e293b" stroke-width="1.8"/>
+              <line x1="96" y1="134" x2="66" y2="62" stroke="#1e293b" stroke-width="1.8"/>
+              <line x1="66" y1="62" x2="66" y2="134" stroke="#2563eb" stroke-width="1.6" stroke-dasharray="4,3"/>
+              <text x="59" y="104" text-anchor="end" class="lbl" fill="#2563eb">h&#8321;</text>
+              <text x="66" y="160" text-anchor="middle" class="svg-cap">CSA = 18&pi; cm&sup2;</text>
+              <text x="66" y="176" text-anchor="middle" class="svg-sub">V = 54 cm&sup3;</text>
+              <text x="120" y="106" text-anchor="middle" font-size="20" fill="#64748b">~</text>
+              <path d="M 146 134 A 50 16 0 0 0 246 134 L 196 14 Z" fill="#fef3c7" fill-opacity="0.75"/>
+              <path d="M 146 134 A 50 16 0 0 1 246 134" fill="none" stroke="#64748b" stroke-width="1.4" stroke-dasharray="4,3"/>
+              <path d="M 146 134 A 50 16 0 0 0 246 134" fill="none" stroke="#1e293b" stroke-width="2"/>
+              <line x1="146" y1="134" x2="196" y2="14" stroke="#1e293b" stroke-width="2"/>
+              <line x1="246" y1="134" x2="196" y2="14" stroke="#1e293b" stroke-width="2"/>
+              <line x1="196" y1="14" x2="196" y2="134" stroke="#2563eb" stroke-width="1.8" stroke-dasharray="4,3"/>
+              <text x="188" y="88" text-anchor="end" class="lbl" fill="#2563eb">h&#8322;</text>
+              <text x="196" y="163" text-anchor="middle" class="svg-cap">CSA = 50&pi; cm&sup2;</text>
+              <text x="196" y="179" text-anchor="middle" class="svg-sub">V = ?</text>
+            </svg>
+          </div>
+        </div>
+      </div>
+
+      <div class="example">
+        <h4>Worked Example 7.5B &nbsp;Combining Similar Triangles &amp; Equal-Height Triangles</h4>
+        <div class="ex-grid">
+          <div>
+            <p>In <span class="math">&triangle;<i>ABC</i></span>, <span class="math"><i>D</i></span> lies on <span class="math"><i>AB</i></span> and <span class="math"><i>E</i></span> lies on <span class="math"><i>AC</i></span> such that <span class="math"><i>DE</i> // <i>BC</i></span> and <span class="math"><i>AD</i> : <i>DB</i> = 2 : 3</span>. Find (a) <span class="math">Area(&triangle;<i>ADE</i>) : Area(trapezium <i>BCED</i>)</span>, and (b) <span class="math">Area(&triangle;<i>ADE</i>) : Area(&triangle;<i>DBE</i>)</span>.</p>
+            <details class="hint">
+              <summary>Show solution</summary>
+              <ol class="ex-steps">
+                <li>Since <span class="math"><i>DE</i> // <i>BC</i></span>, <span class="math">&triangle;<i>ADE</i> ~ &triangle;<i>ABC</i></span> with <span class="math"><i>AD</i> : <i>AB</i> = 2 : (2 + 3) = 2 : 5</span>.<br>
+                  Hence <span class="math">Area(&triangle;<i>ADE</i>) : Area(&triangle;<i>ABC</i>) = 2<sup>2</sup> : 5<sup>2</sup> = 4 : 25</span>.<br>
+                  So <span class="math">Area(&triangle;<i>ADE</i>) : Area(trapezium <i>BCED</i>) = 4 : (25 &minus; 4) = <b>4 : 21</b></span>.</li>
+                <li>Notice that <span class="math">&triangle;<i>ADE</i></span> and <span class="math">&triangle;<i>DBE</i></span> are <em>not</em> similar, but they share the same vertex <span class="math"><i>E</i></span> and their bases <span class="math"><i>AD</i></span> and <span class="math"><i>DB</i></span> lie on the straight line <span class="math"><i>AB</i></span> (equal height!).<br>
+                  Therefore, <span class="math">Area(&triangle;<i>ADE</i>) : Area(&triangle;<i>DBE</i>) = <i>AD</i> : <i>DB</i> = <b>2 : 3</b></span>.</li>
+              </ol>
+            </details>
+          </div>
+          <div class="ex-fig">
+            <svg viewBox="0 0 260 195" width="260" height="195" aria-label="Triangle ABC with DE parallel to BC and AD : DB = 2 : 3">
+              <polygon points="118,22 86,80 160,80" fill="#dbeafe" fill-opacity="0.75"/>
+              <polygon points="86,80 160,80 223,167 38,167" fill="#fef3c7" fill-opacity="0.55"/>
+              <polygon points="118,22 38,167 223,167" fill="none" stroke="#1e293b" stroke-width="2"/>
+              <line x1="86" y1="80" x2="160" y2="80" stroke="#0891b2" stroke-width="2"/>
+              <line x1="38" y1="167" x2="160" y2="80" stroke="#7c3aed" stroke-width="1.8" stroke-dasharray="5,3"/>
+              <polyline points="119,76 126,80 119,84" fill="none" stroke="#0891b2" stroke-width="1.6"/>
+              <polyline points="127,163 134,167 127,171" fill="none" stroke="#1e293b" stroke-width="1.6"/>
+              <text x="118" y="15" text-anchor="middle" class="lbl">A</text>
+              <text x="27" y="173" text-anchor="end" class="lbl">B</text>
+              <text x="233" y="173" class="lbl">C</text>
+              <text x="75" y="83" text-anchor="end" class="lbl">D</text>
+              <text x="170" y="83" class="lbl">E</text>
+              <text x="90" y="49" text-anchor="end" class="svg-cap" fill="#2563eb">2</text>
+              <text x="53" y="122" text-anchor="end" class="svg-cap" fill="#d97706">3</text>
+            </svg>
+          </div>
+        </div>
+      </div>
+
+      <div class="ggb-card" data-ggb="s8rnfvdv" data-w="1000" data-h="690" data-title="Ratio of Areas and Volumes of Similar Figures" data-author="Alex CHIK (gMath)">
+        <p>Compare similar 2-D and 3-D shapes and verify why areas scale by <span class="math"><i>k</i><sup>2</sup></span> and volumes scale by <span class="math"><i>k</i><sup>3</sup></span>.</p>
+      </div>
+
+      <div class="ggb-card" data-ggb="MMY3VdVY" data-w="950" data-h="580" data-title="Volumes and Surface Areas of Similar Cuboids" data-author="geogebra.org">
+        <p>Explore how scaling the dimensions of a cuboid affects its total surface area and volume.</p>
+      </div>
+
+      <div class="ggb-card" data-ggb="HpPbJ35Z" data-w="1000" data-h="690" data-sri="0" data-sdz="0" data-title="Quiz on Formula about Area and Volume" data-author="Alex CHIK (gMath)">
+        <p>Test your recall of the area and volume formulae across prisms, cylinders, pyramids, cones, and spheres.</p>
+      </div>
+
+      <div data-quiz="q7-5"></div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <span>&larr; <a href="../../index.html#s3">Back to S3 Math Hub</a></span>
+    <span><a href="../../index.html#s3">More S3 Chapters</a> &rarr;</span>
+  </div>
+</footer>
+<div id="mx-errors" role="alert" hidden></div>
+
+<script>
+/* =====================================================================
+   F2 MATH INTERACTIVE — SHARED TOOLKIT "MX" v1
+   Keep this <script> block IDENTICAL in every chapter (copy verbatim).
+   RULES: no template literals, no literal dollar sign anywhere.
+   ===================================================================== */
+(function(){
+'use strict';
+var MX = window.MX = {};
+MX.errors = [];
+function showErr(msg){
+  MX.errors.push(msg);
+  var b = document.getElementById('mx-errors');
+  if (b){ b.hidden = false; b.textContent = 'Script error: ' + MX.errors.join(' | '); }
+}
+MX.reportError = showErr;
+window.addEventListener('error', function(e){ showErr(String(e.message || e)); });
+
+/* ---- DOM helpers ---- */
+MX.q = function(s, r){ return (r || document).querySelector(s); };
+MX.qa = function(s, r){ return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
+MX.el = function(tag, attrs, html){
+  var e = document.createElement(tag);
+  if (attrs){ for (var k in attrs){ if (k === 'class') e.className = attrs[k]; else e.setAttribute(k, attrs[k]); } }
+  if (html != null) e.innerHTML = html;
+  return e;
+};
+MX.NS = 'http://www.w3.org/2000/svg';
+MX.svg = function(tag, attrs, parent){
+  var e = document.createElementNS(MX.NS, tag);
+  if (attrs){ for (var k in attrs) e.setAttribute(k, attrs[k]); }
+  if (parent) parent.appendChild(e);
+  return e;
+};
+MX.attr = function(e, attrs){ for (var k in attrs) e.setAttribute(k, attrs[k]); return e; };
+MX.clear = function(e){ while (e.firstChild) e.removeChild(e.firstChild); return e; };
+
+/* ---- number helpers (output HTML strings) ---- */
+MX.clamp = function(x, a, b){ return Math.max(a, Math.min(b, x)); };
+MX.round = function(x, dp){ var p = Math.pow(10, dp || 0); return Math.round(x * p) / p; };
+MX.gcd = function(a, b){ a = Math.abs(a); b = Math.abs(b); while (b){ var t = b; b = a % b; a = t; } return a; };
+MX.lcm = function(a, b){ return Math.abs(a * b) / MX.gcd(a, b); };
+/* MX.num(x, dp): rounds to dp (default 2), drops trailing zeros, uses &minus; */
+MX.num = function(x, dp){
+  if (dp == null) dp = 2;
+  var r = MX.round(x, dp);
+  if (r === 0) return '0';
+  var s = String(Math.abs(r));
+  return (r < 0 ? '&minus;' : '') + s;
+};
+/* MX.fixed(x, dp): fixed decimals, uses &minus; */
+MX.fixed = function(x, dp){
+  var s = Math.abs(x).toFixed(dp);
+  return (x < 0 && Number(s) !== 0 ? '&minus;' : '') + s;
+};
+MX.frac = function(n, d){ return '<span class="frac"><span>' + n + '</span><span>' + d + '</span></span>'; };
+MX.sqrt = function(x){ return '<span class="sqrt">&radic;<span>' + x + '</span></span>'; };
+MX.v = function(name){ return '<i>' + name + '</i>'; };
+/* signed term for building expressions: MX.signed(-3) -> " &minus; 3", MX.signed(3) -> " + 3" */
+MX.signed = function(x, dp){ return (x < 0 ? ' &minus; ' : ' + ') + MX.num(Math.abs(x), dp); };
+
+/* ---- geometry helpers ---- */
+MX.rad = function(d){ return d * Math.PI / 180; };
+MX.deg = function(r){ return r * 180 / Math.PI; };
+MX.dist = function(a, b){ return Math.hypot(a.x - b.x, a.y - b.y); };
+MX.mid = function(a, b){ return { x: (a.x + b.x) / 2, y: (a.y + b.y) / 2 }; };
+/* angle ABC (at vertex B) in degrees, 0..180 */
+MX.angle = function(A, B, C){
+  var v1x = A.x - B.x, v1y = A.y - B.y, v2x = C.x - B.x, v2y = C.y - B.y;
+  var c = (v1x * v2x + v1y * v2y) / (Math.hypot(v1x, v1y) * Math.hypot(v2x, v2y) || 1);
+  return MX.deg(Math.acos(MX.clamp(c, -1, 1)));
+};
+/* SVG path for an angle arc at B between rays BA and BC, radius r */
+MX.arcPath = function(A, B, C, r){
+  var a1 = Math.atan2(A.y - B.y, A.x - B.x), a2 = Math.atan2(C.y - B.y, C.x - B.x);
+  var d = a2 - a1; while (d <= -Math.PI) d += 2 * Math.PI; while (d > Math.PI) d -= 2 * Math.PI;
+  var p1 = { x: B.x + r * Math.cos(a1), y: B.y + r * Math.sin(a1) };
+  var p2 = { x: B.x + r * Math.cos(a1 + d), y: B.y + r * Math.sin(a1 + d) };
+  return 'M' + B.x + ' ' + B.y + ' L' + p1.x + ' ' + p1.y + ' A' + r + ' ' + r + ' 0 0 ' + (d > 0 ? 1 : 0) + ' ' + p2.x + ' ' + p2.y + ' Z';
+};
+/* point on the angle bisector at B, distance r (for placing angle labels) */
+MX.bisectorPoint = function(A, B, C, r){
+  var a1 = Math.atan2(A.y - B.y, A.x - B.x), a2 = Math.atan2(C.y - B.y, C.x - B.x);
+  var d = a2 - a1; while (d <= -Math.PI) d += 2 * Math.PI; while (d > Math.PI) d -= 2 * Math.PI;
+  var m = a1 + d / 2;
+  return { x: B.x + r * Math.cos(m), y: B.y + r * Math.sin(m) };
+};
+
+/* ---- pointer / dragging ---- */
+MX.pointer = function(svg, evt){
+  var pt = svg.createSVGPoint(); pt.x = evt.clientX; pt.y = evt.clientY;
+  var m = svg.getScreenCTM(); if (!m) return { x: 0, y: 0 };
+  var p = pt.matrixTransform(m.inverse());
+  return { x: p.x, y: p.y };
+};
+/* MX.draggable(svg, element, { onMove: function(x,y){}, constrain: function(x,y){ return {x:..,y:..}; }, onEnd: fn }) */
+MX.draggable = function(svg, el, opts){
+  var active = false;
+  el.classList.add('drag'); el.style.touchAction = 'none';
+  el.addEventListener('pointerdown', function(e){ active = true; el.classList.add('dragging'); try { el.setPointerCapture(e.pointerId); } catch (err) {} e.preventDefault(); });
+  el.addEventListener('pointermove', function(e){
+    if (!active) return;
+    var p = MX.pointer(svg, e);
+    if (opts.constrain){ var c = opts.constrain(p.x, p.y); if (c) p = c; }
+    opts.onMove(p.x, p.y);
+  });
+  function end(){ if (active){ active = false; el.classList.remove('dragging'); if (opts.onEnd) opts.onEnd(); } }
+  el.addEventListener('pointerup', end); el.addEventListener('pointercancel', end);
+};
+
+/* ---- sliders ----
+   MX.slider(parentOrSelector, {label, min, max, step, value, format: fn(v)->html, onInput: fn(v)})
+   Calls onInput once immediately (unless silent:true). Returns the <input>. */
+MX.slider = function(parent, o){
+  var p = typeof parent === 'string' ? MX.q(parent) : parent;
+  var wrap = MX.el('label', { 'class': 'slider' });
+  wrap.appendChild(MX.el('span', { 'class': 'sl-lab' }, o.label || ''));
+  var inp = MX.el('input', { type: 'range', min: o.min, max: o.max, step: o.step || 1, value: o.value });
+  var out = MX.el('output', { 'class': 'sl-val' });
+  wrap.appendChild(inp); wrap.appendChild(out); p.appendChild(wrap);
+  function showVal(){ var v = parseFloat(inp.value); out.innerHTML = o.format ? o.format(v) : String(v); }
+  function upd(){ showVal(); if (o.onInput) o.onInput(parseFloat(inp.value)); }
+  inp.addEventListener('input', upd);
+  inp.refresh = upd;
+  showVal();
+  if (!o.silent && o.onInput) o.onInput(parseFloat(inp.value));
+  return inp;
+};
+
+/* ---- storage & progress ---- */
+var store = (function(){ try { var k = '__mx'; localStorage.setItem(k, k); localStorage.removeItem(k); return localStorage; } catch (e) { return null; } })();
+MX.store = store;
+MX.chapter = document.body.getAttribute('data-chapter') || 'unknown';
+var KEY = 'f2math:' + MX.chapter;
+var prog = { done: {} };
+try { if (store){ var saved = JSON.parse(store.getItem(KEY) || 'null'); if (saved && saved.done) prog.done = saved.done; } } catch (e) {}
+function updateProgress(){
+  var items = MX.qa('.q-item');
+  var n = 0;
+  items.forEach(function(it){ if (prog.done[it.getAttribute('data-qid')]){ n++; it.classList.add('done'); } });
+  var pill = document.getElementById('mx-prog');
+  if (pill) pill.textContent = 'Quick checks: ' + n + '/' + items.length;
+  if (store){ try { store.setItem(KEY, JSON.stringify({ done: prog.done, count: n, total: items.length, updated: Date.now() })); } catch (e) {} }
+}
+MX.markDone = function(qid){ prog.done[qid] = 1; updateProgress(); };
+
+/* ---- quick-check quiz ----
+   MX.quiz('q1-2a', [ item, ... ])  renders into <div data-quiz="q1-2a"></div>
+   item (multiple choice): { level:1|2, question_html, options:[html,...], answer: index, solution_html }
+   item (numeric):         { level, question_html, answer: number | [numbers], tol: 0.01, unit_html, solution_html }
+   item (short text):      { level, question_html, accept: ['3:4', ...], solution_html }   (compared ignoring spaces/case)
+   Numeric answers accept decimals, negatives and fractions such as 3/4 or -5/2. */
+function parseNum(s){
+  s = String(s).replace(/\s+/g, '').replace(/\u2212/g, '-');
+  if (s === '') return NaN;
+  if (s.indexOf('/') > 0){ var p = s.split('/'); if (p.length === 2) return parseFloat(p[0]) / parseFloat(p[1]); return NaN; }
+  return Number(s);
+}
+MX.parseNum = parseNum;
+function norm(s){ return String(s).toLowerCase().replace(/\s+/g, '').replace(/\u2212/g, '-'); }
+MX.quiz = function(id, items){
+  var box = MX.q('[data-quiz="' + id + '"]');
+  if (!box){ showErr('Quiz container missing: ' + id); return; }
+  box.classList.add('quiz');
+  box.appendChild(MX.el('div', { 'class': 'quiz-head' }, '&#10003; Quick Check'));
+  items.forEach(function(it, i){
+    var qid = id + '-' + (i + 1);
+    var card = MX.el('div', { 'class': 'q-item', 'data-qid': qid });
+    var lv = it.level ? '<span class="lv lv' + it.level + '">Level ' + it.level + '</span>' : '';
+    card.innerHTML = '<div class="q-top"><span class="q-no">Q' + (i + 1) + '</span>' + lv + '</div><div class="q-text">' + it.question_html + '</div>';
+    var fb = MX.el('div', { 'class': 'q-fb', 'aria-live': 'polite' }); fb.hidden = true;
+    var sol = MX.el('div', { 'class': 'q-sol' }, '<b>Solution</b><div>' + (it.solution_html || '') + '</div>'); sol.hidden = true;
+    var showBtn = MX.el('button', { 'class': 'btn ghost sm q-show', type: 'button' }, 'Show solution'); showBtn.hidden = true;
+    showBtn.addEventListener('click', function(){ sol.hidden = false; showBtn.hidden = true; });
+    function win(){ card.classList.add('answered'); fb.hidden = false; fb.className = 'q-fb ok'; fb.innerHTML = '&#10004; Correct!'; sol.hidden = false; showBtn.hidden = true; MX.markDone(qid); }
+    function lose(msg){ fb.hidden = false; fb.className = 'q-fb bad'; fb.innerHTML = msg || '&#10008; Not quite &mdash; try again.'; if (sol.hidden) showBtn.hidden = false; }
+    if (it.options){
+      var opts = MX.el('div', { 'class': 'q-opts' });
+      it.options.forEach(function(o, j){
+        var b = MX.el('button', { 'class': 'q-opt', type: 'button' }, '<span class="q-letter">' + String.fromCharCode(65 + j) + '</span><span>' + o + '</span>');
+        b.addEventListener('click', function(){
+          if (card.classList.contains('answered')) return;
+          if (j === it.answer){ b.classList.add('right'); MX.qa('.q-opt', opts).forEach(function(x){ x.disabled = true; }); win(); }
+          else { b.classList.add('wrong'); b.disabled = true; lose(); }
+        });
+        opts.appendChild(b);
+      });
+      card.appendChild(opts);
+    } else {
+      var row = MX.el('div', { 'class': 'q-input' });
+      var inp = MX.el('input', { type: 'text', inputmode: it.accept ? 'text' : 'decimal', placeholder: 'Your answer', 'aria-label': 'Answer' });
+      var chk = MX.el('button', { 'class': 'btn sm', type: 'button' }, 'Check');
+      row.appendChild(inp);
+      if (it.unit_html) row.appendChild(MX.el('span', null, it.unit_html));
+      row.appendChild(chk);
+      card.appendChild(row);
+      var check = function(){
+        if (card.classList.contains('answered')) return;
+        var ok = false;
+        if (it.accept){ var u = norm(inp.value); ok = it.accept.some(function(a){ return norm(a) === u; }); }
+        else {
+          var v = parseNum(inp.value);
+          if (isNaN(v)){ lose('Please enter a number (decimals or fractions like 3/4).'); return; }
+          var tol = it.tol != null ? it.tol : 1e-6;
+          var ans = [].concat(it.answer);
+          ok = ans.some(function(a){ return Math.abs(v - a) <= tol; });
+        }
+        if (ok){ inp.disabled = true; chk.disabled = true; win(); } else lose();
+      };
+      chk.addEventListener('click', check);
+      inp.addEventListener('keydown', function(e){ if (e.key === 'Enter' && !e.isComposing && e.keyCode !== 229){ e.preventDefault(); check(); } });
+    }
+    card.appendChild(fb); card.appendChild(showBtn); card.appendChild(sol);
+    box.appendChild(card);
+  });
+};
+
+/* ---- GeoGebra sample cards (lazy-loaded; page works fully offline without them) ----
+   <div class="ggb-card" data-ggb="MATERIAL_ID" data-w="1000" data-h="690" data-title="..." data-author="..."><p>Task...</p></div> */
+MX.ggbInit = function(){
+  MX.qa('.ggb-card[data-ggb]').forEach(function(c){
+    if (c.getAttribute('data-ready')) return;
+    c.setAttribute('data-ready', '1');
+    var id = c.getAttribute('data-ggb');
+    var title = c.getAttribute('data-title') || 'GeoGebra applet';
+    var author = c.getAttribute('data-author');
+    var rawW = parseInt(c.getAttribute('data-w') || '0', 10);
+    var nh = parseInt(c.getAttribute('data-h') || '520', 10);
+    var stb = c.getAttribute('data-stb') === '1';
+    var ai = c.getAttribute('data-ai') === '1';
+    var mb = c.getAttribute('data-mb') === '1';
+    var sri = c.getAttribute('data-sri') !== '0';
+    var sdz = c.getAttribute('data-sdz') !== '0';
+    var url = 'https://www.geogebra.org/m/' + id;
+    var task = c.innerHTML;
+    c.innerHTML = '<div class="ggb-head"><span class="ggb-badge">GeoGebra</span><b></b>' + (author ? '<span class="ggb-by"></span>' : '') + '</div>' +
+      '<div class="ggb-task">' + task + '</div>' +
+      '<div class="ggb-actions"><button class="btn ggb-load" type="button">&#9654; Load applet here</button>' +
+      '<a class="btn ghost" target="_blank" rel="noopener">Open on geogebra.org &#8599;</a><span class="ggb-note">Requires internet</span></div>' +
+      '<div class="ggb-frame" hidden></div><div class="ggb-scale-note" hidden></div>';
+    c.querySelector('.ggb-head b').textContent = title;
+    if (author) c.querySelector('.ggb-by').textContent = 'by ' + author;
+    c.querySelector('a.btn').setAttribute('href', url);
+    c.querySelector('.ggb-load').addEventListener('click', function(){
+      var f = c.querySelector('.ggb-frame');
+      var note = c.querySelector('.ggb-scale-note');
+      f.hidden = false;
+      var availW = Math.max(260, Math.floor((c.clientWidth || 720) - 34));
+      var nw = rawW > 0 ? rawW : Math.max(850, Math.min(1000, availW));
+      var extraH = (stb ? 54 : 0) + (ai ? 46 : 0) + (mb ? 40 : 0);
+      var totalH = nh + extraH;
+      var src = 'https://www.geogebra.org/material/iframe/id/' + id + '/width/' + nw + '/height/' + totalH +
+        '/border/888888/sfsb/true/smb/' + (mb ? 'true' : 'false') +
+        '/stb/' + (stb ? 'true' : 'false') + '/stbh/false' +
+        '/ai/' + (ai ? 'true' : 'false') + '/asb/false' +
+        '/sri/' + (sri ? 'true' : 'false') + '/rc/false/ld/false' +
+        '/sdz/' + (sdz ? 'true' : 'false') + '/ctl/false';
+      MX.clear(f);
+      var fr = MX.el('iframe', { src: src, width: nw, height: totalH, allowfullscreen: '', title: title, loading: 'lazy' });
+      fr.style.width = nw + 'px';
+      fr.style.height = totalH + 'px';
+      f.appendChild(fr);
+      function fit(){
+        if (f.hidden || !fr.parentNode) return;
+        var cur = Math.max(260, Math.floor((c.clientWidth || nw) - 34));
+        var sc = Math.min(1, cur / nw);
+        f.style.width = Math.round(nw * sc) + 'px';
+        f.style.height = Math.round(totalH * sc) + 'px';
+        fr.style.transform = sc < 0.999 ? 'scale(' + sc.toFixed(4) + ')' : 'none';
+        if (note){
+          if (sc < 0.65){
+            note.hidden = false;
+            note.textContent = 'Scaled to ' + Math.round(sc * 100) + '% to show full figure \u2014 use Fullscreen or Open on geogebra.org for larger controls.';
+          } else {
+            note.hidden = true;
+          }
+        }
+      }
+      c._mxFit = fit;
+      fit();
+      if (!c._mxFitWired){
+        c._mxFitWired = true;
+        if (window.ResizeObserver){
+          var ro = new ResizeObserver(function(){ if (c._mxFit) c._mxFit(); });
+          ro.observe(c);
+        } else {
+          var rt = null;
+          window.addEventListener('resize', function(){ clearTimeout(rt); rt = setTimeout(function(){ if (c._mxFit) c._mxFit(); }, 120); });
+        }
+      }
+      this.innerHTML = '&#8635; Reload applet';
+    });
+  });
+};
+
+/* ---- section nav with scroll-spy (native CSS scroll-target-group + IO fallback) ---- */
+MX.navInit = function(){
+  var nav = document.getElementById('secnav-in'); if (!nav) return;
+  var secs = MX.qa('main section.sec[id]');
+  var links = {};
+  secs.forEach(function(s){ var a = MX.el('a', { href: '#' + s.id }); a.textContent = s.getAttribute('data-nav') || s.id; nav.appendChild(a); links[s.id] = a; });
+  if (window.CSS && CSS.supports && CSS.supports('scroll-target-group: auto')) return;
+  if (!('IntersectionObserver' in window)) return;
+  var io = new IntersectionObserver(function(ents){
+    ents.forEach(function(en){
+      if (en.isIntersecting){
+        MX.qa('a', nav).forEach(function(a){ a.classList.remove('on'); });
+        var a = links[en.target.id]; if (a){ a.classList.add('on'); if (a.scrollIntoView && nav.scrollWidth > nav.clientWidth) nav.scrollLeft = a.offsetLeft - 40; }
+      }
+    });
+  }, { rootMargin: '-30% 0px -60% 0px' });
+  secs.forEach(function(s){ io.observe(s); });
+};
+
+/* ---- font size (projector mode, respects OS root font scale via %) ---- */
+function fontInit(){
+  var pct = 100;
+  try { if (store && store.getItem('f2math:fsPct')) pct = parseFloat(store.getItem('f2math:fsPct')) || 100; } catch (e) {}
+  function apply(){ document.documentElement.style.fontSize = pct + '%'; }
+  apply();
+  MX.qa('[data-fs]').forEach(function(b){
+    b.addEventListener('click', function(){
+      pct = MX.clamp(pct + 12.5 * parseInt(b.getAttribute('data-fs'), 10), 75, 175); apply();
+      try { if (store) store.setItem('f2math:fsPct', String(pct)); } catch (e) {}
+    });
+  });
+}
+
+/* ---- theme toggle (syncs meta[name="color-scheme"] and localStorage) ---- */
+function themeInit(){
+  var btn = document.getElementById('mx-theme');
+  var meta = MX.q('meta[name="color-scheme"]');
+  if (!btn || !meta) return;
+  var modes = ['light dark', 'light', 'dark'];
+  var labels = { 'light dark': 'Theme: Auto', 'light': 'Theme: Light', 'dark': 'Theme: Dark' };
+  var cur = meta.getAttribute('content') || 'light dark';
+  if (modes.indexOf(cur) < 0) cur = 'light dark';
+  function apply(){
+    meta.setAttribute('content', cur);
+    btn.textContent = labels[cur];
+  }
+  apply();
+  btn.addEventListener('click', function(){
+    cur = modes[(modes.indexOf(cur) + 1) % modes.length];
+    apply();
+    try { if (store){ if (cur === 'light dark') store.removeItem('f2math:theme'); else store.setItem('f2math:theme', cur); } } catch (e) {}
+  });
+}
+
+MX.navInit();
+fontInit();
+themeInit();
+document.addEventListener('DOMContentLoaded', function(){
+  MX.ggbInit();
+  updateProgress();
+  document.body.setAttribute('data-mx-ready', '1');
+});
+})();
+</script>
+
+<script>
+/* =====================================================================
+   CHAPTER 7 SCRIPT — Areas and Volumes (III)
+   Pure ES5 JS only (var, function). Zero template literals, zero dollar sign.
+   ===================================================================== */
+(function(){
+'use strict';
+
+function rightMark(svg, V, P1, P2, sz, col){
+  var d1x = P1.x - V.x, d1y = P1.y - V.y, l1 = Math.hypot(d1x, d1y) || 1;
+  var d2x = P2.x - V.x, d2y = P2.y - V.y, l2 = Math.hypot(d2x, d2y) || 1;
+  var u1x = d1x / l1 * sz, u1y = d1y / l1 * sz;
+  var u2x = d2x / l2 * sz, u2y = d2y / l2 * sz;
+  var pts = (V.x + u1x) + ',' + (V.y + u1y) + ' ' +
+            (V.x + u1x + u2x) + ',' + (V.y + u1y + u2y) + ' ' +
+            (V.x + u2x) + ',' + (V.y + u2y);
+  return MX.svg('polyline', { points: pts, fill: 'none', stroke: col || '#dc2626', 'stroke-width': 1.5 }, svg);
+}
+
+function txt(svg, x, y, text, cls, attrs){
+  var o = { x: x, y: y, 'class': cls || 'lbl' };
+  if (attrs){ for (var k in attrs) o[k] = attrs[k]; }
+  var t = MX.svg('text', o, svg);
+  t.textContent = text;
+  return t;
+}
+
+/* =========================================================
+   EXPLORATION 7.1 : PYRAMID HEIGHT vs SLANT HEIGHT & 1:3 RATIO
+   ========================================================= */
+function ex71a(){
+  var svg = document.getElementById('ex71a');
+  var out = document.getElementById('ex71a-out');
+  var ctl = document.getElementById('ex71a-ctl');
+  var state = { b: 6, h: 4, showPrism: true, showTri: true };
+
+  MX.slider(ctl, {
+    label: 'Base side <i>b</i>:', min: 2, max: 12, step: 0.5, value: 6,
+    format: function(v){ return MX.num(v, 1) + ' cm'; },
+    onInput: function(v){ state.b = v; draw(); }
+  });
+  MX.slider(ctl, {
+    label: 'Vertical height <i>h</i>:', min: 2, max: 12, step: 0.5, value: 4,
+    format: function(v){ return MX.num(v, 1) + ' cm'; },
+    onInput: function(v){ state.h = v; draw(); }
+  });
+
+  var togRow = MX.el('div', { 'class': 'seg' });
+  var btnPrism = MX.el('button', { type: 'button', 'class': 'on' }, 'Show Prism (1 : 3)');
+  var btnTri = MX.el('button', { type: 'button', 'class': 'on' }, 'Show Right Triangles');
+  btnPrism.addEventListener('click', function(){ state.showPrism = !state.showPrism; btnPrism.classList.toggle('on', state.showPrism); draw(); });
+  btnTri.addEventListener('click', function(){ state.showTri = !state.showTri; btnTri.classList.toggle('on', state.showTri); draw(); });
+  togRow.appendChild(btnPrism);
+  togRow.appendChild(btnTri);
+  ctl.appendChild(togRow);
+
+  function proj(X, Y, Z, sc){
+    var ox = 195, oy = 278;
+    return {
+      x: ox + (X - 0.42 * Y) * sc,
+      y: oy + (0.28 * Y - Z) * sc
+    };
+  }
+
+  function draw(){
+    MX.clear(svg);
+    var b = state.b, h = state.h, half = b / 2;
+    var hs = Math.hypot(h, half);
+    var e = Math.hypot(hs, half);
+    var vPyr = (b * b * h) / 3;
+    var vPrism = b * b * h;
+    var latArea = 2 * b * hs;
+    var baseArea = b * b;
+    var tsa = baseArea + latArea;
+
+    // Scale gently so large b=12, h=12 fits inside left area
+    var sc = 16;
+    var A = proj(-half, -half, 0, sc);
+    var B = proj(half, -half, 0, sc);
+    var C = proj(half, half, 0, sc);
+    var D = proj(-half, half, 0, sc);
+    var O = proj(0, 0, 0, sc);
+    var M = proj(half, 0, 0, sc);
+    var V = proj(0, 0, h, sc);
+
+    // Subtle title
+    txt(svg, 16, 22, '3-D Right Square Pyramid', 'svg-cap');
+
+    // Enclosing prism
+    if (state.showPrism){
+      var A2 = proj(-half, -half, h, sc);
+      var B2 = proj(half, -half, h, sc);
+      var C2 = proj(half, half, h, sc);
+      var D2 = proj(-half, half, h, sc);
+      MX.svg('polygon', { points: [A2.x+','+A2.y, B2.x+','+B2.y, C2.x+','+C2.y, D2.x+','+D2.y].join(' '), fill: '#e0f2fe', 'fill-opacity': 0.25, stroke: '#0891b2', 'stroke-width': 1.2, 'stroke-dasharray': '5,4' }, svg);
+      [[A, A2], [B, B2], [C, C2], [D, D2]].forEach(function(seg){
+        MX.svg('line', { x1: seg[0].x, y1: seg[0].y, x2: seg[1].x, y2: seg[1].y, stroke: '#0891b2', 'stroke-width': 1.2, 'stroke-dasharray': '5,4', opacity: 0.7 }, svg);
+      });
+    }
+
+    // Base square
+    MX.svg('polygon', { points: [A.x+','+A.y, B.x+','+B.y, C.x+','+C.y, D.x+','+D.y].join(' '), fill: '#fef3c7', 'fill-opacity': 0.75 }, svg);
+    // Hidden back edges
+    MX.svg('line', { x1: A.x, y1: A.y, x2: B.x, y2: B.y, stroke: '#92400e', 'stroke-width': 1.6, 'stroke-dasharray': '4,4' }, svg);
+    MX.svg('line', { x1: A.x, y1: A.y, x2: D.x, y2: D.y, stroke: '#92400e', 'stroke-width': 1.6, 'stroke-dasharray': '4,4' }, svg);
+    MX.svg('line', { x1: V.x, y1: V.y, x2: A.x, y2: A.y, stroke: '#92400e', 'stroke-width': 1.5, 'stroke-dasharray': '4,4' }, svg);
+
+    // Shaded visible faces
+    MX.svg('polygon', { points: [V.x+','+V.y, D.x+','+D.y, C.x+','+C.y].join(' '), fill: '#f59e0b', 'fill-opacity': 0.14 }, svg);
+    MX.svg('polygon', { points: [V.x+','+V.y, C.x+','+C.y, B.x+','+B.y].join(' '), fill: '#d97706', 'fill-opacity': 0.2 }, svg);
+
+    // Front edges & slant edges
+    MX.svg('line', { x1: D.x, y1: D.y, x2: C.x, y2: C.y, stroke: '#1e293b', 'stroke-width': 2 }, svg);
+    MX.svg('line', { x1: C.x, y1: C.y, x2: B.x, y2: B.y, stroke: '#1e293b', 'stroke-width': 2 }, svg);
+    MX.svg('line', { x1: V.x, y1: V.y, x2: D.x, y2: D.y, stroke: '#1e293b', 'stroke-width': 2 }, svg);
+    MX.svg('line', { x1: V.x, y1: V.y, x2: B.x, y2: B.y, stroke: '#1e293b', 'stroke-width': 2 }, svg);
+    MX.svg('line', { x1: V.x, y1: V.y, x2: C.x, y2: C.y, stroke: state.showTri ? '#7c3aed' : '#1e293b', 'stroke-width': state.showTri ? 2.5 : 2 }, svg);
+
+    if (state.showTri){
+      MX.svg('polygon', { points: [V.x+','+V.y, O.x+','+O.y, M.x+','+M.y].join(' '), fill: '#2563eb', 'fill-opacity': 0.14 }, svg);
+      MX.svg('line', { x1: O.x, y1: O.y, x2: M.x, y2: M.y, stroke: '#16a34a', 'stroke-width': 2.5 }, svg);
+      MX.svg('line', { x1: V.x, y1: V.y, x2: M.x, y2: M.y, stroke: '#2563eb', 'stroke-width': 2.5 }, svg);
+      rightMark(svg, O, V, M, 9, '#dc2626');
+      rightMark(svg, M, V, C, 8, '#2563eb');
+    }
+
+    // Vertical height VO
+    MX.svg('line', { x1: V.x, y1: V.y, x2: O.x, y2: O.y, stroke: '#dc2626', 'stroke-width': 2.5 }, svg);
+    MX.svg('circle', { cx: O.x, cy: O.y, r: 3.5, fill: '#dc2626' }, svg);
+    MX.svg('circle', { cx: V.x, cy: V.y, r: 4, fill: '#1e293b' }, svg);
+    if (state.showTri) MX.svg('circle', { cx: M.x, cy: M.y, r: 3.5, fill: '#16a34a' }, svg);
+
+    // Labels on 3D figure
+    txt(svg, V.x - 5, V.y - 10, 'V', 'lbl');
+    txt(svg, O.x - 14, O.y + 13, 'O', 'lbl', { fill: '#dc2626' });
+    txt(svg, V.x - 16, (V.y + O.y) / 2 + 4, 'h', 'lbl', { fill: '#dc2626' });
+    txt(svg, C.x - 10, C.y + 16, 'C', 'lbl');
+    txt(svg, (D.x + C.x) / 2 - 12, C.y + 17, 'b = ' + MX.num(b, 1), 'svg-sub', { fill: '#1e293b' });
+    if (state.showTri){
+      txt(svg, M.x + 7, M.y + 5, 'M', 'lbl', { fill: '#16a34a' });
+      txt(svg, (O.x + M.x) / 2 - 10, O.y + 14, 'b/2', 'svg-sub', { fill: '#16a34a' });
+      txt(svg, (V.x + M.x) / 2 + 5, (V.y + M.y) / 2 - 4, 'hs', 'lbl', { fill: '#2563eb' });
+      txt(svg, (V.x + C.x) / 2 + 8, (V.y + C.y) / 2 + 12, 'e', 'lbl', { fill: '#7c3aed' });
+    }
+
+    // Right panel: Cross-section inset + 1:3 volume bar
+    MX.svg('line', { x1: 375, y1: 18, x2: 375, y2: 342, stroke: '#e2e8f0', 'stroke-width': 1.5 }, svg);
+    txt(svg, 392, 22, 'Pythagoras Triangle & 1 : 3 Volume', 'svg-cap');
+
+    // Mini right triangle VOM
+    var triBoxX = 408, triBoxY = 148;
+    var maxLeg = Math.max(h, half);
+    var tSc = 72 / maxLeg;
+    var pO = { x: triBoxX, y: triBoxY };
+    var pM = { x: triBoxX + half * tSc, y: triBoxY };
+    var pV = { x: triBoxX, y: triBoxY - h * tSc };
+    MX.svg('polygon', { points: pO.x+','+pO.y+' '+pM.x+','+pM.y+' '+pV.x+','+pV.y, fill: '#eff6ff', stroke: '#2563eb', 'stroke-width': 1.8 }, svg);
+    MX.svg('line', { x1: pO.x, y1: pO.y, x2: pV.x, y2: pV.y, stroke: '#dc2626', 'stroke-width': 2.2 }, svg);
+    MX.svg('line', { x1: pO.x, y1: pO.y, x2: pM.x, y2: pM.y, stroke: '#16a34a', 'stroke-width': 2.2 }, svg);
+    rightMark(svg, pO, pV, pM, 8, '#dc2626');
+    txt(svg, pO.x - 18, (pO.y + pV.y) / 2 + 4, 'h', 'lbl', { fill: '#dc2626' });
+    txt(svg, (pO.x + pM.x) / 2 - 10, pO.y + 15, 'b/2', 'svg-sub', { fill: '#16a34a' });
+    txt(svg, (pV.x + pM.x) / 2 + 6, (pV.y + pM.y) / 2 - 4, 'hs=' + MX.num(hs, 2), 'svg-sub', { fill: '#2563eb' });
+
+    // 1:3 Volume gauge
+    txt(svg, 392, 190, 'Volume Gauge (Same Base & Height)', 'svg-cap');
+    var barBaseY = 310, barH = 95;
+    // Pyramid bar (1/3)
+    MX.svg('rect', { x: 405, y: barBaseY - barH, width: 62, height: barH, rx: 4, fill: '#f8fafc', stroke: '#cbd5e1', 'stroke-width': 1.5 }, svg);
+    MX.svg('rect', { x: 405, y: barBaseY - barH / 3, width: 62, height: barH / 3, rx: 3, fill: '#d97706' }, svg);
+    txt(svg, 436, barBaseY - barH / 6 + 4, '1/3', 'svg-cap', { 'text-anchor': 'middle', fill: '#ffffff' });
+    txt(svg, 436, barBaseY + 16, 'Pyramid', 'svg-sub', { 'text-anchor': 'middle' });
+    txt(svg, 436, barBaseY + 31, MX.num(vPyr, 1) + ' cm\u00B3', 'svg-sub', { 'text-anchor': 'middle', fill: '#b45309' });
+
+    // Prism bar (3/3)
+    MX.svg('rect', { x: 500, y: barBaseY - barH, width: 62, height: barH, rx: 4, fill: '#0891b2' }, svg);
+    MX.svg('line', { x1: 500, y1: barBaseY - barH / 3, x2: 562, y2: barBaseY - barH / 3, stroke: '#ffffff', 'stroke-width': 1.2, 'stroke-dasharray': '3,3' }, svg);
+    MX.svg('line', { x1: 500, y1: barBaseY - 2 * barH / 3, x2: 562, y2: barBaseY - 2 * barH / 3, stroke: '#ffffff', 'stroke-width': 1.2, 'stroke-dasharray': '3,3' }, svg);
+    txt(svg, 531, barBaseY - barH / 2 + 4, '3/3', 'svg-cap', { 'text-anchor': 'middle', fill: '#ffffff' });
+    txt(svg, 531, barBaseY + 16, 'Prism', 'svg-sub', { 'text-anchor': 'middle' });
+    txt(svg, 531, barBaseY + 31, MX.num(vPrism, 1) + ' cm\u00B3', 'svg-sub', { 'text-anchor': 'middle', fill: '#0891b2' });
+
+    out.innerHTML = '<table>' +
+      '<tr><td class="hl3">Half-base <i>b</i>/2</td><td><b>' + MX.num(half, 2) + ' cm</b></td></tr>' +
+      '<tr><td class="hl1">Slant height <i>h</i><sub>s</sub></td><td><b>' + MX.num(hs, 2) + ' cm</b></td></tr>' +
+      '<tr><td class="hl5">Slant edge <i>e</i></td><td><b>' + MX.num(e, 2) + ' cm</b></td></tr>' +
+      '<tr><td>Base area (<i>b</i><sup>2</sup>)</td><td>' + MX.num(baseArea, 1) + ' cm<sup>2</sup></td></tr>' +
+      '<tr><td>Lateral area (4&times;<span class="frac"><span>1</span><span>2</span></span><i>bh</i><sub>s</sub>)</td><td>' + MX.num(latArea, 2) + ' cm<sup>2</sup></td></tr>' +
+      '<tr><th>Total surface area</th><th>' + MX.num(tsa, 2) + ' cm<sup>2</sup></th></tr>' +
+      '<tr><td class="hl4">Pyramid volume (<span class="frac"><span>1</span><span>3</span></span><i>Ah</i>)</td><td><b>' + MX.num(vPyr, 2) + ' cm<sup>3</sup></b></td></tr>' +
+      '<tr><td class="hl6">Prism volume (<i>Ah</i>)</td><td>' + MX.num(vPrism, 2) + ' cm<sup>3</sup> &nbsp;(3&times;)</td></tr>' +
+      '</table>';
+  }
+}
+
+/* =========================================================
+   EXPLORATION 7.2 : CONE SECTOR-NET UNFOLDING LAB
+   ========================================================= */
+function ex72a(){
+  var svg = document.getElementById('ex72a');
+  var out = document.getElementById('ex72a-out');
+  var ctl = document.getElementById('ex72a-ctl');
+  var state = { r: 3, h: 4 };
+
+  MX.slider(ctl, {
+    label: 'Base radius <i>r</i>:', min: 1, max: 7, step: 0.5, value: 3,
+    format: function(v){ return MX.num(v, 1) + ' cm'; },
+    onInput: function(v){ state.r = v; draw(); }
+  });
+  MX.slider(ctl, {
+    label: 'Vertical height <i>h</i>:', min: 2, max: 10, step: 0.5, value: 4,
+    format: function(v){ return MX.num(v, 1) + ' cm'; },
+    onInput: function(v){ state.h = v; draw(); }
+  });
+
+  function draw(){
+    MX.clear(svg);
+    var r = state.r, h = state.h;
+    var l = Math.hypot(r, h);
+    var theta = 360 * r / l;
+    var vCoeff = r * r * h / 3;
+    var csaCoeff = r * l;
+    var baseCoeff = r * r;
+    var tsaCoeff = csaCoeff + baseCoeff;
+
+    // Left: 3D cone
+    txt(svg, 16, 22, '3-D Right Circular Cone', 'svg-cap');
+    var cx = 135, baseY = 262;
+    var sc3d = 16;
+    var rx = r * sc3d, ry = Math.max(8, r * sc3d * 0.28);
+    var vx = cx, vy = baseY - h * sc3d;
+
+    // Cone body
+    MX.svg('path', {
+      d: 'M' + (cx - rx) + ' ' + baseY + ' L' + vx + ' ' + vy + ' L' + (cx + rx) + ' ' + baseY +
+         ' A' + rx + ' ' + ry + ' 0 0 1 ' + (cx - rx) + ' ' + baseY + ' Z',
+      fill: '#fef3c7', 'fill-opacity': 0.75, stroke: '#b45309', 'stroke-width': 1.8
+    }, svg);
+    // Dashed back arc of base
+    MX.svg('path', {
+      d: 'M' + (cx - rx) + ' ' + baseY + ' A' + rx + ' ' + ry + ' 0 0 1 ' + (cx + rx) + ' ' + baseY,
+      fill: 'none', stroke: '#0891b2', 'stroke-width': 1.5, 'stroke-dasharray': '4,4'
+    }, svg);
+    // Solid front arc of base (circumference = 2 pi r)
+    MX.svg('path', {
+      d: 'M' + (cx - rx) + ' ' + baseY + ' A' + rx + ' ' + ry + ' 0 0 0 ' + (cx + rx) + ' ' + baseY,
+      fill: 'none', stroke: '#0891b2', 'stroke-width': 2.6
+    }, svg);
+
+    // Right triangle V-O-R
+    MX.svg('line', { x1: cx, y1: vy, x2: cx, y2: baseY, stroke: '#dc2626', 'stroke-width': 2.3 }, svg);
+    MX.svg('line', { x1: cx, y1: baseY, x2: cx + rx, y2: baseY, stroke: '#16a34a', 'stroke-width': 2.3 }, svg);
+    MX.svg('line', { x1: vx, y1: vy, x2: cx + rx, y2: baseY, stroke: '#2563eb', 'stroke-width': 2.5 }, svg);
+    rightMark(svg, { x: cx, y: baseY }, { x: vx, y: vy }, { x: cx + rx, y: baseY }, 8, '#dc2626');
+    MX.svg('circle', { cx: cx, cy: baseY, r: 3, fill: '#dc2626' }, svg);
+    MX.svg('circle', { cx: vx, cy: vy, r: 3.5, fill: '#1e293b' }, svg);
+
+    txt(svg, vx - 5, vy - 8, 'V', 'lbl');
+    txt(svg, cx - 14, (vy + baseY) / 2 + 4, 'h', 'lbl', { fill: '#dc2626' });
+    txt(svg, cx + rx * 0.45, baseY - 5, 'r', 'lbl', { fill: '#16a34a' });
+    txt(svg, (vx + cx + rx) / 2 + 8, (vy + baseY) / 2 - 4, 'l', 'lbl', { fill: '#2563eb' });
+    txt(svg, cx, baseY + ry + 18, 'Circumference = 2\u03C0r', 'svg-sub', { 'text-anchor': 'middle', fill: '#0891b2' });
+
+    // Divider
+    MX.svg('line', { x1: 270, y1: 18, x2: 270, y2: 332, stroke: '#e2e8f0', 'stroke-width': 1.5 }, svg);
+    txt(svg, 286, 22, '2-D Unfolded Sector Net', 'svg-cap');
+
+    // Right: Sector of radius l, central angle theta
+    var sx = 445, sy = 152;
+    var lPx = MX.clamp(l * 9, 44, 102);
+    var halfRad = MX.rad(theta / 2);
+    var aStart = Math.PI / 2 - halfRad;
+    var aEnd = Math.PI / 2 + halfRad;
+    var x1 = sx + lPx * Math.cos(aStart), y1 = sy + lPx * Math.sin(aStart);
+    var x2 = sx + lPx * Math.cos(aEnd), y2 = sy + lPx * Math.sin(aEnd);
+    var largeArc = theta > 180 ? 1 : 0;
+
+    // Sector fill (sweep=1 goes clockwise from aStart to aEnd in SVG y-down)
+    var secPath = 'M' + sx + ' ' + sy + ' L' + x1 + ' ' + y1 +
+      ' A' + lPx + ' ' + lPx + ' 0 ' + largeArc + ' 1 ' + x2 + ' ' + y2 + ' Z';
+    MX.svg('path', { d: secPath, fill: '#fef3c7', 'fill-opacity': 0.85, stroke: '#2563eb', 'stroke-width': 2 }, svg);
+    // Highlighted arc in teal matching circumference 2 pi r
+    var arcOnly = 'M' + x1 + ' ' + y1 + ' A' + lPx + ' ' + lPx + ' 0 ' + largeArc + ' 1 ' + x2 + ' ' + y2;
+    MX.svg('path', { d: arcOnly, fill: 'none', stroke: '#0891b2', 'stroke-width': 3.5 }, svg);
+
+    // Central angle arc
+    var angR = Math.min(26, lPx * 0.45);
+    var ax1 = sx + angR * Math.cos(aStart), ay1 = sy + angR * Math.sin(aStart);
+    var ax2 = sx + angR * Math.cos(aEnd), ay2 = sy + angR * Math.sin(aEnd);
+    MX.svg('path', {
+      d: 'M' + sx + ' ' + sy + ' L' + ax1 + ' ' + ay1 + ' A' + angR + ' ' + angR + ' 0 ' + largeArc + ' 1 ' + ax2 + ' ' + ay2 + ' Z',
+      fill: '#7c3aed', 'fill-opacity': 0.2, stroke: '#7c3aed', 'stroke-width': 1.5
+    }, svg);
+    MX.svg('circle', { cx: sx, cy: sy, r: 3.5, fill: '#1e293b' }, svg);
+
+    txt(svg, sx, sy - 10, '\u03B8 = ' + MX.num(theta, 1) + '\u00B0', 'svg-cap', { 'text-anchor': 'middle', fill: '#7c3aed' });
+    txt(svg, (sx + x1) / 2 + 10, (sy + y1) / 2 - 4, 'l = ' + MX.num(l, 2), 'svg-sub', { fill: '#2563eb' });
+    txt(svg, sx, sy + lPx + 20, 'Arc length = 2\u03C0r = ' + MX.num(2 * r, 1) + '\u03C0 cm', 'svg-sub', { 'text-anchor': 'middle', fill: '#0891b2' });
+    txt(svg, sx, 326, 'Sector Area = \u00BD \u00D7 (2\u03C0r) \u00D7 l = \u03C0rl', 'svg-cap', { 'text-anchor': 'middle', fill: '#b45309' });
+
+    out.innerHTML = '<table>' +
+      '<tr><td class="hl1">Slant height <i>l</i></td><td><b>' + MX.num(l, 2) + ' cm</b></td></tr>' +
+      '<tr><td class="hl5">Sector angle &theta;</td><td><b>' + MX.num(theta, 1) + '&deg;</b></td></tr>' +
+      '<tr><td class="hl4">Volume (<span class="frac"><span>1</span><span>3</span></span>&pi;<i>r</i><sup>2</sup><i>h</i>)</td><td><b>' + MX.num(vCoeff, 2) + '&pi; cm<sup>3</sup></b> &nbsp;(' + MX.num(vCoeff * Math.PI, 1) + ')</td></tr>' +
+      '<tr><td class="hl6">Curved area (&pi;<i>rl</i>)</td><td><b>' + MX.num(csaCoeff, 2) + '&pi; cm<sup>2</sup></b> &nbsp;(' + MX.num(csaCoeff * Math.PI, 1) + ')</td></tr>' +
+      '<tr><td>Base area (&pi;<i>r</i><sup>2</sup>)</td><td>' + MX.num(baseCoeff, 2) + '&pi; cm<sup>2</sup></td></tr>' +
+      '<tr><th>Total surface area</th><th>' + MX.num(tsaCoeff, 2) + '&pi; cm<sup>2</sup> &nbsp;(' + MX.num(tsaCoeff * Math.PI, 1) + ')</th></tr>' +
+      '</table>';
+  }
+}
+
+/* =========================================================
+   EXPLORATION 7.3 : FRUSTUM CROSS-SECTION & SUBTRACTION LAB
+   ========================================================= */
+function ex73a(){
+  var svg = document.getElementById('ex73a');
+  var out = document.getElementById('ex73a-out');
+  var ctl = document.getElementById('ex73a-ctl');
+  var state = { mode: 'cone', R: 6, k: 0.5, hf: 4 };
+
+  var modeRow = MX.el('div', { 'class': 'seg' });
+  var bCone = MX.el('button', { type: 'button', 'class': 'on' }, 'Circular Cone Frustum');
+  var bPyr = MX.el('button', { type: 'button' }, 'Square Pyramid Frustum');
+  bCone.addEventListener('click', function(){ state.mode = 'cone'; bCone.classList.add('on'); bPyr.classList.remove('on'); draw(); });
+  bPyr.addEventListener('click', function(){ state.mode = 'pyr'; bPyr.classList.add('on'); bCone.classList.remove('on'); draw(); });
+  modeRow.appendChild(bCone);
+  modeRow.appendChild(bPyr);
+  ctl.appendChild(modeRow);
+
+  MX.slider(ctl, {
+    label: 'Bottom size <i>R</i> / <i>B</i>:', min: 4, max: 10, step: 1, value: 6,
+    format: function(v){ return v + ' cm'; },
+    onInput: function(v){ state.R = v; draw(); }
+  });
+  MX.slider(ctl, {
+    label: 'Top cut ratio <i>k</i>:', min: 0.25, max: 0.75, step: 0.05, value: 0.5,
+    format: function(v){ return MX.fixed(v, 2); },
+    onInput: function(v){ state.k = v; draw(); }
+  });
+  MX.slider(ctl, {
+    label: 'Frustum height <i>h</i><sub>f</sub>:', min: 2, max: 8, step: 1, value: 4,
+    format: function(v){ return v + ' cm'; },
+    onInput: function(v){ state.hf = v; draw(); }
+  });
+
+  function draw(){
+    MX.clear(svg);
+    var R = state.R, k = state.k, hf = state.hf;
+    var r = R * k;
+    var hs = hf * k / (1 - k);
+    var H = hs + hf;
+
+    var scY = Math.min(24, 215 / H);
+    var scX = Math.min(13, 92 / R);
+    var botY = 285, topY = botY - hf * scY, apexY = botY - H * scY;
+    var cx = 148;
+
+    txt(svg, 16, 22, state.mode === 'cone' ? '3-D Cone Frustum (Original \u2212 Top)' : '3-D Pyramid Frustum (Original \u2212 Top)', 'svg-cap');
+
+    if (state.mode === 'cone'){
+      var Rx = R * scX, Ry = Math.max(8, Rx * 0.27);
+      var rx = r * scX, ry = Math.max(4, rx * 0.27);
+      // Ghosted top cone
+      MX.svg('path', {
+        d: 'M' + (cx - rx) + ' ' + topY + ' L' + cx + ' ' + apexY + ' L' + (cx + rx) + ' ' + topY,
+        fill: '#e2e8f0', 'fill-opacity': 0.35, stroke: '#64748b', 'stroke-width': 1.4, 'stroke-dasharray': '4,4'
+      }, svg);
+      // Frustum body
+      MX.svg('path', {
+        d: 'M' + (cx - Rx) + ' ' + botY + ' L' + (cx - rx) + ' ' + topY +
+           ' A' + rx + ' ' + ry + ' 0 0 1 ' + (cx + rx) + ' ' + topY +
+           ' L' + (cx + Rx) + ' ' + botY +
+           ' A' + Rx + ' ' + ry + ' 0 0 1 ' + (cx - Rx) + ' ' + botY + ' Z',
+        fill: '#fef3c7', 'fill-opacity': 0.85, stroke: '#b45309', 'stroke-width': 2
+      }, svg);
+      MX.svg('ellipse', { cx: cx, cy: topY, rx: rx, ry: ry, fill: '#fde68a', stroke: '#b45309', 'stroke-width': 1.6 }, svg);
+      MX.svg('path', { d: 'M' + (cx - Rx) + ' ' + botY + ' A' + Rx + ' ' + ry + ' 0 0 1 ' + (cx + Rx) + ' ' + botY, fill: 'none', stroke: '#b45309', 'stroke-width': 1.2, 'stroke-dasharray': '4,4' }, svg);
+      MX.svg('line', { x1: cx, y1: topY, x2: cx + rx, y2: topY, stroke: '#7c3aed', 'stroke-width': 2 }, svg);
+      MX.svg('line', { x1: cx, y1: botY, x2: cx + Rx, y2: botY, stroke: '#2563eb', 'stroke-width': 2 }, svg);
+      txt(svg, cx + rx / 2 - 4, topY - 6, 'r', 'lbl', { fill: '#7c3aed' });
+      txt(svg, cx + Rx / 2 - 4, botY - 6, 'R', 'lbl', { fill: '#2563eb' });
+    } else {
+      // Square pyramid frustum (oblique perspective)
+      function pPt(X, Y, yPix){ return { x: cx + (X - 0.4 * Y) * scX * 0.55, y: yPix + 0.26 * Y * scX * 0.55 }; }
+      var bH = R / 2, tH = r / 2;
+      var bA = pPt(-bH, -bH, botY), bB = pPt(bH, -bH, botY), bC = pPt(bH, bH, botY), bD = pPt(-bH, bH, botY);
+      var tA = pPt(-tH, -tH, topY), tB = pPt(tH, -tH, topY), tC = pPt(tH, tH, topY), tD = pPt(-tH, tH, topY);
+      var V = { x: cx, y: apexY };
+      // Ghosted top edges
+      [tA, tB, tC, tD].forEach(function(pt){
+        MX.svg('line', { x1: pt.x, y1: pt.y, x2: V.x, y2: V.y, stroke: '#64748b', 'stroke-width': 1.3, 'stroke-dasharray': '4,4' }, svg);
+      });
+      MX.svg('polygon', { points: [bD.x+','+bD.y, bC.x+','+bC.y, tC.x+','+tC.y, tD.x+','+tD.y].join(' '), fill: '#fef3c7', stroke: '#b45309', 'stroke-width': 1.8 }, svg);
+      MX.svg('polygon', { points: [bC.x+','+bC.y, bB.x+','+bB.y, tB.x+','+tB.y, tC.x+','+tC.y].join(' '), fill: '#fde68a', stroke: '#b45309', 'stroke-width': 1.8 }, svg);
+      MX.svg('polygon', { points: [tA.x+','+tA.y, tB.x+','+tB.y, tC.x+','+tC.y, tD.x+','+tD.y].join(' '), fill: '#fef9c3', stroke: '#b45309', 'stroke-width': 1.8 }, svg);
+      MX.svg('line', { x1: bA.x, y1: bA.y, x2: bB.x, y2: bB.y, stroke: '#b45309', 'stroke-width': 1.2, 'stroke-dasharray': '4,4' }, svg);
+      MX.svg('line', { x1: bA.x, y1: bA.y, x2: bD.x, y2: bD.y, stroke: '#b45309', 'stroke-width': 1.2, 'stroke-dasharray': '4,4' }, svg);
+      MX.svg('line', { x1: bA.x, y1: bA.y, x2: tA.x, y2: tA.y, stroke: '#b45309', 'stroke-width': 1.2, 'stroke-dasharray': '4,4' }, svg);
+      txt(svg, (tD.x + tC.x) / 2 - 4, tD.y - 6, 'b', 'lbl', { fill: '#7c3aed' });
+      txt(svg, (bD.x + bC.x) / 2 - 4, bD.y + 16, 'B', 'lbl', { fill: '#2563eb' });
+    }
+    MX.svg('circle', { cx: cx, cy: apexY, r: 3.5, fill: '#64748b' }, svg);
+    txt(svg, cx + 6, apexY + 4, 'V', 'lbl', { fill: '#64748b' });
+
+    // Vertical axis & height labels
+    MX.svg('line', { x1: cx, y1: apexY, x2: cx, y2: botY, stroke: '#dc2626', 'stroke-width': 1.5, 'stroke-dasharray': '4,3' }, svg);
+    txt(svg, cx - 22, (apexY + topY) / 2 + 4, 'hs', 'lbl', { fill: '#7c3aed' });
+    txt(svg, cx - 22, (topY + botY) / 2 + 4, 'hf', 'lbl', { fill: '#b45309' });
+
+    // Divider
+    MX.svg('line', { x1: 295, y1: 18, x2: 295, y2: 325, stroke: '#e2e8f0', 'stroke-width': 1.5 }, svg);
+    txt(svg, 312, 22, '2-D Similar-Triangle Cross-Section', 'svg-cap');
+
+    // Similar triangles on right
+    var axX = 370;
+    var wBot = state.mode === 'cone' ? R * scX : (R / 2) * scX * 1.4;
+    var wTop = wBot * k;
+    var pV = { x: axX, y: apexY };
+    var pO1 = { x: axX, y: topY };
+    var pO2 = { x: axX, y: botY };
+    var pA1 = { x: axX + wTop, y: topY };
+    var pA2 = { x: axX + wBot, y: botY };
+
+    MX.svg('polygon', { points: [pV.x+','+pV.y, pO2.x+','+pO2.y, pA2.x+','+pA2.y].join(' '), fill: '#eff6ff', stroke: '#2563eb', 'stroke-width': 2 }, svg);
+    MX.svg('polygon', { points: [pV.x+','+pV.y, pO1.x+','+pO1.y, pA1.x+','+pA1.y].join(' '), fill: '#f3e8ff', stroke: '#7c3aed', 'stroke-width': 2 }, svg);
+    rightMark(svg, pO1, pV, pA1, 7, '#7c3aed');
+    rightMark(svg, pO2, pV, pA2, 8, '#2563eb');
+
+    txt(svg, pO1.x + wTop / 2 - 4, topY - 5, state.mode === 'cone' ? 'r' : 'b/2', 'lbl', { fill: '#7c3aed' });
+    txt(svg, pO2.x + wBot / 2 - 4, botY + 16, state.mode === 'cone' ? 'R' : 'B/2', 'lbl', { fill: '#2563eb' });
+    txt(svg, axX - 24, (apexY + topY) / 2 + 4, 'hs', 'lbl', { fill: '#7c3aed' });
+    txt(svg, axX - 24, (topY + botY) / 2 + 4, 'hf', 'lbl', { fill: '#b45309' });
+
+    // Bracket for H
+    MX.svg('line', { x1: axX - 38, y1: apexY, x2: axX - 38, y2: botY, stroke: '#2563eb', 'stroke-width': 1.5 }, svg);
+    MX.svg('line', { x1: axX - 42, y1: apexY, x2: axX - 34, y2: apexY, stroke: '#2563eb', 'stroke-width': 1.5 }, svg);
+    MX.svg('line', { x1: axX - 42, y1: botY, x2: axX - 34, y2: botY, stroke: '#2563eb', 'stroke-width': 1.5 }, svg);
+    txt(svg, axX - 54, (apexY + botY) / 2 + 4, 'H', 'lbl', { fill: '#2563eb' });
+
+    // Ratio callout
+    MX.svg('rect', { x: 472, y: 80, width: 116, height: 112, rx: 8, fill: '#f8fafc', stroke: '#cbd5e1', 'stroke-width': 1.2 }, svg);
+    txt(svg, 530, 102, 'Similar \u25B3s', 'svg-cap', { 'text-anchor': 'middle' });
+    txt(svg, 530, 124, 'hs / H = k = ' + MX.fixed(k, 2), 'svg-sub', { 'text-anchor': 'middle', fill: '#7c3aed' });
+    txt(svg, 530, 146, 'hs = ' + MX.num(hs, 2) + ' cm', 'svg-sub', { 'text-anchor': 'middle', fill: '#7c3aed' });
+    txt(svg, 530, 168, 'H = ' + MX.num(H, 2) + ' cm', 'svg-sub', { 'text-anchor': 'middle', fill: '#2563eb' });
+    txt(svg, 445, 326, 'V(frustum) = V(large) \u2212 V(small)', 'svg-cap', { 'text-anchor': 'middle', fill: '#b45309' });
+
+    if (state.mode === 'cone'){
+      var vLgC = R * R * H / 3, vSmC = r * r * hs / 3, vFrC = vLgC - vSmC;
+      var lSm = Math.hypot(r, hs), lLg = Math.hypot(R, H);
+      var csaC = R * lLg - r * lSm;
+      var tsaC = csaC + R * R + r * r;
+      out.innerHTML = '<table>' +
+        '<tr><td class="hl5">Top radius <i>r</i></td><td>' + MX.num(r, 2) + ' cm</td></tr>' +
+        '<tr><td class="hl5">Removed height <i>h</i><sub>s</sub></td><td><b>' + MX.num(hs, 2) + ' cm</b></td></tr>' +
+        '<tr><td class="hl1">Full height <i>H</i></td><td><b>' + MX.num(H, 2) + ' cm</b></td></tr>' +
+        '<tr><td><i>V</i><sub>large</sub> &minus; <i>V</i><sub>small</sub></td><td>' + MX.num(vLgC, 1) + '&pi; &minus; ' + MX.num(vSmC, 1) + '&pi;</td></tr>' +
+        '<tr><th class="hl4">Frustum volume</th><th>' + MX.num(vFrC, 2) + '&pi; cm<sup>3</sup></th></tr>' +
+        '<tr><td>Curved area (CSA)</td><td>' + MX.num(csaC, 2) + '&pi; cm<sup>2</sup></td></tr>' +
+        '<tr><th>Closed TSA</th><th>' + MX.num(tsaC, 2) + '&pi; cm<sup>2</sup></th></tr>' +
+        '</table>';
+    } else {
+      var vLgP = R * R * H / 3, vSmP = r * r * hs / 3, vFrP = vLgP - vSmP;
+      var hsSm = Math.hypot(r / 2, hs), hsLg = Math.hypot(R / 2, H);
+      var latP = 2 * R * hsLg - 2 * r * hsSm;
+      var tsaP = latP + R * R + r * r;
+      out.innerHTML = '<table>' +
+        '<tr><td class="hl5">Top side <i>b</i></td><td>' + MX.num(r, 2) + ' cm</td></tr>' +
+        '<tr><td class="hl5">Removed height <i>h</i><sub>s</sub></td><td><b>' + MX.num(hs, 2) + ' cm</b></td></tr>' +
+        '<tr><td class="hl1">Full height <i>H</i></td><td><b>' + MX.num(H, 2) + ' cm</b></td></tr>' +
+        '<tr><td><i>V</i><sub>large</sub> &minus; <i>V</i><sub>small</sub></td><td>' + MX.num(vLgP, 1) + ' &minus; ' + MX.num(vSmP, 1) + '</td></tr>' +
+        '<tr><th class="hl4">Frustum volume</th><th>' + MX.num(vFrP, 2) + ' cm<sup>3</sup></th></tr>' +
+        '<tr><td>Lateral area</td><td>' + MX.num(latP, 2) + ' cm<sup>2</sup></td></tr>' +
+        '<tr><th>Closed TSA</th><th>' + MX.num(tsaP, 2) + ' cm<sup>2</sup></th></tr>' +
+        '</table>';
+    }
+  }
+}
+
+/* =========================================================
+   EXPLORATION 7.4 : SPHERE & OPEN vs SOLID HEMISPHERE LAB
+   ========================================================= */
+function ex74a(){
+  var svg = document.getElementById('ex74a');
+  var out = document.getElementById('ex74a-out');
+  var ctl = document.getElementById('ex74a-ctl');
+  var state = { r: 3, mode: 'solid' };
+
+  MX.slider(ctl, {
+    label: 'Radius <i>r</i>:', min: 1, max: 9, step: 0.5, value: 3,
+    format: function(v){ return MX.num(v, 1) + ' cm'; },
+    onInput: function(v){ state.r = v; draw(); }
+  });
+
+  var modes = [
+    ['sphere', 'Sphere (4\u03C0r\u00B2)'],
+    ['open', 'Open Hemisphere (2\u03C0r\u00B2)'],
+    ['solid', 'Solid Hemisphere (3\u03C0r\u00B2)'],
+    ['arch', 'Archimedes Cylinder (2:3)']
+  ];
+  var modeRow = MX.el('div', { 'class': 'seg' });
+  var btns = {};
+  modes.forEach(function(m){
+    var b = MX.el('button', { type: 'button', 'class': state.mode === m[0] ? 'on' : '' }, m[1]);
+    b.addEventListener('click', function(){
+      state.mode = m[0];
+      modes.forEach(function(x){ btns[x[0]].classList.toggle('on', x[0] === state.mode); });
+      draw();
+    });
+    btns[m[0]] = b;
+    modeRow.appendChild(b);
+  });
+  ctl.appendChild(modeRow);
+
+  function draw(){
+    MX.clear(svg);
+    var r = state.r, m = state.mode;
+    var cx = 148, cy = 165;
+    var Rpx = 38 + r * 7; // 45 .. 101 px
+
+    // Radial gradient for 3D shading
+    var defs = MX.svg('defs', {}, svg);
+    var rg = MX.svg('radialGradient', { id: 'sphGrad74', cx: '35%', cy: '32%', r: '70%' }, defs);
+    MX.svg('stop', { offset: '0%', 'stop-color': '#fef9c3' }, rg);
+    MX.svg('stop', { offset: '55%', 'stop-color': '#f59e0b' }, rg);
+    MX.svg('stop', { offset: '100%', 'stop-color': '#92400e' }, rg);
+
+    var bowlGrad = MX.svg('linearGradient', { id: 'bowlGrad74', x1: '0%', y1: '0%', x2: '100%', y2: '100%' }, defs);
+    MX.svg('stop', { offset: '0%', 'stop-color': '#64748b' }, bowlGrad);
+    MX.svg('stop', { offset: '100%', 'stop-color': '#cbd5e1' }, bowlGrad);
+
+    txt(svg, 16, 22, '3-D Solid Comparison', 'svg-cap');
+
+    if (m === 'sphere'){
+      MX.svg('circle', { cx: cx, cy: cy, r: Rpx, fill: 'url(#sphGrad74)', stroke: '#92400e', 'stroke-width': 1.8 }, svg);
+      MX.svg('ellipse', { cx: cx, cy: cy, rx: Rpx, ry: Rpx * 0.28, fill: 'none', stroke: '#ffffff', 'stroke-width': 1.4, 'stroke-dasharray': '5,4', opacity: 0.7 }, svg);
+      MX.svg('line', { x1: cx, y1: cy, x2: cx + Rpx, y2: cy, stroke: '#dc2626', 'stroke-width': 2.5 }, svg);
+      MX.svg('circle', { cx: cx, cy: cy, r: 3.5, fill: '#dc2626' }, svg);
+      txt(svg, cx + Rpx * 0.45, cy - 8, 'r = ' + MX.num(r, 1), 'svg-sub', { fill: '#1e293b' });
+    } else if (m === 'open' || m === 'solid'){
+      var rimY = cy - 8, ry = Rpx * 0.3;
+      // Lower hemispherical bowl
+      MX.svg('path', {
+        d: 'M' + (cx - Rpx) + ' ' + rimY + ' A' + Rpx + ' ' + Rpx + ' 0 0 0 ' + (cx + Rpx) + ' ' + rimY + ' Z',
+        fill: 'url(#sphGrad74)', stroke: '#92400e', 'stroke-width': 1.8
+      }, svg);
+      if (m === 'open'){
+        MX.svg('ellipse', { cx: cx, cy: rimY, rx: Rpx, ry: ry, fill: 'url(#bowlGrad74)', stroke: '#475569', 'stroke-width': 1.8 }, svg);
+        txt(svg, cx, rimY + 4, 'Hollow inside', 'svg-sub', { 'text-anchor': 'middle', fill: '#ffffff' });
+      } else {
+        MX.svg('ellipse', { cx: cx, cy: rimY, rx: Rpx, ry: ry, fill: '#bae6fd', stroke: '#0891b2', 'stroke-width': 2 }, svg);
+        MX.svg('line', { x1: cx, y1: rimY, x2: cx + Rpx, y2: rimY, stroke: '#dc2626', 'stroke-width': 2.2 }, svg);
+        MX.svg('circle', { cx: cx, cy: rimY, r: 3, fill: '#dc2626' }, svg);
+        txt(svg, cx, rimY - ry - 10, 'Flat circle = \u03C0r\u00B2', 'svg-cap', { 'text-anchor': 'middle', fill: '#0891b2' });
+      }
+      txt(svg, cx, rimY + Rpx + 20, 'Curved bowl = 2\u03C0r\u00B2', 'svg-sub', { 'text-anchor': 'middle', fill: '#b45309' });
+    } else {
+      // Archimedes cylinder enclosing sphere
+      var cylRy = Rpx * 0.24;
+      // Back top ellipse
+      MX.svg('ellipse', { cx: cx, cy: cy - Rpx, rx: Rpx, ry: cylRy, fill: '#e0f2fe', 'fill-opacity': 0.5, stroke: '#0891b2', 'stroke-width': 1.6 }, svg);
+      // Sphere inside
+      MX.svg('circle', { cx: cx, cy: cy, r: Rpx, fill: 'url(#sphGrad74)', 'fill-opacity': 0.85, stroke: '#92400e', 'stroke-width': 1.6 }, svg);
+      // Cylinder walls & bottom
+      MX.svg('line', { x1: cx - Rpx, y1: cy - Rpx, x2: cx - Rpx, y2: cy + Rpx, stroke: '#0891b2', 'stroke-width': 2 }, svg);
+      MX.svg('line', { x1: cx + Rpx, y1: cy - Rpx, x2: cx + Rpx, y2: cy + Rpx, stroke: '#0891b2', 'stroke-width': 2 }, svg);
+      MX.svg('path', { d: 'M' + (cx - Rpx) + ' ' + (cy + Rpx) + ' A' + Rpx + ' ' + cylRy + ' 0 0 0 ' + (cx + Rpx) + ' ' + (cy + Rpx), fill: 'none', stroke: '#0891b2', 'stroke-width': 2 }, svg);
+      MX.svg('path', { d: 'M' + (cx - Rpx) + ' ' + (cy + Rpx) + ' A' + Rpx + ' ' + cylRy + ' 0 0 1 ' + (cx + Rpx) + ' ' + (cy + Rpx), fill: 'none', stroke: '#0891b2', 'stroke-width': 1.4, 'stroke-dasharray': '4,4' }, svg);
+      // Height 2r bracket
+      MX.svg('line', { x1: cx + Rpx + 14, y1: cy - Rpx, x2: cx + Rpx + 14, y2: cy + Rpx, stroke: '#0891b2', 'stroke-width': 1.5 }, svg);
+      txt(svg, cx + Rpx + 20, cy + 4, '2r', 'lbl', { fill: '#0891b2' });
+      txt(svg, cx, cy + Rpx + cylRy + 16, 'V(sphere) : V(cyl) = 2 : 3', 'svg-cap', { 'text-anchor': 'middle', fill: '#0891b2' });
+    }
+
+    // Right panel: pi r^2 Discs breakdown
+    MX.svg('line', { x1: 295, y1: 18, x2: 295, y2: 302, stroke: '#e2e8f0', 'stroke-width': 1.5 }, svg);
+    txt(svg, 315, 22, 'Surface Area in Great Circles (\u03C0r\u00B2)', 'svg-cap');
+
+    var discs = m === 'sphere' ? 4 : (m === 'open' ? 2 : (m === 'solid' ? 3 : 4));
+    for (var i = 0; i < 4; i++){
+      var dx = 355 + i * 58, dy = 82;
+      var active = i < discs;
+      var isFlat = (m === 'solid' && i === 2);
+      MX.svg('circle', {
+        cx: dx, cy: dy, r: 22,
+        fill: !active ? '#f1f5f9' : (isFlat ? '#bae6fd' : '#fde68a'),
+        stroke: !active ? '#cbd5e1' : (isFlat ? '#0891b2' : '#b45309'),
+        'stroke-width': active ? 2 : 1.2,
+        'stroke-dasharray': active ? 'none' : '3,3'
+      }, svg);
+      txt(svg, dx, dy + 4, active ? '\u03C0r\u00B2' : '\u2014', 'svg-cap', { 'text-anchor': 'middle', fill: !active ? '#94a3b8' : (isFlat ? '#0e7490' : '#92400e') });
+      if (isFlat) txt(svg, dx, dy + 38, 'Flat base', 'svg-sub', { 'text-anchor': 'middle', fill: '#0891b2' });
+      else if (active) txt(svg, dx, dy + 38, 'Curved', 'svg-sub', { 'text-anchor': 'middle', fill: '#b45309' });
+    }
+
+    // Volume bar comparison
+    txt(svg, 315, 165, 'Volume Comparison', 'svg-cap');
+    var vSph = 4 * r * r * r / 3;
+    var vHem = 2 * r * r * r / 3;
+    var vCyl = 2 * r * r * r;
+    var rows = [
+      ['Hemisphere (2/3 \u03C0r\u00B3)', vHem / vCyl, '#d97706', MX.num(vHem, 2) + '\u03C0'],
+      ['Sphere (4/3 \u03C0r\u00B3)', vSph / vCyl, '#b45309', MX.num(vSph, 2) + '\u03C0'],
+      ['Cylinder (2 \u03C0r\u00B3)', 1, '#0891b2', MX.num(vCyl, 2) + '\u03C0']
+    ];
+    rows.forEach(function(rw, idx){
+      var y = 186 + idx * 40;
+      txt(svg, 315, y, rw[0], 'svg-sub');
+      MX.svg('rect', { x: 315, y: y + 6, width: 250, height: 14, rx: 4, fill: '#f1f5f9', stroke: '#e2e8f0' }, svg);
+      MX.svg('rect', { x: 315, y: y + 6, width: 250 * rw[1], height: 14, rx: 4, fill: rw[2] }, svg);
+      txt(svg, 570, y, rw[3], 'svg-sub', { 'text-anchor': 'end', fill: rw[2] });
+    });
+
+    var volC = (m === 'open' || m === 'solid') ? vHem : vSph;
+    var csaC = (m === 'open' || m === 'solid') ? 2 * r * r : 4 * r * r;
+    var flatC = m === 'solid' ? r * r : 0;
+    var tsaC = csaC + flatC;
+
+    out.innerHTML = '<table>' +
+      '<tr><td class="hl4">Volume</td><td><b>' + MX.num(volC, 2) + '&pi; cm<sup>3</sup></b> &nbsp;(' + MX.num(volC * Math.PI, 1) + ')</td></tr>' +
+      '<tr><td>Curved surface area</td><td>' + MX.num(csaC, 2) + '&pi; cm<sup>2</sup></td></tr>' +
+      '<tr><td class="hl6">Flat circular base</td><td>' + MX.num(flatC, 2) + '&pi; cm<sup>2</sup></td></tr>' +
+      '<tr><th>Total surface area</th><th>' + MX.num(tsaC, 2) + '&pi; cm<sup>2</sup> &nbsp;(' + MX.num(tsaC * Math.PI, 1) + ')</th></tr>' +
+      '</table>';
+  }
+}
+
+/* =========================================================
+   EXPLORATION 7.5 : SIMILAR SOLIDS (k, k^2, k^3) & EQUAL-HEIGHT
+   ========================================================= */
+function ex75a(){
+  var svg = document.getElementById('ex75a');
+  var out = document.getElementById('ex75a-out');
+  var ctl = document.getElementById('ex75a-ctl');
+  var state = { mode: 'solids', k: 2, b1: 3, b2: 6, h: 4 };
+
+  function buildControls(){
+    MX.clear(ctl);
+    var mRow = MX.el('div', { 'class': 'seg' });
+    var bSol = MX.el('button', { type: 'button', 'class': state.mode === 'solids' ? 'on' : '' }, 'Similar Solids (k, k\u00B2, k\u00B3)');
+    var bTri = MX.el('button', { type: 'button', 'class': state.mode === 'eqh' ? 'on' : '' }, 'Equal-Height \u25B3s (b\u2081 : b\u2082)');
+    bSol.addEventListener('click', function(){ state.mode = 'solids'; buildControls(); draw(); });
+    bTri.addEventListener('click', function(){ state.mode = 'eqh'; buildControls(); draw(); });
+    mRow.appendChild(bSol); mRow.appendChild(bTri);
+    ctl.appendChild(mRow);
+
+    if (state.mode === 'solids'){
+      MX.slider(ctl, {
+        label: 'Linear scale <i>k</i>:', min: 0.5, max: 3, step: 0.25, value: state.k,
+        format: function(v){ return MX.num(v, 2) + '&times;'; },
+        onInput: function(v){ state.k = v; draw(); }
+      });
+    } else {
+      MX.slider(ctl, {
+        label: 'Base <i>b</i><sub>1</sub>:', min: 2, max: 8, step: 0.5, value: state.b1,
+        format: function(v){ return MX.num(v, 1) + ' cm'; },
+        onInput: function(v){ state.b1 = v; draw(); }
+      });
+      MX.slider(ctl, {
+        label: 'Base <i>b</i><sub>2</sub>:', min: 2, max: 8, step: 0.5, value: state.b2,
+        format: function(v){ return MX.num(v, 1) + ' cm'; },
+        onInput: function(v){ state.b2 = v; draw(); }
+      });
+      MX.slider(ctl, {
+        label: 'Shared height <i>h</i>:', min: 3, max: 7, step: 0.5, value: state.h,
+        format: function(v){ return MX.num(v, 1) + ' cm'; },
+        onInput: function(v){ state.h = v; draw(); }
+      });
+    }
+  }
+
+  function drawCube(ox, oy, s, colFill, colStroke, gridN){
+    var dx = s * 0.42, dy = -s * 0.28;
+    // Front face
+    MX.svg('rect', { x: ox, y: oy - s, width: s, height: s, fill: colFill, stroke: colStroke, 'stroke-width': 1.8 }, svg);
+    // Top face
+    MX.svg('polygon', { points: ox+','+(oy-s)+' '+(ox+dx)+','+(oy-s+dy)+' '+(ox+s+dx)+','+(oy-s+dy)+' '+(ox+s)+','+(oy-s), fill: '#fef9c3', stroke: colStroke, 'stroke-width': 1.8 }, svg);
+    // Right face
+    MX.svg('polygon', { points: (ox+s)+','+(oy-s)+' '+(ox+s+dx)+','+(oy-s+dy)+' '+(ox+s+dx)+','+(oy+dy)+' '+(ox+s)+','+oy, fill: '#fcd34d', stroke: colStroke, 'stroke-width': 1.8 }, svg);
+    // Unit grid subdivisions when integer or >= 1
+    if (gridN >= 2 && gridN <= 4){
+      for (var i = 1; i < gridN; i++){
+        var f = i / gridN;
+        MX.svg('line', { x1: ox + s * f, y1: oy - s, x2: ox + s * f, y2: oy, stroke: colStroke, 'stroke-width': 0.8, opacity: 0.5 }, svg);
+        MX.svg('line', { x1: ox, y1: oy - s * f, x2: ox + s, y2: oy - s * f, stroke: colStroke, 'stroke-width': 0.8, opacity: 0.5 }, svg);
+        MX.svg('line', { x1: ox + s * f, y1: oy - s, x2: ox + s * f + dx, y2: oy - s + dy, stroke: colStroke, 'stroke-width': 0.8, opacity: 0.5 }, svg);
+        MX.svg('line', { x1: ox + dx * f, y1: oy - s + dy * f, x2: ox + s + dx * f, y2: oy - s + dy * f, stroke: colStroke, 'stroke-width': 0.8, opacity: 0.5 }, svg);
+        MX.svg('line', { x1: ox + s + dx * f, y1: oy - s + dy * f, x2: ox + s + dx * f, y2: oy + dy * f, stroke: colStroke, 'stroke-width': 0.8, opacity: 0.5 }, svg);
+        MX.svg('line', { x1: ox + s, y1: oy - s * f, x2: ox + s + dx, y2: oy - s * f + dy, stroke: colStroke, 'stroke-width': 0.8, opacity: 0.5 }, svg);
+      }
+    }
+  }
+
+  function draw(){
+    MX.clear(svg);
+    if (state.mode === 'solids'){
+      var k = state.k, k2 = k * k, k3 = k * k * k;
+      txt(svg, 16, 22, 'Similar Solids: Linear k vs. Area k\u00B2 vs. Volume k\u00B3', 'svg-cap');
+
+      var baseS = 44;
+      var scaledS = baseS * k;
+      drawCube(32, 230, baseS, '#dbeafe', '#2563eb', 1);
+      txt(svg, 32 + baseS / 2, 250, '1 unit', 'svg-sub', { 'text-anchor': 'middle', fill: '#2563eb' });
+      txt(svg, 32 + baseS / 2, 272, 'Original', 'svg-cap', { 'text-anchor': 'middle', fill: '#2563eb' });
+
+      var gridN = Math.abs(k - Math.round(k)) < 0.01 ? Math.round(k) : 1;
+      drawCube(145, 252, scaledS, '#fde68a', '#b45309', gridN);
+      txt(svg, 145 + scaledS / 2, 272, MX.num(k, 2) + ' units', 'svg-sub', { 'text-anchor': 'middle', fill: '#b45309' });
+      txt(svg, 145 + scaledS / 2, 294, 'Scaled (' + MX.num(k, 2) + '\u00D7)', 'svg-cap', { 'text-anchor': 'middle', fill: '#b45309' });
+
+      // Right bar chart
+      MX.svg('line', { x1: 365, y1: 18, x2: 365, y2: 322, stroke: '#e2e8f0', 'stroke-width': 1.5 }, svg);
+      txt(svg, 382, 22, 'Multiplier Comparison', 'svg-cap');
+      var bars = [
+        ['Length ratio (k)', k, '#2563eb'],
+        ['Surface area (k\u00B2)', k2, '#7c3aed'],
+        ['Volume (k\u00B3)', k3, '#b45309']
+      ];
+      bars.forEach(function(b, i){
+        var y = 78 + i * 74;
+        txt(svg, 382, y, b[0], 'svg-cap', { fill: b[2] });
+        MX.svg('rect', { x: 382, y: y + 10, width: 195, height: 22, rx: 5, fill: '#f1f5f9', stroke: '#e2e8f0' }, svg);
+        var w = MX.clamp((b[1] / 27) * 195, 6, 195);
+        MX.svg('rect', { x: 382, y: y + 10, width: w, height: 22, rx: 5, fill: b[2] }, svg);
+        txt(svg, 577, y, MX.num(b[1], 3) + '\u00D7', 'svg-cap', { 'text-anchor': 'end', fill: b[2] });
+      });
+
+      out.innerHTML = '<table>' +
+        '<tr><td class="hl1">Linear ratio (<i>k</i>)</td><td><b>1 : ' + MX.num(k, 2) + '</b></td></tr>' +
+        '<tr><td class="hl5">Area ratio (<i>k</i><sup>2</sup>)</td><td><b>1 : ' + MX.num(k2, 3) + '</b></td></tr>' +
+        '<tr><th class="hl4">Volume ratio (<i>k</i><sup>3</sup>)</th><th>1 : ' + MX.num(k3, 3) + '</th></tr>' +
+        '</table>';
+    } else {
+      var b1 = state.b1, b2 = state.b2, h = state.h;
+      var a1 = 0.5 * b1 * h, a2 = 0.5 * b2 * h;
+      txt(svg, 16, 22, 'Equal-Height Triangles Between Parallel Lines', 'svg-cap');
+
+      var sc = 18;
+      var yBot = 250, yTop = yBot - h * sc;
+      // Parallel lines
+      MX.svg('line', { x1: 20, y1: yTop, x2: 360, y2: yTop, stroke: '#64748b', 'stroke-width': 1.4, 'stroke-dasharray': '5,4' }, svg);
+      MX.svg('line', { x1: 20, y1: yBot, x2: 360, y2: yBot, stroke: '#64748b', 'stroke-width': 1.8 }, svg);
+
+      // Triangle 1 (left)
+      var x1L = 32, x1R = x1L + b1 * sc, x1Top = x1L + b1 * sc * 0.4;
+      MX.svg('polygon', { points: x1L+','+yBot+' '+x1R+','+yBot+' '+x1Top+','+yTop, fill: '#dbeafe', 'fill-opacity': 0.85, stroke: '#2563eb', 'stroke-width': 2 }, svg);
+      MX.svg('line', { x1: x1Top, y1: yTop, x2: x1Top, y2: yBot, stroke: '#dc2626', 'stroke-width': 1.6, 'stroke-dasharray': '4,3' }, svg);
+      txt(svg, (x1L + x1R) / 2, yBot + 18, 'b\u2081 = ' + MX.num(b1, 1), 'svg-sub', { 'text-anchor': 'middle', fill: '#2563eb' });
+      txt(svg, (x1L + x1R) / 2, (yTop + yBot) / 2 + 12, 'A\u2081', 'lbl', { 'text-anchor': 'middle', fill: '#2563eb' });
+
+      // Triangle 2 (right, slightly offset)
+      var x2L = 195, x2R = x2L + b2 * sc, x2Top = x2L + b2 * sc * 0.65;
+      MX.svg('polygon', { points: x2L+','+yBot+' '+x2R+','+yBot+' '+x2Top+','+yTop, fill: '#fde68a', 'fill-opacity': 0.85, stroke: '#b45309', 'stroke-width': 2 }, svg);
+      MX.svg('line', { x1: x2Top, y1: yTop, x2: x2Top, y2: yBot, stroke: '#dc2626', 'stroke-width': 1.6, 'stroke-dasharray': '4,3' }, svg);
+      txt(svg, (x2L + x2R) / 2, yBot + 18, 'b\u2082 = ' + MX.num(b2, 1), 'svg-sub', { 'text-anchor': 'middle', fill: '#b45309' });
+      txt(svg, (x2L + x2R) / 2, (yTop + yBot) / 2 + 12, 'A\u2082', 'lbl', { 'text-anchor': 'middle', fill: '#b45309' });
+
+      // Height bracket
+      MX.svg('line', { x1: 22, y1: yTop, x2: 22, y2: yBot, stroke: '#dc2626', 'stroke-width': 1.6 }, svg);
+      txt(svg, 10, (yTop + yBot) / 2 + 4, 'h', 'lbl', { fill: '#dc2626' });
+
+      // Right panel: ratio comparison
+      MX.svg('line', { x1: 382, y1: 18, x2: 382, y2: 322, stroke: '#e2e8f0', 'stroke-width': 1.5 }, svg);
+      txt(svg, 398, 22, 'Why NOT squared?', 'svg-cap');
+      txt(svg, 398, 56, 'A\u2081 / A\u2082 = (\u00BD b\u2081 h) / (\u00BD b\u2082 h)', 'svg-sub');
+      txt(svg, 398, 82, '= b\u2081 / b\u2082 = ' + MX.num(b1 / b2, 2), 'svg-cap', { fill: '#16a34a' });
+      txt(svg, 398, 128, 'Common height h cancels!', 'svg-sub', { fill: '#dc2626' });
+      txt(svg, 398, 152, '(b\u2081 / b\u2082)\u00B2 would be ' + MX.num((b1 / b2) * (b1 / b2), 2), 'svg-sub', { fill: '#94a3b8' });
+
+      // Visual area bar
+      var sumA = a1 + a2;
+      MX.svg('rect', { x: 398, y: 195, width: 180 * (a1 / sumA), height: 26, fill: '#2563eb' }, svg);
+      MX.svg('rect', { x: 398 + 180 * (a1 / sumA), y: 195, width: 180 * (a2 / sumA), height: 26, fill: '#b45309' }, svg);
+      txt(svg, 488, 240, 'A\u2081 : A\u2082 = ' + MX.num(b1, 1) + ' : ' + MX.num(b2, 1), 'svg-cap', { 'text-anchor': 'middle' });
+
+      out.innerHTML = '<table>' +
+        '<tr><td class="hl1">Area(&triangle;<sub>1</sub>)</td><td>' + MX.num(a1, 2) + ' cm<sup>2</sup></td></tr>' +
+        '<tr><td class="hl4">Area(&triangle;<sub>2</sub>)</td><td>' + MX.num(a2, 2) + ' cm<sup>2</sup></td></tr>' +
+        '<tr><th>Area ratio <i>A</i><sub>1</sub> : <i>A</i><sub>2</sub></th><th>' + MX.num(b1 / b2, 2) + ' : 1 &nbsp;(= <i>b</i><sub>1</sub> : <i>b</i><sub>2</sub>)</th></tr>' +
+        '</table>';
+    }
+  }
+
+  buildControls();
+  draw();
+}
+
+/* =========================================================
+   QUIZZES (4 items per section, balanced answer indices 0,1,2,3)
+   ========================================================= */
+function quizzes(){
+  /* Section 7.1 Quiz — answers: 1, 3, 0, 2 */
+  MX.quiz('q7-1', [
+    { level: 1,
+      question_html: 'A right pyramid has a rectangular base measuring <span class="math">9 cm &times; 4 cm</span> and a vertical height of <span class="math">10 cm</span>. Find its volume.',
+      options: ['360 cm<sup>3</sup>', '120 cm<sup>3</sup>', '180 cm<sup>3</sup>', '60 cm<sup>3</sup>'],
+      answer: 1,
+      solution_html: 'Volume <span class="math"><i>V</i> = <span class="frac"><span>1</span><span>3</span></span> &times; (9 &times; 4) &times; 10 = <span class="frac"><span>1</span><span>3</span></span> &times; 36 &times; 10 = 120 cm<sup>3</sup></span>.' },
+    { level: 1,
+      question_html: 'A right square pyramid has base side <span class="math">10 cm</span> and slant height <span class="math">13 cm</span>. Find its vertical height <span class="math"><i>h</i></span>.',
+      options: ['8 cm', '10.5 cm', '13.9 cm', '12 cm'],
+      answer: 3,
+      solution_html: 'Half of the base side is <span class="math"><span class="frac"><span>10</span><span>2</span></span> = 5 cm</span>. By Pythagoras&rsquo; theorem, <span class="math"><i>h</i> = <span class="sqrt">&radic;<span>13<sup>2</sup> &minus; 5<sup>2</sup></span></span> = <span class="sqrt">&radic;<span>144</span></span> = 12 cm</span>.' },
+    { level: 2,
+      question_html: 'Find the total surface area of the right square pyramid in Q2 (base side <span class="math">10 cm</span>, slant height <span class="math">13 cm</span>).',
+      options: ['360 cm<sup>2</sup>', '260 cm<sup>2</sup>', '230 cm<sup>2</sup>', '400 cm<sup>2</sup>'],
+      answer: 0,
+      solution_html: 'Base area <span class="math">= 10<sup>2</sup> = 100 cm<sup>2</sup></span>. Four lateral triangles <span class="math">= 4 &times; <span class="frac"><span>1</span><span>2</span></span>(10)(13) = 260 cm<sup>2</sup></span>. Total surface area <span class="math">= 100 + 260 = 360 cm<sup>2</sup></span>.' },
+    { level: 2,
+      question_html: 'A regular square pyramid has base side <span class="math">12 cm</span> and vertical height <span class="math">8 cm</span>. Find the length of a <b>slant edge</b>, correct to 3 significant figures.',
+      options: ['10.0 cm', '14.4 cm', '11.7 cm', '12.8 cm'],
+      answer: 2,
+      solution_html: 'Slant height <span class="math"><i>h</i><sub>s</sub> = <span class="sqrt">&radic;<span>8<sup>2</sup> + 6<sup>2</sup></span></span> = 10 cm</span>. Then slant edge <span class="math"><i>e</i> = <span class="sqrt">&radic;<span>10<sup>2</sup> + 6<sup>2</sup></span></span> = <span class="sqrt">&radic;<span>136</span></span> &approx; 11.7 cm</span>.' }
+  ]);
+
+  /* Section 7.2 Quiz — answers: 2, 0, 3, 1 */
+  MX.quiz('q7-2', [
+    { level: 1,
+      question_html: 'A right circular cone has base radius <span class="math">5 cm</span> and vertical height <span class="math">12 cm</span>. Find its volume in terms of <span class="math">&pi;</span>.',
+      options: ['60&pi; cm<sup>3</sup>', '300&pi; cm<sup>3</sup>', '100&pi; cm<sup>3</sup>', '120&pi; cm<sup>3</sup>'],
+      answer: 2,
+      solution_html: 'Volume <span class="math"><i>V</i> = <span class="frac"><span>1</span><span>3</span></span>&pi;(5<sup>2</sup>)(12) = 100&pi; cm<sup>3</sup></span>.' },
+    { level: 1,
+      question_html: 'For the same cone (<span class="math"><i>r</i> = 5 cm</span>, <span class="math"><i>h</i> = 12 cm</span>), find its curved surface area in terms of <span class="math">&pi;</span>.',
+      options: ['65&pi; cm<sup>2</sup>', '60&pi; cm<sup>2</sup>', '90&pi; cm<sup>2</sup>', '130&pi; cm<sup>2</sup>'],
+      answer: 0,
+      solution_html: 'Slant height <span class="math"><i>l</i> = <span class="sqrt">&radic;<span>5<sup>2</sup> + 12<sup>2</sup></span></span> = 13 cm</span>. Curved surface area <span class="math">= &pi;<i>rl</i> = &pi;(5)(13) = 65&pi; cm<sup>2</sup></span>.' },
+    { level: 2,
+      question_html: 'A circular sector of radius <span class="math">10 cm</span> and central angle <span class="math">144&deg;</span> is rolled into a right circular cone. Find the base radius <span class="math"><i>r</i></span> of the cone.',
+      options: ['2.5 cm', '6 cm', '5 cm', '4 cm'],
+      answer: 3,
+      solution_html: '<span class="math"><span class="frac"><span><i>r</i></span><span><i>l</i></span></span> = <span class="frac"><span>&theta;</span><span>360&deg;</span></span> &rArr; <i>r</i> = 10 &times; <span class="frac"><span>144&deg;</span><span>360&deg;</span></span> = 4 cm</span>.' },
+    { level: 2,
+      question_html: 'The total surface area of a solid right circular cone of base radius <span class="math">6 cm</span> is <span class="math">96&pi; cm<sup>2</sup></span>. Find its vertical height <span class="math"><i>h</i></span>.',
+      options: ['10 cm', '8 cm', '12 cm', '16 cm'],
+      answer: 1,
+      solution_html: '<span class="math">&pi;(6)<i>l</i> + &pi;(6<sup>2</sup>) = 96&pi; &rArr; 6<i>l</i> = 60 &rArr; <i>l</i> = 10 cm</span>. Then <span class="math"><i>h</i> = <span class="sqrt">&radic;<span>10<sup>2</sup> &minus; 6<sup>2</sup></span></span> = 8 cm</span>.' }
+  ]);
+
+  /* Section 7.3 Quiz — answers: 3, 1, 2, 0 */
+  MX.quiz('q7-3', [
+    { level: 1,
+      question_html: 'A frustum of a right circular cone has upper radius <span class="math">4 cm</span>, lower radius <span class="math">8 cm</span>, and frustum height <span class="math">6 cm</span>. Find the vertical height <span class="math"><i>h</i><sub>small</sub></span> of the small cone removed from the top.',
+      options: ['2 cm', '3 cm', '4 cm', '6 cm'],
+      answer: 3,
+      solution_html: 'By similar triangles, <span class="math"><span class="frac"><span><i>h</i><sub>small</sub></span><span><i>h</i><sub>small</sub> + 6</span></span> = <span class="frac"><span>4</span><span>8</span></span> = <span class="frac"><span>1</span><span>2</span></span> &rArr; 2<i>h</i><sub>small</sub> = <i>h</i><sub>small</sub> + 6 &rArr; <i>h</i><sub>small</sub> = 6 cm</span>.' },
+    { level: 1,
+      question_html: 'Using the cone frustum in Q1 (<span class="math"><i>r</i> = 4 cm</span>, <span class="math"><i>R</i> = 8 cm</span>, frustum height <span class="math">6 cm</span>), find the volume of the frustum in terms of <span class="math">&pi;</span>.',
+      options: ['256&pi; cm<sup>3</sup>', '224&pi; cm<sup>3</sup>', '288&pi; cm<sup>3</sup>', '192&pi; cm<sup>3</sup>'],
+      answer: 1,
+      solution_html: 'Full height <span class="math"><i>H</i> = 6 + 6 = 12 cm</span>. Volume <span class="math">= <span class="frac"><span>1</span><span>3</span></span>&pi;(8<sup>2</sup>)(12) &minus; <span class="frac"><span>1</span><span>3</span></span>&pi;(4<sup>2</sup>)(6) = 256&pi; &minus; 32&pi; = 224&pi; cm<sup>3</sup></span>.' },
+    { level: 2,
+      question_html: 'A frustum of a right square pyramid has upper base side <span class="math">6 cm</span>, lower base side <span class="math">12 cm</span>, and each lateral trapezium face has slant height <span class="math">5 cm</span>. Find its <b>total surface area</b>.',
+      options: ['180 cm<sup>2</sup>', '324 cm<sup>2</sup>', '360 cm<sup>2</sup>', '288 cm<sup>2</sup>'],
+      answer: 2,
+      solution_html: 'Upper base <span class="math">= 36 cm<sup>2</sup></span>; lower base <span class="math">= 144 cm<sup>2</sup></span>; 4 lateral trapezia <span class="math">= 4 &times; <span class="frac"><span>1</span><span>2</span></span>(6 + 12)(5) = 180 cm<sup>2</sup></span>. Total <span class="math">= 36 + 144 + 180 = 360 cm<sup>2</sup></span>.' },
+    { level: 2,
+      question_html: 'A cone frustum has upper radius <span class="math">3 cm</span>, lower radius <span class="math">6 cm</span>, and frustum slant height <span class="math">5 cm</span>. Find its <b>curved surface area</b> in terms of <span class="math">&pi;</span>.',
+      options: ['45&pi; cm<sup>2</sup>', '30&pi; cm<sup>2</sup>', '60&pi; cm<sup>2</sup>', '90&pi; cm<sup>2</sup>'],
+      answer: 0,
+      solution_html: '<span class="math"><span class="frac"><span><i>l</i><sub>small</sub></span><span><i>l</i><sub>small</sub> + 5</span></span> = <span class="frac"><span>3</span><span>6</span></span> = <span class="frac"><span>1</span><span>2</span></span> &rArr; <i>l</i><sub>small</sub> = 5 cm</span> and <span class="math"><i>L</i> = 10 cm</span>. <span class="math">CSA = &pi;(6)(10) &minus; &pi;(3)(5) = 45&pi; cm<sup>2</sup></span>.' }
+  ]);
+
+  /* Section 7.4 Quiz — answers: 0, 2, 1, 3 */
+  MX.quiz('q7-4', [
+    { level: 1,
+      question_html: 'Find the volume of a sphere of radius <span class="math">3 cm</span> in terms of <span class="math">&pi;</span>.',
+      options: ['36&pi; cm<sup>3</sup>', '12&pi; cm<sup>3</sup>', '27&pi; cm<sup>3</sup>', '108&pi; cm<sup>3</sup>'],
+      answer: 0,
+      solution_html: 'Volume <span class="math"><i>V</i> = <span class="frac"><span>4</span><span>3</span></span>&pi;(3<sup>3</sup>) = <span class="frac"><span>4</span><span>3</span></span>&pi;(27) = 36&pi; cm<sup>3</sup></span>.' },
+    { level: 1,
+      question_html: 'Find the <b>total surface area</b> of a <b>solid hemisphere</b> of radius <span class="math">4 cm</span> in terms of <span class="math">&pi;</span>.',
+      options: ['16&pi; cm<sup>2</sup>', '32&pi; cm<sup>2</sup>', '48&pi; cm<sup>2</sup>', '64&pi; cm<sup>2</sup>'],
+      answer: 2,
+      solution_html: 'A solid hemisphere includes both the curved dome (<span class="math">2&pi;<i>r</i><sup>2</sup></span>) and flat circular face (<span class="math">&pi;<i>r</i><sup>2</sup></span>): <span class="math">TSA = 3&pi;(4<sup>2</sup>) = 48&pi; cm<sup>2</sup></span>.' },
+    { level: 2,
+      question_html: 'The surface area of a sphere is <span class="math">144&pi; cm<sup>2</sup></span>. Find its volume in terms of <span class="math">&pi;</span>.',
+      options: ['144&pi; cm<sup>3</sup>', '288&pi; cm<sup>3</sup>', '216&pi; cm<sup>3</sup>', '864&pi; cm<sup>3</sup>'],
+      answer: 1,
+      solution_html: '<span class="math">4&pi;<i>r</i><sup>2</sup> = 144&pi; &rArr; <i>r</i><sup>2</sup> = 36 &rArr; <i>r</i> = 6 cm</span>. Then <span class="math"><i>V</i> = <span class="frac"><span>4</span><span>3</span></span>&pi;(6<sup>3</sup>) = 288&pi; cm<sup>3</sup></span>.' },
+    { level: 2,
+      question_html: 'A solid metal sphere of radius <span class="math">6 cm</span> is melted and recast into identical small solid spheres of radius <span class="math">1.5 cm</span>. How many small spheres can be formed?',
+      options: ['4', '16', '32', '64'],
+      answer: 3,
+      solution_html: 'Ratio of radii <span class="math">= <span class="frac"><span>6</span><span>1.5</span></span> = 4</span>. By similarity, number of small spheres <span class="math">= 4<sup>3</sup> = 64</span>.' }
+  ]);
+
+  /* Section 7.5 Quiz — answers: 2, 1, 3, 0 */
+  MX.quiz('q7-5', [
+    { level: 1,
+      question_html: 'Two similar cones have slant heights <span class="math">6 cm</span> and <span class="math">10 cm</span>. What is the ratio of their total surface areas?',
+      options: ['3 : 5', '6 : 10', '9 : 25', '27 : 125'],
+      answer: 2,
+      solution_html: 'Linear ratio <span class="math">= 6 : 10 = 3 : 5</span>. Area ratio <span class="math">= 3<sup>2</sup> : 5<sup>2</sup> = 9 : 25</span>.' },
+    { level: 1,
+      question_html: 'Two similar solid cylinders have volumes <span class="math">24 cm<sup>3</sup></span> and <span class="math">192 cm<sup>3</sup></span>. If the height of the smaller cylinder is <span class="math">5 cm</span>, find the height of the larger cylinder.',
+      options: ['40 cm', '10 cm', '20 cm', '15 cm'],
+      answer: 1,
+      solution_html: 'Volume ratio <span class="math">= <span class="frac"><span>192</span><span>24</span></span> = 8 = 2<sup>3</sup></span>, so the linear scale factor is <span class="math">2</span>. Larger height <span class="math">= 5 &times; 2 = 10 cm</span>.' },
+    { level: 2,
+      question_html: 'In <span class="math">&triangle;<i>ABC</i></span>, <span class="math"><i>D</i></span> lies on <span class="math"><i>AB</i></span> and <span class="math"><i>E</i></span> lies on <span class="math"><i>AC</i></span> with <span class="math"><i>DE</i> // <i>BC</i></span> and <span class="math"><i>AD</i> : <i>DB</i> = 3 : 2</span>. Find <span class="math">Area(&triangle;<i>ADE</i>) : Area(trapezium <i>BCED</i>)</span>.',
+      options: ['9 : 25', '3 : 2', '9 : 4', '9 : 16'],
+      answer: 3,
+      solution_html: '<span class="math">&triangle;<i>ADE</i> ~ &triangle;<i>ABC</i></span> with <span class="math"><i>AD</i> : <i>AB</i> = 3 : 5</span>, so <span class="math">Area(&triangle;<i>ADE</i>) : Area(&triangle;<i>ABC</i>) = 9 : 25</span>. Hence <span class="math">Area(&triangle;<i>ADE</i>) : Area(trapezium <i>BCED</i>) = 9 : (25 &minus; 9) = 9 : 16</span>.' },
+    { level: 2,
+      question_html: 'Two triangles <span class="math">&triangle;<i>PQR</i></span> and <span class="math">&triangle;<i>STU</i></span> have the <b>same height</b> <span class="math">8 cm</span>. If their bases are <span class="math"><i>QR</i> = 5 cm</span> and <span class="math"><i>TU</i> = 15 cm</span>, find <span class="math">Area(&triangle;<i>PQR</i>) : Area(&triangle;<i>STU</i>)</span>.',
+      options: ['1 : 3', '1 : 9', '1 : 6', '1 : 27'],
+      answer: 0,
+      solution_html: 'Because the two triangles share the same height, their area ratio equals their base ratio: <span class="math">5 : 15 = 1 : 3</span> (do not square the ratio!).' }
+  ]);
+}
+
+[ex71a, ex72a, ex73a, ex74a, ex75a, quizzes].forEach(function(f){
+  try { f(); } catch (e) { MX.reportError(f.name + ': ' + e.message); }
+});
+})();
+</script>
+</body>
+</html>

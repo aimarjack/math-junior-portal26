@@ -1,0 +1,2214 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<script>(function(){try{var t=localStorage.getItem('f2math:theme');if(t==='light'||t==='dark'){document.querySelector('meta[name="color-scheme"]').content=t;}}catch(e){}})();</script>
+<title>Chapter 11 – Measures of Central Tendency | S3 Mathematics Interactive</title>
+<meta name="description" content="Secondary 3 Chapter 11: Mean, median, mode and modal class, uses and abuses of averages, effects of linear data changes (NF), and weighted means.">
+<style>
+/* =====================================================================
+   F2 MATH INTERACTIVE — SHARED DESIGN SYSTEM v1
+   Keep this <style> block IDENTICAL in every chapter (copy verbatim).
+   Chapter-specific CSS goes in a SECOND <style> block below it.
+   ===================================================================== */
+:root{
+  color-scheme:light dark;
+  accent-color:var(--explore);
+  --bg:#f5f7fb;--bg:light-dark(#f5f7fb,#0b1120);
+  --card:#ffffff;--card:light-dark(#ffffff,#131c31);
+  --surface:#ffffff;--surface:light-dark(#ffffff,#1a243b);
+  --surface-2:#f8fafc;--surface-2:light-dark(#f8fafc,#162033);
+  --ink:#1e293b;--ink:light-dark(#1e293b,#e2e8f0);
+  --muted:#64748b;--muted:light-dark(#64748b,#94a3b8);
+  --line:#e2e8f0;--line:light-dark(#e2e8f0,#293548);
+  --border-strong:#cbd5e1;--border-strong:light-dark(#cbd5e1,#3b4a64);
+  --nav-bg:rgba(255,255,255,.96);--nav-bg:light-dark(rgba(255,255,255,.96),rgba(19,28,49,.94));
+  --brand:#2563eb;--brand:light-dark(#2563eb,#60a5fa);
+  --brand-btn:#2563eb;--brand-btn:light-dark(#2563eb,#1d4ed8);
+  --brand-ink:#1e40af;--brand-ink:light-dark(#1e40af,#93c5fd);
+  --tint:#eff6ff;--tint:light-dark(#eff6ff,#172554);
+  --ok:#15803d;--ok:light-dark(#15803d,#4ade80);
+  --ok-bg:#dcfce7;--ok-bg:light-dark(#dcfce7,#14532d);
+  --bad:#b91c1c;--bad:light-dark(#b91c1c,#f87171);
+  --bad-bg:#fee2e2;--bad-bg:light-dark(#fee2e2,#450a0a);
+  --warn:#b45309;--warn:light-dark(#b45309,#fbbf24);
+  --warn-bg:#fef3c7;--warn-bg:light-dark(#fef3c7,#451a03);
+  --explore:#7c3aed;--explore:light-dark(#7c3aed,#a78bfa);
+  --explore-btn:#7c3aed;--explore-btn:light-dark(#7c3aed,#6d28d9);
+  --explore-bg:#f5f3ff;--explore-bg:light-dark(#f5f3ff,#1e1635);
+  --explore-border:#ddd6fe;--explore-border:light-dark(#ddd6fe,#4c1d95);
+  --think-border:#e9d5ff;--think-border:light-dark(#e9d5ff,#5b21b6);
+  --ggb:#0f766e;--ggb:light-dark(#0f766e,#2dd4bf);
+  --ggb-btn:#0f766e;--ggb-btn:light-dark(#0f766e,#0f766e);
+  --ggb-bg:#f0fdfa;--ggb-bg:light-dark(#f0fdfa,#0d2b2a);
+  --ggb-border:#99f6e4;--ggb-border:light-dark(#99f6e4,#115e59);
+  --lv1-bg:#e0f2fe;--lv1-bg:light-dark(#e0f2fe,#0c4a6e);
+  --lv1-ink:#075985;--lv1-ink:light-dark(#075985,#bae6fd);
+  --lv2-bg:#fae8ff;--lv2-bg:light-dark(#fae8ff,#581c87);
+  --lv2-ink:#86198f;--lv2-ink:light-dark(#86198f,#f5d0fe);
+  --c1:#2563eb;--c2:#dc2626;--c3:#16a34a;--c4:#d97706;--c5:#7c3aed;--c6:#0891b2;
+  --ch:#2563eb;--ch2:#7c3aed;
+  --radius:14px;
+  --shadow:0 1px 2px rgba(15,23,42,.06),0 6px 20px rgba(15,23,42,.06);
+  --shadow:light-dark(0 1px 2px rgba(15,23,42,.06),0 6px 20px rgba(15,23,42,.06),0 1px 3px rgba(0,0,0,.45),0 8px 24px rgba(0,0,0,.4));
+}
+:root:has(> head > meta[name="color-scheme"][content="dark"]){color-scheme:dark}
+:root:has(> head > meta[name="color-scheme"][content="light"]){color-scheme:light}
+*{box-sizing:border-box}
+html{scroll-padding-top:70px;font-size:100%}
+@media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+body{margin:0;font-family:"Segoe UI",system-ui,-apple-system,"Noto Sans TC","Microsoft JhengHei",sans-serif;background:var(--bg);color:var(--ink);line-height:1.65}
+a{color:var(--brand)}
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible,[tabindex]:focus-visible{outline:2.5px solid var(--brand);outline-offset:2px}
+.skip-link{position:fixed;left:-9999px;top:8px;z-index:100;background:var(--brand-btn);color:#fff;padding:8px 14px;border-radius:10px;text-decoration:none;font-weight:600}
+.skip-link:focus-visible{left:12px}
+.wrap{max-width:1080px;margin:0 auto;padding:0 18px}
+h1,h2,h3,h4{line-height:1.3;margin:0 0 .5em}
+h1,h2,h3{text-wrap:balance}
+p{margin:.5em 0}
+.hero .lead,.obj,.concept p,.explore .task,.think{text-wrap:pretty}
+/* ---------- top bar & hero ---------- */
+.top{background:#0f172a;color:#e2e8f0;font-size:.85rem}
+.top-in{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:44px;flex-wrap:wrap;padding:6px 0}
+.top a{color:#e2e8f0;text-decoration:none}
+.top a:hover{text-decoration:underline}
+.tools{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.prog-pill{background:rgba(255,255,255,.12);border-radius:999px;padding:2px 10px;white-space:nowrap}
+.hero{background:linear-gradient(135deg,var(--ch),var(--ch2));color:#fff;padding:34px 0 30px}
+.hero .kicker{opacity:.85;font-size:.85rem;letter-spacing:.04em;text-transform:uppercase;margin:0}
+.hero h1{font-size:2rem;margin:.2em 0 .3em}
+.hero .zh{font-weight:500;opacity:.85;font-size:.75em;margin-left:.4em}
+.hero .lead{max-width:760px;opacity:.95}
+.objectives{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.25);border-radius:var(--radius);padding:12px 18px;margin-top:16px}
+.objectives h3{font-size:1rem;margin:0 0 .3em}
+.objectives ul{margin:0;padding-left:1.2em}
+/* ---------- section nav ---------- */
+.secnav{position:sticky;top:0;z-index:20;background:var(--nav-bg);backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
+.secnav .wrap{display:flex;gap:6px;overflow-x:auto;padding-top:8px;padding-bottom:8px;scrollbar-width:thin}
+#secnav-in{scroll-target-group:auto}
+.secnav a{flex:0 0 auto;text-decoration:none;color:var(--muted);font-size:.85rem;padding:5px 12px;border-radius:999px;border:1px solid var(--line);background:var(--surface);white-space:nowrap}
+.secnav a:hover{color:var(--ink);border-color:var(--border-strong)}
+.secnav a:is(:target-current,.on){background:var(--ch);border-color:var(--ch);color:#fff}
+/* ---------- sections ---------- */
+main{padding:22px 0 40px}
+.sec{background:var(--card);border-radius:var(--radius);box-shadow:var(--shadow);padding:24px 26px;margin:0 0 26px}
+main>.sec:not(:first-child){content-visibility:auto;contain-intrinsic-size:auto 48rem}
+.sec-head{display:flex;align-items:center;gap:12px;border-bottom:2px solid var(--line);padding-bottom:10px;margin-bottom:12px}
+.sec-no{background:var(--ch);color:#fff;font-weight:700;border-radius:10px;padding:4px 10px;font-size:1.05rem}
+.sec-head h2{margin:0;font-size:1.45rem}
+.obj{color:var(--muted);font-size:.92rem;margin-top:0}
+.sub{margin-top:22px}
+.sub>h3{font-size:1.15rem;display:flex;align-items:center;gap:8px}
+.tag{display:inline-grid;place-items:center;width:1.7em;height:1.7em;border-radius:8px;background:var(--tint);color:var(--brand-ink);font-size:.85em}
+/* ---------- content boxes ---------- */
+.concept{background:var(--tint);border-left:5px solid var(--brand);border-radius:10px;padding:12px 16px;margin:12px 0}
+.concept h4{color:var(--brand-ink);margin:0 0 .3em;font-size:1rem}
+.concept h4::before{content:"\1F4A1  "}
+.note{background:var(--warn-bg);border-left:5px solid var(--warn);border-radius:10px;padding:10px 16px;margin:12px 0;font-size:.95rem}
+.example{border:1px dashed var(--border-strong);border-radius:10px;padding:12px 16px;margin:12px 0}
+.example h4{margin:0 0 .3em;font-size:1rem}
+.explore{container-type:inline-size;background:var(--explore-bg);border:1px solid var(--explore-border);border-radius:var(--radius);padding:16px 18px;margin:16px 0}
+.explore>h4{color:var(--explore);margin:0 0 .3em;font-size:1.05rem}
+.explore>h4::before{content:"\1F50D  "}
+.explore .task{margin-top:0}
+.think{background:var(--surface);border-radius:10px;padding:8px 12px;border:1px solid var(--think-border);font-size:.95rem}
+.think::before{content:"\1F914  Think: ";font-weight:600;color:var(--explore)}
+.stage{margin:12px 0;display:flex;flex-wrap:wrap;gap:14px;align-items:flex-start}
+.stage svg,.stage canvas{width:100%;max-width:640px;height:auto;background:#ffffff;color:#1e293b;border:1px solid var(--line);border-radius:10px;touch-action:none;user-select:none;-webkit-user-select:none}
+.stage .side{flex:1 1 220px;min-width:200px}
+@container (max-width:560px){.stage{flex-direction:column}.stage .side{width:100%}}
+.controls{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;margin:10px 0}
+.slider{display:flex;align-items:center;gap:8px;font-size:.95rem}
+.sl-lab{white-space:nowrap}
+.slider input[type=range]{width:145px;max-width:100%;accent-color:var(--explore)}
+.sl-val{min-width:3.2em;font-weight:600;font-variant-numeric:tabular-nums;white-space:nowrap}
+.readout{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:10px 14px;font-variant-numeric:tabular-nums;margin:8px 0}
+.readout table{border-collapse:collapse}
+.readout td,.readout th{padding:3px 10px;border-bottom:1px solid var(--line);text-align:left}
+.btn{font:inherit;font-size:.9rem;cursor:pointer;border:1px solid var(--brand-btn);background:var(--brand-btn);color:#fff;border-radius:9px;padding:6px 14px;text-decoration:none;display:inline-flex;align-items:center;gap:6px}
+.btn:hover{filter:brightness(1.08)}
+.btn.ghost{background:var(--surface);color:var(--brand)}
+.btn.sm{padding:2px 9px;font-size:.8rem}
+.top .btn.ghost{background:transparent;color:#e2e8f0;border-color:#475569}
+input[type=number],input[type=text],select{font:inherit;padding:5px 8px;border:1px solid var(--border-strong);border-radius:8px;background:var(--surface);color:var(--ink)}
+input[type=number]{width:7em}
+.ok-text{color:var(--ok);font-weight:600}.bad-text{color:var(--bad);font-weight:600}
+.pill{display:inline-block;padding:1px 9px;border-radius:999px;background:var(--tint);color:var(--brand-ink);font-size:.82rem}
+details.hint{margin:8px 0;background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:6px 12px}
+details.hint summary{cursor:pointer;font-weight:600;color:var(--brand-ink)}
+@media (prefers-reduced-motion:no-preference){
+  details.hint::details-content{interpolate-size:allow-keywords;block-size:0;overflow:clip;transition:block-size .22s ease,content-visibility .22s allow-discrete}
+  details.hint[open]::details-content{block-size:auto}
+}
+table.data{border-collapse:collapse;margin:8px 0;background:var(--surface)}
+table.data th,table.data td{border:1px solid var(--border-strong);padding:4px 10px;text-align:center}
+table.data th{background:var(--surface-2)}
+/* ---------- SVG drawing conventions ---------- */
+.handle{fill:var(--brand);stroke:#fff;stroke-width:2.5;cursor:grab;filter:drop-shadow(0 1px 2px rgba(0,0,0,.35))}
+.handle:hover{fill:var(--brand-ink)}
+.handle.dragging{cursor:grabbing}
+.lbl{font:600 15px "Times New Roman",serif;font-style:italic;fill:#1e293b;pointer-events:none}
+.lbl-s{font:13px "Segoe UI",sans-serif;fill:#64748b;pointer-events:none}
+.gridline{stroke:#eef2f7;stroke-width:1}
+.axis{stroke:#94a3b8;stroke-width:1.3}
+/* ---------- PURE HTML MATH TYPOGRAPHY ---------- */
+.math{font-family:"Cambria Math","Cambria","Times New Roman",serif;font-size:1.06em;white-space:nowrap}
+.math i,i.v{font-family:"Times New Roman",serif;font-style:italic}
+.eq{display:block;text-align:center;margin:.7em 0;font-family:"Cambria Math","Cambria","Times New Roman",serif;font-size:1.12em;line-height:2}
+.frac{display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;margin:0 .12em;line-height:1.2;font-size:.95em}
+.frac>span{display:block;padding:0 .25em;text-align:center}
+.frac>span:first-child{border-bottom:1.5px solid currentColor}
+.sqrt{white-space:nowrap}
+.sqrt>span{border-top:1.5px solid currentColor;padding:0 .12em;margin-left:.05em}
+.box{display:inline-block;min-width:1.6em;border:1.5px dashed var(--border-strong);border-radius:4px;text-align:center;padding:0 .2em}
+.hl1{color:var(--c1);font-weight:600}.hl2{color:var(--c2);font-weight:600}.hl3{color:var(--c3);font-weight:600}.hl4{color:var(--c4);font-weight:600}
+/* ---------- GeoGebra cards ---------- */
+.ggb-card{background:var(--ggb-bg);border:1px solid var(--ggb-border);border-radius:var(--radius);padding:14px 16px;margin:16px 0}
+.ggb-head{display:flex;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:4px}
+.ggb-badge{background:var(--ggb-btn);color:#fff;font-size:.72rem;font-weight:700;letter-spacing:.04em;border-radius:6px;padding:2px 7px;text-transform:uppercase}
+.ggb-by{color:var(--muted);font-size:.85rem}
+.ggb-task{font-size:.95rem}
+.ggb-actions{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:8px}
+.ggb-card .btn{background:var(--ggb-btn);border-color:var(--ggb-btn);color:#fff}
+.ggb-card .btn.ghost{background:var(--surface);color:var(--ggb)}
+.ggb-note{color:var(--muted);font-size:.8rem}
+.ggb-frame{margin-top:12px;overflow:hidden;background:#ffffff;border:1px solid var(--line);border-radius:10px;position:relative;max-width:100%}
+.ggb-frame iframe{display:block;border:0;max-width:none;transform-origin:0 0}
+.ggb-scale-note{font-size:.78rem;color:var(--muted);margin-top:6px}
+/* ---------- Quick-check quiz ---------- */
+.quiz{border:1px solid var(--line);border-radius:var(--radius);padding:14px 16px;margin:18px 0;background:var(--surface-2)}
+.quiz-head{font-weight:700;color:var(--ok);margin-bottom:6px}
+.q-item{border-top:1px solid var(--line);padding:12px 0}
+.q-item:first-of-type{border-top:0}
+.q-top{display:flex;gap:8px;align-items:center;margin-bottom:4px}
+.q-no{font-weight:700;color:var(--muted)}
+.lv{font-size:.72rem;font-weight:700;border-radius:6px;padding:1px 7px}
+.lv1{background:var(--lv1-bg);color:var(--lv1-ink)}.lv2{background:var(--lv2-bg);color:var(--lv2-ink)}
+.q-item.done .q-no::after{content:" \2714";color:var(--ok)}
+.q-opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:8px;margin-top:8px}
+.q-opt{font:inherit;text-align:left;display:flex;gap:8px;align-items:center;background:var(--surface);border:1.5px solid var(--border-strong);border-radius:10px;padding:8px 12px;cursor:pointer;color:var(--ink)}
+.q-opt:hover:not(:disabled){border-color:var(--brand)}
+.q-opt:disabled{cursor:default}
+.q-letter{font-weight:700;color:var(--muted)}
+.q-opt.right{border-color:var(--ok);background:var(--ok-bg)}
+.q-opt.wrong{border-color:var(--bad);background:var(--bad-bg);opacity:.8}
+.q-input{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:8px}
+.q-fb{margin-top:8px;font-weight:600}
+.q-fb.ok{color:var(--ok)}.q-fb.bad{color:var(--bad)}
+.q-sol{margin-top:8px;background:var(--surface);border-left:4px solid var(--ok);border-radius:8px;padding:8px 12px;font-size:.95rem}
+.q-show{margin-left:4px}
+/* ---------- footer ---------- */
+.foot{border-top:1px solid var(--line);background:var(--card);padding:18px 0;font-size:.9rem}
+.foot .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
+#mx-errors{position:fixed;bottom:10px;left:10px;right:10px;background:var(--bad);color:#fff;padding:8px 12px;border-radius:8px;font:13px monospace;z-index:99}
+@media (max-width:640px){.sec{padding:18px 14px}.hero h1{font-size:1.55rem}.slider input[type=range]{width:130px}}
+@media print{.secnav,.top,.ggb-actions,.foot,.skip-link{display:none}.sec{box-shadow:none;border:1px solid #ccc;break-inside:avoid-page;content-visibility:visible}.hero{color:#000;background:none}}
+</style>
+<style>
+/* ---- Chapter 11: Measures of Central Tendency ---- */
+:root{--ch-ink:light-dark(#b91c1c,#fca5a5);--ch2-ink:light-dark(#b91c1c,#fca5a5)}
+.xbar{display:inline-block;border-top:1.5px solid currentColor;line-height:1.05;padding:0 .06em;font-family:"Times New Roman",serif;font-style:italic}
+.seg{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0;align-items:center}
+.seg button{font:inherit;font-size:.85rem;cursor:pointer;border:1px solid var(--border-strong);background:var(--surface);color:var(--ink);border-radius:8px;padding:4px 11px}
+.seg button:hover{border-color:var(--explore-btn)}
+.seg button.on{background:var(--explore-btn);border-color:var(--explore-btn);color:#fff;font-weight:600}
+.seg button.ch-on{background:var(--ch2);border-color:var(--ch2);color:#fff;font-weight:600}
+.avg-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px;margin:12px 0}
+.avg-card{background:var(--surface);border:1px solid var(--line);border-top:4px solid var(--ch);border-radius:10px;padding:12px 14px}
+.avg-card.med{border-top-color:var(--c1)}
+.avg-card.mod{border-top-color:var(--c3)}
+.avg-card h4{margin:0 0 .3em;font-size:1rem}
+.tbl-wrap{overflow-x:auto;margin:8px 0}
+table.data.wide{width:100%;min-width:360px}
+table.data.compact{font-size:.88rem;width:100%}
+table.data.compact th,table.data.compact td{padding:3px 6px}
+.stem-leaf{display:inline-table;border-collapse:collapse;background:var(--surface);margin:8px 0;font-variant-numeric:tabular-nums}
+.stem-leaf th,.stem-leaf td{padding:4px 12px;border-bottom:1px solid var(--line)}
+.stem-leaf th{background:var(--surface-2);text-align:center}
+.stem-leaf td.stem{border-right:2px solid var(--ink);text-align:right;font-weight:700}
+.stem-leaf td.leaf{text-align:left;letter-spacing:.35em}
+.num-chips{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
+.chip{display:inline-flex;align-items:center;justify-content:center;min-width:2.1em;padding:3px 8px;border-radius:8px;border:1px solid var(--border-strong);background:var(--surface);font-weight:600;font-variant-numeric:tabular-nums}
+.chip.hi{background:var(--ch2);border-color:var(--ch2);color:#fff}
+.chip.mid{background:var(--brand-btn);border-color:var(--brand-btn);color:#fff}
+.badge-good{display:inline-block;padding:2px 9px;border-radius:999px;background:var(--ok-bg);color:var(--ok);font-size:.8rem;font-weight:700}
+.badge-bad{display:inline-block;padding:2px 9px;border-radius:999px;background:var(--bad-bg);color:var(--bad);font-size:.8rem;font-weight:700}
+.badge-warn{display:inline-block;padding:2px 9px;border-radius:999px;background:var(--warn-bg);color:var(--warn);font-size:.8rem;font-weight:700}
+.ex-steps{margin:6px 0 0;padding-left:1.3em}
+.ex-steps li{margin:4px 0}
+.two-col{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:12px;margin:10px 0}
+.mini-card{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:10px 14px}
+.mini-card h5{margin:0 0 .3em;font-size:.96rem;color:var(--ch2-ink)}
+.ctl-row{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;margin:6px 0}
+.chk-pill{display:inline-flex;align-items:center;gap:6px;font-size:.88rem;background:var(--surface);border:1px solid var(--border-strong);border-radius:8px;padding:4px 10px;cursor:pointer}
+.chk-pill input{accent-color:var(--explore)}
+</style>
+</head>
+<body data-chapter="s3-ch11-measures-of-central-tendency" style="--ch:#dc2626;--ch2:#b91c1c">
+<a class="skip-link" href="#main-content">Skip to main content</a>
+
+<header class="top">
+  <div class="wrap top-in">
+    <a href="../../index.html#s3">&larr; S3 Math Hub 總目錄</a>
+    <div class="tools">
+      <span class="prog-pill" id="mx-prog">Quick checks: 0/0</span>
+      <button class="btn ghost sm" type="button" data-fs="-1" title="Smaller text" aria-label="Decrease text size">A&minus;</button>
+      <button class="btn ghost sm" type="button" data-fs="1" title="Larger text (projector)" aria-label="Increase text size">A+</button>
+      <button class="btn ghost sm" type="button" id="mx-theme" title="Switch theme (Auto / Light / Dark)" aria-label="Switch color theme">Theme: Auto</button>
+    </div>
+  </div>
+</header>
+
+<div class="hero">
+  <div class="wrap">
+    <p class="kicker">Secondary 3 &middot; Book 3B &middot; Chapter 11</p>
+    <h1>Measures of Central Tendency <span class="zh">集中趨勢的量度</span></h1>
+    <p class="lead">Summarize a data set with a single representative value &mdash; mean, median, mode and weighted mean. Estimate averages from grouped data and cumulative frequency graphs, spot misleading statistics, and predict how linear data changes affect every average.</p>
+    <div class="objectives">
+      <h3>Learning objectives</h3>
+      <ul>
+        <li>Understand the meaning of mean, median and mode as measures of central tendency.</li>
+        <li>Calculate means for ungrouped data, frequency tables and grouped data (recognizing grouped means as estimates).</li>
+        <li>Find medians of odd/even ordered lists, frequency tables, stem-and-leaf diagrams and cumulative frequency polygons.</li>
+        <li>Determine modes and modal classes, and choose appropriate averages while spotting abuses in real-world contexts.</li>
+        <li>Predict the effects of linear data transformations (<span class="math"><i>kx</i> + <i>c</i></span>) on mean, median and mode (NF), and calculate weighted means.</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<nav class="secnav" aria-label="Chapter sections"><div class="wrap" id="secnav-in"></div></nav>
+
+<main class="wrap" id="main-content" tabindex="-1">
+
+  <!-- ==================== 11.1 ==================== -->
+  <section class="sec" id="s11-1" data-nav="11.1 Intro">
+    <div class="sec-head"><span class="sec-no">11.1</span><h2>Introduction to Central Tendency</h2></div>
+    <p class="obj">Objective: Understand why we use averages to represent the centre of a data set and compare the roles of mean, median and mode.</p>
+
+    <div class="concept">
+      <h4>What is a measure of central tendency?</h4>
+      <p>When we collect a set of data (such as test scores, daily temperatures or monthly pocket money), we often want <strong>one representative value</strong> &mdash; commonly called an <strong>average</strong> &mdash; to describe where the data cluster.</p>
+    </div>
+
+    <div class="avg-grid">
+      <div class="avg-card">
+        <h4 class="hl2">Mean (算術平均數)</h4>
+        <p>The &ldquo;fair-share&rdquo; or balance point: total sum divided by the number of data.</p>
+        <p class="math"><span class="xbar">x</span> = <span class="frac"><span>&sum;<i>x</i></span><span><i>n</i></span></span></p>
+      </div>
+      <div class="avg-card med">
+        <h4 class="hl1">Median (中位數)</h4>
+        <p>The middle value when all data are arranged in ascending (or descending) order. Splits the ordered list into two equal halves.</p>
+      </div>
+      <div class="avg-card mod">
+        <h4 class="hl3">Mode (眾數)</h4>
+        <p>The datum (or category) that occurs with the <strong>highest frequency</strong> &mdash; the most popular value.</p>
+      </div>
+    </div>
+
+    <div class="explore">
+      <h4>Exploration 11.1 &nbsp;Three Averages at a Glance</h4>
+      <p class="task">Switch between the four data sets below and observe where the <span class="hl2">Mean</span> (red triangle), <span class="hl1">Median</span> (blue dashed line) and <span class="hl3">Mode</span> (green ring) sit on the dot plot.</p>
+      <div class="seg" id="ex111a-ctl" role="group" aria-label="Choose a sample data set"></div>
+      <div class="stage">
+        <svg id="ex111a" viewBox="0 0 600 225" aria-label="Dot plot comparing mean, median and mode"></svg>
+        <div class="side">
+          <div class="readout" id="ex111a-out"></div>
+        </div>
+      </div>
+      <p class="think">In which data set are all three averages equal? What happens to the mean compared with the median when one value is unusually large?</p>
+    </div>
+
+    <div data-quiz="q11-1"></div>
+  </section>
+
+  <!-- ==================== 11.2 ==================== -->
+  <section class="sec" id="s11-2" data-nav="11.2 Means">
+    <div class="sec-head"><span class="sec-no">11.2</span><h2>Means</h2></div>
+    <p class="obj">Objective: Find the mean of ungrouped data, combined data sets, frequency tables and grouped data using class marks.</p>
+
+    <div class="sub" id="s11-2a">
+      <h3><span class="tag">A</span> Mean of ungrouped data &amp; combined mean</h3>
+      <div class="concept">
+        <h4>Formula for arithmetic mean</h4>
+        <p>For <i>n</i> data <span class="math"><i>x</i><sub>1</sub>, <i>x</i><sub>2</sub>, &hellip;, <i>x<sub>n</sub></i></span>, the mean <span class="xbar">x</span> is:</p>
+        <p class="eq"><span class="xbar">x</span> = <span class="frac"><span><i>x</i><sub>1</sub> + <i>x</i><sub>2</sub> + &hellip; + <i>x<sub>n</sub></i></span><span><i>n</i></span></span> = <span class="frac"><span>&sum;<i>x</i></span><span><i>n</i></span></span> &nbsp;&nbsp;&rArr;&nbsp;&nbsp; &sum;<i>x</i> = <i>n</i><span class="xbar">x</span></p>
+        <p><strong>Combined mean:</strong> If Group 1 has <span class="math"><i>n</i><sub>1</sub></span> data with mean <span class="math"><span class="xbar">x</span><sub>1</sub></span> and Group 2 has <span class="math"><i>n</i><sub>2</sub></span> data with mean <span class="math"><span class="xbar">x</span><sub>2</sub></span>, then:</p>
+        <p class="eq">Combined mean = <span class="frac"><span><i>n</i><sub>1</sub><span class="xbar">x</span><sub>1</sub> + <i>n</i><sub>2</sub><span class="xbar">x</span><sub>2</sub></span><span><i>n</i><sub>1</sub> + <i>n</i><sub>2</sub></span></span></p>
+      </div>
+      <div class="note"><strong>Common trap:</strong> You cannot just take <span class="math"><span class="frac"><span><span class="xbar">x</span><sub>1</sub> + <span class="xbar">x</span><sub>2</sub></span><span>2</span></span></span> unless <span class="math"><i>n</i><sub>1</sub> = <i>n</i><sub>2</sub></span>! Always find the <strong>total sum</strong> first.</div>
+
+      <div class="ggb-card" data-ggb="RPf8l5Dm" data-w="960" data-h="560" data-title="Estimating Mean" data-author="Alex CHIK (gMath)">
+        <p>Drag the red &lsquo;Mean&rsquo; dot so the 3 equal red bars balance the heights of the 3 blue bars (ungrouped data mean), then tap &lsquo;Check&rsquo;. Tap &lsquo;ENG&rsquo; at bottom-right to switch from Chinese to English.</p>
+      </div>
+    </div>
+
+    <div class="sub" id="s11-2b">
+      <h3><span class="tag">B</span> Mean from frequency tables &amp; grouped data</h3>
+      <div class="concept">
+        <h4>Frequency table &amp; class marks</h4>
+        <p>When discrete values <span class="math"><i>x</i><sub>1</sub>, <i>x</i><sub>2</sub>, &hellip;, <i>x<sub>k</sub></i></span> appear with frequencies <span class="math"><i>f</i><sub>1</sub>, <i>f</i><sub>2</sub>, &hellip;, <i>f<sub>k</sub></i></span>:</p>
+        <p class="eq"><span class="xbar">x</span> = <span class="frac"><span><i>f</i><sub>1</sub><i>x</i><sub>1</sub> + <i>f</i><sub>2</sub><i>x</i><sub>2</sub> + &hellip; + <i>f<sub>k</sub></i><i>x<sub>k</sub></i></span><span><i>f</i><sub>1</sub> + <i>f</i><sub>2</sub> + &hellip; + <i>f<sub>k</sub></i></span></span> = <span class="frac"><span>&sum;<i>fx</i></span><span>&sum;<i>f</i></span></span></p>
+        <p>For <strong>grouped data</strong> in class intervals, we do not know every individual value, so we let <span class="math"><i>x<sub>i</sub></i></span> be the <strong>class mark</strong> (midpoint of the class limits or class boundaries):</p>
+        <p class="eq">Class mark = <span class="frac"><span>Lower class limit + Upper class limit</span><span>2</span></span> = <span class="frac"><span>Lower boundary + Upper boundary</span><span>2</span></span></p>
+      </div>
+      <div class="note"><strong>Important:</strong> A mean calculated from a <strong>grouped frequency table</strong> is only an <strong>estimate (approximation)</strong> of the true mean, because we assume all data inside each class are centred at its class mark. Different ways of grouping the same raw data can give slightly different estimated means.</div>
+    </div>
+
+    <div class="explore">
+      <h4>Exploration 11.2 &nbsp;Mean Fulcrum Balance &amp; Grouped Class-Mark Calculator</h4>
+      <p class="task">In <strong>Fulcrum Seesaw</strong> mode, drag any of the 6 blue dots along the number line and watch the red balance fulcrum (<span class="xbar">x</span>) keep total left and right deviations equal to zero. Switch to <strong>Grouped Class-Mark</strong> mode to adjust class frequencies and compare the grouped estimate with an actual ungrouped sample.</p>
+      <div class="seg" id="ex112a-mode" role="group" aria-label="Exploration 11.2 mode"></div>
+      <div class="stage">
+        <svg id="ex112a" viewBox="0 0 600 265" aria-label="Interactive mean fulcrum balance and grouped class mark histogram"></svg>
+        <div class="side">
+          <div class="controls" id="ex112a-ctl"></div>
+          <div class="readout" id="ex112a-out"></div>
+        </div>
+      </div>
+      <p class="think">In Fulcrum mode, if you drag one dot 6 units to the right while the other 5 dots stay fixed, by how much does the mean move? In Grouped mode, why is the grouped estimate slightly different from the true ungrouped mean?</p>
+    </div>
+
+    <div class="example">
+      <h4>Worked Example 1 &nbsp;(Unknown datum &amp; combined mean)</h4>
+      <p><strong>(a)</strong> The mean of six numbers <span class="math">14, 18, 21, <i>x</i>, 25, 29</span> is <span class="math">20</span>. Find <span class="math"><i>x</i></span>.<br>
+      <strong>(b)</strong> Class 3A has <span class="math">24</span> students with a mean score of <span class="math">68</span>, and Class 3B has <span class="math">36</span> students with a mean score of <span class="math">73</span>. Find the combined mean score of all <span class="math">60</span> students.</p>
+      <details class="hint">
+        <summary>Show solution</summary>
+        <ol class="ex-steps">
+          <li><strong>(a)</strong> Total sum = <span class="math">6 &times; 20 = 120</span>.<br>
+          <span class="math">14 + 18 + 21 + <i>x</i> + 25 + 29 = 120</span> &rArr; <span class="math">107 + <i>x</i> = 120</span> &rArr; <span class="math"><i>x</i> = <b>13</b></span>.</li>
+          <li><strong>(b)</strong> Combined mean = <span class="frac"><span>24 &times; 68 + 36 &times; 73</span><span>24 + 36</span></span> = <span class="frac"><span>1632 + 2628</span><span>60</span></span> = <span class="frac"><span>4260</span><span>60</span></span> = <b>71</b>.</li>
+        </ol>
+      </details>
+    </div>
+
+    <div class="example">
+      <h4>Worked Example 2 &nbsp;(Estimated mean from grouped data)</h4>
+      <p>The daily time (in minutes) spent on reading by 40 students is recorded below. Estimate the mean daily reading time.</p>
+      <div class="tbl-wrap">
+        <table class="data">
+          <tr><th>Time (min)</th><td>10 &ndash; 19</td><td>20 &ndash; 29</td><td>30 &ndash; 39</td><td>40 &ndash; 49</td></tr>
+          <tr><th>Frequency (<i>f</i>)</th><td>6</td><td>14</td><td>12</td><td>8</td></tr>
+        </table>
+      </div>
+      <details class="hint">
+        <summary>Show solution</summary>
+        <p>Find each class mark <span class="math"><i>x</i> = <span class="frac"><span>lower + upper</span><span>2</span></span></span>:</p>
+        <div class="tbl-wrap">
+          <table class="data compact">
+            <tr><th>Class</th><td>10 &ndash; 19</td><td>20 &ndash; 29</td><td>30 &ndash; 39</td><td>40 &ndash; 49</td><th>Total</th></tr>
+            <tr><th>Class mark (<i>x</i>)</th><td>14.5</td><td>24.5</td><td>34.5</td><td>44.5</td><td>&mdash;</td></tr>
+            <tr><th>Frequency (<i>f</i>)</th><td>6</td><td>14</td><td>12</td><td>8</td><td>40</td></tr>
+            <tr><th><i>fx</i></th><td>87</td><td>343</td><td>414</td><td>356</td><td>1200</td></tr>
+          </table>
+        </div>
+        <p>Estimated mean = <span class="frac"><span>&sum;<i>fx</i></span><span>&sum;<i>f</i></span></span> = <span class="frac"><span>1200</span><span>40</span></span> = <b>30 min</b> (approx.).</p>
+      </details>
+    </div>
+
+    <div class="ggb-card" data-ggb="oMOsbQ29" data-w="1000" data-h="690" data-title="Mean of a Large Set of Data" data-author="Alex CHIK (gMath)">
+      <p>Explore how frequency tables organize a large data set and speed up the calculation of the mean.</p>
+    </div>
+
+    <div data-quiz="q11-2"></div>
+  </section>
+
+  <!-- ==================== 11.3 ==================== -->
+  <section class="sec" id="s11-3" data-nav="11.3 Medians">
+    <div class="sec-head"><span class="sec-no">11.3</span><h2>Medians</h2></div>
+    <p class="obj">Objective: Find the median of ungrouped lists (odd and even), frequency tables, stem-and-leaf diagrams and cumulative frequency polygons.</p>
+
+    <div class="sub" id="s11-3a">
+      <h3><span class="tag">A</span> Median of odd vs. even ordered data</h3>
+      <div class="concept">
+        <h4>Finding the middle position</h4>
+        <p>First arrange all <i>n</i> data in <strong>ascending</strong> (or descending) order:</p>
+        <ul>
+          <li>If <strong><i>n</i> is odd</strong>: Median = the <span class="math"><span class="frac"><span><i>n</i> + 1</span><span>2</span></span></span>-th datum.</li>
+          <li>If <strong><i>n</i> is even</strong>: Median = mean of the <span class="math"><span class="frac"><span><i>n</i></span><span>2</span></span></span>-th and <span class="math">(<span class="frac"><span><i>n</i></span><span>2</span></span> + 1)</span>-th data.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="sub" id="s11-3b">
+      <h3><span class="tag">B</span> Frequency tables, stem-and-leaf &amp; cumulative frequency polygons</h3>
+      <div class="concept">
+        <h4>Locating the median in organized data</h4>
+        <ul>
+          <li><strong>Stem-and-leaf diagram:</strong> Values are already ordered by stem and leaf! Count <i>n</i> leaves and locate the middle position(s).</li>
+          <li><strong>Discrete frequency table:</strong> Add a cumulative frequency row/column to see which value occupies the <span class="math"><span class="frac"><span><i>n</i> + 1</span><span>2</span></span></span>-th (odd) or <span class="math"><span class="frac"><span><i>n</i></span><span>2</span></span></span>-th and <span class="math">(<span class="frac"><span><i>n</i></span><span>2</span></span> + 1)</span>-th (even) positions.</li>
+          <li><strong>Grouped data (Cumulative frequency polygon):</strong> The median corresponds to the <strong>50th percentile</strong> &mdash; read the horizontal value where cumulative frequency equals <span class="math"><span class="frac"><span><i>N</i></span><span>2</span></span></span> (50% of total frequency <i>N</i>).</li>
+        </ul>
+      </div>
+      <div class="note"><strong>Important:</strong> Reading the median from a cumulative frequency polygon gives an <strong>estimate</strong> of the true median, because straight line segments assume data are evenly spread across each class interval.</div>
+    </div>
+
+    <div class="explore">
+      <h4>Exploration 11.3 &nbsp;Median Position Locator &amp; Cumulative Frequency Polygon Lab</h4>
+      <p class="task">In <strong>Odd vs. Even List</strong> mode, toggle between <i>n</i> = 7 and <i>n</i> = 8 and adjust an unknown datum <i>k</i> to see how sorting controls the middle slot(s). In <strong>Cumulative Frequency Polygon</strong> mode, drag the percentage slider to 50% (<i>N</i>/2) to read off the estimated median.</p>
+      <div class="seg" id="ex113a-mode" role="group" aria-label="Exploration 11.3 mode"></div>
+      <div class="stage">
+        <svg id="ex113a" viewBox="0 0 600 265" aria-label="Median locator and cumulative frequency polygon"></svg>
+        <div class="side">
+          <div class="controls" id="ex113a-ctl"></div>
+          <div class="readout" id="ex113a-out"></div>
+        </div>
+      </div>
+      <p class="think">In the Odd vs. Even mode with <i>n</i> = 7, why does changing <i>k</i> above the 4th value not change the median at all? In the cumulative frequency polygon, how does the slope of the median class segment affect the estimated median?</p>
+    </div>
+
+    <div class="example">
+      <h4>Worked Example 3 &nbsp;(Median from a stem-and-leaf diagram)</h4>
+      <p>The stem-and-leaf diagram shows the weights (in kg) of 12 parcels:</p>
+      <table class="stem-leaf" aria-label="Stem and leaf diagram of parcel weights">
+        <tr><th>Stem (10 kg)</th><th>Leaf (1 kg)</th></tr>
+        <tr><td class="stem">1</td><td class="leaf">2 4 5 8</td></tr>
+        <tr><td class="stem">2</td><td class="leaf">0 1 3 6 9</td></tr>
+        <tr><td class="stem">3</td><td class="leaf">1 4 7</td></tr>
+      </table>
+      <p>Find the median weight of the parcels.</p>
+      <details class="hint">
+        <summary>Show solution</summary>
+        <p>Total number of parcels <span class="math"><i>n</i> = 12</span> (even), so the median is the mean of the 6th and 7th data.</p>
+        <p>Counting leaves in order: 12, 14, 15, 18, 20, <strong>21</strong> (6th), <strong>23</strong> (7th), &hellip;</p>
+        <p>Median = <span class="frac"><span>21 + 23</span><span>2</span></span> = <b>22 kg</b>.</p>
+      </details>
+    </div>
+
+    <div class="example">
+      <h4>Worked Example 4 &nbsp;(Median from a cumulative frequency table/polygon)</h4>
+      <p>The cumulative frequency table below summarizes the heights (in cm) of 80 seedlings. Estimate the median height.</p>
+      <div class="tbl-wrap">
+        <table class="data">
+          <tr><th>Height less than (cm)</th><td>10</td><td>15</td><td>20</td><td>25</td><td>30</td></tr>
+          <tr><th>Cumulative frequency</th><td>0</td><td>14</td><td>32</td><td>64</td><td>80</td></tr>
+        </table>
+      </div>
+      <details class="hint">
+        <summary>Show solution</summary>
+        <p>50% of <span class="math">80</span> is <span class="math"><span class="frac"><span>80</span><span>2</span></span> = 40</span>.</p>
+        <p>Since <span class="math">40</span> lies between <span class="math">32</span> (at 20 cm) and <span class="math">64</span> (at 25 cm), the median class boundary interval is <span class="math">20 &ndash; 25</span> cm.</p>
+        <p>On the cumulative frequency polygon, by similar triangles (linear interpolation):</p>
+        <p class="eq"><span class="frac"><span><i>m</i> &minus; 20</span><span>25 &minus; 20</span></span> = <span class="frac"><span>40 &minus; 32</span><span>64 &minus; 32</span></span> = <span class="frac"><span>8</span><span>32</span></span> = <span class="frac"><span>1</span><span>4</span></span> &nbsp;&rArr;&nbsp; <i>m</i> = 20 + 5 &times; 0.25 = <b>21.25 cm</b> (approx.).</p>
+        <p style="font-size:.9rem;color:var(--muted);margin-bottom:0"><em>Exam tip:</em> S3 HK assessments typically accept reading the grouped median graphically from a plotted cumulative frequency polygon at <span class="math"><i>N</i>/2</span> as well as algebraic linear interpolation.</p>
+      </details>
+    </div>
+
+    <div class="ggb-card" data-ggb="xlHotpU2" data-w="960" data-h="660" data-title="Measures of Central Tendency (one data set)" data-author="Alex CHIK (gMath)">
+      <p>Adjust individual bars or data values and watch how the mean, median and mode respond for a single data set.</p>
+    </div>
+
+    <div data-quiz="q11-3"></div>
+  </section>
+
+  <!-- ==================== 11.4 ==================== -->
+  <section class="sec" id="s11-4" data-nav="11.4 Modes &amp; Modal Classes">
+    <div class="sec-head"><span class="sec-no">11.4</span><h2>Modes and Modal Classes</h2></div>
+    <p class="obj">Objective: Identify modes (including no mode and multiple modes), find modal classes of grouped data, and solve unknown-datum problems from given averages.</p>
+
+    <div class="sub" id="s11-4a">
+      <h3><span class="tag">A</span> Mode of ungrouped data</h3>
+      <div class="concept">
+        <h4>Unique, multiple or no mode</h4>
+        <p>The <strong>mode</strong> is the datum that occurs most often (highest frequency):</p>
+        <ul>
+          <li><strong>One mode:</strong> e.g. <span class="math">3, 5, 5, 7, 9</span> &rarr; mode is <span class="math">5</span>.</li>
+          <li><strong>More than one mode:</strong> e.g. <span class="math">2, 2, 4, 6, 6, 9</span> &rarr; bimodal, modes are <span class="math">2</span> and <span class="math">6</span>.</li>
+          <li><strong>No mode:</strong> When every datum appears with the <em>same</em> frequency, e.g. <span class="math">1, 4, 7, 10</span> (each once) or <span class="math">3, 3, 8, 8</span> (each twice) &rarr; <strong>no mode</strong>!</li>
+        </ul>
+      </div>
+      <div class="note"><strong>Watch out:</strong> Do not write &ldquo;mode = 0&rdquo; when there is no mode! Write &ldquo;<strong>no mode</strong>&rdquo; (since 0 is a valid number). Also, in a frequency table, the mode is the <strong>value (<i>x</i>)</strong>, not its frequency (<i>f</i>).</div>
+    </div>
+
+    <div class="sub" id="s11-4b">
+      <h3><span class="tag">B</span> Modal class &amp; finding unknown data</h3>
+      <div class="concept">
+        <h4>Modal class of grouped data</h4>
+        <p>For grouped data, the <strong>modal class</strong> is the class interval with the <strong>highest frequency</strong> (for equal class widths). Like the grouped mean, the modal class depends on how the data are grouped.</p>
+        <p><strong>Unknown datum problems:</strong> If the mean is given, use <span class="math">&sum;<i>x</i> = <i>n</i><span class="xbar">x</span></span> first; if a mode or median is given, use frequency counts and ordering constraints to narrow down the unknown value.</p>
+      </div>
+    </div>
+
+    <div class="explore">
+      <h4>Exploration 11.4 &nbsp;Mode Detective &amp; Regrouping Modal Class</h4>
+      <p class="task">In <strong>Mode Detective</strong>, click the <strong>+ / &minus;</strong> buttons under each score to create a unique mode, a tie (bimodal), or equal frequencies (no mode). In <strong>Regrouping Modal Class</strong>, switch between Grouping A (width 10) and Grouping B (shifted width 10) on the <em>exact same</em> 24 scores.</p>
+      <div class="seg" id="ex114a-mode" role="group" aria-label="Exploration 11.4 mode"></div>
+      <div class="stage">
+        <svg id="ex114a" viewBox="0 0 600 245" aria-label="Bar chart for mode and modal class exploration"></svg>
+        <div class="side">
+          <div class="controls" id="ex114a-ctl"></div>
+          <div class="readout" id="ex114a-out"></div>
+        </div>
+      </div>
+      <p class="think">When all non-zero bars have the same height, why is there no mode? Why can regrouping the exact same 24 scores change the modal class?</p>
+    </div>
+
+    <div class="example">
+      <h4>Worked Example 5 &nbsp;(Unknown data using mode &amp; mean)</h4>
+      <p>Consider the six numbers <span class="math">5, 7, 8, 5, <i>a</i>, <i>b</i></span>. If the unique mode of the six numbers is <span class="math">7</span> and their mean is <span class="math">6.5</span>, find <span class="math"><i>a</i></span> and <span class="math"><i>b</i></span>.</p>
+      <details class="hint">
+        <summary>Show solution</summary>
+        <ol class="ex-steps">
+          <li>In <span class="math">5, 7, 8, 5, <i>a</i>, <i>b</i></span>, the number <span class="math">5</span> already appears twice and <span class="math">7</span> appears once.</li>
+          <li>For <span class="math">7</span> to be the <strong>unique mode</strong>, <span class="math">7</span> must appear at least 3 times, which forces both <span class="math"><i>a</i> = 7</span> and <span class="math"><i>b</i> = 7</span>.</li>
+          <li>Check with the mean: <span class="math">5 + 7 + 8 + 5 + <i>a</i> + <i>b</i> = 6 &times; 6.5 = 39</span> &rArr; <span class="math"><i>a</i> + <i>b</i> = 39 &minus; 25 = 14</span>, and indeed <span class="math">7 + 7 = 14</span>. Thus <span class="math"><i>a</i> = <b>7</b></span>, <span class="math"><i>b</i> = <b>7</b></span>.</li>
+        </ol>
+      </details>
+    </div>
+
+    <div class="example">
+      <h4>Worked Example 6 &nbsp;(Modal class from a frequency table)</h4>
+      <p>The table shows the waiting times (in minutes) of 50 clinic patients:</p>
+      <div class="tbl-wrap">
+        <table class="data">
+          <tr><th>Waiting time (min)</th><td>1 &ndash; 5</td><td>6 &ndash; 10</td><td>11 &ndash; 15</td><td>16 &ndash; 20</td></tr>
+          <tr><th>Frequency</th><td>8</td><td>19</td><td>15</td><td>8</td></tr>
+        </table>
+      </div>
+      <p>Write down the modal class and explain whether 10 minutes is definitely the mode.</p>
+      <details class="hint">
+        <summary>Show solution</summary>
+        <p>The highest frequency is <span class="math">19</span>, so the <strong>modal class</strong> is <b>6 &ndash; 10 min</b>.</p>
+        <p>We <strong>cannot</strong> conclude that 10 minutes is the mode, because we only know 19 values lie between 6 and 10 min &mdash; for example, 11 of them could be 7 min, or 9 could be 6 min and 10 could be 8 min.</p>
+      </details>
+    </div>
+
+    <div data-quiz="q11-4"></div>
+  </section>
+
+  <!-- ==================== 11.5 ==================== -->
+  <section class="sec" id="s11-5" data-nav="11.5 Uses &amp; Abuses">
+    <div class="sec-head"><span class="sec-no">11.5</span><h2>Uses and Abuses of Averages</h2></div>
+    <p class="obj">Objective: Choose the most appropriate average for a situation, compare two data sets, and identify misleading uses of averages.</p>
+
+    <div class="sub" id="s11-5a">
+      <h3><span class="tag">A</span> Choosing an appropriate average</h3>
+      <div class="two-col">
+        <div class="mini-card">
+          <h5>Use the Mean when&hellip;</h5>
+          <p>Data are numerical, balanced, and have <strong>no extreme outliers</strong> (e.g. normal test scores, daily rainfall over a typical week). It uses every single datum.</p>
+        </div>
+        <div class="mini-card">
+          <h5>Use the Median when&hellip;</h5>
+          <p>Data are numerical and contain <strong>extreme values (outliers)</strong> or are strongly skewed (e.g. household incomes, flat prices, company salaries).</p>
+        </div>
+        <div class="mini-card">
+          <h5>Use the Mode when&hellip;</h5>
+          <p>Data are <strong>non-numerical (categorical)</strong> or represent discrete popular items/sizes to stock (e.g. shoe sizes, T-shirt sizes, favourite drinks).</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="sub" id="s11-5b">
+      <h3><span class="tag">B</span> Abuses &amp; misleading claims</h3>
+      <div class="concept">
+        <h4>Common ways averages are abused</h4>
+        <ul>
+          <li><strong>Outlier distortion:</strong> Reporting the <em>mean</em> salary of a small company where the CEO earns 10 times more than staff, making pay look much higher than what almost everyone actually earns.</li>
+          <li><strong>Biased or tiny sample:</strong> Claiming &ldquo;average lunch spending is HK&#36;180&rdquo; after interviewing only 6 diners outside a luxury restaurant.</li>
+          <li><strong>Confusing size with popularity:</strong> Using mean shoe size (e.g. 39.4) to order stock instead of the <em>mode</em> (no shoe is size 39.4!).</li>
+          <li><strong>Ignoring unequal group sizes:</strong> Averaging two group means directly without weighting by group size.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="explore">
+      <h4>Exploration 11.5 &nbsp;Outlier Distortion: Mean vs. Median Stress-Test</h4>
+      <p class="task">Six staff earn HK&#36;18k, 19k, 20k, 20k, 21k and 22k per month. Drag the <strong>Director&rsquo;s salary</strong> slider from HK&#36;24k up to HK&#36;200k and watch what happens to the <span class="hl2">Mean</span> versus the <span class="hl1">Median</span>.</p>
+      <div class="stage">
+        <svg id="ex115a" viewBox="0 0 600 245" aria-label="Salary dot plot showing outlier distortion on mean versus median"></svg>
+        <div class="side">
+          <div class="controls" id="ex115a-ctl"></div>
+          <div class="readout" id="ex115a-out"></div>
+        </div>
+      </div>
+      <p class="think">When the Director earns HK&#36;160k, how many of the 7 employees earn <em>less</em> than the mean salary? Why would a job advertisement quoting the mean salary be misleading?</p>
+    </div>
+
+    <div class="example">
+      <h4>Worked Example 7 &nbsp;(Critiquing a misleading average)</h4>
+      <p>A boutique employs 1 manager (monthly salary HK&#36;62,000) and 4 sales assistants (monthly salaries HK&#36;15,000, HK&#36;16,000, HK&#36;16,000, HK&#36;17,000). A recruitment poster claims: <em>&ldquo;Join us! Our average staff salary is HK&#36;25,200.&rdquo;</em><br>
+      <strong>(a)</strong> Verify how HK&#36;25,200 was obtained.<br>
+      <strong>(b)</strong> Which average better represents a typical employee&rsquo;s salary? Explain.</p>
+      <details class="hint">
+        <summary>Show solution</summary>
+        <ol class="ex-steps">
+          <li><strong>(a)</strong> Mean = <span class="frac"><span>62000 + 15000 + 16000 + 16000 + 17000</span><span>5</span></span> = <span class="frac"><span>126000</span><span>5</span></span> = <b>HK&#36;25,200</b>.</li>
+          <li><strong>(b)</strong> The <strong>median (HK&#36;16,000)</strong> is much more representative, because the manager&rsquo;s salary (HK&#36;62,000) is an extreme outlier that pulls the mean above the salaries of 4 out of the 5 staff.</li>
+        </ol>
+      </details>
+    </div>
+
+    <div class="ggb-card" data-ggb="QYxkk3Yk" data-w="1000" data-h="690" data-title="Measures of Central Tendency (two data sets)" data-author="Alex CHIK (gMath)">
+      <p>Compare two data sets side by side and inspect how mean, median and mode help judge overall performance and typical values.</p>
+    </div>
+
+    <div data-quiz="q11-5"></div>
+  </section>
+
+  <!-- ==================== 11.6 (NF) ==================== -->
+  <section class="sec" id="s11-6" data-nav="11.6 Data Change (NF)">
+    <div class="sec-head"><span class="sec-no">11.6</span><h2>Effects of Data Change on Measures of Central Tendency <span class="pill">NF</span></h2></div>
+    <p class="obj">Objective (Non-Foundation): Determine the new mean, median and mode immediately after adding a constant <i>c</i> or multiplying by a non-zero constant <i>k</i> (or both: <i>kx</i> + <i>c</i>).</p>
+
+    <div class="sub" id="s11-6a">
+      <h3><span class="tag">A</span> Adding or subtracting a constant (<span class="math"><i>x</i> + <i>c</i></span>) <span class="pill">NF</span></h3>
+      <div class="concept">
+        <h4>Translation shifts every average by <i>c</i></h4>
+        <p>If every datum <span class="math"><i>x<sub>i</sub></i></span> in a data set is changed to <span class="math"><i>x<sub>i</sub></i> + <i>c</i></span> (for instance, every student receives 5 bonus marks):</p>
+        <ul>
+          <li>New mean = Old mean <span class="math">+ <i>c</i></span></li>
+          <li>New median = Old median <span class="math">+ <i>c</i></span></li>
+          <li>New mode = Old mode <span class="math">+ <i>c</i></span></li>
+        </ul>
+      </div>
+      <div class="note"><strong>Test shifting interactively:</strong> You can also try the <strong>+1 / &minus;1</strong> shift buttons in the <a href="#s11-3"><em>Measures of Central Tendency (one data set)</em> GeoGebra applet in &sect;11.3</a> to shift every datum at once and verify that mean, median and mode move together.</div>
+    </div>
+
+    <div class="sub" id="s11-6b">
+      <h3><span class="tag">B</span> Multiplying/dividing by a non-zero constant (<span class="math"><i>kx</i></span> and <span class="math"><i>kx</i> + <i>c</i></span>) <span class="pill">NF</span></h3>
+      <div class="concept">
+        <h4>Scaling &amp; combined linear transformation</h4>
+        <p>If every datum <span class="math"><i>x<sub>i</sub></i></span> is transformed to <span class="math"><i>k x<sub>i</sub></i> + <i>c</i></span> (where <span class="math"><i>k</i> &ne; 0</span>):</p>
+        <p class="eq">New Mean = <i>k</i>(Old Mean) + <i>c</i> &nbsp;&nbsp;|&nbsp;&nbsp; New Median = <i>k</i>(Old Median) + <i>c</i> &nbsp;&nbsp;|&nbsp;&nbsp; New Mode = <i>k</i>(Old Mode) + <i>c</i></p>
+        <p>Notice this also works when <span class="math"><i>k</i> &lt; 0</span>! Multiplying by a negative number reverses the order of the data, so the middle value simply flips sign and lands at <span class="math"><i>k</i>(Old Median) + <i>c</i></span>.</p>
+      </div>
+    </div>
+
+    <div class="explore">
+      <h4>Exploration 11.6 &nbsp;Linear Transformation (<span class="math"><i>kx</i> + <i>c</i></span>) Dot-Plot Lab <span class="pill">NF</span></h4>
+      <p class="task">Adjust the multiplier <i>k</i>, toggle the sign flip if desired, and slide the shift <i>c</i>. Watch all five data points <span class="math">{2, 4, 4, 6, 9}</span> and all three averages transform together from the top line to the bottom line.</p>
+      <div class="stage">
+        <svg id="ex116a" viewBox="0 0 600 265" aria-label="Dual number line showing linear transformation kx plus c on mean, median and mode"></svg>
+        <div class="side">
+          <div class="controls" id="ex116a-ctl"></div>
+          <div class="readout" id="ex116a-out"></div>
+        </div>
+      </div>
+      <p class="think">If every employee&rsquo;s salary increases by 10% (<span class="math"><i>k</i> = 1.1</span>) plus a fixed HK&#36;500 allowance (<span class="math"><i>c</i> = 500</span>), why do we not need the list of individual salaries to find the new median and new mean?</p>
+    </div>
+
+    <div class="example">
+      <h4>Worked Example 8 <span class="pill">NF</span> &nbsp;(Transforming averages with <span class="math"><i>kx</i> + <i>c</i></span>)</h4>
+      <p>The mean, median and mode of a set of test scores are <span class="math">54</span>, <span class="math">50</span> and <span class="math">48</span> respectively. The teacher scales every score <span class="math"><i>x</i></span> to <span class="math"><i>y</i> = 1.2<i>x</i> + 6</span>.<br>
+      <strong>(a)</strong> Find the new mean, new median and new mode.<br>
+      <strong>(b)</strong> In another adjustment, each original score <span class="math"><i>x</i></span> is changed to <span class="math"><i>z</i> = <i>ax</i> + <i>b</i></span> so that the new mean is <span class="math">29</span> and the new mode is <span class="math">26</span>. Find <span class="math"><i>a</i></span> and <span class="math"><i>b</i></span>.</p>
+      <details class="hint">
+        <summary>Show solution</summary>
+        <ol class="ex-steps">
+          <li><strong>(a)</strong> New mean = <span class="math">1.2(54) + 6 = 64.8 + 6 = <b>70.8</b></span>.<br>
+          New median = <span class="math">1.2(50) + 6 = 60 + 6 = <b>66</b></span>.<br>
+          New mode = <span class="math">1.2(48) + 6 = 57.6 + 6 = <b>63.6</b></span>.</li>
+          <li><strong>(b)</strong> <span class="math">54<i>a</i> + <i>b</i> = 29</span> and <span class="math">48<i>a</i> + <i>b</i> = 26</span>.<br>
+          Subtracting: <span class="math">6<i>a</i> = 3</span> &rArr; <span class="math"><i>a</i> = <b>0.5</b></span>.<br>
+          Substituting back: <span class="math">48(0.5) + <i>b</i> = 26</span> &rArr; <span class="math">24 + <i>b</i> = 26</span> &rArr; <span class="math"><i>b</i> = <b>2</b></span>.</li>
+        </ol>
+      </details>
+    </div>
+
+    <div data-quiz="q11-6"></div>
+  </section>
+
+  <!-- ==================== 11.7 ==================== -->
+  <section class="sec" id="s11-7" data-nav="11.7 Weighted Means">
+    <div class="sec-head"><span class="sec-no">11.7</span><h2>Weighted Means</h2></div>
+    <p class="obj">Objective: Calculate weighted means with integer, ratio or percentage weights, and solve practical problems involving exam marks and blended rates.</p>
+
+    <div class="sub" id="s11-7a">
+      <h3><span class="tag">A</span> Meaning &amp; formula of weighted mean</h3>
+      <div class="concept">
+        <h4>When not all items carry equal importance</h4>
+        <p>If data values <span class="math"><i>x</i><sub>1</sub>, <i>x</i><sub>2</sub>, &hellip;, <i>x<sub>n</sub></i></span> are assigned positive weights <span class="math"><i>w</i><sub>1</sub>, <i>w</i><sub>2</sub>, &hellip;, <i>w<sub>n</sub></i></span>, the <strong>weighted mean</strong> <span class="math"><span class="xbar">x</span><sub><i>w</i></sub></span> is:</p>
+        <p class="eq"><span class="xbar">x</span><sub><i>w</i></sub> = <span class="frac"><span><i>w</i><sub>1</sub><i>x</i><sub>1</sub> + <i>w</i><sub>2</sub><i>x</i><sub>2</sub> + &hellip; + <i>w<sub>n</sub></i><i>x<sub>n</sub></i></span><span><i>w</i><sub>1</sub> + <i>w</i><sub>2</sub> + &hellip; + <i>w<sub>n</sub></i></span></span> = <span class="frac"><span>&sum;<i>wx</i></span><span>&sum;<i>w</i></span></span></p>
+        <p>When weights are given as percentages summing to <span class="math">100%</span> (<span class="math">&sum;<i>w</i> = 1</span>), <span class="math"><span class="xbar">x</span><sub><i>w</i></sub> = &sum;<i>wx</i></span> directly.</p>
+      </div>
+    </div>
+
+    <div class="sub" id="s11-7b">
+      <h3><span class="tag">B</span> Applications: Exams, ratios &amp; blended prices</h3>
+      <p>Weighted means appear whenever different components contribute unequally: school exam papers (e.g. Paper 1: 45%, Paper 2: 35%, SBA: 20%), university GPA weighted by course credits, and blending two teas or metals in a given ratio.</p>
+    </div>
+
+    <div class="explore">
+      <h4>Exploration 11.7 &nbsp;Exam Weighting Balance Lab</h4>
+      <p class="task">Adjust the scores and weights of <strong>Paper 1</strong>, <strong>Paper 2</strong> and <strong>SBA</strong> (or pick a preset). Notice how each bar&rsquo;s <em>width</em> represents its weight share <span class="math"><i>w<sub>i</sub></i> / &sum;<i>w</i></span>, while its <em>height</em> shows the score. Compare the <span class="hl2">Weighted Mean</span> against the unweighted mean.</p>
+      <div class="seg" id="ex117a-presets" role="group" aria-label="Weighting presets"></div>
+      <div class="stage">
+        <svg id="ex117a" viewBox="0 0 600 250" aria-label="Area-weighted bar diagram comparing weighted mean and unweighted mean"></svg>
+        <div class="side">
+          <div class="controls" id="ex117a-ctl"></div>
+          <div class="readout" id="ex117a-out"></div>
+        </div>
+      </div>
+      <p class="think">When all three weights are equal (1 : 1 : 1), why does the weighted mean equal the unweighted mean? If your SBA score is 90 and Paper 1 score is 60, which weighting scheme gives you the higher final score?</p>
+    </div>
+
+    <div class="example">
+      <h4>Worked Example 9 &nbsp;(Job interview weighted scores)</h4>
+      <p>Two applicants, Amy and Ben, are assessed in three areas with weights: <strong>Technical 50%</strong>, <strong>Communication 30%</strong>, and <strong>Teamwork 20%</strong>. Their marks (out of 100) are:</p>
+      <div class="tbl-wrap">
+        <table class="data">
+          <tr><th>Applicant</th><th>Technical (50%)</th><th>Communication (30%)</th><th>Teamwork (20%)</th></tr>
+          <tr><td>Amy</td><td>84</td><td>70</td><td>75</td></tr>
+          <tr><td>Ben</td><td>74</td><td>85</td><td>80</td></tr>
+        </table>
+      </div>
+      <p>Compare their unweighted means and weighted means. Who gets the higher weighted score?</p>
+      <details class="hint">
+        <summary>Show solution</summary>
+        <ol class="ex-steps">
+          <li><strong>Unweighted means:</strong><br>
+          Amy: <span class="frac"><span>84 + 70 + 75</span><span>3</span></span> = <span class="frac"><span>229</span><span>3</span></span> &approx; 76.33; &nbsp;
+          Ben: <span class="frac"><span>74 + 85 + 80</span><span>3</span></span> = <span class="frac"><span>239</span><span>3</span></span> &approx; 79.67. (Ben is higher unweighted.)</li>
+          <li><strong>Weighted means:</strong><br>
+          Amy: <span class="math">84 &times; 50% + 70 &times; 30% + 75 &times; 20% = 42 + 21 + 15 = <b>78</b></span>.<br>
+          Ben: <span class="math">74 &times; 50% + 85 &times; 30% + 80 &times; 20% = 37 + 25.5 + 16 = <b>78.5</b></span>.<br>
+          Ben still gets the higher weighted score (78.5 &gt; 78), though the gap narrows because Amy scored higher on the heaviest component (Technical).</li>
+        </ol>
+      </details>
+    </div>
+
+    <div class="example">
+      <h4>Worked Example 10 &nbsp;(Finding a missing score for a target weighted mean)</h4>
+      <p>In a course, Homework, Mid-term and Final Exam carry weights in the ratio <span class="math">2 : 3 : 5</span>. Leo scored <span class="math">70</span> in Homework and <span class="math">80</span> in Mid-term. What minimum score must he get in the Final Exam to achieve a weighted mean of <span class="math">83</span>?</p>
+      <details class="hint">
+        <summary>Show solution</summary>
+        <p>Let <span class="math"><i>x</i></span> be Leo&rsquo;s Final Exam score. Total weight = <span class="math">2 + 3 + 5 = 10</span>.</p>
+        <p class="eq"><span class="frac"><span>2(70) + 3(80) + 5<i>x</i></span><span>10</span></span> = 83 &nbsp;&rArr;&nbsp; 140 + 240 + 5<i>x</i> = 830</p>
+        <p class="eq">5<i>x</i> = 830 &minus; 380 = 450 &nbsp;&rArr;&nbsp; <i>x</i> = <b>90</b>.</p>
+      </details>
+    </div>
+
+    <div class="ggb-card" data-ggb="H59fgtcN" data-w="960" data-h="560" data-title="Weighted Mean 加權平均數" data-author="Alex CHIK (gMath)">
+      <p>Adjust component scores and weights in the applet to visualize how each weight shifts the weighted mean.</p>
+    </div>
+
+    <div data-quiz="q11-7"></div>
+  </section>
+
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <span>&larr; <a href="../../index.html#s3">Back to S3 Math Hub</a></span>
+    <span><a href="../../index.html#s3">All S3 Chapters</a> &rarr;</span>
+  </div>
+</footer>
+<div id="mx-errors" role="alert" hidden></div>
+
+<script>
+/* =====================================================================
+   F2 MATH INTERACTIVE — SHARED TOOLKIT "MX" v1
+   Keep this <script> block IDENTICAL in every chapter (copy verbatim).
+   RULES: no template literals, no literal dollar sign anywhere.
+   ===================================================================== */
+(function(){
+'use strict';
+var MX = window.MX = {};
+MX.errors = [];
+function showErr(msg){
+  MX.errors.push(msg);
+  var b = document.getElementById('mx-errors');
+  if (b){ b.hidden = false; b.textContent = 'Script error: ' + MX.errors.join(' | '); }
+}
+MX.reportError = showErr;
+window.addEventListener('error', function(e){ showErr(String(e.message || e)); });
+
+/* ---- DOM helpers ---- */
+MX.q = function(s, r){ return (r || document).querySelector(s); };
+MX.qa = function(s, r){ return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
+MX.el = function(tag, attrs, html){
+  var e = document.createElement(tag);
+  if (attrs){ for (var k in attrs){ if (k === 'class') e.className = attrs[k]; else e.setAttribute(k, attrs[k]); } }
+  if (html != null) e.innerHTML = html;
+  return e;
+};
+MX.NS = 'http://www.w3.org/2000/svg';
+MX.svg = function(tag, attrs, parent){
+  var e = document.createElementNS(MX.NS, tag);
+  if (attrs){ for (var k in attrs) e.setAttribute(k, attrs[k]); }
+  if (parent) parent.appendChild(e);
+  return e;
+};
+MX.attr = function(e, attrs){ for (var k in attrs) e.setAttribute(k, attrs[k]); return e; };
+MX.clear = function(e){ while (e.firstChild) e.removeChild(e.firstChild); return e; };
+
+/* ---- number helpers (output HTML strings) ---- */
+MX.clamp = function(x, a, b){ return Math.max(a, Math.min(b, x)); };
+MX.round = function(x, dp){ var p = Math.pow(10, dp || 0); return Math.round(x * p) / p; };
+MX.gcd = function(a, b){ a = Math.abs(a); b = Math.abs(b); while (b){ var t = b; b = a % b; a = t; } return a; };
+MX.lcm = function(a, b){ return Math.abs(a * b) / MX.gcd(a, b); };
+/* MX.num(x, dp): rounds to dp (default 2), drops trailing zeros, uses &minus; */
+MX.num = function(x, dp){
+  if (dp == null) dp = 2;
+  var r = MX.round(x, dp);
+  if (r === 0) return '0';
+  var s = String(Math.abs(r));
+  return (r < 0 ? '&minus;' : '') + s;
+};
+/* MX.fixed(x, dp): fixed decimals, uses &minus; */
+MX.fixed = function(x, dp){
+  var s = Math.abs(x).toFixed(dp);
+  return (x < 0 && Number(s) !== 0 ? '&minus;' : '') + s;
+};
+MX.frac = function(n, d){ return '<span class="frac"><span>' + n + '</span><span>' + d + '</span></span>'; };
+MX.sqrt = function(x){ return '<span class="sqrt">&radic;<span>' + x + '</span></span>'; };
+MX.v = function(name){ return '<i>' + name + '</i>'; };
+/* signed term for building expressions: MX.signed(-3) -> " &minus; 3", MX.signed(3) -> " + 3" */
+MX.signed = function(x, dp){ return (x < 0 ? ' &minus; ' : ' + ') + MX.num(Math.abs(x), dp); };
+
+/* ---- geometry helpers ---- */
+MX.rad = function(d){ return d * Math.PI / 180; };
+MX.deg = function(r){ return r * 180 / Math.PI; };
+MX.dist = function(a, b){ return Math.hypot(a.x - b.x, a.y - b.y); };
+MX.mid = function(a, b){ return { x: (a.x + b.x) / 2, y: (a.y + b.y) / 2 }; };
+/* angle ABC (at vertex B) in degrees, 0..180 */
+MX.angle = function(A, B, C){
+  var v1x = A.x - B.x, v1y = A.y - B.y, v2x = C.x - B.x, v2y = C.y - B.y;
+  var c = (v1x * v2x + v1y * v2y) / (Math.hypot(v1x, v1y) * Math.hypot(v2x, v2y) || 1);
+  return MX.deg(Math.acos(MX.clamp(c, -1, 1)));
+};
+/* SVG path for an angle arc at B between rays BA and BC, radius r */
+MX.arcPath = function(A, B, C, r){
+  var a1 = Math.atan2(A.y - B.y, A.x - B.x), a2 = Math.atan2(C.y - B.y, C.x - B.x);
+  var d = a2 - a1; while (d <= -Math.PI) d += 2 * Math.PI; while (d > Math.PI) d -= 2 * Math.PI;
+  var p1 = { x: B.x + r * Math.cos(a1), y: B.y + r * Math.sin(a1) };
+  var p2 = { x: B.x + r * Math.cos(a1 + d), y: B.y + r * Math.sin(a1 + d) };
+  return 'M' + B.x + ' ' + B.y + ' L' + p1.x + ' ' + p1.y + ' A' + r + ' ' + r + ' 0 0 ' + (d > 0 ? 1 : 0) + ' ' + p2.x + ' ' + p2.y + ' Z';
+};
+/* point on the angle bisector at B, distance r (for placing angle labels) */
+MX.bisectorPoint = function(A, B, C, r){
+  var a1 = Math.atan2(A.y - B.y, A.x - B.x), a2 = Math.atan2(C.y - B.y, C.x - B.x);
+  var d = a2 - a1; while (d <= -Math.PI) d += 2 * Math.PI; while (d > Math.PI) d -= 2 * Math.PI;
+  var m = a1 + d / 2;
+  return { x: B.x + r * Math.cos(m), y: B.y + r * Math.sin(m) };
+};
+
+/* ---- pointer / dragging ---- */
+MX.pointer = function(svg, evt){
+  var pt = svg.createSVGPoint(); pt.x = evt.clientX; pt.y = evt.clientY;
+  var m = svg.getScreenCTM(); if (!m) return { x: 0, y: 0 };
+  var p = pt.matrixTransform(m.inverse());
+  return { x: p.x, y: p.y };
+};
+/* MX.draggable(svg, element, { onMove: function(x,y){}, constrain: function(x,y){ return {x:..,y:..}; }, onEnd: fn }) */
+MX.draggable = function(svg, el, opts){
+  var active = false;
+  el.classList.add('drag'); el.style.touchAction = 'none';
+  el.addEventListener('pointerdown', function(e){ active = true; el.classList.add('dragging'); try { el.setPointerCapture(e.pointerId); } catch (err) {} e.preventDefault(); });
+  el.addEventListener('pointermove', function(e){
+    if (!active) return;
+    var p = MX.pointer(svg, e);
+    if (opts.constrain){ var c = opts.constrain(p.x, p.y); if (c) p = c; }
+    opts.onMove(p.x, p.y);
+  });
+  function end(){ if (active){ active = false; el.classList.remove('dragging'); if (opts.onEnd) opts.onEnd(); } }
+  el.addEventListener('pointerup', end); el.addEventListener('pointercancel', end);
+};
+
+/* ---- sliders ----
+   MX.slider(parentOrSelector, {label, min, max, step, value, format: fn(v)->html, onInput: fn(v)})
+   Calls onInput once immediately (unless silent:true). Returns the <input>. */
+MX.slider = function(parent, o){
+  var p = typeof parent === 'string' ? MX.q(parent) : parent;
+  var wrap = MX.el('label', { 'class': 'slider' });
+  wrap.appendChild(MX.el('span', { 'class': 'sl-lab' }, o.label || ''));
+  var inp = MX.el('input', { type: 'range', min: o.min, max: o.max, step: o.step || 1, value: o.value });
+  var out = MX.el('output', { 'class': 'sl-val' });
+  wrap.appendChild(inp); wrap.appendChild(out); p.appendChild(wrap);
+  function showVal(){ var v = parseFloat(inp.value); out.innerHTML = o.format ? o.format(v) : String(v); }
+  function upd(){ showVal(); if (o.onInput) o.onInput(parseFloat(inp.value)); }
+  inp.addEventListener('input', upd);
+  inp.refresh = upd;
+  showVal();
+  if (!o.silent && o.onInput) o.onInput(parseFloat(inp.value));
+  return inp;
+};
+
+/* ---- storage & progress ---- */
+var store = (function(){ try { var k = '__mx'; localStorage.setItem(k, k); localStorage.removeItem(k); return localStorage; } catch (e) { return null; } })();
+MX.store = store;
+MX.chapter = document.body.getAttribute('data-chapter') || 'unknown';
+var KEY = 'f2math:' + MX.chapter;
+var prog = { done: {} };
+try { if (store){ var saved = JSON.parse(store.getItem(KEY) || 'null'); if (saved && saved.done) prog.done = saved.done; } } catch (e) {}
+function updateProgress(){
+  var items = MX.qa('.q-item');
+  var n = 0;
+  items.forEach(function(it){ if (prog.done[it.getAttribute('data-qid')]){ n++; it.classList.add('done'); } });
+  var pill = document.getElementById('mx-prog');
+  if (pill) pill.textContent = 'Quick checks: ' + n + '/' + items.length;
+  if (store){ try { store.setItem(KEY, JSON.stringify({ done: prog.done, count: n, total: items.length, updated: Date.now() })); } catch (e) {} }
+}
+MX.markDone = function(qid){ prog.done[qid] = 1; updateProgress(); };
+
+/* ---- quick-check quiz ----
+   MX.quiz('q1-2a', [ item, ... ])  renders into <div data-quiz="q1-2a"></div>
+   item (multiple choice): { level:1|2, question_html, options:[html,...], answer: index, solution_html }
+   item (numeric):         { level, question_html, answer: number | [numbers], tol: 0.01, unit_html, solution_html }
+   item (short text):      { level, question_html, accept: ['3:4', ...], solution_html }   (compared ignoring spaces/case)
+   Numeric answers accept decimals, negatives and fractions such as 3/4 or -5/2. */
+function parseNum(s){
+  s = String(s).replace(/\s+/g, '').replace(/\u2212/g, '-');
+  if (s === '') return NaN;
+  if (s.indexOf('/') > 0){ var p = s.split('/'); if (p.length === 2) return parseFloat(p[0]) / parseFloat(p[1]); return NaN; }
+  return Number(s);
+}
+MX.parseNum = parseNum;
+function norm(s){ return String(s).toLowerCase().replace(/\s+/g, '').replace(/\u2212/g, '-'); }
+MX.quiz = function(id, items){
+  var box = MX.q('[data-quiz="' + id + '"]');
+  if (!box){ showErr('Quiz container missing: ' + id); return; }
+  box.classList.add('quiz');
+  box.appendChild(MX.el('div', { 'class': 'quiz-head' }, '&#10003; Quick Check'));
+  items.forEach(function(it, i){
+    var qid = id + '-' + (i + 1);
+    var card = MX.el('div', { 'class': 'q-item', 'data-qid': qid });
+    var lv = it.level ? '<span class="lv lv' + it.level + '">Level ' + it.level + '</span>' : '';
+    card.innerHTML = '<div class="q-top"><span class="q-no">Q' + (i + 1) + '</span>' + lv + '</div><div class="q-text">' + it.question_html + '</div>';
+    var fb = MX.el('div', { 'class': 'q-fb', 'aria-live': 'polite' }); fb.hidden = true;
+    var sol = MX.el('div', { 'class': 'q-sol' }, '<b>Solution</b><div>' + (it.solution_html || '') + '</div>'); sol.hidden = true;
+    var showBtn = MX.el('button', { 'class': 'btn ghost sm q-show', type: 'button' }, 'Show solution'); showBtn.hidden = true;
+    showBtn.addEventListener('click', function(){ sol.hidden = false; showBtn.hidden = true; });
+    function win(){ card.classList.add('answered'); fb.hidden = false; fb.className = 'q-fb ok'; fb.innerHTML = '&#10004; Correct!'; sol.hidden = false; showBtn.hidden = true; MX.markDone(qid); }
+    function lose(msg){ fb.hidden = false; fb.className = 'q-fb bad'; fb.innerHTML = msg || '&#10008; Not quite &mdash; try again.'; if (sol.hidden) showBtn.hidden = false; }
+    if (it.options){
+      var opts = MX.el('div', { 'class': 'q-opts' });
+      it.options.forEach(function(o, j){
+        var b = MX.el('button', { 'class': 'q-opt', type: 'button' }, '<span class="q-letter">' + String.fromCharCode(65 + j) + '</span><span>' + o + '</span>');
+        b.addEventListener('click', function(){
+          if (card.classList.contains('answered')) return;
+          if (j === it.answer){ b.classList.add('right'); MX.qa('.q-opt', opts).forEach(function(x){ x.disabled = true; }); win(); }
+          else { b.classList.add('wrong'); b.disabled = true; lose(); }
+        });
+        opts.appendChild(b);
+      });
+      card.appendChild(opts);
+    } else {
+      var row = MX.el('div', { 'class': 'q-input' });
+      var inp = MX.el('input', { type: 'text', inputmode: it.accept ? 'text' : 'decimal', placeholder: 'Your answer', 'aria-label': 'Answer' });
+      var chk = MX.el('button', { 'class': 'btn sm', type: 'button' }, 'Check');
+      row.appendChild(inp);
+      if (it.unit_html) row.appendChild(MX.el('span', null, it.unit_html));
+      row.appendChild(chk);
+      card.appendChild(row);
+      var check = function(){
+        if (card.classList.contains('answered')) return;
+        var ok = false;
+        if (it.accept){ var u = norm(inp.value); ok = it.accept.some(function(a){ return norm(a) === u; }); }
+        else {
+          var v = parseNum(inp.value);
+          if (isNaN(v)){ lose('Please enter a number (decimals or fractions like 3/4).'); return; }
+          var tol = it.tol != null ? it.tol : 1e-6;
+          var ans = [].concat(it.answer);
+          ok = ans.some(function(a){ return Math.abs(v - a) <= tol; });
+        }
+        if (ok){ inp.disabled = true; chk.disabled = true; win(); } else lose();
+      };
+      chk.addEventListener('click', check);
+      inp.addEventListener('keydown', function(e){ if (e.key === 'Enter' && !e.isComposing && e.keyCode !== 229){ e.preventDefault(); check(); } });
+    }
+    card.appendChild(fb); card.appendChild(showBtn); card.appendChild(sol);
+    box.appendChild(card);
+  });
+};
+
+/* ---- GeoGebra sample cards (lazy-loaded; page works fully offline without them) ----
+   <div class="ggb-card" data-ggb="MATERIAL_ID" data-w="1000" data-h="690" data-title="..." data-author="..."><p>Task...</p></div> */
+MX.ggbInit = function(){
+  MX.qa('.ggb-card[data-ggb]').forEach(function(c){
+    if (c.getAttribute('data-ready')) return;
+    c.setAttribute('data-ready', '1');
+    var id = c.getAttribute('data-ggb');
+    var title = c.getAttribute('data-title') || 'GeoGebra applet';
+    var author = c.getAttribute('data-author');
+    var rawW = parseInt(c.getAttribute('data-w') || '0', 10);
+    var nh = parseInt(c.getAttribute('data-h') || '520', 10);
+    var stb = c.getAttribute('data-stb') === '1';
+    var ai = c.getAttribute('data-ai') === '1';
+    var mb = c.getAttribute('data-mb') === '1';
+    var sri = c.getAttribute('data-sri') !== '0';
+    var sdz = c.getAttribute('data-sdz') !== '0';
+    var url = 'https://www.geogebra.org/m/' + id;
+    var task = c.innerHTML;
+    c.innerHTML = '<div class="ggb-head"><span class="ggb-badge">GeoGebra</span><b></b>' + (author ? '<span class="ggb-by"></span>' : '') + '</div>' +
+      '<div class="ggb-task">' + task + '</div>' +
+      '<div class="ggb-actions"><button class="btn ggb-load" type="button">&#9654; Load applet here</button>' +
+      '<a class="btn ghost" target="_blank" rel="noopener">Open on geogebra.org &#8599;</a><span class="ggb-note">Requires internet</span></div>' +
+      '<div class="ggb-frame" hidden></div><div class="ggb-scale-note" hidden></div>';
+    c.querySelector('.ggb-head b').textContent = title;
+    if (author) c.querySelector('.ggb-by').textContent = 'by ' + author;
+    c.querySelector('a.btn').setAttribute('href', url);
+    c.querySelector('.ggb-load').addEventListener('click', function(){
+      var f = c.querySelector('.ggb-frame');
+      var note = c.querySelector('.ggb-scale-note');
+      f.hidden = false;
+      var availW = Math.max(260, Math.floor((c.clientWidth || 720) - 34));
+      var nw = rawW > 0 ? rawW : Math.max(850, Math.min(1000, availW));
+      var extraH = (stb ? 54 : 0) + (ai ? 46 : 0) + (mb ? 40 : 0);
+      var totalH = nh + extraH;
+      var src = 'https://www.geogebra.org/material/iframe/id/' + id + '/width/' + nw + '/height/' + totalH +
+        '/border/888888/sfsb/true/smb/' + (mb ? 'true' : 'false') +
+        '/stb/' + (stb ? 'true' : 'false') + '/stbh/false' +
+        '/ai/' + (ai ? 'true' : 'false') + '/asb/false' +
+        '/sri/' + (sri ? 'true' : 'false') + '/rc/false/ld/false' +
+        '/sdz/' + (sdz ? 'true' : 'false') + '/ctl/false';
+      MX.clear(f);
+      var fr = MX.el('iframe', { src: src, width: nw, height: totalH, allowfullscreen: '', title: title, loading: 'lazy' });
+      fr.style.width = nw + 'px';
+      fr.style.height = totalH + 'px';
+      f.appendChild(fr);
+      function fit(){
+        if (f.hidden || !fr.parentNode) return;
+        var cur = Math.max(260, Math.floor((c.clientWidth || nw) - 34));
+        var sc = Math.min(1, cur / nw);
+        f.style.width = Math.round(nw * sc) + 'px';
+        f.style.height = Math.round(totalH * sc) + 'px';
+        fr.style.transform = sc < 0.999 ? 'scale(' + sc.toFixed(4) + ')' : 'none';
+        if (note){
+          if (sc < 0.65){
+            note.hidden = false;
+            note.textContent = 'Scaled to ' + Math.round(sc * 100) + '% to show full figure \u2014 use Fullscreen or Open on geogebra.org for larger controls.';
+          } else {
+            note.hidden = true;
+          }
+        }
+      }
+      c._mxFit = fit;
+      fit();
+      if (!c._mxFitWired){
+        c._mxFitWired = true;
+        if (window.ResizeObserver){
+          var ro = new ResizeObserver(function(){ if (c._mxFit) c._mxFit(); });
+          ro.observe(c);
+        } else {
+          var rt = null;
+          window.addEventListener('resize', function(){ clearTimeout(rt); rt = setTimeout(function(){ if (c._mxFit) c._mxFit(); }, 120); });
+        }
+      }
+      this.innerHTML = '&#8635; Reload applet';
+    });
+  });
+};
+
+/* ---- section nav with scroll-spy (native CSS scroll-target-group + IO fallback) ---- */
+MX.navInit = function(){
+  var nav = document.getElementById('secnav-in'); if (!nav) return;
+  var secs = MX.qa('main section.sec[id]');
+  var links = {};
+  secs.forEach(function(s){ var a = MX.el('a', { href: '#' + s.id }); a.textContent = s.getAttribute('data-nav') || s.id; nav.appendChild(a); links[s.id] = a; });
+  if (window.CSS && CSS.supports && CSS.supports('scroll-target-group: auto')) return;
+  if (!('IntersectionObserver' in window)) return;
+  var io = new IntersectionObserver(function(ents){
+    ents.forEach(function(en){
+      if (en.isIntersecting){
+        MX.qa('a', nav).forEach(function(a){ a.classList.remove('on'); });
+        var a = links[en.target.id]; if (a){ a.classList.add('on'); if (a.scrollIntoView && nav.scrollWidth > nav.clientWidth) nav.scrollLeft = a.offsetLeft - 40; }
+      }
+    });
+  }, { rootMargin: '-30% 0px -60% 0px' });
+  secs.forEach(function(s){ io.observe(s); });
+};
+
+/* ---- font size (projector mode, respects OS root font scale via %) ---- */
+function fontInit(){
+  var pct = 100;
+  try { if (store && store.getItem('f2math:fsPct')) pct = parseFloat(store.getItem('f2math:fsPct')) || 100; } catch (e) {}
+  function apply(){ document.documentElement.style.fontSize = pct + '%'; }
+  apply();
+  MX.qa('[data-fs]').forEach(function(b){
+    b.addEventListener('click', function(){
+      pct = MX.clamp(pct + 12.5 * parseInt(b.getAttribute('data-fs'), 10), 75, 175); apply();
+      try { if (store) store.setItem('f2math:fsPct', String(pct)); } catch (e) {}
+    });
+  });
+}
+
+/* ---- theme toggle (syncs meta[name="color-scheme"] and localStorage) ---- */
+function themeInit(){
+  var btn = document.getElementById('mx-theme');
+  var meta = MX.q('meta[name="color-scheme"]');
+  if (!btn || !meta) return;
+  var modes = ['light dark', 'light', 'dark'];
+  var labels = { 'light dark': 'Theme: Auto', 'light': 'Theme: Light', 'dark': 'Theme: Dark' };
+  var cur = meta.getAttribute('content') || 'light dark';
+  if (modes.indexOf(cur) < 0) cur = 'light dark';
+  function apply(){
+    meta.setAttribute('content', cur);
+    btn.textContent = labels[cur];
+  }
+  apply();
+  btn.addEventListener('click', function(){
+    cur = modes[(modes.indexOf(cur) + 1) % modes.length];
+    apply();
+    try { if (store){ if (cur === 'light dark') store.removeItem('f2math:theme'); else store.setItem('f2math:theme', cur); } } catch (e) {}
+  });
+}
+
+MX.navInit();
+fontInit();
+themeInit();
+document.addEventListener('DOMContentLoaded', function(){
+  MX.ggbInit();
+  updateProgress();
+  document.body.setAttribute('data-mx-ready', '1');
+});
+})();
+</script>
+
+<script>
+/* =====================================================================
+   CHAPTER 11 SCRIPT — Measures of Central Tendency (pure ES5 JS)
+   ===================================================================== */
+(function(){
+'use strict';
+
+function svgTxt(svg, x, y, txt, attrs){
+  var obj = { x: x, y: y };
+  if (attrs){ for (var k in attrs){ if (attrs.hasOwnProperty(k)) obj[k] = attrs[k]; } }
+  var el = MX.svg('text', obj, svg);
+  el.textContent = txt;
+  return el;
+}
+
+/* ---------- 11.1 Exploration: Three Averages Snapshot ---------- */
+function ex111a(){
+  var svg = document.getElementById('ex111a');
+  var ctl = document.getElementById('ex111a-ctl');
+  var out = document.getElementById('ex111a-out');
+  var presets = [
+    { name: 'Balanced Scores', vals: [4, 6, 7, 7, 7, 8, 10], note: 'Symmetric around 7: Mean = Median = Mode = 7.' },
+    { name: 'Right-Skewed Pocket Money', vals: [2, 3, 3, 4, 5, 6, 19], note: 'One high value (19) pulls the Mean rightwards above the Median and Mode.' },
+    { name: 'Bimodal Quiz Marks', vals: [4, 4, 4, 7, 9, 10, 10, 10], note: 'Two equal peaks at 4 and 10 give two modes.' },
+    { name: 'All Distinct (No Mode)', vals: [3, 5, 8, 10, 14, 17], note: 'Every value appears once, so there is no mode.' }
+  ];
+  var cur = 0;
+  var btns = [];
+
+  function calcStats(arr){
+    var s = arr.slice().sort(function(a, b){ return a - b; });
+    var n = s.length;
+    var sum = 0;
+    var freq = {};
+    for (var i = 0; i < n; i++){
+      sum += s[i];
+      freq[s[i]] = (freq[s[i]] || 0) + 1;
+    }
+    var mean = sum / n;
+    var med = (n % 2 === 1) ? s[(n - 1) / 2] : (s[n / 2 - 1] + s[n / 2]) / 2;
+    var maxF = 0;
+    var k;
+    for (k in freq){ if (freq[k] > maxF) maxF = freq[k]; }
+    var modes = [];
+    var allSame = true;
+    for (k in freq){
+      if (freq[k] !== maxF) allSame = false;
+      if (freq[k] === maxF) modes.push(Number(k));
+    }
+    if (allSame) modes = [];
+    return { sorted: s, mean: mean, med: med, modes: modes, freq: freq, maxF: maxF };
+  }
+
+  function draw(){
+    MX.clear(svg);
+    var p = presets[cur];
+    var st = calcStats(p.vals);
+    var minX = 0, maxX = 20;
+    var x0 = 42, x1 = 562, yBase = 165;
+    function sx(v){ return x0 + (v - minX) / (maxX - minX) * (x1 - x0); }
+
+    /* grid & axis */
+    for (var t = 0; t <= 20; t += 2){
+      var gx = sx(t);
+      MX.svg('line', { x1: gx, y1: 35, x2: gx, y2: yBase, 'class': 'gridline' }, svg);
+      MX.svg('line', { x1: gx, y1: yBase, x2: gx, y2: yBase + 6, stroke: '#64748b', 'stroke-width': 1.2 }, svg);
+      svgTxt(svg, gx, yBase + 21, String(t), { 'text-anchor': 'middle', 'font-size': 12, fill: '#475569' });
+    }
+    MX.svg('line', { x1: x0 - 10, y1: yBase, x2: x1 + 10, y2: yBase, stroke: '#334155', 'stroke-width': 2 }, svg);
+
+    /* dots stacked by value */
+    var seen = {};
+    for (var i = 0; i < st.sorted.length; i++){
+      var v = st.sorted[i];
+      seen[v] = (seen[v] || 0) + 1;
+      var cx = sx(v);
+      var cy = yBase - 14 - (seen[v] - 1) * 20;
+      var isMode = st.modes.indexOf(v) >= 0;
+      MX.svg('circle', {
+        cx: cx, cy: cy, r: 8,
+        fill: isMode ? '#16a34a' : '#2563eb',
+        stroke: '#ffffff', 'stroke-width': 2
+      }, svg);
+    }
+
+    /* Mode crown/ring labels */
+    for (var m = 0; m < st.modes.length; m++){
+      var mv = st.modes[m];
+      var mxp = sx(mv);
+      var topY = yBase - 14 - (st.freq[mv] - 1) * 20 - 16;
+      svgTxt(svg, mxp, topY, 'Mode', { 'text-anchor': 'middle', 'font-size': 12, 'font-weight': 700, fill: '#15803d' });
+    }
+
+    /* Median dashed line */
+    var medX = sx(st.med);
+    MX.svg('line', { x1: medX, y1: 28, x2: medX, y2: yBase, stroke: '#2563eb', 'stroke-width': 2.2, 'stroke-dasharray': '5,4' }, svg);
+    svgTxt(svg, medX, 20, 'Median = ' + MX.round(st.med, 2), { 'text-anchor': 'middle', 'font-size': 12, 'font-weight': 700, fill: '#1e40af' });
+
+    /* Mean fulcrum triangle under axis */
+    var meanX = sx(st.mean);
+    MX.svg('polygon', {
+      points: meanX + ',' + (yBase + 1) + ' ' + (meanX - 9) + ',' + (yBase + 16) + ' ' + (meanX + 9) + ',' + (yBase + 16),
+      fill: '#dc2626'
+    }, svg);
+    svgTxt(svg, meanX, yBase + 36, 'Mean = ' + MX.round(st.mean, 2), { 'text-anchor': 'middle', 'font-size': 12, 'font-weight': 700, fill: '#b91c1c' });
+
+    var modeHtml = st.modes.length ? st.modes.join(', ') : '<em>No mode</em>';
+    out.innerHTML = '<div><b>Data:</b> ' + st.sorted.join(', ') + '</div>' +
+      '<table>' +
+      '<tr><th class="hl2">Mean</th><td>' + MX.num(st.mean, 2) + '</td></tr>' +
+      '<tr><th class="hl1">Median</th><td>' + MX.num(st.med, 2) + '</td></tr>' +
+      '<tr><th class="hl3">Mode</th><td>' + modeHtml + '</td></tr>' +
+      '</table>' +
+      '<p style="margin:6px 0 0;font-size:.9rem">' + p.note + '</p>';
+  }
+
+  presets.forEach(function(p, idx){
+    var b = MX.el('button', { type: 'button', 'class': idx === 0 ? 'on' : '' }, p.name);
+    b.addEventListener('click', function(){
+      cur = idx;
+      btns.forEach(function(x, j){ x.className = j === idx ? 'on' : ''; });
+      draw();
+    });
+    btns.push(b);
+    ctl.appendChild(b);
+  });
+  draw();
+}
+
+/* ---------- 11.2 Exploration: Fulcrum Balance & Grouped Class-Mark ---------- */
+function ex112a(){
+  var svg = document.getElementById('ex112a');
+  var modeBox = document.getElementById('ex112a-mode');
+  var ctl = document.getElementById('ex112a-ctl');
+  var out = document.getElementById('ex112a-out');
+
+  var mode = 'fulcrum';
+  var dots = [4, 7, 9, 11, 13, 16];
+  var gFreq = [4, 8, 6, 2];
+  var rawSample = [12, 14, 17, 18, 21, 22, 24, 25, 27, 28, 28, 29, 31, 33, 34, 36, 38, 39, 42, 47];
+  var marks = [14.5, 24.5, 34.5, 44.5];
+  var clsNames = ['10\u201319', '20\u201329', '30\u201339', '40\u201349'];
+  var showTrue = true;
+
+  var bF = MX.el('button', { type: 'button', 'class': 'on' }, 'Fulcrum Seesaw (Ungrouped)');
+  var bG = MX.el('button', { type: 'button' }, 'Grouped Class-Mark Estimator');
+  modeBox.appendChild(bF);
+  modeBox.appendChild(bG);
+
+  function buildControls(){
+    MX.clear(ctl);
+    if (mode === 'fulcrum'){
+      var rBtn = MX.el('button', { type: 'button', 'class': 'btn ghost sm' }, 'Reset balanced [4,7,9,11,13,16]');
+      var sBtn = MX.el('button', { type: 'button', 'class': 'btn ghost sm' }, 'Move one dot to 20');
+      rBtn.addEventListener('click', function(){ dots = [4, 7, 9, 11, 13, 16]; drawFulcrum(); });
+      sBtn.addEventListener('click', function(){ dots = [4, 7, 9, 11, 13, 20]; drawFulcrum(); });
+      ctl.appendChild(rBtn);
+      ctl.appendChild(sBtn);
+    } else {
+      for (var i = 0; i < 4; i++){
+        (function(idx){
+          MX.slider(ctl, {
+            label: clsNames[idx] + ':',
+            min: 0, max: 12, step: 1, value: gFreq[idx],
+            format: function(v){ return String(v); },
+            onInput: function(v){ gFreq[idx] = v; drawGrouped(); }
+          });
+        })(i);
+      }
+      var pBtn = MX.el('button', { type: 'button', 'class': 'btn ghost sm' }, 'Load 20-raw-data sample');
+      pBtn.addEventListener('click', function(){
+        gFreq = [4, 8, 6, 2];
+        showTrue = true;
+        buildControls();
+        drawGrouped();
+      });
+      ctl.appendChild(pBtn);
+    }
+  }
+
+  function drawFulcrum(){
+    MX.clear(svg);
+    var x0 = 42, x1 = 558, beamY = 152;
+    function sx(v){ return x0 + v / 20 * (x1 - x0); }
+    function vx(x){ return MX.clamp(Math.round((x - x0) / (x1 - x0) * 20), 0, 20); }
+
+    for (var t = 0; t <= 20; t += 2){
+      var gx = sx(t);
+      MX.svg('line', { x1: gx, y1: 36, x2: gx, y2: beamY + 4, 'class': 'gridline' }, svg);
+      svgTxt(svg, gx, beamY + 46, String(t), { 'text-anchor': 'middle', 'font-size': 12, fill: '#64748b' });
+    }
+
+    var sum = 0;
+    for (var i = 0; i < dots.length; i++) sum += dots[i];
+    var mean = sum / dots.length;
+    var fx = sx(mean);
+
+    /* seesaw plank */
+    MX.svg('line', { x1: x0 - 8, y1: beamY, x2: x1 + 8, y2: beamY, stroke: '#1e293b', 'stroke-width': 4, 'stroke-linecap': 'round' }, svg);
+    /* fulcrum triangle */
+    MX.svg('polygon', {
+      points: fx + ',' + (beamY + 2) + ' ' + (fx - 14) + ',' + (beamY + 26) + ' ' + (fx + 14) + ',' + (beamY + 26),
+      fill: '#dc2626', stroke: '#991b1b', 'stroke-width': 1.5
+    }, svg);
+    svgTxt(svg, fx, beamY + 66, 'Balance Fulcrum (Mean) = ' + MX.round(mean, 2), { 'text-anchor': 'middle', 'font-size': 13, 'font-weight': 700, fill: '#b91c1c' });
+
+    /* stack coinciding values visually so handles stay easy to grab */
+    var counts = {};
+    var leftDev = 0, rightDev = 0;
+    for (var j = 0; j < dots.length; j++){
+      var d = dots[j];
+      counts[d] = (counts[d] || 0) + 1;
+      var cx = sx(d);
+      var cy = beamY - 18 - (counts[d] - 1) * 22;
+      var dev = d - mean;
+      if (dev < 0) leftDev += -dev; else rightDev += dev;
+
+      /* horizontal deviation arrow */
+      if (Math.abs(cx - fx) > 3){
+        MX.svg('line', {
+          x1: fx, y1: cy, x2: cx, y2: cy,
+          stroke: dev >= 0 ? '#15803d' : '#d97706', 'stroke-width': 1.5, 'stroke-dasharray': '3,3'
+        }, svg);
+      }
+
+      (function(idx, h){
+        MX.draggable(svg, h, {
+          constrain: function(x, y){ return { x: MX.clamp(x, x0, x1), y: cy }; },
+          onMove: function(x){ dots[idx] = vx(x); drawFulcrum(); }
+        });
+      })(j, MX.svg('circle', { cx: cx, cy: cy, r: 10, 'class': 'handle' }, svg));
+      svgTxt(svg, cx, cy - 13, String(d), { 'text-anchor': 'middle', 'font-size': 11, 'font-weight': 700, fill: '#1e293b' });
+    }
+
+    svgTxt(svg, 300, 22, 'Drag any blue dot along the beam', { 'text-anchor': 'middle', 'font-size': 13, fill: '#475569' });
+
+    out.innerHTML = '<div><b>Values:</b> ' + dots.slice().sort(function(a, b){ return a - b; }).join(', ') + '</div>' +
+      '<div><b>&sum;<i>x</i></b> = ' + sum + ', &nbsp; <b>Mean <span class="xbar">x</span></b> = ' + MX.frac(sum, 6) + ' = <b>' + MX.num(mean, 2) + '</b></div>' +
+      '<div style="font-size:.9rem;margin-top:4px">Left pull (&sum;|<i>x</i> &minus; <span class="xbar">x</span>|): <b>' + MX.num(leftDev, 2) + '</b><br>' +
+      'Right pull (&sum;(<i>x</i> &minus; <span class="xbar">x</span>)): <b>' + MX.num(rightDev, 2) + '</b> &rarr; balanced!</div>';
+  }
+
+  function drawGrouped(){
+    MX.clear(svg);
+    var x0 = 65, x1 = 555, y0 = 205, hMax = 140;
+    var totalF = gFreq[0] + gFreq[1] + gFreq[2] + gFreq[3];
+    var sumFx = 0;
+    for (var i = 0; i < 4; i++) sumFx += gFreq[i] * marks[i];
+    var estMean = totalF > 0 ? sumFx / totalF : 0;
+
+    var maxBar = Math.max(12, gFreq[0], gFreq[1], gFreq[2], gFreq[3]);
+    for (var tick = 0; tick <= maxBar; tick += 3){
+      var gy = y0 - tick / maxBar * hMax;
+      MX.svg('line', { x1: x0, y1: gy, x2: x1, y2: gy, 'class': 'gridline' }, svg);
+      svgTxt(svg, x0 - 8, gy + 4, String(tick), { 'text-anchor': 'end', 'font-size': 11, fill: '#64748b' });
+    }
+
+    var bw = (x1 - x0) / 4;
+    for (var j = 0; j < 4; j++){
+      var bh = gFreq[j] / maxBar * hMax;
+      var bx = x0 + j * bw;
+      var by = y0 - bh;
+      MX.svg('rect', { x: bx + 2, y: by, width: bw - 4, height: bh, fill: '#dbeafe', stroke: '#2563eb', 'stroke-width': 1.5 }, svg);
+      /* class mark vertical dashed line */
+      var mxp = bx + bw / 2;
+      MX.svg('line', { x1: mxp, y1: y0, x2: mxp, y2: y0 - Math.max(bh, 12), stroke: '#7c3aed', 'stroke-width': 1.5, 'stroke-dasharray': '3,3' }, svg);
+      MX.svg('circle', { cx: mxp, cy: y0, r: 4, fill: '#7c3aed' }, svg);
+      svgTxt(svg, mxp, y0 + 18, clsNames[j], { 'text-anchor': 'middle', 'font-size': 12, fill: '#1e293b' });
+      svgTxt(svg, mxp, y0 + 34, 'x=' + marks[j], { 'text-anchor': 'middle', 'font-size': 11, fill: '#6d28d9' });
+      if (gFreq[j] > 0) svgTxt(svg, mxp, by - 5, 'f=' + gFreq[j], { 'text-anchor': 'middle', 'font-size': 12, 'font-weight': 700, fill: '#1e40af' });
+    }
+    MX.svg('line', { x1: x0, y1: y0, x2: x1, y2: y0, stroke: '#334155', 'stroke-width': 2 }, svg);
+    MX.svg('line', { x1: x0, y1: y0, x2: x0, y2: y0 - hMax - 10, stroke: '#334155', 'stroke-width': 2 }, svg);
+
+    if (totalF > 0){
+      /* map value 9.5..49.5 across x0..x1 */
+      var ex = x0 + (estMean - 9.5) / 40 * (x1 - x0);
+      MX.svg('line', { x1: ex, y1: 28, x2: ex, y2: y0, stroke: '#dc2626', 'stroke-width': 2.5 }, svg);
+      svgTxt(svg, ex, 20, 'Grouped est. = ' + MX.round(estMean, 2), { 'text-anchor': 'middle', 'font-size': 12, 'font-weight': 700, fill: '#b91c1c' });
+    }
+
+    var isSample = (gFreq[0] === 4 && gFreq[1] === 8 && gFreq[2] === 6 && gFreq[3] === 2);
+    var trueSum = 0;
+    for (var r = 0; r < rawSample.length; r++) trueSum += rawSample[r];
+    var trueMean = trueSum / rawSample.length;
+    if (isSample && showTrue){
+      var tx = x0 + (trueMean - 9.5) / 40 * (x1 - x0);
+      MX.svg('line', { x1: tx, y1: 42, x2: tx, y2: y0, stroke: '#15803d', 'stroke-width': 2, 'stroke-dasharray': '5,3' }, svg);
+      svgTxt(svg, tx, 38, 'True mean = ' + MX.round(trueMean, 2), { 'text-anchor': 'start', 'font-size': 11, 'font-weight': 700, fill: '#15803d' });
+    }
+
+    var html = '<b>&sum;<i>f</i></b> = ' + totalF + ', &nbsp; <b>&sum;<i>fx</i></b> = ' + MX.num(sumFx, 1) +
+      '<br><b>Estimated Mean</b> = ' + (totalF > 0 ? MX.num(estMean, 2) : '&mdash;');
+    if (isSample){
+      html += '<br><span style="font-size:.88rem;color:var(--ok)">True ungrouped mean of the 20 raw scores = <b>' + MX.num(trueMean, 2) + '</b> (grouped estimate differs slightly!)</span>';
+    }
+    out.innerHTML = html;
+  }
+
+  bF.addEventListener('click', function(){
+    mode = 'fulcrum'; bF.className = 'on'; bG.className = '';
+    buildControls(); drawFulcrum();
+  });
+  bG.addEventListener('click', function(){
+    mode = 'grouped'; bG.className = 'on'; bF.className = '';
+    buildControls(); drawGrouped();
+  });
+  buildControls();
+  drawFulcrum();
+}
+
+/* ---------- 11.3 Exploration: Median Locator & Cumulative Frequency Polygon ---------- */
+function ex113a(){
+  var svg = document.getElementById('ex113a');
+  var modeBox = document.getElementById('ex113a-mode');
+  var ctl = document.getElementById('ex113a-ctl');
+  var out = document.getElementById('ex113a-out');
+
+  var mode = 'list';
+  var isEven = false;
+  var kVal = 11;
+  var pct = 50;
+
+  var bList = MX.el('button', { type: 'button', 'class': 'on' }, 'Odd vs. Even List');
+  var bCf = MX.el('button', { type: 'button' }, 'Cumulative Frequency Polygon');
+  modeBox.appendChild(bList);
+  modeBox.appendChild(bCf);
+
+  function buildControls(){
+    MX.clear(ctl);
+    if (mode === 'list'){
+      var seg = MX.el('div', { 'class': 'seg' });
+      var bOdd = MX.el('button', { type: 'button', 'class': !isEven ? 'ch-on' : '' }, 'n = 7 (Odd)');
+      var bEv = MX.el('button', { type: 'button', 'class': isEven ? 'ch-on' : '' }, 'n = 8 (Even)');
+      bOdd.addEventListener('click', function(){ isEven = false; bOdd.className = 'ch-on'; bEv.className = ''; drawList(); });
+      bEv.addEventListener('click', function(){ isEven = true; bEv.className = 'ch-on'; bOdd.className = ''; drawList(); });
+      seg.appendChild(bOdd); seg.appendChild(bEv);
+      ctl.appendChild(seg);
+      MX.slider(ctl, {
+        label: 'Value <i>k</i>:', min: 2, max: 20, step: 1, value: kVal,
+        format: function(v){ return String(v); },
+        onInput: function(v){ kVal = v; drawList(); }
+      });
+    } else {
+      MX.slider(ctl, {
+        label: 'Read at % of <i>N</i>:', min: 10, max: 90, step: 5, value: pct,
+        format: function(v){ return v + '%'; },
+        onInput: function(v){ pct = v; drawCf(); }
+      });
+      var b50 = MX.el('button', { type: 'button', 'class': 'btn ghost sm' }, 'Snap to 50% (Median)');
+      b50.addEventListener('click', function(){
+        pct = 50;
+        buildControls();
+        drawCf();
+      });
+      ctl.appendChild(b50);
+    }
+  }
+
+  function drawList(){
+    MX.clear(svg);
+    var base = isEven ? [4, 7, 9, 12, 14, 17, 19] : [4, 7, 9, 12, 15, 18];
+    var raw = base.concat([kVal]);
+    var sorted = raw.slice().sort(function(a, b){ return a - b; });
+    var n = sorted.length;
+    var m1 = isEven ? (n / 2 - 1) : ((n - 1) / 2);
+    var m2 = isEven ? (n / 2) : m1;
+    var med = (sorted[m1] + sorted[m2]) / 2;
+
+    svgTxt(svg, 300, 26, 'Ordered cards (n = ' + n + ', middle position' + (isEven ? 's 4th & 5th' : ' 4th') + ')', { 'text-anchor': 'middle', 'font-size': 13, fill: '#475569' });
+
+    var cardW = 54, gap = 10;
+    var totalW = n * cardW + (n - 1) * gap;
+    var startX = (600 - totalW) / 2;
+    var kPlaced = false;
+    for (var i = 0; i < n; i++){
+      var cx = startX + i * (cardW + gap);
+      var isMid = (i === m1 || i === m2);
+      var isK = (!kPlaced && sorted[i] === kVal);
+      if (isK) kPlaced = true;
+      MX.svg('rect', {
+        x: cx, y: 46, width: cardW, height: 52, rx: 8,
+        fill: isMid ? '#dbeafe' : '#f8fafc',
+        stroke: isK ? '#dc2626' : (isMid ? '#2563eb' : '#cbd5e1'),
+        'stroke-width': isMid || isK ? 2.5 : 1.2
+      }, svg);
+      svgTxt(svg, cx + cardW / 2, 74, String(sorted[i]), { 'text-anchor': 'middle', 'font-size': 17, 'font-weight': 700, fill: '#1e293b' });
+      svgTxt(svg, cx + cardW / 2, 114, (i + 1) + (i === 0 ? 'st' : i === 1 ? 'nd' : i === 2 ? 'rd' : 'th'), { 'text-anchor': 'middle', 'font-size': 11, fill: isMid ? '#1e40af' : '#64748b' });
+      if (isK) svgTxt(svg, cx + cardW / 2, 40, 'k', { 'text-anchor': 'middle', 'font-size': 12, 'font-weight': 700, fill: '#b91c1c' });
+    }
+
+    /* Number line below */
+    var x0 = 45, x1 = 555, yL = 195;
+    function sx(v){ return x0 + v / 22 * (x1 - x0); }
+    for (var t = 0; t <= 22; t += 2){
+      var gx = sx(t);
+      MX.svg('line', { x1: gx, y1: yL - 5, x2: gx, y2: yL + 5, stroke: '#94a3b8', 'stroke-width': 1.2 }, svg);
+      svgTxt(svg, gx, yL + 20, String(t), { 'text-anchor': 'middle', 'font-size': 11, fill: '#64748b' });
+    }
+    MX.svg('line', { x1: x0, y1: yL, x2: x1, y2: yL, stroke: '#334155', 'stroke-width': 2 }, svg);
+    var seen = {};
+    for (var j = 0; j < n; j++){
+      var v = sorted[j];
+      seen[v] = (seen[v] || 0) + 1;
+      MX.svg('circle', { cx: sx(v), cy: yL - 12 - (seen[v] - 1) * 14, r: 5.5, fill: '#2563eb' }, svg);
+    }
+    var mxp = sx(med);
+    MX.svg('line', { x1: mxp, y1: 136, x2: mxp, y2: yL + 8, stroke: '#dc2626', 'stroke-width': 2.5, 'stroke-dasharray': '4,3' }, svg);
+    svgTxt(svg, mxp, 131, 'Median = ' + MX.round(med, 2), { 'text-anchor': 'middle', 'font-size': 13, 'font-weight': 700, fill: '#b91c1c' });
+
+    out.innerHTML = '<div><b>Sorted list:</b> ' + sorted.join(', ') + '</div>' +
+      (isEven
+        ? '<div>Middle positions: <b>4th (' + sorted[m1] + ')</b> and <b>5th (' + sorted[m2] + ')</b></div>'
+        : '<div>Middle position: <b>4th (' + sorted[m1] + ')</b></div>') +
+      '<div><b>Median = ' + MX.num(med, 2) + '</b></div>';
+  }
+
+  function drawCf(){
+    MX.clear(svg);
+    var pts = [
+      { x: 10, cf: 0 },
+      { x: 15, cf: 14 },
+      { x: 20, cf: 32 },
+      { x: 25, cf: 64 },
+      { x: 30, cf: 80 }
+    ];
+    var x0 = 68, x1 = 550, y0 = 215, y1 = 28;
+    function sx(v){ return x0 + (v - 10) / 20 * (x1 - x0); }
+    function sy(cf){ return y0 - cf / 80 * (y0 - y1); }
+
+    for (var cf = 0; cf <= 80; cf += 20){
+      var gy = sy(cf);
+      MX.svg('line', { x1: x0, y1: gy, x2: x1, y2: gy, 'class': 'gridline' }, svg);
+      svgTxt(svg, x0 - 8, gy + 4, String(cf), { 'text-anchor': 'end', 'font-size': 11, fill: '#64748b' });
+    }
+    for (var xv = 10; xv <= 30; xv += 5){
+      var gx = sx(xv);
+      MX.svg('line', { x1: gx, y1: y1, x2: gx, y2: y0, 'class': 'gridline' }, svg);
+      svgTxt(svg, gx, y0 + 18, String(xv), { 'text-anchor': 'middle', 'font-size': 12, fill: '#475569' });
+    }
+    MX.svg('line', { x1: x0, y1: y0, x2: x1, y2: y0, stroke: '#334155', 'stroke-width': 2 }, svg);
+    MX.svg('line', { x1: x0, y1: y0, x2: x0, y2: y1 - 8, stroke: '#334155', 'stroke-width': 2 }, svg);
+    svgTxt(svg, (x0 + x1) / 2, y0 + 36, 'Height less than (cm)', { 'text-anchor': 'middle', 'font-size': 12, fill: '#475569' });
+    svgTxt(svg, 20, (y0 + y1) / 2, 'Cum. freq.', { 'text-anchor': 'middle', 'font-size': 12, fill: '#475569', transform: 'rotate(-90 20 ' + ((y0 + y1) / 2) + ')' });
+
+    var d = pts.map(function(p, i){ return (i === 0 ? 'M' : 'L') + sx(p.x) + ' ' + sy(p.cf); }).join(' ');
+    MX.svg('path', { d: d, fill: 'none', stroke: '#2563eb', 'stroke-width': 2.5 }, svg);
+    pts.forEach(function(p){
+      MX.svg('circle', { cx: sx(p.x), cy: sy(p.cf), r: 4.5, fill: '#2563eb', stroke: '#fff', 'stroke-width': 1.5 }, svg);
+    });
+
+    /* interpolate target cf */
+    var targetCf = 80 * pct / 100;
+    var val = 10;
+    for (var i = 0; i < pts.length - 1; i++){
+      if (targetCf >= pts[i].cf && targetCf <= pts[i + 1].cf){
+        var frac = (targetCf - pts[i].cf) / (pts[i + 1].cf - pts[i].cf);
+        val = pts[i].x + frac * (pts[i + 1].x - pts[i].x);
+        break;
+      }
+    }
+    var rx = sx(val), ry = sy(targetCf);
+    var col = pct === 50 ? '#dc2626' : '#7c3aed';
+    MX.svg('line', { x1: x0, y1: ry, x2: rx, y2: ry, stroke: col, 'stroke-width': 2, 'stroke-dasharray': '5,4' }, svg);
+    MX.svg('line', { x1: rx, y1: ry, x2: rx, y2: y0, stroke: col, 'stroke-width': 2, 'stroke-dasharray': '5,4' }, svg);
+    MX.svg('circle', { cx: rx, cy: ry, r: 5.5, fill: col }, svg);
+    svgTxt(svg, rx + 6, ry - 8, (pct === 50 ? 'Median ' : 'P' + pct + ' ') + '\u2248 ' + MX.round(val, 2) + ' cm', { 'text-anchor': 'start', 'font-size': 12, 'font-weight': 700, fill: col });
+
+    out.innerHTML = '<div><b>Total frequency <i>N</i></b> = 80</div>' +
+      '<div><b>' + pct + '% of <i>N</i></b> = ' + MX.num(targetCf, 1) + '</div>' +
+      '<div><b>Estimated ' + (pct === 50 ? 'Median (50th percentile)' : pct + 'th percentile') + '</b> &approx; <b>' + MX.num(val, 2) + ' cm</b></div>';
+  }
+
+  bList.addEventListener('click', function(){ mode = 'list'; bList.className = 'on'; bCf.className = ''; buildControls(); drawList(); });
+  bCf.addEventListener('click', function(){ mode = 'cf'; bCf.className = 'on'; bList.className = ''; buildControls(); drawCf(); });
+  buildControls();
+  drawList();
+}
+
+/* ---------- 11.4 Exploration: Mode Detective & Regrouping Modal Class ---------- */
+function ex114a(){
+  var svg = document.getElementById('ex114a');
+  var modeBox = document.getElementById('ex114a-mode');
+  var ctl = document.getElementById('ex114a-ctl');
+  var out = document.getElementById('ex114a-out');
+
+  var mode = 'detective';
+  var vals = [1, 2, 3, 4, 5];
+  var freqs = [2, 4, 3, 4, 1];
+  var grp = 'A';
+  /* 24 raw scores between 10 and 49 */
+  var scores = [12, 14, 16, 17, 18, 21, 22, 23, 25, 26, 28, 29, 31, 32, 32, 33, 34, 36, 37, 38, 41, 42, 44, 46];
+
+  var bDet = MX.el('button', { type: 'button', 'class': 'on' }, 'Mode Detective');
+  var bReg = MX.el('button', { type: 'button' }, 'Regrouping Modal Class');
+  modeBox.appendChild(bDet);
+  modeBox.appendChild(bReg);
+
+  function buildControls(){
+    MX.clear(ctl);
+    if (mode === 'detective'){
+      var row = MX.el('div', { 'class': 'ctl-row' });
+      for (var i = 0; i < vals.length; i++){
+        (function(idx){
+          var box = MX.el('div', { 'class': 'mini-card', style: 'padding:5px 8px;text-align:center' });
+          box.innerHTML = '<div style="font-size:.82rem;font-weight:700">Value ' + vals[idx] + '</div>';
+          var bm = MX.el('button', { type: 'button', 'class': 'btn ghost sm' }, '&minus;');
+          var sp = MX.el('span', { style: 'margin:0 6px;font-weight:700' }, String(freqs[idx]));
+          var bp = MX.el('button', { type: 'button', 'class': 'btn ghost sm' }, '+');
+          bm.addEventListener('click', function(){ freqs[idx] = Math.max(0, freqs[idx] - 1); sp.textContent = String(freqs[idx]); drawDetective(); });
+          bp.addEventListener('click', function(){ freqs[idx] = Math.min(8, freqs[idx] + 1); sp.textContent = String(freqs[idx]); drawDetective(); });
+          box.appendChild(bm); box.appendChild(sp); box.appendChild(bp);
+          row.appendChild(box);
+        })(i);
+      }
+      ctl.appendChild(row);
+      var p1 = MX.el('button', { type: 'button', 'class': 'btn ghost sm' }, 'Preset: Unique mode');
+      var p2 = MX.el('button', { type: 'button', 'class': 'btn ghost sm' }, 'Preset: No mode');
+      p1.addEventListener('click', function(){ freqs = [1, 3, 6, 2, 2]; buildControls(); drawDetective(); });
+      p2.addEventListener('click', function(){ freqs = [3, 3, 3, 3, 3]; buildControls(); drawDetective(); });
+      ctl.appendChild(p1); ctl.appendChild(p2);
+    } else {
+      var seg = MX.el('div', { 'class': 'seg' });
+      var bA = MX.el('button', { type: 'button', 'class': grp === 'A' ? 'ch-on' : '' }, 'Grouping A (10\u201319, 20\u201329, \u2026)');
+      var bB = MX.el('button', { type: 'button', 'class': grp === 'B' ? 'ch-on' : '' }, 'Grouping B (15\u201324, 25\u201334, \u2026)');
+      bA.addEventListener('click', function(){ grp = 'A'; bA.className = 'ch-on'; bB.className = ''; drawRegroup(); });
+      bB.addEventListener('click', function(){ grp = 'B'; bB.className = 'ch-on'; bA.className = ''; drawRegroup(); });
+      seg.appendChild(bA); seg.appendChild(bB);
+      ctl.appendChild(seg);
+    }
+  }
+
+  function drawDetective(){
+    MX.clear(svg);
+    var x0 = 70, x1 = 540, y0 = 200, hMax = 140;
+    var nonZero = [];
+    var maxF = 0, total = 0;
+    for (var i = 0; i < freqs.length; i++){
+      total += freqs[i];
+      if (freqs[i] > maxF) maxF = freqs[i];
+      if (freqs[i] > 0) nonZero.push(freqs[i]);
+    }
+    var allEqual = nonZero.length > 0 && nonZero.every(function(f){ return f === maxF; });
+    var modes = [];
+    if (maxF > 0 && !allEqual){
+      for (var j = 0; j < freqs.length; j++){ if (freqs[j] === maxF) modes.push(vals[j]); }
+    }
+
+    for (var t = 0; t <= 8; t += 2){
+      var gy = y0 - t / 8 * hMax;
+      MX.svg('line', { x1: x0, y1: gy, x2: x1, y2: gy, 'class': 'gridline' }, svg);
+      svgTxt(svg, x0 - 10, gy + 4, String(t), { 'text-anchor': 'end', 'font-size': 11, fill: '#64748b' });
+    }
+    var bw = (x1 - x0) / vals.length;
+    for (var k = 0; k < vals.length; k++){
+      var bh = freqs[k] / 8 * hMax;
+      var bx = x0 + k * bw + 14;
+      var isM = modes.indexOf(vals[k]) >= 0;
+      MX.svg('rect', {
+        x: bx, y: y0 - bh, width: bw - 28, height: bh, rx: 4,
+        fill: isM ? '#16a34a' : '#93c5fd',
+        stroke: isM ? '#15803d' : '#2563eb', 'stroke-width': 1.5
+      }, svg);
+      svgTxt(svg, bx + (bw - 28) / 2, y0 + 20, 'Value ' + vals[k], { 'text-anchor': 'middle', 'font-size': 12, fill: '#1e293b' });
+      if (freqs[k] > 0) svgTxt(svg, bx + (bw - 28) / 2, y0 - bh - 6, String(freqs[k]), { 'text-anchor': 'middle', 'font-size': 12, 'font-weight': 700, fill: isM ? '#15803d' : '#1e40af' });
+    }
+    MX.svg('line', { x1: x0, y1: y0, x2: x1, y2: y0, stroke: '#334155', 'stroke-width': 2 }, svg);
+    MX.svg('line', { x1: x0, y1: y0, x2: x0, y2: y0 - hMax - 10, stroke: '#334155', 'stroke-width': 2 }, svg);
+    svgTxt(svg, 305, 22, modes.length ? ('Mode(s): ' + modes.join(', ')) : 'No mode (all non-zero frequencies equal)', { 'text-anchor': 'middle', 'font-size': 13, 'font-weight': 700, fill: modes.length ? '#15803d' : '#b45309' });
+
+    out.innerHTML = '<div><b>Total items:</b> ' + total + '</div>' +
+      '<div><b>Highest frequency:</b> ' + maxF + '</div>' +
+      '<div><b>Mode(s):</b> ' + (modes.length ? '<b>' + modes.join(', ') + '</b>' : '<b>No mode</b>') + '</div>';
+  }
+
+  function drawRegroup(){
+    MX.clear(svg);
+    var bins = grp === 'A'
+      ? [{ lo: 10, hi: 19 }, { lo: 20, hi: 29 }, { lo: 30, hi: 39 }, { lo: 40, hi: 49 }]
+      : [{ lo: 5, hi: 14 }, { lo: 15, hi: 24 }, { lo: 25, hi: 34 }, { lo: 35, hi: 44 }, { lo: 45, hi: 54 }];
+    var counts = bins.map(function(b){
+      var c = 0;
+      for (var i = 0; i < scores.length; i++){ if (scores[i] >= b.lo && scores[i] <= b.hi) c++; }
+      return c;
+    });
+    var maxC = Math.max.apply(null, counts);
+    var modalNames = [];
+    for (var m = 0; m < bins.length; m++){ if (counts[m] === maxC) modalNames.push(bins[m].lo + '\u2013' + bins[m].hi); }
+
+    var x0 = 65, x1 = 555, y0 = 200, hMax = 140;
+    for (var t = 0; t <= 12; t += 3){
+      var gy = y0 - t / 12 * hMax;
+      MX.svg('line', { x1: x0, y1: gy, x2: x1, y2: gy, 'class': 'gridline' }, svg);
+      svgTxt(svg, x0 - 8, gy + 4, String(t), { 'text-anchor': 'end', 'font-size': 11, fill: '#64748b' });
+    }
+    var bw = (x1 - x0) / bins.length;
+    for (var i = 0; i < bins.length; i++){
+      var bh = counts[i] / 12 * hMax;
+      var bx = x0 + i * bw;
+      var isModal = counts[i] === maxC;
+      MX.svg('rect', {
+        x: bx + 3, y: y0 - bh, width: bw - 6, height: bh,
+        fill: isModal ? '#fecaca' : '#dbeafe',
+        stroke: isModal ? '#dc2626' : '#2563eb', 'stroke-width': 1.8
+      }, svg);
+      svgTxt(svg, bx + bw / 2, y0 + 20, bins[i].lo + '\u2013' + bins[i].hi, { 'text-anchor': 'middle', 'font-size': 12, fill: '#1e293b' });
+      svgTxt(svg, bx + bw / 2, y0 - bh - 6, String(counts[i]), { 'text-anchor': 'middle', 'font-size': 12, 'font-weight': 700, fill: isModal ? '#b91c1c' : '#1e40af' });
+    }
+    MX.svg('line', { x1: x0, y1: y0, x2: x1, y2: y0, stroke: '#334155', 'stroke-width': 2 }, svg);
+    MX.svg('line', { x1: x0, y1: y0, x2: x0, y2: y0 - hMax - 10, stroke: '#334155', 'stroke-width': 2 }, svg);
+    svgTxt(svg, 310, 22, 'Same 24 scores \u2014 Modal class: ' + modalNames.join(', '), { 'text-anchor': 'middle', 'font-size': 13, 'font-weight': 700, fill: '#b91c1c' });
+
+    out.innerHTML = '<div><b>24 Raw scores:</b> <span style="font-size:.86rem">' + scores.join(', ') + '</span></div>' +
+      '<div style="margin-top:4px"><b>Modal class (' + (grp === 'A' ? 'Grouping A' : 'Grouping B') + '):</b> <span class="hl2">' + modalNames.join(', ') + '</span> (freq = ' + maxC + ')</div>';
+  }
+
+  bDet.addEventListener('click', function(){ mode = 'detective'; bDet.className = 'on'; bReg.className = ''; buildControls(); drawDetective(); });
+  bReg.addEventListener('click', function(){ mode = 'regroup'; bReg.className = 'on'; bDet.className = ''; buildControls(); drawRegroup(); });
+  buildControls();
+  drawDetective();
+}
+
+/* ---------- 11.5 Exploration: Outlier Distortion ---------- */
+function ex115a(){
+  var svg = document.getElementById('ex115a');
+  var ctl = document.getElementById('ex115a-ctl');
+  var out = document.getElementById('ex115a-out');
+  var staff = [18, 19, 20, 20, 21, 22];
+  var director = 24;
+
+  function draw(){
+    MX.clear(svg);
+    var all = staff.concat([director]).sort(function(a, b){ return a - b; });
+    var sum = 0;
+    for (var i = 0; i < all.length; i++) sum += all[i];
+    var mean = sum / all.length;
+    var med = all[3];
+    var belowMean = all.filter(function(s){ return s < mean; }).length;
+
+    var x0 = 42, x1 = 562, yBase = 170;
+    function sx(v){ return x0 + v / 200 * (x1 - x0); }
+
+    for (var t = 0; t <= 200; t += 20){
+      var gx = sx(t);
+      MX.svg('line', { x1: gx, y1: 36, x2: gx, y2: yBase, 'class': 'gridline' }, svg);
+      MX.svg('line', { x1: gx, y1: yBase, x2: gx, y2: yBase + 5, stroke: '#64748b', 'stroke-width': 1.2 }, svg);
+      svgTxt(svg, gx, yBase + 20, t + 'k', { 'text-anchor': 'middle', 'font-size': 11, fill: '#475569' });
+    }
+    MX.svg('line', { x1: x0 - 8, y1: yBase, x2: x1 + 8, y2: yBase, stroke: '#334155', 'stroke-width': 2 }, svg);
+
+    /* dots with horizontal-proximity stacking so clustered 18k-22k staff stay distinct */
+    var placed = [];
+    for (var j = 0; j < staff.length; j++){
+      var vx = sx(staff[j]);
+      var lvl = 0;
+      var hit = true;
+      while (hit){
+        hit = false;
+        for (var p = 0; p < placed.length; p++){
+          if (Math.abs(vx - placed[p].x) < 9 && placed[p].lvl === lvl){
+            lvl++;
+            hit = true;
+            break;
+          }
+        }
+      }
+      placed.push({ x: vx, lvl: lvl });
+      MX.svg('circle', { cx: vx, cy: yBase - 10 - lvl * 11, r: 4.2, fill: '#2563eb', stroke: '#fff', 'stroke-width': 1.2 }, svg);
+    }
+    /* Director dot */
+    var dx = sx(director);
+    var dLvl = 0;
+    var dHit = true;
+    while (dHit){
+      dHit = false;
+      for (var dp = 0; dp < placed.length; dp++){
+        if (Math.abs(dx - placed[dp].x) < 11.5 && placed[dp].lvl === dLvl){
+          dLvl++;
+          dHit = true;
+          break;
+        }
+      }
+    }
+    var dy = yBase - 11 - dLvl * 11;
+    MX.svg('circle', { cx: dx, cy: dy, r: 6.5, fill: '#d97706', stroke: '#fff', 'stroke-width': 1.8 }, svg);
+    svgTxt(svg, dx, dy - 13, 'Director ' + director + 'k', { 'text-anchor': director < 40 ? 'start' : (director > 165 ? 'end' : 'middle'), 'font-size': 12, 'font-weight': 700, fill: '#b45309' });
+
+    /* Median line */
+    var medX = sx(med);
+    MX.svg('line', { x1: medX, y1: 30, x2: medX, y2: yBase + 6, stroke: '#2563eb', 'stroke-width': 2.2, 'stroke-dasharray': '5,3' }, svg);
+    svgTxt(svg, medX, 22, 'Median = 20k', { 'text-anchor': 'start', 'font-size': 12, 'font-weight': 700, fill: '#1e40af' });
+
+    /* Mean line & fulcrum */
+    var meanX = sx(mean);
+    MX.svg('line', { x1: meanX, y1: 50, x2: meanX, y2: yBase, stroke: '#dc2626', 'stroke-width': 2.5 }, svg);
+    MX.svg('polygon', { points: meanX + ',' + (yBase + 1) + ' ' + (meanX - 8) + ',' + (yBase + 15) + ' ' + (meanX + 8) + ',' + (yBase + 15), fill: '#dc2626' }, svg);
+    svgTxt(svg, meanX, 44, 'Mean = ' + MX.round(mean, 1) + 'k', { 'text-anchor': mean > 150 ? 'end' : 'start', 'font-size': 12, 'font-weight': 700, fill: '#b91c1c' });
+
+    out.innerHTML = '<table>' +
+      '<tr><th class="hl1">Median salary</th><td>HK&#36;' + med + ',000</td></tr>' +
+      '<tr><th class="hl2">Mean salary</th><td>HK&#36;' + MX.num(mean * 1000, 0) + '</td></tr>' +
+      '<tr><th>Staff earning &lt; Mean</th><td><b>' + belowMean + ' out of 7</b></td></tr>' +
+      '</table>';
+  }
+
+  MX.slider(ctl, {
+    label: 'Director salary:', min: 24, max: 200, step: 4, value: 24,
+    format: function(v){ return 'HK&#36;' + v + 'k'; },
+    onInput: function(v){ director = v; draw(); }
+  });
+}
+
+/* ---------- 11.6 Exploration: Linear Transformation kx + c ---------- */
+function ex116a(){
+  var svg = document.getElementById('ex116a');
+  var ctl = document.getElementById('ex116a-ctl');
+  var out = document.getElementById('ex116a-out');
+  var orig = [2, 4, 4, 6, 9];
+  var kAbs = 1.5;
+  var flip = false;
+  var cVal = 3;
+
+  function draw(){
+    MX.clear(svg);
+    var k = flip ? -kAbs : kAbs;
+    var trans = orig.map(function(x){ return MX.round(k * x + cVal, 2); });
+    var oldMean = 5, oldMed = 4, oldMode = 4;
+    var newMean = MX.round(k * oldMean + cVal, 2);
+    var newMed = MX.round(k * oldMed + cVal, 2);
+    var newMode = MX.round(k * oldMode + cVal, 2);
+
+    var minV = -40, maxV = 40;
+    var x0 = 36, x1 = 564, yTop = 78, yBot = 195;
+    function sx(v){ return x0 + (v - minV) / (maxV - minV) * (x1 - x0); }
+
+    for (var t = -40; t <= 40; t += 10){
+      var gx = sx(t);
+      MX.svg('line', { x1: gx, y1: 36, x2: gx, y2: yBot + 16, stroke: t === 0 ? '#cbd5e1' : '#eef2f7', 'stroke-width': t === 0 ? 1.5 : 1 }, svg);
+      svgTxt(svg, gx, yBot + 32, String(t), { 'text-anchor': 'middle', 'font-size': 11, fill: '#64748b' });
+    }
+    MX.svg('line', { x1: x0, y1: yTop, x2: x1, y2: yTop, stroke: '#475569', 'stroke-width': 2 }, svg);
+    MX.svg('line', { x1: x0, y1: yBot, x2: x1, y2: yBot, stroke: '#475569', 'stroke-width': 2 }, svg);
+    svgTxt(svg, x0, yTop - 38, 'Original x = {2, 4, 4, 6, 9}', { 'text-anchor': 'start', 'font-size': 12, 'font-weight': 700, fill: '#1e40af' });
+    var kStr = k === 1 ? '' : (k === -1 ? '\u2212' : (k < 0 ? '\u2212' + Math.abs(k) : String(k)));
+    svgTxt(svg, x0, yBot + 50, 'Transformed y = ' + kStr + 'x' + (cVal >= 0 ? ' + ' + cVal : ' \u2212 ' + Math.abs(cVal)), { 'text-anchor': 'start', 'font-size': 12, 'font-weight': 700, fill: '#b91c1c' });
+
+    /* connecting dashed lines */
+    for (var i = 0; i < orig.length; i++){
+      MX.svg('line', { x1: sx(orig[i]), y1: yTop, x2: sx(trans[i]), y2: yBot, stroke: '#cbd5e1', 'stroke-width': 1.3, 'stroke-dasharray': '4,3' }, svg);
+    }
+
+    var seenT = {};
+    for (var j = 0; j < orig.length; j++){
+      var ox = orig[j];
+      seenT[ox] = (seenT[ox] || 0) + 1;
+      MX.svg('circle', { cx: sx(ox), cy: yTop - 10 - (seenT[ox] - 1) * 14, r: 5, fill: '#2563eb' }, svg);
+    }
+    var transSorted = trans.slice().sort(function(a, b){ return a - b; });
+    var placedB = [];
+    for (var j2 = 0; j2 < transSorted.length; j2++){
+      var txPx = sx(transSorted[j2]);
+      var lvlB = 0, hitB = true;
+      while (hitB){
+        hitB = false;
+        for (var p2 = 0; p2 < placedB.length; p2++){
+          if (Math.abs(txPx - placedB[p2].x) < 10.5 && placedB[p2].lvl === lvlB){
+            lvlB++;
+            hitB = true;
+            break;
+          }
+        }
+      }
+      placedB.push({ x: txPx, lvl: lvlB });
+      MX.svg('circle', { cx: txPx, cy: yBot - 10 - lvlB * 13, r: 5, fill: '#dc2626' }, svg);
+    }
+
+    /* Mean triangles */
+    var omx = sx(oldMean), nmx = sx(newMean);
+    MX.svg('polygon', { points: omx + ',' + (yTop + 1) + ' ' + (omx - 7) + ',' + (yTop + 13) + ' ' + (omx + 7) + ',' + (yTop + 13), fill: '#1e40af' }, svg);
+    MX.svg('polygon', { points: nmx + ',' + (yBot + 1) + ' ' + (nmx - 7) + ',' + (yBot + 13) + ' ' + (nmx + 7) + ',' + (yBot + 13), fill: '#b91c1c' }, svg);
+    svgTxt(svg, nmx, yBot + 24, 'Mean ' + newMean, { 'text-anchor': nmx < 80 ? 'start' : (nmx > 520 ? 'end' : 'middle'), 'font-size': 11, 'font-weight': 700, fill: '#b91c1c' });
+
+    out.innerHTML = '<table class="compact">' +
+      '<tr><th>Measure</th><th>Old</th><th><i>kx</i> + <i>c</i></th><th>New</th></tr>' +
+      '<tr><td>Mean</td><td>5</td><td>' + MX.num(k, 1) + '(5)' + MX.signed(cVal, 0) + '</td><td><b>' + MX.num(newMean, 2) + '</b></td></tr>' +
+      '<tr><td>Median</td><td>4</td><td>' + MX.num(k, 1) + '(4)' + MX.signed(cVal, 0) + '</td><td><b>' + MX.num(newMed, 2) + '</b></td></tr>' +
+      '<tr><td>Mode</td><td>4</td><td>' + MX.num(k, 1) + '(4)' + MX.signed(cVal, 0) + '</td><td><b>' + MX.num(newMode, 2) + '</b></td></tr>' +
+      '</table>';
+  }
+
+  MX.slider(ctl, {
+    label: 'Scale |<i>k</i>|:', min: 0.5, max: 3, step: 0.5, value: 1.5,
+    format: function(v){ return MX.num(v, 1); },
+    onInput: function(v){ kAbs = v; draw(); }
+  });
+  MX.slider(ctl, {
+    label: 'Shift <i>c</i>:', min: -10, max: 10, step: 1, value: 3,
+    format: function(v){ return MX.num(v, 0); },
+    onInput: function(v){ cVal = v; draw(); }
+  });
+  var flipBtn = MX.el('button', { type: 'button', 'class': 'btn ghost sm' }, 'Flip sign of k (+k)');
+  flipBtn.addEventListener('click', function(){
+    flip = !flip;
+    flipBtn.textContent = flip ? 'Flip sign of k (\u2212k active)' : 'Flip sign of k (+k)';
+    draw();
+  });
+  ctl.appendChild(flipBtn);
+  draw();
+}
+
+/* ---------- 11.7 Exploration: Exam Weighting Balance Lab ---------- */
+function ex117a(){
+  var svg = document.getElementById('ex117a');
+  var preBox = document.getElementById('ex117a-presets');
+  var ctl = document.getElementById('ex117a-ctl');
+  var out = document.getElementById('ex117a-out');
+
+  var items = [
+    { name: 'Paper 1', score: 62, w: 4, col: '#2563eb' },
+    { name: 'Paper 2', score: 78, w: 4, col: '#16a34a' },
+    { name: 'SBA', score: 90, w: 2, col: '#d97706' }
+  ];
+
+  var presets = [
+    { label: 'HKDSE-style (4 : 4 : 2)', w: [4, 4, 2] },
+    { label: 'Equal (1 : 1 : 1)', w: [1, 1, 1] },
+    { label: 'Paper 1 Heavy (6 : 3 : 1)', w: [6, 3, 1] }
+  ];
+
+  function buildControls(){
+    MX.clear(ctl);
+    for (var i = 0; i < items.length; i++){
+      (function(idx){
+        MX.slider(ctl, {
+          label: items[idx].name + ' score:', min: 20, max: 100, step: 1, value: items[idx].score,
+          format: function(v){ return String(v); },
+          onInput: function(v){ items[idx].score = v; draw(); }
+        });
+        MX.slider(ctl, {
+          label: items[idx].name + ' weight:', min: 1, max: 6, step: 1, value: items[idx].w,
+          format: function(v){ return String(v); },
+          onInput: function(v){ items[idx].w = v; draw(); }
+        });
+      })(i);
+    }
+  }
+
+  function draw(){
+    MX.clear(svg);
+    var sumW = items[0].w + items[1].w + items[2].w;
+    var sumWX = items[0].w * items[0].score + items[1].w * items[1].score + items[2].w * items[2].score;
+    var wMean = sumWX / sumW;
+    var uMean = (items[0].score + items[1].score + items[2].score) / 3;
+
+    var x0 = 55, x1 = 555, y0 = 205, hMax = 155;
+    for (var s = 0; s <= 100; s += 20){
+      var gy = y0 - s / 100 * hMax;
+      MX.svg('line', { x1: x0, y1: gy, x2: x1, y2: gy, 'class': 'gridline' }, svg);
+      svgTxt(svg, x0 - 8, gy + 4, String(s), { 'text-anchor': 'end', 'font-size': 11, fill: '#64748b' });
+    }
+
+    var curX = x0;
+    var totalW = x1 - x0;
+    for (var i = 0; i < items.length; i++){
+      var bw = items[i].w / sumW * totalW;
+      var bh = items[i].score / 100 * hMax;
+      MX.svg('rect', {
+        x: curX + 2, y: y0 - bh, width: Math.max(4, bw - 4), height: bh,
+        fill: items[i].col, 'fill-opacity': 0.22, stroke: items[i].col, 'stroke-width': 2
+      }, svg);
+      var pctW = Math.round(items[i].w / sumW * 100);
+      svgTxt(svg, curX + bw / 2, y0 + 18, items[i].name + ' (' + pctW + '%)', { 'text-anchor': 'middle', 'font-size': 11, fill: '#1e293b' });
+      svgTxt(svg, curX + bw / 2, y0 - bh - 6, String(items[i].score), { 'text-anchor': 'middle', 'font-size': 12, 'font-weight': 700, fill: items[i].col });
+      curX += bw;
+    }
+
+    MX.svg('line', { x1: x0, y1: y0, x2: x1, y2: y0, stroke: '#334155', 'stroke-width': 2 }, svg);
+    MX.svg('line', { x1: x0, y1: y0, x2: x0, y2: y0 - hMax - 10, stroke: '#334155', 'stroke-width': 2 }, svg);
+
+    var uy = y0 - uMean / 100 * hMax;
+    var wy = y0 - wMean / 100 * hMax;
+    MX.svg('line', { x1: x0, y1: uy, x2: x1, y2: uy, stroke: '#475569', 'stroke-width': 2, 'stroke-dasharray': '5,4' }, svg);
+    MX.svg('line', { x1: x0, y1: wy, x2: x1, y2: wy, stroke: '#dc2626', 'stroke-width': 2.5 }, svg);
+    svgTxt(svg, x1 - 4, uy - 5, 'Unweighted = ' + MX.round(uMean, 2), { 'text-anchor': 'end', 'font-size': 11, 'font-weight': 700, fill: '#475569' });
+    svgTxt(svg, x0 + 6, wy - 5, 'Weighted = ' + MX.round(wMean, 2), { 'text-anchor': 'start', 'font-size': 12, 'font-weight': 700, fill: '#b91c1c' });
+
+    out.innerHTML = '<div><b>&sum;<i>w</i></b> = ' + sumW + ', &nbsp; <b>&sum;<i>wx</i></b> = ' + sumWX + '</div>' +
+      '<div><span class="hl2">Weighted mean</span> = ' + MX.frac(sumWX, sumW) + ' = <b>' + MX.num(wMean, 2) + '</b></div>' +
+      '<div style="font-size:.9rem;color:var(--muted)">Unweighted mean = ' + MX.num(uMean, 2) + '</div>';
+  }
+
+  presets.forEach(function(p){
+    var b = MX.el('button', { type: 'button' }, p.label);
+    b.addEventListener('click', function(){
+      for (var i = 0; i < 3; i++) items[i].w = p.w[i];
+      buildControls();
+      draw();
+    });
+    preBox.appendChild(b);
+  });
+  buildControls();
+  draw();
+}
+
+/* ---------- Quick Checks across all sections (balanced answer indices) ---------- */
+function quizzes(){
+  MX.quiz('q11-1', [
+    { level: 1,
+      question_html: 'Which measure of central tendency is defined as the datum that appears most frequently in a data set?',
+      options: ['Mean', 'Median', 'Mode', 'Class mark'],
+      answer: 2,
+      solution_html: 'The <b>mode</b> is the datum (or category) with the highest frequency.' },
+    { level: 2,
+      question_html: 'For the symmetric data set <span class="math">4, 6, 8, 8, 8, 10, 12</span>, which statement is true?',
+      options: ['Mean &gt; Median &gt; Mode', 'Mean = Median = Mode = 8', 'Mode &gt; Mean &gt; Median', 'There is no mode'],
+      answer: 1,
+      solution_html: 'Sum = <span class="math">56</span>, mean = <span class="math">56 &divide; 7 = 8</span>; middle (4th) value = <span class="math">8</span>; most frequent = <span class="math">8</span>.' }
+  ]);
+
+  MX.quiz('q11-2', [
+    { level: 1,
+      question_html: 'Find the mean of the five numbers <span class="math">12, 15, 19, 24, 30</span>.',
+      answer: 20,
+      solution_html: 'Mean = <span class="frac"><span>12 + 15 + 19 + 24 + 30</span><span>5</span></span> = <span class="frac"><span>100</span><span>5</span></span> = 20.' },
+    { level: 1,
+      question_html: 'The mean of <span class="math">8, 14, <i>x</i>, 22</span> is <span class="math">15</span>. Find <span class="math"><i>x</i></span>.',
+      answer: 16,
+      solution_html: '<span class="math">8 + 14 + <i>x</i> + 22 = 4 &times; 15 = 60</span> &rArr; <span class="math">44 + <i>x</i> = 60</span> &rArr; <span class="math"><i>x</i> = 16</span>.' },
+    { level: 2,
+      question_html: 'Group A has 20 students with mean height 155 cm. Group B has 30 students with mean height 165 cm. What is the combined mean height?',
+      options: ['161 cm', '160 cm', '162 cm', '163 cm'],
+      answer: 0,
+      solution_html: 'Combined mean = <span class="frac"><span>20 &times; 155 + 30 &times; 165</span><span>20 + 30</span></span> = <span class="frac"><span>3100 + 4950</span><span>50</span></span> = <span class="frac"><span>8050</span><span>50</span></span> = <b>161 cm</b>.' },
+    { level: 2,
+      question_html: 'In a grouped frequency table, the three classes <span class="math">0 &ndash; 9</span>, <span class="math">10 &ndash; 19</span>, <span class="math">20 &ndash; 29</span> have frequencies <span class="math">2, 5, 3</span>. Estimate the mean.',
+      answer: 15.5,
+      solution_html: 'Class marks are <span class="math">4.5, 14.5, 24.5</span>. Estimated mean = <span class="frac"><span>2(4.5) + 5(14.5) + 3(24.5)</span><span>2 + 5 + 3</span></span> = <span class="frac"><span>9 + 72.5 + 73.5</span><span>10</span></span> = <span class="frac"><span>155</span><span>10</span></span> = <b>15.5</b>.' }
+  ]);
+
+  MX.quiz('q11-3', [
+    { level: 1,
+      question_html: 'Find the median of <span class="math">19, 11, 25, 14, 17, 30, 12</span>.',
+      answer: 17,
+      solution_html: 'Arrange in ascending order: <span class="math">11, 12, 14, <b>17</b>, 19, 25, 30</span>. With <span class="math"><i>n</i> = 7</span>, the 4th datum is <b>17</b>.' },
+    { level: 1,
+      question_html: 'Find the median of the ordered list <span class="math">5, 8, 10, 14, 18, 21</span>.',
+      answer: 12,
+      solution_html: 'With <span class="math"><i>n</i> = 6</span> (even), median = mean of 3rd and 4th data = <span class="frac"><span>10 + 14</span><span>2</span></span> = <b>12</b>.' },
+    { level: 2,
+      question_html: 'The table shows the number of books read by 20 students: <table class="data compact"><tr><th>Books</th><td>1</td><td>2</td><td>3</td><td>4</td></tr><tr><th>Students</th><td>4</td><td>5</td><td>7</td><td>4</td></tr></table> Find the median number of books.',
+      options: ['2', '2.5', '3', '3.5'],
+      answer: 2,
+      solution_html: 'Cumulative frequencies are <span class="math">4, 9, 16, 20</span>. The 10th and 11th values both lie in the group &ldquo;3 books&rdquo;, so the median is <b>3</b>.' },
+    { level: 2,
+      question_html: 'On a cumulative frequency polygon for 60 students, which cumulative frequency value is used to estimate the median?',
+      options: ['25', '30.5', '50', '30'],
+      answer: 3,
+      solution_html: 'For a cumulative frequency polygon, the median corresponds to the 50th percentile, i.e. <span class="frac"><span>60</span><span>2</span></span> = <b>30</b>.' }
+  ]);
+
+  MX.quiz('q11-4', [
+    { level: 1,
+      question_html: 'What is the mode of <span class="math">6, 9, 6, 11, 9, 14</span>?',
+      options: ['6 only', '9 only', '6 and 9', 'No mode'],
+      answer: 2,
+      solution_html: 'Both <span class="math">6</span> and <span class="math">9</span> appear twice while <span class="math">11</span> and <span class="math">14</span> appear once, so the modes are <b>6 and 9</b>.' },
+    { level: 1,
+      question_html: 'What is the mode of <span class="math">4, 4, 7, 7, 10, 10</span>?',
+      options: ['4, 7 and 10', '7', '0', 'No mode'],
+      answer: 3,
+      solution_html: 'Every value occurs with the exact same frequency (twice), so there is <b>no mode</b>.' },
+    { level: 2,
+      question_html: 'In a grouped table of exam marks (<span class="math">40&ndash;49</span>: 5, <span class="math">50&ndash;59</span>: 14, <span class="math">60&ndash;69</span>: 18, <span class="math">70&ndash;79</span>: 9), what is the modal class?',
+      options: ['50 &ndash; 59', '60 &ndash; 69', '64.5', '18'],
+      answer: 1,
+      solution_html: 'The class interval with the highest frequency (<span class="math">18</span>) is <b>60 &ndash; 69</b>.' },
+    { level: 2,
+      question_html: 'The unique mode of <span class="math">5, 8, 8, 5, <i>x</i>, 10</span> is <span class="math">8</span>. Find <span class="math"><i>x</i></span>.',
+      answer: 8,
+      solution_html: 'For <span class="math">8</span> to have strictly higher frequency than <span class="math">5</span> (currently both appear twice), we must have <span class="math"><i>x</i> = 8</span>.' }
+  ]);
+
+  MX.quiz('q11-5', [
+    { level: 1,
+      question_html: 'A sports shop manager wants to decide which shoe size to order in the largest quantity. Which average is most useful?',
+      options: ['Mode', 'Mean', 'Median', 'Weighted mean'],
+      answer: 0,
+      solution_html: 'The <b>mode</b> identifies the single most popular shoe size actually purchased by customers.' },
+    { level: 1,
+      question_html: 'In a housing estate, 9 flats rent for HK&#36;12,000&ndash;15,000 and 1 penthouse rents for HK&#36;90,000. Which average best represents a typical flat&rsquo;s rent?',
+      options: ['Mean', 'Mode', 'Mid-range', 'Median'],
+      answer: 3,
+      solution_html: 'The penthouse rent is an extreme outlier that pulls up the mean; the <b>median</b> is unaffected by the outlier.' },
+    { level: 2,
+      question_html: 'A shop claims &ldquo;Average customer spending is HK&#36;450&rdquo;, based on 4 customers spending HK&#36;120, HK&#36;130, HK&#36;150 and HK&#36;1,400. Why is this claim misleading?',
+      options: ['The sample is too large', 'The median would be higher than HK&#36;450', 'One extreme outlier (HK&#36;1,400) inflates the mean above 3 out of 4 customers', 'Mode should always be used for money'],
+      answer: 2,
+      solution_html: 'Three out of four customers spent HK&#36;150 or less; the single HK&#36;1,400 purchase inflates the mean to HK&#36;450.' },
+    { level: 2,
+      question_html: 'School A has mean score 75 (100 students) and School B has mean score 65 (20 students). A student claims the combined mean is <span class="math">(75 + 65) &divide; 2 = 70</span>. What is the actual combined mean?',
+      answer: 73.33, tol: 0.05,
+      solution_html: 'Combined mean = <span class="frac"><span>100(75) + 20(65)</span><span>120</span></span> = <span class="frac"><span>8800</span><span>120</span></span> &approx; <b>73.33</b>.' }
+  ]);
+
+  MX.quiz('q11-6', [
+    { level: 1,
+      question_html: 'A data set has mean <span class="math">18</span>, median <span class="math">16</span> and mode <span class="math">15</span>. If <span class="math">4</span> is added to every datum, what is the new median?',
+      answer: 20,
+      solution_html: 'Adding <span class="math">4</span> shifts every average by <span class="math">4</span>: new median = <span class="math">16 + 4 = 20</span>.' },
+    { level: 1,
+      question_html: 'Each datum in a set is multiplied by <span class="math">3</span>. If the old mode was <span class="math">7</span>, what is the new mode?',
+      answer: 21,
+      solution_html: 'Multiplying every datum by <span class="math">3</span> multiplies the mode by <span class="math">3</span>: <span class="math">3 &times; 7 = 21</span>.' },
+    { level: 2,
+      question_html: 'A set of salaries has mean HK&#36;20,000 and median HK&#36;18,000. Every salary <span class="math"><i>x</i></span> is updated to <span class="math">1.1<i>x</i> + 1000</span>. Find the new mean and new median.',
+      options: ['Mean HK&#36;23,000, Median HK&#36;20,800', 'Mean HK&#36;22,000, Median HK&#36;19,800', 'Mean HK&#36;23,000, Median HK&#36;19,000', 'Mean HK&#36;21,000, Median HK&#36;19,000'],
+      answer: 0,
+      solution_html: 'New mean = <span class="math">1.1(20000) + 1000 = 23,000</span>; new median = <span class="math">1.1(18000) + 1000 = 20,800</span>.' },
+    { level: 2,
+      question_html: 'Every datum <span class="math"><i>x</i></span> is transformed to <span class="math"><i>y</i> = &minus;2<i>x</i> + 50</span>. If the original median was <span class="math">12</span>, find the new median.',
+      answer: 26,
+      solution_html: 'New median = <span class="math">&minus;2(12) + 50 = &minus;24 + 50 = 26</span>.' }
+  ]);
+
+  MX.quiz('q11-7', [
+    { level: 1,
+      question_html: 'In an exam, Paper 1 (weight 60%) and Paper 2 (weight 40%) have scores <span class="math">70</span> and <span class="math">85</span> respectively. Find the weighted mean score.',
+      answer: 76,
+      solution_html: '<span class="xbar">x</span><sub><i>w</i></sub> = <span class="math">70 &times; 60% + 85 &times; 40% = 42 + 34 = 76</span>.' },
+    { level: 1,
+      question_html: 'Three assignments have scores <span class="math">60, 80, 90</span> with weights <span class="math">1, 2, 2</span> respectively. Find the weighted mean.',
+      answer: 80,
+      solution_html: '<span class="xbar">x</span><sub><i>w</i></sub> = <span class="frac"><span>1(60) + 2(80) + 2(90)</span><span>1 + 2 + 2</span></span> = <span class="frac"><span>400</span><span>5</span></span> = <b>80</b>.' },
+    { level: 2,
+      question_html: 'Tea A (HK&#36;120/kg) and Tea B (HK&#36;180/kg) are mixed in the weight ratio <span class="math">2 : 1</span>. What is the cost per kg of the blend?',
+      options: ['HK&#36;135', 'HK&#36;140', 'HK&#36;150', 'HK&#36;160'],
+      answer: 1,
+      solution_html: 'Weighted mean = <span class="frac"><span>2(120) + 1(180)</span><span>2 + 1</span></span> = <span class="frac"><span>420</span><span>3</span></span> = <b>HK&#36;140/kg</b>.' },
+    { level: 2,
+      question_html: 'Coursework (weight 3) and Exam (weight 7) give a weighted mean of <span class="math">79</span>. If the Coursework mark is <span class="math">65</span>, find the Exam mark.',
+      answer: 85,
+      solution_html: '<span class="frac"><span>3(65) + 7<i>x</i></span><span>10</span></span> = 79 &rArr; <span class="math">195 + 7<i>x</i> = 790</span> &rArr; <span class="math">7<i>x</i> = 595</span> &rArr; <span class="math"><i>x</i> = 85</span>.' }
+  ]);
+}
+
+[ex111a, ex112a, ex113a, ex114a, ex115a, ex116a, ex117a, quizzes].forEach(function(f){
+  try { f(); } catch (e) { MX.reportError(f.name + ': ' + e.message); }
+});
+})();
+</script>
+</body>
+</html>

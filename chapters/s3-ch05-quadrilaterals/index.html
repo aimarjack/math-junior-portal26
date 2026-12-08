@@ -1,0 +1,2347 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<script>(function(){try{var t=localStorage.getItem('f2math:theme');if(t==='light'||t==='dark'){document.querySelector('meta[name="color-scheme"]').content=t;}}catch(e){}})();</script>
+<title>Chapter 5 &ndash; Quadrilaterals | S3 Mathematics Interactive</title>
+<meta name="description" content="Interactive S3 Mathematics Chapter 5: Quadrilaterals, Parallelograms, Rhombuses, Rectangles, Squares, Deductive Proofs, Mid-point Theorem and Intercept Theorem.">
+<style>
+/* =====================================================================
+   F2 MATH INTERACTIVE — SHARED DESIGN SYSTEM v1
+   Keep this <style> block IDENTICAL in every chapter (copy verbatim).
+   Chapter-specific CSS goes in a SECOND <style> block below it.
+   ===================================================================== */
+:root{
+  color-scheme:light dark;
+  accent-color:var(--explore);
+  --bg:#f5f7fb;--bg:light-dark(#f5f7fb,#0b1120);
+  --card:#ffffff;--card:light-dark(#ffffff,#131c31);
+  --surface:#ffffff;--surface:light-dark(#ffffff,#1a243b);
+  --surface-2:#f8fafc;--surface-2:light-dark(#f8fafc,#162033);
+  --ink:#1e293b;--ink:light-dark(#1e293b,#e2e8f0);
+  --muted:#64748b;--muted:light-dark(#64748b,#94a3b8);
+  --line:#e2e8f0;--line:light-dark(#e2e8f0,#293548);
+  --border-strong:#cbd5e1;--border-strong:light-dark(#cbd5e1,#3b4a64);
+  --nav-bg:rgba(255,255,255,.96);--nav-bg:light-dark(rgba(255,255,255,.96),rgba(19,28,49,.94));
+  --brand:#2563eb;--brand:light-dark(#2563eb,#60a5fa);
+  --brand-btn:#2563eb;--brand-btn:light-dark(#2563eb,#1d4ed8);
+  --brand-ink:#1e40af;--brand-ink:light-dark(#1e40af,#93c5fd);
+  --tint:#eff6ff;--tint:light-dark(#eff6ff,#172554);
+  --ok:#15803d;--ok:light-dark(#15803d,#4ade80);
+  --ok-bg:#dcfce7;--ok-bg:light-dark(#dcfce7,#14532d);
+  --bad:#b91c1c;--bad:light-dark(#b91c1c,#f87171);
+  --bad-bg:#fee2e2;--bad-bg:light-dark(#fee2e2,#450a0a);
+  --warn:#b45309;--warn:light-dark(#b45309,#fbbf24);
+  --warn-bg:#fef3c7;--warn-bg:light-dark(#fef3c7,#451a03);
+  --explore:#7c3aed;--explore:light-dark(#7c3aed,#a78bfa);
+  --explore-btn:#7c3aed;--explore-btn:light-dark(#7c3aed,#6d28d9);
+  --explore-bg:#f5f3ff;--explore-bg:light-dark(#f5f3ff,#1e1635);
+  --explore-border:#ddd6fe;--explore-border:light-dark(#ddd6fe,#4c1d95);
+  --think-border:#e9d5ff;--think-border:light-dark(#e9d5ff,#5b21b6);
+  --ggb:#0f766e;--ggb:light-dark(#0f766e,#2dd4bf);
+  --ggb-btn:#0f766e;--ggb-btn:light-dark(#0f766e,#0f766e);
+  --ggb-bg:#f0fdfa;--ggb-bg:light-dark(#f0fdfa,#0d2b2a);
+  --ggb-border:#99f6e4;--ggb-border:light-dark(#99f6e4,#115e59);
+  --lv1-bg:#e0f2fe;--lv1-bg:light-dark(#e0f2fe,#0c4a6e);
+  --lv1-ink:#075985;--lv1-ink:light-dark(#075985,#bae6fd);
+  --lv2-bg:#fae8ff;--lv2-bg:light-dark(#fae8ff,#581c87);
+  --lv2-ink:#86198f;--lv2-ink:light-dark(#86198f,#f5d0fe);
+  --c1:#2563eb;--c2:#dc2626;--c3:#16a34a;--c4:#d97706;--c5:#7c3aed;--c6:#0891b2;
+  --ch:#2563eb;--ch2:#7c3aed;
+  --radius:14px;
+  --shadow:0 1px 2px rgba(15,23,42,.06),0 6px 20px rgba(15,23,42,.06);
+  --shadow:light-dark(0 1px 2px rgba(15,23,42,.06),0 6px 20px rgba(15,23,42,.06),0 1px 3px rgba(0,0,0,.45),0 8px 24px rgba(0,0,0,.4));
+}
+:root:has(> head > meta[name="color-scheme"][content="dark"]){color-scheme:dark}
+:root:has(> head > meta[name="color-scheme"][content="light"]){color-scheme:light}
+*{box-sizing:border-box}
+html{scroll-padding-top:70px;font-size:100%}
+@media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+body{margin:0;font-family:"Segoe UI",system-ui,-apple-system,"Noto Sans TC","Microsoft JhengHei",sans-serif;background:var(--bg);color:var(--ink);line-height:1.65}
+a{color:var(--brand)}
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible,[tabindex]:focus-visible{outline:2.5px solid var(--brand);outline-offset:2px}
+.skip-link{position:fixed;left:-9999px;top:8px;z-index:100;background:var(--brand-btn);color:#fff;padding:8px 14px;border-radius:10px;text-decoration:none;font-weight:600}
+.skip-link:focus-visible{left:12px}
+.wrap{max-width:1080px;margin:0 auto;padding:0 18px}
+h1,h2,h3,h4{line-height:1.3;margin:0 0 .5em}
+h1,h2,h3{text-wrap:balance}
+p{margin:.5em 0}
+.hero .lead,.obj,.concept p,.explore .task,.think{text-wrap:pretty}
+/* ---------- top bar & hero ---------- */
+.top{background:#0f172a;color:#e2e8f0;font-size:.85rem}
+.top-in{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:44px;flex-wrap:wrap;padding:6px 0}
+.top a{color:#e2e8f0;text-decoration:none}
+.top a:hover{text-decoration:underline}
+.tools{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.prog-pill{background:rgba(255,255,255,.12);border-radius:999px;padding:2px 10px;white-space:nowrap}
+.hero{background:linear-gradient(135deg,var(--ch),var(--ch2));color:#fff;padding:34px 0 30px}
+.hero .kicker{opacity:.85;font-size:.85rem;letter-spacing:.04em;text-transform:uppercase;margin:0}
+.hero h1{font-size:2rem;margin:.2em 0 .3em}
+.hero .zh{font-weight:500;opacity:.85;font-size:.75em;margin-left:.4em}
+.hero .lead{max-width:760px;opacity:.95}
+.objectives{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.25);border-radius:var(--radius);padding:12px 18px;margin-top:16px}
+.objectives h3{font-size:1rem;margin:0 0 .3em}
+.objectives ul{margin:0;padding-left:1.2em}
+/* ---------- section nav ---------- */
+.secnav{position:sticky;top:0;z-index:20;background:var(--nav-bg);backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
+.secnav .wrap{display:flex;gap:6px;overflow-x:auto;padding-top:8px;padding-bottom:8px;scrollbar-width:thin}
+#secnav-in{scroll-target-group:auto}
+.secnav a{flex:0 0 auto;text-decoration:none;color:var(--muted);font-size:.85rem;padding:5px 12px;border-radius:999px;border:1px solid var(--line);background:var(--surface);white-space:nowrap}
+.secnav a:hover{color:var(--ink);border-color:var(--border-strong)}
+.secnav a:is(:target-current,.on){background:var(--ch);border-color:var(--ch);color:#fff}
+/* ---------- sections ---------- */
+main{padding:22px 0 40px}
+.sec{background:var(--card);border-radius:var(--radius);box-shadow:var(--shadow);padding:24px 26px;margin:0 0 26px}
+main>.sec:not(:first-child){content-visibility:auto;contain-intrinsic-size:auto 48rem}
+.sec-head{display:flex;align-items:center;gap:12px;border-bottom:2px solid var(--line);padding-bottom:10px;margin-bottom:12px}
+.sec-no{background:var(--ch);color:#fff;font-weight:700;border-radius:10px;padding:4px 10px;font-size:1.05rem}
+.sec-head h2{margin:0;font-size:1.45rem}
+.obj{color:var(--muted);font-size:.92rem;margin-top:0}
+.sub{margin-top:22px}
+.sub>h3{font-size:1.15rem;display:flex;align-items:center;gap:8px}
+.tag{display:inline-grid;place-items:center;width:1.7em;height:1.7em;border-radius:8px;background:var(--tint);color:var(--brand-ink);font-size:.85em}
+/* ---------- content boxes ---------- */
+.concept{background:var(--tint);border-left:5px solid var(--brand);border-radius:10px;padding:12px 16px;margin:12px 0}
+.concept h4{color:var(--brand-ink);margin:0 0 .3em;font-size:1rem}
+.concept h4::before{content:"\1F4A1  "}
+.note{background:var(--warn-bg);border-left:5px solid var(--warn);border-radius:10px;padding:10px 16px;margin:12px 0;font-size:.95rem}
+.example{border:1px dashed var(--border-strong);border-radius:10px;padding:12px 16px;margin:12px 0}
+.example h4{margin:0 0 .3em;font-size:1rem}
+.explore{container-type:inline-size;background:var(--explore-bg);border:1px solid var(--explore-border);border-radius:var(--radius);padding:16px 18px;margin:16px 0}
+.explore>h4{color:var(--explore);margin:0 0 .3em;font-size:1.05rem}
+.explore>h4::before{content:"\1F50D  "}
+.explore .task{margin-top:0}
+.think{background:var(--surface);border-radius:10px;padding:8px 12px;border:1px solid var(--think-border);font-size:.95rem}
+.think::before{content:"\1F914  Think: ";font-weight:600;color:var(--explore)}
+.stage{margin:12px 0;display:flex;flex-wrap:wrap;gap:14px;align-items:flex-start}
+.stage svg,.stage canvas{width:100%;max-width:640px;height:auto;background:#ffffff;color:#1e293b;border:1px solid var(--line);border-radius:10px;touch-action:none;user-select:none;-webkit-user-select:none}
+.stage .side{flex:1 1 220px;min-width:200px}
+@container (max-width:560px){.stage{flex-direction:column}.stage .side{width:100%}}
+.controls{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;margin:10px 0}
+.slider{display:flex;align-items:center;gap:8px;font-size:.95rem}
+.sl-lab{white-space:nowrap}
+.slider input[type=range]{width:145px;max-width:100%;accent-color:var(--explore)}
+.sl-val{min-width:3.2em;font-weight:600;font-variant-numeric:tabular-nums;white-space:nowrap}
+.readout{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:10px 14px;font-variant-numeric:tabular-nums;margin:8px 0}
+.readout table{border-collapse:collapse}
+.readout td,.readout th{padding:3px 10px;border-bottom:1px solid var(--line);text-align:left}
+.btn{font:inherit;font-size:.9rem;cursor:pointer;border:1px solid var(--brand-btn);background:var(--brand-btn);color:#fff;border-radius:9px;padding:6px 14px;text-decoration:none;display:inline-flex;align-items:center;gap:6px}
+.btn:hover{filter:brightness(1.08)}
+.btn.ghost{background:var(--surface);color:var(--brand)}
+.btn.sm{padding:2px 9px;font-size:.8rem}
+.top .btn.ghost{background:transparent;color:#e2e8f0;border-color:#475569}
+input[type=number],input[type=text],select{font:inherit;padding:5px 8px;border:1px solid var(--border-strong);border-radius:8px;background:var(--surface);color:var(--ink)}
+input[type=number]{width:7em}
+.ok-text{color:var(--ok);font-weight:600}.bad-text{color:var(--bad);font-weight:600}
+.pill{display:inline-block;padding:1px 9px;border-radius:999px;background:var(--tint);color:var(--brand-ink);font-size:.82rem}
+details.hint{margin:8px 0;background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:6px 12px}
+details.hint summary{cursor:pointer;font-weight:600;color:var(--brand-ink)}
+@media (prefers-reduced-motion:no-preference){
+  details.hint::details-content{interpolate-size:allow-keywords;block-size:0;overflow:clip;transition:block-size .22s ease,content-visibility .22s allow-discrete}
+  details.hint[open]::details-content{block-size:auto}
+}
+table.data{border-collapse:collapse;margin:8px 0;background:var(--surface)}
+table.data th,table.data td{border:1px solid var(--border-strong);padding:4px 10px;text-align:center}
+table.data th{background:var(--surface-2)}
+/* ---------- SVG drawing conventions ---------- */
+.handle{fill:var(--brand);stroke:#fff;stroke-width:2.5;cursor:grab;filter:drop-shadow(0 1px 2px rgba(0,0,0,.35))}
+.handle:hover{fill:var(--brand-ink)}
+.handle.dragging{cursor:grabbing}
+.lbl{font:600 15px "Times New Roman",serif;font-style:italic;fill:#1e293b;pointer-events:none}
+.lbl-s{font:13px "Segoe UI",sans-serif;fill:#64748b;pointer-events:none}
+.gridline{stroke:#eef2f7;stroke-width:1}
+.axis{stroke:#94a3b8;stroke-width:1.3}
+/* ---------- PURE HTML MATH TYPOGRAPHY ---------- */
+.math{font-family:"Cambria Math","Cambria","Times New Roman",serif;font-size:1.06em;white-space:nowrap}
+.math i,i.v{font-family:"Times New Roman",serif;font-style:italic}
+.eq{display:block;text-align:center;margin:.7em 0;font-family:"Cambria Math","Cambria","Times New Roman",serif;font-size:1.12em;line-height:2}
+.frac{display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;margin:0 .12em;line-height:1.2;font-size:.95em}
+.frac>span{display:block;padding:0 .25em;text-align:center}
+.frac>span:first-child{border-bottom:1.5px solid currentColor}
+.sqrt{white-space:nowrap}
+.sqrt>span{border-top:1.5px solid currentColor;padding:0 .12em;margin-left:.05em}
+.box{display:inline-block;min-width:1.6em;border:1.5px dashed var(--border-strong);border-radius:4px;text-align:center;padding:0 .2em}
+.hl1{color:var(--c1);font-weight:600}.hl2{color:var(--c2);font-weight:600}.hl3{color:var(--c3);font-weight:600}.hl4{color:var(--c4);font-weight:600}
+/* ---------- GeoGebra cards ---------- */
+.ggb-card{background:var(--ggb-bg);border:1px solid var(--ggb-border);border-radius:var(--radius);padding:14px 16px;margin:16px 0}
+.ggb-head{display:flex;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:4px}
+.ggb-badge{background:var(--ggb-btn);color:#fff;font-size:.72rem;font-weight:700;letter-spacing:.04em;border-radius:6px;padding:2px 7px;text-transform:uppercase}
+.ggb-by{color:var(--muted);font-size:.85rem}
+.ggb-task{font-size:.95rem}
+.ggb-actions{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:8px}
+.ggb-card .btn{background:var(--ggb-btn);border-color:var(--ggb-btn);color:#fff}
+.ggb-card .btn.ghost{background:var(--surface);color:var(--ggb)}
+.ggb-note{color:var(--muted);font-size:.8rem}
+.ggb-frame{margin-top:12px;overflow:hidden;background:#ffffff;border:1px solid var(--line);border-radius:10px;position:relative;max-width:100%}
+.ggb-frame iframe{display:block;border:0;max-width:none;transform-origin:0 0}
+.ggb-scale-note{font-size:.78rem;color:var(--muted);margin-top:6px}
+/* ---------- Quick-check quiz ---------- */
+.quiz{border:1px solid var(--line);border-radius:var(--radius);padding:14px 16px;margin:18px 0;background:var(--surface-2)}
+.quiz-head{font-weight:700;color:var(--ok);margin-bottom:6px}
+.q-item{border-top:1px solid var(--line);padding:12px 0}
+.q-item:first-of-type{border-top:0}
+.q-top{display:flex;gap:8px;align-items:center;margin-bottom:4px}
+.q-no{font-weight:700;color:var(--muted)}
+.lv{font-size:.72rem;font-weight:700;border-radius:6px;padding:1px 7px}
+.lv1{background:var(--lv1-bg);color:var(--lv1-ink)}.lv2{background:var(--lv2-bg);color:var(--lv2-ink)}
+.q-item.done .q-no::after{content:" \2714";color:var(--ok)}
+.q-opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:8px;margin-top:8px}
+.q-opt{font:inherit;text-align:left;display:flex;gap:8px;align-items:center;background:var(--surface);border:1.5px solid var(--border-strong);border-radius:10px;padding:8px 12px;cursor:pointer;color:var(--ink)}
+.q-opt:hover:not(:disabled){border-color:var(--brand)}
+.q-opt:disabled{cursor:default}
+.q-letter{font-weight:700;color:var(--muted)}
+.q-opt.right{border-color:var(--ok);background:var(--ok-bg)}
+.q-opt.wrong{border-color:var(--bad);background:var(--bad-bg);opacity:.8}
+.q-input{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:8px}
+.q-fb{margin-top:8px;font-weight:600}
+.q-fb.ok{color:var(--ok)}.q-fb.bad{color:var(--bad)}
+.q-sol{margin-top:8px;background:var(--surface);border-left:4px solid var(--ok);border-radius:8px;padding:8px 12px;font-size:.95rem}
+.q-show{margin-left:4px}
+/* ---------- footer ---------- */
+.foot{border-top:1px solid var(--line);background:var(--card);padding:18px 0;font-size:.9rem}
+.foot .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
+#mx-errors{position:fixed;bottom:10px;left:10px;right:10px;background:var(--bad);color:#fff;padding:8px 12px;border-radius:8px;font:13px monospace;z-index:99}
+@media (max-width:640px){.sec{padding:18px 14px}.hero h1{font-size:1.55rem}.slider input[type=range]{width:130px}}
+@media print{.secnav,.top,.ggb-actions,.foot,.skip-link{display:none}.sec{box-shadow:none;border:1px solid #ccc;break-inside:avoid-page;content-visibility:visible}.hero{color:#000;background:none}}
+</style>
+<style>
+/* ---- Chapter 5: Quadrilaterals — chapter-specific styles ---- */
+.seg{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
+.seg button{font:inherit;font-size:.85rem;cursor:pointer;border:1px solid var(--border-strong);background:var(--surface);color:var(--ink);border-radius:8px;padding:4px 11px}
+.seg button:hover{border-color:var(--ch)}
+.seg button.on{background:var(--ch);border-color:var(--ch);color:#fff;font-weight:600}
+.fig-row{display:flex;flex-wrap:wrap;gap:14px;align-items:center;margin:10px 0}
+.fig-svg{width:100%;max-width:340px;height:auto;background:#ffffff;color:#1e293b;border:1px solid var(--line);border-radius:10px;display:block}
+.fig-side{flex:1 1 250px;min-width:210px}
+.step-box{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:10px 14px;margin:8px 0;font-size:.94rem}
+.ex-steps{margin:6px 0 0;padding-left:1.3em}
+.ex-steps li{margin:4px 0}
+.two-col{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px;margin:10px 0}
+.card-mini{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:10px 14px}
+.card-mini h5{margin:0 0 4px;font-size:.96rem;color:var(--brand-ink)}
+.badge-ok,.badge-bad,.badge-warn{display:inline-block;padding:2px 9px;border-radius:999px;font-weight:700;font-size:.82rem}
+.badge-ok{background:var(--ok-bg);color:var(--ok)}
+.badge-bad{background:var(--bad-bg);color:var(--bad)}
+.badge-warn{background:var(--warn-bg);color:var(--warn)}
+.badge-ch{display:inline-block;padding:2px 10px;border-radius:999px;font-weight:700;font-size:.84rem;background:var(--ch);color:#fff}
+.proof-tbl{width:100%;border-collapse:collapse;background:var(--surface);border:1px solid var(--line);border-radius:10px;overflow:hidden;font-size:.9rem;margin:6px 0}
+.proof-tbl th,.proof-tbl td{padding:6px 10px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+.proof-tbl th{background:var(--surface-2);font-weight:600}
+.proof-tbl tr.active-step{background:var(--tint)}
+.proof-tbl tr:last-child td{border-bottom:0}
+.choice-col{display:flex;flex-direction:column;gap:6px;margin:8px 0}
+.choice-btn{font:inherit;font-size:.86rem;text-align:left;cursor:pointer;border:1.5px solid var(--border-strong);background:var(--surface);color:var(--ink);border-radius:9px;padding:7px 11px}
+.choice-btn:hover:not(:disabled){border-color:var(--explore-btn)}
+.choice-btn.picked-ok{border-color:var(--ok);background:var(--ok-bg)}
+.choice-btn.picked-bad{border-color:var(--bad);background:var(--bad-bg)}
+.choice-btn:disabled{opacity:.75;cursor:default}
+.hier-svg{width:100%;max-width:680px;height:auto;background:#ffffff;color:#1e293b;border:1px solid var(--line);border-radius:10px;display:block;margin:10px auto}
+.abbr-tbl{width:100%;border-collapse:collapse;margin:8px 0;background:var(--surface);font-size:.92rem}
+.abbr-tbl th,.abbr-tbl td{border:1px solid var(--border-strong);padding:6px 10px;text-align:left}
+.abbr-tbl th{background:var(--surface-2)}
+.code-abbr{font-family:Consolas,"Courier New",monospace;font-size:.86rem;background:var(--tint);color:var(--brand-ink);padding:1px 6px;border-radius:5px;white-space:nowrap}
+.btn.active-mode{background:var(--explore-btn);border-color:var(--explore-btn);color:#fff}
+.q-text .pill{font-weight:700;margin-right:5px;vertical-align:1px}
+</style>
+</head>
+<body data-chapter="s3-ch05-quadrilaterals" style="--ch:#047857;--ch2:#065f46">
+<a class="skip-link" href="#main-content">Skip to main content</a>
+
+<header class="top">
+  <div class="wrap top-in">
+    <a href="../../index.html#s3">&larr; S3 Math Hub 總目錄</a>
+    <div class="tools">
+      <span class="prog-pill" id="mx-prog">Quick checks: 0/0</span>
+      <button class="btn ghost sm" type="button" data-fs="-1" title="Smaller text" aria-label="Decrease text size">A&minus;</button>
+      <button class="btn ghost sm" type="button" data-fs="1" title="Larger text (projector)" aria-label="Increase text size">A+</button>
+      <button class="btn ghost sm" type="button" id="mx-theme" title="Switch theme (Auto / Light / Dark)" aria-label="Switch color theme">Theme: Auto</button>
+    </div>
+  </div>
+</header>
+
+<div class="hero">
+  <div class="wrap">
+    <p class="kicker">Secondary 3 &middot; Book 3A &middot; Chapter 5</p>
+    <h1>Quadrilaterals <span class="zh">四邊形</span></h1>
+    <p class="lead">Explore the anatomy of quadrilaterals, distinguish properties of parallelograms from conditions that prove them, classify rhombuses, rectangles and squares, build deductive geometric proofs, and apply the Mid-point and Intercept Theorems.</p>
+    <div class="objectives">
+      <h3>Learning objectives</h3>
+      <ul>
+        <li>Identify vertices, opposite/adjacent sides and angles, diagonals, and convex vs. concave quadrilaterals.</li>
+        <li>Apply the properties of parallelograms and test the four sufficient conditions for parallelograms (NF).</li>
+        <li>Compare definitions and derived properties of rhombuses, rectangles, and squares within the quadrilateral hierarchy.</li>
+        <li>Write deductive two-column geometric proofs about quadrilaterals (NF).</li>
+        <li>Apply the Mid-point Theorem and Intercept Theorem in triangles and parallel-line diagrams (NF).</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<nav class="secnav" aria-label="Chapter sections"><div class="wrap" id="secnav-in"></div></nav>
+
+<main class="wrap" id="main-content" tabindex="-1">
+
+  <!-- ==================== SECTION 5.1 ==================== -->
+  <section class="sec" id="s5-1" data-nav="5.1 Basic Terms">
+    <div class="sec-head"><span class="sec-no">5.1</span><h2>Basic Terms of a Quadrilateral</h2></div>
+    <p class="obj">Objective: Recognise the vertices, sides, angles, and diagonals of a quadrilateral, and distinguish convex from concave quadrilaterals.</p>
+
+    <div class="concept">
+      <h4>Anatomy of a Quadrilateral &amp; Naming Convention</h4>
+      <p>A <strong>quadrilateral</strong> is a 4-sided polygon. Its four vertices are named strictly in <strong>cyclic order</strong> (either clockwise or anti-clockwise around the boundary), such as <span class="math"><i>ABCD</i></span> or <span class="math"><i>ADCB</i></span> &mdash; never jumping across a diagonal like <span class="math"><i>ACBD</i></span>.</p>
+      <div class="two-col">
+        <div class="card-mini">
+          <h5>Sides &amp; Angles</h5>
+          <ul class="ex-steps">
+            <li><strong>Vertices:</strong> <span class="math"><i>A</i>, <i>B</i>, <i>C</i>, <i>D</i></span></li>
+            <li><strong>Adjacent sides</strong> share a vertex: e.g. <span class="math"><i>AB</i></span> &amp; <span class="math"><i>BC</i></span>.</li>
+            <li><strong>Opposite sides</strong> do not share a vertex: <span class="math"><i>AB</i></span> &amp; <span class="math"><i>DC</i></span>; <span class="math"><i>AD</i></span> &amp; <span class="math"><i>BC</i></span>.</li>
+            <li><strong>Opposite angles:</strong> <span class="math">&ang;<i>A</i></span> &amp; <span class="math">&ang;<i>C</i></span>; <span class="math">&ang;<i>B</i></span> &amp; <span class="math">&ang;<i>D</i></span>.</li>
+          </ul>
+        </div>
+        <div class="card-mini">
+          <h5>Diagonals, Convex vs. Concave &amp; Angle Sum</h5>
+          <ul class="ex-steps">
+            <li><strong>Diagonals:</strong> <span class="math"><i>AC</i></span> and <span class="math"><i>BD</i></span> join opposite vertices.</li>
+            <li><strong>Convex quadrilateral:</strong> every interior angle <span class="math">&lt; 180&deg;</span>; both diagonals lie inside.</li>
+            <li><strong>Concave quadrilateral:</strong> one interior angle is a <strong>reflex angle</strong> (<span class="math">&gt; 180&deg;</span>); one diagonal lies outside.</li>
+            <li><strong>Angle sum:</strong> <span class="math">&ang;<i>A</i> + &ang;<i>B</i> + &ang;<i>C</i> + &ang;<i>D</i> = 360&deg;</span> &nbsp;<span class="code-abbr">&ang; sum of polygon</span></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="explore">
+      <h4>Exploration 5.1 &nbsp;Draggable Quadrilateral Anatomy &amp; Diagonal Explorer</h4>
+      <p class="task">Drag the blue vertices <i>A</i>, <i>B</i>, <i>C</i>, <i>D</i>. Switch modes to highlight opposite sides, opposite angles, or diagonals, and test what happens when you drag a vertex inward to form a concave quadrilateral.</p>
+      <div class="seg" id="ex51a-mode" role="group" aria-label="Anatomy highlight mode"></div>
+      <div class="stage">
+        <svg id="ex51a" viewBox="0 0 600 360" aria-label="Draggable quadrilateral anatomy explorer"></svg>
+        <div class="side">
+          <div class="readout" id="ex51a-out"></div>
+          <div class="controls" id="ex51a-ctl"></div>
+        </div>
+      </div>
+      <p class="think">Drag vertex <i>C</i> inward past diagonal <i>BD</i> until <span class="math">&ang;<i>C</i> &gt; 180&deg;</span>. Why does diagonal <i>BD</i> remain inside while diagonal <i>AC</i> moves outside, and why does the interior angle sum stay <span class="math">360&deg;</span>?</p>
+    </div>
+
+    <div class="example">
+      <h4>Worked Example 5.1 &nbsp;Finding unknown angles in a quadrilateral</h4>
+      <div class="fig-row">
+        <svg class="fig-svg" viewBox="0 0 340 210" aria-label="Quadrilateral ABCD with unknown angles">
+          <polygon points="55,165 255,175 290,55 95,45" fill="#ecfdf5" stroke="#1e293b" stroke-width="2"/>
+          <path d="M81,166 A26,26 0 0 0 60,139" fill="#2563eb" fill-opacity="0.18" stroke="#2563eb" stroke-width="1.5"/>
+          <path d="M233,174 A22,22 0 0 1 261,154" fill="#dc2626" fill-opacity="0.18" stroke="#dc2626" stroke-width="1.5"/>
+          <path d="M266,54 A24,24 0 0 0 283,78" fill="#16a34a" fill-opacity="0.18" stroke="#16a34a" stroke-width="1.5"/>
+          <path d="M89,69 A25,25 0 0 0 120,46" fill="#d97706" fill-opacity="0.18" stroke="#d97706" stroke-width="1.5"/>
+          <text x="36" y="178" class="lbl">A</text><text x="262" y="188" class="lbl">B</text>
+          <text x="296" y="53" class="lbl">C</text><text x="80" y="38" class="lbl">D</text>
+          <text x="84" y="152" class="lbl-s">x</text>
+          <text x="210" y="160" class="lbl-s">2x &minus; 10&deg;</text>
+          <text x="232" y="83" class="lbl-s">105&deg;</text>
+          <text x="108" y="75" class="lbl-s">115&deg;</text>
+        </svg>
+        <div class="fig-side">
+          <p>In quadrilateral <span class="math"><i>ABCD</i></span>, <span class="math">&ang;<i>A</i> = <i>x</i></span>, <span class="math">&ang;<i>B</i> = 2<i>x</i> &minus; 10&deg;</span>, <span class="math">&ang;<i>C</i> = 105&deg;</span>, and <span class="math">&ang;<i>D</i> = 115&deg;</span>. Find <span class="math"><i>x</i></span> and determine whether <span class="math"><i>ABCD</i></span> is convex.</p>
+          <details class="hint"><summary>Show solution</summary>
+            <div class="step-box">
+              <p><span class="math">&ang;<i>A</i> + &ang;<i>B</i> + &ang;<i>C</i> + &ang;<i>D</i> = 360&deg;</span> &nbsp;(<span class="code-abbr">&ang; sum of polygon</span>)</p>
+              <p><span class="math"><i>x</i> + (2<i>x</i> &minus; 10&deg;) + 105&deg; + 115&deg; = 360&deg;</span></p>
+              <p><span class="math">3<i>x</i> + 210&deg; = 360&deg; &rArr; 3<i>x</i> = 150&deg; &rArr; <b><i>x</i> = 50&deg;</b></span></p>
+              <p>Then <span class="math">&ang;<i>A</i> = 50&deg;</span> and <span class="math">&ang;<i>B</i> = 90&deg;</span>. Since all four interior angles are less than <span class="math">180&deg;</span>, <span class="math"><i>ABCD</i></span> is <b>convex</b>.</p>
+            </div>
+          </details>
+        </div>
+      </div>
+    </div>
+
+    <div data-quiz="q5-1"></div>
+  </section>
+
+  <!-- ==================== SECTION 5.2 ==================== -->
+  <section class="sec" id="s5-2" data-nav="5.2 Parallelograms">
+    <div class="sec-head"><span class="sec-no">5.2</span><h2>Parallelograms</h2></div>
+    <p class="obj">Objective: Apply the three core properties of parallelograms, and use the four sufficient conditions (NF) to prove whether a quadrilateral is a parallelogram.</p>
+
+    <div class="sub" id="s5-2a">
+      <h3><span class="tag">A</span> Properties of a Parallelogram</h3>
+      <div class="concept">
+        <h4>Definition &amp; Properties</h4>
+        <p><strong>Definition:</strong> A <strong>parallelogram</strong> is a quadrilateral with <strong>two pairs of parallel opposite sides</strong> (<span class="math"><i>AB</i> // <i>DC</i></span> and <span class="math"><i>AD</i> // <i>BC</i></span>). Once a figure is known to be a parallelogram, the following properties hold:</p>
+        <table class="abbr-tbl">
+          <thead>
+            <tr><th>Property</th><th>Symbolic Statement (for <span class="math">//gram <i>ABCD</i></span>, diagonals meet at <span class="math"><i>O</i></span>)</th><th>HK Abbreviation</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Opposite sides are equal</td><td><span class="math"><i>AB</i> = <i>DC</i></span> and <span class="math"><i>AD</i> = <i>BC</i></span></td><td><span class="code-abbr">opp. sides of //gram</span></td></tr>
+            <tr><td>Opposite angles are equal</td><td><span class="math">&ang;<i>A</i> = &ang;<i>C</i></span> and <span class="math">&ang;<i>B</i> = &ang;<i>D</i></span></td><td><span class="code-abbr">opp. &ang;s of //gram</span></td></tr>
+            <tr><td>Diagonals bisect each other</td><td><span class="math"><i>OA</i> = <i>OC</i></span> and <span class="math"><i>OB</i> = <i>OD</i></span></td><td><span class="code-abbr">diags. of //gram</span></td></tr>
+          </tbody>
+        </table>
+        <p><em>Tip:</em> Because <span class="math"><i>AB</i> // <i>DC</i></span> and <span class="math"><i>AD</i> // <i>BC</i></span>, adjacent angles are also supplementary: <span class="math">&ang;<i>A</i> + &ang;<i>B</i> = 180&deg;</span> (<span class="code-abbr">int. &ang;s, <i>AD</i> // <i>BC</i></span>).</p>
+      </div>
+    </div>
+
+    <div class="sub" id="s5-2b">
+      <h3><span class="tag">B</span> Conditions for Parallelograms <span class="pill">NF</span></h3>
+      <div class="concept">
+        <h4>Properties vs. Conditions &mdash; Do Not Mix Them Up!</h4>
+        <p>A <strong>property</strong> starts with a parallelogram and deduces equal sides/angles/bisecting diagonals. A <strong>condition</strong> goes the opposite way: it starts with a general quadrilateral <span class="math"><i>ABCD</i></span> and proves it <em>is</em> a parallelogram.</p>
+        <table class="abbr-tbl">
+          <thead>
+            <tr><th>Sufficient Condition on Quadrilateral <span class="math"><i>ABCD</i></span></th><th>Conclusion</th><th>HK Abbreviation</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><span class="math"><i>AB</i> = <i>DC</i></span> and <span class="math"><i>AD</i> = <i>BC</i></span></td><td><span class="math"><i>ABCD</i></span> is a parallelogram</td><td><span class="code-abbr">opp. sides equal</span></td></tr>
+            <tr><td><span class="math">&ang;<i>A</i> = &ang;<i>C</i></span> and <span class="math">&ang;<i>B</i> = &ang;<i>D</i></span></td><td><span class="math"><i>ABCD</i></span> is a parallelogram</td><td><span class="code-abbr">opp. &ang;s equal</span></td></tr>
+            <tr><td><span class="math"><i>OA</i> = <i>OC</i></span> and <span class="math"><i>OB</i> = <i>OD</i></span></td><td><span class="math"><i>ABCD</i></span> is a parallelogram</td><td><span class="code-abbr">diags. bisect each other</span></td></tr>
+            <tr><td><span class="math"><i>AB</i> = <i>DC</i></span> and <span class="math"><i>AB</i> // <i>DC</i></span> (same pair!)</td><td><span class="math"><i>ABCD</i></span> is a parallelogram</td><td><span class="code-abbr">2 sides equal and //</span></td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="note">
+        <strong>Common Trap!</strong> If <em>one pair</em> of opposite sides is parallel (<span class="math"><i>AD</i> // <i>BC</i></span>) and the <em>other pair</em> is equal (<span class="math"><i>AB</i> = <i>DC</i></span>), the quadrilateral does <strong>not</strong> have to be a parallelogram &mdash; it can be an <strong>isosceles trapezium</strong>!
+      </div>
+    </div>
+
+    <div class="explore">
+      <h4>Exploration 5.2 &nbsp;Parallelogram Property vs. Condition Tester</h4>
+      <p class="task">Switch between inspecting a parallelogram's properties and testing the four sufficient conditions &mdash; including the famous counterexample where one pair is parallel and the <em>other</em> pair is equal.</p>
+      <div class="seg" id="ex52a-mode" role="group" aria-label="Parallelogram exploration modes"></div>
+      <div class="stage">
+        <svg id="ex52a" viewBox="0 0 600 360" aria-label="Interactive parallelogram property and condition tester"></svg>
+        <div class="side">
+          <div class="readout" id="ex52a-out"></div>
+          <div class="controls" id="ex52a-ctl"></div>
+        </div>
+      </div>
+      <p class="think">In Condition 4, why does having the <em>same</em> pair of opposite sides both equal and parallel guarantee a parallelogram, whereas having one pair parallel (<span class="math"><i>AD</i> // <i>BC</i></span>) and the <em>other</em> pair equal (<span class="math"><i>AB</i> = <i>DC</i></span>) allows an isosceles trapezium?</p>
+    </div>
+
+    <div class="two-col">
+      <div class="example">
+        <h4>Worked Example 5.2A &nbsp;Using properties of a parallelogram</h4>
+        <p>In parallelogram <span class="math"><i>ABCD</i></span>, diagonals <span class="math"><i>AC</i></span> and <span class="math"><i>BD</i></span> intersect at <span class="math"><i>O</i></span>. Given <span class="math"><i>AB</i> = 3<i>x</i> &minus; 2</span>, <span class="math"><i>DC</i> = <i>x</i> + 6</span>, <span class="math"><i>OA</i> = 2<i>y</i></span>, <span class="math"><i>OC</i> = <i>y</i> + 5</span>, and <span class="math">&ang;<i>A</i> = 68&deg;</span>, find <span class="math"><i>x</i></span>, <span class="math"><i>y</i></span>, and <span class="math">&ang;<i>B</i></span>.</p>
+        <details class="hint"><summary>Show solution</summary>
+          <div class="step-box">
+            <p><span class="math"><i>AB</i> = <i>DC</i></span> &nbsp;(<span class="code-abbr">opp. sides of //gram</span>)<br>
+            <span class="math">3<i>x</i> &minus; 2 = <i>x</i> + 6 &rArr; 2<i>x</i> = 8 &rArr; <b><i>x</i> = 4</b></span>.</p>
+            <p><span class="math"><i>OA</i> = <i>OC</i></span> &nbsp;(<span class="code-abbr">diags. of //gram</span>)<br>
+            <span class="math">2<i>y</i> = <i>y</i> + 5 &rArr; <b><i>y</i> = 5</b></span>.</p>
+            <p>Since <span class="math"><i>AD</i> // <i>BC</i></span>, <span class="math">&ang;<i>A</i> + &ang;<i>B</i> = 180&deg;</span> &nbsp;(<span class="code-abbr">int. &ang;s, <i>AD</i> // <i>BC</i></span>)<br>
+            <span class="math"><b>&ang;<i>B</i></b> = 180&deg; &minus; 68&deg; = <b>112&deg;</b></span>.</p>
+          </div>
+        </details>
+      </div>
+
+      <div class="example">
+        <h4>Worked Example 5.2B <span class="pill">NF</span> &nbsp;Proving a parallelogram</h4>
+        <p><span class="math"><i>ABCD</i></span> is a parallelogram. Points <span class="math"><i>P</i></span> and <span class="math"><i>Q</i></span> lie on <span class="math"><i>AD</i></span> and <span class="math"><i>BC</i></span> respectively such that <span class="math"><i>AP</i> = <i>CQ</i></span>. Prove that <span class="math"><i>PBQD</i></span> is a parallelogram.</p>
+        <details class="hint"><summary>Show solution</summary>
+          <div class="step-box">
+            <p>Since <span class="math"><i>ABCD</i></span> is a parallelogram:</p>
+            <ol class="ex-steps">
+              <li><span class="math"><i>AD</i> = <i>BC</i></span> &nbsp;(<span class="code-abbr">opp. sides of //gram</span>) and <span class="math"><i>AD</i> // <i>BC</i></span>.</li>
+              <li><span class="math"><i>PD</i> = <i>AD</i> &minus; <i>AP</i> = <i>BC</i> &minus; <i>CQ</i> = <i>BQ</i></span> (since <span class="math"><i>AP</i> = <i>CQ</i></span>).</li>
+              <li>Also <span class="math"><i>PD</i> // <i>BQ</i></span> (parts of <span class="math"><i>AD</i> // <i>BC</i></span>).</li>
+              <li>Therefore <span class="math"><i>PBQD</i></span> is a parallelogram. &nbsp;(<span class="code-abbr">2 sides equal and //</span>)</li>
+            </ol>
+          </div>
+        </details>
+      </div>
+    </div>
+
+    <div class="ggb-card" data-ggb="TgQvt6Kp" data-w="1079" data-h="616" data-title="Parallelogram Properties" data-author="geogebra.org">
+      <p>Drag the vertices of the parallelogram and verify opposite sides, opposite angles, and bisecting diagonals simultaneously.</p>
+    </div>
+
+    <div data-quiz="q5-2"></div>
+  </section>
+
+  <!-- ==================== SECTION 5.3 ==================== -->
+  <section class="sec" id="s5-3" data-nav="5.3 Special Quads">
+    <div class="sec-head"><span class="sec-no">5.3</span><h2>Properties of Some Other Special Quadrilaterals</h2></div>
+    <p class="obj">Objective: Distinguish the definitions and derived diagonal/angle properties of rhombuses, rectangles, and squares, and understand their inclusion hierarchy.</p>
+
+    <div class="sub" id="s5-3a">
+      <h3><span class="tag">A</span> Rhombus, Rectangle &amp; Square: Definition vs. Derived Properties</h3>
+      <div class="concept">
+        <h4>Every Special Quadrilateral Is a Parallelogram (and Inherits All Its Properties!)</h4>
+        <table class="abbr-tbl">
+          <thead>
+            <tr><th>Shape</th><th>Definition (Minimal)</th><th>Extra Derived Properties (Beyond a <span class="math">//gram</span>)</th><th>HK Reason</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>5.3A Rhombus</strong><br>(菱形)</td>
+              <td>A quadrilateral with <strong>4 equal sides</strong> (<span class="math"><i>AB</i> = <i>BC</i> = <i>CD</i> = <i>DA</i></span>).</td>
+              <td>&bull; Diagonals are <strong>perpendicular</strong> (<span class="math"><i>AC</i> &perp; <i>BD</i></span>)<br>&bull; Diagonals <strong>bisect the interior angles</strong></td>
+              <td><span class="code-abbr">property of rhombus</span></td>
+            </tr>
+            <tr>
+              <td><strong>5.3B Rectangle</strong><br>(長方形)</td>
+              <td>A quadrilateral with <strong>4 right angles</strong> (<span class="math">&ang;<i>A</i> = &ang;<i>B</i> = &ang;<i>C</i> = &ang;<i>D</i> = 90&deg;</span>).</td>
+              <td>&bull; Diagonals are <strong>equal in length</strong> (<span class="math"><i>AC</i> = <i>BD</i></span>, so <span class="math"><i>OA</i> = <i>OB</i> = <i>OC</i> = <i>OD</i></span>)</td>
+              <td><span class="code-abbr">property of rectangle</span></td>
+            </tr>
+            <tr>
+              <td><strong>5.3C Square</strong><br>(正方形)</td>
+              <td>A quadrilateral with <strong>4 equal sides and 4 right angles</strong>.</td>
+              <td>&bull; Combines <em>both</em> rhombus and rectangle:<br><span class="math"><i>AC</i> = <i>BD</i></span>, <span class="math"><i>AC</i> &perp; <i>BD</i></span>, and diagonals bisect interior angles into <span class="math">45&deg;</span> each.</td>
+              <td><span class="code-abbr">property of square</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="sub" id="s5-3b">
+      <h3><span class="tag">B</span> Quadrilateral Classification Hierarchy</h3>
+      <p>Because a square has 4 equal sides <em>and</em> 4 right angles, a square is simultaneously a <strong>rectangle</strong>, a <strong>rhombus</strong>, and a <strong>parallelogram</strong>.</p>
+      <svg class="hier-svg" viewBox="0 0 680 250" aria-label="Quadrilateral classification hierarchy diagram">
+        <rect x="240" y="10" width="200" height="36" rx="10" fill="#f1f5f9" stroke="#475569" stroke-width="1.8"/>
+        <text x="340" y="33" text-anchor="middle" font-size="14" font-weight="700" fill="#1e293b">Quadrilateral (4 sides)</text>
+
+        <line x1="270" y1="46" x2="105" y2="86" stroke="#64748b" stroke-width="1.6"/>
+        <line x1="340" y1="46" x2="340" y2="86" stroke="#64748b" stroke-width="1.6"/>
+        <line x1="410" y1="46" x2="575" y2="86" stroke="#64748b" stroke-width="1.6"/>
+
+        <rect x="25" y="86" width="160" height="44" rx="10" fill="#fef3c7" stroke="#b45309" stroke-width="1.6"/>
+        <text x="105" y="106" text-anchor="middle" font-size="13" font-weight="700" fill="#92400e">Trapezium</text>
+        <text x="105" y="122" text-anchor="middle" font-size="11" fill="#92400e">1 pair of // sides</text>
+
+        <rect x="245" y="86" width="190" height="44" rx="10" fill="#eff6ff" stroke="#2563eb" stroke-width="1.8"/>
+        <text x="340" y="106" text-anchor="middle" font-size="13" font-weight="700" fill="#1e40af">Parallelogram</text>
+        <text x="340" y="122" text-anchor="middle" font-size="11" fill="#1e40af">2 pairs of // sides</text>
+
+        <rect x="495" y="86" width="160" height="44" rx="10" fill="#fce7f3" stroke="#be185d" stroke-width="1.6"/>
+        <text x="575" y="106" text-anchor="middle" font-size="13" font-weight="700" fill="#9d174d">Kite</text>
+        <text x="575" y="122" text-anchor="middle" font-size="11" fill="#9d174d">2 pairs adj. sides =</text>
+
+        <line x1="305" y1="130" x2="215" y2="164" stroke="#2563eb" stroke-width="1.6"/>
+        <line x1="375" y1="130" x2="465" y2="164" stroke="#2563eb" stroke-width="1.6"/>
+
+        <rect x="130" y="164" width="170" height="40" rx="10" fill="#ede9fe" stroke="#7c3aed" stroke-width="1.8"/>
+        <text x="215" y="182" text-anchor="middle" font-size="13" font-weight="700" fill="#5b21b6">Rectangle</text>
+        <text x="215" y="197" text-anchor="middle" font-size="11" fill="#5b21b6">4 right angles (AC = BD)</text>
+
+        <rect x="380" y="164" width="170" height="40" rx="10" fill="#dcfce7" stroke="#15803d" stroke-width="1.8"/>
+        <text x="465" y="182" text-anchor="middle" font-size="13" font-weight="700" fill="#166534">Rhombus</text>
+        <text x="465" y="197" text-anchor="middle" font-size="11" fill="#166534">4 equal sides (AC &perp; BD)</text>
+
+        <line x1="250" y1="204" x2="305" y2="215" stroke="#047857" stroke-width="1.8"/>
+        <line x1="430" y1="204" x2="375" y2="215" stroke="#047857" stroke-width="1.8"/>
+
+        <rect x="260" y="210" width="160" height="34" rx="10" fill="#047857" stroke="#065f46" stroke-width="2"/>
+        <text x="340" y="232" text-anchor="middle" font-size="13.5" font-weight="700" fill="#ffffff">Square (Both!)</text>
+      </svg>
+    </div>
+
+    <div class="explore">
+      <h4>Exploration 5.3 &nbsp;Special Quadrilateral Morphing &amp; Hierarchy Lab</h4>
+      <p class="task">Adjust side lengths <span class="math"><i>a</i>, <i>b</i></span> and angle <span class="math">&theta;</span> (or click a preset) to morph a parallelogram into a rhombus, rectangle, or square. Watch which diagonal and angle properties light up!</p>
+      <div class="seg" id="ex53a-presets" role="group" aria-label="Special quadrilateral presets"></div>
+      <div class="stage">
+        <svg id="ex53a" viewBox="0 0 600 340" aria-label="Special quadrilateral morphing lab"></svg>
+        <div class="side">
+          <div class="controls" id="ex53a-ctl"></div>
+          <div class="readout" id="ex53a-out"></div>
+        </div>
+      </div>
+      <p class="think">Is every square a rhombus? Is every rhombus a square? What single extra condition turns a rhombus into a square, or a rectangle into a square?</p>
+    </div>
+
+    <div class="two-col">
+      <div class="example">
+        <h4>Worked Example 5.3A &nbsp;Rhombus diagonals &amp; Pythagoras</h4>
+        <p>In rhombus <span class="math"><i>ABCD</i></span>, diagonals <span class="math"><i>AC</i> = 16 cm</span> and <span class="math"><i>BD</i> = 12 cm</span> intersect at <span class="math"><i>O</i></span>, and <span class="math">&ang;<i>OAB</i> &approx; 36.9&deg;</span> (corr. to 1 d.p.). Find the perimeter of <span class="math"><i>ABCD</i></span> and <span class="math">&ang;<i>ABC</i></span>.</p>
+        <details class="hint"><summary>Show solution</summary>
+          <div class="step-box">
+            <p><span class="math"><i>OA</i> = 8 cm</span>, <span class="math"><i>OB</i> = 6 cm</span>, and <span class="math">&ang;<i>AOB</i> = 90&deg;</span> &nbsp;(<span class="code-abbr">property of rhombus</span>).</p>
+            <p>In right <span class="math">&#9651;<i>AOB</i></span>: <span class="math"><i>AB</i> = <span class="sqrt">&radic;<span>8<sup>2</sup> + 6<sup>2</sup></span></span> = 10 cm</span> &nbsp;(<span class="code-abbr">Pyth. theorem</span>).<br>
+            Perimeter = <span class="math">4 &times; 10 = <b>40 cm</b></span>.</p>
+            <p>Since <span class="math"><i>AC</i></span> bisects <span class="math">&ang;<i>DAB</i></span>, <span class="math">&ang;<i>DAB</i> &approx; 2 &times; 36.9&deg; = 73.8&deg;</span>.<br>
+            <span class="math"><b>&ang;<i>ABC</i></b> &approx; 180&deg; &minus; 73.8&deg; = <b>106.2&deg;</b></span> &nbsp;(<span class="code-abbr">int. &ang;s, <i>AD</i> // <i>BC</i></span>).</p>
+          </div>
+        </details>
+      </div>
+
+      <div class="example">
+        <h4>Worked Example 5.3B &nbsp;Rectangle diagonals &amp; square</h4>
+        <p>In rectangle <span class="math"><i>ABCD</i></span>, diagonals <span class="math"><i>AC</i></span> and <span class="math"><i>BD</i></span> meet at <span class="math"><i>O</i></span>. If <span class="math">&ang;<i>OAB</i> = 28&deg;</span>, find <span class="math">&ang;<i>AOB</i></span> and <span class="math">&ang;<i>OCB</i></span>.</p>
+        <details class="hint"><summary>Show solution</summary>
+          <div class="step-box">
+            <p><span class="math"><i>OA</i> = <i>OB</i></span> &nbsp;(<span class="code-abbr">property of rectangle</span>), so <span class="math">&#9651;<i>OAB</i></span> is isosceles.<br>
+            <span class="math">&ang;<i>OBA</i> = &ang;<i>OAB</i> = 28&deg;</span> &nbsp;(<span class="code-abbr">base &ang;s, isos. &#9651;</span>).<br>
+            <span class="math"><b>&ang;<i>AOB</i></b> = 180&deg; &minus; 28&deg; &minus; 28&deg; = <b>124&deg;</b></span> &nbsp;(<span class="code-abbr">&ang; sum of &#9651;</span>).</p>
+            <p>Since <span class="math">&ang;<i>ABC</i> = 90&deg;</span> (<span class="code-abbr">property of rectangle</span>), <span class="math">&ang;<i>OBC</i> = 90&deg; &minus; 28&deg; = 62&deg;</span>.<br>
+            With <span class="math"><i>OB</i> = <i>OC</i></span>, <span class="math"><b>&ang;<i>OCB</i></b> = &ang;<i>OBC</i> = <b>62&deg;</b></span>.</p>
+          </div>
+        </details>
+      </div>
+    </div>
+
+    <div class="ggb-card" data-ggb="SztekHqu" data-w="960" data-h="660" data-title="Types of Quadrilaterals 四邊形的分類" data-author="Alex CHIK (gMath)">
+      <p>Compare the symmetry, side lengths, angles, and diagonals of different special quadrilaterals in one interactive classification board.</p>
+    </div>
+
+    <div class="ggb-card" data-ggb="P5ZmSdcf" data-w="1000" data-h="690" data-sri="0" data-sdz="0" data-title="Quiz on Drawing Quadrilaterals" data-author="Alex CHIK (gMath)">
+      <p>Practise constructing parallelograms, rhombuses, rectangles, and squares on a grid to satisfy given side and angle constraints.</p>
+    </div>
+
+    <div data-quiz="q5-3"></div>
+  </section>
+
+  <!-- ==================== SECTION 5.4 ==================== -->
+  <section class="sec" id="s5-4" data-nav="5.4 Deductive Proofs (NF)">
+    <div class="sec-head"><span class="sec-no">5.4</span><h2>Deductive Proofs about Quadrilaterals <span class="pill">NF</span></h2></div>
+    <p class="obj">Objective: Understand Euclid&rsquo;s deductive system and construct rigorous Statement-Reason proofs about parallelograms, rhombuses, rectangles, and squares.</p>
+
+    <div class="sub" id="s5-4a">
+      <h3><span class="tag">A</span> Euclid&rsquo;s Deductive System &amp; Why Sketches Are Not Proofs</h3>
+      <div class="concept">
+        <h4>From Definitions &amp; Axioms to Theorems</h4>
+        <p>In Euclid&rsquo;s <em>Elements</em>, geometry is built as a logical chain:</p>
+        <p class="eq"><strong>Definitions</strong> &amp; <strong>Axioms / Postulates</strong> &nbsp;&rarr;&nbsp; <strong>Deductive Reasoning</strong> &nbsp;&rarr;&nbsp; <strong>Theorems</strong></p>
+        <ul class="ex-steps">
+          <li><strong>Definition:</strong> Fixes the exact meaning of a term (e.g., a parallelogram has 2 pairs of parallel opposite sides).</li>
+          <li><strong>Axiom / Postulate:</strong> A basic truth accepted without proof (e.g., congruent triangle conditions <span class="math">SSS, SAS, ASA, AAS, RHS</span>).</li>
+          <li><strong>Theorem:</strong> A statement proved logically from definitions, axioms, and earlier theorems (e.g., <span class="code-abbr">opp. sides of //gram</span>).</li>
+        </ul>
+      </div>
+
+      <div class="note">
+        <strong>Why a poorly drawn sketch cannot substitute a proof:</strong> A diagram only shows <em>one</em> particular drawing, and measurements can deceive the eye (e.g. an <span class="math">88&deg;</span> angle looks like <span class="math">90&deg;</span>, or an almost-parallel trapezium looks like a parallelogram). Furthermore, in a deductive proof you must <strong>never assume</strong> the property you are trying to prove (that is <em>circular reasoning</em>!).
+      </div>
+    </div>
+
+    <div class="sub" id="s5-4b">
+      <h3><span class="tag">B</span> Constructing Two-Column Geometric Proofs</h3>
+      <p>Write every proof clearly in <strong>Statement | Reason</strong> pairs, starting from what is <em>Given</em> and ending at <em>To prove</em>.</p>
+    </div>
+
+    <div class="explore">
+      <h4>Exploration 5.4 &nbsp;Interactive Deductive Proof Builder</h4>
+      <p class="task">Choose one of three classic quadrilateral proofs below. At each step, pick the logically valid <strong>Statement &amp; Reason</strong> card (avoid circular reasoning and invalid congruence tests like SSA!) and watch the diagram highlight each step.</p>
+      <div class="seg" id="ex54a-mode" role="group" aria-label="Select a deductive proof"></div>
+      <div class="stage">
+        <svg id="ex54a" viewBox="0 0 600 330" aria-label="Deductive proof diagram"></svg>
+        <div class="side">
+          <div class="readout" id="ex54a-out"></div>
+          <div class="controls" id="ex54a-ctl"></div>
+        </div>
+      </div>
+      <p class="think">In Proof 1, why are we allowed to use <span class="code-abbr">alt. &ang;s, <i>AB</i> // <i>DC</i></span> when proving opposite sides of a parallelogram are equal, yet we are <strong>not</strong> allowed to cite <span class="code-abbr">opp. sides of //gram</span>?</p>
+    </div>
+
+    <div class="example">
+      <h4>Worked Example 5.4 <span class="pill">NF</span> &nbsp;Multi-step deductive proof</h4>
+      <div class="fig-row">
+        <svg class="fig-svg" viewBox="0 0 340 200" aria-label="Parallelogram ABCD with perpendiculars BE and DF">
+          <polygon points="45,165 225,165 295,45 115,45" fill="#eff6ff" stroke="#1e293b" stroke-width="2"/>
+          <line x1="45" y1="165" x2="295" y2="45" stroke="#64748b" stroke-width="1.6" stroke-dasharray="5,4"/>
+          <line x1="225" y1="165" x2="189" y2="96" stroke="#dc2626" stroke-width="2"/>
+          <line x1="115" y1="45" x2="151" y2="114" stroke="#2563eb" stroke-width="2"/>
+          <text x="28" y="176" class="lbl">A</text><text x="230" y="178" class="lbl">B</text>
+          <text x="301" y="47" class="lbl">C</text><text x="103" y="38" class="lbl">D</text>
+          <text x="190" y="88" class="lbl">E</text><text x="142" y="132" class="lbl">F</text>
+        </svg>
+        <div class="fig-side">
+          <p>In parallelogram <span class="math"><i>ABCD</i></span>, <span class="math"><i>BE</i> &perp; <i>AC</i></span> and <span class="math"><i>DF</i> &perp; <i>AC</i></span>, where <span class="math"><i>E</i></span> and <span class="math"><i>F</i></span> lie on diagonal <span class="math"><i>AC</i></span>. Prove that <span class="math"><i>BEDF</i></span> is a parallelogram.</p>
+          <details class="hint"><summary>Show solution</summary>
+            <div class="step-box">
+              <table class="proof-tbl">
+                <thead><tr><th>Statement</th><th>Reason</th></tr></thead>
+                <tbody>
+                  <tr><td>In <span class="math">&#9651;<i>ABE</i></span> and <span class="math">&#9651;<i>CDF</i></span>:</td><td></td></tr>
+                  <tr><td>1. <span class="math">&ang;<i>AEB</i> = &ang;<i>CFD</i> = 90&deg;</span></td><td>given (<span class="math"><i>BE</i> &perp; <i>AC</i>, <i>DF</i> &perp; <i>AC</i></span>)</td></tr>
+                  <tr><td>2. <span class="math">&ang;<i>BAE</i> = &ang;<i>DCF</i></span></td><td><span class="code-abbr">alt. &ang;s, <i>AB</i> // <i>DC</i></span></td></tr>
+                  <tr><td>3. <span class="math"><i>AB</i> = <i>CD</i></span></td><td><span class="code-abbr">opp. sides of //gram</span></td></tr>
+                  <tr><td>4. <span class="math">&#9651;<i>ABE</i> &cong; &#9651;<i>CDF</i></span></td><td><span class="code-abbr">AAS</span></td></tr>
+                  <tr><td>5. <span class="math"><i>BE</i> = <i>DF</i></span></td><td><span class="code-abbr">corr. sides, &cong;&#9651;s</span></td></tr>
+                  <tr><td>6. <span class="math"><i>BE</i> // <i>DF</i></span></td><td><span class="code-abbr">alt. &ang;s equal</span> (<span class="math">&ang;<i>BEF</i> = &ang;<i>DFE</i> = 90&deg;</span>)</td></tr>
+                  <tr><td>7. <span class="math"><i>BEDF</i></span> is a parallelogram.</td><td><span class="code-abbr">2 sides equal and //</span></td></tr>
+                </tbody>
+              </table>
+            </div>
+          </details>
+        </div>
+      </div>
+    </div>
+
+    <div class="ggb-card" data-ggb="F7GzkaGG" data-w="820" data-h="500" data-title="Poorly Drawn Quadrilaterals" data-author="Alex CHIK (gMath)">
+      <p>See how an inaccurate or misleading sketch can trick the eye &mdash; and why deductive reasoning from given conditions is essential.</p>
+    </div>
+
+    <div data-quiz="q5-4"></div>
+  </section>
+
+  <!-- ==================== SECTION 5.5 ==================== -->
+  <section class="sec" id="s5-5" data-nav="5.5 Mid-point &amp; Intercept (NF)">
+    <div class="sec-head"><span class="sec-no">5.5</span><h2>Mid-point Theorem and Intercept Theorem <span class="pill">NF</span></h2></div>
+    <p class="obj">Objective: Apply the Mid-point Theorem and Intercept Theorem to find unknown lengths and prove mid-points or parallel segments.</p>
+
+    <div class="sub" id="s5-5a">
+      <h3><span class="tag">A</span> Mid-point Theorem <span class="pill">NF</span></h3>
+      <div class="concept">
+        <h4>Mid-point Theorem (<span class="code-abbr">mid-pt. theorem</span>)</h4>
+        <p>In <span class="math">&#9651;<i>ABC</i></span>, if <span class="math"><i>M</i></span> is the mid-point of <span class="math"><i>AB</i></span> (<span class="math"><i>AM</i> = <i>MB</i></span>) and <span class="math"><i>N</i></span> is the mid-point of <span class="math"><i>AC</i></span> (<span class="math"><i>AN</i> = <i>NC</i></span>), then:</p>
+        <p class="eq"><span class="hl1"><i>MN</i> // <i>BC</i></span> &nbsp;&nbsp;and&nbsp;&nbsp; <span class="hl3"><i>MN</i> = <span class="frac"><span>1</span><span>2</span></span> <i>BC</i></span> &nbsp;&nbsp;(<span class="code-abbr">mid-pt. theorem</span>)</p>
+      </div>
+    </div>
+
+    <div class="sub" id="s5-5b">
+      <h3><span class="tag">B</span> Intercept Theorem <span class="pill">NF</span></h3>
+      <div class="concept">
+        <h4>Intercept Theorem (<span class="code-abbr">intercept theorem</span>)</h4>
+        <div class="two-col">
+          <div class="card-mini">
+            <h5>Parallel-Lines Form</h5>
+            <p>If three parallel lines <span class="math"><i>AB</i> // <i>CD</i> // <i>EF</i></span> cut equal intercepts on one transversal (<span class="math"><i>AC</i> = <i>CE</i></span>), then they cut <strong>equal intercepts</strong> on any other transversal (<span class="math"><i>BD</i> = <i>DF</i></span>).</p>
+            <p><em>Caution:</em> <span class="math"><i>BD</i> = <i>DF</i></span> does <strong>not</strong> mean <span class="math"><i>AC</i> = <i>BD</i></span>!</p>
+          </div>
+          <div class="card-mini">
+            <h5>Triangle Form</h5>
+            <p>In <span class="math">&#9651;<i>ABC</i></span>, if <span class="math"><i>M</i></span> is the mid-point of <span class="math"><i>AB</i></span> (<span class="math"><i>AM</i> = <i>MB</i></span>) and <span class="math"><i>MN</i> // <i>BC</i></span> (with <span class="math"><i>N</i></span> on <span class="math"><i>AC</i></span>), then <span class="math"><i>N</i></span> is the mid-point of <span class="math"><i>AC</i></span> (<span class="math"><i>AN</i> = <i>NC</i></span>).</p>
+          </div>
+        </div>
+        <table class="abbr-tbl">
+          <thead><tr><th>Theorem</th><th>What is Given?</th><th>What Do You Conclude?</th></tr></thead>
+          <tbody>
+            <tr><td><strong>Mid-point Theorem</strong></td><td>Two mid-points (<span class="math"><i>AM</i> = <i>MB</i></span> and <span class="math"><i>AN</i> = <i>NC</i></span>)</td><td><span class="math"><i>MN</i> // <i>BC</i></span> and <span class="math"><i>MN</i> = <span class="frac"><span>1</span><span>2</span></span><i>BC</i></span></td></tr>
+            <tr><td><strong>Intercept Theorem (&#9651;)</strong></td><td>One mid-point + parallel (<span class="math"><i>AM</i> = <i>MB</i></span> and <span class="math"><i>MN</i> // <i>BC</i></span>)</td><td>Other point is mid-point (<span class="math"><i>AN</i> = <i>NC</i></span>)</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="explore">
+      <h4>Exploration 5.5 &nbsp;Mid-point Theorem &amp; Intercept Theorem Interactive Lab</h4>
+      <p class="task">Switch between the <strong>Mid-point Theorem</strong>, <strong>3-Parallel-Lines Intercept Theorem</strong>, and <strong>Triangle Intercept Theorem</strong>. Drag vertices and transversals to test when ratios and intercepts hold.</p>
+      <div class="seg" id="ex55a-mode" role="group" aria-label="Theorem lab modes"></div>
+      <div class="stage">
+        <svg id="ex55a" viewBox="0 0 600 350" aria-label="Mid-point and Intercept theorem interactive lab"></svg>
+        <div class="side">
+          <div class="readout" id="ex55a-out"></div>
+          <div class="controls" id="ex55a-ctl"></div>
+        </div>
+      </div>
+      <p class="think">In the 3-parallel-lines Intercept Theorem, tilt the right transversal <span class="math"><i>BDF</i></span> steeply while keeping <span class="math"><i>ACE</i></span> nearly vertical. Why are <span class="math"><i>BD</i></span> and <span class="math"><i>DF</i></span> much longer than <span class="math"><i>AC</i></span> and <span class="math"><i>CE</i></span>, yet <span class="math"><i>BD</i> = <i>DF</i></span> still holds?</p>
+    </div>
+
+    <div class="two-col">
+      <div class="example">
+        <h4>Worked Example 5.5A &nbsp;Mid-point Theorem in a triangle</h4>
+        <p>In <span class="math">&#9651;<i>ABC</i></span>, <span class="math"><i>P</i>, <i>Q</i>, <i>R</i></span> are the mid-points of <span class="math"><i>AB</i>, <i>BC</i>, <i>CA</i></span> respectively. If <span class="math"><i>AB</i> = 10 cm</span>, <span class="math"><i>BC</i> = 14 cm</span>, and <span class="math"><i>CA</i> = 12 cm</span>, find the perimeter of <span class="math">&#9651;<i>PQR</i></span>.</p>
+        <details class="hint"><summary>Show solution</summary>
+          <div class="step-box">
+            <p>By <span class="code-abbr">mid-pt. theorem</span>:</p>
+            <p><span class="math"><i>PR</i> = <span class="frac"><span>1</span><span>2</span></span><i>BC</i> = 7 cm</span>, &nbsp; <span class="math"><i>PQ</i> = <span class="frac"><span>1</span><span>2</span></span><i>CA</i> = 6 cm</span>, &nbsp; <span class="math"><i>QR</i> = <span class="frac"><span>1</span><span>2</span></span><i>AB</i> = 5 cm</span>.</p>
+            <p>Perimeter of <span class="math">&#9651;<i>PQR</i> = 7 + 6 + 5 = <b>18 cm</b></span> (exactly half the perimeter of <span class="math">&#9651;<i>ABC</i></span>).</p>
+          </div>
+        </details>
+      </div>
+
+      <div class="example">
+        <h4>Worked Example 5.5B &nbsp;Intercept Theorem</h4>
+        <p>Three parallel lines <span class="math"><i>AB</i> // <i>CD</i> // <i>EF</i></span> cut two transversals <span class="math"><i>ACE</i></span> and <span class="math"><i>BDF</i></span>. Given <span class="math"><i>AC</i> = <i>CE</i> = 5 cm</span> and <span class="math"><i>BF</i> = 13 cm</span>, find <span class="math"><i>BD</i></span>.</p>
+        <details class="hint"><summary>Show solution</summary>
+          <div class="step-box">
+            <p>Since <span class="math"><i>AB</i> // <i>CD</i> // <i>EF</i></span> and <span class="math"><i>AC</i> = <i>CE</i></span>, by <span class="code-abbr">intercept theorem</span>:</p>
+            <p><span class="math"><i>BD</i> = <i>DF</i></span>.</p>
+            <p>Therefore <span class="math"><b><i>BD</i></b> = <span class="frac"><span>1</span><span>2</span></span><i>BF</i> = <span class="frac"><span>13</span><span>2</span></span> = <b>6.5 cm</b></span>.</p>
+            <p>Notice that <span class="math"><i>BD</i> = 6.5 cm &ne; <i>AC</i> = 5 cm</span> &mdash; equal intercepts are equal <em>along each transversal</em>, not across different transversals.</p>
+          </div>
+        </details>
+      </div>
+    </div>
+
+    <div class="ggb-card" data-ggb="qfxshm9x" data-w="1000" data-h="690" data-title="Midpoint Theorem" data-author="Alex CHIK (gMath)">
+      <p>Explore the Mid-point Theorem visually and inspect the parallel mid-segment and half-length property.</p>
+    </div>
+
+    <div class="ggb-card" data-ggb="nqpv36ns" data-w="1000" data-h="690" data-title="Intercept Theorem" data-author="Alex CHIK (gMath)">
+      <p>Adjust the parallel lines and transversals to see why equal intercepts on one transversal produce equal intercepts on any other.</p>
+    </div>
+
+    <div class="ggb-card" data-ggb="AQMZEeFR" data-w="827" data-h="543" data-title="Parallel Lines Congruent Segments Theorem" data-author="GeoGebra (via gMath)">
+      <p>Investigate congruent segments cut by equidistant parallel lines across slanted transversals.</p>
+    </div>
+
+    <div data-quiz="q5-5"></div>
+  </section>
+
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <span>&larr; <a href="../../index.html#s3">Back to S3 hub</a></span>
+    <span><a href="../../index.html#s3">Book 3A Chapters</a> &rarr;</span>
+  </div>
+</footer>
+<div id="mx-errors" role="alert" hidden></div>
+
+<script>
+/* =====================================================================
+   F2 MATH INTERACTIVE — SHARED TOOLKIT "MX" v1
+   Keep this <script> block IDENTICAL in every chapter (copy verbatim).
+   RULES: no template literals, no literal dollar sign anywhere.
+   ===================================================================== */
+(function(){
+'use strict';
+var MX = window.MX = {};
+MX.errors = [];
+function showErr(msg){
+  MX.errors.push(msg);
+  var b = document.getElementById('mx-errors');
+  if (b){ b.hidden = false; b.textContent = 'Script error: ' + MX.errors.join(' | '); }
+}
+MX.reportError = showErr;
+window.addEventListener('error', function(e){ showErr(String(e.message || e)); });
+
+/* ---- DOM helpers ---- */
+MX.q = function(s, r){ return (r || document).querySelector(s); };
+MX.qa = function(s, r){ return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
+MX.el = function(tag, attrs, html){
+  var e = document.createElement(tag);
+  if (attrs){ for (var k in attrs){ if (k === 'class') e.className = attrs[k]; else e.setAttribute(k, attrs[k]); } }
+  if (html != null) e.innerHTML = html;
+  return e;
+};
+MX.NS = 'http://www.w3.org/2000/svg';
+MX.svg = function(tag, attrs, parent){
+  var e = document.createElementNS(MX.NS, tag);
+  if (attrs){ for (var k in attrs) e.setAttribute(k, attrs[k]); }
+  if (parent) parent.appendChild(e);
+  return e;
+};
+MX.attr = function(e, attrs){ for (var k in attrs) e.setAttribute(k, attrs[k]); return e; };
+MX.clear = function(e){ while (e.firstChild) e.removeChild(e.firstChild); return e; };
+
+/* ---- number helpers (output HTML strings) ---- */
+MX.clamp = function(x, a, b){ return Math.max(a, Math.min(b, x)); };
+MX.round = function(x, dp){ var p = Math.pow(10, dp || 0); return Math.round(x * p) / p; };
+MX.gcd = function(a, b){ a = Math.abs(a); b = Math.abs(b); while (b){ var t = b; b = a % b; a = t; } return a; };
+MX.lcm = function(a, b){ return Math.abs(a * b) / MX.gcd(a, b); };
+/* MX.num(x, dp): rounds to dp (default 2), drops trailing zeros, uses &minus; */
+MX.num = function(x, dp){
+  if (dp == null) dp = 2;
+  var r = MX.round(x, dp);
+  if (r === 0) return '0';
+  var s = String(Math.abs(r));
+  return (r < 0 ? '&minus;' : '') + s;
+};
+/* MX.fixed(x, dp): fixed decimals, uses &minus; */
+MX.fixed = function(x, dp){
+  var s = Math.abs(x).toFixed(dp);
+  return (x < 0 && Number(s) !== 0 ? '&minus;' : '') + s;
+};
+MX.frac = function(n, d){ return '<span class="frac"><span>' + n + '</span><span>' + d + '</span></span>'; };
+MX.sqrt = function(x){ return '<span class="sqrt">&radic;<span>' + x + '</span></span>'; };
+MX.v = function(name){ return '<i>' + name + '</i>'; };
+/* signed term for building expressions: MX.signed(-3) -> " &minus; 3", MX.signed(3) -> " + 3" */
+MX.signed = function(x, dp){ return (x < 0 ? ' &minus; ' : ' + ') + MX.num(Math.abs(x), dp); };
+
+/* ---- geometry helpers ---- */
+MX.rad = function(d){ return d * Math.PI / 180; };
+MX.deg = function(r){ return r * 180 / Math.PI; };
+MX.dist = function(a, b){ return Math.hypot(a.x - b.x, a.y - b.y); };
+MX.mid = function(a, b){ return { x: (a.x + b.x) / 2, y: (a.y + b.y) / 2 }; };
+/* angle ABC (at vertex B) in degrees, 0..180 */
+MX.angle = function(A, B, C){
+  var v1x = A.x - B.x, v1y = A.y - B.y, v2x = C.x - B.x, v2y = C.y - B.y;
+  var c = (v1x * v2x + v1y * v2y) / (Math.hypot(v1x, v1y) * Math.hypot(v2x, v2y) || 1);
+  return MX.deg(Math.acos(MX.clamp(c, -1, 1)));
+};
+/* SVG path for an angle arc at B between rays BA and BC, radius r */
+MX.arcPath = function(A, B, C, r){
+  var a1 = Math.atan2(A.y - B.y, A.x - B.x), a2 = Math.atan2(C.y - B.y, C.x - B.x);
+  var d = a2 - a1; while (d <= -Math.PI) d += 2 * Math.PI; while (d > Math.PI) d -= 2 * Math.PI;
+  var p1 = { x: B.x + r * Math.cos(a1), y: B.y + r * Math.sin(a1) };
+  var p2 = { x: B.x + r * Math.cos(a1 + d), y: B.y + r * Math.sin(a1 + d) };
+  return 'M' + B.x + ' ' + B.y + ' L' + p1.x + ' ' + p1.y + ' A' + r + ' ' + r + ' 0 0 ' + (d > 0 ? 1 : 0) + ' ' + p2.x + ' ' + p2.y + ' Z';
+};
+/* point on the angle bisector at B, distance r (for placing angle labels) */
+MX.bisectorPoint = function(A, B, C, r){
+  var a1 = Math.atan2(A.y - B.y, A.x - B.x), a2 = Math.atan2(C.y - B.y, C.x - B.x);
+  var d = a2 - a1; while (d <= -Math.PI) d += 2 * Math.PI; while (d > Math.PI) d -= 2 * Math.PI;
+  var m = a1 + d / 2;
+  return { x: B.x + r * Math.cos(m), y: B.y + r * Math.sin(m) };
+};
+
+/* ---- pointer / dragging ---- */
+MX.pointer = function(svg, evt){
+  var pt = svg.createSVGPoint(); pt.x = evt.clientX; pt.y = evt.clientY;
+  var m = svg.getScreenCTM(); if (!m) return { x: 0, y: 0 };
+  var p = pt.matrixTransform(m.inverse());
+  return { x: p.x, y: p.y };
+};
+/* MX.draggable(svg, element, { onMove: function(x,y){}, constrain: function(x,y){ return {x:..,y:..}; }, onEnd: fn }) */
+MX.draggable = function(svg, el, opts){
+  var active = false;
+  el.classList.add('drag'); el.style.touchAction = 'none';
+  el.addEventListener('pointerdown', function(e){ active = true; el.classList.add('dragging'); try { el.setPointerCapture(e.pointerId); } catch (err) {} e.preventDefault(); });
+  el.addEventListener('pointermove', function(e){
+    if (!active) return;
+    var p = MX.pointer(svg, e);
+    if (opts.constrain){ var c = opts.constrain(p.x, p.y); if (c) p = c; }
+    opts.onMove(p.x, p.y);
+  });
+  function end(){ if (active){ active = false; el.classList.remove('dragging'); if (opts.onEnd) opts.onEnd(); } }
+  el.addEventListener('pointerup', end); el.addEventListener('pointercancel', end);
+};
+
+/* ---- sliders ----
+   MX.slider(parentOrSelector, {label, min, max, step, value, format: fn(v)->html, onInput: fn(v)})
+   Calls onInput once immediately (unless silent:true). Returns the <input>. */
+MX.slider = function(parent, o){
+  var p = typeof parent === 'string' ? MX.q(parent) : parent;
+  var wrap = MX.el('label', { 'class': 'slider' });
+  wrap.appendChild(MX.el('span', { 'class': 'sl-lab' }, o.label || ''));
+  var inp = MX.el('input', { type: 'range', min: o.min, max: o.max, step: o.step || 1, value: o.value });
+  var out = MX.el('output', { 'class': 'sl-val' });
+  wrap.appendChild(inp); wrap.appendChild(out); p.appendChild(wrap);
+  function showVal(){ var v = parseFloat(inp.value); out.innerHTML = o.format ? o.format(v) : String(v); }
+  function upd(){ showVal(); if (o.onInput) o.onInput(parseFloat(inp.value)); }
+  inp.addEventListener('input', upd);
+  inp.refresh = upd;
+  showVal();
+  if (!o.silent && o.onInput) o.onInput(parseFloat(inp.value));
+  return inp;
+};
+
+/* ---- storage & progress ---- */
+var store = (function(){ try { var k = '__mx'; localStorage.setItem(k, k); localStorage.removeItem(k); return localStorage; } catch (e) { return null; } })();
+MX.store = store;
+MX.chapter = document.body.getAttribute('data-chapter') || 'unknown';
+var KEY = 'f2math:' + MX.chapter;
+var prog = { done: {} };
+try { if (store){ var saved = JSON.parse(store.getItem(KEY) || 'null'); if (saved && saved.done) prog.done = saved.done; } } catch (e) {}
+function updateProgress(){
+  var items = MX.qa('.q-item');
+  var n = 0;
+  items.forEach(function(it){ if (prog.done[it.getAttribute('data-qid')]){ n++; it.classList.add('done'); } });
+  var pill = document.getElementById('mx-prog');
+  if (pill) pill.textContent = 'Quick checks: ' + n + '/' + items.length;
+  if (store){ try { store.setItem(KEY, JSON.stringify({ done: prog.done, count: n, total: items.length, updated: Date.now() })); } catch (e) {} }
+}
+MX.markDone = function(qid){ prog.done[qid] = 1; updateProgress(); };
+
+/* ---- quick-check quiz ----
+   MX.quiz('q1-2a', [ item, ... ])  renders into <div data-quiz="q1-2a"></div>
+   item (multiple choice): { level:1|2, question_html, options:[html,...], answer: index, solution_html }
+   item (numeric):         { level, question_html, answer: number | [numbers], tol: 0.01, unit_html, solution_html }
+   item (short text):      { level, question_html, accept: ['3:4', ...], solution_html }   (compared ignoring spaces/case)
+   Numeric answers accept decimals, negatives and fractions such as 3/4 or -5/2. */
+function parseNum(s){
+  s = String(s).replace(/\s+/g, '').replace(/\u2212/g, '-');
+  if (s === '') return NaN;
+  if (s.indexOf('/') > 0){ var p = s.split('/'); if (p.length === 2) return parseFloat(p[0]) / parseFloat(p[1]); return NaN; }
+  return Number(s);
+}
+MX.parseNum = parseNum;
+function norm(s){ return String(s).toLowerCase().replace(/\s+/g, '').replace(/\u2212/g, '-'); }
+MX.quiz = function(id, items){
+  var box = MX.q('[data-quiz="' + id + '"]');
+  if (!box){ showErr('Quiz container missing: ' + id); return; }
+  box.classList.add('quiz');
+  box.appendChild(MX.el('div', { 'class': 'quiz-head' }, '&#10003; Quick Check'));
+  items.forEach(function(it, i){
+    var qid = id + '-' + (i + 1);
+    var card = MX.el('div', { 'class': 'q-item', 'data-qid': qid });
+    var lv = it.level ? '<span class="lv lv' + it.level + '">Level ' + it.level + '</span>' : '';
+    card.innerHTML = '<div class="q-top"><span class="q-no">Q' + (i + 1) + '</span>' + lv + '</div><div class="q-text">' + it.question_html + '</div>';
+    var fb = MX.el('div', { 'class': 'q-fb', 'aria-live': 'polite' }); fb.hidden = true;
+    var sol = MX.el('div', { 'class': 'q-sol' }, '<b>Solution</b><div>' + (it.solution_html || '') + '</div>'); sol.hidden = true;
+    var showBtn = MX.el('button', { 'class': 'btn ghost sm q-show', type: 'button' }, 'Show solution'); showBtn.hidden = true;
+    showBtn.addEventListener('click', function(){ sol.hidden = false; showBtn.hidden = true; });
+    function win(){ card.classList.add('answered'); fb.hidden = false; fb.className = 'q-fb ok'; fb.innerHTML = '&#10004; Correct!'; sol.hidden = false; showBtn.hidden = true; MX.markDone(qid); }
+    function lose(msg){ fb.hidden = false; fb.className = 'q-fb bad'; fb.innerHTML = msg || '&#10008; Not quite &mdash; try again.'; if (sol.hidden) showBtn.hidden = false; }
+    if (it.options){
+      var opts = MX.el('div', { 'class': 'q-opts' });
+      it.options.forEach(function(o, j){
+        var b = MX.el('button', { 'class': 'q-opt', type: 'button' }, '<span class="q-letter">' + String.fromCharCode(65 + j) + '</span><span>' + o + '</span>');
+        b.addEventListener('click', function(){
+          if (card.classList.contains('answered')) return;
+          if (j === it.answer){ b.classList.add('right'); MX.qa('.q-opt', opts).forEach(function(x){ x.disabled = true; }); win(); }
+          else { b.classList.add('wrong'); b.disabled = true; lose(); }
+        });
+        opts.appendChild(b);
+      });
+      card.appendChild(opts);
+    } else {
+      var row = MX.el('div', { 'class': 'q-input' });
+      var inp = MX.el('input', { type: 'text', inputmode: it.accept ? 'text' : 'decimal', placeholder: 'Your answer', 'aria-label': 'Answer' });
+      var chk = MX.el('button', { 'class': 'btn sm', type: 'button' }, 'Check');
+      row.appendChild(inp);
+      if (it.unit_html) row.appendChild(MX.el('span', null, it.unit_html));
+      row.appendChild(chk);
+      card.appendChild(row);
+      var check = function(){
+        if (card.classList.contains('answered')) return;
+        var ok = false;
+        if (it.accept){ var u = norm(inp.value); ok = it.accept.some(function(a){ return norm(a) === u; }); }
+        else {
+          var v = parseNum(inp.value);
+          if (isNaN(v)){ lose('Please enter a number (decimals or fractions like 3/4).'); return; }
+          var tol = it.tol != null ? it.tol : 1e-6;
+          var ans = [].concat(it.answer);
+          ok = ans.some(function(a){ return Math.abs(v - a) <= tol; });
+        }
+        if (ok){ inp.disabled = true; chk.disabled = true; win(); } else lose();
+      };
+      chk.addEventListener('click', check);
+      inp.addEventListener('keydown', function(e){ if (e.key === 'Enter' && !e.isComposing && e.keyCode !== 229){ e.preventDefault(); check(); } });
+    }
+    card.appendChild(fb); card.appendChild(showBtn); card.appendChild(sol);
+    box.appendChild(card);
+  });
+};
+
+/* ---- GeoGebra sample cards (lazy-loaded; page works fully offline without them) ----
+   <div class="ggb-card" data-ggb="MATERIAL_ID" data-w="1000" data-h="690" data-title="..." data-author="..."><p>Task...</p></div> */
+MX.ggbInit = function(){
+  MX.qa('.ggb-card[data-ggb]').forEach(function(c){
+    if (c.getAttribute('data-ready')) return;
+    c.setAttribute('data-ready', '1');
+    var id = c.getAttribute('data-ggb');
+    var title = c.getAttribute('data-title') || 'GeoGebra applet';
+    var author = c.getAttribute('data-author');
+    var rawW = parseInt(c.getAttribute('data-w') || '0', 10);
+    var nh = parseInt(c.getAttribute('data-h') || '520', 10);
+    var stb = c.getAttribute('data-stb') === '1';
+    var ai = c.getAttribute('data-ai') === '1';
+    var mb = c.getAttribute('data-mb') === '1';
+    var sri = c.getAttribute('data-sri') !== '0';
+    var sdz = c.getAttribute('data-sdz') !== '0';
+    var url = 'https://www.geogebra.org/m/' + id;
+    var task = c.innerHTML;
+    c.innerHTML = '<div class="ggb-head"><span class="ggb-badge">GeoGebra</span><b></b>' + (author ? '<span class="ggb-by"></span>' : '') + '</div>' +
+      '<div class="ggb-task">' + task + '</div>' +
+      '<div class="ggb-actions"><button class="btn ggb-load" type="button">&#9654; Load applet here</button>' +
+      '<a class="btn ghost" target="_blank" rel="noopener">Open on geogebra.org &#8599;</a><span class="ggb-note">Requires internet</span></div>' +
+      '<div class="ggb-frame" hidden></div><div class="ggb-scale-note" hidden></div>';
+    c.querySelector('.ggb-head b').textContent = title;
+    if (author) c.querySelector('.ggb-by').textContent = 'by ' + author;
+    c.querySelector('a.btn').setAttribute('href', url);
+    c.querySelector('.ggb-load').addEventListener('click', function(){
+      var f = c.querySelector('.ggb-frame');
+      var note = c.querySelector('.ggb-scale-note');
+      f.hidden = false;
+      var availW = Math.max(260, Math.floor((c.clientWidth || 720) - 34));
+      var nw = rawW > 0 ? rawW : Math.max(850, Math.min(1000, availW));
+      var extraH = (stb ? 54 : 0) + (ai ? 46 : 0) + (mb ? 40 : 0);
+      var totalH = nh + extraH;
+      var src = 'https://www.geogebra.org/material/iframe/id/' + id + '/width/' + nw + '/height/' + totalH +
+        '/border/888888/sfsb/true/smb/' + (mb ? 'true' : 'false') +
+        '/stb/' + (stb ? 'true' : 'false') + '/stbh/false' +
+        '/ai/' + (ai ? 'true' : 'false') + '/asb/false' +
+        '/sri/' + (sri ? 'true' : 'false') + '/rc/false/ld/false' +
+        '/sdz/' + (sdz ? 'true' : 'false') + '/ctl/false';
+      MX.clear(f);
+      var fr = MX.el('iframe', { src: src, width: nw, height: totalH, allowfullscreen: '', title: title, loading: 'lazy' });
+      fr.style.width = nw + 'px';
+      fr.style.height = totalH + 'px';
+      f.appendChild(fr);
+      function fit(){
+        if (f.hidden || !fr.parentNode) return;
+        var cur = Math.max(260, Math.floor((c.clientWidth || nw) - 34));
+        var sc = Math.min(1, cur / nw);
+        f.style.width = Math.round(nw * sc) + 'px';
+        f.style.height = Math.round(totalH * sc) + 'px';
+        fr.style.transform = sc < 0.999 ? 'scale(' + sc.toFixed(4) + ')' : 'none';
+        if (note){
+          if (sc < 0.65){
+            note.hidden = false;
+            note.textContent = 'Scaled to ' + Math.round(sc * 100) + '% to show full figure \u2014 use Fullscreen or Open on geogebra.org for larger controls.';
+          } else {
+            note.hidden = true;
+          }
+        }
+      }
+      c._mxFit = fit;
+      fit();
+      if (!c._mxFitWired){
+        c._mxFitWired = true;
+        if (window.ResizeObserver){
+          var ro = new ResizeObserver(function(){ if (c._mxFit) c._mxFit(); });
+          ro.observe(c);
+        } else {
+          var rt = null;
+          window.addEventListener('resize', function(){ clearTimeout(rt); rt = setTimeout(function(){ if (c._mxFit) c._mxFit(); }, 120); });
+        }
+      }
+      this.innerHTML = '&#8635; Reload applet';
+    });
+  });
+};
+
+/* ---- section nav with scroll-spy (native CSS scroll-target-group + IO fallback) ---- */
+MX.navInit = function(){
+  var nav = document.getElementById('secnav-in'); if (!nav) return;
+  var secs = MX.qa('main section.sec[id]');
+  var links = {};
+  secs.forEach(function(s){ var a = MX.el('a', { href: '#' + s.id }); a.textContent = s.getAttribute('data-nav') || s.id; nav.appendChild(a); links[s.id] = a; });
+  if (window.CSS && CSS.supports && CSS.supports('scroll-target-group: auto')) return;
+  if (!('IntersectionObserver' in window)) return;
+  var io = new IntersectionObserver(function(ents){
+    ents.forEach(function(en){
+      if (en.isIntersecting){
+        MX.qa('a', nav).forEach(function(a){ a.classList.remove('on'); });
+        var a = links[en.target.id]; if (a){ a.classList.add('on'); if (a.scrollIntoView && nav.scrollWidth > nav.clientWidth) nav.scrollLeft = a.offsetLeft - 40; }
+      }
+    });
+  }, { rootMargin: '-30% 0px -60% 0px' });
+  secs.forEach(function(s){ io.observe(s); });
+};
+
+/* ---- font size (projector mode, respects OS root font scale via %) ---- */
+function fontInit(){
+  var pct = 100;
+  try { if (store && store.getItem('f2math:fsPct')) pct = parseFloat(store.getItem('f2math:fsPct')) || 100; } catch (e) {}
+  function apply(){ document.documentElement.style.fontSize = pct + '%'; }
+  apply();
+  MX.qa('[data-fs]').forEach(function(b){
+    b.addEventListener('click', function(){
+      pct = MX.clamp(pct + 12.5 * parseInt(b.getAttribute('data-fs'), 10), 75, 175); apply();
+      try { if (store) store.setItem('f2math:fsPct', String(pct)); } catch (e) {}
+    });
+  });
+}
+
+/* ---- theme toggle (syncs meta[name="color-scheme"] and localStorage) ---- */
+function themeInit(){
+  var btn = document.getElementById('mx-theme');
+  var meta = MX.q('meta[name="color-scheme"]');
+  if (!btn || !meta) return;
+  var modes = ['light dark', 'light', 'dark'];
+  var labels = { 'light dark': 'Theme: Auto', 'light': 'Theme: Light', 'dark': 'Theme: Dark' };
+  var cur = meta.getAttribute('content') || 'light dark';
+  if (modes.indexOf(cur) < 0) cur = 'light dark';
+  function apply(){
+    meta.setAttribute('content', cur);
+    btn.textContent = labels[cur];
+  }
+  apply();
+  btn.addEventListener('click', function(){
+    cur = modes[(modes.indexOf(cur) + 1) % modes.length];
+    apply();
+    try { if (store){ if (cur === 'light dark') store.removeItem('f2math:theme'); else store.setItem('f2math:theme', cur); } } catch (e) {}
+  });
+}
+
+MX.navInit();
+fontInit();
+themeInit();
+document.addEventListener('DOMContentLoaded', function(){
+  MX.ggbInit();
+  updateProgress();
+  document.body.setAttribute('data-mx-ready', '1');
+});
+})();
+</script>
+
+<script>
+/* =====================================================================
+   CHAPTER 5 SCRIPT — Quadrilaterals (ES5 only, zero backticks, zero dollar signs)
+   ===================================================================== */
+(function(){
+'use strict';
+
+/* ---- Shared SVG drawing helpers ---- */
+function addGrid(svg, w, h, step){
+  var g = MX.svg('g', {}, svg);
+  for (var x = step; x < w; x += step) MX.svg('line', { x1: x, y1: 0, x2: x, y2: h, 'class': 'gridline' }, g);
+  for (var y = step; y < h; y += step) MX.svg('line', { x1: 0, y1: y, x2: w, y2: y, 'class': 'gridline' }, g);
+  return g;
+}
+
+function segCross(a, b, c, d){
+  function ccw(p1, p2, p3){ return (p3.y - p1.y) * (p2.x - p1.x) - (p2.y - p1.y) * (p3.x - p1.x); }
+  var d1 = ccw(a, b, c), d2 = ccw(a, b, d), d3 = ccw(c, d, a), d4 = ccw(c, d, b);
+  return ((d1 > 0 && d2 < 0) || (d1 < 0 && d2 > 0)) && ((d3 > 0 && d4 < 0) || (d3 < 0 && d4 > 0));
+}
+
+function pointInPoly(pt, poly){
+  var inside = false;
+  for (var i = 0, j = poly.length - 1; i < poly.length; j = i++){
+    var xi = poly[i].x, yi = poly[i].y, xj = poly[j].x, yj = poly[j].y;
+    var intersect = ((yi > pt.y) !== (yj > pt.y)) && (pt.x < (xj - xi) * (pt.y - yi) / ((yj - yi) || 1e-9) + xi);
+    if (intersect) inside = !inside;
+  }
+  return inside;
+}
+
+function drawTick(parent, p1, p2, count, color){
+  var mx = (p1.x + p2.x) / 2, my = (p1.y + p2.y) / 2;
+  var dx = p2.x - p1.x, dy = p2.y - p1.y, L = Math.hypot(dx, dy) || 1;
+  var ux = dx / L, uy = dy / L, nx = -uy, ny = ux;
+  var start = -(count - 1) * 3;
+  for (var i = 0; i < count; i++){
+    var off = start + i * 6;
+    var cx = mx + ux * off, cy = my + uy * off;
+    MX.svg('line', {
+      x1: cx - nx * 5.5, y1: cy - ny * 5.5,
+      x2: cx + nx * 5.5, y2: cy + ny * 5.5,
+      stroke: color || '#1e293b', 'stroke-width': 2
+    }, parent);
+  }
+}
+
+function drawArrow(parent, p1, p2, count, color){
+  var mx = (p1.x + p2.x) / 2, my = (p1.y + p2.y) / 2;
+  var dx = p2.x - p1.x, dy = p2.y - p1.y, L = Math.hypot(dx, dy) || 1;
+  var ux = dx / L, uy = dy / L, nx = -uy, ny = ux;
+  var start = -(count - 1) * 4;
+  for (var i = 0; i < count; i++){
+    var off = start + i * 8;
+    var tx = mx + ux * (off + 4), ty = my + uy * (off + 4);
+    var bx = mx + ux * (off - 4), by = my + uy * (off - 4);
+    MX.svg('polyline', {
+      points: (bx + nx * 5) + ',' + (by + ny * 5) + ' ' + tx + ',' + ty + ' ' + (bx - nx * 5) + ',' + (by - ny * 5),
+      fill: 'none', stroke: color || '#2563eb', 'stroke-width': 2
+    }, parent);
+  }
+}
+
+function drawRightAngle(parent, p1, vertex, p2, size, color){
+  var u1x = p1.x - vertex.x, u1y = p1.y - vertex.y, L1 = Math.hypot(u1x, u1y) || 1;
+  var u2x = p2.x - vertex.x, u2y = p2.y - vertex.y, L2 = Math.hypot(u2x, u2y) || 1;
+  var a = { x: vertex.x + u1x / L1 * size, y: vertex.y + u1y / L1 * size };
+  var c = { x: vertex.x + u2x / L2 * size, y: vertex.y + u2y / L2 * size };
+  var b = { x: a.x + u2x / L2 * size, y: a.y + u2y / L2 * size };
+  MX.svg('polyline', {
+    points: a.x + ',' + a.y + ' ' + b.x + ',' + b.y + ' ' + c.x + ',' + c.y,
+    fill: 'none', stroke: color || '#15803d', 'stroke-width': 1.8
+  }, parent);
+}
+
+function lineIntersect(p1, d1, p2, d2){
+  var det = d1.x * (-d2.y) - d1.y * (-d2.x);
+  if (Math.abs(det) < 1e-6) return null;
+  var rx = p2.x - p1.x, ry = p2.y - p1.y;
+  var t = (rx * (-d2.y) - ry * (-d2.x)) / det;
+  return { x: p1.x + t * d1.x, y: p1.y + t * d1.y };
+}
+
+function roundAnglesTo360(vals){
+  var fl = vals.map(function(v){ return Math.floor(v); });
+  var rem = 360 - fl.reduce(function(a, b){ return a + b; }, 0);
+  var idx = [0, 1, 2, 3].sort(function(i, j){ return (vals[j] - fl[j]) - (vals[i] - fl[i]); });
+  for (var k = 0; k < rem; k++) fl[idx[k]] += 1;
+  return fl;
+}
+
+/* =========================================================
+   EXPLORATION 5.1: Quadrilateral Anatomy & Diagonal Explorer
+   ========================================================= */
+function ex51a(){
+  var svg = document.getElementById('ex51a');
+  var modeWrap = document.getElementById('ex51a-mode');
+  var out = document.getElementById('ex51a-out');
+  var ctl = document.getElementById('ex51a-ctl');
+  var P = { A: { x: 130, y: 95 }, B: { x: 435, y: 80 }, C: { x: 495, y: 270 }, D: { x: 155, y: 285 } };
+  var mode = 'all';
+  var keys = ['A', 'B', 'C', 'D'];
+
+  addGrid(svg, 600, 360, 30);
+  var layer = MX.svg('g', {}, svg);
+  var poly = MX.svg('polygon', { fill: '#eff6ff', stroke: '#1e293b', 'stroke-width': 2.2 }, layer);
+  var diagAC = MX.svg('line', { stroke: '#64748b', 'stroke-width': 1.8, 'stroke-dasharray': '6,4' }, layer);
+  var diagBD = MX.svg('line', { stroke: '#64748b', 'stroke-width': 1.8, 'stroke-dasharray': '6,4' }, layer);
+  var sideLines = {
+    AB: MX.svg('line', { 'stroke-width': 4, 'stroke-linecap': 'round' }, layer),
+    BC: MX.svg('line', { 'stroke-width': 4, 'stroke-linecap': 'round' }, layer),
+    CD: MX.svg('line', { 'stroke-width': 4, 'stroke-linecap': 'round' }, layer),
+    DA: MX.svg('line', { 'stroke-width': 4, 'stroke-linecap': 'round' }, layer)
+  };
+  var arcs = {}, angTxt = {}, labels = {}, handles = {};
+  var arcCols = { A: '#2563eb', B: '#dc2626', C: '#2563eb', D: '#dc2626' };
+  keys.forEach(function(k){
+    arcs[k] = MX.svg('path', { fill: arcCols[k], 'fill-opacity': 0.22, stroke: arcCols[k], 'stroke-width': 1.6 }, layer);
+    angTxt[k] = MX.svg('text', { 'class': 'lbl-s', 'text-anchor': 'middle' }, layer);
+    labels[k] = MX.svg('text', { 'class': 'lbl' }, svg);
+    labels[k].textContent = k;
+    handles[k] = MX.svg('circle', { r: 10, 'class': 'handle' }, svg);
+    MX.draggable(svg, handles[k], {
+      constrain: function(x, y){ return { x: MX.clamp(x, 25, 575), y: MX.clamp(y, 25, 335) }; },
+      onMove: function(x, y){ P[k].x = x; P[k].y = y; draw(); }
+    });
+  });
+
+  function draw(){
+    var pts = [P.A, P.B, P.C, P.D];
+    poly.setAttribute('points', pts.map(function(p){ return p.x + ',' + p.y; }).join(' '));
+    MX.attr(diagAC, { x1: P.A.x, y1: P.A.y, x2: P.C.x, y2: P.C.y });
+    MX.attr(diagBD, { x1: P.B.x, y1: P.B.y, x2: P.D.x, y2: P.D.y });
+    MX.attr(sideLines.AB, { x1: P.A.x, y1: P.A.y, x2: P.B.x, y2: P.B.y });
+    MX.attr(sideLines.BC, { x1: P.B.x, y1: P.B.y, x2: P.C.x, y2: P.C.y });
+    MX.attr(sideLines.CD, { x1: P.C.x, y1: P.C.y, x2: P.D.x, y2: P.D.y });
+    MX.attr(sideLines.DA, { x1: P.D.x, y1: P.D.y, x2: P.A.x, y2: P.A.y });
+
+    var crossed = segCross(P.A, P.B, P.C, P.D) || segCross(P.B, P.C, P.D, P.A);
+    var cx = (P.A.x + P.B.x + P.C.x + P.D.x) / 4;
+    var cy = (P.A.y + P.B.y + P.C.y + P.D.y) / 4;
+
+    keys.forEach(function(k){
+      var dx = P[k].x - cx, dy = P[k].y - cy, L = Math.hypot(dx, dy) || 1;
+      MX.attr(labels[k], { x: P[k].x + dx / L * 20 - 5, y: P[k].y + dy / L * 20 + 5 });
+      MX.attr(handles[k], { cx: P[k].x, cy: P[k].y });
+    });
+
+    if (crossed){
+      poly.setAttribute('fill', '#fee2e2');
+      keys.forEach(function(k){ arcs[k].style.display = 'none'; angTxt[k].style.display = 'none'; });
+      Object.keys(sideLines).forEach(function(s){ sideLines[s].style.display = 'none'; });
+      out.innerHTML = '<p><span class="badge-bad">Self-intersecting sides!</span></p><p>Edges cross each other, so this is not a simple quadrilateral. Drag a vertex to uncross it.</p>';
+      return;
+    }
+
+    var area2 = 0;
+    for (var i = 0; i < 4; i++){
+      var p1 = pts[i], p2 = pts[(i + 1) % 4];
+      area2 += p1.x * p2.y - p2.x * p1.y;
+    }
+    var rawDeg = [], reflexIdx = -1, flatIdx = -1;
+    for (var i = 0; i < 4; i++){
+      var prev = pts[(i + 3) % 4], cur = pts[i], next = pts[(i + 1) % 4];
+      var a1 = Math.atan2(prev.y - cur.y, prev.x - cur.x);
+      var a2 = Math.atan2(next.y - cur.y, next.x - cur.x);
+      var d = a2 - a1;
+      if (area2 > 0){
+        while (d >= 0) d -= 2 * Math.PI;
+        while (d < -2 * Math.PI) d += 2 * Math.PI;
+      } else {
+        while (d <= 0) d += 2 * Math.PI;
+        while (d > 2 * Math.PI) d -= 2 * Math.PI;
+      }
+      var deg = MX.deg(Math.abs(d));
+      rawDeg.push(deg);
+      if (deg > 180.5) reflexIdx = i;
+      else if (deg >= 179.5) flatIdx = i;
+
+      var r = deg > 180 ? 24 : 28;
+      var pStart = { x: cur.x + r * Math.cos(a1), y: cur.y + r * Math.sin(a1) };
+      var pEnd = { x: cur.x + r * Math.cos(a1 + d), y: cur.y + r * Math.sin(a1 + d) };
+      var largeArc = Math.abs(d) > Math.PI ? 1 : 0;
+      var sweep = d > 0 ? 1 : 0;
+      var k = keys[i];
+      arcs[k].setAttribute('d', 'M' + cur.x + ' ' + cur.y + ' L' + pStart.x + ' ' + pStart.y + ' A' + r + ' ' + r + ' 0 ' + largeArc + ' ' + sweep + ' ' + pEnd.x + ' ' + pEnd.y + ' Z');
+      var m = a1 + d / 2;
+      MX.attr(angTxt[k], { x: cur.x + (r + 14) * Math.cos(m), y: cur.y + (r + 14) * Math.sin(m) + 4 });
+    }
+
+    var angs = roundAnglesTo360(rawDeg);
+    keys.forEach(function(k, idx){ angTxt[k].textContent = angs[idx] + '\u00b0'; });
+
+    var acIn = pointInPoly(MX.mid(P.A, P.C), pts);
+    var bdIn = pointInPoly(MX.mid(P.B, P.D), pts);
+    var isConcave = reflexIdx >= 0;
+    var isDegenerate = !isConcave && (flatIdx >= 0 || Math.abs(area2) < 200);
+
+    poly.setAttribute('fill', (isConcave || isDegenerate) ? '#fef3c7' : '#ecfdf5');
+
+    // mode visibility
+    Object.keys(sideLines).forEach(function(s){ sideLines[s].style.display = 'none'; });
+    keys.forEach(function(k){ arcs[k].style.display = ''; angTxt[k].style.display = ''; });
+    diagAC.style.display = ''; diagBD.style.display = '';
+    MX.attr(diagAC, { stroke: '#64748b', 'stroke-width': 1.8, 'stroke-dasharray': '6,4' });
+    MX.attr(diagBD, { stroke: '#64748b', 'stroke-width': 1.8, 'stroke-dasharray': '6,4' });
+
+    if (mode === 'opp-sides'){
+      keys.forEach(function(k){ arcs[k].style.display = 'none'; angTxt[k].style.display = 'none'; });
+      diagAC.style.display = 'none'; diagBD.style.display = 'none';
+      sideLines.AB.style.display = ''; MX.attr(sideLines.AB, { stroke: '#2563eb' });
+      sideLines.CD.style.display = ''; MX.attr(sideLines.CD, { stroke: '#2563eb' });
+      sideLines.BC.style.display = ''; MX.attr(sideLines.BC, { stroke: '#dc2626' });
+      sideLines.DA.style.display = ''; MX.attr(sideLines.DA, { stroke: '#dc2626' });
+    } else if (mode === 'opp-ang'){
+      diagAC.style.display = 'none'; diagBD.style.display = 'none';
+      arcs.A.setAttribute('fill', '#2563eb'); arcs.C.setAttribute('fill', '#2563eb');
+      arcs.B.setAttribute('fill', '#dc2626'); arcs.D.setAttribute('fill', '#dc2626');
+    } else if (mode === 'diags'){
+      keys.forEach(function(k){ arcs[k].style.display = 'none'; angTxt[k].style.display = 'none'; });
+      MX.attr(diagAC, { stroke: acIn ? '#2563eb' : '#dc2626', 'stroke-width': 2.8, 'stroke-dasharray': acIn ? 'none' : '7,4' });
+      MX.attr(diagBD, { stroke: bdIn ? '#15803d' : '#dc2626', 'stroke-width': 2.8, 'stroke-dasharray': bdIn ? 'none' : '7,4' });
+    }
+
+    var badge = isConcave
+      ? '<span class="badge-warn">Concave (reflex &ang;' + keys[reflexIdx] + ')</span>'
+      : (isDegenerate
+          ? '<span class="badge-warn">' + (flatIdx >= 0 ? 'Degenerate (&ang;' + keys[flatIdx] + ' &approx; 180&deg; &mdash; collapsed triangle)' : 'Degenerate (collinear vertices)') + '</span>'
+          : '<span class="badge-ok">Convex (all &ang;s &lt; 180&deg;)</span>');
+    var html = '<p>' + badge + '</p>' +
+      '<table><tr><td class="hl1">&ang;<i>A</i></td><td>' + angs[0] + '&deg;</td><td class="hl2">&ang;<i>B</i></td><td>' + angs[1] + '&deg;</td></tr>' +
+      '<tr><td class="hl1">&ang;<i>C</i></td><td>' + angs[2] + '&deg;</td><td class="hl2">&ang;<i>D</i></td><td>' + angs[3] + '&deg;</td></tr>' +
+      '<tr><th>Sum</th><th colspan="3">' + (angs[0] + angs[1] + angs[2] + angs[3]) + '&deg;</th></tr></table>' +
+      '<p style="font-size:.86rem;margin:6px 0 0">Diag. <i>AC</i>: <b>' + (acIn ? 'Inside' : 'Outside') + '</b> &nbsp;|&nbsp; Diag. <i>BD</i>: <b>' + (bdIn ? 'Inside' : 'Outside') + '</b></p>';
+    if (mode === 'opp-sides'){
+      html += '<p style="font-size:.86rem;margin:4px 0 0"><span class="hl1">Opposite pair 1:</span> <i>AB</i> &amp; <i>DC</i><br><span class="hl2">Opposite pair 2:</span> <i>AD</i> &amp; <i>BC</i></p>';
+    } else if (mode === 'opp-ang'){
+      html += '<p style="font-size:.86rem;margin:4px 0 0"><span class="hl1">Opposite angles:</span> &ang;<i>A</i> &amp; &ang;<i>C</i><br><span class="hl2">Opposite angles:</span> &ang;<i>B</i> &amp; &ang;<i>D</i></p>';
+    }
+    out.innerHTML = html;
+  }
+
+  var modes = [
+    { id: 'all', label: 'All Parts' },
+    { id: 'opp-sides', label: 'Opposite Sides' },
+    { id: 'opp-ang', label: 'Opposite Angles' },
+    { id: 'diags', label: 'Diagonals' }
+  ];
+  var mBtns = [];
+  modes.forEach(function(m){
+    var b = MX.el('button', { type: 'button', 'class': m.id === mode ? 'on' : '' }, m.label);
+    b.addEventListener('click', function(){
+      mode = m.id;
+      mBtns.forEach(function(x){ x.classList.remove('on'); });
+      b.classList.add('on');
+      draw();
+    });
+    mBtns.push(b); modeWrap.appendChild(b);
+  });
+
+  var bConvex = MX.el('button', { 'class': 'btn ghost sm', type: 'button' }, 'Reset Convex');
+  var bConcave = MX.el('button', { 'class': 'btn ghost sm', type: 'button' }, 'Make Concave');
+  bConvex.addEventListener('click', function(){
+    P.A = { x: 130, y: 95 }; P.B = { x: 435, y: 80 }; P.C = { x: 495, y: 270 }; P.D = { x: 155, y: 285 };
+    draw();
+  });
+  bConcave.addEventListener('click', function(){
+    P.A = { x: 110, y: 85 }; P.B = { x: 480, y: 95 }; P.C = { x: 255, y: 205 }; P.D = { x: 160, y: 310 };
+    draw();
+  });
+  ctl.appendChild(bConvex); ctl.appendChild(bConcave);
+  draw();
+}
+
+/* =========================================================
+   EXPLORATION 5.2: Parallelogram Property vs Condition Tester
+   ========================================================= */
+function ex52a(){
+  var svg = document.getElementById('ex52a');
+  var modeWrap = document.getElementById('ex52a-mode');
+  var out = document.getElementById('ex52a-out');
+  var ctl = document.getElementById('ex52a-ctl');
+  var mode = 'prop';
+
+  // State for each mode
+  var propPts = { A: { x: 140, y: 275 }, B: { x: 410, y: 275 }, D: { x: 215, y: 95 } };
+  var c1Pts = { A: { x: 135, y: 275 }, B: { x: 405, y: 275 }, C: { x: 475, y: 100 }, D: { x: 205, y: 100 } };
+  var c2AngA = 70, c2Delta = 0;
+  var c3D1 = 0, c3D2 = 0;
+  var c4Variant = 'same'; // 'same' or 'trap'
+  var c4Shift = 45;
+
+  function renderControls(){
+    MX.clear(ctl);
+    if (mode === 'prop'){
+      var rst = MX.el('button', { 'class': 'btn ghost sm', type: 'button' }, 'Reset Parallelogram');
+      rst.addEventListener('click', function(){
+        propPts = { A: { x: 140, y: 275 }, B: { x: 410, y: 275 }, D: { x: 215, y: 95 } };
+        draw();
+      });
+      ctl.appendChild(rst);
+    } else if (mode === 'c1'){
+      var snap = MX.el('button', { 'class': 'btn sm', type: 'button' }, 'Snap to Opp. Sides =');
+      var breakBtn = MX.el('button', { 'class': 'btn ghost sm', type: 'button' }, 'Skew Side CD');
+      snap.addEventListener('click', function(){
+        c1Pts.C.x = MX.clamp(c1Pts.B.x + (c1Pts.D.x - c1Pts.A.x), 40, 560);
+        c1Pts.C.y = MX.clamp(c1Pts.B.y + (c1Pts.D.y - c1Pts.A.y), 40, 320);
+        draw();
+      });
+      breakBtn.addEventListener('click', function(){
+        c1Pts = { A: { x: 135, y: 275 }, B: { x: 405, y: 275 }, C: { x: 515, y: 120 }, D: { x: 195, y: 85 } };
+        draw();
+      });
+      ctl.appendChild(snap); ctl.appendChild(breakBtn);
+    } else if (mode === 'c2'){
+      MX.slider(ctl, { label: '&ang;<i>A</i>', min: 60, max: 115, step: 5, value: c2AngA, format: function(v){ return v + '&deg;'; }, onInput: function(v){ c2AngA = v; draw(); } });
+      MX.slider(ctl, { label: 'Tilt &Delta;&ang;<i>D</i>', min: -20, max: 20, step: 2, value: c2Delta, format: function(v){ return (v > 0 ? '+' : '') + v + '&deg;'; }, onInput: function(v){ c2Delta = v; draw(); } });
+    } else if (mode === 'c3'){
+      MX.slider(ctl, { label: '<i>OC</i> &minus; <i>OA</i>', min: -50, max: 50, step: 5, value: c3D1, format: function(v){ return MX.num(v / 25, 1); }, onInput: function(v){ c3D1 = v; draw(); } });
+      MX.slider(ctl, { label: '<i>OD</i> &minus; <i>OB</i>', min: -50, max: 50, step: 5, value: c3D2, format: function(v){ return MX.num(v / 25, 1); }, onInput: function(v){ c3D2 = v; draw(); } });
+      var snap3 = MX.el('button', { 'class': 'btn sm', type: 'button' }, 'Make Diags. Bisect (0, 0)');
+      snap3.addEventListener('click', function(){ c3D1 = 0; c3D2 = 0; renderControls(); draw(); });
+      ctl.appendChild(snap3);
+    } else if (mode === 'c4'){
+      var bSame = MX.el('button', { 'class': 'btn sm' + (c4Variant === 'same' ? ' active-mode' : ' ghost'), type: 'button' }, 'Same pair: AB = DC &amp; AB // DC');
+      var bTrap = MX.el('button', { 'class': 'btn sm' + (c4Variant === 'trap' ? ' active-mode' : ' ghost'), type: 'button' }, 'Counterexample: AD // BC &amp; AB = DC');
+      bSame.addEventListener('click', function(){ c4Variant = 'same'; renderControls(); draw(); });
+      bTrap.addEventListener('click', function(){ c4Variant = 'trap'; renderControls(); draw(); });
+      ctl.appendChild(bSame); ctl.appendChild(bTrap);
+      MX.slider(ctl, { label: 'Shift / Tilt', min: -70, max: 70, step: 5, value: c4Shift, format: function(v){ return String(v); }, onInput: function(v){ c4Shift = v; draw(); } });
+    }
+  }
+
+  function draw(){
+    MX.clear(svg);
+    addGrid(svg, 600, 360, 30);
+    var A, B, C, D;
+
+    if (mode === 'prop'){
+      A = propPts.A; B = propPts.B; D = propPts.D;
+      C = { x: B.x + (D.x - A.x), y: B.y + (D.y - A.y) };
+      var O = MX.mid(A, C);
+      MX.svg('polygon', { points: A.x+','+A.y+' '+B.x+','+B.y+' '+C.x+','+C.y+' '+D.x+','+D.y, fill: '#ecfdf5', stroke: '#1e293b', 'stroke-width': 2.2 }, svg);
+      MX.svg('line', { x1: A.x, y1: A.y, x2: C.x, y2: C.y, stroke: '#2563eb', 'stroke-width': 1.8, 'stroke-dasharray': '5,4' }, svg);
+      MX.svg('line', { x1: B.x, y1: B.y, x2: D.x, y2: D.y, stroke: '#dc2626', 'stroke-width': 1.8, 'stroke-dasharray': '5,4' }, svg);
+      drawArrow(svg, A, B, 1, '#047857'); drawArrow(svg, D, C, 1, '#047857');
+      drawArrow(svg, A, D, 2, '#047857'); drawArrow(svg, B, C, 2, '#047857');
+      MX.svg('circle', { cx: O.x, cy: O.y, r: 4.5, fill: '#0f172a' }, svg);
+      MX.svg('text', { x: O.x + 7, y: O.y - 6, 'class': 'lbl' }, svg).textContent = 'O';
+
+      ['A', 'B', 'D'].forEach(function(k){
+        var pt = propPts[k];
+        var h = MX.svg('circle', { cx: pt.x, cy: pt.y, r: 10, 'class': 'handle' }, svg);
+        MX.draggable(svg, h, {
+          constrain: function(x, y){ return { x: MX.clamp(x, 40, 560), y: MX.clamp(y, 40, 320) }; },
+          onMove: function(x, y){ propPts[k].x = x; propPts[k].y = y; draw(); }
+        });
+      });
+
+      var ab = MX.dist(A, B) / 25, bc = MX.dist(B, C) / 25;
+      var oa = MX.dist(O, A) / 25, ob = MX.dist(O, B) / 25;
+      var angA = Math.round(MX.angle(D, A, B)), angB = 180 - angA;
+      out.innerHTML = '<p><span class="badge-ok">Parallelogram (drag A, B, D)</span></p>' +
+        '<table><tr><td><i>AB</i> = <i>DC</i></td><td>' + MX.num(ab, 1) + '</td><td><i>AD</i> = <i>BC</i></td><td>' + MX.num(bc, 1) + '</td></tr>' +
+        '<tr><td>&ang;<i>A</i> = &ang;<i>C</i></td><td>' + angA + '&deg;</td><td>&ang;<i>B</i> = &ang;<i>D</i></td><td>' + angB + '&deg;</td></tr>' +
+        '<tr><td><i>OA</i> = <i>OC</i></td><td>' + MX.num(oa, 1) + '</td><td><i>OB</i> = <i>OD</i></td><td>' + MX.num(ob, 1) + '</td></tr></table>';
+    } else if (mode === 'c1'){
+      A = c1Pts.A; B = c1Pts.B; C = c1Pts.C; D = c1Pts.D;
+      var ab = MX.dist(A, B) / 25, dc = MX.dist(D, C) / 25;
+      var ad = MX.dist(A, D) / 25, bc = MX.dist(B, C) / 25;
+      var eq1 = Math.abs(ab - dc) < 0.15, eq2 = Math.abs(ad - bc) < 0.15;
+      var isP = eq1 && eq2 && !segCross(A, B, C, D) && !segCross(B, C, D, A);
+      MX.svg('polygon', { points: A.x+','+A.y+' '+B.x+','+B.y+' '+C.x+','+C.y+' '+D.x+','+D.y, fill: isP ? '#dcfce7' : '#fef3c7', stroke: '#1e293b', 'stroke-width': 2.2 }, svg);
+      MX.svg('line', { x1: A.x, y1: A.y, x2: B.x, y2: B.y, stroke: eq1 ? '#15803d' : '#2563eb', 'stroke-width': 3.2 }, svg);
+      MX.svg('line', { x1: D.x, y1: D.y, x2: C.x, y2: C.y, stroke: eq1 ? '#15803d' : '#2563eb', 'stroke-width': 3.2 }, svg);
+      MX.svg('line', { x1: A.x, y1: A.y, x2: D.x, y2: D.y, stroke: eq2 ? '#15803d' : '#dc2626', 'stroke-width': 3.2 }, svg);
+      MX.svg('line', { x1: B.x, y1: B.y, x2: C.x, y2: C.y, stroke: eq2 ? '#15803d' : '#dc2626', 'stroke-width': 3.2 }, svg);
+      ['A', 'B', 'C', 'D'].forEach(function(k){
+        var pt = c1Pts[k];
+        var h = MX.svg('circle', { cx: pt.x, cy: pt.y, r: 10, 'class': 'handle' }, svg);
+        MX.draggable(svg, h, {
+          constrain: function(x, y){ return { x: MX.clamp(x, 35, 565), y: MX.clamp(y, 35, 325) }; },
+          onMove: function(x, y){ c1Pts[k].x = x; c1Pts[k].y = y; draw(); }
+        });
+      });
+      out.innerHTML = '<p>' + (isP ? '<span class="badge-ok">Parallelogram! (opp. sides equal)</span>' : '<span class="badge-warn">Not a parallelogram yet</span>') + '</p>' +
+        '<table><tr><td><i>AB</i> = ' + MX.num(ab, 1) + '</td><td><i>DC</i> = ' + MX.num(dc, 1) + '</td><td>' + (eq1 ? '<span class="ok-text">=</span>' : '<span class="bad-text">&ne;</span>') + '</td></tr>' +
+        '<tr><td><i>AD</i> = ' + MX.num(ad, 1) + '</td><td><i>BC</i> = ' + MX.num(bc, 1) + '</td><td>' + (eq2 ? '<span class="ok-text">=</span>' : '<span class="bad-text">&ne;</span>') + '</td></tr></table>';
+    } else if (mode === 'c2'){
+      A = { x: 155, y: 275 }; B = { x: 425, y: 275 };
+      var angA = c2AngA, angB = 180 - angA, angD = 180 - angA + c2Delta;
+      var radA = MX.rad(angA);
+      D = { x: A.x + 150 * Math.cos(radA), y: A.y - 150 * Math.sin(radA) };
+      var dirDC = { x: Math.cos(MX.rad(-c2Delta)), y: Math.sin(MX.rad(-c2Delta)) };
+      var dirBC = { x: Math.cos(MX.rad(angB - 180)), y: Math.sin(MX.rad(angB - 180)) };
+      C = lineIntersect(D, dirDC, B, dirBC) || { x: B.x + D.x - A.x, y: D.y };
+      var angC = Math.round(MX.angle(B, C, D));
+      var isP = c2Delta === 0;
+      MX.svg('polygon', { points: A.x+','+A.y+' '+B.x+','+B.y+' '+C.x+','+C.y+' '+D.x+','+D.y, fill: isP ? '#dcfce7' : '#fef3c7', stroke: '#1e293b', 'stroke-width': 2.2 }, svg);
+      MX.svg('path', { d: MX.arcPath(D, A, B, 26), fill: '#2563eb', 'fill-opacity': 0.25, stroke: '#2563eb', 'stroke-width': 1.5 }, svg);
+      MX.svg('path', { d: MX.arcPath(B, C, D, 26), fill: '#2563eb', 'fill-opacity': 0.25, stroke: '#2563eb', 'stroke-width': 1.5 }, svg);
+      MX.svg('path', { d: MX.arcPath(A, B, C, 26), fill: '#dc2626', 'fill-opacity': 0.25, stroke: '#dc2626', 'stroke-width': 1.5 }, svg);
+      MX.svg('path', { d: MX.arcPath(C, D, A, 26), fill: '#dc2626', 'fill-opacity': 0.25, stroke: '#dc2626', 'stroke-width': 1.5 }, svg);
+      out.innerHTML = '<p>' + (isP ? '<span class="badge-ok">Parallelogram! (opp. &ang;s equal)</span>' : '<span class="badge-warn">Not a parallelogram</span>') + '</p>' +
+        '<table><tr><td class="hl1">&ang;<i>A</i> = ' + angA + '&deg;</td><td class="hl1">&ang;<i>C</i> = ' + angC + '&deg;</td><td>' + (isP ? '<span class="ok-text">=</span>' : '<span class="bad-text">&ne;</span>') + '</td></tr>' +
+        '<tr><td class="hl2">&ang;<i>B</i> = ' + angB + '&deg;</td><td class="hl2">&ang;<i>D</i> = ' + angD + '&deg;</td><td>' + (isP ? '<span class="ok-text">=</span>' : '<span class="bad-text">&ne;</span>') + '</td></tr></table>';
+    } else if (mode === 'c3'){
+      var O = { x: 300, y: 180 };
+      var len1 = 150, len2 = 105;
+      var a1 = MX.rad(-155), a2 = MX.rad(-42);
+      A = { x: O.x + (len1 - c3D1 / 2) * Math.cos(a1), y: O.y + (len1 - c3D1 / 2) * Math.sin(a1) };
+      C = { x: O.x - (len1 + c3D1 / 2) * Math.cos(a1), y: O.y - (len1 + c3D1 / 2) * Math.sin(a1) };
+      D = { x: O.x + (len2 + c3D2 / 2) * Math.cos(a2), y: O.y + (len2 + c3D2 / 2) * Math.sin(a2) };
+      B = { x: O.x - (len2 - c3D2 / 2) * Math.cos(a2), y: O.y - (len2 - c3D2 / 2) * Math.sin(a2) };
+      var isP = c3D1 === 0 && c3D2 === 0;
+      MX.svg('polygon', { points: A.x+','+A.y+' '+B.x+','+B.y+' '+C.x+','+C.y+' '+D.x+','+D.y, fill: isP ? '#dcfce7' : '#fef3c7', stroke: '#1e293b', 'stroke-width': 2.2 }, svg);
+      MX.svg('line', { x1: A.x, y1: A.y, x2: C.x, y2: C.y, stroke: c3D1 === 0 ? '#15803d' : '#2563eb', 'stroke-width': 2.2 }, svg);
+      MX.svg('line', { x1: B.x, y1: B.y, x2: D.x, y2: D.y, stroke: c3D2 === 0 ? '#15803d' : '#dc2626', 'stroke-width': 2.2 }, svg);
+      MX.svg('circle', { cx: O.x, cy: O.y, r: 4.5, fill: '#0f172a' }, svg);
+      MX.svg('text', { x: O.x + 8, y: O.y - 6, 'class': 'lbl' }, svg).textContent = 'O';
+      out.innerHTML = '<p>' + (isP ? '<span class="badge-ok">Parallelogram! (diags. bisect each other)</span>' : '<span class="badge-warn">Not a parallelogram</span>') + '</p>' +
+        '<table><tr><td><i>OA</i> = ' + MX.num(MX.dist(O, A) / 25, 1) + '</td><td><i>OC</i> = ' + MX.num(MX.dist(O, C) / 25, 1) + '</td></tr>' +
+        '<tr><td><i>OB</i> = ' + MX.num(MX.dist(O, B) / 25, 1) + '</td><td><i>OD</i> = ' + MX.num(MX.dist(O, D) / 25, 1) + '</td></tr></table>';
+    } else if (mode === 'c4'){
+      if (c4Variant === 'same'){
+        A = { x: 145, y: 265 }; B = { x: 395, y: 265 };
+        D = { x: 185 + c4Shift, y: 95 }; C = { x: D.x + 250, y: 95 };
+        MX.svg('polygon', { points: A.x+','+A.y+' '+B.x+','+B.y+' '+C.x+','+C.y+' '+D.x+','+D.y, fill: '#dcfce7', stroke: '#1e293b', 'stroke-width': 2.2 }, svg);
+        MX.svg('line', { x1: A.x, y1: A.y, x2: B.x, y2: B.y, stroke: '#15803d', 'stroke-width': 3.2 }, svg);
+        MX.svg('line', { x1: D.x, y1: D.y, x2: C.x, y2: C.y, stroke: '#15803d', 'stroke-width': 3.2 }, svg);
+        drawArrow(svg, A, B, 1, '#15803d'); drawArrow(svg, D, C, 1, '#15803d');
+        drawTick(svg, A, B, 1, '#15803d'); drawTick(svg, D, C, 1, '#15803d');
+        out.innerHTML = '<p><span class="badge-ok">ALWAYS a Parallelogram! (2 sides equal and //)</span></p>' +
+          '<p style="font-size:.88rem"><i>AB</i> = <i>DC</i> = 10.0 and <i>AB</i> // <i>DC</i> forces <i>AD</i> and <i>BC</i> to be equal and parallel too.</p>';
+      } else {
+        A = { x: 150, y: 265 }; B = { x: 450, y: 265 };
+        D = { x: 150 + c4Shift, y: 100 }; C = { x: 450 - c4Shift, y: 100 };
+        var isP = c4Shift === 0;
+        MX.svg('polygon', { points: A.x+','+A.y+' '+B.x+','+B.y+' '+C.x+','+C.y+' '+D.x+','+D.y, fill: isP ? '#dcfce7' : '#fee2e2', stroke: '#1e293b', 'stroke-width': 2.2 }, svg);
+        drawArrow(svg, A, B, 1, '#2563eb'); drawArrow(svg, D, C, 1, '#2563eb');
+        drawTick(svg, A, D, 1, '#dc2626'); drawTick(svg, B, C, 1, '#dc2626');
+        out.innerHTML = '<p>' + (isP ? '<span class="badge-ok">Rectangle (only when top = bottom)</span>' : '<span class="badge-bad">Counterexample: Isosceles Trapezium!</span>') + '</p>' +
+          '<p style="font-size:.88rem"><i>DC</i> // <i>AB</i> and <i>AD</i> = <i>BC</i> = ' + MX.num(MX.dist(A, D) / 25, 1) + ', yet <i>DC</i> = ' + MX.num(MX.dist(D, C) / 25, 1) + ' &ne; <i>AB</i> = ' + MX.num(MX.dist(A, B) / 25, 1) + '.<br><strong>Not</strong> a parallelogram!</p>';
+      }
+    }
+
+    // Label vertices A, B, C, D cleanly
+    var cx = (A.x + B.x + C.x + D.x) / 4, cy = (A.y + B.y + C.y + D.y) / 4;
+    [['A', A], ['B', B], ['C', C], ['D', D]].forEach(function(pair){
+      var dx = pair[1].x - cx, dy = pair[1].y - cy, L = Math.hypot(dx, dy) || 1;
+      var t = MX.svg('text', { x: pair[1].x + dx / L * 18 - 5, y: pair[1].y + dy / L * 18 + 5, 'class': 'lbl' }, svg);
+      t.textContent = pair[0];
+    });
+  }
+
+  var modes = [
+    { id: 'prop', label: 'Properties (//gram)' },
+    { id: 'c1', label: 'Cond. 1: Opp. Sides =' },
+    { id: 'c2', label: 'Cond. 2: Opp. \u2220s =' },
+    { id: 'c3', label: 'Cond. 3: Diags. Bisect' },
+    { id: 'c4', label: 'Cond. 4 vs Counterexample' }
+  ];
+  var mBtns = [];
+  modes.forEach(function(m){
+    var b = MX.el('button', { type: 'button', 'class': m.id === mode ? 'on' : '' }, m.label);
+    b.addEventListener('click', function(){
+      mode = m.id;
+      mBtns.forEach(function(x){ x.classList.remove('on'); });
+      b.classList.add('on');
+      renderControls();
+      draw();
+    });
+    mBtns.push(b); modeWrap.appendChild(b);
+  });
+
+  renderControls();
+  draw();
+}
+
+/* =========================================================
+   EXPLORATION 5.3: Special Quadrilateral Morphing Lab
+   ========================================================= */
+function ex53a(){
+  var svg = document.getElementById('ex53a');
+  var preWrap = document.getElementById('ex53a-presets');
+  var ctl = document.getElementById('ex53a-ctl');
+  var out = document.getElementById('ex53a-out');
+  var sideA = 160, sideB = 115, theta = 65;
+
+  var slA = MX.slider(ctl, { label: 'Side <i>a</i>', min: 90, max: 180, step: 5, value: sideA, format: function(v){ return (v / 20).toFixed(1); }, onInput: function(v){ sideA = v; draw(); } });
+  var slB = MX.slider(ctl, { label: 'Side <i>b</i>', min: 90, max: 180, step: 5, value: sideB, format: function(v){ return (v / 20).toFixed(1); }, onInput: function(v){ sideB = v; draw(); } });
+  var slT = MX.slider(ctl, { label: 'Angle &theta;', min: 50, max: 130, step: 5, value: theta, format: function(v){ return v + '&deg;'; }, onInput: function(v){ theta = v; draw(); } });
+
+  var presets = [
+    { label: 'Parallelogram', a: 165, b: 115, t: 65 },
+    { label: 'Rhombus (a = b)', a: 140, b: 140, t: 60 },
+    { label: 'Rectangle (\u03b8 = 90\u00b0)', a: 170, b: 110, t: 90 },
+    { label: 'Square (a = b, \u03b8 = 90\u00b0)', a: 140, b: 140, t: 90 }
+  ];
+  presets.forEach(function(pr){
+    var btn = MX.el('button', { type: 'button' }, pr.label);
+    btn.addEventListener('click', function(){
+      slA.value = pr.a; slA.refresh();
+      slB.value = pr.b; slB.refresh();
+      slT.value = pr.t; slT.refresh();
+    });
+    preWrap.appendChild(btn);
+  });
+
+  function draw(){
+    MX.clear(svg);
+    addGrid(svg, 600, 340, 30);
+    var rad = MX.rad(theta);
+    var dx = sideB * Math.cos(rad), dy = -sideB * Math.sin(rad);
+    // Center the figure in 600x340
+    var cx0 = (sideA + dx) / 2, cy0 = dy / 2;
+    var ox = 300 - cx0, oy = 175 - cy0;
+    var A = { x: ox, y: oy };
+    var B = { x: ox + sideA, y: oy };
+    var D = { x: ox + dx, y: oy + dy };
+    var C = { x: B.x + dx, y: B.y + dy };
+    var O = MX.mid(A, C);
+
+    var isRhomb = Math.abs(sideA - sideB) < 0.5;
+    var isRect = Math.abs(theta - 90) < 0.5;
+    var isSq = isRhomb && isRect;
+    var kind = isSq ? 'Square' : (isRhomb ? 'Rhombus' : (isRect ? 'Rectangle' : 'Parallelogram'));
+    var fillCol = isSq ? '#dcfce7' : (isRhomb ? '#d1fae5' : (isRect ? '#ede9fe' : '#eff6ff'));
+
+    MX.svg('polygon', { points: A.x+','+A.y+' '+B.x+','+B.y+' '+C.x+','+C.y+' '+D.x+','+D.y, fill: fillCol, stroke: '#1e293b', 'stroke-width': 2.2 }, svg);
+    MX.svg('line', { x1: A.x, y1: A.y, x2: C.x, y2: C.y, stroke: isRect ? '#7c3aed' : '#2563eb', 'stroke-width': 2, 'stroke-dasharray': '6,4' }, svg);
+    MX.svg('line', { x1: B.x, y1: B.y, x2: D.x, y2: D.y, stroke: isRect ? '#7c3aed' : '#dc2626', 'stroke-width': 2, 'stroke-dasharray': '6,4' }, svg);
+
+    if (isRect){
+      drawRightAngle(svg, D, A, B, 14, '#7c3aed');
+      drawRightAngle(svg, A, B, C, 14, '#7c3aed');
+    } else {
+      MX.svg('path', { d: MX.arcPath(D, A, B, 26), fill: '#047857', 'fill-opacity': 0.2, stroke: '#047857', 'stroke-width': 1.5 }, svg);
+      var bp = MX.bisectorPoint(D, A, B, 40);
+      MX.svg('text', { x: bp.x - 8, y: bp.y + 4, 'class': 'lbl-s' }, svg).textContent = theta + '\u00b0';
+    }
+    if (isRhomb){
+      drawRightAngle(svg, A, O, B, 12, '#15803d');
+      drawTick(svg, A, B, 1, '#15803d'); drawTick(svg, B, C, 1, '#15803d');
+      drawTick(svg, C, D, 1, '#15803d'); drawTick(svg, D, A, 1, '#15803d');
+      MX.svg('path', { d: MX.arcPath(C, A, B, 32), fill: 'none', stroke: '#d97706', 'stroke-width': 2 }, svg);
+      MX.svg('path', { d: MX.arcPath(D, A, C, 38), fill: 'none', stroke: '#d97706', 'stroke-width': 2 }, svg);
+    }
+
+    MX.svg('circle', { cx: O.x, cy: O.y, r: 4, fill: '#0f172a' }, svg);
+    MX.svg('text', { x: O.x + 7, y: O.y - 6, 'class': 'lbl' }, svg).textContent = 'O';
+    var cx = (A.x + B.x + C.x + D.x) / 4, cy = (A.y + B.y + C.y + D.y) / 4;
+    [['A', A], ['B', B], ['C', C], ['D', D]].forEach(function(pair){
+      var ux = pair[1].x - cx, uy = pair[1].y - cy, L = Math.hypot(ux, uy) || 1;
+      MX.svg('text', { x: pair[1].x + ux / L * 18 - 5, y: pair[1].y + uy / L * 18 + 5, 'class': 'lbl' }, svg).textContent = pair[0];
+    });
+
+    var ac = MX.dist(A, C) / 20, bd = MX.dist(B, D) / 20;
+    var diagAng = Math.round(MX.angle(A, O, B));
+    function chk(yes){ return yes ? '<span class="ok-text">&#10004; Yes</span>' : '<span style="color:var(--muted)">&mdash; No</span>'; }
+    out.innerHTML = '<p><span class="badge-ch">' + kind + '</span></p>' +
+      '<table>' +
+      '<tr><td><i>AC</i> = ' + MX.num(ac, 2) + ', &nbsp;<i>BD</i> = ' + MX.num(bd, 2) + '</td><td><i>AC</i> = <i>BD</i>: ' + chk(isRect) + '</td></tr>' +
+      '<tr><td>&ang;<i>AOB</i> = ' + diagAng + '&deg;</td><td><i>AC</i> &perp; <i>BD</i>: ' + chk(isRhomb) + '</td></tr>' +
+      '<tr><td>All 4 sides equal</td><td>' + chk(isRhomb) + '</td></tr>' +
+      '<tr><td>All 4 angles = 90&deg;</td><td>' + chk(isRect) + '</td></tr>' +
+      '<tr><td>Diags. bisect interior &ang;s</td><td>' + chk(isRhomb) + '</td></tr>' +
+      '</table>';
+  }
+
+  draw();
+}
+
+/* =========================================================
+   EXPLORATION 5.4: Deductive Proof Builder
+   ========================================================= */
+function ex54a(){
+  var svg = document.getElementById('ex54a');
+  var modeWrap = document.getElementById('ex54a-mode');
+  var out = document.getElementById('ex54a-out');
+  var ctl = document.getElementById('ex54a-ctl');
+
+  var proofs = [
+    {
+      id: 'p1', title: 'Proof 1: Opp. sides of //gram',
+      given: '<i>ABCD</i> is a parallelogram (<i>AB</i> // <i>DC</i>, <i>AD</i> // <i>BC</i>). Diagonal <i>AC</i> is drawn.',
+      goal: '<i>AB</i> = <i>DC</i>, <i>AD</i> = <i>BC</i>, and &ang;<i>B</i> = &ang;<i>D</i>.',
+      steps: [
+        { stmt: '&ang;<i>BAC</i> = &ang;<i>DCA</i>', reason: 'alt. &ang;s, <i>AB</i> // <i>DC</i>', hl: 'ang1',
+          choices: [
+            { stmt: '&ang;<i>BAC</i> = &ang;<i>DCA</i>', reason: 'alt. &ang;s, <i>AB</i> // <i>DC</i>', ok: true },
+            { stmt: '<i>AB</i> = <i>DC</i>', reason: 'opp. sides of //gram', ok: false, why: 'Circular reasoning! We are trying to prove <i>AB</i> = <i>DC</i>, so we cannot assume it.' },
+            { stmt: '&ang;<i>BAC</i> = &ang;<i>BCA</i>', reason: 'base &ang;s, isos. &#9651;', ok: false, why: 'We are not given <i>BA</i> = <i>BC</i>.' }
+          ]
+        },
+        { stmt: '<i>AC</i> = <i>CA</i>', reason: 'common side', hl: 'ac',
+          choices: [
+            { stmt: '&ang;<i>B</i> = &ang;<i>D</i>', reason: 'opp. &ang;s of //gram', ok: false, why: 'Circular reasoning! That is part of what we want to prove.' },
+            { stmt: '<i>AC</i> = <i>CA</i>', reason: 'common side', ok: true },
+            { stmt: '<i>BC</i> = <i>DA</i>', reason: 'given', ok: false, why: 'Only parallel sides (<i>AD</i> // <i>BC</i>) are given by the definition of a parallelogram.' }
+          ]
+        },
+        { stmt: '&ang;<i>BCA</i> = &ang;<i>DAC</i>', reason: 'alt. &ang;s, <i>AD</i> // <i>BC</i>', hl: 'ang2',
+          choices: [
+            { stmt: '&ang;<i>BCA</i> = &ang;<i>DAC</i>', reason: 'alt. &ang;s, <i>AD</i> // <i>BC</i>', ok: true },
+            { stmt: '&ang;<i>BCA</i> = &ang;<i>DAC</i>', reason: 'corr. &ang;s, <i>AD</i> // <i>BC</i>', ok: false, why: 'These angles lie on opposite sides of transversal <i>AC</i> between parallel lines &mdash; they are alternate angles, not corresponding angles.' },
+            { stmt: '&ang;<i>B</i> = 90&deg;', reason: 'property of rectangle', ok: false, why: '<i>ABCD</i> is a general parallelogram, not necessarily a rectangle.' }
+          ]
+        },
+        { stmt: '&#9651;<i>ABC</i> &cong; &#9651;<i>CDA</i>', reason: 'ASA', hl: 'tri',
+          choices: [
+            { stmt: '&#9651;<i>ABC</i> &cong; &#9651;<i>CDA</i>', reason: 'AAA', ok: false, why: 'AAA only proves similarity, not congruence!' },
+            { stmt: '&#9651;<i>ABC</i> &cong; &#9651;<i>CDA</i>', reason: 'SSA', ok: false, why: 'SSA is not a valid congruence test, and here we used two angles and the included side <i>AC</i>.' },
+            { stmt: '&#9651;<i>ABC</i> &cong; &#9651;<i>CDA</i>', reason: 'ASA', ok: true }
+          ]
+        },
+        { stmt: '<i>AB</i> = <i>DC</i>, <i>AD</i> = <i>BC</i>, &ang;<i>B</i> = &ang;<i>D</i>', reason: 'corr. sides &amp; &ang;s, &cong;&#9651;s', hl: 'done',
+          choices: [
+            { stmt: '<i>AB</i> = <i>DC</i>, <i>AD</i> = <i>BC</i>, &ang;<i>B</i> = &ang;<i>D</i>', reason: 'corr. sides &amp; &ang;s, &cong;&#9651;s', ok: true },
+            { stmt: '<i>AC</i> = <i>BD</i>', reason: 'corr. sides, &cong;&#9651;s', ok: false, why: '<i>AC</i> and <i>BD</i> are not corresponding sides of &#9651;<i>ABC</i> and &#9651;<i>CDA</i>.' }
+          ]
+        }
+      ]
+    },
+    {
+      id: 'p2', title: 'Proof 2: Diags. of rhombus \u22a5',
+      given: '<i>ABCD</i> is a rhombus (<i>AB</i> = <i>AD</i>) with diagonals intersecting at <i>O</i>.',
+      goal: '<i>AC</i> &perp; <i>BD</i> (&ang;<i>AOB</i> = 90&deg;).',
+      steps: [
+        { stmt: '<i>OB</i> = <i>OD</i>', reason: 'diags. of //gram (every rhombus is a //gram)', hl: 'bd',
+          choices: [
+            { stmt: '<i>OB</i> = <i>OD</i>', reason: 'diags. of //gram (every rhombus is a //gram)', ok: true },
+            { stmt: '<i>OA</i> = <i>OB</i>', reason: 'property of rectangle', ok: false, why: 'Equal diagonals belong to a rectangle, not a general rhombus!' }
+          ]
+        },
+        { stmt: '<i>AB</i> = <i>AD</i> and <i>OA</i> = <i>OA</i>', reason: 'def. of rhombus &amp; common side', hl: 'sides',
+          choices: [
+            { stmt: '&ang;<i>AOB</i> = 90&deg;', reason: 'property of rhombus', ok: false, why: 'Circular reasoning! That is the exact theorem we are proving.' },
+            { stmt: '<i>AB</i> = <i>AD</i> and <i>OA</i> = <i>OA</i>', reason: 'def. of rhombus &amp; common side', ok: true }
+          ]
+        },
+        { stmt: '&#9651;<i>ABO</i> &cong; &#9651;<i>ADO</i>', reason: 'SSS', hl: 'tri',
+          choices: [
+            { stmt: '&#9651;<i>ABO</i> &cong; &#9651;<i>ADO</i>', reason: 'RHS', ok: false, why: 'We have not proved &ang;<i>AOB</i> = 90&deg; yet, so RHS cannot be used!' },
+            { stmt: '&#9651;<i>ABO</i> &cong; &#9651;<i>ADO</i>', reason: 'SSS', ok: true }
+          ]
+        },
+        { stmt: '&ang;<i>AOB</i> = &ang;<i>AOD</i> = 90&deg; &rArr; <i>AC</i> &perp; <i>BD</i>', reason: 'corr. &ang;s, &cong;&#9651;s &amp; adj. &ang;s on st. line', hl: 'done',
+          choices: [
+            { stmt: '&ang;<i>AOB</i> = &ang;<i>AOD</i> = 90&deg; &rArr; <i>AC</i> &perp; <i>BD</i>', reason: 'corr. &ang;s, &cong;&#9651;s &amp; adj. &ang;s on st. line', ok: true },
+            { stmt: '&ang;<i>AOB</i> = &ang;<i>AOD</i> = 90&deg;', reason: 'vert. opp. &ang;s', ok: false, why: '&ang;<i>AOB</i> and &ang;<i>AOD</i> are adjacent angles on straight line <i>BD</i>, not vertically opposite angles.' }
+          ]
+        }
+      ]
+    },
+    {
+      id: 'p3', title: 'Proof 3: BFDE is a //gram',
+      given: '<i>ABCD</i> is a //gram, diagonals meet at <i>O</i>, and <i>AE</i> = <i>CF</i> on <i>AC</i>.',
+      goal: '<i>BFDE</i> is a parallelogram.',
+      steps: [
+        { stmt: '<i>OA</i> = <i>OC</i> and <i>OB</i> = <i>OD</i>', reason: 'diags. of //gram', hl: 'diags',
+          choices: [
+            { stmt: '<i>OA</i> = <i>OC</i> and <i>OB</i> = <i>OD</i>', reason: 'diags. of //gram', ok: true },
+            { stmt: '<i>AC</i> = <i>BD</i>', reason: 'diags. of //gram', ok: false, why: 'Diagonals of a general parallelogram bisect each other, but they are NOT necessarily equal!' }
+          ]
+        },
+        { stmt: '<i>OE</i> = <i>OA</i> &minus; <i>AE</i> = <i>OC</i> &minus; <i>CF</i> = <i>OF</i>', reason: 'given <i>AE</i> = <i>CF</i>', hl: 'oe',
+          choices: [
+            { stmt: '<i>BE</i> = <i>DF</i>', reason: 'opp. sides of //gram', ok: false, why: 'We have not proved <i>BFDE</i> is a parallelogram yet!' },
+            { stmt: '<i>OE</i> = <i>OA</i> &minus; <i>AE</i> = <i>OC</i> &minus; <i>CF</i> = <i>OF</i>', reason: 'given <i>AE</i> = <i>CF</i>', ok: true }
+          ]
+        },
+        { stmt: '<i>BFDE</i> is a parallelogram.', reason: 'diags. bisect each other (<i>OE</i> = <i>OF</i>, <i>OB</i> = <i>OD</i>)', hl: 'done',
+          choices: [
+            { stmt: '<i>BFDE</i> is a parallelogram.', reason: 'diags. bisect each other (<i>OE</i> = <i>OF</i>, <i>OB</i> = <i>OD</i>)', ok: true },
+            { stmt: '<i>BFDE</i> is a parallelogram.', reason: '2 sides equal and //', ok: false, why: 'We only established equal bisecting segments at <i>O</i>, not equal and parallel sides.' }
+          ]
+        }
+      ]
+    }
+  ];
+
+  var curIdx = 0, stepNo = 0, feedback = '';
+
+  function drawDiagram(){
+    MX.clear(svg);
+    addGrid(svg, 600, 330, 30);
+    var p = proofs[curIdx];
+    var hl = stepNo > 0 ? p.steps[stepNo - 1].hl : '';
+
+    if (p.id === 'p1'){
+      var A = { x: 115, y: 265 }, B = { x: 425, y: 265 }, C = { x: 495, y: 75 }, D = { x: 185, y: 75 };
+      if (hl === 'tri' || hl === 'done'){
+        MX.svg('polygon', { points: A.x+','+A.y+' '+B.x+','+B.y+' '+C.x+','+C.y, fill: '#dbeafe', 'fill-opacity': 0.7 }, svg);
+        MX.svg('polygon', { points: C.x+','+C.y+' '+D.x+','+D.y+' '+A.x+','+A.y, fill: '#dcfce7', 'fill-opacity': 0.7 }, svg);
+      }
+      MX.svg('polygon', { points: A.x+','+A.y+' '+B.x+','+B.y+' '+C.x+','+C.y+' '+D.x+','+D.y, fill: 'none', stroke: '#1e293b', 'stroke-width': 2.2 }, svg);
+      MX.svg('line', { x1: A.x, y1: A.y, x2: C.x, y2: C.y, stroke: hl === 'ac' ? '#dc2626' : '#64748b', 'stroke-width': hl === 'ac' ? 3.2 : 1.8, 'stroke-dasharray': hl === 'ac' ? 'none' : '6,4' }, svg);
+      drawArrow(svg, A, B, 1, '#047857'); drawArrow(svg, D, C, 1, '#047857');
+      drawArrow(svg, A, D, 2, '#047857'); drawArrow(svg, B, C, 2, '#047857');
+      if (hl === 'ang1' || hl === 'tri'){
+        MX.svg('path', { d: MX.arcPath(C, A, B, 32), fill: '#2563eb', 'fill-opacity': 0.3, stroke: '#2563eb', 'stroke-width': 1.8 }, svg);
+        MX.svg('path', { d: MX.arcPath(A, C, D, 32), fill: '#2563eb', 'fill-opacity': 0.3, stroke: '#2563eb', 'stroke-width': 1.8 }, svg);
+      }
+      if (hl === 'ang2' || hl === 'tri'){
+        MX.svg('path', { d: MX.arcPath(B, C, A, 32), fill: '#dc2626', 'fill-opacity': 0.3, stroke: '#dc2626', 'stroke-width': 1.8 }, svg);
+        MX.svg('path', { d: MX.arcPath(D, A, C, 32), fill: '#dc2626', 'fill-opacity': 0.3, stroke: '#dc2626', 'stroke-width': 1.8 }, svg);
+      }
+      [['A', A, -16, 12], ['B', B, 8, 12], ['C', C, 8, -6], ['D', D, -16, -6]].forEach(function(it){
+        MX.svg('text', { x: it[1].x + it[2], y: it[1].y + it[3], 'class': 'lbl' }, svg).textContent = it[0];
+      });
+    } else if (p.id === 'p2'){
+      var A = { x: 300, y: 45 }, B = { x: 465, y: 165 }, C = { x: 300, y: 285 }, D = { x: 135, y: 165 }, O = { x: 300, y: 165 };
+      if (hl === 'tri' || hl === 'done'){
+        MX.svg('polygon', { points: A.x+','+A.y+' '+B.x+','+B.y+' '+O.x+','+O.y, fill: '#dbeafe', 'fill-opacity': 0.7 }, svg);
+        MX.svg('polygon', { points: A.x+','+A.y+' '+D.x+','+D.y+' '+O.x+','+O.y, fill: '#dcfce7', 'fill-opacity': 0.7 }, svg);
+      }
+      MX.svg('polygon', { points: A.x+','+A.y+' '+B.x+','+B.y+' '+C.x+','+C.y+' '+D.x+','+D.y, fill: 'none', stroke: '#1e293b', 'stroke-width': 2.2 }, svg);
+      MX.svg('line', { x1: A.x, y1: A.y, x2: C.x, y2: C.y, stroke: hl === 'sides' ? '#dc2626' : '#64748b', 'stroke-width': hl === 'sides' ? 2.6 : 1.6, 'stroke-dasharray': '5,4' }, svg);
+      MX.svg('line', { x1: B.x, y1: B.y, x2: D.x, y2: D.y, stroke: hl === 'bd' ? '#2563eb' : '#64748b', 'stroke-width': hl === 'bd' ? 2.6 : 1.6, 'stroke-dasharray': '5,4' }, svg);
+      if (hl === 'bd' || hl === 'tri'){ drawTick(svg, O, B, 1, '#2563eb'); drawTick(svg, O, D, 1, '#2563eb'); }
+      if (hl === 'sides' || hl === 'tri'){ drawTick(svg, A, B, 2, '#15803d'); drawTick(svg, A, D, 2, '#15803d'); }
+      if (hl === 'done'){ drawRightAngle(svg, A, O, B, 14, '#15803d'); }
+      MX.svg('circle', { cx: O.x, cy: O.y, r: 4, fill: '#0f172a' }, svg);
+      MX.svg('text', { x: O.x + 8, y: O.y + 16, 'class': 'lbl' }, svg).textContent = 'O';
+      [['A', A, -5, -10], ['B', B, 10, 5], ['C', C, -5, 18], ['D', D, -18, 5]].forEach(function(it){
+        MX.svg('text', { x: it[1].x + it[2], y: it[1].y + it[3], 'class': 'lbl' }, svg).textContent = it[0];
+      });
+    } else {
+      var A = { x: 100, y: 265 }, B = { x: 430, y: 265 }, C = { x: 500, y: 70 }, D = { x: 170, y: 70 };
+      var O = { x: 300, y: 167.5 };
+      var E = { x: A.x + (C.x - A.x) * 0.28, y: A.y + (C.y - A.y) * 0.28 };
+      var F = { x: C.x - (C.x - A.x) * 0.28, y: C.y - (C.y - A.y) * 0.28 };
+      if (hl === 'done'){
+        MX.svg('polygon', { points: B.x+','+B.y+' '+F.x+','+F.y+' '+D.x+','+D.y+' '+E.x+','+E.y, fill: '#dcfce7', 'fill-opacity': 0.7 }, svg);
+      }
+      MX.svg('polygon', { points: A.x+','+A.y+' '+B.x+','+B.y+' '+C.x+','+C.y+' '+D.x+','+D.y, fill: 'none', stroke: '#1e293b', 'stroke-width': 2.2 }, svg);
+      MX.svg('polygon', { points: B.x+','+B.y+' '+F.x+','+F.y+' '+D.x+','+D.y+' '+E.x+','+E.y, fill: 'none', stroke: '#047857', 'stroke-width': 2.2 }, svg);
+      MX.svg('line', { x1: A.x, y1: A.y, x2: C.x, y2: C.y, stroke: '#64748b', 'stroke-width': 1.6, 'stroke-dasharray': '5,4' }, svg);
+      MX.svg('line', { x1: B.x, y1: B.y, x2: D.x, y2: D.y, stroke: hl === 'diags' || hl === 'done' ? '#2563eb' : '#64748b', 'stroke-width': 2, 'stroke-dasharray': '5,4' }, svg);
+      if (hl === 'oe' || hl === 'done'){ drawTick(svg, O, E, 1, '#dc2626'); drawTick(svg, O, F, 1, '#dc2626'); }
+      if (hl === 'diags' || hl === 'done'){ drawTick(svg, O, B, 2, '#2563eb'); drawTick(svg, O, D, 2, '#2563eb'); }
+      MX.svg('circle', { cx: O.x, cy: O.y, r: 4, fill: '#0f172a' }, svg);
+      MX.svg('circle', { cx: E.x, cy: E.y, r: 4.5, fill: '#dc2626' }, svg);
+      MX.svg('circle', { cx: F.x, cy: F.y, r: 4.5, fill: '#dc2626' }, svg);
+      MX.svg('text', { x: O.x + 8, y: O.y + 15, 'class': 'lbl' }, svg).textContent = 'O';
+      MX.svg('text', { x: E.x - 16, y: E.y - 6, 'class': 'lbl' }, svg).textContent = 'E';
+      MX.svg('text', { x: F.x + 6, y: F.y + 14, 'class': 'lbl' }, svg).textContent = 'F';
+      [['A', A, -16, 12], ['B', B, 8, 12], ['C', C, 8, -6], ['D', D, -16, -6]].forEach(function(it){
+        MX.svg('text', { x: it[1].x + it[2], y: it[1].y + it[3], 'class': 'lbl' }, svg).textContent = it[0];
+      });
+    }
+  }
+
+  function render(){
+    drawDiagram();
+    var p = proofs[curIdx];
+    var html = '<p style="margin:0 0 4px"><strong>Given:</strong> ' + p.given + '<br><strong>To prove:</strong> ' + p.goal + '</p>';
+    html += '<table class="proof-tbl"><thead><tr><th>Statement</th><th>Reason</th></tr></thead><tbody>';
+    for (var i = 0; i < stepNo; i++){
+      var st = p.steps[i];
+      html += '<tr class="' + (i === stepNo - 1 ? 'active-step' : '') + '"><td>' + (i + 1) + '. ' + st.stmt + '</td><td>' + st.reason + '</td></tr>';
+    }
+    if (stepNo === 0) html += '<tr><td colspan="2" style="color:var(--muted)">Choose Step 1 below to begin the proof.</td></tr>';
+    html += '</tbody></table>';
+    if (feedback) html += '<p style="margin:6px 0 0;font-size:.86rem">' + feedback + '</p>';
+    out.innerHTML = html;
+
+    MX.clear(ctl);
+    if (stepNo < p.steps.length){
+      var box = MX.el('div', { 'class': 'choice-col', style: 'width:100%' });
+      box.appendChild(MX.el('div', { style: 'font-size:.86rem;font-weight:700;color:var(--explore)' }, 'Pick Step ' + (stepNo + 1) + ' of ' + p.steps.length + ':'));
+      p.steps[stepNo].choices.forEach(function(ch){
+        var b = MX.el('button', { type: 'button', 'class': 'choice-btn' }, ch.stmt + ' &nbsp;<span class="code-abbr">' + ch.reason + '</span>');
+        b.addEventListener('click', function(){
+          if (ch.ok){
+            stepNo++;
+            feedback = stepNo === p.steps.length ? '<span class="ok-text">&#10004; Proof complete! Every step follows logically without circular reasoning.</span>' : '<span class="ok-text">&#10004; Valid step!</span>';
+            render();
+          } else {
+            b.classList.add('picked-bad');
+            b.disabled = true;
+            feedback = '<span class="bad-text">&#10008; ' + ch.why + '</span>';
+            var fbEl = out.querySelector('p:last-child');
+            if (fbEl) fbEl.innerHTML = feedback;
+          }
+        });
+        box.appendChild(b);
+      });
+      ctl.appendChild(box);
+    }
+    var bRst = MX.el('button', { 'class': 'btn ghost sm', type: 'button' }, 'Reset Proof');
+    var bAll = MX.el('button', { 'class': 'btn ghost sm', type: 'button' }, 'Show Complete Proof');
+    bRst.addEventListener('click', function(){ stepNo = 0; feedback = ''; render(); });
+    bAll.addEventListener('click', function(){ stepNo = p.steps.length; feedback = '<span class="ok-text">&#10004; Complete proof shown.</span>'; render(); });
+    ctl.appendChild(bRst); ctl.appendChild(bAll);
+  }
+
+  var mBtns = [];
+  proofs.forEach(function(pr, idx){
+    var b = MX.el('button', { type: 'button', 'class': idx === 0 ? 'on' : '' }, pr.title);
+    b.addEventListener('click', function(){
+      curIdx = idx; stepNo = 0; feedback = '';
+      mBtns.forEach(function(x){ x.classList.remove('on'); });
+      b.classList.add('on');
+      render();
+    });
+    mBtns.push(b); modeWrap.appendChild(b);
+  });
+  render();
+}
+
+/* =========================================================
+   EXPLORATION 5.5: Mid-point & Intercept Theorem Lab
+   ========================================================= */
+function ex55a(){
+  var svg = document.getElementById('ex55a');
+  var modeWrap = document.getElementById('ex55a-mode');
+  var out = document.getElementById('ex55a-out');
+  var ctl = document.getElementById('ex55a-ctl');
+  var mode = 'midpt';
+
+  var tri = { A: { x: 255, y: 60 }, B: { x: 95, y: 295 }, C: { x: 475, y: 295 } };
+  var showAux = false;
+  var intPts = { A: { x: 165, y: 65 }, E: { x: 120, y: 285 }, B: { x: 380, y: 65 }, F: { x: 485, y: 285 } };
+  var equalGap = true;
+  var triTilt = 0;
+
+  function renderControls(){
+    MX.clear(ctl);
+    if (mode === 'midpt'){
+      var bAux = MX.el('button', { 'class': 'btn sm' + (showAux ? ' active-mode' : ' ghost'), type: 'button' }, showAux ? 'Hide //gram Proof Helper' : 'Show //gram Proof Helper');
+      var bRst = MX.el('button', { 'class': 'btn ghost sm', type: 'button' }, 'Reset Triangle');
+      bAux.addEventListener('click', function(){ showAux = !showAux; renderControls(); draw(); });
+      bRst.addEventListener('click', function(){ tri = { A: { x: 255, y: 60 }, B: { x: 95, y: 295 }, C: { x: 475, y: 295 } }; draw(); });
+      ctl.appendChild(bAux); ctl.appendChild(bRst);
+    } else if (mode === 'intercept'){
+      var bGap = MX.el('button', { 'class': 'btn sm' + (equalGap ? ' active-mode' : ' ghost'), type: 'button' }, equalGap ? 'Equal spacing (AC = CE)' : 'Unequal spacing (AC \u2260 CE)');
+      bGap.addEventListener('click', function(){ equalGap = !equalGap; renderControls(); draw(); });
+      ctl.appendChild(bGap);
+    } else {
+      MX.slider(ctl, { label: 'Tilt of <i>MN</i>', min: -18, max: 18, step: 2, value: triTilt, format: function(v){ return (v > 0 ? '+' : '') + v + '&deg;'; }, onInput: function(v){ triTilt = v; draw(); } });
+      var bSnap = MX.el('button', { 'class': 'btn sm', type: 'button' }, 'Snap MN // BC (0\u00b0)');
+      bSnap.addEventListener('click', function(){ triTilt = 0; renderControls(); draw(); });
+      ctl.appendChild(bSnap);
+    }
+  }
+
+  function draw(){
+    MX.clear(svg);
+    addGrid(svg, 600, 350, 30);
+
+    if (mode === 'midpt'){
+      var A = tri.A, B = tri.B, C = tri.C;
+      var M = MX.mid(A, B), N = MX.mid(A, C);
+      MX.svg('polygon', { points: A.x+','+A.y+' '+B.x+','+B.y+' '+C.x+','+C.y, fill: '#ecfdf5', stroke: '#1e293b', 'stroke-width': 2.2 }, svg);
+      MX.svg('line', { x1: M.x, y1: M.y, x2: N.x, y2: N.y, stroke: '#2563eb', 'stroke-width': 2.8 }, svg);
+      drawTick(svg, A, M, 1, '#dc2626'); drawTick(svg, M, B, 1, '#dc2626');
+      drawTick(svg, A, N, 2, '#15803d'); drawTick(svg, N, C, 2, '#15803d');
+      drawArrow(svg, M, N, 1, '#2563eb'); drawArrow(svg, B, C, 1, '#2563eb');
+
+      if (showAux){
+        var P = { x: N.x + (N.x - M.x), y: N.y + (N.y - M.y) };
+        MX.svg('line', { x1: N.x, y1: N.y, x2: P.x, y2: P.y, stroke: '#7c3aed', 'stroke-width': 2, 'stroke-dasharray': '5,4' }, svg);
+        MX.svg('line', { x1: C.x, y1: C.y, x2: P.x, y2: P.y, stroke: '#7c3aed', 'stroke-width': 2, 'stroke-dasharray': '5,4' }, svg);
+        MX.svg('circle', { cx: P.x, cy: P.y, r: 4, fill: '#7c3aed' }, svg);
+        MX.svg('text', { x: P.x + 7, y: P.y + 4, 'class': 'lbl' }, svg).textContent = 'P';
+      }
+
+      MX.svg('circle', { cx: M.x, cy: M.y, r: 4.5, fill: '#dc2626' }, svg);
+      MX.svg('circle', { cx: N.x, cy: N.y, r: 4.5, fill: '#15803d' }, svg);
+      MX.svg('text', { x: M.x - 18, y: M.y + 4, 'class': 'lbl' }, svg).textContent = 'M';
+      MX.svg('text', { x: N.x + 8, y: N.y + 4, 'class': 'lbl' }, svg).textContent = 'N';
+
+      ['A', 'B', 'C'].forEach(function(k){
+        var pt = tri[k];
+        var h = MX.svg('circle', { cx: pt.x, cy: pt.y, r: 10, 'class': 'handle' }, svg);
+        MX.draggable(svg, h, {
+          constrain: function(x, y){ return { x: MX.clamp(x, 35, 565), y: MX.clamp(y, 30, 320) }; },
+          onMove: function(x, y){ tri[k].x = x; tri[k].y = y; draw(); }
+        });
+      });
+      MX.svg('text', { x: A.x - 5, y: A.y - 14, 'class': 'lbl' }, svg).textContent = 'A';
+      MX.svg('text', { x: B.x - 18, y: B.y + 14, 'class': 'lbl' }, svg).textContent = 'B';
+      MX.svg('text', { x: C.x + 8, y: C.y + 14, 'class': 'lbl' }, svg).textContent = 'C';
+
+      var mn = MX.dist(M, N) / 25, bc = MX.dist(B, C) / 25;
+      out.innerHTML = '<p><span class="badge-ok">Mid-point Theorem</span></p>' +
+        '<table><tr><td><i>AM</i> = <i>MB</i></td><td>' + MX.num(MX.dist(A, M) / 25, 2) + '</td></tr>' +
+        '<tr><td><i>AN</i> = <i>NC</i></td><td>' + MX.num(MX.dist(A, N) / 25, 2) + '</td></tr>' +
+        '<tr><td class="hl1"><i>MN</i></td><td>' + MX.num(mn, 2) + '</td></tr>' +
+        '<tr><td class="hl1"><i>BC</i></td><td>' + MX.num(bc, 2) + '</td></tr>' +
+        '<tr><th>Ratio <i>MN</i> / <i>BC</i></th><th>' + MX.fixed(mn / (bc || 1), 2) + '</th></tr></table>' +
+        (showAux ? '<p style="font-size:.82rem;margin:4px 0 0">&#9651;<i>AMN</i> &cong; &#9651;<i>CPN</i> (SAS) &rArr; <i>BMPC</i> is a //gram &rArr; <i>MP</i> = 2<i>MN</i> = <i>BC</i>!</p>' : '');
+    } else if (mode === 'intercept'){
+      var y1 = 65, y2 = equalGap ? 175 : 135, y3 = 285;
+      var tMid = (y2 - y1) / (y3 - y1);
+      var A = intPts.A, E = intPts.E, B = intPts.B, F = intPts.F;
+      var C = { x: A.x + (E.x - A.x) * tMid, y: y2 };
+      var D = { x: B.x + (F.x - B.x) * tMid, y: y2 };
+
+      [y1, y2, y3].forEach(function(yy){
+        MX.svg('line', { x1: 30, y1: yy, x2: 570, y2: yy, stroke: '#2563eb', 'stroke-width': 2 }, svg);
+        drawArrow(svg, { x: 40, y: yy }, { x: 100, y: yy }, 1, '#2563eb');
+      });
+      MX.svg('line', { x1: A.x, y1: A.y, x2: E.x, y2: E.y, stroke: '#1e293b', 'stroke-width': 2.4 }, svg);
+      MX.svg('line', { x1: B.x, y1: B.y, x2: F.x, y2: F.y, stroke: '#15803d', 'stroke-width': 2.4 }, svg);
+      if (equalGap){
+        drawTick(svg, A, C, 1, '#dc2626'); drawTick(svg, C, E, 1, '#dc2626');
+        drawTick(svg, B, D, 2, '#15803d'); drawTick(svg, D, F, 2, '#15803d');
+      }
+      MX.svg('circle', { cx: C.x, cy: C.y, r: 4.5, fill: '#1e293b' }, svg);
+      MX.svg('circle', { cx: D.x, cy: D.y, r: 4.5, fill: '#15803d' }, svg);
+      [['A', A, -18, -8], ['C', C, -18, -6], ['E', E, -18, 16], ['B', B, 10, -8], ['D', D, 10, -6], ['F', F, 10, 16]].forEach(function(it){
+        MX.svg('text', { x: it[1].x + it[2], y: it[1].y + it[3], 'class': 'lbl' }, svg).textContent = it[0];
+      });
+
+      ['A', 'E', 'B', 'F'].forEach(function(k){
+        var pt = intPts[k];
+        var yy = pt.y;
+        var h = MX.svg('circle', { cx: pt.x, cy: pt.y, r: 10, 'class': 'handle' }, svg);
+        MX.draggable(svg, h, {
+          constrain: function(x){
+            var xmin = (k === 'A' || k === 'E') ? 60 : 280;
+            var xmax = (k === 'A' || k === 'E') ? 260 : 540;
+            return { x: MX.clamp(x, xmin, xmax), y: yy };
+          },
+          onMove: function(x){ intPts[k].x = x; draw(); }
+        });
+      });
+
+      var ac = MX.dist(A, C) / 25, ce = MX.dist(C, E) / 25;
+      var bd = MX.dist(B, D) / 25, df = MX.dist(D, F) / 25;
+      out.innerHTML = '<p>' + (equalGap ? '<span class="badge-ok">Intercept Theorem: BD = DF!</span>' : '<span class="badge-warn">AC &ne; CE &rArr; BD &ne; DF</span>') + '</p>' +
+        '<table><tr><td><i>AC</i> = ' + MX.num(ac, 2) + '</td><td><i>CE</i> = ' + MX.num(ce, 2) + '</td></tr>' +
+        '<tr><td class="hl3"><i>BD</i> = ' + MX.num(bd, 2) + '</td><td class="hl3"><i>DF</i> = ' + MX.num(df, 2) + '</td></tr></table>' +
+        '<p style="font-size:.82rem;margin:4px 0 0">Drag blue handles horizontally: even when <i>AC</i> &ne; <i>BD</i>, <i>AC</i> = <i>CE</i> always implies <i>BD</i> = <i>DF</i>!</p>';
+    } else {
+      var A = tri.A, B = tri.B, C = tri.C;
+      var M = MX.mid(A, B);
+      var angBC = Math.atan2(C.y - B.y, C.x - B.x) + MX.rad(triTilt);
+      var dirMN = { x: Math.cos(angBC), y: Math.sin(angBC) };
+      var dirAC = { x: C.x - A.x, y: C.y - A.y };
+      var rawN = lineIntersect(M, dirMN, A, dirAC);
+      var offAC = false;
+      var N;
+      if (!rawN){
+        offAC = true;
+        N = MX.mid(A, C);
+      } else {
+        var acLen2 = dirAC.x * dirAC.x + dirAC.y * dirAC.y || 1;
+        var tAC = ((rawN.x - A.x) * dirAC.x + (rawN.y - A.y) * dirAC.y) / acLen2;
+        if (tAC < 0.05 || tAC > 0.95){
+          offAC = true;
+          var tClamped = MX.clamp(tAC, 0.05, 0.95);
+          N = { x: A.x + tClamped * dirAC.x, y: A.y + tClamped * dirAC.y };
+        } else {
+          N = rawN;
+        }
+      }
+      var isPar = triTilt === 0 && !offAC;
+
+      MX.svg('polygon', { points: A.x+','+A.y+' '+B.x+','+B.y+' '+C.x+','+C.y, fill: isPar ? '#ecfdf5' : '#fef3c7', stroke: '#1e293b', 'stroke-width': 2.2 }, svg);
+      MX.svg('line', { x1: M.x, y1: M.y, x2: N.x, y2: N.y, stroke: isPar ? '#15803d' : '#dc2626', 'stroke-width': 2.8 }, svg);
+      drawTick(svg, A, M, 1, '#2563eb'); drawTick(svg, M, B, 1, '#2563eb');
+      if (isPar){ drawArrow(svg, M, N, 1, '#15803d'); drawArrow(svg, B, C, 1, '#15803d'); }
+      if (offAC){
+        MX.svg('text', { x: 16, y: 24, style: 'font:600 12px "Segoe UI",sans-serif;fill:#b45309' }, svg).textContent = 'Tilt pushes N off segment AC (clamped to AC)';
+      }
+      MX.svg('circle', { cx: M.x, cy: M.y, r: 4.5, fill: '#2563eb' }, svg);
+      MX.svg('circle', { cx: N.x, cy: N.y, r: 4.5, fill: isPar ? '#15803d' : '#dc2626' }, svg);
+      MX.svg('text', { x: M.x - 18, y: M.y + 4, 'class': 'lbl' }, svg).textContent = 'M';
+      MX.svg('text', { x: N.x + 8, y: N.y + 4, 'class': 'lbl' }, svg).textContent = 'N';
+      MX.svg('text', { x: A.x - 5, y: A.y - 14, 'class': 'lbl' }, svg).textContent = 'A';
+      MX.svg('text', { x: B.x - 18, y: B.y + 14, 'class': 'lbl' }, svg).textContent = 'B';
+      MX.svg('text', { x: C.x + 8, y: C.y + 14, 'class': 'lbl' }, svg).textContent = 'C';
+      ['A', 'B', 'C'].forEach(function(k){
+        var pt = tri[k];
+        var h = MX.svg('circle', { cx: pt.x, cy: pt.y, r: 10, 'class': 'handle' }, svg);
+        MX.draggable(svg, h, {
+          constrain: function(x, y){ return { x: MX.clamp(x, 35, 565), y: MX.clamp(y, 30, 320) }; },
+          onMove: function(x, y){ tri[k].x = x; tri[k].y = y; draw(); }
+        });
+      });
+
+      var an = MX.dist(A, N) / 25, nc = MX.dist(N, C) / 25;
+      var statusBadge = isPar
+        ? '<span class="badge-ok">MN // BC &rArr; AN = NC!</span>'
+        : (offAC
+            ? '<span class="badge-warn">Steep tilt: N clamped onto AC</span>'
+            : '<span class="badge-warn">MN not // BC &rArr; AN &ne; NC</span>');
+      out.innerHTML = '<p>' + statusBadge + '</p>' +
+        '<table><tr><td>Given <i>AM</i> = <i>MB</i></td><td>' + MX.num(MX.dist(A, M) / 25, 2) + '</td></tr>' +
+        '<tr><td><i>AN</i></td><td>' + MX.num(an, 2) + '</td></tr>' +
+        '<tr><td><i>NC</i></td><td>' + MX.num(nc, 2) + '</td></tr></table>' +
+        (offAC ? '<p style="font-size:.8rem;margin:4px 0 0;color:var(--muted)">The tilted ray misses segment <i>AC</i>, so <i>N</i> is clamped cleanly onto <i>AC</i>.</p>' : '');
+    }
+  }
+
+  var modes = [
+    { id: 'midpt', label: '5.5A Mid-point Theorem' },
+    { id: 'intercept', label: '5.5B Intercept (3 // Lines)' },
+    { id: 'int-tri', label: '5.5B Intercept (Triangle)' }
+  ];
+  var mBtns = [];
+  modes.forEach(function(m){
+    var b = MX.el('button', { type: 'button', 'class': m.id === mode ? 'on' : '' }, m.label);
+    b.addEventListener('click', function(){
+      mode = m.id;
+      mBtns.forEach(function(x){ x.classList.remove('on'); });
+      b.classList.add('on');
+      renderControls();
+      draw();
+    });
+    mBtns.push(b); modeWrap.appendChild(b);
+  });
+
+  renderControls();
+  draw();
+}
+
+/* =========================================================
+   QUICK CHECK QUIZZES (5.1 to 5.5, balanced answers 0,1,2,3)
+   ========================================================= */
+function quizzes(){
+  MX.quiz('q5-1', [
+    { level: 1,
+      question_html: 'Which of the following is a valid cyclic name for the quadrilateral whose vertices in clockwise order are <span class="math"><i>P</i>, <i>Q</i>, <i>R</i>, <i>S</i></span>?',
+      options: ['<span class="math"><i>PRQS</i></span>', '<span class="math"><i>PQSR</i></span>', '<span class="math"><i>PSRQ</i></span>', '<span class="math"><i>PRSQ</i></span>'],
+      answer: 2,
+      solution_html: 'Going anti-clockwise from <span class="math"><i>P</i></span> visits <span class="math"><i>P</i> &rarr; <i>S</i> &rarr; <i>R</i> &rarr; <i>Q</i></span>, so <span class="math"><i>PSRQ</i></span> is valid. The others jump across diagonals.' },
+    { level: 1,
+      question_html: 'In quadrilateral <span class="math"><i>ABCD</i></span>, <span class="math">&ang;<i>A</i> = 82&deg;</span>, <span class="math">&ang;<i>B</i> = 104&deg;</span>, and <span class="math">&ang;<i>C</i> = 95&deg;</span>. Find <span class="math">&ang;<i>D</i></span>.',
+      options: ['<span class="math">79&deg;</span>', '<span class="math">81&deg;</span>', '<span class="math">89&deg;</span>', '<span class="math">101&deg;</span>'],
+      answer: 0,
+      solution_html: '<span class="math">&ang;<i>D</i> = 360&deg; &minus; 82&deg; &minus; 104&deg; &minus; 95&deg; = 79&deg;</span> (<span class="code-abbr">&ang; sum of polygon</span>).' },
+    { level: 2,
+      question_html: 'The four interior angles of a quadrilateral are <span class="math"><i>x</i>, <i>x</i>, 2<i>x</i></span>, and <span class="math">6<i>x</i></span>. What type of quadrilateral is it?',
+      options: ['Square', 'Rectangle', 'Convex quadrilateral', 'Concave quadrilateral'],
+      answer: 3,
+      solution_html: '<span class="math"><i>x</i> + <i>x</i> + 2<i>x</i> + 6<i>x</i> = 10<i>x</i> = 360&deg; &rArr; <i>x</i> = 36&deg;</span>. The largest interior angle is <span class="math">6<i>x</i> = 216&deg; &gt; 180&deg;</span> (reflex), so it is a <strong>concave quadrilateral</strong>.' },
+    { level: 2,
+      question_html: 'In a concave quadrilateral, how many diagonals lie completely inside the quadrilateral?',
+      options: ['0', '1', '2', '3'],
+      answer: 1,
+      solution_html: 'Exactly <strong>1</strong> diagonal (connecting the two vertices adjacent to the reflex angle) lies inside; the diagonal from the reflex vertex to the opposite vertex lies outside.' }
+  ]);
+
+  MX.quiz('q5-2', [
+    { level: 1,
+      question_html: 'In parallelogram <span class="math"><i>ABCD</i></span>, <span class="math">&ang;<i>A</i> = 72&deg;</span>. Find <span class="math">&ang;<i>B</i></span> and <span class="math">&ang;<i>C</i></span>.',
+      options: ['<span class="math">&ang;<i>B</i> = 108&deg;, &ang;<i>C</i> = 72&deg;</span>', '<span class="math">&ang;<i>B</i> = 72&deg;, &ang;<i>C</i> = 108&deg;</span>', '<span class="math">&ang;<i>B</i> = 108&deg;, &ang;<i>C</i> = 108&deg;</span>', '<span class="math">&ang;<i>B</i> = 90&deg;, &ang;<i>C</i> = 72&deg;</span>'],
+      answer: 0,
+      solution_html: '<span class="math">&ang;<i>C</i> = &ang;<i>A</i> = 72&deg;</span> (<span class="code-abbr">opp. &ang;s of //gram</span>) and <span class="math">&ang;<i>B</i> = 180&deg; &minus; 72&deg; = 108&deg;</span> (<span class="code-abbr">int. &ang;s, <i>AD</i> // <i>BC</i></span>).' },
+    { level: 1,
+      question_html: 'Diagonals <span class="math"><i>AC</i></span> and <span class="math"><i>BD</i></span> of parallelogram <span class="math"><i>ABCD</i></span> intersect at <span class="math"><i>O</i></span>. If <span class="math"><i>AC</i> = 14 cm</span> and <span class="math"><i>OB</i> = 5 cm</span>, find <span class="math"><i>OA</i> + <i>BD</i></span>.',
+      options: ['<span class="math">12 cm</span>', '<span class="math">14 cm</span>', '<span class="math">17 cm</span>', '<span class="math">19 cm</span>'],
+      answer: 2,
+      solution_html: 'By <span class="code-abbr">diags. of //gram</span>, <span class="math"><i>OA</i> = <span class="frac"><span>14</span><span>2</span></span> = 7 cm</span> and <span class="math"><i>BD</i> = 2 &times; 5 = 10 cm</span>. Thus <span class="math"><i>OA</i> + <i>BD</i> = 7 + 10 = 17 cm</span>.' },
+    { level: 2,
+      question_html: '<span class="pill">NF</span> Which set of conditions on quadrilateral <span class="math"><i>PQRS</i></span> is <strong>NOT</strong> sufficient to prove that <span class="math"><i>PQRS</i></span> is a parallelogram?',
+      options: [
+        '<span class="math"><i>PQ</i> = <i>SR</i></span> and <span class="math"><i>PQ</i> // <i>SR</i></span>',
+        '<span class="math"><i>PQ</i> // <i>SR</i></span> and <span class="math"><i>PS</i> = <i>QR</i></span>',
+        '<span class="math">&ang;<i>P</i> = &ang;<i>R</i></span> and <span class="math">&ang;<i>Q</i> = &ang;<i>S</i></span>',
+        'Diagonals <span class="math"><i>PR</i></span> and <span class="math"><i>QS</i></span> bisect each other'
+      ],
+      answer: 1,
+      solution_html: 'One pair of parallel sides (<span class="math"><i>PQ</i> // <i>SR</i></span>) with the <em>other</em> pair equal (<span class="math"><i>PS</i> = <i>QR</i></span>) can form an isosceles trapezium, which is not a parallelogram.' },
+    { level: 2,
+      question_html: '<span class="pill">NF</span> In quadrilateral <span class="math"><i>ABCD</i></span>, diagonals intersect at <span class="math"><i>O</i></span> with <span class="math"><i>OA</i> = 2<i>x</i> &minus; 1</span>, <span class="math"><i>OC</i> = <i>x</i> + 4</span>, <span class="math"><i>OB</i> = 3<i>y</i></span>, and <span class="math"><i>OD</i> = 12</span>. For what values of <span class="math"><i>x</i></span> and <span class="math"><i>y</i></span> must <span class="math"><i>ABCD</i></span> be a parallelogram?',
+      options: ['<span class="math"><i>x</i> = 3, <i>y</i> = 4</span>', '<span class="math"><i>x</i> = 5, <i>y</i> = 3</span>', '<span class="math"><i>x</i> = 4, <i>y</i> = 5</span>', '<span class="math"><i>x</i> = 5, <i>y</i> = 4</span>'],
+      answer: 3,
+      solution_html: 'Set <span class="math"><i>OA</i> = <i>OC</i></span> (<span class="math">2<i>x</i> &minus; 1 = <i>x</i> + 4 &rArr; <i>x</i> = 5</span>) and <span class="math"><i>OB</i> = <i>OD</i></span> (<span class="math">3<i>y</i> = 12 &rArr; <i>y</i> = 4</span>) so that <span class="code-abbr">diags. bisect each other</span>.' }
+  ]);
+
+  MX.quiz('q5-3', [
+    { level: 1,
+      question_html: 'Which property is true for a <strong>rectangle</strong>, but <strong>NOT</strong> necessarily true for every rhombus?',
+      options: [
+        'Opposite sides are parallel',
+        'Diagonals bisect each other',
+        'Diagonals are perpendicular',
+        'Diagonals are equal in length'
+      ],
+      answer: 3,
+      solution_html: 'In a rectangle, diagonals are equal (<span class="math"><i>AC</i> = <i>BD</i></span>). A non-square rhombus has unequal diagonals that meet at <span class="math">90&deg;</span>.' },
+    { level: 1,
+      question_html: 'In rhombus <span class="math"><i>ABCD</i></span>, <span class="math">&ang;<i>ABD</i> = 58&deg;</span>. Find <span class="math">&ang;<i>DAB</i></span>.',
+      options: ['<span class="math">58&deg;</span>', '<span class="math">64&deg;</span>', '<span class="math">116&deg;</span>', '<span class="math">32&deg;</span>'],
+      answer: 1,
+      solution_html: 'By <span class="code-abbr">property of rhombus</span>, <span class="math"><i>BD</i></span> bisects <span class="math">&ang;<i>ABC</i></span>, so <span class="math">&ang;<i>ABC</i> = 2 &times; 58&deg; = 116&deg;</span>. Then <span class="math">&ang;<i>DAB</i> = 180&deg; &minus; 116&deg; = 64&deg;</span>.' },
+    { level: 2,
+      question_html: 'In square <span class="math"><i>ABCD</i></span>, <span class="math"><i>E</i></span> is a point inside the square such that <span class="math">&#9651;<i>ABE</i></span> is equilateral. Find <span class="math">&ang;<i>ADE</i></span>.',
+      options: ['<span class="math">60&deg;</span>', '<span class="math">30&deg;</span>', '<span class="math">75&deg;</span>', '<span class="math">45&deg;</span>'],
+      answer: 2,
+      solution_html: '<span class="math"><i>AD</i> = <i>AB</i> = <i>AE</i></span>, so <span class="math">&#9651;<i>ADE</i></span> is isosceles. Since <span class="math">&ang;<i>DAE</i> = 90&deg; &minus; 60&deg; = 30&deg;</span>, <span class="math">&ang;<i>ADE</i> = (180&deg; &minus; 30&deg;) / 2 = 75&deg;</span>.' },
+    { level: 2,
+      question_html: 'Which statement is <strong>FALSE</strong>?',
+      options: [
+        'Every rhombus with equal diagonals is a rectangle, not a square.',
+        'Every square is a rhombus and a rectangle.',
+        'Every rhombus is a parallelogram.',
+        'Every rectangle is a parallelogram.'
+      ],
+      answer: 0,
+      solution_html: 'A rhombus with equal diagonals has 4 equal sides AND 4 right angles, so it <strong>must</strong> be a square!' }
+  ]);
+
+  MX.quiz('q5-4', [
+    { level: 1,
+      question_html: '<span class="pill">NF</span> In a deductive proof, which of the following is an example of <strong>circular reasoning</strong>?',
+      options: [
+        'Using <span class="code-abbr">alt. &ang;s, <i>AB</i> // <i>DC</i></span> when given <span class="math"><i>ABCD</i></span> is a parallelogram.',
+        'Using <span class="code-abbr">opp. sides of //gram</span> while proving that opposite sides of a parallelogram are equal.',
+        'Using <span class="code-abbr">SSS</span> after proving three pairs of sides equal.',
+        'Using <span class="code-abbr">common side</span> for shared diagonal <span class="math"><i>AC</i></span>.'
+      ],
+      answer: 1,
+      solution_html: 'You cannot assume or cite the theorem you are trying to prove (<span class="code-abbr">opp. sides of //gram</span>) inside its own proof.' },
+    { level: 1,
+      question_html: '<span class="pill">NF</span> Why can a single carefully measured sketch <strong>not</strong> replace a deductive geometric proof?',
+      options: [
+        'Triangles cannot be drawn with a ruler.',
+        'A sketch proves a theorem only for obtuse angles.',
+        'Congruence conditions do not apply to quadrilaterals.',
+        'Measurement only checks one specific figure with limited accuracy, not all possible figures.'
+      ],
+      answer: 3,
+      solution_html: 'A drawing only represents one case and may hide tiny angle or length differences; deductive logic proves the result for <em>every</em> figure meeting the given conditions.' },
+    { level: 2,
+      question_html: '<span class="pill">NF</span> To prove that the diagonals of rectangle <span class="math"><i>ABCD</i></span> are equal (<span class="math"><i>AC</i> = <i>BD</i></span>), which pair of triangles and congruence condition is best?',
+      options: [
+        '<span class="math">&#9651;<i>ABC</i> &cong; &#9651;<i>DCB</i></span> by <span class="code-abbr">SAS</span>',
+        '<span class="math">&#9651;<i>ABC</i> &cong; &#9651;<i>DCB</i></span> by <span class="code-abbr">AAA</span>',
+        '<span class="math">&#9651;<i>AOB</i> &cong; &#9651;<i>COD</i></span> by <span class="code-abbr">RHS</span>',
+        '<span class="math">&#9651;<i>ABD</i> &cong; &#9651;<i>CBD</i></span> by <span class="code-abbr">SSA</span>'
+      ],
+      answer: 0,
+      solution_html: 'In <span class="math">&#9651;<i>ABC</i></span> and <span class="math">&#9651;<i>DCB</i></span>: <span class="math"><i>AB</i> = <i>DC</i></span> (<span class="code-abbr">opp. sides of //gram</span>), <span class="math">&ang;<i>ABC</i> = &ang;<i>DCB</i> = 90&deg;</span>, and <span class="math"><i>BC</i> = <i>CB</i></span> (<span class="code-abbr">common side</span>), so <span class="math">&#9651;<i>ABC</i> &cong; &#9651;<i>DCB</i></span> (<span class="code-abbr">SAS</span>) &rArr; <span class="math"><i>AC</i> = <i>DB</i></span>.' },
+    { level: 2,
+      question_html: '<span class="pill">NF</span> In parallelogram <span class="math"><i>ABCD</i></span>, diagonals meet at <span class="math"><i>O</i></span>, and <span class="math"><i>M</i>, <i>N</i></span> are the mid-points of <span class="math"><i>OA</i></span> and <span class="math"><i>OC</i></span> respectively. Which reason proves <span class="math"><i>MBND</i></span> is a parallelogram?',
+      options: [
+        '<span class="code-abbr">opp. &ang;s equal</span>',
+        '<span class="code-abbr">property of rhombus</span>',
+        '<span class="code-abbr">diags. bisect each other</span>',
+        '<span class="code-abbr">2 sides equal and //</span>'
+      ],
+      answer: 2,
+      solution_html: 'Since <span class="math"><i>OA</i> = <i>OC</i></span> and <span class="math"><i>OB</i> = <i>OD</i></span> (<span class="code-abbr">diags. of //gram</span>), <span class="math"><i>OM</i> = <span class="frac"><span>1</span><span>2</span></span><i>OA</i> = <span class="frac"><span>1</span><span>2</span></span><i>OC</i> = <i>ON</i></span>. Thus <span class="math"><i>MN</i></span> and <span class="math"><i>BD</i></span> bisect each other at <span class="math"><i>O</i></span> (<span class="code-abbr">diags. bisect each other</span>).' }
+  ]);
+
+  MX.quiz('q5-5', [
+    { level: 1,
+      question_html: '<span class="pill">NF</span> In <span class="math">&#9651;<i>ABC</i></span>, <span class="math"><i>M</i></span> and <span class="math"><i>N</i></span> are the mid-points of <span class="math"><i>AB</i></span> and <span class="math"><i>AC</i></span> respectively. If <span class="math"><i>MN</i> = 6.5 cm</span> and <span class="math">&ang;<i>AMN</i> = 54&deg;</span>, find <span class="math"><i>BC</i></span> and <span class="math">&ang;<i>ABC</i></span>.',
+      options: [
+        '<span class="math"><i>BC</i> = 13 cm, &ang;<i>ABC</i> = 54&deg;</span>',
+        '<span class="math"><i>BC</i> = 3.25 cm, &ang;<i>ABC</i> = 54&deg;</span>',
+        '<span class="math"><i>BC</i> = 13 cm, &ang;<i>ABC</i> = 126&deg;</span>',
+        '<span class="math"><i>BC</i> = 6.5 cm, &ang;<i>ABC</i> = 54&deg;</span>'
+      ],
+      answer: 0,
+      solution_html: 'By <span class="code-abbr">mid-pt. theorem</span>, <span class="math"><i>BC</i> = 2<i>MN</i> = 13 cm</span> and <span class="math"><i>MN</i> // <i>BC</i></span>, so <span class="math">&ang;<i>ABC</i> = &ang;<i>AMN</i> = 54&deg;</span> (<span class="code-abbr">corr. &ang;s, <i>MN</i> // <i>BC</i></span>).' },
+    { level: 1,
+      question_html: '<span class="pill">NF</span> Three parallel lines <span class="math"><i>AB</i> // <i>CD</i> // <i>EF</i></span> cut two transversals <span class="math"><i>ACE</i></span> and <span class="math"><i>BDF</i></span>. If <span class="math"><i>AC</i> = <i>CE</i> = 4 cm</span> and <span class="math"><i>BD</i> = 7 cm</span>, find <span class="math"><i>BF</i></span>.',
+      options: [
+        '<span class="math">8 cm</span>',
+        '<span class="math">14 cm</span>',
+        '<span class="math">11 cm</span>',
+        '<span class="math">3.5 cm</span>'
+      ],
+      answer: 1,
+      solution_html: 'By <span class="code-abbr">intercept theorem</span>, <span class="math"><i>DF</i> = <i>BD</i> = 7 cm</span>, so <span class="math"><i>BF</i> = <i>BD</i> + <i>DF</i> = 7 + 7 = 14 cm</span>.' },
+    { level: 2,
+      question_html: '<span class="pill">NF</span> In <span class="math">&#9651;<i>PQR</i></span>, <span class="math"><i>S</i></span> is the mid-point of <span class="math"><i>PQ</i></span> and <span class="math"><i>ST</i> // <i>QR</i></span> meets <span class="math"><i>PR</i></span> at <span class="math"><i>T</i></span>. If <span class="math"><i>PR</i> = 15 cm</span>, find <span class="math"><i>PT</i></span> and state the theorem used.',
+      options: [
+        '<span class="math">15 cm</span> (<span class="code-abbr">mid-pt. theorem</span>)',
+        '<span class="math">7.5 cm</span> (<span class="code-abbr">mid-pt. theorem</span>)',
+        '<span class="math">5 cm</span> (<span class="code-abbr">intercept theorem</span>)',
+        '<span class="math">7.5 cm</span> (<span class="code-abbr">intercept theorem</span>)'
+      ],
+      answer: 3,
+      solution_html: 'Only one mid-point (<span class="math"><i>PS</i> = <i>SQ</i></span>) and parallel lines (<span class="math"><i>ST</i> // <i>QR</i></span>) are given, so by <span class="code-abbr">intercept theorem</span>, <span class="math"><i>PT</i> = <i>TR</i> = <span class="frac"><span>15</span><span>2</span></span> = 7.5 cm</span>.' },
+    { level: 2,
+      question_html: '<span class="pill">NF</span> In quadrilateral <span class="math"><i>ABCD</i></span>, diagonals <span class="math"><i>AC</i> = 18 cm</span> and <span class="math"><i>BD</i> = 14 cm</span>. If <span class="math"><i>P, Q, R, S</i></span> are the mid-points of <span class="math"><i>AB, BC, CD, DA</i></span> respectively, find the perimeter of quadrilateral <span class="math"><i>PQRS</i></span>.',
+      options: [
+        '<span class="math">16 cm</span>',
+        '<span class="math">64 cm</span>',
+        '<span class="math">32 cm</span>',
+        '<span class="math">25 cm</span>'
+      ],
+      answer: 2,
+      solution_html: 'Applying <span class="code-abbr">mid-pt. theorem</span> to <span class="math">&#9651;<i>ABC</i></span> and <span class="math">&#9651;<i>ADC</i></span> gives <span class="math"><i>PQ</i> = <i>RS</i> = <span class="frac"><span>1</span><span>2</span></span><i>AC</i> = 9 cm</span>. Similarly in <span class="math">&#9651;<i>ABD</i></span> and <span class="math">&#9651;<i>BCD</i></span>, <span class="math"><i>PS</i> = <i>QR</i> = <span class="frac"><span>1</span><span>2</span></span><i>BD</i> = 7 cm</span>. Perimeter = <span class="math">9 + 7 + 9 + 7 = 32 cm</span>.' }
+  ]);
+}
+
+[ex51a, ex52a, ex53a, ex54a, ex55a, quizzes].forEach(function(f){ try { f(); } catch (e) { MX.reportError(f.name + ': ' + e.message); } });
+})();
+</script>
+</body>
+</html>
