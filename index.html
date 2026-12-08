@@ -19,6 +19,7 @@
   --line:#e2e8f0;--line:light-dark(#e2e8f0,#293548);
   --border-strong:#cbd5e1;--border-strong:light-dark(#cbd5e1,#3b4a64);
   --brand:#2563eb;--brand:light-dark(#2563eb,#60a5fa);
+  --brand-btn:#2563eb;--brand-btn:light-dark(#2563eb,#1d4ed8);
   --brand-ink:#1e40af;--brand-ink:light-dark(#1e40af,#93c5fd);
   --tint:#eff6ff;--tint:light-dark(#eff6ff,#172554);
   --ok:#15803d;--ok:light-dark(#15803d,#4ade80);
@@ -26,9 +27,9 @@
   --tab-on-ink:#fff;--tab-on-ink:light-dark(#ffffff,#0f172a);
   --radius:16px;
   --shadow:0 1px 2px rgba(15,23,42,.06),0 8px 24px rgba(15,23,42,.07);
-  --shadow:light-dark(0 1px 2px rgba(15,23,42,.06),0 8px 24px rgba(15,23,42,.07),0 1px 3px rgba(0,0,0,.45),0 8px 24px rgba(0,0,0,.4));
 }
-:root:has(> head > meta[name="color-scheme"][content="dark"]){color-scheme:dark}
+@media (prefers-color-scheme:dark){:root:not(:has(> head > meta[name="color-scheme"][content="light"])){--shadow:0 1px 3px rgba(0,0,0,.45),0 8px 24px rgba(0,0,0,.4)}}
+:root:has(> head > meta[name="color-scheme"][content="dark"]){color-scheme:dark;--shadow:0 1px 3px rgba(0,0,0,.45),0 8px 24px rgba(0,0,0,.4)}
 :root:has(> head > meta[name="color-scheme"][content="light"]){color-scheme:light}
 *{box-sizing:border-box}
 html{font-size:100%}
@@ -36,7 +37,7 @@ html{font-size:100%}
 body{margin:0;font-family:"Segoe UI",system-ui,-apple-system,"Noto Sans TC","Microsoft JhengHei",sans-serif;background:var(--bg);color:var(--ink);line-height:1.6}
 a{color:var(--brand)}
 a:focus-visible,button:focus-visible,input:focus-visible,[tabindex]:focus-visible{outline:2.5px solid var(--brand);outline-offset:2px}
-.skip-link{position:fixed;left:-9999px;top:8px;z-index:100;background:var(--brand);color:#fff;padding:8px 14px;border-radius:10px;text-decoration:none;font-weight:600}
+.skip-link{position:fixed;left:-9999px;top:8px;z-index:100;background:var(--brand-btn);color:#fff;padding:8px 14px;border-radius:10px;text-decoration:none;font-weight:600}
 .skip-link:focus-visible{left:12px}
 .wrap{max-width:1180px;margin:0 auto;padding:0 18px}
 h1,h2,h3{text-wrap:balance}
@@ -61,7 +62,6 @@ header.hero{background:radial-gradient(1200px 400px at 10% -10%,#60a5fa 0,transp
 .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
 main{padding:24px 0 50px}
 .tier{margin-bottom:34px}
-.tier:not(:first-child){content-visibility:auto;contain-intrinsic-size:auto 36rem}
 .tier-head{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin:0 0 4px}
 .tier-head h2{margin:0;font-size:1.5rem}
 .tier-head .zh{color:var(--muted)}
@@ -85,7 +85,7 @@ main{padding:24px 0 50px}
 .card-foot{margin-top:auto;display:flex;align-items:center;gap:10px}
 progress.prog{flex:1;inline-size:100%;height:8px;accent-color:var(--ok)}
 .prog-t{font-size:.8rem;color:var(--muted);white-space:nowrap}
-.go{font:inherit;font-size:.85rem;text-decoration:none;background:var(--brand);color:#fff;border-radius:9px;padding:5px 12px;white-space:nowrap}
+.go{font:inherit;font-size:.85rem;text-decoration:none;background:var(--brand-btn);color:#fff;border-radius:9px;padding:5px 12px;white-space:nowrap}
 .card.planned{opacity:.6}
 .card.planned .card-top{background:linear-gradient(135deg,#94a3b8,#64748b)}
 .soon{font-size:.8rem;color:var(--muted)}
@@ -190,7 +190,31 @@ var CHAPTERS = [
   { tier: 's2', book: '2B', no: 11, slug: 's2-ch11-areas-volumes-2', title: 'Areas and Volumes (II)', zh: '面積與體積（二）', colors: ['#06b6d4', '#0e7490'], status: 'ready',
     sections: ['11.1 Lengths of Arcs', '11.2 Areas of Sectors', '11.3 Circular Cylinders'] },
   { tier: 's2', book: '2B', no: 12, slug: 's2-ch12-trigonometric-ratios', title: 'Trigonometric Ratios', zh: '三角比', colors: ['#a855f7', '#7e22ce'], status: 'ready',
-    sections: ['12.1 Introduction to Trigonometric Ratios', '12.2 Sine Ratio', '12.3 Cosine Ratio', '12.4 Tangent Ratio', '12.5 Properties and Applications of Trigonometric Ratios'] }
+    sections: ['12.1 Introduction to Trigonometric Ratios', '12.2 Sine Ratio', '12.3 Cosine Ratio', '12.4 Tangent Ratio', '12.5 Properties and Applications of Trigonometric Ratios'] },
+  { tier: 's3', book: '3A', no: 1, slug: 's3-ch01-more-factorization', title: 'More about Factorization of Polynomials', zh: '多項式的因式分解續篇', colors: ['#0369a1', '#075985'], status: 'ready',
+    sections: ['1.1 Review on Simple Factorization', '1.2 Factorization by Cross-method', '1.3 Harder Problems on Factorization'] },
+  { tier: 's3', book: '3A', no: 2, slug: 's3-ch02-laws-of-integral-indices', title: 'Laws of Integral Indices', zh: '整數指數律', colors: ['#6d28d9', '#5b21b6'], status: 'ready',
+    sections: ['2.1 Laws of Positive Integral Indices', '2.2 Zero and Negative Integral Indices', '2.3 Scientific Notation', '2.4 Different Numeral Systems (NF)'] },
+  { tier: 's3', book: '3A', no: 3, slug: 's3-ch03-linear-inequalities', title: 'Linear Inequalities in One Unknown', zh: '一元一次不等式', colors: ['#be185d', '#9d174d'], status: 'ready',
+    sections: ['3.1 Concepts of Inequalities', '3.2 Basic Properties of Inequalities', '3.3 Linear Inequalities in One Unknown'] },
+  { tier: 's3', book: '3A', no: 4, slug: 's3-ch04-percentages-2', title: 'Percentages (II)', zh: '百分法（二）', colors: ['#c2410c', '#9a3412'], status: 'ready',
+    sections: ['4.1 More about Percentage Changes', '4.2 Increase or Decrease at a Constant Rate', '4.3 Interest', '4.4 Salaries Tax'] },
+  { tier: 's3', book: '3A', no: 5, slug: 's3-ch05-quadrilaterals', title: 'Quadrilaterals', zh: '四邊形', colors: ['#047857', '#065f46'], status: 'ready',
+    sections: ['5.1 Basic Terms of a Quadrilateral', '5.2 Parallelograms', '5.3 Properties of Some Other Special Quadrilaterals', '5.4 Deductive Proofs about Quadrilaterals (NF)', '5.5 Mid-point Theorem and Intercept Theorem (NF)'] },
+  { tier: 's3', book: '3A', no: 6, slug: 's3-ch06-special-lines-centres-triangle', title: 'Special Lines and Centres in a Triangle', zh: '三角形的特殊線和中心', colors: ['#0f766e', '#115e59'], status: 'ready',
+    sections: ['6.1 Angle Bisectors and Perpendicular Bisectors', '6.2 Incentre and Circumcentre of a Triangle', '6.3 Centroid and Orthocentre of a Triangle'] },
+  { tier: 's3', book: '3B', no: 7, slug: 's3-ch07-areas-volumes-3', title: 'Areas and Volumes (III)', zh: '面積與體積（三）', colors: ['#b45309', '#92400e'], status: 'ready',
+    sections: ['7.1 Pyramids', '7.2 Circular Cones', '7.3 Frustums', '7.4 Spheres', '7.5 Similar Shapes'] },
+  { tier: 's3', book: '3B', no: 8, slug: 's3-ch08-coordinate-geometry-straight-lines', title: 'Coordinate Geometry of Straight Lines', zh: '直線的坐標幾何', colors: ['#15803d', '#166534'], status: 'ready',
+    sections: ['8.1 Distance between Any Two Points on a Plane', '8.2 Slope of a Straight Line', '8.3 Parallel and Perpendicular Lines', '8.4 Point of Division', '8.5 Use Coordinate Geometry to Perform Simple Geometric Proofs'] },
+  { tier: 's3', book: '3B', no: 9, slug: 's3-ch09-trigonometric-relations', title: 'Trigonometric Relations', zh: '三角比的關係', colors: ['#0e7490', '#155e75'], status: 'ready',
+    sections: ['9.1 Trigonometric Ratios of Special Angles', '9.2 Finding Trigonometric Ratios by Constructing Right-Angled Triangles', '9.3 Trigonometric Identities'] },
+  { tier: 's3', book: '3B', no: 10, slug: 's3-ch10-applications-of-trigonometry', title: 'Applications of Trigonometry', zh: '三角學的應用', colors: ['#4338ca', '#3730a3'], status: 'ready',
+    sections: ['10.1 Gradient and Inclination', '10.2 Angles of Elevation and Depression', '10.3 Bearings', '10.4 Applications of Trigonometry to Rectilinear Figures'] },
+  { tier: 's3', book: '3B', no: 11, slug: 's3-ch11-measures-of-central-tendency', title: 'Measures of Central Tendency', zh: '集中趨勢的量度', colors: ['#dc2626', '#b91c1c'], status: 'ready',
+    sections: ['11.1 Introduction to Central Tendency', '11.2 Means', '11.3 Medians', '11.4 Modes and Modal Classes', '11.5 Uses and Abuses of Averages', '11.6 Effects of Data Change on Measures of Central Tendency (NF)', '11.7 Weighted Means'] },
+  { tier: 's3', book: '3B', no: 12, slug: 's3-ch12-introduction-to-probability', title: 'Introduction to Probability', zh: '概率簡介', colors: ['#7e22ce', '#6b21a8'], status: 'ready',
+    sections: ['12.1 Basic Concepts of Probability', '12.2 Further Problems on Probability', '12.3 Expected Value (NF)'] }
 ];
 
 (function(){
@@ -222,7 +246,10 @@ document.getElementById('stats').innerHTML =
 var tabs = document.getElementById('tabs');
 function setTab(id, focusBtn){
   current = id;
-  if (id !== 'all'){ try { history.replaceState(null, '', '#' + id); } catch (e) {} }
+  try {
+    if (id === 'all') history.replaceState(null, '', location.pathname + location.search);
+    else history.replaceState(null, '', '#' + id);
+  } catch (e) {}
   render();
   if (focusBtn){
     var active = tabs.querySelector('[data-tier="' + id + '"]');
@@ -345,6 +372,11 @@ qInput.addEventListener('keydown', function(e){
   if (e.key === 'Enter' && !e.isComposing && e.keyCode !== 229){ e.preventDefault(); filter(); }
 });
 render();
+window.addEventListener('hashchange', function(){
+  var next = 'all';
+  try { var nh = (location.hash || '').replace('#', ''); if (TIERS.some(function(t){ return t.id === nh; })) next = nh; } catch (e) {}
+  if (next !== current){ current = next; render(); }
+});
 })();
 </script>
 </body>
