@@ -1,0 +1,1695 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<script>(function(){try{var t=localStorage.getItem('f2math:theme');if(t==='light'||t==='dark'){document.querySelector('meta[name="color-scheme"]').content=t;document.documentElement.setAttribute('data-theme',t);}}catch(e){}})();</script>
+<title>Stage 3-3 &ndash; Linear Inequalities in One Unknown | MATH QUEST Mockup B</title>
+<meta name="description" content="Playful Quest Design B sample chapter slice for S3 Chapter 3 Section 3.1: Concepts of Inequalities, interactive number-line exploration, GeoGebra applet and Boss Quick Check.">
+<style>
+/* =====================================================================
+   DESIGN B: PLAYFUL QUEST — CHAPTER STAGE PROTOTYPE
+   Valid CSS only. Zero external assets. WCAG AA >= 4.5:1 Light & Dark.
+   ===================================================================== */
+:root{
+  color-scheme:light dark;
+  accent-color:#7c3aed;
+  --bg:#fffdf6;
+  --dot:#d6d0be;
+  --card:#ffffff;
+  --surface-2:#fef9e7;
+  --surface-3:#f5f0df;
+  --nav-bg:rgba(255,253,246,.96);
+  --ink:#18181b;
+  --muted:#475569;
+  --ink-on-yellow:#18181b;
+  --ink-on-mint:#18181b;
+  --border:#18181b;
+  --border-soft:#d4d0c5;
+  --shadow:4px 4px 0 #18181b;
+  --shadow-sm:3px 3px 0 #18181b;
+  --shadow-press:2px 2px 0 #18181b;
+  --yellow:#facc15;
+  --yellow-soft:#fef08a;
+  --coral:#f43f5e;
+  --coral-btn:#e11d48;
+  --coral-text:#be123c;
+  --coral-soft:#ffe4e6;
+  --mint:#10b981;
+  --mint-bright:#34d399;
+  --mint-text:#047857;
+  --mint-soft:#d1fae5;
+  --cobalt:#2563eb;
+  --cobalt-text:#1d4ed8;
+  --cobalt-soft:#dbeafe;
+  --violet:#7c3aed;
+  --violet-text:#6d28d9;
+  --violet-soft:#ede9fe;
+  --teal:#0f766e;
+  --teal-text:#0f766e;
+  --teal-soft:#ccfbf1;
+  --lv1-bg:#dbeafe;
+  --lv1-ink:#1e40af;
+  --lv2-bg:#ede9fe;
+  --lv2-ink:#5b21b6;
+  --ch:#be185d;
+  --radius:16px;
+  --radius-sm:12px;
+  --pill:999px;
+}
+
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --bg:#111322;
+    --dot:#262c4a;
+    --card:#1b1f36;
+    --surface-2:#232846;
+    --surface-3:#2b3154;
+    --nav-bg:rgba(17,19,34,.96);
+    --ink:#f8fafc;
+    --muted:#cbd5e1;
+    --border:#cbd5e1;
+    --border-soft:#3d466d;
+    --shadow:4px 4px 0 #05070e;
+    --shadow-sm:3px 3px 0 #05070e;
+    --shadow-press:2px 2px 0 #05070e;
+    --yellow-soft:#3d3210;
+    --coral-text:#fda4af;
+    --coral-soft:#3c1626;
+    --mint-text:#6ee7b7;
+    --mint-soft:#10352a;
+    --cobalt-text:#93c5fd;
+    --cobalt-soft:#172952;
+    --violet-text:#c4b5fd;
+    --violet-soft:#2b1e54;
+    --teal-text:#5eead4;
+    --teal-soft:#0f2f30;
+    --lv1-bg:#172952;
+    --lv1-ink:#bfdbfe;
+    --lv2-bg:#3b1d68;
+    --lv2-ink:#e9d5ff;
+  }
+}
+
+:root[data-theme="dark"]{
+  color-scheme:dark;
+  --bg:#111322;
+  --dot:#262c4a;
+  --card:#1b1f36;
+  --surface-2:#232846;
+  --surface-3:#2b3154;
+  --nav-bg:rgba(17,19,34,.96);
+  --ink:#f8fafc;
+  --muted:#cbd5e1;
+  --border:#cbd5e1;
+  --border-soft:#3d466d;
+  --shadow:4px 4px 0 #05070e;
+  --shadow-sm:3px 3px 0 #05070e;
+  --shadow-press:2px 2px 0 #05070e;
+  --yellow-soft:#3d3210;
+  --coral-text:#fda4af;
+  --coral-soft:#3c1626;
+  --mint-text:#6ee7b7;
+  --mint-soft:#10352a;
+  --cobalt-text:#93c5fd;
+  --cobalt-soft:#172952;
+  --violet-text:#c4b5fd;
+  --violet-soft:#2b1e54;
+  --teal-text:#5eead4;
+  --teal-soft:#0f2f30;
+  --lv1-bg:#172952;
+  --lv1-ink:#bfdbfe;
+  --lv2-bg:#3b1d68;
+  --lv2-ink:#e9d5ff;
+}
+
+:root[data-theme="light"]{
+  color-scheme:light;
+}
+
+*{box-sizing:border-box}
+html{scroll-padding-top:86px;font-size:100%;overflow-x:clip}
+@media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+body{
+  margin:0;
+  font-family:"Segoe UI",system-ui,-apple-system,"Noto Sans TC","Microsoft JhengHei",sans-serif;
+  background-color:var(--bg);
+  background-image:radial-gradient(var(--dot) 1.25px,transparent 1.25px);
+  background-size:20px 20px;
+  color:var(--ink);
+  line-height:1.62;
+  overflow-x:clip;
+}
+
+a{color:var(--cobalt-text)}
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible,[tabindex]:focus-visible{
+  outline:3px solid var(--cobalt);
+  outline-offset:2px;
+}
+
+.skip-link{
+  position:fixed;left:-9999px;top:10px;z-index:200;
+  background:var(--yellow);color:var(--ink-on-yellow);
+  border:2.5px solid var(--border);box-shadow:var(--shadow-sm);
+  padding:10px 16px;border-radius:var(--radius-sm);font-weight:800;text-decoration:none;
+}
+.skip-link:focus-visible{left:12px}
+.wrap{max-width:1040px;margin:0 auto;padding:0 16px}
+h1,h2,h3,h4{line-height:1.28;margin:0 0 .45em;text-wrap:balance}
+p{margin:.5em 0}
+
+/* ---- Pure HTML Math Typography ---- */
+.math{font-family:"Cambria Math","Cambria","Times New Roman",serif;font-size:1.08em;white-space:nowrap}
+.math i,i.v{font-family:"Times New Roman",serif;font-style:italic}
+.frac{display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;margin:0 .12em;line-height:1.2;font-size:.95em}
+.frac>span{display:block;padding:0 .25em;text-align:center}
+.frac>span:first-child{border-bottom:1.5px solid currentColor}
+.sqrt{white-space:nowrap}
+.sqrt>span{border-top:1.5px solid currentColor;padding:0 .12em;margin-left:.05em}
+
+/* ---- Tactile Neo-Brutalist Buttons ---- */
+.btn,.nb-btn{
+  font:inherit;font-weight:800;font-size:.88rem;
+  display:inline-flex;align-items:center;justify-content:center;gap:6px;
+  min-height:44px;padding:8px 14px;
+  border-radius:var(--radius-sm);
+  border:2.5px solid var(--border);
+  background:var(--card);color:var(--ink);
+  box-shadow:var(--shadow-sm);
+  text-decoration:none;cursor:pointer;
+  transition:transform .12s ease,box-shadow .12s ease,background-color .12s ease;
+  white-space:nowrap;
+}
+.btn:hover:not(:disabled),.nb-btn:hover:not(:disabled){transform:translate(2px,2px);box-shadow:var(--shadow-press)}
+.btn:active:not(:disabled),.nb-btn:active:not(:disabled){transform:translate(3px,3px);box-shadow:0 0 0 var(--border)}
+.btn.sm,.nb-btn.compact{min-height:40px;padding:6px 11px;font-size:.82rem}
+.btn.yellow,.nb-btn.yellow{background:var(--yellow);color:var(--ink-on-yellow)}
+.btn.mint,.nb-btn.mint{background:var(--mint-bright);color:var(--ink-on-mint)}
+.btn.coral,.nb-btn.coral{background:var(--coral-btn);color:#ffffff}
+.btn.cobalt,.nb-btn.cobalt{background:var(--cobalt);color:#ffffff}
+.btn.violet,.nb-btn.violet{background:var(--violet);color:#ffffff}
+.btn.teal{background:var(--teal);color:#ffffff}
+.btn.ghost{background:var(--card);color:var(--ink)}
+
+@media (prefers-reduced-motion:reduce){
+  .btn,.nb-btn,.cp-link,.q-opt,.btn.chip{transition:none!important}
+  .btn:hover,.nb-btn:hover,.cp-link:hover,.q-opt:hover,.btn.chip:hover{transform:none!important}
+}
+
+/* ---- 1. Top Arcade Bar ---- */
+.arcade-bar{
+  position:sticky;top:0;z-index:45;
+  background:var(--nav-bg);
+  border-bottom:2.5px solid var(--border);
+}
+.arcade-in{
+  display:flex;align-items:center;justify-content:space-between;
+  gap:8px;padding:9px 0;flex-wrap:wrap;
+}
+.top-left{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.top-tools{display:flex;align-items:center;gap:7px;flex-wrap:wrap}
+.xp-pill{
+  display:inline-flex;align-items:center;gap:6px;
+  min-height:40px;padding:6px 12px;
+  background:var(--yellow);color:var(--ink-on-yellow);
+  border:2.5px solid var(--border);border-radius:var(--pill);
+  box-shadow:var(--shadow-sm);
+  font-size:.84rem;font-weight:900;font-variant-numeric:tabular-nums;
+  white-space:nowrap;
+}
+.xp-pill.cleared{background:var(--mint-bright);color:var(--ink-on-mint)}
+
+/* ---- 2. Quest Stage Hero ---- */
+.stage-hero{padding:22px 0 18px}
+.hero-card{
+  background:var(--card);
+  border:2.5px solid var(--border);
+  border-radius:var(--radius);
+  box-shadow:var(--shadow);
+  overflow:hidden;
+}
+.hero-banner{
+  background:linear-gradient(125deg,#be185d 0%,#7c3aed 100%);
+  color:#ffffff;
+  padding:20px 22px 18px;
+  border-bottom:2.5px solid var(--border);
+}
+.hero-stamps{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:8px}
+.stage-stamp{
+  background:var(--yellow);color:var(--ink-on-yellow);
+  border:2px solid #18181b;border-radius:var(--pill);
+  padding:3px 12px;font-size:.76rem;font-weight:900;letter-spacing:.05em;
+  text-transform:uppercase;
+}
+.slice-stamp{
+  background:#18181b;color:#f8fafc;
+  border:2px solid #facc15;border-radius:var(--pill);
+  padding:3px 11px;font-size:.74rem;font-weight:800;
+}
+.hero-banner h1{
+  font-size:1.85rem;font-weight:900;margin:0;color:#ffffff;
+}
+.hero-banner .zh{
+  display:inline-block;font-size:.72em;font-weight:700;
+  opacity:.95;margin-left:.35em;
+}
+.hero-lead{margin:8px 0 0;max-width:780px;font-size:.95rem;color:#fdf2f8}
+
+.hero-body{padding:16px 20px 18px;display:flex;flex-direction:column;gap:16px}
+
+/* Pi-Cat Tip Bubble */
+.picat-tip{
+  display:flex;align-items:center;gap:14px;
+  background:var(--surface-2);
+  border:2.5px solid var(--border);
+  border-radius:var(--radius-sm);
+  padding:12px 14px;
+}
+.picat-badge{
+  flex:0 0 auto;width:62px;height:62px;
+  background:var(--yellow);
+  border:2.5px solid var(--border);
+  border-radius:16px;
+  box-shadow:var(--shadow-sm);
+  display:grid;place-items:center;
+}
+.picat-copy{min-width:0;flex:1}
+.picat-label{
+  font-size:.74rem;font-weight:900;text-transform:uppercase;letter-spacing:.05em;
+  color:var(--coral-text);margin:0 0 2px;
+}
+.picat-text{margin:0;font-size:.92rem;font-weight:700;color:var(--ink)}
+.picat-zh{margin:2px 0 0;font-size:.84rem;font-weight:600;color:var(--muted)}
+
+/* 4-Checkpoint Stage Progress Bar */
+.cp-nav{display:flex;flex-direction:column;gap:8px}
+.cp-grid{
+  display:grid;
+  grid-template-columns:repeat(4,minmax(0,1fr));
+  gap:10px;
+}
+.cp-link{
+  display:flex;align-items:center;gap:8px;
+  min-height:48px;padding:8px 12px;
+  background:var(--surface-2);color:var(--ink);
+  border:2.5px solid var(--border);border-radius:var(--radius-sm);
+  box-shadow:var(--shadow-sm);text-decoration:none;
+  font-weight:800;font-size:.84rem;line-height:1.2;
+  transition:transform .12s ease,box-shadow .12s ease,background-color .12s ease;
+}
+.cp-link:hover{transform:translate(2px,2px);box-shadow:var(--shadow-press)}
+.cp-link.on{background:var(--yellow);color:var(--ink-on-yellow)}
+.cp-link.done{background:var(--mint-bright);color:var(--ink-on-mint)}
+.cp-num{
+  flex:0 0 auto;width:26px;height:26px;border-radius:8px;
+  border:2px solid var(--border);background:var(--card);color:var(--ink);
+  display:grid;place-items:center;font-size:.8rem;font-weight:900;
+}
+.cp-link.on .cp-num{background:#18181b;color:#facc15}
+.cp-link.done .cp-num{background:#18181b;color:#34d399}
+.cp-subrow{
+  display:flex;align-items:center;gap:8px;flex-wrap:wrap;
+  font-size:.8rem;font-weight:700;color:var(--muted);
+}
+.cp-mini-jump{
+  display:inline-flex;align-items:center;gap:4px;
+  padding:4px 10px;min-height:34px;
+  background:var(--surface-2);color:var(--ink);
+  border:2px solid var(--border);border-radius:var(--pill);
+  text-decoration:none;font-size:.78rem;font-weight:800;
+}
+.cp-mini-jump:hover{background:var(--cobalt-soft);color:var(--cobalt-text)}
+
+/* ---- 3. Section & Neo-Brutalist Content Cards with Top-Left Category Stamp Tabs ---- */
+main{padding:8px 0 56px}
+.sec-banner{
+  display:flex;align-items:center;gap:12px;flex-wrap:wrap;
+  background:var(--card);
+  border:2.5px solid var(--border);
+  border-radius:var(--radius);
+  box-shadow:var(--shadow);
+  padding:14px 18px;
+  margin-bottom:20px;
+}
+.sec-no{
+  background:var(--coral-btn);color:#ffffff;
+  border:2.5px solid var(--border);border-radius:12px;
+  box-shadow:var(--shadow-sm);
+  padding:5px 12px;font-weight:900;font-size:1.1rem;
+}
+.sec-banner h2{margin:0;font-size:1.35rem;font-weight:900}
+.sec-banner .obj{width:100%;margin:4px 0 0;font-size:.9rem;font-weight:600;color:var(--muted)}
+
+.sub-block{margin:26px 0}
+.sub-title{
+  display:flex;align-items:center;gap:10px;flex-wrap:wrap;
+  font-size:1.18rem;font-weight:900;margin:0 0 22px;
+}
+.sub-tag{
+  display:inline-grid;place-items:center;
+  width:34px;height:34px;border-radius:10px;
+  background:var(--cobalt);color:#ffffff;
+  border:2.5px solid var(--border);box-shadow:var(--shadow-sm);
+  font-size:.95rem;font-weight:900;
+}
+
+/* Stamped Neo-Brutalist Card */
+.quest-card{
+  position:relative;
+  background:var(--card);
+  border:2.5px solid var(--border);
+  border-radius:var(--radius);
+  box-shadow:var(--shadow);
+  padding:28px 20px 18px;
+  margin:28px 0 22px;
+}
+.stamp-tab{
+  position:absolute;top:-15px;left:16px;
+  display:inline-flex;align-items:center;gap:6px;
+  padding:4px 12px;
+  border:2.5px solid var(--border);
+  border-radius:10px;
+  box-shadow:var(--shadow-sm);
+  font-size:.76rem;font-weight:900;letter-spacing:.04em;text-transform:uppercase;
+}
+.quest-card.kind-concept{background:var(--cobalt-soft)}
+.quest-card.kind-concept .stamp-tab{background:var(--cobalt);color:#ffffff}
+.quest-card.kind-trap{background:var(--coral-soft)}
+.quest-card.kind-trap .stamp-tab{background:var(--coral-btn);color:#ffffff}
+.quest-card.kind-example{background:var(--surface-2)}
+.quest-card.kind-example .stamp-tab{background:var(--yellow);color:var(--ink-on-yellow)}
+.quest-card.kind-lab{background:var(--violet-soft)}
+.quest-card.kind-lab .stamp-tab{background:var(--violet);color:#ffffff}
+.quest-card.kind-ggb{background:var(--teal-soft)}
+.quest-card.kind-ggb .stamp-tab{background:var(--teal);color:#ffffff}
+.quest-card.kind-boss{background:var(--card)}
+.quest-card.kind-boss .stamp-tab{background:var(--yellow);color:var(--ink-on-yellow)}
+
+.card-h{font-size:1.08rem;font-weight:900;margin:0 0 8px;color:var(--ink)}
+
+/* ---- Responsive Sign Table (zero overflow at 390px) ---- */
+table.sign-table{
+  width:100%;border-collapse:separate;border-spacing:0;
+  margin:10px 0 4px;
+  background:var(--card);
+  border:2.5px solid var(--border);
+  border-radius:var(--radius-sm);
+  overflow:hidden;
+}
+table.sign-table th,table.sign-table td{
+  padding:10px 12px;
+  border-bottom:2px solid var(--border-soft);
+  text-align:left;vertical-align:middle;
+}
+table.sign-table th{
+  background:var(--yellow);color:var(--ink-on-yellow);
+  font-size:.82rem;font-weight:900;text-transform:uppercase;letter-spacing:.04em;
+  border-bottom:2.5px solid var(--border);
+}
+table.sign-table tbody tr:last-child td{border-bottom:0}
+table.sign-table td.sign-cell{text-align:center;width:72px}
+.sign-pill{
+  display:inline-grid;place-items:center;
+  min-width:44px;height:36px;padding:0 8px;
+  background:var(--surface-2);color:var(--ink);
+  border:2px solid var(--border);border-radius:10px;
+  font-weight:900;font-size:1.18rem;
+}
+
+@media (max-width:640px){
+  table.sign-table,table.sign-table thead,table.sign-table tbody,table.sign-table tr,table.sign-table td{
+    display:block;width:100%;
+  }
+  table.sign-table thead{
+    position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;
+  }
+  table.sign-table{border:0;background:transparent;overflow:visible}
+  table.sign-table tbody{display:flex;flex-direction:column;gap:10px}
+  table.sign-table tr{
+    background:var(--card);
+    border:2.5px solid var(--border);
+    border-radius:var(--radius-sm);
+    box-shadow:var(--shadow-sm);
+    padding:10px 12px;
+  }
+  table.sign-table td{
+    border:0;padding:4px 0;text-align:left;
+    display:flex;align-items:baseline;justify-content:space-between;gap:10px;
+  }
+  table.sign-table td.sign-cell{
+    width:100%;text-align:left;justify-content:flex-start;
+    padding-bottom:6px;margin-bottom:4px;border-bottom:2px dashed var(--border-soft);
+  }
+  table.sign-table td[data-label]::before{
+    content:attr(data-label);
+    font-size:.74rem;font-weight:900;text-transform:uppercase;letter-spacing:.04em;
+    color:var(--muted);flex:0 0 auto;
+  }
+  table.sign-table td[data-label] .cell-val{text-align:right}
+}
+
+/* ---- Open Circle vs Solid Dot Visual Chips ---- */
+.dot-compare{
+  display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:10px 0 12px;
+}
+.dot-box{
+  background:var(--card);border:2.5px solid var(--border);border-radius:var(--radius-sm);
+  box-shadow:var(--shadow-sm);padding:12px 14px;
+}
+.dot-box-head{display:flex;align-items:center;gap:8px;font-weight:900;font-size:.95rem;margin-bottom:4px}
+.dot-sym{
+  width:28px;height:28px;border-radius:999px;border:3px solid var(--coral-btn);
+  display:inline-block;flex:0 0 auto;background:#ffffff;
+}
+.dot-sym.solid{background:var(--coral-btn)}
+
+/* ---- Worked Example & Details Hint ---- */
+.quest-card ol,.quest-card ul{margin:8px 0;padding-left:1.35em}
+.quest-card li{margin:5px 0}
+details.hint{
+  margin-top:12px;
+  background:var(--card);
+  border:2.5px solid var(--border);
+  border-radius:var(--radius-sm);
+  box-shadow:var(--shadow-sm);
+  overflow:hidden;
+}
+details.hint summary{
+  list-style:none;cursor:pointer;
+  min-height:46px;padding:10px 14px;
+  display:flex;align-items:center;justify-content:space-between;gap:8px;
+  font-weight:900;font-size:.9rem;
+  background:var(--yellow);color:var(--ink-on-yellow);
+}
+details.hint summary::-webkit-details-marker{display:none}
+details.hint summary::after{
+  content:"+";font-size:1.1rem;font-weight:900;
+  width:26px;height:26px;border-radius:7px;
+  border:2px solid #18181b;background:#ffffff;color:#18181b;
+  display:inline-grid;place-items:center;flex:0 0 auto;
+}
+details.hint[open] summary{border-bottom:2.5px solid var(--border)}
+details.hint[open] summary::after{content:"\2212";background:var(--mint-bright)}
+details.hint .hint-body{padding:12px 16px}
+@media (prefers-reduced-motion:no-preference){
+  details.hint::details-content{interpolate-size:allow-keywords;block-size:0;overflow:clip;transition:block-size .22s ease,content-visibility .22s allow-discrete}
+  details.hint[open]::details-content{block-size:auto}
+}
+
+.mini-nl{
+  width:100%;max-width:400px;height:auto;
+  background:#ffffff;
+  border:2.5px solid var(--border);
+  border-radius:var(--radius-sm);
+  box-shadow:var(--shadow-sm);
+  display:block;margin:10px 0;
+}
+
+/* ---- Interactive Lab (Exploration 3.1) ---- */
+.controls{
+  display:flex;flex-wrap:wrap;gap:12px 16px;align-items:center;
+  margin:12px 0;
+  background:var(--card);
+  border:2.5px solid var(--border);
+  border-radius:var(--radius-sm);
+  padding:12px 14px;
+}
+.btn-group{display:flex;flex-wrap:wrap;gap:8px}
+.btn.chip{
+  min-height:44px;min-width:64px;padding:8px 14px;
+  border-radius:var(--radius-sm);
+  background:var(--surface-2);color:var(--ink);
+  font-size:.95rem;font-weight:900;
+}
+.btn.chip.on{background:var(--coral-btn);color:#ffffff}
+.slider{
+  display:flex;align-items:center;gap:10px;
+  min-height:44px;font-size:.9rem;font-weight:800;
+  flex:1 1 220px;min-width:0;
+}
+.sl-lab{white-space:nowrap}
+.slider input[type=range]{
+  flex:1;min-width:90px;max-width:190px;height:28px;
+  accent-color:var(--violet);cursor:pointer;
+}
+.sl-val{
+  min-width:2.8em;text-align:center;
+  background:var(--yellow);color:var(--ink-on-yellow);
+  border:2px solid var(--border);border-radius:8px;
+  padding:2px 7px;font-weight:900;font-variant-numeric:tabular-nums;
+}
+
+.stage{
+  margin:12px 0;
+  display:grid;
+  grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);
+  gap:14px;align-items:start;
+}
+.stage svg{
+  width:100%;height:auto;display:block;
+  background:#ffffff;color:#18181b;
+  border:2.5px solid var(--border);
+  border-radius:var(--radius-sm);
+  box-shadow:var(--shadow-sm);
+  touch-action:none;user-select:none;-webkit-user-select:none;
+}
+.stage .side{min-width:0}
+.readout{
+  background:var(--card);
+  border:2.5px solid var(--border);
+  border-radius:var(--radius-sm);
+  box-shadow:var(--shadow-sm);
+  padding:12px 14px;
+  font-size:.92rem;font-variant-numeric:tabular-nums;
+}
+.badge-ok{
+  display:inline-block;padding:3px 10px;border-radius:var(--pill);
+  border:2px solid var(--border);
+  background:var(--mint-bright);color:var(--ink-on-mint);
+  font-size:.82rem;font-weight:900;
+}
+.badge-bad{
+  display:inline-block;padding:3px 10px;border-radius:var(--pill);
+  border:2px solid var(--border);
+  background:var(--coral-btn);color:#ffffff;
+  font-size:.82rem;font-weight:900;
+}
+.phrase-list{margin:6px 0 0;padding-left:1.2em;font-size:.88rem}
+.drag{cursor:grab}
+.dragging{cursor:grabbing}
+
+.think-box{
+  margin-top:12px;
+  display:flex;align-items:flex-start;gap:12px;
+  background:var(--card);
+  border:2.5px solid var(--border);
+  border-radius:var(--radius-sm);
+  padding:12px 14px;
+}
+.think-ico{
+  flex:0 0 auto;width:42px;height:42px;border-radius:12px;
+  background:var(--yellow);border:2px solid var(--border);
+  display:grid;place-items:center;
+}
+.think-title{font-size:.8rem;font-weight:900;text-transform:uppercase;letter-spacing:.04em;color:var(--violet-text);margin:0 0 2px}
+.think-box p{margin:0;font-size:.92rem}
+
+/* ---- GeoGebra Card ---- */
+.ggb-head{display:flex;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:6px}
+.ggb-badge{
+  background:var(--teal);color:#ffffff;
+  border:2px solid var(--border);border-radius:8px;
+  padding:2px 8px;font-size:.74rem;font-weight:900;text-transform:uppercase;
+}
+.ggb-by{color:var(--muted);font-size:.86rem;font-weight:700}
+.ggb-task{font-size:.94rem}
+.ggb-actions{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-top:10px}
+.ggb-note{color:var(--muted);font-size:.82rem;font-weight:700}
+.ggb-frame{
+  margin-top:12px;overflow:hidden;background:#ffffff;
+  border:2.5px solid var(--border);border-radius:var(--radius-sm);
+  box-shadow:var(--shadow-sm);
+  position:relative;max-width:100%;
+}
+.ggb-frame iframe{display:block;border:0;max-width:none;transform-origin:0 0}
+.ggb-scale-note{font-size:.8rem;font-weight:700;color:var(--muted);margin-top:6px}
+
+/* ---- Boss Quick Check Quiz ---- */
+.boss-top-bar{
+  display:flex;align-items:center;justify-content:space-between;
+  gap:10px;flex-wrap:wrap;margin-bottom:8px;
+}
+.boss-sub{margin:0;font-size:.9rem;font-weight:700;color:var(--muted)}
+.quiz-head{display:none}
+.q-item{
+  background:var(--surface-2);
+  border:2.5px solid var(--border);
+  border-radius:var(--radius-sm);
+  box-shadow:var(--shadow-sm);
+  padding:14px 16px;
+  margin-top:14px;
+}
+.q-item.done{background:var(--mint-soft)}
+.q-top{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:6px}
+.q-no{
+  font-weight:900;font-size:.86rem;
+  background:var(--card);color:var(--ink);
+  border:2px solid var(--border);border-radius:8px;
+  padding:2px 9px;
+}
+.q-item.done .q-no{background:var(--mint-bright);color:var(--ink-on-mint)}
+.q-item.done .q-no::after{content:" \2714 +25 XP"}
+.lv{
+  font-size:.74rem;font-weight:900;
+  border:2px solid var(--border);border-radius:var(--pill);
+  padding:2px 9px;
+}
+.lv1{background:var(--lv1-bg);color:var(--lv1-ink)}
+.lv2{background:var(--lv2-bg);color:var(--lv2-ink)}
+.q-text{font-size:.98rem;font-weight:700}
+
+/* Chunky Arcade Keycap Answer Buttons */
+.q-opts{
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:10px;margin-top:12px;
+}
+.q-opt{
+  font:inherit;font-weight:700;text-align:left;
+  display:flex;gap:10px;align-items:center;
+  min-height:50px;padding:10px 12px;
+  background:var(--card);color:var(--ink);
+  border:2.5px solid var(--border);border-radius:var(--radius-sm);
+  box-shadow:var(--shadow-sm);cursor:pointer;
+  transition:transform .1s ease,box-shadow .1s ease,background-color .12s ease;
+}
+.q-opt:hover:not(:disabled){transform:translate(2px,2px);box-shadow:var(--shadow-press);background:var(--yellow-soft)}
+.q-opt:active:not(:disabled){transform:translate(3px,3px);box-shadow:0 0 0 var(--border)}
+.q-opt:disabled{cursor:default}
+.q-letter{
+  flex:0 0 auto;width:32px;height:32px;border-radius:8px;
+  border:2px solid var(--border);
+  box-shadow:2px 2px 0 var(--border);
+  background:var(--yellow);color:var(--ink-on-yellow);
+  display:grid;place-items:center;font-weight:900;font-size:.9rem;
+}
+.q-opt.right{background:var(--mint-soft);border-color:var(--border)}
+.q-opt.right .q-letter{background:var(--mint-bright);color:var(--ink-on-mint)}
+.q-opt.wrong{background:var(--coral-soft);opacity:.86}
+.q-opt.wrong .q-letter{background:var(--coral-btn);color:#ffffff}
+
+.q-fb{margin-top:10px;font-weight:900;font-size:.92rem}
+.q-fb.ok{color:var(--mint-text)}
+.q-fb.bad{color:var(--coral-text)}
+.q-show{margin-top:8px}
+.q-sol{
+  margin-top:10px;
+  background:var(--card);
+  border:2px solid var(--border);
+  border-left:6px solid var(--mint);
+  border-radius:var(--radius-sm);
+  padding:10px 14px;font-size:.92rem;
+}
+
+/* Celebratory Stage Clear Banner */
+.stage-clear{
+  margin-top:18px;
+  background:var(--yellow);color:var(--ink-on-yellow);
+  border:3px solid #18181b;
+  border-radius:var(--radius);
+  box-shadow:6px 6px 0 #18181b;
+  padding:18px 20px;
+  display:flex;align-items:center;justify-content:space-between;
+  gap:16px;flex-wrap:wrap;
+}
+.stage-clear[hidden]{display:none}
+.clear-left{display:flex;align-items:center;gap:14px;flex:1 1 280px}
+.clear-cat{
+  flex:0 0 auto;width:70px;height:70px;
+  background:#fffdf6;border:2.5px solid #18181b;border-radius:18px;
+  box-shadow:3px 3px 0 #18181b;display:grid;place-items:center;
+}
+.clear-kicker{
+  display:inline-block;
+  background:#18181b;color:#facc15;
+  border-radius:var(--pill);padding:2px 10px;
+  font-size:.74rem;font-weight:900;letter-spacing:.05em;text-transform:uppercase;
+}
+.clear-title{margin:6px 0 2px;font-size:1.22rem;font-weight:900;color:#18181b}
+.clear-sub{margin:0;font-size:.9rem;font-weight:700;color:#27272a}
+.clear-actions{display:flex;gap:8px;flex-wrap:wrap}
+.stage-clear .nb-btn{border-color:#18181b;box-shadow:3px 3px 0 #18181b}
+
+/* Footer & Error Box */
+footer{
+  border-top:2.5px solid var(--border);
+  background:var(--card);
+  padding:18px 0;font-size:.86rem;font-weight:600;color:var(--muted);
+}
+.foot-in{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+#mx-errors{
+  position:fixed;bottom:10px;left:10px;right:10px;
+  background:var(--coral-btn);color:#ffffff;
+  border:2.5px solid #18181b;border-radius:10px;
+  padding:8px 12px;font:13px monospace;z-index:99;
+}
+
+/* ---- Responsive (390px phone -> desktop) ---- */
+@media (max-width:780px){
+  .stage{grid-template-columns:1fr}
+  .cp-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (max-width:600px){
+  .wrap{padding:0 12px}
+  .hero-banner{padding:16px 14px}
+  .hero-banner h1{font-size:1.45rem}
+  .hero-body{padding:14px}
+  .picat-tip{flex-direction:column;align-items:flex-start}
+  .dot-compare{grid-template-columns:1fr}
+  .quest-card{padding:26px 14px 16px}
+  .q-opts{grid-template-columns:1fr}
+  .nb-btn.compact,.btn.sm{padding:6px 9px;font-size:.8rem}
+}
+</style>
+</head>
+<body data-chapter="mockup-b-s3-ch03">
+<a class="skip-link" href="#main-content">Skip to stage content 跳至課文內容</a>
+
+<!-- 1. TOP ARCADE BAR -->
+<header class="arcade-bar">
+  <div class="wrap arcade-in">
+    <div class="top-left">
+      <a class="nb-btn yellow compact" href="./index.html#s3">&larr; World Map 地圖</a>
+      <span class="xp-pill" id="mx-prog">0/4 &middot; 0 XP</span>
+    </div>
+    <div class="top-tools">
+      <button class="nb-btn compact" type="button" data-fs="-1" title="Smaller text" aria-label="Decrease text size">A&minus;</button>
+      <button class="nb-btn compact" type="button" data-fs="1" title="Larger text (projector)" aria-label="Increase text size">A+</button>
+      <button class="nb-btn compact" type="button" id="mx-theme" title="Switch theme (Auto / Light / Dark)" aria-label="Switch color theme">Theme: Auto</button>
+      <a class="nb-btn compact" href="../design-a-bento-glow/s3-ch03.html">&larr; Try Design A</a>
+    </div>
+  </div>
+</header>
+
+<!-- 2. QUEST STAGE HERO -->
+<section class="stage-hero" aria-label="Stage overview and checkpoints">
+  <div class="wrap">
+    <div class="hero-card">
+      <div class="hero-banner">
+        <div class="hero-stamps">
+          <span class="stage-stamp">WORLD 3 &middot; BOOK 3A &middot; STAGE 3-3</span>
+          <span class="slice-stamp">Mockup B &middot; Section 3.1 Playable Slice</span>
+        </div>
+        <h1>Linear Inequalities in One Unknown <span class="zh">一元一次不等式</span></h1>
+        <p class="hero-lead">Translate real-world rules like <em>at least</em> and <em>at most</em> into inequalities, master open circles vs solid dots on a number line, and clear the Section 3.1 Boss Quiz to earn +100 XP!</p>
+      </div>
+
+      <div class="hero-body">
+        <!-- Pi-Cat Mascot Tip Bubble -->
+        <div class="picat-tip">
+          <div class="picat-badge">
+            <svg width="52" height="52" viewBox="0 0 96 96" role="img" aria-label="Pi-Cat math mascot">
+              <polygon points="18,40 22,12 42,26" fill="#fffdf6" stroke="#18181b" stroke-width="4" stroke-linejoin="round"/>
+              <polygon points="24,33 26,19 36,27" fill="#fb7185"/>
+              <polygon points="78,40 74,12 54,26" fill="#fffdf6" stroke="#18181b" stroke-width="4" stroke-linejoin="round"/>
+              <polygon points="72,33 70,19 60,27" fill="#fb7185"/>
+              <rect x="14" y="24" width="68" height="58" rx="26" fill="#fffdf6" stroke="#18181b" stroke-width="4"/>
+              <rect x="35" y="29" width="26" height="16" rx="8" fill="#2563eb" stroke="#18181b" stroke-width="2.5"/>
+              <text x="48" y="41" text-anchor="middle" font-size="13" font-weight="900" fill="#ffffff" font-family="Georgia,serif">&pi;</text>
+              <circle cx="33" cy="56" r="5.5" fill="#18181b"/>
+              <circle cx="31.5" cy="54" r="2" fill="#ffffff"/>
+              <circle cx="63" cy="56" r="5.5" fill="#18181b"/>
+              <circle cx="61.5" cy="54" r="2" fill="#ffffff"/>
+              <polygon points="48,59 44,64 52,64" fill="#f43f5e"/>
+              <path d="M40 68 Q44 73 48 68 Q52 73 56 68" fill="none" stroke="#18181b" stroke-width="2.8" stroke-linecap="round"/>
+            </svg>
+          </div>
+          <div class="picat-copy">
+            <p class="picat-label">Pi-Cat 數喵 Tip 小貼士</p>
+            <p class="picat-text">Always check the boundary! Use an open circle (&#9675;) when the boundary is excluded (<span class="math">&gt;, &lt;</span>) and a solid dot (&#9679;) when it is included (<span class="math">&ge;, &le;</span>).</p>
+            <p class="picat-zh">記住檢查邊界點：空心圓（&#9675;）代表唔包邊界，實心點（&#9679;）代表包埋邊界！慢慢探索，答錯冇扣分！</p>
+          </div>
+        </div>
+
+        <!-- 4-Checkpoint Stage Progress Bar -->
+        <nav class="cp-nav" aria-label="Stage checkpoints">
+          <div class="cp-grid" id="cp-grid">
+            <a class="cp-link on" href="#s3-1a" data-cp="s3-1a"><span class="cp-num">1</span><span>Concept 概念</span></a>
+            <a class="cp-link" href="#ex31-card" data-cp="ex31-card"><span class="cp-num">2</span><span>Lab 實驗</span></a>
+            <a class="cp-link" href="#ggb-card" data-cp="ggb-card"><span class="cp-num">3</span><span>GeoGebra</span></a>
+            <a class="cp-link" href="#quiz-card" data-cp="quiz-card" id="cp-boss"><span class="cp-num">4</span><span>Boss Quiz 挑戰</span></a>
+          </div>
+          <div class="cp-subrow">
+            <span>Quick jumps 快速跳轉:</span>
+            <a class="cp-mini-jump" href="#s3-1a">3.1A Signs 不等號</a>
+            <a class="cp-mini-jump" href="#s3-1b">3.1B Number Line 數線</a>
+            <a class="cp-mini-jump" href="#ex31-card">Exploration 3.1</a>
+            <a class="cp-mini-jump" href="#ggb-card">gMath Applet</a>
+            <a class="cp-mini-jump" href="#quiz-card">q3-1 (+100 XP)</a>
+          </div>
+        </nav>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 3. FULL WORKING CONTENT SLICE -->
+<main class="wrap" id="main-content" tabindex="-1">
+
+  <section id="s3-1" aria-labelledby="s3-1-heading">
+    <div class="sec-banner">
+      <span class="sec-no">3.1</span>
+      <h2 id="s3-1-heading">Concepts of Inequalities <span style="color:var(--muted);font-weight:800;font-size:.82em">不等式的概念</span></h2>
+      <p class="obj">Objective: Understand inequality signs, translate common verbal phrases into inequalities, and represent solutions accurately on a number line.</p>
+    </div>
+
+    <!-- ===== SUB-SECTION 3.1A ===== -->
+    <div class="sub-block" id="s3-1a">
+      <h3 class="sub-title"><span class="sub-tag">A</span> Inequality Signs and Translating Phrases <span style="color:var(--muted);font-size:.85em">不等號與文字轉譯</span></h3>
+
+      <!-- Card 1: Concept 3.1A -->
+      <div class="quest-card kind-concept">
+        <span class="stamp-tab">&#128161; CONCEPT 概念</span>
+        <h4 class="card-h">Key idea &mdash; Five inequality signs</h4>
+        <p>When two expressions are not necessarily equal, we compare them using <b>inequality signs</b>:</p>
+        <table class="sign-table">
+          <thead>
+            <tr><th>Sign</th><th>Meaning</th><th>Common Verbal Phrases</th><th>Example</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="sign-cell"><span class="sign-pill"><span class="math">&gt;</span></span></td>
+              <td data-label="Meaning"><span class="cell-val">is greater than</span></td>
+              <td data-label="Phrases"><span class="cell-val">exceeds, more than, above, over</span></td>
+              <td data-label="Example"><span class="cell-val"><span class="math"><i>x</i> &gt; 5</span></span></td>
+            </tr>
+            <tr>
+              <td class="sign-cell"><span class="sign-pill"><span class="math">&lt;</span></span></td>
+              <td data-label="Meaning"><span class="cell-val">is less than</span></td>
+              <td data-label="Phrases"><span class="cell-val">smaller than, below, under, fewer than</span></td>
+              <td data-label="Example"><span class="cell-val"><span class="math"><i>x</i> &lt; 10</span></span></td>
+            </tr>
+            <tr>
+              <td class="sign-cell"><span class="sign-pill"><span class="math">&ge;</span></span></td>
+              <td data-label="Meaning"><span class="cell-val">is greater than or equal to</span></td>
+              <td data-label="Phrases"><span class="cell-val"><b>at least</b>, <b>not less than</b>, minimum, no fewer than</span></td>
+              <td data-label="Example"><span class="cell-val"><span class="math"><i>x</i> &ge; 18</span></span></td>
+            </tr>
+            <tr>
+              <td class="sign-cell"><span class="sign-pill"><span class="math">&le;</span></span></td>
+              <td data-label="Meaning"><span class="cell-val">is less than or equal to</span></td>
+              <td data-label="Phrases"><span class="cell-val"><b>at most</b>, <b>not more than</b>, not greater than, maximum, up to</span></td>
+              <td data-label="Example"><span class="cell-val"><span class="math"><i>x</i> &le; 12</span></span></td>
+            </tr>
+            <tr>
+              <td class="sign-cell"><span class="sign-pill"><span class="math">&ne;</span></span></td>
+              <td data-label="Meaning"><span class="cell-val">is not equal to</span></td>
+              <td data-label="Phrases"><span class="cell-val">differs from, is other than</span></td>
+              <td data-label="Example"><span class="cell-val"><span class="math"><i>x</i> &ne; 0</span></span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <!-- Card 2: Trap Alert -->
+      <div class="quest-card kind-trap">
+        <span class="stamp-tab">&#9888; TRAP ALERT 陷阱</span>
+        <h4 class="card-h">Watch out for &ldquo;not less than&rdquo; vs &ldquo;less than&rdquo;!</h4>
+        <p>&ldquo;Not less than 10&rdquo; means 10 or above (<span class="math"><i>x</i> &ge; 10</span>), whereas &ldquo;not more than 10&rdquo; means 10 or below (<span class="math"><i>x</i> &le; 10</span>). Always ask: <i>Is the boundary value itself allowed?</i></p>
+        <p style="font-size:.88rem;color:var(--muted);margin-bottom:0"><b>中英關鍵字提示：</b>「不少於 / 至少」= <span class="math">&ge;</span>；「不多於 / 至多」= <span class="math">&le;</span>。</p>
+      </div>
+
+      <!-- Card 3: Worked Example 3.1A -->
+      <div class="quest-card kind-example">
+        <span class="stamp-tab">&#9998; WORKED QUEST 例題</span>
+        <h4 class="card-h">Worked Example 3.1A &nbsp;&middot;&nbsp; Translating phrases into inequalities</h4>
+        <p>Represent each statement by an inequality:</p>
+        <ol>
+          <li>The speed <span class="math"><i>v</i></span> km/h of a car on a highway <b>exceeds</b> 80 km/h.</li>
+          <li>To join a ride, a child&rsquo;s height <span class="math"><i>h</i></span> cm must be <b>at least</b> 120 cm.</li>
+          <li>The total mass <span class="math"><i>m</i></span> kg of luggage is <b>not more than</b> 23 kg.</li>
+          <li>Five times a number <span class="math"><i>n</i></span> subtracted from 12 is <b>less than</b> 2.</li>
+        </ol>
+        <details class="hint">
+          <summary>Unlock Solution 解鎖題解</summary>
+          <div class="hint-body">
+            <ol>
+              <li>&ldquo;Exceeds 80&rdquo; means strictly greater than 80: <span class="math"><b><i>v</i> &gt; 80</b></span>.</li>
+              <li>&ldquo;At least 120&rdquo; means 120 is included as the minimum: <span class="math"><b><i>h</i> &ge; 120</b></span>.</li>
+              <li>&ldquo;Not more than 23&rdquo; means 23 is the maximum allowed: <span class="math"><b><i>m</i> &le; 23</b></span>.</li>
+              <li>&ldquo;5<i>n</i> subtracted from 12&rdquo; is <span class="math">12 &minus; 5<i>n</i></span>, so <span class="math"><b>12 &minus; 5<i>n</i> &lt; 2</b></span>.</li>
+            </ol>
+          </div>
+        </details>
+      </div>
+    </div>
+
+    <!-- ===== SUB-SECTION 3.1B ===== -->
+    <div class="sub-block" id="s3-1b">
+      <h3 class="sub-title"><span class="sub-tag">B</span> Graphical Representation on a Number Line <span style="color:var(--muted);font-size:.85em">數線圖像表示</span></h3>
+
+      <!-- Card 4: Concept 3.1B -->
+      <div class="quest-card kind-concept">
+        <span class="stamp-tab">&#128161; CONCEPT 概念</span>
+        <h4 class="card-h">Key idea &mdash; Open circle vs Solid dot</h4>
+        <p>Every solution of a linear inequality in <span class="math"><i>x</i></span> can be drawn on a number line using two rules:</p>
+        <div class="dot-compare">
+          <div class="dot-box">
+            <div class="dot-box-head"><span class="dot-sym" aria-hidden="true"></span><span>Open Circle (&#9675;) 空心圓</span></div>
+            <p style="margin:0;font-size:.9rem">Use for <span class="math">&gt;</span> or <span class="math">&lt;</span> &mdash; boundary <span class="math"><i>k</i></span> is <b>excluded 唔包</b>.</p>
+          </div>
+          <div class="dot-box">
+            <div class="dot-box-head"><span class="dot-sym solid" aria-hidden="true"></span><span>Solid Dot (&#9679;) 實心點</span></div>
+            <p style="margin:0;font-size:.9rem">Use for <span class="math">&ge;</span> or <span class="math">&le;</span> &mdash; boundary <span class="math"><i>k</i></span> is <b>included 包埋</b>.</p>
+          </div>
+        </div>
+        <ul>
+          <li><b>Boundary mark at <span class="math"><i>k</i></span>:</b> Open circle (<span class="math">&#9675;</span>) for <span class="math">&gt;, &lt;</span>; solid dot (<span class="math">&#9679;</span>) for <span class="math">&ge;, &le;</span>.</li>
+          <li><b>Vertical riser &amp; arrow direction:</b> Draw a short vertical segment up from <span class="math"><i>k</i></span>, then an arrow pointing <b>right</b> for <span class="math">&gt;</span> or <span class="math">&ge;</span> (larger values) and <b>left</b> for <span class="math">&lt;</span> or <span class="math">&le;</span> (smaller values).</li>
+        </ul>
+      </div>
+
+      <!-- Card 5: Working Exploration 3.1 (ex31a) -->
+      <div class="quest-card kind-lab" id="ex31-card">
+        <span class="stamp-tab">&#128300; INTERACTIVE LAB 互動實驗</span>
+        <h4 class="card-h">Exploration 3.1 &nbsp;&middot;&nbsp; Inequality Phrase &amp; Number-Line Graph Explorer</h4>
+        <p>Toggle the inequality sign (<span class="math">&gt;, &lt;, &ge;, &le;</span>), drag the boundary point <span class="math"><i>k</i></span> on the number line (or use the slider), and test integer candidates <span class="math"><i>t</i></span> to see when the boundary is included.</p>
+        <div class="controls" id="ex31a-ctl"></div>
+        <div class="stage">
+          <svg id="ex31a-svg" viewBox="0 0 600 250" aria-label="Interactive number line explorer for inequalities"></svg>
+          <div class="side">
+            <div class="readout" id="ex31a-out"></div>
+          </div>
+        </div>
+        <div class="think-box">
+          <div class="think-ico" aria-hidden="true">
+            <svg width="28" height="28" viewBox="0 0 64 64">
+              <polygon points="10,24 14,6 28,16" fill="#fffdf6" stroke="#18181b" stroke-width="4" stroke-linejoin="round"/>
+              <polygon points="54,24 50,6 36,16" fill="#fffdf6" stroke="#18181b" stroke-width="4" stroke-linejoin="round"/>
+              <rect x="8" y="16" width="48" height="40" rx="18" fill="#fffdf6" stroke="#18181b" stroke-width="4"/>
+              <rect x="23" y="19" width="18" height="12" rx="6" fill="#2563eb" stroke="#18181b" stroke-width="2.5"/>
+              <text x="32" y="29" text-anchor="middle" font-size="10" font-weight="900" fill="#ffffff">&pi;</text>
+              <circle cx="22" cy="39" r="3.5" fill="#18181b"/>
+              <circle cx="42" cy="39" r="3.5" fill="#18181b"/>
+              <polygon points="32,42 29,46 35,46" fill="#f43f5e"/>
+            </svg>
+          </div>
+          <div>
+            <p class="think-title">Pi-Cat Think 動腦想</p>
+            <p>Set <span class="math"><i>k</i> = 2</span> and test <span class="math"><i>t</i> = 2</span>. Now switch between <span class="math"><i>x</i> &gt; 2</span> and <span class="math"><i>x</i> &ge; 2</span>. Why does the test dot at <span class="math"><i>t</i> = 2</span> turn from red (&cross;) to green (&check;)? What happens to all integers to the right of 2?</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Card 6: Worked Example 3.1B -->
+      <div class="quest-card kind-example">
+        <span class="stamp-tab">&#9998; WORKED QUEST 例題</span>
+        <h4 class="card-h">Worked Example 3.1B &nbsp;&middot;&nbsp; Drawing and reading number-line graphs</h4>
+        <p>(a) Represent <span class="math"><i>x</i> &le; 2.5</span> on a number line.<br>
+           (b) Write down the inequality represented by the number line below.</p>
+        <svg class="mini-nl" viewBox="0 0 360 90" aria-label="Number line with open circle at minus 1 and arrow pointing right">
+          <line x1="20" y1="62" x2="340" y2="62" stroke="#475569" stroke-width="2"></line>
+          <polygon points="344,62 335,57 335,67" fill="#475569"></polygon>
+          <line x1="60" y1="57" x2="60" y2="67" stroke="#475569" stroke-width="1.5"></line><text x="60" y="82" text-anchor="middle" font-size="12" fill="#475569">&minus;3</text>
+          <line x1="110" y1="57" x2="110" y2="67" stroke="#475569" stroke-width="1.5"></line><text x="110" y="82" text-anchor="middle" font-size="12" fill="#475569">&minus;2</text>
+          <line x1="160" y1="57" x2="160" y2="67" stroke="#475569" stroke-width="1.5"></line><text x="160" y="82" text-anchor="middle" font-size="12" fill="#475569">&minus;1</text>
+          <line x1="210" y1="57" x2="210" y2="67" stroke="#475569" stroke-width="1.5"></line><text x="210" y="82" text-anchor="middle" font-size="12" fill="#475569">0</text>
+          <line x1="260" y1="57" x2="260" y2="67" stroke="#475569" stroke-width="1.5"></line><text x="260" y="82" text-anchor="middle" font-size="12" fill="#475569">1</text>
+          <line x1="310" y1="57" x2="310" y2="67" stroke="#475569" stroke-width="1.5"></line><text x="310" y="82" text-anchor="middle" font-size="12" fill="#475569">2</text>
+          <line x1="160" y1="56" x2="160" y2="26" stroke="#be185d" stroke-width="3"></line>
+          <line x1="160" y1="26" x2="328" y2="26" stroke="#be185d" stroke-width="3"></line>
+          <polygon points="335,26 325,21 325,31" fill="#be185d"></polygon>
+          <circle cx="160" cy="62" r="6" fill="#ffffff" stroke="#be185d" stroke-width="2.5"></circle>
+        </svg>
+        <details class="hint">
+          <summary>Unlock Solution 解鎖題解</summary>
+          <div class="hint-body">
+            <p>(a) Draw a <b>solid dot (<span class="math">&#9679;</span>)</b> at <span class="math">2.5</span> (halfway between 2 and 3), a vertical riser upwards, and an arrow pointing <b>left</b>.</p>
+            <p>(b) The open circle (<span class="math">&#9675;</span>) is at <span class="math">&minus;1</span> (excluded) and the arrow points right (greater values), so the inequality is <span class="math"><b><i>x</i> &gt; &minus;1</b></span>.</p>
+          </div>
+        </details>
+      </div>
+
+      <!-- Card 7: Working GeoGebra Card -->
+      <div class="quest-card kind-ggb" id="ggb-card">
+        <span class="stamp-tab">&#128208; GEOGEBRA</span>
+        <div class="ggb-card" data-ggb="TueVI2Fj" data-w="1000" data-h="690" data-title="Inequalities and Number Line" data-author="Alex CHIK (gMath)">
+          <p>Test different inequality signs and boundary values on the gMath number line, and observe how open/solid endpoints match the symbolic statement.</p>
+        </div>
+      </div>
+
+      <!-- Card 8: Working Boss Quick Check (q3-1) -->
+      <div class="quest-card kind-boss" id="quiz-card">
+        <span class="stamp-tab">&#9733; BOSS CHECK 挑戰 +100 XP</span>
+        <div class="boss-top-bar">
+          <div>
+            <h4 class="card-h" style="margin-bottom:2px">Section 3.1 Boss Quick Check 關卡挑戰</h4>
+            <p class="boss-sub">Solve all 4 questions (+25 XP each) to clear Stage 3-3 and unlock the <b>Inequality Boss</b> badge!</p>
+          </div>
+          <button class="nb-btn compact" id="reset-quiz-btn" type="button">&#8635; Reset Demo Quiz 重設</button>
+        </div>
+
+        <div data-quiz="q3-1"></div>
+
+        <!-- Celebratory Stage Clear Banner -->
+        <div class="stage-clear" id="stage-clear-banner" role="status" aria-live="polite" hidden>
+          <div class="clear-left">
+            <div class="clear-cat" aria-hidden="true">
+              <svg width="58" height="58" viewBox="0 0 96 96">
+                <path d="M12 16 L14 10 L16 16 L22 18 L16 20 L14 26 L12 20 L6 18 Z" fill="#facc15" stroke="#18181b" stroke-width="2" stroke-linejoin="round"/>
+                <path d="M82 14 L84 8 L86 14 L92 16 L86 18 L84 24 L82 18 L76 16 Z" fill="#10b981" stroke="#18181b" stroke-width="2" stroke-linejoin="round"/>
+                <polygon points="18,40 22,12 42,26" fill="#fffdf6" stroke="#18181b" stroke-width="3.8" stroke-linejoin="round"/>
+                <polygon points="24,33 26,19 36,27" fill="#fb7185"/>
+                <polygon points="78,40 74,12 54,26" fill="#fffdf6" stroke="#18181b" stroke-width="3.8" stroke-linejoin="round"/>
+                <polygon points="72,33 70,19 60,27" fill="#fb7185"/>
+                <rect x="14" y="24" width="68" height="58" rx="26" fill="#fffdf6" stroke="#18181b" stroke-width="3.8"/>
+                <rect x="35" y="29" width="26" height="16" rx="8" fill="#2563eb" stroke="#18181b" stroke-width="2.5"/>
+                <text x="48" y="41" text-anchor="middle" font-size="13" font-weight="900" fill="#ffffff" font-family="Georgia,serif">&pi;</text>
+                <!-- Happy ^ ^ Eyes -->
+                <path d="M26 57 Q33 48 40 57" fill="none" stroke="#18181b" stroke-width="4" stroke-linecap="round"/>
+                <path d="M56 57 Q63 48 70 57" fill="none" stroke="#18181b" stroke-width="4" stroke-linecap="round"/>
+                <ellipse cx="22" cy="64" rx="5" ry="3" fill="#fda4af"/>
+                <ellipse cx="74" cy="64" rx="5" ry="3" fill="#fda4af"/>
+                <polygon points="48,60 44,65 52,65" fill="#f43f5e"/>
+                <path d="M40 69 Q48 77 56 69" fill="none" stroke="#18181b" stroke-width="3" stroke-linecap="round"/>
+              </svg>
+            </div>
+            <div>
+              <span class="clear-kicker">&#127942; QUEST COMPLETE 完美通關</span>
+              <h4 class="clear-title">STAGE CLEAR! &#9733; +100 XP &middot; Badge Unlocked: Inequality Boss 不等式勇者</h4>
+              <p class="clear-sub">Meow-velous! You conquered all 4 Boss Checks in Section 3.1. Ready to return to the World Map?</p>
+            </div>
+          </div>
+          <div class="clear-actions">
+            <a class="nb-btn mint" href="./index.html#s3">&larr; Return to World Map 返回地圖</a>
+            <button class="nb-btn" id="replay-quiz-btn" type="button">&#8635; Replay Quiz 再玩一次</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap foot-in">
+    <span>Stage 3-3 Mockup B (Playful Quest) &middot; Quiz state saved safely to <code>f2math:mockup-b-s3-ch03</code> (live progress untouched).</span>
+    <a href="../../chapters/s3-ch03-linear-inequalities/index.html">Open Full Live S3 Ch 3 &rarr;</a>
+  </div>
+</footer>
+
+<div id="mx-errors" hidden role="alert"></div>
+
+<script>
+/* =====================================================================
+   PLAYFUL QUEST MX TOOLKIT (PURE ES5 — ZERO DOLLAR SIGNS, ZERO BACKTICKS)
+   Adapted from shared MX v1; saves safely under f2math:mockup-b-s3-ch03
+   ===================================================================== */
+(function(){
+'use strict';
+var MX = window.MX = {};
+MX.errors = [];
+function showErr(msg){
+  MX.errors.push(msg);
+  var b = document.getElementById('mx-errors');
+  if (b){ b.hidden = false; b.textContent = 'Script error: ' + MX.errors.join(' | '); }
+}
+MX.reportError = showErr;
+window.addEventListener('error', function(e){ showErr(String(e.message || e)); });
+
+/* ---- DOM helpers ---- */
+MX.q = function(s, r){ return (r || document).querySelector(s); };
+MX.qa = function(s, r){ return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
+MX.el = function(tag, attrs, html){
+  var e = document.createElement(tag);
+  if (attrs){ for (var k in attrs){ if (k === 'class') e.className = attrs[k]; else e.setAttribute(k, attrs[k]); } }
+  if (html != null) e.innerHTML = html;
+  return e;
+};
+MX.NS = 'http://www.w3.org/2000/svg';
+MX.svg = function(tag, attrs, parent){
+  var e = document.createElementNS(MX.NS, tag);
+  if (attrs){ for (var k in attrs) e.setAttribute(k, attrs[k]); }
+  if (parent) parent.appendChild(e);
+  return e;
+};
+MX.attr = function(e, attrs){ for (var k in attrs) e.setAttribute(k, attrs[k]); return e; };
+MX.clear = function(e){ while (e.firstChild) e.removeChild(e.firstChild); return e; };
+
+/* ---- number helpers ---- */
+MX.clamp = function(x, a, b){ return Math.max(a, Math.min(b, x)); };
+MX.round = function(x, dp){ var p = Math.pow(10, dp || 0); return Math.round(x * p) / p; };
+MX.num = function(x, dp){
+  if (dp == null) dp = 2;
+  var r = MX.round(x, dp);
+  if (r === 0) return '0';
+  var s = String(Math.abs(r));
+  return (r < 0 ? '&minus;' : '') + s;
+};
+MX.fixed = function(x, dp){
+  var s = Math.abs(x).toFixed(dp);
+  return (x < 0 && Number(s) !== 0 ? '&minus;' : '') + s;
+};
+MX.frac = function(n, d){ return '<span class="frac"><span>' + n + '</span><span>' + d + '</span></span>'; };
+MX.sqrt = function(x){ return '<span class="sqrt">&radic;<span>' + x + '</span></span>'; };
+MX.v = function(name){ return '<i>' + name + '</i>'; };
+MX.signed = function(x, dp){ return (x < 0 ? ' &minus; ' : ' + ') + MX.num(Math.abs(x), dp); };
+
+/* ---- pointer / dragging ---- */
+MX.pointer = function(svg, evt){
+  var pt = svg.createSVGPoint(); pt.x = evt.clientX; pt.y = evt.clientY;
+  var m = svg.getScreenCTM(); if (!m) return { x: 0, y: 0 };
+  var p = pt.matrixTransform(m.inverse());
+  return { x: p.x, y: p.y };
+};
+MX.draggable = function(svg, el, opts){
+  var active = false;
+  el.classList.add('drag'); el.style.touchAction = 'none';
+  el.addEventListener('pointerdown', function(e){
+    active = true; el.classList.add('dragging');
+    try { el.setPointerCapture(e.pointerId); } catch (err) {}
+    e.preventDefault();
+  });
+  el.addEventListener('pointermove', function(e){
+    if (!active) return;
+    var p = MX.pointer(svg, e);
+    if (opts.constrain){ var c = opts.constrain(p.x, p.y); if (c) p = c; }
+    opts.onMove(p.x, p.y);
+  });
+  function end(){ if (active){ active = false; el.classList.remove('dragging'); if (opts.onEnd) opts.onEnd(); } }
+  el.addEventListener('pointerup', end); el.addEventListener('pointercancel', end);
+};
+
+/* ---- sliders ---- */
+MX.slider = function(parent, o){
+  var p = typeof parent === 'string' ? MX.q(parent) : parent;
+  var wrap = MX.el('label', { 'class': 'slider' });
+  wrap.appendChild(MX.el('span', { 'class': 'sl-lab' }, o.label || ''));
+  var inp = MX.el('input', { type: 'range', min: o.min, max: o.max, step: o.step || 1, value: o.value });
+  var out = MX.el('output', { 'class': 'sl-val' });
+  wrap.appendChild(inp); wrap.appendChild(out); p.appendChild(wrap);
+  function showVal(){ var v = parseFloat(inp.value); out.innerHTML = o.format ? o.format(v) : String(v); }
+  function upd(){ showVal(); if (o.onInput) o.onInput(parseFloat(inp.value)); }
+  inp.addEventListener('input', upd);
+  inp.refresh = upd;
+  showVal();
+  if (!o.silent && o.onInput) o.onInput(parseFloat(inp.value));
+  return inp;
+};
+
+/* ---- storage & XP progress (f2math:mockup-b-s3-ch03) ---- */
+var store = (function(){ try { var k = '__mx'; localStorage.setItem(k, k); localStorage.removeItem(k); return localStorage; } catch (e) { return null; } })();
+MX.store = store;
+MX.chapter = document.body.getAttribute('data-chapter') || 'mockup-b-s3-ch03';
+var KEY = 'f2math:' + MX.chapter;
+var prog = { done: {} };
+try {
+  if (store){
+    var saved = JSON.parse(store.getItem(KEY) || 'null');
+    if (saved && saved.done) prog.done = saved.done;
+  }
+} catch (e) {}
+
+function updateProgress(){
+  var items = MX.qa('.q-item');
+  var n = 0;
+  items.forEach(function(it){
+    var qid = it.getAttribute('data-qid');
+    if (prog.done[qid]){ n++; it.classList.add('done'); }
+    else { it.classList.remove('done'); }
+  });
+  var xp = n * 25;
+  var allCleared = (items.length > 0 && n >= items.length);
+
+  var pill = document.getElementById('mx-prog');
+  if (pill){
+    pill.textContent = n + '/' + items.length + ' \u00B7 ' + xp + ' XP' + (allCleared ? ' \u2605' : '');
+    pill.classList.toggle('cleared', allCleared);
+  }
+  var cpBoss = document.getElementById('cp-boss');
+  if (cpBoss) cpBoss.classList.toggle('done', allCleared);
+
+  var banner = document.getElementById('stage-clear-banner');
+  if (banner) banner.hidden = !allCleared;
+
+  if (store){
+    try {
+      store.setItem(KEY, JSON.stringify({ done: prog.done, count: n, total: items.length, updated: Date.now() }));
+    } catch (e) {}
+  }
+}
+MX.markDone = function(qid){ prog.done[qid] = 1; updateProgress(); };
+MX.resetProgress = function(){
+  prog.done = {};
+  if (store){ try { store.removeItem(KEY); } catch (e) {} }
+  updateProgress();
+};
+
+/* ---- quick-check quiz ---- */
+function parseNum(s){
+  s = String(s).replace(/\s+/g, '').replace(/\u2212/g, '-');
+  if (s === '') return NaN;
+  if (s.indexOf('/') > 0){ var p = s.split('/'); if (p.length === 2) return parseFloat(p[0]) / parseFloat(p[1]); return NaN; }
+  return Number(s);
+}
+MX.parseNum = parseNum;
+function norm(s){ return String(s).toLowerCase().replace(/\s+/g, '').replace(/\u2212/g, '-'); }
+
+MX.quiz = function(id, items){
+  var box = MX.q('[data-quiz="' + id + '"]');
+  if (!box){ showErr('Quiz container missing: ' + id); return; }
+  MX.clear(box);
+  box.classList.add('quiz');
+  box.appendChild(MX.el('div', { 'class': 'quiz-head' }, '&#10003; Quick Check'));
+  items.forEach(function(it, i){
+    var qid = id + '-' + (i + 1);
+    var alreadyDone = !!prog.done[qid];
+    var card = MX.el('div', { 'class': 'q-item' + (alreadyDone ? ' done answered' : ''), 'data-qid': qid });
+    var lv = it.level ? '<span class="lv lv' + it.level + '">Level ' + it.level + '</span>' : '';
+    card.innerHTML = '<div class="q-top"><span class="q-no">Q' + (i + 1) + '</span>' + lv + '</div><div class="q-text">' + it.question_html + '</div>';
+    var fb = MX.el('div', { 'class': 'q-fb', 'aria-live': 'polite' }); fb.hidden = true;
+    var sol = MX.el('div', { 'class': 'q-sol' }, '<b>Solution 題解</b><div>' + (it.solution_html || '') + '</div>'); sol.hidden = true;
+    var showBtn = MX.el('button', { 'class': 'btn ghost sm q-show', type: 'button' }, 'Show solution 顯示題解'); showBtn.hidden = true;
+    showBtn.addEventListener('click', function(){ sol.hidden = false; showBtn.hidden = true; });
+
+    function win(){
+      card.classList.add('answered');
+      fb.hidden = false; fb.className = 'q-fb ok';
+      fb.innerHTML = '&#10004; Correct! +25 XP 啱晒！';
+      sol.hidden = false; showBtn.hidden = true;
+      MX.markDone(qid);
+    }
+    function lose(msg){
+      fb.hidden = false; fb.className = 'q-fb bad';
+      fb.innerHTML = msg || '&#10008; Not quite &mdash; try another key! 再試多次！';
+      if (sol.hidden) showBtn.hidden = false;
+    }
+
+    if (it.options){
+      var opts = MX.el('div', { 'class': 'q-opts' });
+      it.options.forEach(function(o, j){
+        var b = MX.el('button', { 'class': 'q-opt', type: 'button' }, '<span class="q-letter">' + String.fromCharCode(65 + j) + '</span><span>' + o + '</span>');
+        if (alreadyDone){
+          b.disabled = true;
+          if (j === it.answer) b.classList.add('right');
+        }
+        b.addEventListener('click', function(){
+          if (card.classList.contains('answered')) return;
+          if (j === it.answer){
+            b.classList.add('right');
+            MX.qa('.q-opt', opts).forEach(function(x){ x.disabled = true; });
+            win();
+          } else {
+            b.classList.add('wrong');
+            b.disabled = true;
+            lose();
+          }
+        });
+        opts.appendChild(b);
+      });
+      card.appendChild(opts);
+    }
+
+    if (alreadyDone){
+      fb.hidden = false; fb.className = 'q-fb ok';
+      fb.innerHTML = '&#10004; Solved! (+25 XP saved 已完成)';
+      sol.hidden = false;
+    }
+
+    card.appendChild(fb); card.appendChild(showBtn); card.appendChild(sol);
+    box.appendChild(card);
+  });
+  updateProgress();
+};
+
+/* ---- GeoGebra cards (lazy-loaded on click) ---- */
+MX.ggbInit = function(){
+  MX.qa('.ggb-card[data-ggb]').forEach(function(c){
+    if (c.getAttribute('data-ready')) return;
+    c.setAttribute('data-ready', '1');
+    var id = c.getAttribute('data-ggb');
+    var title = c.getAttribute('data-title') || 'GeoGebra applet';
+    var author = c.getAttribute('data-author');
+    var rawW = parseInt(c.getAttribute('data-w') || '0', 10);
+    var nh = parseInt(c.getAttribute('data-h') || '520', 10);
+    var stb = c.getAttribute('data-stb') === '1';
+    var ai = c.getAttribute('data-ai') === '1';
+    var mb = c.getAttribute('data-mb') === '1';
+    var sri = c.getAttribute('data-sri') !== '0';
+    var sdz = c.getAttribute('data-sdz') !== '0';
+    var url = 'https://www.geogebra.org/m/' + id;
+    var task = c.innerHTML;
+    c.innerHTML = '<div class="ggb-head"><span class="ggb-badge">GeoGebra</span><b></b>' + (author ? '<span class="ggb-by"></span>' : '') + '</div>' +
+      '<div class="ggb-task">' + task + '</div>' +
+      '<div class="ggb-actions"><button class="btn teal ggb-load" type="button">&#9654; Load applet here 載入互動圖</button>' +
+      '<a class="btn ghost" target="_blank" rel="noopener">Open on geogebra.org &#8599;</a><span class="ggb-note">Requires internet 需要連線</span></div>' +
+      '<div class="ggb-frame" hidden></div><div class="ggb-scale-note" hidden></div>';
+    c.querySelector('.ggb-head b').textContent = title;
+    if (author) c.querySelector('.ggb-by').textContent = 'by ' + author;
+    c.querySelector('a.btn').setAttribute('href', url);
+    c.querySelector('.ggb-load').addEventListener('click', function(){
+      var f = c.querySelector('.ggb-frame');
+      var note = c.querySelector('.ggb-scale-note');
+      f.hidden = false;
+      var availW = Math.max(260, Math.floor((c.clientWidth || 720) - 8));
+      var nw = rawW > 0 ? rawW : Math.max(850, Math.min(1000, availW));
+      var extraH = (stb ? 54 : 0) + (ai ? 46 : 0) + (mb ? 40 : 0);
+      var totalH = nh + extraH;
+      var src = 'https://www.geogebra.org/material/iframe/id/' + id + '/width/' + nw + '/height/' + totalH +
+        '/border/888888/sfsb/true/smb/' + (mb ? 'true' : 'false') +
+        '/stb/' + (stb ? 'true' : 'false') + '/stbh/false' +
+        '/ai/' + (ai ? 'true' : 'false') + '/asb/false' +
+        '/sri/' + (sri ? 'true' : 'false') + '/rc/false/ld/false' +
+        '/sdz/' + (sdz ? 'true' : 'false') + '/ctl/false';
+      MX.clear(f);
+      var fr = MX.el('iframe', { src: src, width: nw, height: totalH, allowfullscreen: '', title: title, loading: 'lazy' });
+      fr.style.width = nw + 'px';
+      fr.style.height = totalH + 'px';
+      f.appendChild(fr);
+      function fit(){
+        if (f.hidden || !fr.parentNode) return;
+        var cur = Math.max(260, Math.floor((c.clientWidth || nw) - 8));
+        var sc = Math.min(1, cur / nw);
+        f.style.width = Math.round(nw * sc) + 'px';
+        f.style.height = Math.round(totalH * sc) + 'px';
+        fr.style.transform = sc < 0.999 ? 'scale(' + sc.toFixed(4) + ')' : 'none';
+        if (note){
+          if (sc < 0.65){
+            note.hidden = false;
+            note.textContent = 'Scaled to ' + Math.round(sc * 100) + '% to show full figure \u2014 use Fullscreen or Open on geogebra.org for larger controls.';
+          } else {
+            note.hidden = true;
+          }
+        }
+      }
+      c._mxFit = fit;
+      fit();
+      if (!c._mxFitWired){
+        c._mxFitWired = true;
+        if (window.ResizeObserver){
+          var ro = new ResizeObserver(function(){ if (c._mxFit) c._mxFit(); });
+          ro.observe(c);
+        } else {
+          var rt = null;
+          window.addEventListener('resize', function(){ clearTimeout(rt); rt = setTimeout(function(){ if (c._mxFit) c._mxFit(); }, 120); });
+        }
+      }
+      this.innerHTML = '&#8635; Reload applet 重新載入';
+    });
+  });
+};
+
+/* ---- Checkpoint scroll-spy ---- */
+function checkpointSpy(){
+  var targets = [
+    { id: 's3-1a', cp: 's3-1a' },
+    { id: 's3-1b', cp: 's3-1a' },
+    { id: 'ex31-card', cp: 'ex31-card' },
+    { id: 'ggb-card', cp: 'ggb-card' },
+    { id: 'quiz-card', cp: 'quiz-card' }
+  ];
+  var links = MX.qa('.cp-link');
+  function setActive(cpId){
+    links.forEach(function(a){ a.classList.toggle('on', a.getAttribute('data-cp') === cpId); });
+  }
+  links.forEach(function(a){
+    a.addEventListener('click', function(){ setActive(a.getAttribute('data-cp')); });
+  });
+  if (!('IntersectionObserver' in window)) return;
+  var io = new IntersectionObserver(function(ents){
+    ents.forEach(function(en){
+      if (en.isIntersecting){
+        for (var i = 0; i < targets.length; i++){
+          if (targets[i].id === en.target.id){ setActive(targets[i].cp); break; }
+        }
+      }
+    });
+  }, { rootMargin: '-25% 0px -60% 0px' });
+  targets.forEach(function(t){
+    var node = document.getElementById(t.id);
+    if (node) io.observe(node);
+  });
+}
+
+/* ---- Font size scaling (75%..175%) ---- */
+function fontInit(){
+  var pct = 100;
+  try { if (store && store.getItem('f2math:fsPct')) pct = parseFloat(store.getItem('f2math:fsPct')) || 100; } catch (e) {}
+  function apply(){ document.documentElement.style.fontSize = pct + '%'; }
+  apply();
+  MX.qa('[data-fs]').forEach(function(b){
+    b.addEventListener('click', function(){
+      pct = MX.clamp(pct + 12.5 * parseInt(b.getAttribute('data-fs'), 10), 75, 175);
+      apply();
+      try { if (store) store.setItem('f2math:fsPct', String(pct)); } catch (e) {}
+    });
+  });
+}
+
+/* ---- Theme toggle (Auto / Light / Dark) ---- */
+function themeInit(){
+  var btn = document.getElementById('mx-theme');
+  var meta = MX.q('meta[name="color-scheme"]');
+  if (!btn || !meta) return;
+  var modes = ['light dark', 'light', 'dark'];
+  var labels = { 'light dark': 'Theme: Auto', 'light': 'Theme: Light', 'dark': 'Theme: Dark' };
+  var cur = meta.getAttribute('content') || 'light dark';
+  if (modes.indexOf(cur) < 0) cur = 'light dark';
+  function apply(){
+    meta.setAttribute('content', cur);
+    if (cur === 'light' || cur === 'dark') document.documentElement.setAttribute('data-theme', cur);
+    else document.documentElement.removeAttribute('data-theme');
+    btn.textContent = labels[cur];
+  }
+  apply();
+  btn.addEventListener('click', function(){
+    cur = modes[(modes.indexOf(cur) + 1) % modes.length];
+    apply();
+    try {
+      if (store){
+        if (cur === 'light dark') store.removeItem('f2math:theme');
+        else store.setItem('f2math:theme', cur);
+      }
+    } catch (e) {}
+  });
+}
+
+fontInit();
+themeInit();
+document.addEventListener('DOMContentLoaded', function(){
+  MX.ggbInit();
+  checkpointSpy();
+  updateProgress();
+  document.body.setAttribute('data-mx-ready', '1');
+});
+})();
+</script>
+
+<script>
+/* =====================================================================
+   S3 CH 3 SECTION 3.1 SCRIPT — EXPLORATION 3.1 & BOSS CHECK q3-1
+   Pure ES5 JS only. Zero literal dollar sign, zero backticks.
+   ===================================================================== */
+(function(){
+'use strict';
+
+function fmtTxt(v){
+  var r = MX.round(v, 2);
+  if (r === 0) return '0';
+  return (r < 0 ? '\u2212' : '') + String(Math.abs(r));
+}
+
+function evalOp(lhs, op, rhs){
+  if (op === 'gt') return lhs > rhs + 1e-9;
+  if (op === 'lt') return lhs < rhs - 1e-9;
+  if (op === 'ge') return lhs >= rhs - 1e-9;
+  return lhs <= rhs + 1e-9;
+}
+
+/* ---------- Exploration 3.1: Inequality Phrase & Number-Line Graph Explorer ---------- */
+function ex31a(){
+  var svg = document.getElementById('ex31a-svg');
+  var ctl = document.getElementById('ex31a-ctl');
+  var out = document.getElementById('ex31a-out');
+  if (!svg || !ctl || !out) return;
+
+  var OPS = [
+    { id: 'gt', sym: '&gt;', txt: '>', dir: 1, inc: false, label: '<i>x</i> &gt; <i>k</i>',
+      phrases: ['<i>x</i> is greater than ', '<i>x</i> exceeds ', '<i>x</i> is more than ', '<i>x</i> is above '] },
+    { id: 'lt', sym: '&lt;', txt: '<', dir: -1, inc: false, label: '<i>x</i> &lt; <i>k</i>',
+      phrases: ['<i>x</i> is less than ', '<i>x</i> is smaller than ', '<i>x</i> is below ', '<i>x</i> is under '] },
+    { id: 'ge', sym: '&ge;', txt: '\u2265', dir: 1, inc: true, label: '<i>x</i> &ge; <i>k</i>',
+      phrases: ['<i>x</i> is at least ', '<i>x</i> is not less than ', 'the minimum value of <i>x</i> is '] },
+    { id: 'le', sym: '&le;', txt: '\u2264', dir: -1, inc: true, label: '<i>x</i> &le; <i>k</i>',
+      phrases: ['<i>x</i> is at most ', '<i>x</i> is not more than ', 'the maximum value of <i>x</i> is '] }
+  ];
+
+  var state = { opIdx: 2, k: 2, t: 2 };
+  var X0 = 54, X1 = 546, MIN = -6, MAX = 6;
+  function xOf(v){ return X0 + (v - MIN) / (MAX - MIN) * (X1 - X0); }
+  function vOf(px){ return MIN + (px - X0) / (X1 - X0) * (MAX - MIN); }
+
+  /* static axis & ticks */
+  MX.svg('rect', { x: 0, y: 0, width: 600, height: 250, fill: '#ffffff' }, svg);
+  var banner = MX.svg('text', { x: 24, y: 34, 'font-size': 20, 'font-weight': 700, fill: '#be185d' }, svg);
+  var badgeRect = MX.svg('rect', { x: 346, y: 14, width: 230, height: 28, rx: 14, fill: '#fce7f3', stroke: '#be185d', 'stroke-width': 1.5 }, svg);
+  var badgeTxt = MX.svg('text', { x: 461, y: 33, 'text-anchor': 'middle', 'font-size': 12.5, 'font-weight': 700, fill: '#9d174d' }, svg);
+
+  var shade = MX.svg('rect', { y: 84, height: 50, fill: '#be185d', 'fill-opacity': 0.12 }, svg);
+  MX.svg('line', { x1: 24, y1: 134, x2: 576, y2: 134, stroke: '#475569', 'stroke-width': 2 }, svg);
+  MX.svg('polygon', { points: '582,134 572,129 572,139', fill: '#475569' }, svg);
+  MX.svg('polygon', { points: '18,134 28,129 28,139', fill: '#475569' }, svg);
+
+  var v;
+  for (v = MIN; v <= MAX; v += 0.5){
+    var px = xOf(v);
+    if (Math.abs(v - Math.round(v)) < 1e-6){
+      MX.svg('line', { x1: px, y1: 127, x2: px, y2: 141, stroke: v === 0 ? '#0f172a' : '#64748b', 'stroke-width': v === 0 ? 2.2 : 1.4 }, svg);
+      var lbl = MX.svg('text', { x: px, y: 159, 'text-anchor': 'middle', 'font-size': 13, 'font-weight': v === 0 ? 700 : 500, fill: '#334155' }, svg);
+      lbl.textContent = fmtTxt(v);
+    } else {
+      MX.svg('line', { x1: px, y1: 130, x2: px, y2: 138, stroke: '#cbd5e1', 'stroke-width': 1 }, svg);
+    }
+  }
+
+  var riser = MX.svg('line', { 'stroke-width': 3.5, stroke: '#be185d' }, svg);
+  var ray = MX.svg('line', { 'stroke-width': 3.5, stroke: '#be185d' }, svg);
+  var rayArrow = MX.svg('polygon', { fill: '#be185d' }, svg);
+  var endCircle = MX.svg('circle', { cy: 134, r: 8, 'stroke-width': 3, stroke: '#be185d' }, svg);
+  var kHandle = MX.svg('circle', { cy: 134, r: 18, fill: 'transparent', cursor: 'grab' }, svg);
+  var kTag = MX.svg('text', { y: 74, 'text-anchor': 'middle', 'font-size': 13, 'font-weight': 700, fill: '#be185d' }, svg);
+
+  /* test candidate t indicator */
+  var tGuide = MX.svg('line', { y1: 142, y2: 196, 'stroke-dasharray': '4,3', 'stroke-width': 1.5 }, svg);
+  var tDot = MX.svg('circle', { cy: 202, r: 9, stroke: '#ffffff', 'stroke-width': 2 }, svg);
+  var tText = MX.svg('text', { y: 232, 'text-anchor': 'middle', 'font-size': 13, 'font-weight': 700 }, svg);
+
+  /* controls */
+  var btnGroup = MX.el('div', { 'class': 'btn-group', role: 'group', 'aria-label': 'Inequality sign' });
+  var opBtns = [];
+  OPS.forEach(function(op, idx){
+    var b = MX.el('button', { 'class': 'btn chip', type: 'button' }, op.label);
+    b.addEventListener('click', function(){ state.opIdx = idx; draw(); });
+    btnGroup.appendChild(b);
+    opBtns.push(b);
+  });
+  ctl.appendChild(btnGroup);
+
+  var kSlider = MX.slider(ctl, {
+    label: 'Boundary <i>k</i>:', min: -5, max: 5, step: 0.5, value: 2,
+    format: function(val){ return MX.num(val, 1); },
+    onInput: function(val){ state.k = val; draw(); },
+    silent: true
+  });
+  var tSlider = MX.slider(ctl, {
+    label: 'Test integer <i>t</i>:', min: -6, max: 6, step: 1, value: 2,
+    format: function(val){ return MX.num(val, 0); },
+    onInput: function(val){ state.t = val; draw(); },
+    silent: true
+  });
+
+  MX.draggable(svg, kHandle, {
+    constrain: function(x){ return { x: MX.clamp(x, xOf(-5), xOf(5)), y: 134 }; },
+    onMove: function(x){
+      var val = Math.round(vOf(x) * 2) / 2;
+      state.k = MX.clamp(val, -5, 5);
+      kSlider.value = state.k;
+      kSlider.parentNode.querySelector('.sl-val').innerHTML = MX.num(state.k, 1);
+      draw();
+    }
+  });
+
+  function draw(){
+    var op = OPS[state.opIdx];
+    opBtns.forEach(function(b, idx){
+      var on = (idx === state.opIdx);
+      b.classList.toggle('on', on);
+      b.setAttribute('aria-pressed', on ? 'true' : 'false');
+    });
+
+    var kx = xOf(state.k);
+    banner.textContent = 'x ' + op.txt + ' ' + fmtTxt(state.k);
+    badgeTxt.textContent = op.inc ? 'Solid dot \u25CF (boundary included)' : 'Open circle \u25CB (boundary excluded)';
+    MX.attr(badgeRect, { fill: op.inc ? '#fce7f3' : '#eff6ff', stroke: op.inc ? '#be185d' : '#2563eb' });
+    MX.attr(badgeTxt, { fill: op.inc ? '#9d174d' : '#1e40af' });
+
+    var endX = op.dir > 0 ? 574 : 26;
+    MX.attr(shade, { x: op.dir > 0 ? kx : 26, width: Math.abs(endX - kx) });
+    MX.attr(riser, { x1: kx, y1: 126, x2: kx, y2: 84 });
+    MX.attr(ray, { x1: kx, y1: 84, x2: op.dir > 0 ? 566 : 34, y2: 84 });
+    if (op.dir > 0){
+      MX.attr(rayArrow, { points: '576,84 563,78 563,90' });
+    } else {
+      MX.attr(rayArrow, { points: '24,84 37,78 37,90' });
+    }
+    MX.attr(endCircle, { cx: kx, fill: op.inc ? '#be185d' : '#ffffff' });
+    MX.attr(kHandle, { cx: kx });
+    MX.attr(kTag, { x: kx });
+    kTag.textContent = 'k = ' + fmtTxt(state.k);
+
+    /* test point t */
+    var tx = xOf(state.t);
+    var ok = evalOp(state.t, op.id, state.k);
+    var tCol = ok ? '#15803d' : '#b91c1c';
+    MX.attr(tGuide, { x1: tx, x2: tx, stroke: tCol });
+    MX.attr(tDot, { cx: tx, fill: tCol });
+    MX.attr(tText, { x: MX.clamp(tx, 95, 505), fill: tCol });
+    tText.textContent = 'Test t = ' + fmtTxt(state.t) + ': ' + fmtTxt(state.t) + ' ' + op.txt + ' ' + fmtTxt(state.k) + (ok ? ' \u2714 True' : ' \u2718 False');
+
+    /* sample integers */
+    var ints = [];
+    for (var i = -6; i <= 6; i++){
+      if (evalOp(i, op.id, state.k)) ints.push(MX.num(i, 0));
+    }
+    var intStr = ints.length ? (op.dir > 0 ? ints.slice(0, 5).join(', ') + ', &hellip;' : '&hellip;, ' + ints.slice(-5).join(', ')) : 'None shown in range';
+    var atBoundary = Math.abs(state.t - state.k) < 1e-6;
+    var testMsg = ok
+      ? '<span class="badge-ok">&#10004; ' + MX.num(state.t, 0) + ' is a solution</span>'
+      : '<span class="badge-bad">&#10008; ' + MX.num(state.t, 0) + ' is NOT a solution</span>';
+    if (atBoundary){
+      testMsg += op.inc
+        ? '<br><small>Boundary <span class="math"><i>k</i></span> is <b>included</b> because of <span class="math">' + op.sym + '</span>.</small>'
+        : '<br><small>Boundary <span class="math"><i>k</i></span> is <b>excluded</b> because of <span class="math">' + op.sym + '</span>.</small>';
+    }
+
+    var phHtml = '<ul class="phrase-list">' + op.phrases.map(function(ph){ return '<li>' + ph + '<b>' + MX.num(state.k, 1) + '</b></li>'; }).join('') + '</ul>';
+
+    out.innerHTML =
+      '<div><b>Inequality:</b> <span class="math" style="font-size:1.15em"><i>x</i> ' + op.sym + ' ' + MX.num(state.k, 1) + '</span></div>' +
+      '<div style="margin-top:8px"><b>Test <span class="math"><i>t</i> = ' + MX.num(state.t, 0) + '</span>:</b> ' + testMsg + '</div>' +
+      '<div style="margin-top:8px"><b>Sample integer solutions:</b> <span class="math">' + intStr + '</span></div>' +
+      '<div style="margin-top:8px"><b>HK exam phrases:</b>' + phHtml + '</div>';
+  }
+  draw();
+}
+
+/* ---------- Boss Quick Check q3-1 (exact 4 real items) ---------- */
+var Q31_ITEMS = [
+  { level: 1,
+    question_html: 'Which inequality represents the statement: <i>&ldquo;The total mass <span class="math"><i>w</i></span> kg of a parcel is at most 15 kg&rdquo;</i>?',
+    options: ['<span class="math"><i>w</i> &gt; 15</span>', '<span class="math"><i>w</i> &lt; 15</span>', '<span class="math"><i>w</i> &le; 15</span>', '<span class="math"><i>w</i> &ge; 15</span>'],
+    answer: 2,
+    solution_html: '&ldquo;At most 15&rdquo; means 15 is the maximum allowed value, so <span class="math"><i>w</i> &le; 15</span>.' },
+  { level: 1,
+    question_html: 'Which number-line graph represents <span class="math"><i>x</i> &gt; &minus;2</span>?',
+    options: [
+      'Open circle (<span class="math">&#9675;</span>) at &minus;2, arrow pointing right',
+      'Solid dot (<span class="math">&#9679;</span>) at &minus;2, arrow pointing right',
+      'Open circle (<span class="math">&#9675;</span>) at &minus;2, arrow pointing left',
+      'Solid dot (<span class="math">&#9679;</span>) at &minus;2, arrow pointing left'
+    ],
+    answer: 0,
+    solution_html: 'Strict inequality <span class="math">&gt;</span> uses an open circle (<span class="math">&#9675;</span>) at &minus;2 and an arrow pointing right for larger values.' },
+  { level: 2,
+    question_html: 'Customers who spend <b>at least HK&#36;350</b> enjoy free delivery. If Amy spends HK&#36;<span class="math"><i>s</i></span> and does <b>not</b> get free delivery, which inequality must be true?',
+    options: ['<span class="math"><i>s</i> &ge; 350</span>', '<span class="math"><i>s</i> &gt; 350</span>', '<span class="math"><i>s</i> &le; 350</span>', '<span class="math"><i>s</i> &lt; 350</span>'],
+    answer: 3,
+    solution_html: 'Free delivery requires <span class="math"><i>s</i> &ge; 350</span>. Not getting free delivery is the opposite condition: <span class="math"><i>s</i> &lt; 350</span> (spending HK&#36;350 would already qualify!).' },
+  { level: 2,
+    question_html: 'How many <b>non-negative integers</b> satisfy <span class="math"><i>x</i> &lt; 4</span>?',
+    options: ['3', '4', '5', 'Infinitely many'],
+    answer: 1,
+    solution_html: 'The non-negative integers less than 4 are 0, 1, 2 and 3 (4 integers in total; 4 itself is excluded).' }
+];
+
+function renderBossQuiz(){
+  MX.quiz('q3-1', Q31_ITEMS);
+}
+
+document.addEventListener('DOMContentLoaded', function(){
+  ex31a();
+  renderBossQuiz();
+
+  var resetBtn = document.getElementById('reset-quiz-btn');
+  var replayBtn = document.getElementById('replay-quiz-btn');
+  function doReset(){
+    MX.resetProgress();
+    renderBossQuiz();
+  }
+  if (resetBtn) resetBtn.addEventListener('click', doReset);
+  if (replayBtn) replayBtn.addEventListener('click', doReset);
+});
+})();
+</script>
+</body>
+</html>

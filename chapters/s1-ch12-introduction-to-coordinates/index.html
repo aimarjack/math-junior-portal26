@@ -16,135 +16,248 @@
 :root{
   color-scheme:light dark;
   accent-color:var(--explore);
-  --bg:#f5f7fb;--bg:light-dark(#f5f7fb,#0b1120);
-  --card:#ffffff;--card:light-dark(#ffffff,#131c31);
-  --surface:#ffffff;--surface:light-dark(#ffffff,#1a243b);
-  --surface-2:#f8fafc;--surface-2:light-dark(#f8fafc,#162033);
-  --ink:#1e293b;--ink:light-dark(#1e293b,#e2e8f0);
-  --muted:#64748b;--muted:light-dark(#64748b,#94a3b8);
-  --line:#e2e8f0;--line:light-dark(#e2e8f0,#293548);
-  --border-strong:#cbd5e1;--border-strong:light-dark(#cbd5e1,#3b4a64);
-  --nav-bg:rgba(255,255,255,.96);--nav-bg:light-dark(rgba(255,255,255,.96),rgba(19,28,49,.94));
-  --brand:#2563eb;--brand:light-dark(#2563eb,#60a5fa);
-  --brand-ink:#1e40af;--brand-ink:light-dark(#1e40af,#93c5fd);
-  --tint:#eff6ff;--tint:light-dark(#eff6ff,#172554);
+  --bg:#f6f7fb;--bg:light-dark(#f6f7fb,#0c0f16);
+  --card:#ffffff;--card:light-dark(#ffffff,#141824);
+  --surface:#f1f4fa;--surface:light-dark(#f1f4fa,#1b2132);
+  --surface-2:#f8fafc;--surface-2:light-dark(#f8fafc,#171d2c);
+  --ink:#0f172a;--ink:light-dark(#0f172a,#f8fafc);
+  --ink-2:#334155;--ink-2:light-dark(#334155,#dbe3f0);
+  --muted:#526075;--muted:light-dark(#526075,#9aa7bd);
+  --line:rgba(15,23,42,.16);--line:light-dark(rgba(15,23,42,.16),rgba(255,255,255,.14));
+  --border-strong:rgba(15,23,42,.28);--border-strong:light-dark(rgba(15,23,42,.28),rgba(255,255,255,.26));
+  --hairline:var(--line);
+  --hairline-strong:var(--border-strong);
+  --glass:rgba(246,247,251,.86);--glass:light-dark(rgba(246,247,251,.86),rgba(12,15,22,.86));
+  --nav-bg:var(--glass);
+  --brand:#4f46e5;--brand:light-dark(#4f46e5,#a5b4fc);
+  --brand-btn:#4f46e5;--brand-btn:light-dark(#4f46e5,#4338ca);
+  --brand-ink:#3730a3;--brand-ink:light-dark(#3730a3,#c7d2fe);
+  --tint:#eef2ff;--tint:light-dark(#eef2ff,rgba(99,102,241,.16));
+  --accent:#be185d;--accent:light-dark(#be185d,#f472b6);
+  --accent-soft:#fdf2f8;--accent-soft:light-dark(#fdf2f8,rgba(244,63,142,.18));
+  --accent-ink:#9d174d;--accent-ink:light-dark(#9d174d,#fbcfe8);
+  --accent-dark:#9d174d;--accent-dark:light-dark(#9d174d,#f9a8d4);
   --ok:#15803d;--ok:light-dark(#15803d,#4ade80);
-  --ok-bg:#dcfce7;--ok-bg:light-dark(#dcfce7,#14532d);
+  --ok-bg:#dcfce7;--ok-bg:light-dark(#dcfce7,rgba(34,197,94,.2));
+  --ok-ink:#166534;--ok-ink:light-dark(#166534,#bbf7d0);
   --bad:#b91c1c;--bad:light-dark(#b91c1c,#f87171);
-  --bad-bg:#fee2e2;--bad-bg:light-dark(#fee2e2,#450a0a);
+  --bad-bg:#fee2e2;--bad-bg:light-dark(#fee2e2,rgba(239,68,68,.22));
+  --bad-ink:#991b1b;--bad-ink:light-dark(#991b1b,#fecaca);
   --warn:#b45309;--warn:light-dark(#b45309,#fbbf24);
-  --warn-bg:#fef3c7;--warn-bg:light-dark(#fef3c7,#451a03);
-  --explore:#7c3aed;--explore:light-dark(#7c3aed,#a78bfa);
-  --explore-btn:#7c3aed;--explore-btn:light-dark(#7c3aed,#6d28d9);
-  --explore-bg:#f5f3ff;--explore-bg:light-dark(#f5f3ff,#1e1635);
-  --explore-border:#ddd6fe;--explore-border:light-dark(#ddd6fe,#4c1d95);
-  --think-border:#e9d5ff;--think-border:light-dark(#e9d5ff,#5b21b6);
-  --ggb:#0f766e;--ggb:light-dark(#0f766e,#2dd4bf);
-  --ggb-bg:#f0fdfa;--ggb-bg:light-dark(#f0fdfa,#0d2b2a);
-  --ggb-border:#99f6e4;--ggb-border:light-dark(#99f6e4,#115e59);
+  --warn-bg:#fffbeb;--warn-bg:light-dark(#fffbeb,rgba(245,158,11,.16));
+  --warn-ink:#92400e;--warn-ink:light-dark(#92400e,#fde68a);
+  --explore:#6d28d9;--explore:light-dark(#6d28d9,#c4b5fd);
+  --explore-btn:#6d28d9;--explore-btn:light-dark(#6d28d9,#5b21b6);
+  --explore-bg:#f5f3ff;--explore-bg:light-dark(#f5f3ff,#1b1630);
+  --explore-border:#ddd6fe;--explore-border:light-dark(#ddd6fe,rgba(167,139,250,.36));
+  --think-border:#ddd6fe;--think-border:light-dark(#ddd6fe,rgba(167,139,250,.34));
+  --ggb:#0f766e;--ggb:light-dark(#0f766e,#5eead4);
+  --ggb-btn:#0f766e;--ggb-btn:light-dark(#0f766e,#0f766e);
+  --ggb-bg:#f0fdfa;--ggb-bg:light-dark(#f0fdfa,#0e2729);
+  --ggb-border:#99f6e4;--ggb-border:light-dark(#99f6e4,rgba(45,212,191,.32));
   --lv1-bg:#e0f2fe;--lv1-bg:light-dark(#e0f2fe,#0c4a6e);
   --lv1-ink:#075985;--lv1-ink:light-dark(#075985,#bae6fd);
-  --lv2-bg:#fae8ff;--lv2-bg:light-dark(#fae8ff,#581c87);
-  --lv2-ink:#86198f;--lv2-ink:light-dark(#86198f,#f5d0fe);
-  --c1:#2563eb;--c2:#dc2626;--c3:#16a34a;--c4:#d97706;--c5:#7c3aed;--c6:#0891b2;
+  --lv2-bg:#f3e8ff;--lv2-bg:light-dark(#f3e8ff,#4c1d95);
+  --lv2-ink:#6b21a8;--lv2-ink:light-dark(#6b21a8,#e9d5ff);
+  --c1:#2563eb;--c1:light-dark(#2563eb,#60a5fa);
+  --c2:#dc2626;--c2:light-dark(#dc2626,#f87171);
+  --c3:#15803d;--c3:light-dark(#15803d,#4ade80);
+  --c4:#b45309;--c4:light-dark(#b45309,#fbbf24);
+  --c5:#7c3aed;--c5:light-dark(#7c3aed,#c4b5fd);
+  --c6:#0e7490;--c6:light-dark(#0e7490,#22d3ee);
   --ch:#2563eb;--ch2:#7c3aed;
-  --radius:14px;
-  --shadow:0 1px 2px rgba(15,23,42,.06),0 6px 20px rgba(15,23,42,.06);
-  --shadow:light-dark(0 1px 2px rgba(15,23,42,.06),0 6px 20px rgba(15,23,42,.06),0 1px 3px rgba(0,0,0,.45),0 8px 24px rgba(0,0,0,.4));
+  --ch-ink:#1d4ed8;--ch-ink:light-dark(#1d4ed8,#93c5fd);
+  --ch2-ink:#6d28d9;--ch2-ink:light-dark(#6d28d9,#c4b5fd);
+  --ring-track:rgba(15,23,42,.12);--ring-track:light-dark(rgba(15,23,42,.12),rgba(255,255,255,.16));
+  --top-h:58px;
+  --radius:18px;
+  --radius-tile:22px;
+  --radius-pill:9999px;
+  --grad-sig:linear-gradient(135deg,#ff6a00 0%,#e11d74 52%,#7c3aed 100%);
+  --grad-btn:linear-gradient(135deg,#c83e00 0%,#be185d 52%,#6d28d9 100%);
+  --grad-text:linear-gradient(135deg,#d94600 0%,#c81464 52%,#6d28d9 100%);
+  --mesh-bg:radial-gradient(640px 420px at 8% -4%,rgba(255,106,0,.085),transparent 62%),radial-gradient(680px 440px at 94% 2%,rgba(124,58,237,.10),transparent 64%),radial-gradient(560px 380px at 56% 26%,rgba(225,29,116,.055),transparent 65%);
+  --shadow:0 1px 2px rgba(15,23,42,.05),0 10px 28px rgba(15,23,42,.06);
+  --shadow-glow:0 8px 24px rgba(225,29,116,.24);
+  --sheen:inset 0 1px 0 rgba(255,255,255,.92);
+  --sticker-shadow:drop-shadow(0 7px 14px rgba(15,23,42,.16));
 }
-:root:has(> head > meta[name="color-scheme"][content="dark"]){color-scheme:dark}
-:root:has(> head > meta[name="color-scheme"][content="light"]){color-scheme:light}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]):not(:has(> head > meta[name="color-scheme"][content="light"])){
+    --grad-text:linear-gradient(135deg,#ff9248 0%,#fb569f 52%,#b594ff 100%);
+    --mesh-bg:radial-gradient(640px 420px at 8% -4%,rgba(255,106,0,.12),transparent 62%),radial-gradient(720px 460px at 94% 2%,rgba(124,58,237,.16),transparent 64%),radial-gradient(560px 380px at 52% 28%,rgba(225,29,116,.10),transparent 66%);
+    --shadow:0 1px 2px rgba(0,0,0,.45),0 14px 34px rgba(0,0,0,.42);
+    --shadow-glow:0 8px 28px rgba(225,29,116,.36);
+    --sheen:inset 0 1px 0 rgba(255,255,255,.07);
+    --sticker-shadow:drop-shadow(0 8px 18px rgba(0,0,0,.55));
+  }
+}
+:root[data-theme="dark"],:root:has(> head > meta[name="color-scheme"][content="dark"]){
+  color-scheme:dark;
+  --grad-text:linear-gradient(135deg,#ff9248 0%,#fb569f 52%,#b594ff 100%);
+  --mesh-bg:radial-gradient(640px 420px at 8% -4%,rgba(255,106,0,.12),transparent 62%),radial-gradient(720px 460px at 94% 2%,rgba(124,58,237,.16),transparent 64%),radial-gradient(560px 380px at 52% 28%,rgba(225,29,116,.10),transparent 66%);
+  --shadow:0 1px 2px rgba(0,0,0,.45),0 14px 34px rgba(0,0,0,.42);
+  --shadow-glow:0 8px 28px rgba(225,29,116,.36);
+  --sheen:inset 0 1px 0 rgba(255,255,255,.07);
+  --sticker-shadow:drop-shadow(0 8px 18px rgba(0,0,0,.55));
+}
+:root[data-theme="light"],:root:has(> head > meta[name="color-scheme"][content="light"]){color-scheme:light}
+/* ---------- Projector high-contrast mode (Cherry-Pick #1) ---------- */
+:root[data-projector="1"]{
+  --bg:#eef2f9;--bg:light-dark(#eef2f9,#070a10);
+  --card:#ffffff;--card:light-dark(#ffffff,#101622);
+  --surface:#e8eef8;--surface:light-dark(#e8eef8,#161f30);
+  --surface-2:#f1f5fb;--surface-2:light-dark(#f1f5fb,#131b2b);
+  --line:#475569;--line:light-dark(#475569,#94a3b8);
+  --border-strong:#1e293b;--border-strong:light-dark(#1e293b,#cbd5e1);
+  --hairline:var(--line);
+  --hairline-strong:var(--border-strong);
+  --glass:#ffffff;--glass:light-dark(#ffffff,#0c111b);
+  --nav-bg:var(--glass);
+  --muted:#334155;--muted:light-dark(#334155,#cbd5e1);
+  --shadow:0 2px 6px rgba(15,23,42,.12);
+}
+:root[data-projector="1"] body{background-image:none}
+:root[data-projector="1"] .hero-main::before{display:none}
+:root[data-projector="1"] .sec,
+:root[data-projector="1"] .hero-main,
+:root[data-projector="1"] .hero-sticker,
+:root[data-projector="1"] details.obj-drawer,
+:root[data-projector="1"] .example,
+:root[data-projector="1"] .explore,
+:root[data-projector="1"] .ggb-card,
+:root[data-projector="1"] .quiz,
+:root[data-projector="1"] .q-opt,
+:root[data-projector="1"] .readout,
+:root[data-projector="1"] table.data th,
+:root[data-projector="1"] table.data td{border-width:2px;border-color:var(--border-strong)}
+:root[data-projector="1"] .concept{border:2px solid var(--border-strong);border-left:5px solid var(--brand)}
+:root[data-projector="1"] .note{border:2px solid var(--border-strong);border-left:5px solid var(--warn)}
 *{box-sizing:border-box}
-html{scroll-padding-top:70px;font-size:100%}
+html{scroll-padding-top:calc(var(--top-h) + 68px);font-size:100%}
 @media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
-body{margin:0;font-family:"Segoe UI",system-ui,-apple-system,"Noto Sans TC","Microsoft JhengHei",sans-serif;background:var(--bg);color:var(--ink);line-height:1.65}
+body{margin:0;min-height:100vh;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",system-ui,"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;background-color:var(--bg);background-image:var(--mesh-bg);background-repeat:no-repeat;color:var(--ink);line-height:1.64;-webkit-font-smoothing:antialiased}
 a{color:var(--brand)}
-a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible,[tabindex]:focus-visible{outline:2.5px solid var(--brand);outline-offset:2px}
-.skip-link{position:fixed;left:-9999px;top:8px;z-index:100;background:var(--brand);color:#fff;padding:8px 14px;border-radius:10px;text-decoration:none;font-weight:600}
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible,[tabindex]:focus-visible{outline:2.5px solid var(--accent);outline-offset:2px}
+.skip-link{position:fixed;left:-9999px;top:10px;z-index:120;background:var(--ink);color:var(--card);padding:10px 16px;border-radius:var(--radius-pill);text-decoration:none;font-weight:700}
 .skip-link:focus-visible{left:12px}
-.wrap{max-width:1080px;margin:0 auto;padding:0 18px}
-h1,h2,h3,h4{line-height:1.3;margin:0 0 .5em}
+.wrap{max-width:1120px;margin:0 auto;padding:0 18px}
+h1,h2,h3,h4{line-height:1.28;margin:0 0 .5em}
 h1,h2,h3{text-wrap:balance}
 p{margin:.5em 0}
 .hero .lead,.obj,.concept p,.explore .task,.think{text-wrap:pretty}
-/* ---------- top bar & hero ---------- */
-.top{background:#0f172a;color:#e2e8f0;font-size:.85rem}
-.top-in{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:44px;flex-wrap:wrap;padding:6px 0}
-.top a{color:#e2e8f0;text-decoration:none}
-.top a:hover{text-decoration:underline}
+/* ---------- sticky liquid-glass top bar ---------- */
+.top{position:sticky;top:0;z-index:40;background:var(--glass);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--line);color:var(--ink);font-size:.86rem}
+.top-in{display:flex;align-items:center;justify-content:space-between;gap:8px 12px;min-height:54px;flex-wrap:wrap;padding:6px 0}
+.top-in>a{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:7px 14px;border-radius:var(--radius-pill);background:var(--card);border:1px solid var(--border-strong);color:var(--ink);text-decoration:none;font-weight:750;white-space:nowrap;transition:border-color .15s ease,color .15s ease}
+.top-in>a:hover{border-color:var(--accent);color:var(--accent);text-decoration:none}
 .tools{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
-.prog-pill{background:rgba(255,255,255,.12);border-radius:999px;padding:2px 10px;white-space:nowrap}
-.hero{background:linear-gradient(135deg,var(--ch),var(--ch2));color:#fff;padding:34px 0 30px}
-.hero .kicker{opacity:.85;font-size:.85rem;letter-spacing:.04em;text-transform:uppercase;margin:0}
-.hero h1{font-size:2rem;margin:.2em 0 .3em}
-.hero .zh{font-weight:500;opacity:.85;font-size:.75em;margin-left:.4em}
-.hero .lead{max-width:760px;opacity:.95}
-.objectives{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.25);border-radius:var(--radius);padding:12px 18px;margin-top:16px}
-.objectives h3{font-size:1rem;margin:0 0 .3em}
-.objectives ul{margin:0;padding-left:1.2em}
-/* ---------- section nav ---------- */
-.secnav{position:sticky;top:0;z-index:20;background:var(--nav-bg);backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
-.secnav .wrap{display:flex;gap:6px;overflow-x:auto;padding-top:8px;padding-bottom:8px;scrollbar-width:thin}
+.prog-pill{display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:5px 12px;border-radius:var(--radius-pill);background:var(--accent-soft);color:var(--accent-ink);border:1px solid var(--line);font-size:.82rem;font-weight:800;font-variant-numeric:tabular-nums;white-space:nowrap}
+.prog-pill.complete{background:var(--ok-bg);color:var(--ok-ink);border-color:var(--ok)}
+.top .tools .btn{min-height:44px;padding:6px 12px;border-radius:var(--radius-pill);background:var(--card);color:var(--ink);border:1px solid var(--border-strong);font-size:.82rem;font-weight:700}
+.top .tools .btn:hover{border-color:var(--accent);color:var(--accent);filter:none}
+#mx-proj[aria-pressed="true"]{background:var(--ink);color:var(--card);border-color:var(--ink)}
+/* ---------- Bento Glow hero + sticker card + collapsible objectives ---------- */
+.hero{background:transparent;color:var(--ink);padding:20px 0 12px}
+.hero-bento{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:14px}
+.hero-main{grid-column:span 8;position:relative;overflow:hidden;display:flex;flex-direction:column;justify-content:center;background:var(--card);border:1px solid var(--line);border-radius:var(--radius-tile);box-shadow:var(--shadow),var(--sheen);padding:22px 24px;min-width:0}
+.hero-main::before{content:"";position:absolute;inset:-35% -18% auto auto;width:300px;height:300px;border-radius:50%;background:radial-gradient(circle,rgba(225,29,116,.13) 0%,rgba(124,58,237,.08) 46%,transparent 72%);pointer-events:none}
+.hero .kicker{display:inline-flex;align-items:center;gap:6px;align-self:flex-start;background:var(--accent-soft);color:var(--accent-ink);font-size:.78rem;font-weight:800;letter-spacing:.03em;padding:4px 12px;border-radius:var(--radius-pill);margin:0 0 10px}
+.hero h1{font-size:clamp(1.6rem,2.8vw,2.25rem);font-weight:850;letter-spacing:-.025em;line-height:1.2;color:var(--ink);margin:0 0 .25em}
+.hero .zh{display:block;margin-top:4px;font-weight:700;font-size:clamp(1rem,1.6vw,1.22rem);color:var(--muted);margin-left:0}
+.hero .lead{max-width:64ch;font-size:.95rem;color:var(--ink-2);margin:6px 0 0}
+.hero-sticker{grid-column:span 4;display:flex;flex-direction:column;align-items:center;justify-content:space-between;text-align:center;gap:10px;background:var(--card);border:1px solid var(--line);border-radius:var(--radius-tile);box-shadow:var(--shadow),var(--sheen);padding:18px 20px;min-width:0}
+.hero-sticker.unlocked{border-color:var(--accent);box-shadow:var(--shadow),0 0 0 2px var(--accent-soft),var(--sheen)}
+.sticker-stage{position:relative;width:108px;height:108px;display:grid;place-items:center;flex:0 0 auto}
+.sticker-stage .ring-svg{position:absolute;inset:0;width:108px;height:108px}
+.sticker-badge-svg{width:76px;height:76px;filter:var(--sticker-shadow);transform:rotate(-3deg);transition:transform .25s ease,opacity .25s ease,filter .25s ease}
+.hero-sticker:not(.unlocked) .sticker-badge-svg{opacity:.48;filter:grayscale(.7)}
+.hero-sticker.unlocked .sticker-badge-svg{opacity:1;transform:rotate(2deg) scale(1.04);filter:var(--sticker-shadow)}
+.hero-sticker-meta{display:flex;flex-direction:column;align-items:center;gap:5px}
+.sticker-eyebrow{font-size:.74rem;font-weight:800;color:var(--muted);text-transform:uppercase;letter-spacing:.04em}
+.sticker-title{font-size:.96rem;font-weight:800;color:var(--ink);line-height:1.25}
+.sticker-title span{display:block;font-size:.82rem;font-weight:650;color:var(--muted)}
+.sticker-state-pill{display:inline-flex;align-items:center;justify-content:center;font-size:.76rem;font-weight:800;padding:5px 12px;border-radius:var(--radius-pill);background:var(--surface);color:var(--ink-2);border:1px solid var(--line);font-variant-numeric:tabular-nums}
+.hero-sticker.unlocked .sticker-state-pill{background:var(--grad-btn);color:#ffffff;border-color:transparent;box-shadow:var(--shadow-glow)}
+details.obj-drawer{grid-column:span 12;background:var(--card);border:1px solid var(--line);border-radius:var(--radius-tile);box-shadow:var(--shadow),var(--sheen);padding:12px 18px;min-width:0}
+details.obj-drawer summary{min-height:44px;cursor:pointer;list-style:none;display:flex;align-items:center;justify-content:space-between;gap:10px;font-weight:800;font-size:.96rem;color:var(--ink)}
+details.obj-drawer summary::-webkit-details-marker{display:none}
+.obj-toggle{width:30px;height:30px;border-radius:var(--radius-pill);background:var(--accent-soft);color:var(--accent-ink);display:grid;place-items:center;font-size:1.05rem;font-weight:850;flex:0 0 auto}
+.obj-toggle::before{content:"+"}
+details.obj-drawer[open] .obj-toggle::before{content:"\2212"}
+details.obj-drawer .objectives{background:transparent;border:0;border-radius:0;padding:4px 0 4px;margin:0}
+details.obj-drawer .objectives>h3{display:none}
+details.obj-drawer .objectives ul{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;list-style:none;margin:10px 0 0;padding:0;counter-reset:obj}
+details.obj-drawer .objectives li{counter-increment:obj;position:relative;background:var(--surface-2);border:1px solid var(--line);border-radius:14px;padding:11px 14px 11px 48px;font-size:.9rem;color:var(--ink-2);line-height:1.5}
+details.obj-drawer .objectives li::before{content:"0" counter(obj);position:absolute;left:12px;top:11px;width:26px;height:26px;border-radius:9px;background:var(--accent-soft);color:var(--accent-ink);font-size:.74rem;font-weight:850;display:grid;place-items:center;font-variant-numeric:tabular-nums}
+details.obj-drawer .objectives li:nth-child(n+10)::before{content:counter(obj)}
+.objectives{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:14px 18px;margin-top:14px}
+.objectives h3{font-size:1rem;margin:0 0 .4em}
+.objectives ul{margin:0;padding-left:1.25em}
+/* ---------- sticky glass section nav ---------- */
+.secnav{position:sticky;top:var(--top-h);z-index:30;background:var(--glass);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.secnav .wrap{display:flex;gap:7px;overflow-x:auto;padding-top:8px;padding-bottom:8px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.secnav .wrap::-webkit-scrollbar{display:none}
 #secnav-in{scroll-target-group:auto}
-.secnav a{flex:0 0 auto;text-decoration:none;color:var(--muted);font-size:.85rem;padding:5px 12px;border-radius:999px;border:1px solid var(--line);background:var(--surface);white-space:nowrap}
-.secnav a:hover{color:var(--ink);border-color:var(--border-strong)}
-.secnav a:is(:target-current,.on){background:var(--ch);border-color:var(--ch);color:#fff}
-/* ---------- sections ---------- */
-main{padding:22px 0 40px}
-.sec{background:var(--card);border-radius:var(--radius);box-shadow:var(--shadow);padding:24px 26px;margin:0 0 26px}
-main>.sec:not(:first-child){content-visibility:auto;contain-intrinsic-size:auto 48rem}
-.sec-head{display:flex;align-items:center;gap:12px;border-bottom:2px solid var(--line);padding-bottom:10px;margin-bottom:12px}
-.sec-no{background:var(--ch);color:#fff;font-weight:700;border-radius:10px;padding:4px 10px;font-size:1.05rem}
-.sec-head h2{margin:0;font-size:1.45rem}
-.obj{color:var(--muted);font-size:.92rem;margin-top:0}
+.secnav a{flex:0 0 auto;display:inline-flex;align-items:center;min-height:44px;text-decoration:none;color:var(--ink-2);font-size:.86rem;font-weight:700;padding:7px 14px;border-radius:var(--radius-pill);border:1px solid var(--border-strong);background:var(--card);white-space:nowrap;transition:background-color .15s ease,color .15s ease,border-color .15s ease}
+.secnav a:hover{color:var(--ink);border-color:var(--accent)}
+.secnav a:is(:target-current,.on){background:linear-gradient(135deg,var(--ch),var(--ch2));border-color:transparent;color:#ffffff;box-shadow:0 4px 14px rgba(15,23,42,.18)}
+/* ---------- Bento sections ---------- */
+main{padding:20px 0 48px}
+.sec{background:var(--card);border:1px solid var(--line);border-radius:var(--radius-tile);box-shadow:var(--shadow),var(--sheen);padding:22px 24px;margin:0 0 22px}
+.sec-head{display:flex;align-items:center;flex-wrap:wrap;gap:12px;border-bottom:1.5px solid var(--line);padding-bottom:12px;margin-bottom:14px}
+.sec-no{background:linear-gradient(135deg,var(--ch),var(--ch2));color:#ffffff;font-weight:850;border-radius:12px;padding:5px 12px;font-size:1rem;font-variant-numeric:tabular-nums}
+.sec-head h2{margin:0;font-size:1.42rem;font-weight:850;letter-spacing:-.02em}
+.obj{color:var(--muted);font-size:.93rem;margin-top:0}
 .sub{margin-top:22px}
-.sub>h3{font-size:1.15rem;display:flex;align-items:center;gap:8px}
-.tag{display:inline-grid;place-items:center;width:1.7em;height:1.7em;border-radius:8px;background:var(--tint);color:var(--brand-ink);font-size:.85em}
+.sub>h3{font-size:1.15rem;font-weight:800;display:flex;flex-wrap:wrap;align-items:center;gap:9px}
+.tag{display:inline-grid;place-items:center;width:1.85em;height:1.85em;border-radius:10px;background:var(--accent-soft);color:var(--accent-ink);font-size:.85em;font-weight:850;flex:0 0 auto}
 /* ---------- content boxes ---------- */
-.concept{background:var(--tint);border-left:5px solid var(--brand);border-radius:10px;padding:12px 16px;margin:12px 0}
-.concept h4{color:var(--brand-ink);margin:0 0 .3em;font-size:1rem}
+.concept{background:var(--tint);border:1px solid var(--line);border-left:5px solid var(--brand);border-radius:16px;padding:14px 18px;margin:14px 0}
+.concept h4{color:var(--brand-ink);margin:0 0 .35em;font-size:1rem;font-weight:800}
 .concept h4::before{content:"\1F4A1  "}
-.note{background:var(--warn-bg);border-left:5px solid var(--warn);border-radius:10px;padding:10px 16px;margin:12px 0;font-size:.95rem}
-.example{border:1px dashed var(--border-strong);border-radius:10px;padding:12px 16px;margin:12px 0}
-.example h4{margin:0 0 .3em;font-size:1rem}
-.explore{container-type:inline-size;background:var(--explore-bg);border:1px solid var(--explore-border);border-radius:var(--radius);padding:16px 18px;margin:16px 0}
-.explore>h4{color:var(--explore);margin:0 0 .3em;font-size:1.05rem}
+.note{background:var(--warn-bg);border:1px solid var(--line);border-left:5px solid var(--warn);border-radius:16px;padding:12px 16px;margin:14px 0;font-size:.95rem;color:var(--ink)}
+.example{background:var(--surface-2);border:1.5px dashed var(--border-strong);border-radius:16px;padding:14px 18px;margin:14px 0}
+.example h4{margin:0 0 .35em;font-size:1rem;font-weight:800}
+.explore{container-type:inline-size;background:var(--explore-bg);border:1.5px solid var(--explore-border);border-radius:var(--radius-tile);padding:18px 20px;margin:18px 0}
+.explore>h4{color:var(--explore);margin:0 0 .35em;font-size:1.06rem;font-weight:850}
 .explore>h4::before{content:"\1F50D  "}
 .explore .task{margin-top:0}
-.think{background:var(--surface);border-radius:10px;padding:8px 12px;border:1px solid var(--think-border);font-size:.95rem}
-.think::before{content:"\1F914  Think: ";font-weight:600;color:var(--explore)}
+.think{background:var(--card);border-radius:14px;padding:10px 14px;border:1.5px solid var(--think-border);font-size:.95rem;color:var(--ink-2)}
+.think::before{content:"\1F914  Think: ";font-weight:750;color:var(--explore)}
 .stage{margin:12px 0;display:flex;flex-wrap:wrap;gap:14px;align-items:flex-start}
-.stage svg,.stage canvas{width:100%;max-width:640px;height:auto;background:#ffffff;color:#1e293b;border:1px solid var(--line);border-radius:10px;touch-action:none;user-select:none;-webkit-user-select:none}
+.stage svg,.stage canvas{width:100%;max-width:640px;height:auto;background:#ffffff;color:#1e293b;border:1.5px solid var(--border-strong);border-radius:16px;touch-action:none;user-select:none;-webkit-user-select:none;display:block}
 .stage .side{flex:1 1 220px;min-width:200px}
-@container (max-width:560px){.stage{flex-direction:column}.stage .side{width:100%}}
-.controls{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;margin:10px 0}
-.slider{display:flex;align-items:center;gap:8px;font-size:.95rem}
-.sl-lab{white-space:nowrap}
-.slider input[type=range]{width:145px;max-width:100%;accent-color:var(--explore)}
-.sl-val{min-width:3.2em;font-weight:600;font-variant-numeric:tabular-nums;white-space:nowrap}
-.readout{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:10px 14px;font-variant-numeric:tabular-nums;margin:8px 0}
+@container (max-width:560px){.stage{flex-direction:column}.stage .side{width:100%;min-width:0}}
+.controls{display:flex;flex-wrap:wrap;gap:10px 14px;align-items:center;margin:12px 0}
+.slider{display:inline-flex;align-items:center;gap:9px;font-size:.94rem;min-height:44px;padding:4px 12px;border-radius:14px;background:var(--card);border:1px solid var(--border-strong)}
+.sl-lab{white-space:nowrap;font-weight:700;color:var(--ink-2)}
+.slider input[type=range]{width:140px;max-width:100%;height:28px;accent-color:var(--explore);cursor:pointer}
+.sl-val{min-width:3em;font-weight:800;color:var(--explore);font-variant-numeric:tabular-nums;white-space:nowrap}
+.readout{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 15px;font-variant-numeric:tabular-nums;margin:8px 0;max-width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch}
 .readout table{border-collapse:collapse}
-.readout td,.readout th{padding:3px 10px;border-bottom:1px solid var(--line);text-align:left}
-.btn{font:inherit;font-size:.9rem;cursor:pointer;border:1px solid var(--brand);background:var(--brand);color:#fff;border-radius:9px;padding:6px 14px;text-decoration:none;display:inline-flex;align-items:center;gap:6px}
-.btn:hover{filter:brightness(1.08)}
-.btn.ghost{background:var(--surface);color:var(--brand)}
-.btn.sm{padding:2px 9px;font-size:.8rem}
-.top .btn.ghost{background:transparent;color:#e2e8f0;border-color:#475569}
-input[type=number],input[type=text],select{font:inherit;padding:5px 8px;border:1px solid var(--border-strong);border-radius:8px;background:var(--surface);color:var(--ink)}
-input[type=number]{width:7em}
-.ok-text{color:var(--ok);font-weight:600}.bad-text{color:var(--bad);font-weight:600}
-.pill{display:inline-block;padding:1px 9px;border-radius:999px;background:var(--tint);color:var(--brand-ink);font-size:.82rem}
-details.hint{margin:8px 0;background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:6px 12px}
-details.hint summary{cursor:pointer;font-weight:600;color:var(--brand-ink)}
+.readout td,.readout th{padding:4px 10px;border-bottom:1px solid var(--line);text-align:left}
+.btn{font:inherit;font-size:.9rem;font-weight:700;cursor:pointer;border:1.5px solid var(--brand-btn);background:var(--brand-btn);color:#ffffff;border-radius:var(--radius-pill);padding:8px 16px;min-height:44px;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:6px;transition:filter .14s ease,border-color .14s ease}
+.btn:hover{filter:brightness(1.07)}
+.btn.ghost{background:var(--card);color:var(--brand-ink);border-color:var(--border-strong)}
+.btn.ghost:hover{border-color:var(--brand);filter:none}
+.btn.sm{padding:6px 13px;min-height:40px;font-size:.84rem}
+input[type=number],input[type=text],select{font:inherit;min-height:44px;padding:7px 11px;border:1.5px solid var(--border-strong);border-radius:12px;background:var(--card);color:var(--ink)}
+input[type=number]{width:7.5em}
+.ok-text{color:var(--ok);font-weight:700}.bad-text{color:var(--bad);font-weight:700}
+.pill{display:inline-block;padding:2px 10px;border-radius:var(--radius-pill);background:var(--tint);color:var(--brand-ink);font-size:.82rem;font-weight:700}
+details.hint{margin:10px 0;background:var(--card);border:1px solid var(--border-strong);border-radius:14px;padding:8px 14px}
+details.hint summary{cursor:pointer;font-weight:750;color:var(--brand-ink);min-height:44px;display:flex;align-items:center;gap:8px}
 @media (prefers-reduced-motion:no-preference){
   details.hint::details-content{interpolate-size:allow-keywords;block-size:0;overflow:clip;transition:block-size .22s ease,content-visibility .22s allow-discrete}
   details.hint[open]::details-content{block-size:auto}
 }
-table.data{border-collapse:collapse;margin:8px 0;background:var(--surface)}
-table.data th,table.data td{border:1px solid var(--border-strong);padding:4px 10px;text-align:center}
-table.data th{background:var(--surface-2)}
+.table-scroll{width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch;margin:8px 0}
+table.data{border-collapse:collapse;margin:4px 0;background:var(--card);min-width:100%}
+table.data th,table.data td{border:1px solid var(--border-strong);padding:6px 12px;text-align:center}
+table.data th{background:var(--surface-2);font-weight:750}
 /* ---------- SVG drawing conventions ---------- */
-.handle{fill:var(--brand);stroke:#fff;stroke-width:2.5;cursor:grab;filter:drop-shadow(0 1px 2px rgba(0,0,0,.35))}
+.handle{fill:var(--brand);stroke:#ffffff;stroke-width:2.5;cursor:grab;filter:drop-shadow(0 1px 2px rgba(0,0,0,.35))}
 .handle:hover{fill:var(--brand-ink)}
 .handle.dragging{cursor:grabbing}
 .lbl{font:600 15px "Times New Roman",serif;font-style:italic;fill:#1e293b;pointer-events:none}
@@ -154,7 +267,7 @@ table.data th{background:var(--surface-2)}
 /* ---------- PURE HTML MATH TYPOGRAPHY ---------- */
 .math{font-family:"Cambria Math","Cambria","Times New Roman",serif;font-size:1.06em;white-space:nowrap}
 .math i,i.v{font-family:"Times New Roman",serif;font-style:italic}
-.eq{display:block;text-align:center;margin:.7em 0;font-family:"Cambria Math","Cambria","Times New Roman",serif;font-size:1.12em;line-height:2}
+.eq{display:block;text-align:center;margin:.7em 0;font-family:"Cambria Math","Cambria","Times New Roman",serif;font-size:1.12em;line-height:2;max-width:100%;overflow-x:auto}
 .frac{display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;margin:0 .12em;line-height:1.2;font-size:.95em}
 .frac>span{display:block;padding:0 .25em;text-align:center}
 .frac>span:first-child{border-bottom:1.5px solid currentColor}
@@ -163,46 +276,89 @@ table.data th{background:var(--surface-2)}
 .box{display:inline-block;min-width:1.6em;border:1.5px dashed var(--border-strong);border-radius:4px;text-align:center;padding:0 .2em}
 .hl1{color:var(--c1);font-weight:600}.hl2{color:var(--c2);font-weight:600}.hl3{color:var(--c3);font-weight:600}.hl4{color:var(--c4);font-weight:600}
 /* ---------- GeoGebra cards ---------- */
-.ggb-card{background:var(--ggb-bg);border:1px solid var(--ggb-border);border-radius:var(--radius);padding:14px 16px;margin:16px 0}
-.ggb-head{display:flex;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:4px}
-.ggb-badge{background:var(--ggb);color:#fff;font-size:.72rem;font-weight:700;letter-spacing:.04em;border-radius:6px;padding:2px 7px;text-transform:uppercase}
-.ggb-by{color:var(--muted);font-size:.85rem}
-.ggb-task{font-size:.95rem}
-.ggb-actions{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:8px}
-.ggb-card .btn{background:var(--ggb);border-color:var(--ggb);color:#fff}
-.ggb-card .btn.ghost{background:var(--surface);color:var(--ggb)}
-.ggb-note{color:var(--muted);font-size:.8rem}
-.ggb-frame{margin-top:12px;overflow:hidden;background:#ffffff;border:1px solid var(--line);border-radius:10px;position:relative;max-width:100%}
+.ggb-card{background:var(--ggb-bg);border:1.5px solid var(--ggb-border);border-radius:var(--radius-tile);padding:18px 20px;margin:18px 0}
+.ggb-head{display:flex;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:6px}
+.ggb-badge{background:var(--ggb-btn);color:#ffffff;font-size:.72rem;font-weight:800;letter-spacing:.04em;border-radius:var(--radius-pill);padding:3px 10px;text-transform:uppercase}
+.ggb-by{color:var(--muted);font-size:.85rem;font-weight:600}
+.ggb-task{font-size:.95rem;color:var(--ink-2)}
+.ggb-actions{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:10px}
+.ggb-card .btn{background:var(--ggb-btn);border-color:var(--ggb-btn);color:#ffffff;min-height:44px}
+.ggb-card .btn.ghost{background:var(--card);color:var(--ggb);border-color:var(--ggb-border)}
+.ggb-note{color:var(--muted);font-size:.82rem}
+.ggb-frame{margin-top:12px;overflow:hidden;background:#ffffff;border:1px solid var(--border-strong);border-radius:14px;position:relative;max-width:100%}
 .ggb-frame iframe{display:block;border:0;max-width:none;transform-origin:0 0}
 .ggb-scale-note{font-size:.78rem;color:var(--muted);margin-top:6px}
-/* ---------- Quick-check quiz ---------- */
-.quiz{border:1px solid var(--line);border-radius:var(--radius);padding:14px 16px;margin:18px 0;background:var(--surface-2)}
-.quiz-head{font-weight:700;color:var(--ok);margin-bottom:6px}
-.q-item{border-top:1px solid var(--line);padding:12px 0}
-.q-item:first-of-type{border-top:0}
-.q-top{display:flex;gap:8px;align-items:center;margin-bottom:4px}
-.q-no{font-weight:700;color:var(--muted)}
-.lv{font-size:.72rem;font-weight:700;border-radius:6px;padding:1px 7px}
+/* ---------- Quick-check quiz & Tactile Keycaps (Cherry-Pick #2 & #3) ---------- */
+.quiz{border:1px solid var(--line);border-radius:var(--radius-tile);padding:20px 22px;margin:18px 0;background:var(--card);box-shadow:var(--shadow),var(--sheen)}
+.quiz-head{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px 12px;font-weight:850;font-size:1.05rem;color:var(--ok);margin-bottom:10px}
+.quiz-xp-note{font-size:.78rem;font-weight:750;padding:4px 11px;border-radius:var(--radius-pill);background:var(--accent-soft);color:var(--accent-ink)}
+.q-item{border-top:1px solid var(--line);padding:14px 0}
+.q-item:first-of-type{border-top:0;padding-top:4px}
+.q-top{display:flex;gap:8px;align-items:center;margin-bottom:6px}
+.q-no{font-weight:800;color:var(--muted)}
+.lv{font-size:.72rem;font-weight:800;border-radius:var(--radius-pill);padding:2px 9px}
 .lv1{background:var(--lv1-bg);color:var(--lv1-ink)}.lv2{background:var(--lv2-bg);color:var(--lv2-ink)}
 .q-item.done .q-no::after{content:" \2714";color:var(--ok)}
-.q-opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:8px;margin-top:8px}
-.q-opt{font:inherit;text-align:left;display:flex;gap:8px;align-items:center;background:var(--surface);border:1.5px solid var(--border-strong);border-radius:10px;padding:8px 12px;cursor:pointer;color:var(--ink)}
-.q-opt:hover:not(:disabled){border-color:var(--brand)}
+.q-opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:10px;margin-top:10px}
+.q-opt{font:inherit;text-align:left;display:flex;gap:11px;align-items:center;min-height:50px;background:var(--surface-2);border:1.5px solid var(--border-strong);border-radius:14px;padding:9px 14px;cursor:pointer;color:var(--ink);transition:border-color .14s ease,background-color .14s ease,transform .1s ease}
+.q-opt:hover:not(:disabled){border-color:var(--accent);background:var(--card)}
 .q-opt:disabled{cursor:default}
-.q-letter{font-weight:700;color:var(--muted)}
-.q-opt.right{border-color:var(--ok);background:var(--ok-bg)}
-.q-opt.wrong{border-color:var(--bad);background:var(--bad-bg);opacity:.8}
-.q-input{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:8px}
-.q-fb{margin-top:8px;font-weight:600}
+@media (prefers-reduced-motion:no-preference){
+  .q-opt:active:not(:disabled){transform:translateY(1px)}
+}
+.q-letter{width:30px;height:30px;border-radius:9px;background:var(--card);border:1.5px solid var(--border-strong);box-shadow:0 2px 0 var(--border-strong);display:grid;place-items:center;font-size:.82rem;font-weight:850;color:var(--ink-2);flex:0 0 auto}
+.q-opt.right{border-color:var(--ok);background:var(--ok-bg);color:var(--ink)}
+.q-opt.right .q-letter{background:var(--ok);border-color:var(--ok);box-shadow:none;color:#ffffff}
+.q-opt.wrong{border-color:var(--bad);background:var(--bad-bg);opacity:.82}
+.q-input{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:10px}
+.q-fb{margin-top:9px;font-weight:750;font-size:.93rem}
 .q-fb.ok{color:var(--ok)}.q-fb.bad{color:var(--bad)}
-.q-sol{margin-top:8px;background:var(--surface);border-left:4px solid var(--ok);border-radius:8px;padding:8px 12px;font-size:.95rem}
-.q-show{margin-left:4px}
-/* ---------- footer ---------- */
-.foot{border-top:1px solid var(--line);background:var(--card);padding:18px 0;font-size:.9rem}
+.q-sol{margin-top:9px;background:var(--surface);border-left:4px solid var(--ok);border-radius:12px;padding:10px 14px;font-size:.94rem;color:var(--ink-2)}
+.q-show{margin-top:8px}
+/* ---------- Celebratory sticker unlock banner ---------- */
+.unlock-banner{margin:18px 0 6px;padding:18px 22px;border-radius:var(--radius-tile);background:var(--accent-soft);border:2px solid var(--accent);box-shadow:var(--shadow-glow);display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.unlock-banner[hidden]{display:none}
+.unlock-left{display:flex;align-items:center;gap:14px;flex:1 1 260px}
+.unlock-sticker{width:68px;height:68px;flex:0 0 auto;filter:var(--sticker-shadow);transform:rotate(-3deg)}
+.unlock-copy h4{font-size:1.08rem;font-weight:850;color:var(--accent-ink);margin:0 0 4px}
+.unlock-copy p{margin:0;font-size:.91rem;color:var(--ink)}
+.unlock-banner .btn{background:var(--grad-btn);border-color:transparent;color:#ffffff}
+/* ---------- footer & error banner ---------- */
+.foot{border-top:1px solid var(--line);background:var(--card);padding:18px 0 24px;font-size:.9rem;color:var(--muted)}
 .foot .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
-#mx-errors{position:fixed;bottom:10px;left:10px;right:10px;background:var(--bad);color:#fff;padding:8px 12px;border-radius:8px;font:13px monospace;z-index:99}
-@media (max-width:640px){.sec{padding:18px 14px}.hero h1{font-size:1.55rem}.slider input[type=range]{width:130px}}
-@media print{.secnav,.top,.ggb-actions,.foot,.skip-link{display:none}.sec{box-shadow:none;border:1px solid #ccc;break-inside:avoid-page;content-visibility:visible}.hero{color:#000;background:none}}
+#mx-errors{position:fixed;bottom:10px;left:10px;right:10px;background:var(--bad);color:#ffffff;padding:8px 12px;border-radius:10px;font:13px monospace;z-index:99}
+/* ---------- responsive breakpoints ---------- */
+@media (max-width:820px){
+  .hero-main{grid-column:span 12}
+  .hero-sticker{grid-column:span 12;flex-direction:row;text-align:left;justify-content:flex-start;gap:16px}
+  .hero-sticker-meta{align-items:flex-start}
+}
+@media (max-width:719px){
+  .wrap{padding:0 14px}
+  .sec,.hero-main,.hero-sticker,.explore,.ggb-card,.quiz{padding:16px}
+  details.obj-drawer{padding:10px 14px}
+  details.obj-drawer .objectives ul{grid-template-columns:1fr;gap:8px}
+  .btn.sm{min-height:44px}
+  .top-in>a,.top .tools .btn{padding:6px 11px;font-size:.8rem}
+  .prog-pill{font-size:.78rem;padding:4px 10px}
+  .slider{width:100%;max-width:100%;flex-wrap:wrap;justify-content:space-between;padding:6px 10px}
+  .sl-lab,.sl-val{white-space:normal}
+  .slider input[type=range]{flex:1 1 90px;min-width:0;width:100%}
+  .q-opts{grid-template-columns:1fr}
+  .math{white-space:normal;overflow-wrap:break-word}
+  .unlock-banner .btn{width:100%}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{transition-duration:.001ms !important;animation-duration:.001ms !important}
+}
+@media print{
+  .secnav,.top,.ggb-actions,.foot,.skip-link,.unlock-banner,#mx-errors{display:none !important}
+  body{background:#ffffff !important;background-image:none !important;color:#000000 !important}
+  .sec,.hero-main,.hero-sticker,details.obj-drawer,.quiz,.explore,.ggb-card{box-shadow:none !important;border:1px solid #999999 !important;background:#ffffff !important;color:#000000 !important;break-inside:avoid-page}
+  .hero{color:#000000;background:none;padding:0 0 12px}
+  .hero-main::before{display:none}
+  details.obj-drawer .objectives{display:block !important}
+}
 </style>
 <style>
 /* ---- Chapter-specific CSS ---- */
@@ -211,7 +367,7 @@ table.data th{background:var(--surface-2)}
 .mode-bar{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
 .mode-btn{font:inherit;font-size:.84rem;cursor:pointer;padding:4px 11px;border-radius:8px;border:1px solid var(--border-strong);background:var(--surface);color:var(--ink)}
 .mode-btn:hover{border-color:var(--explore)}
-.mode-btn.on{background:var(--explore);border-color:var(--explore);color:#fff;font-weight:600}
+.mode-btn.on{background:var(--explore-btn);border-color:var(--explore-btn);color:#fff;font-weight:600}
 .ex-grid{display:grid;grid-template-columns:1fr auto;gap:14px;align-items:center}
 @media (max-width:640px){.ex-grid{grid-template-columns:1fr}}
 .fig-inline{display:block;margin:6px auto;max-width:270px;width:100%;height:auto;background:#ffffff;color:#1e293b;border:1px solid var(--line);border-radius:10px}
@@ -223,9 +379,23 @@ table.data th{background:var(--surface-2)}
 .quad-card{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:10px 12px;text-align:center}
 .quad-card b{display:block;color:var(--accent-dark);color:light-dark(#7e22ce,#d8b4fe);margin-bottom:2px}
 .challenge-box{background:var(--surface);border:1.5px dashed var(--accent);border-radius:10px;padding:10px 12px;margin:8px 0}
+.stage svg.drill-svg{max-width:600px;background:#ffffff}
+.drill-panel{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:12px 14px;margin-top:10px}
+.drill-row{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;margin:8px 0}
+.drill-field{display:inline-flex;align-items:center;gap:6px;font-size:.94rem}
+.drill-field input{width:5.4em;text-align:center}
+.step-card{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:10px 14px;margin:8px 0}
+.step-card.done{border-color:var(--ok);background:var(--ok-bg)}
+.step-card.locked{opacity:.55}
+.step-head{font-weight:700;font-size:.94rem;margin-bottom:6px;display:flex;align-items:center;gap:8px}
+.tri-chip{display:inline-block;padding:1px 8px;border-radius:6px;font-weight:700;font-size:.82rem}
+.tri-c1{background:#dbeafe;color:#1e40af;border:1px solid #93c5fd}
+.tri-c2{background:#dcfce7;color:#166534;border:1px solid #86efac}
+.tri-c3{background:#fef3c7;color:#92400e;border:1px solid #fcd34d}
+.tri-c4{background:#fce7f3;color:#9d174d;border:1px solid #f9a8d4}
 </style>
 </head>
-<body data-chapter="s1-ch12-introduction-to-coordinates" style="--ch:#a855f7;--ch2:#7e22ce">
+<body data-chapter="s1-ch12-introduction-to-coordinates" style="--ch:#7e22ce;--ch2:#6b21a8">
 <a class="skip-link" href="#main-content">Skip to main content</a>
 
 <header class="top">
@@ -351,11 +521,11 @@ table.data th{background:var(--surface-2)}
         </div>
       </div>
 
-      <div class="ggb-card" data-ggb="tGC9Fpkg" data-title="Introduction to Rectangular Coordinates 直角坐標簡介" data-author="Ronan Downes, Alex CHIK" data-h="520">
+      <div class="ggb-card" data-ggb="tGC9Fpkg" data-title="Introduction to Rectangular Coordinates 直角坐標簡介" data-author="Ronan Downes, Alex CHIK" data-w="1000" data-h="690">
         <p>Explore the <i>x</i>-axis, <i>y</i>-axis, origin and rectangular coordinates dynamically.</p>
       </div>
 
-      <div class="ggb-card" data-ggb="vdkqf9mt" data-title="Plotting Ordered Pairs (Points) in the Coordinate Plane: Quick Practice" data-author="Tim Brzezinski" data-h="520">
+      <div class="ggb-card" data-ggb="vdkqf9mt" data-title="Plotting Ordered Pairs (Points) in the Coordinate Plane: Quick Practice" data-author="Tim Brzezinski" data-w="919" data-h="571">
         <p>Practise plotting ordered pairs across all four quadrants and on the coordinate axes.</p>
       </div>
 
@@ -436,12 +606,12 @@ table.data th{background:var(--surface-2)}
         </div>
       </div>
 
-      <div class="ggb-card" data-ggb="uxz2jqbm" data-title="Finding Vertical and Horizontal Distances Between Points" data-author="GeoGebra Content Team" data-h="520">
-        <p>Move points along horizontal and vertical grid lines to practise finding distances using coordinates.</p>
+      <div class="ggb-card" data-ggb="wILyvmiE" data-title="Length of Horizontal or Vertical Line Segments 水平或鉛垂線段的長度" data-author="Alex CHIK (gMath)" data-w="960" data-h="660">
+        <p>Move points along horizontal and vertical grid lines to investigate how the length of a horizontal or vertical line segment is calculated from its coordinates.</p>
       </div>
 
-      <div class="ggb-card" data-ggb="KsqKkBHT" data-title="Horizontal and Vertical Distance Between Points" data-author="Mrs. Simon" data-h="520">
-        <p>Check horizontal and vertical distances between plotted points step by step.</p>
+      <div class="ggb-card" data-ggb="jcHzmhfD" data-title="Quiz on Points Lying on Vertical or Horizontal Line Segments 水平或鉛垂線段上的點" data-author="Alex CHIK (gMath)" data-w="1050" data-h="700">
+        <p>Practise identifying shared <i>x</i>- or <i>y</i>-coordinates and finding distances or missing coordinates for points lying on horizontal and vertical line segments.</p>
       </div>
 
       <div data-quiz="q12-2"></div>
@@ -524,10 +694,10 @@ table.data th{background:var(--surface-2)}
               <p class="eq">Area of &triangle;<i>ABC</i> = 30 &minus; 6 &minus; 4.5 &minus; 7.5 = <b>12</b> sq. units</p>
             </details>
           </div>
-          <svg class="fig-inline" viewBox="0 0 260 250" aria-label="Triangle ABC inside bounding rectangle PQRS">
+          <svg class="fig-inline" viewBox="0 0 260 250" aria-label="Triangle ABC inside bounding rectangle PQRS with P coinciding with A">
             <rect x="40" y="30" width="180" height="150" fill="#fee2e2" stroke="#dc2626" stroke-width="1.6" stroke-dasharray="5,4"/>
             <polygon points="40,180 220,120 130,30" fill="#f5f3ff" stroke="#7c3aed" stroke-width="2.2"/>
-            <circle cx="40" cy="180" r="4" fill="#1e293b"/><text x="16" y="196" class="lbl">A(&minus;2,&minus;1)</text>
+            <circle cx="40" cy="180" r="4" fill="#1e293b"/><text x="10" y="196" class="lbl">A/P(&minus;2,&minus;1)</text>
             <circle cx="220" cy="120" r="4" fill="#1e293b"/><text x="195" y="112" class="lbl">B(4,1)</text>
             <circle cx="130" cy="30" r="4" fill="#1e293b"/><text x="115" y="22" class="lbl">C(1,4)</text>
             <text x="223" y="192" class="lbl-s" fill="#dc2626">Q(4,&minus;1)</text>
@@ -537,12 +707,26 @@ table.data th{background:var(--surface-2)}
         </div>
       </div>
 
-      <div class="ggb-card" data-ggb="jbqz72mr" data-title="Area and Perimeter in a Coordinate Plane" data-author="MrCarmack" data-h="520">
-        <p>Find areas and perimeters of figures with horizontal and vertical sides on the coordinate plane.</p>
+      <div class="explore" id="app123a">
+        <h4>Practice Drill 12.3A &nbsp;Coordinate Polygon Area Drill (Horizontal / Vertical Base)</h4>
+        <p class="task">Read the vertex coordinates of the figure (notice how its sides cross the axes across positive and negative quadrants!). Calculate the base(s), perpendicular height, and area. Toggle the <b>Dashed-Projection Hint</b> if you need help locating the perpendicular altitude or checking coordinate signs.</p>
+        <div class="mode-bar" id="app123a-modes"></div>
+        <div class="stage">
+          <svg id="app123a-svg" class="drill-svg" viewBox="0 0 600 260" style="background:#ffffff" aria-label="Interactive coordinate polygon area drill with horizontal or vertical base"></svg>
+        </div>
+        <div class="drill-panel" id="app123a-panel"></div>
+        <p class="think">When a horizontal base stretches from <span class="math"><i>x</i> = &minus;5</span> to <span class="math"><i>x</i> = 3</span>, why is its length <span class="math">3 &minus; (&minus;5) = 8</span> rather than <span class="math">5 &minus; 3 = 2</span>? How does a dashed projection to the axes help you avoid sign errors?</p>
       </div>
 
-      <div class="ggb-card" data-ggb="fxpsynvn" data-title="Area and Perimeter in a Coordinate Plane (slanted shapes)" data-author="MrCarmack" data-h="520">
-        <p>Practise finding areas of slanted shapes using the bounding-box filling method and splitting method.</p>
+      <div class="explore" id="app123b">
+        <h4>Practice Drill 12.3B &nbsp;Slanted Polygon Bounding-Box (Filling) Step-by-Step Trainer</h4>
+        <p class="task">None of the sides of this polygon are horizontal or vertical! Complete the 3-step bounding-box (filling) method: (1) find the enclosing rectangle&rsquo;s area, (2) find each colour-coded surrounding right triangle&rsquo;s area, and (3) subtract them to get the slanted polygon&rsquo;s area.</p>
+        <div class="mode-bar" id="app123b-modes"></div>
+        <div class="stage">
+          <svg id="app123b-svg" class="drill-svg" viewBox="0 0 600 286" style="background:#ffffff" aria-label="Step-by-step slanted polygon bounding-box filling method trainer"></svg>
+        </div>
+        <div id="app123b-panel"></div>
+        <p class="think">Why do all the surrounding regions inside the smallest enclosing rectangle turn out to be right-angled triangles whose legs lie parallel to the <span class="math"><i>x</i></span>-axis and <span class="math"><i>y</i></span>-axis?</p>
       </div>
 
       <div data-quiz="q12-3"></div>
@@ -624,7 +808,7 @@ table.data th{background:var(--surface-2)}
             <div class="readout" id="ex124c-out"></div>
           </div>
         </div>
-        <p class="think">Place <span class="math"><i>P</i></span> at <span class="math">(4, 1)</span> and rotate <span class="math">90&deg;</span> anticlockwise to <span class="math">(&minus;1, 4)</span>. Check the slopes or right triangle legs from <span class="math"><i>O</i></span>: why do the horizontal and vertical legs swap? Now check the 2-Step Order Test: do the two final points <span class="math"><i>P</i>&prime;&prime;</span> and <span class="math"><i>Q</i>&prime;&prime;</span> coincide?</p>
+        <p class="think">Place <span class="math"><i>P</i></span> at <span class="math">(4, 1)</span> and rotate <span class="math">90&deg;</span> anticlockwise to <span class="math">(&minus;1, 4)</span>. Check the right-angled triangle legs from <span class="math"><i>O</i></span>: why do the horizontal and vertical legs swap? Now check the 2-Step Order Test: do the two final points <span class="math"><i>P</i>&prime;&prime;</span> and <span class="math"><i>Q</i>&prime;&prime;</span> coincide?</p>
       </div>
 
       <div class="example">
@@ -645,20 +829,24 @@ table.data th{background:var(--surface-2)}
         </details>
       </div>
 
-      <div class="ggb-card" data-ggb="axnnavdz" data-title="Exploring Translations in the Coordinate Plane" data-author="Melissa Barry, Tim Brzezinski" data-h="520">
-        <p>Translate figures horizontally and vertically on the coordinate plane and observe coordinate changes.</p>
+      <div class="ggb-card" data-ggb="Trvyqg5k" data-title="Translation 平移變換" data-author="Alex CHIK (gMath)" data-w="960" data-h="660">
+        <p>Translate points and figures horizontally and vertically on the rectangular coordinate plane and observe how the coordinates change.</p>
       </div>
 
-      <div class="ggb-card" data-ggb="n6angqdv" data-title="Exploring Reflections" data-author="Tim Brzezinski" data-h="520">
-        <p>Reflect a figure across the <i>x</i>-axis and <i>y</i>-axis and compare corresponding coordinates.</p>
+      <div class="ggb-card" data-ggb="usFt2KJQ" data-title="Reflection 反射變換" data-author="Alex CHIK (gMath)" data-w="960" data-h="660">
+        <p>Reflect points and figures across the <i>x</i>-axis, the <i>y</i>-axis, and horizontal/vertical mirror lines to observe how coordinates transform.</p>
       </div>
 
-      <div class="ggb-card" data-ggb="ppznpv9c" data-title="Vertical-Horizontal Line Reflections" data-author="Hedy Lim" data-h="520">
-        <p>Investigate reflections across vertical lines <i>x</i> = <i>c</i> and horizontal lines <i>y</i> = <i>c</i>.</p>
+      <div class="ggb-card" data-ggb="ppznpv9c" data-title="Vertical-Horizontal Line Reflections" data-author="Hedy Lim" data-w="1679" data-h="777">
+        <p>Investigate reflections across vertical lines <i>x</i> = <i>c</i> and horizontal lines <i>y</i> = <i>c</i>. <small>(Tablet users: this wide applet scales to ~42% on 700px tablets &mdash; tap &ldquo;Open on geogebra.org&rdquo; for full-size controls.)</small></p>
       </div>
 
-      <div class="ggb-card" data-ggb="rtegxj7e" data-title="Rotating Points Around the Origin" data-author="GeoGebra Content Team" data-h="520">
-        <p>Rotate points by 90&deg;, 180&deg; and 270&deg; around the origin <i>O</i>(0, 0) and observe the coordinate patterns.</p>
+      <div class="ggb-card" data-ggb="Az2kZn5s" data-title="Rotation 旋轉變換" data-author="Alex CHIK (gMath)" data-w="960" data-h="660">
+        <p>Rotate points and figures by 90&deg;, 180&deg; and 270&deg; around the origin <i>O</i>(0, 0) and observe the coordinate transformation patterns.</p>
+      </div>
+
+      <div class="ggb-card" data-ggb="fWg7qxCX" data-title="Quiz on Transformations in Cartesian Plane 直角坐標變換：測驗" data-author="Alex CHIK (gMath)" data-w="1050" data-h="700">
+        <p>Test your mastery of translations, reflections and rotations on the rectangular coordinate plane with this interactive quiz.</p>
       </div>
 
       <div data-quiz="q12-4"></div>
@@ -805,6 +993,108 @@ MX.slider = function(parent, o){
   return inp;
 };
 
+/* ---- 9 strand-matched die-cut collectible SVG stickers ---- */
+var STICKER_BANK = {
+  number: {
+    en: 'Number Master', zh: '數感王',
+    svg: '<path d="M32 5L39.5 13.8L51 12.2L52.6 23.6L61 31.2L52.6 38.8L51 50.2L39.5 48.6L32 57.5L24.5 48.6L13 50.2L11.4 38.8L3 31.2L11.4 23.6L13 12.2L24.5 13.8L32 5Z" fill="#ffffff"/>' +
+      '<path d="M32 9L38.4 16.5L48.2 15.1L49.5 24.8L56.6 31.2L49.5 37.6L48.2 47.3L38.4 45.9L32 53.5L25.6 45.9L15.8 47.3L14.5 37.6L7.4 31.2L14.5 24.8L15.8 15.1L25.6 16.5L32 9Z" fill="#f59e0b"/>' +
+      '<circle cx="32" cy="31.2" r="14.5" fill="#fef3c7"/>' +
+      '<text x="32" y="37" text-anchor="middle" font-size="16" font-weight="900" fill="#9a3412">123</text>'
+  },
+  algebra: {
+    en: 'Algebra Spark', zh: '代數新星',
+    svg: '<rect x="7" y="7" width="50" height="50" rx="17" fill="#ffffff"/>' +
+      '<rect x="11" y="11" width="42" height="42" rx="13" fill="#7c3aed"/>' +
+      '<path d="M35 16L21 34H31L28 48L43 29H33L35 16Z" fill="#fde047"/>' +
+      '<text x="45" y="47" font-size="13" font-style="italic" font-weight="900" fill="#ffffff">x</text>'
+  },
+  inequality: {
+    en: 'Inequality Ninja', zh: '不等式忍者',
+    svg: '<circle cx="32" cy="32" r="27" fill="#ffffff"/>' +
+      '<circle cx="32" cy="32" r="23" fill="#be185d"/>' +
+      '<rect x="12" y="22" width="40" height="11" rx="5.5" fill="#1e1b4b"/>' +
+      '<circle cx="24" cy="27.5" r="2.8" fill="#fde047"/>' +
+      '<circle cx="40" cy="27.5" r="2.8" fill="#fde047"/>' +
+      '<text x="32" y="47" text-anchor="middle" font-size="14" font-weight="900" fill="#ffffff">&le; &ge;</text>'
+  },
+  finance: {
+    en: 'Finance Pro', zh: '理財精算師',
+    svg: '<circle cx="32" cy="32" r="27" fill="#ffffff"/>' +
+      '<circle cx="32" cy="32" r="23" fill="#059669"/>' +
+      '<circle cx="32" cy="32" r="17" fill="#10b981" stroke="#fef08a" stroke-width="2"/>' +
+      '<path d="M21 39L28 31L33 35L43 23" stroke="#fef08a" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>' +
+      '<polygon points="45,21 37,22 43,28" fill="#fef08a"/>' +
+      '<text x="24" y="28" font-size="11" font-weight="900" fill="#ffffff">%</text>'
+  },
+  geometry: {
+    en: 'Geometry Ace', zh: '幾何達人',
+    svg: '<path d="M12 54C8.5 54 6.5 50.2 8.4 47.2L28.5 11.4C30.2 8.4 34.4 8.4 36.1 11.4L55.6 47.2C57.5 50.2 55.5 54 52 54H12Z" fill="#ffffff"/>' +
+      '<path d="M15 49L32 16L49 49H15Z" fill="#10b981"/>' +
+      '<path d="M23 49V41H31" stroke="#ffffff" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>' +
+      '<circle cx="32" cy="31" r="4" fill="#fef08a"/>'
+  },
+  solid3d: {
+    en: '3D Architect', zh: '立體建築師',
+    svg: '<polygon points="32,5 56,18.5 56,45.5 32,59 8,45.5 8,18.5" fill="#ffffff"/>' +
+      '<polygon points="32,10 51,21 51,43 32,54 13,43 13,21" fill="#4f46e5"/>' +
+      '<polygon points="32,15 46,23 32,31 18,23" fill="#c7d2fe"/>' +
+      '<polygon points="18,23 32,31 32,48 18,40" fill="#818cf8"/>' +
+      '<polygon points="46,23 32,31 32,48 46,40" fill="#3730a3"/>'
+  },
+  coord: {
+    en: 'Coordinate Pilot', zh: '坐標領航員',
+    svg: '<rect x="7" y="7" width="50" height="50" rx="16" fill="#ffffff"/>' +
+      '<rect x="11" y="11" width="42" height="42" rx="12" fill="#0e7490"/>' +
+      '<line x1="17" y1="36" x2="47" y2="36" stroke="#bae6fd" stroke-width="2.2" stroke-linecap="round"/>' +
+      '<line x1="26" y1="17" x2="26" y2="47" stroke="#bae6fd" stroke-width="2.2" stroke-linecap="round"/>' +
+      '<line x1="26" y1="36" x2="40" y2="22" stroke="#fde047" stroke-width="2.6" stroke-dasharray="3,2"/>' +
+      '<circle cx="40" cy="22" r="4.5" fill="#fde047" stroke="#ffffff" stroke-width="1.8"/>'
+  },
+  trig: {
+    en: 'Trig Navigator', zh: '三角領航',
+    svg: '<circle cx="32" cy="32" r="27" fill="#ffffff"/>' +
+      '<circle cx="32" cy="32" r="23" fill="#0284c7"/>' +
+      '<polygon points="32,13 38,32 32,51 26,32" fill="#e0f2fe"/>' +
+      '<polygon points="32,13 38,32 26,32" fill="#f97316"/>' +
+      '<circle cx="32" cy="32" r="4" fill="#0f172a"/>'
+  },
+  data: {
+    en: 'Data &amp; Chance Analyst', zh: '數據概率家',
+    svg: '<rect x="7" y="7" width="50" height="50" rx="16" fill="#ffffff"/>' +
+      '<rect x="11" y="11" width="42" height="42" rx="12" fill="#0f766e"/>' +
+      '<rect x="18" y="34" width="7" height="12" rx="2" fill="#5eead4"/>' +
+      '<rect x="28.5" y="25" width="7" height="21" rx="2" fill="#fde047"/>' +
+      '<rect x="39" y="18" width="7" height="28" rx="2" fill="#fb923c"/>' +
+      '<circle cx="22" cy="21" r="3" fill="#ffffff"/>'
+  }
+};
+var STICKER_MAP = {
+  's1-ch00': 'number', 's1-ch01': 'number', 's1-ch02': 'number', 's1-ch08': 'number', 's2-ch01': 'number',
+  's1-ch03': 'algebra', 's1-ch04': 'algebra', 's1-ch10': 'algebra', 's2-ch02': 'algebra', 's2-ch03': 'algebra', 's2-ch09': 'algebra', 's3-ch01': 'algebra', 's3-ch02': 'algebra',
+  's3-ch03': 'inequality',
+  's1-ch07': 'finance', 's2-ch07': 'finance', 's3-ch04': 'finance',
+  '_template': 'geometry', 's1-ch05': 'geometry', 's1-ch11': 'geometry', 's2-ch04': 'geometry', 's2-ch05': 'geometry', 's2-ch08': 'geometry', 's2-ch10': 'geometry', 's3-ch05': 'geometry', 's3-ch06': 'geometry',
+  's1-ch09': 'solid3d', 's2-ch11': 'solid3d', 's3-ch07': 'solid3d',
+  's1-ch12': 'coord', 's3-ch08': 'coord',
+  's2-ch12': 'trig', 's3-ch09': 'trig', 's3-ch10': 'trig',
+  's1-ch06': 'data', 's2-ch06': 'data', 's3-ch11': 'data', 's3-ch12': 'data'
+};
+function getChapterSticker(slug){
+  var s = String(slug || '');
+  var key = STICKER_MAP[s] || STICKER_MAP[s.slice(0, 7)] || 'geometry';
+  return STICKER_BANK[key];
+}
+
+/* ---- sticky header height sync ---- */
+function syncTopHeight(){
+  var hdr = MX.q('header.top');
+  if (hdr){
+    var h = Math.ceil(hdr.getBoundingClientRect().height || hdr.offsetHeight || 56);
+    document.documentElement.style.setProperty('--top-h', h + 'px');
+  }
+}
+
 /* ---- storage & progress ---- */
 var store = (function(){ try { var k = '__mx'; localStorage.setItem(k, k); localStorage.removeItem(k); return localStorage; } catch (e) { return null; } })();
 MX.store = store;
@@ -812,15 +1102,133 @@ MX.chapter = document.body.getAttribute('data-chapter') || 'unknown';
 var KEY = 'f2math:' + MX.chapter;
 var prog = { done: {} };
 try { if (store){ var saved = JSON.parse(store.getItem(KEY) || 'null'); if (saved && saved.done) prog.done = saved.done; } } catch (e) {}
+
+function recordStudyDay(){
+  if (!store) return;
+  try {
+    var d = new Date();
+    var mm = d.getMonth() + 1;
+    var dd = d.getDate();
+    var today = d.getFullYear() + '-' + (mm < 10 ? '0' : '') + mm + '-' + (dd < 10 ? '0' : '') + dd;
+    var arr = JSON.parse(store.getItem('f2math:studyDays') || '[]');
+    if (!Array.isArray(arr)) arr = [];
+    if (arr.indexOf(today) < 0){
+      arr.push(today);
+      arr.sort();
+      if (arr.length > 60) arr = arr.slice(arr.length - 60);
+      store.setItem('f2math:studyDays', JSON.stringify(arr));
+    }
+  } catch (e) {}
+}
+
 function updateProgress(){
   var items = MX.qa('.q-item');
+  var total = items.length;
   var n = 0;
-  items.forEach(function(it){ if (prog.done[it.getAttribute('data-qid')]){ n++; it.classList.add('done'); } });
+  items.forEach(function(it){
+    var ok = !!prog.done[it.getAttribute('data-qid')];
+    it.classList.toggle('done', ok);
+    if (ok) n++;
+  });
+  var cleared = total > 0 && n === total;
+  var xp = n * 25 + (cleared ? 100 : 0);
   var pill = document.getElementById('mx-prog');
-  if (pill) pill.textContent = 'Quick checks: ' + n + '/' + items.length;
-  if (store){ try { store.setItem(KEY, JSON.stringify({ done: prog.done, count: n, total: items.length, updated: Date.now() })); } catch (e) {} }
+  if (pill){
+    pill.textContent = 'Checks: ' + n + '/' + total + (xp ? ' \u00b7 +' + xp + ' XP' : '');
+    pill.classList.toggle('complete', cleared);
+  }
+  var heroCard = document.getElementById('mx-hero-sticker');
+  if (heroCard) heroCard.classList.toggle('unlocked', cleared);
+  var ring = document.getElementById('mx-hero-ring');
+  if (ring){
+    var pct = total > 0 ? (n / total) : 0;
+    var circ = 2 * Math.PI * 48;
+    ring.setAttribute('stroke-dashoffset', (circ * (1 - pct)).toFixed(2));
+  }
+  var stPill = document.getElementById('mx-sticker-pill');
+  if (stPill){
+    stPill.textContent = cleared
+      ? '\u2714 Unlocked +100 XP \u5df2\u89e3\u9396'
+      : (n + ' / ' + total + ' Checks \u00b7 +25 XP/\u984c');
+  }
+  var banner = document.getElementById('mx-unlock-banner');
+  if (cleared){
+    if (!banner){
+      var mainEl = document.getElementById('main-content') || MX.q('main');
+      if (mainEl){
+        var st = getChapterSticker(MX.chapter);
+        var hubLink = MX.q('.top-in > a');
+        var hubHref = (hubLink && hubLink.getAttribute('href')) || '../../index.html';
+        banner = MX.el('div', { 'class': 'unlock-banner', id: 'mx-unlock-banner', role: 'status', 'aria-live': 'polite' },
+          '<div class="unlock-left">' +
+            '<svg class="unlock-sticker" viewBox="0 0 64 64" fill="none" aria-hidden="true">' + st.svg + '</svg>' +
+            '<div class="unlock-copy">' +
+              '<h4>&#10024; Sticker Unlocked! +100 XP \u5df2\u89e3\u9396\u8ab2\u984c\u8cbc\u7d19 &mdash; ' + st.en + ' ' + st.zh + '</h4>' +
+              '<p>Congratulations! You completed all ' + total + ' Quick Checks in this chapter (+' + xp + ' XP total). \u606d\u559c\uff01\u4f60\u5df2\u5b8c\u6210\u672c\u7ae0\u5168\u90e8 ' + total + ' \u984c\u5373\u6642\u6e2c\u9a57\u3002</p>' +
+            '</div>' +
+          '</div>' +
+          '<a class="btn" href="' + hubHref + '">Back to Hub \u8fd4\u56de\u7e3d\u76ee\u9304 &rarr;</a>');
+        mainEl.appendChild(banner);
+      }
+    }
+    if (banner) banner.hidden = false;
+  } else if (banner){
+    banner.hidden = true;
+  }
+  if (store){ try { store.setItem(KEY, JSON.stringify({ done: prog.done, count: n, total: total, updated: Date.now() })); } catch (e) {} }
 }
-MX.markDone = function(qid){ prog.done[qid] = 1; updateProgress(); };
+MX.markDone = function(qid){ prog.done[qid] = 1; recordStudyDay(); updateProgress(); };
+
+/* ---- Bento Glow hero enhancement (zero per-chapter HTML edits) ---- */
+MX.heroInit = function(){
+  var wrap = MX.q('.hero > .wrap');
+  if (!wrap || wrap.getAttribute('data-hero-ready')) return;
+  wrap.setAttribute('data-hero-ready', '1');
+  var bento = MX.el('div', { 'class': 'hero-bento' });
+  var mainCard = MX.el('div', { 'class': 'hero-main' });
+  var obj = MX.q('.objectives', wrap);
+  var kids = Array.prototype.slice.call(wrap.childNodes);
+  kids.forEach(function(n){
+    if (n !== obj) mainCard.appendChild(n);
+  });
+  var st = getChapterSticker(MX.chapter);
+  var circ = (2 * Math.PI * 48).toFixed(2);
+  var stickerCard = MX.el('div', { 'class': 'hero-sticker', id: 'mx-hero-sticker' },
+    '<div class="sticker-stage">' +
+      '<svg class="ring-svg" viewBox="0 0 108 108" aria-hidden="true">' +
+        '<defs><linearGradient id="mx-hero-ring-g" x1="0%" y1="0%" x2="100%" y2="100%">' +
+          '<stop offset="0%" stop-color="#ff6a00"/><stop offset="52%" stop-color="#e11d74"/><stop offset="100%" stop-color="#7c3aed"/>' +
+        '</linearGradient></defs>' +
+        '<circle cx="54" cy="54" r="48" fill="none" stroke="var(--ring-track)" stroke-width="6"/>' +
+        '<circle id="mx-hero-ring" cx="54" cy="54" r="48" fill="none" stroke="url(#mx-hero-ring-g)" stroke-width="6" stroke-linecap="round" stroke-dasharray="' + circ + '" stroke-dashoffset="' + circ + '" transform="rotate(-90 54 54)"/>' +
+      '</svg>' +
+      '<svg class="sticker-badge-svg" viewBox="0 0 64 64" fill="none" aria-hidden="true">' + st.svg + '</svg>' +
+    '</div>' +
+    '<div class="hero-sticker-meta">' +
+      '<div class="sticker-eyebrow">Chapter Sticker \u8ab2\u984c\u8cbc\u7d19</div>' +
+      '<div class="sticker-title">' + st.en + '<span>' + st.zh + '</span></div>' +
+      '<span class="sticker-state-pill" id="mx-sticker-pill">0 / 0 Checks &middot; +25 XP/\u984c</span>' +
+    '</div>');
+  bento.appendChild(mainCard);
+  bento.appendChild(stickerCard);
+  if (obj){
+    var nObj = MX.qa('li', obj).length;
+    var drawer = MX.el('details', { 'class': 'obj-drawer', id: 'mx-obj-drawer' });
+    drawer.open = window.innerWidth >= 720;
+    drawer.appendChild(MX.el('summary', null,
+      '<span>Learning Objectives \u5b78\u7fd2\u76ee\u6a19 (' + nObj + ')</span><span class="obj-toggle" aria-hidden="true"></span>'));
+    drawer.appendChild(obj);
+    bento.appendChild(drawer);
+  }
+  wrap.appendChild(bento);
+  syncTopHeight();
+  var hdr = MX.q('header.top');
+  if (hdr && window.ResizeObserver){
+    var hro = new ResizeObserver(syncTopHeight);
+    hro.observe(hdr);
+  }
+  window.addEventListener('resize', syncTopHeight);
+};
 
 /* ---- quick-check quiz ----
    MX.quiz('q1-2a', [ item, ... ])  renders into <div data-quiz="q1-2a"></div>
@@ -840,18 +1248,20 @@ MX.quiz = function(id, items){
   var box = MX.q('[data-quiz="' + id + '"]');
   if (!box){ showErr('Quiz container missing: ' + id); return; }
   box.classList.add('quiz');
-  box.appendChild(MX.el('div', { 'class': 'quiz-head' }, '&#10003; Quick Check'));
+  box.appendChild(MX.el('div', { 'class': 'quiz-head' },
+    '<span>&#10003; Quick Check \u5373\u6642\u6e2c\u9a57</span>' +
+    '<span class="quiz-xp-note">+25 XP / \u984c &middot; \u7b54\u932f\u4e0d\u6263\u5206\uff0c\u653e\u5fc3\u63a2\u7d22\uff01</span>'));
   items.forEach(function(it, i){
     var qid = id + '-' + (i + 1);
     var card = MX.el('div', { 'class': 'q-item', 'data-qid': qid });
     var lv = it.level ? '<span class="lv lv' + it.level + '">Level ' + it.level + '</span>' : '';
     card.innerHTML = '<div class="q-top"><span class="q-no">Q' + (i + 1) + '</span>' + lv + '</div><div class="q-text">' + it.question_html + '</div>';
     var fb = MX.el('div', { 'class': 'q-fb', 'aria-live': 'polite' }); fb.hidden = true;
-    var sol = MX.el('div', { 'class': 'q-sol' }, '<b>Solution</b><div>' + (it.solution_html || '') + '</div>'); sol.hidden = true;
-    var showBtn = MX.el('button', { 'class': 'btn ghost sm q-show', type: 'button' }, 'Show solution'); showBtn.hidden = true;
+    var sol = MX.el('div', { 'class': 'q-sol' }, '<b>Solution \u984c\u89e3</b><div>' + (it.solution_html || '') + '</div>'); sol.hidden = true;
+    var showBtn = MX.el('button', { 'class': 'btn ghost sm q-show', type: 'button' }, 'Show solution \u986f\u793a\u984c\u89e3'); showBtn.hidden = true;
     showBtn.addEventListener('click', function(){ sol.hidden = false; showBtn.hidden = true; });
-    function win(){ card.classList.add('answered'); fb.hidden = false; fb.className = 'q-fb ok'; fb.innerHTML = '&#10004; Correct!'; sol.hidden = false; showBtn.hidden = true; MX.markDone(qid); }
-    function lose(msg){ fb.hidden = false; fb.className = 'q-fb bad'; fb.innerHTML = msg || '&#10008; Not quite &mdash; try again.'; if (sol.hidden) showBtn.hidden = false; }
+    function win(){ card.classList.add('answered'); fb.hidden = false; fb.className = 'q-fb ok'; fb.innerHTML = '&#10004; Correct! \u7b54\u5c0d\u4e86\uff01 (+25 XP)'; sol.hidden = false; showBtn.hidden = true; MX.markDone(qid); }
+    function lose(msg){ fb.hidden = false; fb.className = 'q-fb bad'; fb.innerHTML = msg || '&#10008; Not quite &mdash; try again. \u518d\u8a66\u4e00\u6b21\uff0c\u7b54\u932f\u4e0d\u6263\u5206\u3002'; if (sol.hidden) showBtn.hidden = false; }
     if (it.options){
       var opts = MX.el('div', { 'class': 'q-opts' });
       it.options.forEach(function(o, j){
@@ -983,28 +1393,59 @@ MX.navInit = function(){
     ents.forEach(function(en){
       if (en.isIntersecting){
         MX.qa('a', nav).forEach(function(a){ a.classList.remove('on'); });
-        var a = links[en.target.id]; if (a){ a.classList.add('on'); if (a.scrollIntoView && nav.scrollWidth > nav.clientWidth) nav.scrollLeft = a.offsetLeft - 40; }
+        var a = links[en.target.id]; if (a){ a.classList.add('on'); if (a.scrollIntoView && nav.scrollWidth > nav.clientWidth) nav.scrollLeft = Math.max(0, a.offsetLeft - 40); }
       }
     });
   }, { rootMargin: '-30% 0px -60% 0px' });
   secs.forEach(function(s){ io.observe(s); });
 };
 
+/* ---- projector high-contrast mode + font size sync ---- */
+var curFsPct = 100;
+function syncProjector(pct){
+  var pref = null;
+  try { if (store) pref = store.getItem('f2math:projector'); } catch (e) {}
+  var on = (pref === '1') || (pref !== '0' && pct >= 125);
+  if (on) document.documentElement.setAttribute('data-projector', '1');
+  else document.documentElement.removeAttribute('data-projector');
+  var pb = document.getElementById('mx-proj');
+  if (pb) pb.setAttribute('aria-pressed', on ? 'true' : 'false');
+  syncTopHeight();
+}
+function projectorInit(){
+  var tools = MX.q('.top .tools');
+  if (tools && !document.getElementById('mx-proj')){
+    var btn = MX.el('button', { 'class': 'btn ghost sm', type: 'button', id: 'mx-proj', 'aria-pressed': 'false', title: 'High-contrast projector mode' }, 'Projector \u6295\u5f71');
+    var themeBtn = document.getElementById('mx-theme');
+    if (themeBtn && themeBtn.parentNode === tools) tools.insertBefore(btn, themeBtn);
+    else tools.appendChild(btn);
+    btn.addEventListener('click', function(){
+      var next = document.documentElement.getAttribute('data-projector') !== '1';
+      try { if (store) store.setItem('f2math:projector', next ? '1' : '0'); } catch (e) {}
+      syncProjector(curFsPct);
+    });
+  }
+}
+
 /* ---- font size (projector mode, respects OS root font scale via %) ---- */
 function fontInit(){
-  var pct = 100;
-  try { if (store && store.getItem('f2math:fsPct')) pct = parseFloat(store.getItem('f2math:fsPct')) || 100; } catch (e) {}
-  function apply(){ document.documentElement.style.fontSize = pct + '%'; }
+  curFsPct = 100;
+  try { if (store && store.getItem('f2math:fsPct')) curFsPct = MX.clamp(parseFloat(store.getItem('f2math:fsPct')) || 100, 75, 175); } catch (e) {}
+  function apply(){
+    document.documentElement.style.fontSize = curFsPct + '%';
+    syncProjector(curFsPct);
+  }
   apply();
   MX.qa('[data-fs]').forEach(function(b){
     b.addEventListener('click', function(){
-      pct = MX.clamp(pct + 12.5 * parseInt(b.getAttribute('data-fs'), 10), 75, 175); apply();
-      try { if (store) store.setItem('f2math:fsPct', String(pct)); } catch (e) {}
+      curFsPct = MX.clamp(curFsPct + 12.5 * parseInt(b.getAttribute('data-fs'), 10), 75, 175);
+      apply();
+      try { if (store) store.setItem('f2math:fsPct', String(curFsPct)); } catch (e) {}
     });
   });
 }
 
-/* ---- theme toggle (syncs meta[name="color-scheme"] and localStorage) ---- */
+/* ---- theme toggle (syncs meta[name="color-scheme"], data-theme and localStorage) ---- */
 function themeInit(){
   var btn = document.getElementById('mx-theme');
   var meta = MX.q('meta[name="color-scheme"]');
@@ -1015,6 +1456,8 @@ function themeInit(){
   if (modes.indexOf(cur) < 0) cur = 'light dark';
   function apply(){
     meta.setAttribute('content', cur);
+    if (cur === 'light dark') document.documentElement.removeAttribute('data-theme');
+    else document.documentElement.setAttribute('data-theme', cur);
     btn.textContent = labels[cur];
   }
   apply();
@@ -1025,12 +1468,49 @@ function themeInit(){
   });
 }
 
+/* ---- accessible toggle state sync inside .explore ---- */
+function a11yToggleInit(){
+  var sel = '.explore .chip, .explore .op, .explore .int-btn, .explore .ctl-btn, .explore .ctl-ghost, .explore .seg button';
+  function syncAll(){
+    MX.qa(sel).forEach(function(b){
+      var pressed = b.classList.contains('on') || b.classList.contains('active') || b.classList.contains('sel');
+      b.setAttribute('aria-pressed', pressed ? 'true' : 'false');
+    });
+  }
+  syncAll();
+  MX.qa('.explore').forEach(function(ex){
+    ex.addEventListener('click', function(e){
+      var t = e.target;
+      while (t && t !== ex){
+        if (t.tagName === 'BUTTON'){ setTimeout(syncAll, 0); break; }
+        t = t.parentNode;
+      }
+    });
+  });
+}
+
+MX.heroInit();
 MX.navInit();
+projectorInit();
 fontInit();
 themeInit();
 document.addEventListener('DOMContentLoaded', function(){
+  MX.qa('main table').forEach(function(tbl){
+    var p = tbl.parentNode, skip = false;
+    while (p && p.nodeType === 1){
+      if (p.classList && (p.classList.contains('table-scroll') || p.classList.contains('tbl-wrap') || p.classList.contains('readout'))){ skip = true; break; }
+      p = p.parentNode;
+    }
+    if (!skip && tbl.parentNode){
+      var wrap = MX.el('div', { 'class': 'table-scroll' });
+      tbl.parentNode.insertBefore(wrap, tbl);
+      wrap.appendChild(tbl);
+    }
+  });
+  a11yToggleInit();
   MX.ggbInit();
   updateProgress();
+  syncTopHeight();
   document.body.setAttribute('data-mx-ready', '1');
 });
 })();
@@ -1941,6 +2421,897 @@ function ex123b(){
   draw();
 }
 
+/* ---------- Practice Drill 12.3A: Coordinate Polygon Area Drill ---------- */
+function buildWideGrid(svg, cyVal){
+  var cx = 300, cy = cyVal || 130, step = 22;
+  var xMin = -10, xMax = 10, yMin = -5, yMax = 5;
+  function toPx(x, y){ return { x: cx + x * step, y: cy - y * step }; }
+  var bg = MX.svg('g', { 'class': 'grid-bg' }, svg);
+  var i;
+  for (i = xMin; i <= xMax; i++){
+    var px = toPx(i, 0);
+    MX.svg('line', { x1: px.x, y1: cy - yMax * step - 6, x2: px.x, y2: cy - yMin * step + 6, stroke: i === 0 ? '#334155' : '#e2e8f0', 'stroke-width': i === 0 ? 1.8 : 1 }, bg);
+  }
+  for (i = yMin; i <= yMax; i++){
+    var py = toPx(0, i);
+    MX.svg('line', { x1: cx + xMin * step - 6, y1: py.y, x2: cx + xMax * step + 6, y2: py.y, stroke: i === 0 ? '#334155' : '#e2e8f0', 'stroke-width': i === 0 ? 1.8 : 1 }, bg);
+  }
+  var axR = cx + xMax * step + 14;
+  var ayT = cy - yMax * step - 14;
+  MX.svg('polygon', { points: axR + ',' + cy + ' ' + (axR - 9) + ',' + (cy - 4.5) + ' ' + (axR - 9) + ',' + (cy + 4.5), fill: '#334155' }, bg);
+  MX.svg('polygon', { points: cx + ',' + ayT + ' ' + (cx - 4.5) + ',' + (ayT + 9) + ' ' + (cx + 4.5) + ',' + (ayT + 9), fill: '#334155' }, bg);
+  var tx = MX.svg('text', { x: axR + 6, y: cy + 4, 'class': 'lbl' }, bg); tx.textContent = 'x';
+  var ty = MX.svg('text', { x: cx + 7, y: ayT + 4, 'class': 'lbl' }, bg); ty.textContent = 'y';
+  var to = MX.svg('text', { x: cx - 13, y: cy + 14, 'class': 'lbl', 'font-size': '13' }, bg); to.textContent = 'O';
+
+  var ticks = MX.svg('g', { 'class': 'grid-ticks' }, svg);
+  var tickStyle = 'paint-order: stroke; stroke: #ffffff; stroke-width: 3px; stroke-linejoin: round;';
+  for (i = xMin; i <= xMax; i++){
+    if (i === 0 || i % 2 !== 0) continue;
+    var lx = MX.svg('text', { x: cx + i * step, y: cy + 14, 'text-anchor': 'middle', 'font-size': '10', fill: '#64748b', 'pointer-events': 'none', style: tickStyle }, ticks);
+    lx.textContent = fmtN(i);
+  }
+  for (i = yMin; i <= yMax; i++){
+    if (i === 0 || i % 2 !== 0) continue;
+    var ly = MX.svg('text', { x: cx - 7, y: cy - i * step + 3.5, 'text-anchor': 'end', 'font-size': '10', fill: '#64748b', 'pointer-events': 'none', style: tickStyle }, ticks);
+    ly.textContent = fmtN(i);
+  }
+  return { cx: cx, cy: cy, step: step, toPx: toPx, ticks: ticks };
+}
+
+function randInt(lo, hi){
+  return lo + Math.floor(Math.random() * (hi - lo + 1));
+}
+function pickArr(arr){
+  return arr[Math.floor(Math.random() * arr.length)];
+}
+function drawVertexSet(layer, g, pts, names, viewH){
+  var gx = 0, gy = 0, i, boxes = [];
+  var pxPts = pts.map(function(p){ var q = g.toPx(p.x, p.y); gx += q.x; gy += q.y; return q; });
+  gx /= pts.length; gy /= pts.length;
+  for (i = 0; i < pts.length; i++){
+    var q = pxPts[i], pt = pts[i];
+    MX.svg('circle', { cx: q.x, cy: q.y, r: 4, fill: '#1e293b' }, layer);
+    boxes.push({ x1: q.x - 6, y1: q.y - 6, x2: q.x + 6, y2: q.y + 6 });
+    var dx = q.x - gx, dy = q.y - gy;
+    var len = Math.hypot(dx, dy) || 1;
+    var ux = dx / len, uy = dy / len;
+    var lx = MX.clamp(q.x + ux * 16, 36, 564);
+    var ly = MX.clamp(q.y + uy * 16 + 4, 16, viewH - 8);
+    var anc = ux < -0.25 ? 'end' : (ux > 0.25 ? 'start' : 'middle');
+    var txt = names[i] + '(' + fmtN(pt.x) + ',' + fmtN(pt.y) + ')';
+    var t = MX.svg('text', { x: lx, y: ly, 'text-anchor': anc, 'font-size': '12', 'font-weight': '700', fill: '#1e293b', 'pointer-events': 'none' }, layer);
+    t.textContent = txt;
+    var tw = txt.length * 7.2 + 4;
+    var bx1 = anc === 'start' ? lx - 2 : (anc === 'end' ? lx - tw : lx - tw / 2);
+    boxes.push({ x1: bx1, y1: ly - 12, x2: bx1 + tw, y2: ly + 4 });
+  }
+  return boxes;
+}
+
+function app123a(){
+  var svg = document.getElementById('app123a-svg');
+  var modesBox = document.getElementById('app123a-modes');
+  var panel = document.getElementById('app123a-panel');
+  if (!svg || !modesBox || !panel) return;
+
+  var g = buildWideGrid(svg, 130);
+  var layerBack = MX.svg('g', {}, svg);
+  var poly = MX.svg('polygon', { fill: '#f5f3ff', 'fill-opacity': 0.82, stroke: '#1e293b', 'stroke-width': 2 }, svg);
+  var layerHint = MX.svg('g', {}, svg);
+  if (g.ticks) svg.insertBefore(g.ticks, layerHint);
+  var layerPts = MX.svg('g', {}, svg);
+
+  var shapeMode = 'mix'; /* 'mix' | 'tri' | 'para' | 'trap' */
+  var showHint = false;
+  var solved = 0;
+  var prob = null;
+
+  function genProblem(){
+    var kind = shapeMode === 'mix' ? pickArr(['tri', 'para', 'trap']) : shapeMode;
+    var orient = Math.random() < 0.6 ? 'H' : 'V';
+    var pts = [], names = [], bVal = 0, aVal = null, hVal = 0, areaVal = 0;
+    var baseCoord1 = 0, baseCoord2 = 0, topCoord1 = 0, topCoord2 = 0, hCoord1 = 0, hCoord2 = 0;
+    var footPt = null, apexPt = null, baseEndA = null, baseEndB = null, topEndD = null, topEndC = null;
+
+    if (orient === 'H'){
+      var yBase = pickArr([-4, -3, -2, 2, 3, 4]);
+      var yTop = yBase < 0 ? randInt(1, 4) : randInt(-4, -1);
+      var xA = randInt(-8, -2);
+      var xB = randInt(2, 8);
+      bVal = xB - xA;
+      hVal = Math.abs(yTop - yBase);
+      baseCoord1 = xA; baseCoord2 = xB;
+      hCoord1 = yBase; hCoord2 = yTop;
+
+      if (kind === 'tri'){
+        var xC = randInt(-8, 8);
+        if (xC === xA) xC = xA + 2;
+        pts = [ { x: xA, y: yBase }, { x: xB, y: yBase }, { x: xC, y: yTop } ];
+        names = ['A', 'B', 'C'];
+        areaVal = 0.5 * bVal * hVal;
+        apexPt = { x: xC, y: yTop };
+        footPt = { x: xC, y: yBase };
+      } else if (kind === 'para'){
+        var sh = pickArr([-2, -1, 1, 2]);
+        if (xA + sh < -9) sh = 2;
+        if (xB + sh > 9) sh = -2;
+        var xD = xA + sh, xC2 = xB + sh;
+        pts = [ { x: xA, y: yBase }, { x: xB, y: yBase }, { x: xC2, y: yTop }, { x: xD, y: yTop } ];
+        names = ['A', 'B', 'C', 'D'];
+        areaVal = bVal * hVal;
+        apexPt = { x: xD, y: yTop };
+        footPt = { x: xD, y: yBase };
+      } else {
+        var xD2 = randInt(-7, -1), xC3 = randInt(1, 7);
+        while (xC3 - xD2 === bVal || xC3 - xD2 < 2){
+          xD2 = randInt(-7, -1); xC3 = randInt(1, 7);
+        }
+        aVal = xC3 - xD2;
+        topCoord1 = xD2; topCoord2 = xC3;
+        pts = [ { x: xA, y: yBase }, { x: xB, y: yBase }, { x: xC3, y: yTop }, { x: xD2, y: yTop } ];
+        names = ['A', 'B', 'C', 'D'];
+        areaVal = 0.5 * (aVal + bVal) * hVal;
+        apexPt = { x: xD2, y: yTop };
+        footPt = { x: xD2, y: yBase };
+        topEndD = { x: xD2, y: yTop };
+        topEndC = { x: xC3, y: yTop };
+      }
+      baseEndA = { x: xA, y: yBase };
+      baseEndB = { x: xB, y: yBase };
+    } else {
+      var xBase = pickArr([-7, -6, -5, -4, -3, -2, 2, 3, 4, 5, 6, 7]);
+      var xOpp = xBase < 0 ? randInt(2, 7) : randInt(-7, -2);
+      var yA = randInt(-4, -1);
+      var yB = randInt(1, 4);
+      while (yB - yA < 3){ yA = randInt(-4, -1); yB = randInt(1, 4); }
+      bVal = yB - yA;
+      hVal = Math.abs(xOpp - xBase);
+      baseCoord1 = yA; baseCoord2 = yB;
+      hCoord1 = xBase; hCoord2 = xOpp;
+
+      if (kind === 'tri'){
+        var yC = randInt(-4, 4);
+        pts = [ { x: xBase, y: yA }, { x: xBase, y: yB }, { x: xOpp, y: yC } ];
+        names = ['A', 'B', 'C'];
+        areaVal = 0.5 * bVal * hVal;
+        apexPt = { x: xOpp, y: yC };
+        footPt = { x: xBase, y: yC };
+      } else if (kind === 'para'){
+        var shY = pickArr([-1, 1]);
+        if (yA + shY < -4) shY = 1;
+        if (yB + shY > 4) shY = -1;
+        var yD = yA + shY, yC2 = yB + shY;
+        pts = [ { x: xBase, y: yA }, { x: xBase, y: yB }, { x: xOpp, y: yC2 }, { x: xOpp, y: yD } ];
+        names = ['A', 'B', 'C', 'D'];
+        areaVal = bVal * hVal;
+        apexPt = { x: xOpp, y: yD };
+        footPt = { x: xBase, y: yD };
+      } else {
+        var yD2 = randInt(-4, -1), yC3 = randInt(1, 4);
+        while (yC3 - yD2 === bVal || yC3 - yD2 < 2){
+          yD2 = randInt(-4, -1); yC3 = randInt(1, 4);
+        }
+        aVal = yC3 - yD2;
+        topCoord1 = yD2; topCoord2 = yC3;
+        pts = [ { x: xBase, y: yA }, { x: xBase, y: yB }, { x: xOpp, y: yC3 }, { x: xOpp, y: yD2 } ];
+        names = ['A', 'B', 'C', 'D'];
+        areaVal = 0.5 * (aVal + bVal) * hVal;
+        apexPt = { x: xOpp, y: yD2 };
+        footPt = { x: xBase, y: yD2 };
+        topEndD = { x: xOpp, y: yD2 };
+        topEndC = { x: xOpp, y: yC3 };
+      }
+      baseEndA = { x: xBase, y: yA };
+      baseEndB = { x: xBase, y: yB };
+    }
+
+    prob = {
+      kind: kind, orient: orient, pts: pts, names: names,
+      b: bVal, a: aVal, h: hVal, area: areaVal,
+      baseC1: baseCoord1, baseC2: baseCoord2,
+      topC1: topCoord1, topC2: topCoord2,
+      hC1: hCoord1, hC2: hCoord2,
+      apexPt: apexPt, footPt: footPt,
+      baseEndA: baseEndA, baseEndB: baseEndB,
+      topEndD: topEndD, topEndC: topEndC,
+      done: false
+    };
+  }
+
+  function renderSvg(){
+    MX.clear(layerBack);
+    MX.clear(layerHint);
+    MX.clear(layerPts);
+    var pxPts = prob.pts.map(function(p){ return g.toPx(p.x, p.y); });
+    poly.setAttribute('points', pxPts.map(function(p){ return p.x + ',' + p.y; }).join(' '));
+
+    if (showHint){
+      var pA = g.toPx(prob.baseEndA.x, prob.baseEndA.y);
+      var pB = g.toPx(prob.baseEndB.x, prob.baseEndB.y);
+      MX.svg('line', { x1: pA.x, y1: pA.y, x2: pB.x, y2: pB.y, stroke: '#2563eb', 'stroke-width': 3.5 }, layerHint);
+      if (prob.kind === 'trap'){
+        var pD = g.toPx(prob.topEndD.x, prob.topEndD.y);
+        var pC = g.toPx(prob.topEndC.x, prob.topEndC.y);
+        MX.svg('line', { x1: pD.x, y1: pD.y, x2: pC.x, y2: pC.y, stroke: '#16a34a', 'stroke-width': 3.5 }, layerHint);
+      }
+
+      /* Base extension if foot falls outside segment AB */
+      var pFoot = g.toPx(prob.footPt.x, prob.footPt.y);
+      var pApex = g.toPx(prob.apexPt.x, prob.apexPt.y);
+      if (prob.orient === 'H'){
+        if (prob.footPt.x < prob.baseEndA.x){
+          MX.svg('line', { x1: pFoot.x, y1: pFoot.y, x2: pA.x, y2: pA.y, stroke: '#94a3b8', 'stroke-width': 1.6, 'stroke-dasharray': '4,3' }, layerHint);
+        } else if (prob.footPt.x > prob.baseEndB.x){
+          MX.svg('line', { x1: pB.x, y1: pB.y, x2: pFoot.x, y2: pFoot.y, stroke: '#94a3b8', 'stroke-width': 1.6, 'stroke-dasharray': '4,3' }, layerHint);
+        }
+        /* Dashed projections to x-axis for base endpoints */
+        var ax1 = g.toPx(prob.baseEndA.x, 0), ax2 = g.toPx(prob.baseEndB.x, 0);
+        MX.svg('line', { x1: pA.x, y1: pA.y, x2: ax1.x, y2: ax1.y, stroke: '#0891b2', 'stroke-width': 1.4, 'stroke-dasharray': '3,3' }, layerHint);
+        MX.svg('line', { x1: pB.x, y1: pB.y, x2: ax2.x, y2: ax2.y, stroke: '#0891b2', 'stroke-width': 1.4, 'stroke-dasharray': '3,3' }, layerHint);
+        MX.svg('circle', { cx: ax1.x, cy: ax1.y, r: 3.5, fill: '#0891b2' }, layerHint);
+        MX.svg('circle', { cx: ax2.x, cy: ax2.y, r: 3.5, fill: '#0891b2' }, layerHint);
+      } else {
+        if (prob.footPt.y < prob.baseEndA.y){
+          MX.svg('line', { x1: pFoot.x, y1: pFoot.y, x2: pA.x, y2: pA.y, stroke: '#94a3b8', 'stroke-width': 1.6, 'stroke-dasharray': '4,3' }, layerHint);
+        } else if (prob.footPt.y > prob.baseEndB.y){
+          MX.svg('line', { x1: pB.x, y1: pB.y, x2: pFoot.x, y2: pFoot.y, stroke: '#94a3b8', 'stroke-width': 1.6, 'stroke-dasharray': '4,3' }, layerHint);
+        }
+        /* Dashed projections to y-axis for base endpoints */
+        var ay1 = g.toPx(0, prob.baseEndA.y), ay2 = g.toPx(0, prob.baseEndB.y);
+        MX.svg('line', { x1: pA.x, y1: pA.y, x2: ay1.x, y2: ay1.y, stroke: '#0891b2', 'stroke-width': 1.4, 'stroke-dasharray': '3,3' }, layerHint);
+        MX.svg('line', { x1: pB.x, y1: pB.y, x2: ay2.x, y2: ay2.y, stroke: '#0891b2', 'stroke-width': 1.4, 'stroke-dasharray': '3,3' }, layerHint);
+        MX.svg('circle', { cx: ay1.x, cy: ay1.y, r: 3.5, fill: '#0891b2' }, layerHint);
+        MX.svg('circle', { cx: ay2.x, cy: ay2.y, r: 3.5, fill: '#0891b2' }, layerHint);
+      }
+
+      /* Dashed perpendicular altitude */
+      MX.svg('line', { x1: pApex.x, y1: pApex.y, x2: pFoot.x, y2: pFoot.y, stroke: '#dc2626', 'stroke-width': 2.2, 'stroke-dasharray': '5,4' }, layerHint);
+      if (prob.orient === 'H'){
+        var sy = pApex.y < pFoot.y ? -9 : 9;
+        MX.svg('polyline', { points: (pFoot.x + 9) + ',' + pFoot.y + ' ' + (pFoot.x + 9) + ',' + (pFoot.y + sy) + ' ' + pFoot.x + ',' + (pFoot.y + sy), fill: 'none', stroke: '#dc2626', 'stroke-width': 1.5 }, layerHint);
+      } else {
+        var sx = pApex.x > pFoot.x ? 9 : -9;
+        MX.svg('polyline', { points: (pFoot.x + sx) + ',' + pFoot.y + ' ' + (pFoot.x + sx) + ',' + (pFoot.y - 9) + ' ' + pFoot.x + ',' + (pFoot.y - 9), fill: 'none', stroke: '#dc2626', 'stroke-width': 1.5 }, layerHint);
+      }
+      var hLbl = MX.svg('text', { x: (pApex.x + pFoot.x) / 2 + 7, y: (pApex.y + pFoot.y) / 2 + 4, 'font-size': '12', 'font-weight': '700', fill: '#dc2626', 'pointer-events': 'none' }, layerHint);
+      hLbl.textContent = 'h';
+    }
+
+    drawVertexSet(layerPts, g, prob.pts, prob.names, 260);
+  }
+
+  function signTrapMsg(label, userVal, c1, c2, trueLen){
+    if (isNaN(userVal)) return null;
+    if (userVal <= 0) return label + ': length must be positive (larger coordinate &minus; smaller coordinate).';
+    if (c1 * c2 < 0){
+      var wrong = Math.abs(Math.abs(c2) - Math.abs(c1));
+      if (Math.abs(userVal - wrong) < 1e-6){
+        var hi = Math.max(c1, c2), lo = Math.min(c1, c2);
+        return label + ': watch the signs! From <span class="math">' + MX.num(lo, 0) + '</span> to <span class="math">' + MX.num(hi, 0) + '</span> across 0, subtract carefully: <span class="math">' + MX.num(hi, 0) + ' &minus; (' + MX.num(lo, 0) + ') = ' + trueLen + '</span> (not <span class="math">' + wrong + '</span>).';
+      }
+    }
+    return null;
+  }
+
+  function renderPanel(){
+    MX.clear(panel);
+    var shapeLabel = prob.kind === 'tri' ? 'Triangle' : (prob.kind === 'para' ? 'Parallelogram' : 'Trapezium');
+    var baseDir = prob.orient === 'H' ? 'Horizontal Base' : 'Vertical Base';
+
+    var topBar = MX.el('div', { 'class': 'drill-row' });
+    topBar.appendChild(MX.el('span', { 'class': 'badge-q' }, shapeLabel + ' &middot; ' + baseDir));
+    topBar.appendChild(MX.el('span', { 'class': 'pill' }, 'Solved: ' + solved));
+
+    var btnHint = MX.el('button', { 'class': 'btn ghost sm', type: 'button' }, showHint ? 'Hide Projection Hint' : 'Show Projection Hint');
+    btnHint.addEventListener('click', function(){
+      showHint = !showHint;
+      btnHint.textContent = showHint ? 'Hide Projection Hint' : 'Show Projection Hint';
+      renderSvg();
+      var hBox = panel.querySelector('.app123a-hintbox');
+      if (hBox) hBox.hidden = !showHint;
+    });
+    var btnNew = MX.el('button', { 'class': 'btn ghost sm', type: 'button' }, 'New Question');
+    btnNew.addEventListener('click', function(){
+      genProblem();
+      renderSvg();
+      renderPanel();
+    });
+    topBar.appendChild(btnHint);
+    topBar.appendChild(btnNew);
+    panel.appendChild(topBar);
+
+    var hintBox = MX.el('div', { 'class': 'rule-box app123a-hintbox' },
+      '<b>Projection Hint:</b> Blue segment = base <i>b</i>' +
+      (prob.kind === 'trap' ? ', green segment = parallel base <i>a</i>' : '') +
+      ', red dashed segment = perpendicular height <i>h</i>. Use <span class="math">(larger &minus; smaller)</span> along the ' +
+      (prob.orient === 'H' ? '<i>x</i>-axis for base, <i>y</i>-axis for height' : '<i>y</i>-axis for base, <i>x</i>-axis for height') + '.'
+    );
+    hintBox.hidden = !showHint;
+    panel.appendChild(hintBox);
+
+    var row = MX.el('div', { 'class': 'drill-row' });
+    var inpA = null, inpB, inpH, inpArea;
+    if (prob.kind === 'trap'){
+      var fA = MX.el('label', { 'class': 'drill-field' }, '<span>Parallel side <i>a</i> =</span>');
+      inpA = MX.el('input', { type: 'text', inputmode: 'decimal', placeholder: 'a', 'aria-label': 'Parallel side a' });
+      fA.appendChild(inpA);
+      row.appendChild(fA);
+
+      var fB = MX.el('label', { 'class': 'drill-field' }, '<span>Parallel side <i>b</i> =</span>');
+      inpB = MX.el('input', { type: 'text', inputmode: 'decimal', placeholder: 'b', 'aria-label': 'Parallel side b' });
+      fB.appendChild(inpB);
+      row.appendChild(fB);
+    } else {
+      var fB2 = MX.el('label', { 'class': 'drill-field' }, '<span>Base <i>b</i> =</span>');
+      inpB = MX.el('input', { type: 'text', inputmode: 'decimal', placeholder: 'b', 'aria-label': 'Base b' });
+      fB2.appendChild(inpB);
+      row.appendChild(fB2);
+    }
+
+    var fH = MX.el('label', { 'class': 'drill-field' }, '<span>Height <i>h</i> =</span>');
+    inpH = MX.el('input', { type: 'text', inputmode: 'decimal', placeholder: 'h', 'aria-label': 'Height h' });
+    fH.appendChild(inpH);
+    row.appendChild(fH);
+
+    var fAr = MX.el('label', { 'class': 'drill-field' }, '<span><b>Area</b> =</span>');
+    inpArea = MX.el('input', { type: 'text', inputmode: 'decimal', placeholder: 'sq. units', 'aria-label': 'Area in square units' });
+    fAr.appendChild(inpArea);
+    fAr.appendChild(MX.el('span', null, 'sq. units'));
+    row.appendChild(fAr);
+
+    var btnChk = MX.el('button', { 'class': 'btn sm', type: 'button' }, 'Check Answer');
+    row.appendChild(btnChk);
+    panel.appendChild(row);
+
+    var fb = MX.el('div', { 'class': 'q-fb', 'aria-live': 'polite' });
+    fb.hidden = true;
+    panel.appendChild(fb);
+
+    function checkAll(){
+      if (prob.done) return;
+      var uB = MX.parseNum(inpB.value);
+      var uH = MX.parseNum(inpH.value);
+      var uAr = MX.parseNum(inpArea.value);
+      var uA = inpA ? MX.parseNum(inpA.value) : null;
+
+      if ((inpA && isNaN(uA)) || isNaN(uB) || isNaN(uH) || isNaN(uAr)){
+        fb.hidden = false; fb.className = 'q-fb bad';
+        fb.innerHTML = '&#10008; Please fill in all numeric fields (decimals or fractions like 15/2 are accepted).';
+        return;
+      }
+
+      var msgs = [];
+      if (prob.kind === 'trap'){
+        var pairOk = (Math.abs(uA - prob.a) < 1e-6 && Math.abs(uB - prob.b) < 1e-6) ||
+                     (Math.abs(uA - prob.b) < 1e-6 && Math.abs(uB - prob.a) < 1e-6);
+        if (!pairOk){
+          var m1 = signTrapMsg('Parallel side <i>a</i>', uA, prob.topC1, prob.topC2, prob.a);
+          var m2 = signTrapMsg('Parallel side <i>b</i>', uB, prob.baseC1, prob.baseC2, prob.b);
+          if (m1) msgs.push(m1);
+          if (m2) msgs.push(m2);
+          if (!m1 && !m2) msgs.push('Check the lengths of the two parallel sides <i>a</i> and <i>b</i>.');
+        }
+      } else {
+        if (Math.abs(uB - prob.b) > 1e-6){
+          var mb = signTrapMsg('Base <i>b</i>', uB, prob.baseC1, prob.baseC2, prob.b);
+          msgs.push(mb || 'Check base <i>b</i> = (larger coordinate) &minus; (smaller coordinate).');
+        }
+      }
+
+      if (Math.abs(uH - prob.h) > 1e-6){
+        var mh = signTrapMsg('Height <i>h</i>', uH, prob.hC1, prob.hC2, prob.h);
+        msgs.push(mh || 'Check perpendicular height <i>h</i> between the base line and the opposite vertex/side.');
+      }
+
+      if (Math.abs(uAr - prob.area) > 1e-4){
+        if (prob.kind === 'tri' && Math.abs(uAr - prob.b * prob.h) < 1e-4){
+          msgs.push('Remember the &frac12; factor for a triangle: Area = ' + MX.frac(1, 2) + ' &times; <i>b</i> &times; <i>h</i>.');
+        } else if (prob.kind === 'para' && Math.abs(uAr - 0.5 * prob.b * prob.h) < 1e-4){
+          msgs.push('A parallelogram has NO &frac12; factor: Area = <i>b</i> &times; <i>h</i>.');
+        } else if (prob.kind === 'trap' && Math.abs(uAr - (prob.a + prob.b) * prob.h) < 1e-4){
+          msgs.push('Remember the &frac12; factor for a trapezium: Area = ' + MX.frac(1, 2) + ' &times; (<i>a</i> + <i>b</i>) &times; <i>h</i>.');
+        } else {
+          msgs.push('Recalculate the Area using your base(s) and height.');
+        }
+      }
+
+      if (msgs.length === 0){
+        prob.done = true;
+        solved++;
+        if (inpA) inpA.disabled = true;
+        inpB.disabled = true; inpH.disabled = true; inpArea.disabled = true; btnChk.disabled = true;
+        var pill = panel.querySelector('.pill');
+        if (pill) pill.textContent = 'Solved: ' + solved;
+        fb.hidden = false; fb.className = 'q-fb ok';
+        fb.innerHTML = '&#10004; Spot on! Area = <span class="math"><b>' + MX.num(prob.area, 2) + '</b></span> sq. units.';
+      } else {
+        fb.hidden = false; fb.className = 'q-fb bad';
+        fb.innerHTML = '&#10008; ' + msgs.join('<br>&#10008; ');
+      }
+    }
+
+    btnChk.addEventListener('click', checkAll);
+    [inpA, inpB, inpH, inpArea].forEach(function(el){
+      if (!el) return;
+      el.addEventListener('keydown', function(e){
+        if (e.key === 'Enter' && !e.isComposing && e.keyCode !== 229){ e.preventDefault(); checkAll(); }
+      });
+    });
+  }
+
+  var mBtns = {};
+  [
+    { id: 'mix', label: 'Mixed' },
+    { id: 'tri', label: 'Triangle' },
+    { id: 'para', label: 'Parallelogram' },
+    { id: 'trap', label: 'Trapezium' }
+  ].forEach(function(m){
+    var b = MX.el('button', { 'class': 'mode-btn' + (m.id === shapeMode ? ' on' : ''), type: 'button' }, m.label);
+    b.addEventListener('click', function(){
+      shapeMode = m.id;
+      for (var k in mBtns) mBtns[k].className = 'mode-btn' + (k === shapeMode ? ' on' : '');
+      genProblem();
+      renderSvg();
+      renderPanel();
+    });
+    mBtns[m.id] = b;
+    modesBox.appendChild(b);
+  });
+
+  genProblem();
+  renderSvg();
+  renderPanel();
+}
+
+/* ---------- Practice Drill 12.3B: Slanted Polygon Bounding-Box Step Trainer ---------- */
+function app123b(){
+  var svg = document.getElementById('app123b-svg');
+  var modesBox = document.getElementById('app123b-modes');
+  var panel = document.getElementById('app123b-panel');
+  if (!svg || !modesBox || !panel) return;
+
+  var g = buildWideGrid(svg, 135);
+  var layerBox = MX.svg('g', {}, svg);
+  var layerTris = MX.svg('g', {}, svg);
+  var poly = MX.svg('polygon', { fill: '#f5f3ff', 'fill-opacity': 0.85, stroke: '#1e293b', 'stroke-width': 2.2 }, svg);
+  var layerHint = MX.svg('g', {}, svg);
+  if (g.ticks) svg.insertBefore(g.ticks, layerHint);
+  var layerPts = MX.svg('g', {}, svg);
+
+  var shapeMode = 'mix'; /* 'mix' | 'tri' | 'quad' */
+  var stage = 1; /* 1 | 2 | 3 | 4 */
+  var showHint = false;
+  var solved = 0;
+  var prob = null;
+
+  var triStyles = [
+    { fill: '#dbeafe', stroke: '#2563eb', text: '#1d4ed8', chip: 'tri-c1' },
+    { fill: '#dcfce7', stroke: '#16a34a', text: '#15803d', chip: 'tri-c2' },
+    { fill: '#fef3c7', stroke: '#d97706', text: '#b45309', chip: 'tri-c3' },
+    { fill: '#fce7f3', stroke: '#db2777', text: '#be185d', chip: 'tri-c4' }
+  ];
+
+  function genBoxProblem(){
+    var kind = shapeMode === 'mix' ? pickArr(['tri', 'quad']) : shapeMode;
+    var minX = randInt(-8, -2);
+    var maxX = randInt(2, 8);
+    while (maxX - minX < 5){ minX = randInt(-8, -2); maxX = randInt(2, 8); }
+    var minY = randInt(-4, -1);
+    var maxY = randInt(1, 4);
+    while (maxY - minY < 5){ minY = randInt(-4, -1); maxY = randInt(1, 4); }
+    var W = maxX - minX, H = maxY - minY;
+    var rectArea = W * H;
+
+    var pts = [], names = [], tris = [];
+    if (kind === 'tri'){
+      var corner = randInt(0, 3);
+      var xMid = randInt(minX + 2, maxX - 2);
+      var yMid = randInt(minY + 2, maxY - 2);
+      names = ['A', 'B', 'C'];
+      if (corner === 0){
+        pts = [ { x: minX, y: minY }, { x: maxX, y: yMid }, { x: xMid, y: maxY } ];
+        tris = [
+          { pts: [ { x: minX, y: minY }, { x: maxX, y: minY }, { x: maxX, y: yMid } ], corner: { x: maxX, y: minY }, w: W, h: yMid - minY },
+          { pts: [ { x: maxX, y: yMid }, { x: maxX, y: maxY }, { x: xMid, y: maxY } ], corner: { x: maxX, y: maxY }, w: maxX - xMid, h: maxY - yMid },
+          { pts: [ { x: xMid, y: maxY }, { x: minX, y: maxY }, { x: minX, y: minY } ], corner: { x: minX, y: maxY }, w: xMid - minX, h: H }
+        ];
+      } else if (corner === 1){
+        pts = [ { x: maxX, y: minY }, { x: xMid, y: maxY }, { x: minX, y: yMid } ];
+        tris = [
+          { pts: [ { x: maxX, y: minY }, { x: maxX, y: maxY }, { x: xMid, y: maxY } ], corner: { x: maxX, y: maxY }, w: maxX - xMid, h: H },
+          { pts: [ { x: xMid, y: maxY }, { x: minX, y: maxY }, { x: minX, y: yMid } ], corner: { x: minX, y: maxY }, w: xMid - minX, h: maxY - yMid },
+          { pts: [ { x: minX, y: yMid }, { x: minX, y: minY }, { x: maxX, y: minY } ], corner: { x: minX, y: minY }, w: W, h: yMid - minY }
+        ];
+      } else if (corner === 2){
+        pts = [ { x: maxX, y: maxY }, { x: minX, y: yMid }, { x: xMid, y: minY } ];
+        tris = [
+          { pts: [ { x: maxX, y: maxY }, { x: minX, y: maxY }, { x: minX, y: yMid } ], corner: { x: minX, y: maxY }, w: W, h: maxY - yMid },
+          { pts: [ { x: minX, y: yMid }, { x: minX, y: minY }, { x: xMid, y: minY } ], corner: { x: minX, y: minY }, w: xMid - minX, h: yMid - minY },
+          { pts: [ { x: xMid, y: minY }, { x: maxX, y: minY }, { x: maxX, y: maxY } ], corner: { x: maxX, y: minY }, w: maxX - xMid, h: H }
+        ];
+      } else {
+        pts = [ { x: minX, y: maxY }, { x: xMid, y: minY }, { x: maxX, y: yMid } ];
+        tris = [
+          { pts: [ { x: minX, y: maxY }, { x: minX, y: minY }, { x: xMid, y: minY } ], corner: { x: minX, y: minY }, w: xMid - minX, h: H },
+          { pts: [ { x: xMid, y: minY }, { x: maxX, y: minY }, { x: maxX, y: yMid } ], corner: { x: maxX, y: minY }, w: maxX - xMid, h: yMid - minY },
+          { pts: [ { x: maxX, y: yMid }, { x: maxX, y: maxY }, { x: minX, y: maxY } ], corner: { x: maxX, y: maxY }, w: W, h: maxY - yMid }
+        ];
+      }
+    } else {
+      var yA = randInt(minY + 2, maxY - 2);
+      var xB = randInt(minX + 2, maxX - 2);
+      var yC = randInt(minY + 2, maxY - 2);
+      var xD = randInt(minX + 2, maxX - 2);
+      names = ['A', 'B', 'C', 'D'];
+      pts = [ { x: minX, y: yA }, { x: xB, y: minY }, { x: maxX, y: yC }, { x: xD, y: maxY } ];
+      tris = [
+        { pts: [ { x: minX, y: minY }, { x: xB, y: minY }, { x: minX, y: yA } ], corner: { x: minX, y: minY }, w: xB - minX, h: yA - minY },
+        { pts: [ { x: xB, y: minY }, { x: maxX, y: minY }, { x: maxX, y: yC } ], corner: { x: maxX, y: minY }, w: maxX - xB, h: yC - minY },
+        { pts: [ { x: maxX, y: yC }, { x: maxX, y: maxY }, { x: xD, y: maxY } ], corner: { x: maxX, y: maxY }, w: maxX - xD, h: maxY - yC },
+        { pts: [ { x: xD, y: maxY }, { x: minX, y: maxY }, { x: minX, y: yA } ], corner: { x: minX, y: maxY }, w: xD - minX, h: maxY - yA }
+      ];
+    }
+
+    var triSum = 0;
+    tris.forEach(function(t, idx){
+      t.name = 'T' + (idx + 1);
+      t.area = 0.5 * t.w * t.h;
+      triSum += t.area;
+    });
+
+    prob = {
+      kind: kind, minX: minX, maxX: maxX, minY: minY, maxY: maxY,
+      W: W, H: H, rectArea: rectArea,
+      pts: pts, names: names, tris: tris,
+      triSum: triSum, polyArea: rectArea - triSum
+    };
+    stage = 1;
+  }
+
+  function renderSvg(){
+    MX.clear(layerBox);
+    MX.clear(layerTris);
+    MX.clear(layerHint);
+    MX.clear(layerPts);
+
+    var tl = g.toPx(prob.minX, prob.maxY), br = g.toPx(prob.maxX, prob.minY);
+    MX.svg('rect', {
+      x: tl.x, y: tl.y, width: br.x - tl.x, height: br.y - tl.y,
+      fill: stage >= 2 ? '#ffffff' : 'none',
+      stroke: stage === 1 && !showHint ? '#94a3b8' : '#7c3aed',
+      'stroke-width': stage >= 2 || showHint ? 2 : 1.5,
+      'stroke-dasharray': '6,4'
+    }, layerBox);
+
+    if (stage >= 2){
+      poly.style.fill = '#ffffff';
+      poly.style.fillOpacity = '0.94';
+      prob.tris.forEach(function(t, idx){
+        var st = triStyles[idx % triStyles.length];
+        var tPts = t.pts.map(function(p){ return g.toPx(p.x, p.y); });
+        MX.svg('polygon', {
+          points: tPts.map(function(p){ return p.x + ',' + p.y; }).join(' '),
+          fill: st.fill, 'fill-opacity': 0.85, stroke: st.stroke, 'stroke-width': 1.5
+        }, layerTris);
+        var cxT = (tPts[0].x + tPts[1].x + tPts[2].x) / 3;
+        var cyT = (tPts[0].y + tPts[1].y + tPts[2].y) / 3;
+        var lblY = (showHint && stage === 2 && t.w >= 2 && t.h >= 2) ? cyT : cyT + 4;
+        var lbl = MX.svg('text', { x: cxT, y: lblY, 'text-anchor': 'middle', 'font-size': '12', 'font-weight': '700', fill: st.text, 'pointer-events': 'none' }, layerTris);
+        lbl.textContent = t.name;
+      });
+    } else {
+      poly.style.fill = '#f5f3ff';
+      poly.style.fillOpacity = '0.82';
+    }
+
+    var pxPts = prob.pts.map(function(p){ return g.toPx(p.x, p.y); });
+    poly.setAttribute('points', pxPts.map(function(p){ return p.x + ',' + p.y; }).join(' '));
+
+    var vBoxes = drawVertexSet(layerPts, g, prob.pts, prob.names, 286);
+
+    if (showHint){
+      if (stage === 1){
+        /* Subtle purple offset dimension brackets cleanly outside vertex labels */
+        var dimY = br.y + 32;
+        var dimX = br.x + 12;
+        var haloStyle = 'paint-order: stroke; stroke: #ffffff; stroke-width: 4px; stroke-linejoin: round;';
+        MX.svg('line', { x1: tl.x, y1: br.y + 4, x2: tl.x, y2: dimY, stroke: '#7c3aed', 'stroke-width': 1.2, 'stroke-dasharray': '3,3', opacity: 0.45 }, layerHint);
+        MX.svg('line', { x1: br.x, y1: br.y + 4, x2: br.x, y2: dimY, stroke: '#7c3aed', 'stroke-width': 1.2, 'stroke-dasharray': '3,3', opacity: 0.45 }, layerHint);
+        MX.svg('line', { x1: tl.x, y1: dimY, x2: br.x, y2: dimY, stroke: '#7c3aed', 'stroke-width': 1.5, opacity: 0.85 }, layerHint);
+        MX.svg('line', { x1: tl.x, y1: dimY - 4, x2: tl.x, y2: dimY + 4, stroke: '#7c3aed', 'stroke-width': 1.5, opacity: 0.85 }, layerHint);
+        MX.svg('line', { x1: br.x, y1: dimY - 4, x2: br.x, y2: dimY + 4, stroke: '#7c3aed', 'stroke-width': 1.5, opacity: 0.85 }, layerHint);
+        var wLbl = MX.svg('text', { x: (tl.x + br.x) / 2, y: dimY + 13, 'text-anchor': 'middle', 'font-size': '11', 'font-weight': '700', fill: '#7c3aed', style: haloStyle }, layerHint);
+        wLbl.textContent = 'W: x from ' + fmtN(prob.minX) + ' to ' + fmtN(prob.maxX);
+
+        MX.svg('line', { x1: br.x + 4, y1: tl.y, x2: dimX, y2: tl.y, stroke: '#7c3aed', 'stroke-width': 1.2, 'stroke-dasharray': '3,3', opacity: 0.45 }, layerHint);
+        MX.svg('line', { x1: br.x + 4, y1: br.y, x2: dimX, y2: br.y, stroke: '#7c3aed', 'stroke-width': 1.2, 'stroke-dasharray': '3,3', opacity: 0.45 }, layerHint);
+        MX.svg('line', { x1: dimX, y1: tl.y, x2: dimX, y2: br.y, stroke: '#7c3aed', 'stroke-width': 1.5, opacity: 0.85 }, layerHint);
+        MX.svg('line', { x1: dimX - 4, y1: tl.y, x2: dimX + 4, y2: tl.y, stroke: '#7c3aed', 'stroke-width': 1.5, opacity: 0.85 }, layerHint);
+        MX.svg('line', { x1: dimX - 4, y1: br.y, x2: dimX + 4, y2: br.y, stroke: '#7c3aed', 'stroke-width': 1.5, opacity: 0.85 }, layerHint);
+
+        var obs = vBoxes.concat([{ x1: 524, y1: 124, x2: 560, y2: 146 }]);
+        var hYOpts = [(tl.y + br.y) / 2 + 4, tl.y + 18, br.y - 12, tl.y + 32, br.y - 26];
+        var hY = hYOpts[1], hi, oi, hit;
+        for (hi = 0; hi < hYOpts.length; hi++){
+          var cyCand = hYOpts[hi];
+          var hb = { x1: dimX + 4, y1: cyCand - 11, x2: dimX + 70, y2: cyCand + 3 };
+          hit = false;
+          for (oi = 0; oi < obs.length; oi++){
+            var ob = obs[oi];
+            if (!(hb.x2 + 3 < ob.x1 || hb.x1 - 3 > ob.x2 || hb.y2 + 3 < ob.y1 || hb.y1 - 3 > ob.y2)){
+              hit = true; break;
+            }
+          }
+          if (!hit){ hY = cyCand; break; }
+        }
+        var hLbl = MX.svg('text', { x: dimX + 6, y: hY, 'font-size': '11', 'font-weight': '700', fill: '#7c3aed', style: haloStyle }, layerHint);
+        hLbl.textContent = 'H: y ' + fmtN(prob.minY) + '..' + fmtN(prob.maxY);
+      } else if (stage === 2){
+        /* Draw right-angle markers and leg sizes for each Ti */
+        prob.tris.forEach(function(t, idx){
+          var st = triStyles[idx % triStyles.length];
+          var cPx = g.toPx(t.corner.x, t.corner.y);
+          var rx = t.corner.x === prob.minX ? 8 : -8;
+          var ry = t.corner.y === prob.maxY ? 8 : -8;
+          MX.svg('polyline', {
+            points: (cPx.x + rx) + ',' + cPx.y + ' ' + (cPx.x + rx) + ',' + (cPx.y + ry) + ' ' + cPx.x + ',' + (cPx.y + ry),
+            fill: 'none', stroke: st.text, 'stroke-width': 1.4
+          }, layerHint);
+          if (t.w >= 2 && t.h >= 2){
+            var cxT = 0, cyT = 0;
+            t.pts.forEach(function(p){ var q = g.toPx(p.x, p.y); cxT += q.x; cyT += q.y; });
+            cxT /= 3; cyT /= 3;
+            var dimLbl = MX.svg('text', { x: cxT, y: cyT + 12, 'text-anchor': 'middle', 'font-size': '10', 'font-weight': '700', fill: st.text, 'pointer-events': 'none' }, layerHint);
+            dimLbl.textContent = t.w + '\u00D7' + t.h;
+          }
+        });
+      }
+    }
+  }
+
+  function renderPanel(){
+    MX.clear(panel);
+    var kindLabel = prob.kind === 'tri' ? 'Slanted Triangle' : 'Slanted Quadrilateral';
+
+    var topBar = MX.el('div', { 'class': 'drill-row' });
+    topBar.appendChild(MX.el('span', { 'class': 'badge-q' }, kindLabel + ' &middot; Stage ' + Math.min(stage, 3) + '/3'));
+    topBar.appendChild(MX.el('span', { 'class': 'pill' }, 'Solved: ' + solved));
+
+    var btnHint = MX.el('button', { 'class': 'btn ghost sm', type: 'button' }, showHint ? 'Hide Step Hint' : 'Show Step Hint');
+    btnHint.addEventListener('click', function(){
+      showHint = !showHint;
+      btnHint.textContent = showHint ? 'Hide Step Hint' : 'Show Step Hint';
+      renderSvg();
+      var hb = panel.querySelector('.app123b-hintbox');
+      if (hb) hb.hidden = !showHint;
+    });
+    var btnNew = MX.el('button', { 'class': 'btn ghost sm', type: 'button' }, 'New Polygon');
+    btnNew.addEventListener('click', function(){
+      genBoxProblem();
+      renderSvg();
+      renderPanel();
+    });
+    topBar.appendChild(btnHint);
+    topBar.appendChild(btnNew);
+    panel.appendChild(topBar);
+
+    var hintTxt = '';
+    if (stage === 1){
+      hintTxt = '<b>Step 1 Hint:</b> Look at the smallest and largest coordinates: <span class="math"><i>x</i></span> runs from <span class="math">' + MX.num(prob.minX, 0) + '</span> to <span class="math">' + MX.num(prob.maxX, 0) + '</span>, and <span class="math"><i>y</i></span> runs from <span class="math">' + MX.num(prob.minY, 0) + '</span> to <span class="math">' + MX.num(prob.maxY, 0) + '</span>.';
+    } else if (stage === 2){
+      hintTxt = '<b>Step 2 Hint:</b> Each coloured corner region is a right-angled triangle (<span class="math">' + MX.frac(1, 2) + ' &times; leg<sub>1</sub> &times; leg<sub>2</sub></span>). Check the leg dimensions shown on the diagram!';
+    } else {
+      hintTxt = '<b>Step 3 Hint:</b> Subtract all outer triangle areas from the bounding rectangle: <span class="math">Polygon Area = ' + prob.rectArea + ' &minus; (' + prob.tris.map(function(t){ return MX.num(t.area, 2); }).join(' + ') + ')</span>.';
+    }
+    var hintBox = MX.el('div', { 'class': 'rule-box app123b-hintbox' }, hintTxt);
+    hintBox.hidden = !showHint;
+    panel.appendChild(hintBox);
+
+    /* ---- STEP 1 CARD ---- */
+    var c1 = MX.el('div', { 'class': 'step-card' + (stage > 1 ? ' done' : '') });
+    c1.appendChild(MX.el('div', { 'class': 'step-head' }, 'Step 1: Bounding Rectangle' + (stage > 1 ? ' <span class="ok-text">&#10004;</span>' : '')));
+    var r1 = MX.el('div', { 'class': 'drill-row' });
+    var iW = MX.el('input', { type: 'text', inputmode: 'decimal', placeholder: 'W', 'aria-label': 'Bounding rectangle width' });
+    var iH = MX.el('input', { type: 'text', inputmode: 'decimal', placeholder: 'H', 'aria-label': 'Bounding rectangle height' });
+    var iRA = MX.el('input', { type: 'text', inputmode: 'decimal', placeholder: 'Area', 'aria-label': 'Bounding rectangle area' });
+    if (stage > 1){
+      iW.value = String(prob.W); iH.value = String(prob.H); iRA.value = String(prob.rectArea);
+      iW.disabled = true; iH.disabled = true; iRA.disabled = true;
+    }
+    var fw = MX.el('label', { 'class': 'drill-field' }, '<span>Width =</span>'); fw.appendChild(iW);
+    var fh = MX.el('label', { 'class': 'drill-field' }, '<span>Height =</span>'); fh.appendChild(iH);
+    var fra = MX.el('label', { 'class': 'drill-field' }, '<span><b>Rectangle Area</b> =</span>'); fra.appendChild(iRA);
+    r1.appendChild(fw); r1.appendChild(fh); r1.appendChild(fra);
+    var b1 = MX.el('button', { 'class': 'btn sm', type: 'button' }, 'Check Step 1');
+    if (stage > 1) b1.disabled = true;
+    r1.appendChild(b1);
+    c1.appendChild(r1);
+    var fb1 = MX.el('div', { 'class': 'q-fb', 'aria-live': 'polite' });
+    fb1.hidden = true;
+    c1.appendChild(fb1);
+    panel.appendChild(c1);
+
+    function checkStep1(){
+      if (stage !== 1) return;
+      var uW = MX.parseNum(iW.value), uH = MX.parseNum(iH.value), uRA = MX.parseNum(iRA.value);
+      if (isNaN(uW) || isNaN(uH) || isNaN(uRA)){
+        fb1.hidden = false; fb1.className = 'q-fb bad';
+        fb1.innerHTML = '&#10008; Enter width, height, and rectangle area.';
+        return;
+      }
+      var errs1 = [];
+      if (Math.abs(uW - prob.W) > 1e-6){
+        var wrongW = Math.abs(Math.abs(prob.maxX) - Math.abs(prob.minX));
+        if (prob.minX * prob.maxX < 0 && Math.abs(uW - wrongW) < 1e-6){
+          errs1.push('Width crosses the <i>y</i>-axis: <span class="math">' + prob.maxX + ' &minus; (' + MX.num(prob.minX, 0) + ') = ' + prob.W + '</span>.');
+        } else {
+          errs1.push('Width = <span class="math"><i>x</i><sub>max</sub> &minus; <i>x</i><sub>min</sub></span>.');
+        }
+      }
+      if (Math.abs(uH - prob.H) > 1e-6){
+        var wrongH = Math.abs(Math.abs(prob.maxY) - Math.abs(prob.minY));
+        if (prob.minY * prob.maxY < 0 && Math.abs(uH - wrongH) < 1e-6){
+          errs1.push('Height crosses the <i>x</i>-axis: <span class="math">' + prob.maxY + ' &minus; (' + MX.num(prob.minY, 0) + ') = ' + prob.H + '</span>.');
+        } else {
+          errs1.push('Height = <span class="math"><i>y</i><sub>max</sub> &minus; <i>y</i><sub>min</sub></span>.');
+        }
+      }
+      if (Math.abs(uRA - prob.rectArea) > 1e-6){
+        errs1.push('Rectangle Area = <span class="math">Width &times; Height</span>.');
+      }
+      if (errs1.length === 0){
+        stage = 2;
+        renderSvg();
+        renderPanel();
+      } else {
+        fb1.hidden = false; fb1.className = 'q-fb bad';
+        fb1.innerHTML = '&#10008; ' + errs1.join(' ');
+      }
+    }
+    b1.addEventListener('click', checkStep1);
+    [iW, iH, iRA].forEach(function(el){
+      el.addEventListener('keydown', function(e){
+        if (e.key === 'Enter' && !e.isComposing && e.keyCode !== 229){ e.preventDefault(); checkStep1(); }
+      });
+    });
+
+    /* ---- STEP 2 CARD ---- */
+    var c2 = MX.el('div', { 'class': 'step-card' + (stage > 2 ? ' done' : (stage < 2 ? ' locked' : '')) });
+    c2.appendChild(MX.el('div', { 'class': 'step-head' }, 'Step 2: Surrounding Right Triangles (' + prob.tris.map(function(t){ return t.name; }).join(', ') + ')' + (stage > 2 ? ' <span class="ok-text">&#10004;</span>' : '')));
+    var r2 = MX.el('div', { 'class': 'drill-row' });
+    var triInps = [];
+    prob.tris.forEach(function(t, idx){
+      var st = triStyles[idx % triStyles.length];
+      var fT = MX.el('label', { 'class': 'drill-field' }, '<span class="tri-chip ' + st.chip + '">' + t.name + '</span><span>=</span>');
+      var inp = MX.el('input', { type: 'text', inputmode: 'decimal', placeholder: t.name, 'aria-label': 'Area of right triangle ' + t.name });
+      if (stage < 2) inp.disabled = true;
+      if (stage > 2){ inp.value = String(t.area); inp.disabled = true; }
+      fT.appendChild(inp);
+      r2.appendChild(fT);
+      triInps.push(inp);
+    });
+    var b2 = MX.el('button', { 'class': 'btn sm', type: 'button' }, 'Check Step 2');
+    if (stage !== 2) b2.disabled = true;
+    r2.appendChild(b2);
+    c2.appendChild(r2);
+    var fb2 = MX.el('div', { 'class': 'q-fb', 'aria-live': 'polite' });
+    fb2.hidden = true;
+    c2.appendChild(fb2);
+    panel.appendChild(c2);
+
+    function checkStep2(){
+      if (stage !== 2) return;
+      var errs2 = [];
+      for (var i = 0; i < prob.tris.length; i++){
+        var t = prob.tris[i];
+        var v = MX.parseNum(triInps[i].value);
+        if (isNaN(v)){
+          fb2.hidden = false; fb2.className = 'q-fb bad';
+          fb2.innerHTML = '&#10008; Enter the area of every surrounding right triangle (' + prob.tris.map(function(x){ return x.name; }).join(', ') + ').';
+          return;
+        }
+        if (Math.abs(v - t.area) > 1e-4){
+          if (Math.abs(v - t.w * t.h) < 1e-4){
+            errs2.push(t.name + ': remember the &frac12; factor! Area = ' + MX.frac(1, 2) + ' &times; ' + t.w + ' &times; ' + t.h + '.');
+          } else {
+            errs2.push(t.name + ': check the two perpendicular legs along the bounding box.');
+          }
+        }
+      }
+      if (errs2.length === 0){
+        stage = 3;
+        renderSvg();
+        renderPanel();
+      } else {
+        fb2.hidden = false; fb2.className = 'q-fb bad';
+        fb2.innerHTML = '&#10008; ' + errs2.join(' ');
+      }
+    }
+    b2.addEventListener('click', checkStep2);
+    triInps.forEach(function(el){
+      el.addEventListener('keydown', function(e){
+        if (e.key === 'Enter' && !e.isComposing && e.keyCode !== 229){ e.preventDefault(); checkStep2(); }
+      });
+    });
+
+    /* ---- STEP 3 CARD ---- */
+    var c3 = MX.el('div', { 'class': 'step-card' + (stage > 3 ? ' done' : (stage < 3 ? ' locked' : '')) });
+    c3.appendChild(MX.el('div', { 'class': 'step-head' }, 'Step 3: Subtract Outer Triangles to Find Polygon Area' + (stage > 3 ? ' <span class="ok-text">&#10004;</span>' : '')));
+    if (stage >= 3){
+      c3.appendChild(MX.el('div', { 'class': 'rule-box' },
+        '<span class="math">Polygon Area = ' + prob.rectArea + ' &minus; (' + prob.tris.map(function(t){ return MX.num(t.area, 2); }).join(' + ') + ') = ' + prob.rectArea + ' &minus; ' + MX.num(prob.triSum, 2) + ' = ?</span>'
+      ));
+    }
+    var r3 = MX.el('div', { 'class': 'drill-row' });
+    var fP = MX.el('label', { 'class': 'drill-field' }, '<span><b>Polygon Area</b> =</span>');
+    var iP = MX.el('input', { type: 'text', inputmode: 'decimal', placeholder: 'sq. units', 'aria-label': 'Slanted polygon area' });
+    if (stage < 3) iP.disabled = true;
+    if (stage > 3){ iP.value = String(prob.polyArea); iP.disabled = true; }
+    fP.appendChild(iP);
+    fP.appendChild(MX.el('span', null, 'sq. units'));
+    r3.appendChild(fP);
+    var b3 = MX.el('button', { 'class': 'btn sm', type: 'button' }, 'Check Step 3');
+    if (stage !== 3) b3.disabled = true;
+    r3.appendChild(b3);
+    c3.appendChild(r3);
+    var fb3 = MX.el('div', { 'class': 'q-fb', 'aria-live': 'polite' });
+    if (stage > 3){
+      fb3.hidden = false; fb3.className = 'q-fb ok';
+      fb3.innerHTML = '&#10004; Complete! Slanted polygon area = <span class="math"><b>' + MX.num(prob.polyArea, 2) + '</b></span> sq. units.';
+    } else {
+      fb3.hidden = true;
+    }
+    c3.appendChild(fb3);
+    panel.appendChild(c3);
+
+    function checkStep3(){
+      if (stage !== 3) return;
+      var v = MX.parseNum(iP.value);
+      if (isNaN(v)){
+        fb3.hidden = false; fb3.className = 'q-fb bad';
+        fb3.innerHTML = '&#10008; Enter the final polygon area.';
+        return;
+      }
+      if (Math.abs(v - prob.polyArea) <= 1e-4){
+        stage = 4;
+        solved++;
+        renderSvg();
+        renderPanel();
+      } else {
+        fb3.hidden = false; fb3.className = 'q-fb bad';
+        fb3.innerHTML = '&#10008; Subtract the sum of outer triangles (<span class="math">' + MX.num(prob.triSum, 2) + '</span>) from the bounding rectangle area (<span class="math">' + prob.rectArea + '</span>).';
+      }
+    }
+    b3.addEventListener('click', checkStep3);
+    iP.addEventListener('keydown', function(e){
+      if (e.key === 'Enter' && !e.isComposing && e.keyCode !== 229){ e.preventDefault(); checkStep3(); }
+    });
+  }
+
+  var mBtns = {};
+  [
+    { id: 'mix', label: 'Mixed' },
+    { id: 'tri', label: 'Slanted Triangle' },
+    { id: 'quad', label: 'Slanted Quadrilateral' }
+  ].forEach(function(m){
+    var b = MX.el('button', { 'class': 'mode-btn' + (m.id === shapeMode ? ' on' : ''), type: 'button' }, m.label);
+    b.addEventListener('click', function(){
+      shapeMode = m.id;
+      for (var k in mBtns) mBtns[k].className = 'mode-btn' + (k === shapeMode ? ' on' : '');
+      genBoxProblem();
+      renderSvg();
+      renderPanel();
+    });
+    mBtns[m.id] = b;
+    modesBox.appendChild(b);
+  });
+
+  genBoxProblem();
+  renderSvg();
+  renderPanel();
+}
+
 /* ---------- Exploration 12.4AB: Translation & Reflection Lab ---------- */
 function ex124ab(){
   var svg = document.getElementById('ex124ab');
@@ -2381,7 +3752,7 @@ function quizzes(){
   ]);
 }
 
-[ex121, ex122, ex123a, ex123b, ex124ab, ex124c, quizzes].forEach(function(f){
+[ex121, ex122, ex123a, ex123b, app123a, app123b, ex124ab, ex124c, quizzes].forEach(function(f){
   try { f(); } catch (e) { MX.reportError((f.name || 'activity') + ': ' + e.message); }
 });
 })();

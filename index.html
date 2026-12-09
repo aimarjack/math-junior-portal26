@@ -4,126 +4,1630 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="light dark">
-<script>(function(){try{var t=localStorage.getItem('f2math:theme');if(t==='light'||t==='dark'){document.querySelector('meta[name="color-scheme"]').content=t;}}catch(e){}})();</script>
+<script>
+(function(){
+  try {
+    var t = localStorage.getItem('f2math:theme');
+    if (t === 'light' || t === 'dark') {
+      document.querySelector('meta[name="color-scheme"]').content = t;
+      document.documentElement.setAttribute('data-theme', t);
+    }
+    if (localStorage.getItem('f2math:projector') === '1') {
+      document.documentElement.setAttribute('data-projector', '1');
+    }
+  } catch (e) {}
+})();
+</script>
 <title>Junior Secondary Mathematics Interactive Hub 初中數學互動學習總目錄</title>
 <meta name="description" content="Interactive explorations, GeoGebra samples and quick checks for every chapter and section of the junior secondary mathematics curriculum.">
 <style>
-:root{
-  color-scheme:light dark;
-  --bg:#f5f7fb;--bg:light-dark(#f5f7fb,#0b1120);
-  --card:#fff;--card:light-dark(#ffffff,#131c31);
-  --surface:#fff;--surface:light-dark(#ffffff,#1a243b);
-  --nav-bg:rgba(255,255,255,.96);--nav-bg:light-dark(rgba(255,255,255,.96),rgba(19,28,49,.94));
-  --ink:#1e293b;--ink:light-dark(#1e293b,#e2e8f0);
-  --muted:#64748b;--muted:light-dark(#64748b,#94a3b8);
-  --line:#e2e8f0;--line:light-dark(#e2e8f0,#293548);
-  --border-strong:#cbd5e1;--border-strong:light-dark(#cbd5e1,#3b4a64);
-  --brand:#2563eb;--brand:light-dark(#2563eb,#60a5fa);
-  --brand-btn:#2563eb;--brand-btn:light-dark(#2563eb,#1d4ed8);
-  --brand-ink:#1e40af;--brand-ink:light-dark(#1e40af,#93c5fd);
-  --tint:#eff6ff;--tint:light-dark(#eff6ff,#172554);
-  --ok:#15803d;--ok:light-dark(#15803d,#4ade80);
-  --tab-on-bg:#1e293b;--tab-on-bg:light-dark(#1e293b,#e2e8f0);
-  --tab-on-ink:#fff;--tab-on-ink:light-dark(#ffffff,#0f172a);
-  --radius:16px;
-  --shadow:0 1px 2px rgba(15,23,42,.06),0 8px 24px rgba(15,23,42,.07);
+:root {
+  color-scheme: light dark;
+  --bg: #f6f7fb;
+  --bg: light-dark(#f6f7fb, #0c0f16);
+  --card: #ffffff;
+  --card: light-dark(#ffffff, #141824);
+  --surface: #f1f4fa;
+  --surface: light-dark(#f1f4fa, #1b2132);
+  --surface-hover: #e8edf7;
+  --surface-hover: light-dark(#e8edf7, #232b40);
+  --ink: #0f172a;
+  --ink: light-dark(#0f172a, #f8fafc);
+  --ink-2: #334155;
+  --ink-2: light-dark(#334155, #dbe3f0);
+  --muted: #526075;
+  --muted: light-dark(#526075, #9aa7bd);
+  --hairline: rgba(15, 23, 42, 0.16);
+  --hairline: light-dark(rgba(15, 23, 42, 0.16), rgba(255, 255, 255, 0.18));
+  --hairline-strong: rgba(15, 23, 42, 0.28);
+  --hairline-strong: light-dark(rgba(15, 23, 42, 0.28), rgba(255, 255, 255, 0.3));
+  --glass: rgba(246, 247, 251, 0.86);
+  --glass: light-dark(rgba(246, 247, 251, 0.86), rgba(12, 15, 22, 0.86));
+  --accent: #be185d;
+  --accent: light-dark(#be185d, #f472b6);
+  --accent-soft: #fdf2f8;
+  --accent-soft: light-dark(#fdf2f8, rgba(244, 63, 142, 0.18));
+  --accent-ink: #9d174d;
+  --accent-ink: light-dark(#9d174d, #fbcfe8);
+  --violet: #6d28d9;
+  --violet: light-dark(#6d28d9, #c4b5fd);
+  --violet-soft: #f5f3ff;
+  --violet-soft: light-dark(#f5f3ff, rgba(139, 92, 246, 0.2));
+  --ok: #15803d;
+  --ok: light-dark(#15803d, #4ade80);
+  --ok-soft: #dcfce7;
+  --ok-soft: light-dark(#dcfce7, rgba(34, 197, 94, 0.18));
+  --ok-ink: #166534;
+  --ok-ink: light-dark(#166534, #bbf7d0);
+  --warn-soft: #fff7ed;
+  --warn-soft: light-dark(#fff7ed, rgba(251, 146, 60, 0.18));
+  --warn-ink: #9a3412;
+  --warn-ink: light-dark(#9a3412, #fed7aa);
+  --xp-soft: #fef3c7;
+  --xp-soft: light-dark(#fef3c7, rgba(245, 158, 11, 0.2));
+  --xp-ink: #92400e;
+  --xp-ink: light-dark(#92400e, #fde68a);
+  --tab-on-bg: #0f172a;
+  --tab-on-bg: light-dark(#0f172a, #f8fafc);
+  --tab-on-ink: #ffffff;
+  --tab-on-ink: light-dark(#ffffff, #0c0f16);
+  --ring-track: rgba(15, 23, 42, 0.13);
+  --ring-track: light-dark(rgba(15, 23, 42, 0.13), rgba(255, 255, 255, 0.16));
+  --radius-tile: 22px;
+  --radius-inner: 16px;
+  --radius-pill: 9999px;
+  --grad-sig: linear-gradient(135deg, #ff6a00 0%, #e11d74 52%, #7c3aed 100%);
+  --grad-btn: linear-gradient(135deg, #c83e00 0%, #be185d 52%, #6d28d9 100%);
+  --grad-text: linear-gradient(135deg, #d94600 0%, #c81464 52%, #6d28d9 100%);
+  --mesh-bg:
+    radial-gradient(640px 420px at 8% -4%, rgba(255, 106, 0, 0.09), transparent 62%),
+    radial-gradient(680px 440px at 94% 2%, rgba(124, 58, 237, 0.10), transparent 64%),
+    radial-gradient(560px 380px at 56% 36%, rgba(225, 29, 116, 0.055), transparent 65%);
+  --shadow-tile: 0 1px 2px rgba(15, 23, 42, 0.05), 0 10px 30px rgba(15, 23, 42, 0.06);
+  --shadow-lift: 0 4px 12px rgba(15, 23, 42, 0.08), 0 18px 36px rgba(15, 23, 42, 0.09);
+  --shadow-glow: 0 8px 24px rgba(225, 29, 116, 0.24);
+  --sheen: inset 0 1px 0 rgba(255, 255, 255, 0.9);
+  --sticker-shadow: drop-shadow(0 5px 10px rgba(15, 23, 42, 0.14));
 }
-@media (prefers-color-scheme:dark){:root:not(:has(> head > meta[name="color-scheme"][content="light"])){--shadow:0 1px 3px rgba(0,0,0,.45),0 8px 24px rgba(0,0,0,.4)}}
-:root:has(> head > meta[name="color-scheme"][content="dark"]){color-scheme:dark;--shadow:0 1px 3px rgba(0,0,0,.45),0 8px 24px rgba(0,0,0,.4)}
-:root:has(> head > meta[name="color-scheme"][content="light"]){color-scheme:light}
-*{box-sizing:border-box}
-html{font-size:100%}
-@media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
-body{margin:0;font-family:"Segoe UI",system-ui,-apple-system,"Noto Sans TC","Microsoft JhengHei",sans-serif;background:var(--bg);color:var(--ink);line-height:1.6}
-a{color:var(--brand)}
-a:focus-visible,button:focus-visible,input:focus-visible,[tabindex]:focus-visible{outline:2.5px solid var(--brand);outline-offset:2px}
-.skip-link{position:fixed;left:-9999px;top:8px;z-index:100;background:var(--brand-btn);color:#fff;padding:8px 14px;border-radius:10px;text-decoration:none;font-weight:600}
-.skip-link:focus-visible{left:12px}
-.wrap{max-width:1180px;margin:0 auto;padding:0 18px}
-h1,h2,h3{text-wrap:balance}
-header.hero{background:radial-gradient(1200px 400px at 10% -10%,#60a5fa 0,transparent 60%),linear-gradient(135deg,#1e3a8a,#6d28d9);color:#fff;padding:42px 0 36px}
-.hero h1{margin:0;font-size:2.1rem;line-height:1.25}
-.hero h1 small{display:block;font-size:.6em;font-weight:500;opacity:.85;margin-top:4px}
-.hero p{max-width:780px;opacity:.92;text-wrap:pretty}
-.stats{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
-.stat{background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.25);border-radius:12px;padding:8px 14px;font-size:.9rem}
-.stat b{font-size:1.25rem;display:block;line-height:1.2}
-.bar{position:sticky;top:0;z-index:10;background:var(--nav-bg);backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
-.bar .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:10px;padding-top:10px;padding-bottom:10px}
-.tabs{display:flex;gap:6px;flex-wrap:wrap}
-.tab{font:inherit;font-size:.9rem;cursor:pointer;border:1px solid var(--line);background:var(--surface);color:var(--muted);border-radius:999px;padding:6px 14px}
-.tab:hover{color:var(--ink);border-color:var(--border-strong)}
-.tab.on{background:var(--tab-on-bg);border-color:var(--tab-on-bg);color:var(--tab-on-ink)}
-.tab .cnt{opacity:.7;margin-left:4px}
-.search{flex:1 1 240px;display:flex;justify-content:flex-end;align-items:center;gap:8px}
-.search input{font:inherit;width:100%;max-width:340px;padding:7px 12px;border:1px solid var(--border-strong);border-radius:999px;background:var(--surface);color:var(--ink)}
-.theme-btn{font:inherit;font-size:.85rem;cursor:pointer;border:1px solid var(--border-strong);background:var(--surface);color:var(--ink);border-radius:999px;padding:6px 12px;white-space:nowrap}
-.theme-btn:hover{border-color:var(--brand)}
-.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
-main{padding:24px 0 50px}
-.tier{margin-bottom:34px}
-.tier-head{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin:0 0 4px}
-.tier-head h2{margin:0;font-size:1.5rem}
-.tier-head .zh{color:var(--muted)}
-.book{margin:18px 0 8px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.05em;font-size:.82rem;display:flex;align-items:center;gap:10px}
-.book::after{content:"";flex:1;height:1px;background:var(--line)}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(330px,1fr));gap:16px}
-.card{container-type:inline-size;background:var(--card);border-radius:var(--radius);box-shadow:var(--shadow);overflow:hidden;display:flex;flex-direction:column;border:1px solid transparent;transition:transform .15s,border-color .15s}
-.card:hover{transform:translateY(-2px);border-color:#c7d2fe}
-@media (prefers-reduced-motion:reduce){.card{transition:none}}
-.card-top{padding:16px 18px 12px;color:#fff;background:linear-gradient(135deg,var(--c1),var(--c2));text-decoration:none;display:block}
-.card-top .no{font-size:.8rem;opacity:.9;text-transform:uppercase;letter-spacing:.05em}
-.card-top h3{margin:2px 0 0;font-size:1.2rem;line-height:1.3}
-.card-top .zh{display:block;font-weight:500;opacity:.9;font-size:.92rem}
-.card-body{padding:12px 18px 14px;flex:1;display:flex;flex-direction:column}
-.secs{list-style:none;margin:0 0 10px;padding:0;font-size:.9rem}
-.secs li{border-bottom:1px dashed var(--line)}
-.secs li:last-child{border-bottom:0}
-.secs a{display:flex;gap:8px;padding:5px 0;text-decoration:none;color:var(--ink)}
-.secs a:hover{color:var(--brand)}
-.secs .sn{color:var(--muted);font-variant-numeric:tabular-nums;min-width:2.6em}
-.card-foot{margin-top:auto;display:flex;align-items:center;gap:10px}
-progress.prog{flex:1;inline-size:100%;height:8px;accent-color:var(--ok)}
-.prog-t{font-size:.8rem;color:var(--muted);white-space:nowrap}
-.go{font:inherit;font-size:.85rem;text-decoration:none;background:var(--brand-btn);color:#fff;border-radius:9px;padding:5px 12px;white-space:nowrap}
-.card.planned{opacity:.6}
-.card.planned .card-top{background:linear-gradient(135deg,#94a3b8,#64748b)}
-.soon{font-size:.8rem;color:var(--muted)}
-.empty{background:var(--card);border:2px dashed var(--border-strong);border-radius:var(--radius);padding:22px;color:var(--muted)}
-.empty code{background:var(--tint);padding:1px 6px;border-radius:5px}
-.legend{display:flex;flex-wrap:wrap;gap:14px;font-size:.88rem;color:var(--muted);margin-top:8px}
-footer{border-top:1px solid var(--line);background:var(--card);padding:18px 0;font-size:.88rem;color:var(--muted)}
-.hidden{display:none!important}
-@media (max-width:640px){.hero h1{font-size:1.6rem}.grid{grid-template-columns:1fr}}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]):not(:has(> head > meta[name="color-scheme"][content="light"])) {
+    --grad-text: linear-gradient(135deg, #ff9248 0%, #fb569f 52%, #b594ff 100%);
+    --mesh-bg:
+      radial-gradient(640px 420px at 8% -4%, rgba(255, 106, 0, 0.12), transparent 62%),
+      radial-gradient(720px 460px at 94% 2%, rgba(124, 58, 237, 0.16), transparent 64%),
+      radial-gradient(560px 380px at 52% 28%, rgba(225, 29, 116, 0.10), transparent 66%);
+    --shadow-tile: 0 1px 2px rgba(0, 0, 0, 0.45), 0 14px 34px rgba(0, 0, 0, 0.42);
+    --shadow-lift: 0 8px 22px rgba(0, 0, 0, 0.55), 0 20px 44px rgba(0, 0, 0, 0.52);
+    --shadow-glow: 0 8px 28px rgba(225, 29, 116, 0.36);
+    --sheen: inset 0 1px 0 rgba(255, 255, 255, 0.07);
+    --sticker-shadow: drop-shadow(0 6px 14px rgba(0, 0, 0, 0.5));
+  }
+}
+
+:root[data-theme="dark"],
+:root:has(> head > meta[name="color-scheme"][content="dark"]) {
+  color-scheme: dark;
+  --grad-text: linear-gradient(135deg, #ff9248 0%, #fb569f 52%, #b594ff 100%);
+  --mesh-bg:
+    radial-gradient(640px 420px at 8% -4%, rgba(255, 106, 0, 0.12), transparent 62%),
+    radial-gradient(720px 460px at 94% 2%, rgba(124, 58, 237, 0.16), transparent 64%),
+    radial-gradient(560px 380px at 52% 28%, rgba(225, 29, 116, 0.10), transparent 66%);
+  --shadow-tile: 0 1px 2px rgba(0, 0, 0, 0.45), 0 14px 34px rgba(0, 0, 0, 0.42);
+  --shadow-lift: 0 8px 22px rgba(0, 0, 0, 0.55), 0 20px 44px rgba(0, 0, 0, 0.52);
+  --shadow-glow: 0 8px 28px rgba(225, 29, 116, 0.36);
+  --sheen: inset 0 1px 0 rgba(255, 255, 255, 0.07);
+  --sticker-shadow: drop-shadow(0 6px 14px rgba(0, 0, 0, 0.5));
+}
+
+:root[data-theme="light"],
+:root:has(> head > meta[name="color-scheme"][content="light"]) {
+  color-scheme: light;
+}
+
+/* ---------- Projector High-Contrast Mode (Cherry-Pick #1) ---------- */
+:root[data-projector="1"] {
+  --bg: #eef2f9;
+  --bg: light-dark(#eef2f9, #070a10);
+  --card: #ffffff;
+  --card: light-dark(#ffffff, #101624);
+  --surface: #e4eaf6;
+  --surface: light-dark(#e4eaf6, #182034);
+  --surface-hover: #d8e1f2;
+  --surface-hover: light-dark(#d8e1f2, #232d47);
+  --ink: #020617;
+  --ink: light-dark(#020617, #ffffff);
+  --ink-2: #0f172a;
+  --ink-2: light-dark(#0f172a, #e2e8f0);
+  --muted: #334155;
+  --muted: light-dark(#334155, #cbd5e1);
+  --hairline: #1e293b;
+  --hairline: light-dark(#1e293b, #94a3b8);
+  --hairline-strong: #020617;
+  --hairline-strong: light-dark(#020617, #e2e8f0);
+  --glass: #ffffff;
+  --glass: light-dark(#ffffff, #0b101b);
+  --ring-track: rgba(15, 23, 42, 0.24);
+  --ring-track: light-dark(rgba(15, 23, 42, 0.24), rgba(255, 255, 255, 0.28));
+  --shadow-tile: none;
+  --shadow-lift: none;
+  --shadow-glow: none;
+  --sheen: inset 0 0 0 transparent;
+}
+:root[data-projector="1"] body {
+  background-image: none;
+}
+:root[data-projector="1"] .topbar,
+:root[data-projector="1"] .filter-bar {
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+  border-bottom-width: 2px;
+}
+:root[data-projector="1"] .filter-bar {
+  border-top-width: 2px;
+}
+:root[data-projector="1"] .tile-hero::before {
+  display: none;
+}
+:root[data-projector="1"] .grad-word {
+  background: none;
+  -webkit-background-clip: border-box;
+  background-clip: border-box;
+  -webkit-text-fill-color: currentColor;
+  color: var(--accent);
+}
+:root[data-projector="1"] .tile,
+:root[data-projector="1"] .card,
+:root[data-projector="1"] .tab-pill,
+:root[data-projector="1"] .search-box input,
+:root[data-projector="1"] .continue-card,
+:root[data-projector="1"] details.sec-peek,
+:root[data-projector="1"] .open-btn,
+:root[data-projector="1"] .chip-btn,
+:root[data-projector="1"] .xp-pill,
+:root[data-projector="1"] .sticker-btn,
+:root[data-projector="1"] .shield-bar,
+:root[data-projector="1"] .sticker-readout {
+  border-width: 2px;
+  border-color: var(--hairline-strong);
+}
+:root[data-projector="1"] .ch-card.featured {
+  border-color: var(--accent);
+}
+:root[data-projector="1"] .open-btn.glow,
+:root[data-projector="1"] .chip-btn.demo-on,
+:root[data-projector="1"] .chip-btn.proj-on {
+  border-color: var(--hairline-strong);
+}
+
+* { box-sizing: border-box; }
+html { font-size: 100%; }
+@media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif;
+  background-color: var(--bg);
+  background-image: var(--mesh-bg);
+  background-repeat: no-repeat;
+  color: var(--ink);
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+}
+
+a { color: var(--accent); }
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+summary:focus-visible,
+[tabindex]:focus-visible {
+  outline: 2.5px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.skip-link {
+  position: fixed;
+  left: -9999px;
+  top: 10px;
+  z-index: 120;
+  background: var(--tab-on-bg);
+  color: var(--tab-on-ink);
+  padding: 10px 16px;
+  border-radius: var(--radius-pill);
+  text-decoration: none;
+  font-weight: 700;
+}
+.skip-link:focus-visible { left: 12px; }
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.wrap {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 18px;
+}
+
+h1, h2, h3, h4 {
+  margin: 0;
+  line-height: 1.25;
+  text-wrap: balance;
+}
+
+/* ---------- Top Slim Bar (non-sticky for spacious phone viewport) ---------- */
+.topbar {
+  border-bottom: 1px solid var(--hairline);
+  background: var(--glass);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+}
+.topbar-in {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding-top: 10px;
+  padding-bottom: 10px;
+  flex-wrap: wrap;
+}
+.brand-group {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  min-width: 0;
+}
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  text-decoration: none;
+  color: var(--ink);
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  font-size: 1rem;
+  min-height: 44px;
+}
+.brand-mark {
+  width: 34px;
+  height: 34px;
+  border-radius: 11px;
+  background: var(--grad-sig);
+  display: grid;
+  place-items: center;
+  color: #ffffff;
+  box-shadow: var(--shadow-glow);
+  flex: 0 0 auto;
+}
+.brand-text {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.15;
+}
+.brand .zh-brand {
+  font-weight: 600;
+  color: var(--muted);
+  font-size: 0.78rem;
+  margin-top: 2px;
+}
+.top-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.xp-pill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 6px 13px;
+  min-height: 44px;
+  border-radius: var(--radius-pill);
+  font-size: 0.82rem;
+  font-weight: 800;
+  background: var(--xp-soft);
+  color: var(--xp-ink);
+  border: 1px solid var(--hairline-strong);
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+.chip-btn {
+  font: inherit;
+  font-size: 0.82rem;
+  font-weight: 650;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  padding: 8px 14px;
+  min-height: 44px;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--hairline-strong);
+  background: var(--card);
+  color: var(--ink);
+  text-decoration: none;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: transform 0.16s ease, border-color 0.16s ease, background-color 0.16s ease;
+}
+.chip-btn:hover {
+  border-color: var(--accent);
+  transform: translateY(-1px);
+}
+.chip-btn.demo-on {
+  background: var(--grad-btn);
+  border-color: transparent;
+  color: #ffffff;
+  box-shadow: var(--shadow-glow);
+}
+.chip-btn.proj-on {
+  background: var(--tab-on-bg);
+  border-color: var(--tab-on-bg);
+  color: var(--tab-on-ink);
+}
+
+/* ---------- Asymmetric 4-Tile Bento Hero Dashboard ---------- */
+.bento-sec {
+  padding: 22px 0 18px;
+}
+.bento-grid {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: 16px;
+}
+.tile {
+  background: var(--card);
+  border: 1px solid var(--hairline);
+  border-radius: var(--radius-tile);
+  box-shadow: var(--shadow-tile), var(--sheen);
+  padding: 20px 22px;
+  position: relative;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+}
+.tile-hero {
+  grid-column: span 8;
+  justify-content: space-between;
+  gap: 18px;
+  overflow: hidden;
+}
+.tile-hero::before {
+  content: "";
+  position: absolute;
+  inset: -40% -20% auto auto;
+  width: 340px;
+  height: 340px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(225, 29, 116, 0.14) 0%, rgba(124, 58, 237, 0.08) 42%, transparent 72%);
+  pointer-events: none;
+}
+.tile-streak {
+  grid-column: span 4;
+  justify-content: space-between;
+  gap: 14px;
+}
+.tile-mastery {
+  grid-column: span 5;
+  justify-content: space-between;
+  gap: 13px;
+}
+.tile-stickers {
+  grid-column: span 7;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--accent-ink);
+  background: var(--accent-soft);
+  padding: 4px 12px;
+  border-radius: var(--radius-pill);
+  width: fit-content;
+  margin-bottom: 10px;
+}
+.hero-title {
+  font-size: clamp(1.75rem, 3.1vw, 2.5rem);
+  font-weight: 850;
+  letter-spacing: -0.03em;
+  line-height: 1.15;
+}
+.grad-word {
+  color: var(--accent);
+  background: var(--grad-text);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+.hero-zh {
+  display: block;
+  margin-top: 6px;
+  font-size: clamp(1.05rem, 1.8vw, 1.3rem);
+  font-weight: 700;
+  color: var(--muted);
+  letter-spacing: 0.01em;
+}
+.hero-sub {
+  margin: 10px 0 0;
+  max-width: 60ch;
+  color: var(--ink-2);
+  font-size: 0.93rem;
+  text-wrap: pretty;
+}
+
+/* Continue Learning Spotlight Card inside Tile 1 */
+.continue-card {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  padding: 14px 16px;
+  border-radius: var(--radius-inner);
+  background: var(--surface);
+  border: 1px solid var(--hairline-strong);
+  position: relative;
+  z-index: 1;
+  flex-wrap: wrap;
+}
+.continue-top-row {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  flex: 1 1 260px;
+  min-width: 0;
+}
+.continue-ring {
+  flex: 0 0 auto;
+  width: 56px;
+  height: 56px;
+  position: relative;
+  display: grid;
+  place-items: center;
+}
+.continue-ring svg {
+  width: 56px;
+  height: 56px;
+  display: block;
+}
+.continue-ring-num {
+  position: absolute;
+  font-size: 0.78rem;
+  font-weight: 800;
+  color: var(--ink);
+  font-variant-numeric: tabular-nums;
+}
+.continue-info {
+  flex: 1 1 200px;
+  min-width: 0;
+}
+.crumb {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 0.76rem;
+  font-weight: 700;
+  color: var(--muted);
+  letter-spacing: 0.01em;
+  flex-wrap: wrap;
+}
+.crumb .sep {
+  opacity: 0.55;
+  font-weight: 800;
+}
+.crumb .live-tag {
+  color: var(--accent-ink);
+  background: var(--accent-soft);
+  padding: 1px 8px;
+  border-radius: var(--radius-pill);
+}
+.continue-title {
+  margin-top: 3px;
+  font-size: 1rem;
+  font-weight: 800;
+  color: var(--ink);
+  line-height: 1.3;
+}
+.continue-title span {
+  font-weight: 600;
+  color: var(--muted);
+  margin-left: 6px;
+  font-size: 0.9em;
+}
+.continue-meta {
+  font-size: 0.82rem;
+  color: var(--muted);
+  margin-top: 2px;
+}
+.pill-cta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 10px 18px;
+  min-height: 44px;
+  border-radius: var(--radius-pill);
+  background: var(--grad-btn);
+  color: #ffffff;
+  font-weight: 700;
+  font-size: 0.88rem;
+  text-decoration: none;
+  white-space: nowrap;
+  box-shadow: var(--shadow-glow);
+  transition: transform 0.16s ease, filter 0.16s ease;
+}
+.pill-cta:hover {
+  transform: translateY(-1px);
+  filter: brightness(1.07);
+}
+
+/* Tile 2: Streak & Freeze Shield */
+.tile-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.tile-label {
+  font-size: 0.82rem;
+  font-weight: 750;
+  color: var(--muted);
+  letter-spacing: 0.01em;
+}
+.micro-pill {
+  font-size: 0.74rem;
+  font-weight: 700;
+  padding: 3px 9px;
+  border-radius: var(--radius-pill);
+  background: var(--surface);
+  color: var(--muted);
+  border: 1px solid var(--hairline);
+}
+.streak-main {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+.flame-orb {
+  width: 60px;
+  height: 60px;
+  border-radius: 18px;
+  background: var(--warn-soft);
+  border: 1px solid var(--hairline);
+  display: grid;
+  place-items: center;
+  flex: 0 0 auto;
+}
+.streak-num {
+  font-size: 2.15rem;
+  font-weight: 850;
+  line-height: 1;
+  letter-spacing: -0.03em;
+  font-variant-numeric: tabular-nums;
+}
+.streak-sub {
+  font-size: 0.86rem;
+  color: var(--muted);
+  margin-top: 4px;
+  font-weight: 600;
+}
+.week-row {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 6px;
+}
+.day-col {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 5px;
+}
+.day-dot {
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  font-size: 0.75rem;
+  font-weight: 800;
+  background: var(--surface);
+  color: var(--muted);
+  border: 1.5px solid var(--hairline-strong);
+}
+.day-dot.lit {
+  background: var(--grad-btn);
+  border-color: transparent;
+  color: #ffffff;
+  box-shadow: 0 4px 12px rgba(225, 29, 116, 0.25);
+}
+.day-dot.today {
+  border: 2px dashed var(--accent);
+  color: var(--accent);
+  background: var(--accent-soft);
+}
+.day-lbl {
+  font-size: 0.7rem;
+  font-weight: 700;
+  color: var(--muted);
+}
+.shield-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 9px 12px;
+  border-radius: 14px;
+  background: var(--violet-soft);
+  border: 1px solid var(--hairline);
+  font-size: 0.82rem;
+  color: var(--ink);
+  flex-wrap: wrap;
+}
+.shield-badge {
+  font-weight: 750;
+  color: var(--violet);
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.shield-note {
+  font-size: 0.75rem;
+  color: var(--muted);
+}
+
+/* Tile 3: Mastery Ring, XP Level Bar & Tier Bars */
+.mastery-top {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+.mastery-ring {
+  width: 84px;
+  height: 84px;
+  position: relative;
+  display: grid;
+  place-items: center;
+  flex: 0 0 auto;
+}
+.mastery-ring svg {
+  width: 84px;
+  height: 84px;
+  display: block;
+}
+.mastery-ring-val {
+  position: absolute;
+  text-align: center;
+  line-height: 1.1;
+}
+.mastery-ring-val b {
+  display: block;
+  font-size: 1.15rem;
+  font-weight: 850;
+  font-variant-numeric: tabular-nums;
+}
+.mastery-ring-val span {
+  font-size: 0.68rem;
+  font-weight: 700;
+  color: var(--muted);
+}
+.mastery-stats {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  min-width: 0;
+}
+.stat-line {
+  font-size: 0.86rem;
+  color: var(--ink-2);
+}
+.stat-line b {
+  font-size: 1.02rem;
+  color: var(--ink);
+  font-variant-numeric: tabular-nums;
+  margin-right: 4px;
+}
+.xp-box {
+  padding: 10px 12px;
+  border-radius: 14px;
+  background: var(--surface);
+  border: 1px solid var(--hairline);
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.xp-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+  font-size: 0.8rem;
+}
+.xp-lvl-tag {
+  font-weight: 800;
+  color: var(--xp-ink);
+  background: var(--xp-soft);
+  padding: 2px 9px;
+  border-radius: var(--radius-pill);
+  font-variant-numeric: tabular-nums;
+}
+.xp-next-note {
+  font-size: 0.74rem;
+  font-weight: 700;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+.xp-track {
+  height: 9px;
+  border-radius: var(--radius-pill);
+  background: var(--card);
+  border: 1px solid var(--hairline);
+  overflow: hidden;
+}
+.xp-fill {
+  height: 100%;
+  border-radius: var(--radius-pill);
+  background: linear-gradient(90deg, #f59e0b 0%, #e11d74 60%, #7c3aed 100%);
+  transition: width 0.35s ease;
+}
+.xp-rates {
+  font-size: 0.72rem;
+  color: var(--muted);
+  font-weight: 600;
+}
+.tier-bars {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.tbar-row {
+  display: grid;
+  grid-template-columns: 76px 1fr 48px;
+  align-items: center;
+  gap: 10px;
+  font-size: 0.8rem;
+}
+.tbar-name {
+  font-weight: 750;
+  color: var(--ink);
+  white-space: nowrap;
+}
+.tbar-track {
+  height: 9px;
+  border-radius: var(--radius-pill);
+  background: var(--surface);
+  overflow: hidden;
+  border: 1px solid var(--hairline);
+}
+.tbar-fill {
+  height: 100%;
+  border-radius: var(--radius-pill);
+  background: var(--grad-sig);
+  transition: width 0.35s ease;
+}
+.tbar-cnt {
+  text-align: right;
+  font-weight: 700;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Tile 4: Collectible Sticker Shelf */
+.sticker-strip {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 10px;
+}
+.sticker-btn {
+  font: inherit;
+  appearance: none;
+  border: 1.5px solid var(--hairline);
+  background: var(--surface);
+  border-radius: 16px;
+  padding: 10px 6px 9px;
+  min-height: 44px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  cursor: pointer;
+  color: var(--ink);
+  text-align: center;
+  min-width: 0;
+  transition: transform 0.18s ease, border-color 0.18s ease, background-color 0.18s ease;
+}
+.sticker-btn:hover {
+  border-color: var(--accent);
+  transform: translateY(-2px);
+}
+.sticker-btn.selected {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+}
+.sticker-btn.locked {
+  border-style: dashed;
+  background: transparent;
+}
+.sticker-art {
+  width: 56px;
+  height: 56px;
+  display: grid;
+  place-items: center;
+  filter: var(--sticker-shadow);
+  transition: transform 0.2s ease;
+}
+.sticker-btn[data-tilt="neg"] .sticker-art { transform: rotate(-3deg); }
+.sticker-btn[data-tilt="pos"] .sticker-art { transform: rotate(2.5deg); }
+.sticker-btn:hover .sticker-art { transform: rotate(0deg) scale(1.06); }
+.sticker-btn.locked .sticker-art {
+  filter: none;
+  opacity: 0.52;
+}
+.sticker-name {
+  font-size: 0.72rem;
+  font-weight: 750;
+  line-height: 1.2;
+  color: var(--ink);
+}
+.sticker-zh {
+  font-size: 0.68rem;
+  font-weight: 600;
+  color: var(--muted);
+}
+.sticker-readout {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 9px 13px;
+  border-radius: 14px;
+  background: var(--surface);
+  border: 1px solid var(--hairline);
+  font-size: 0.82rem;
+  color: var(--ink-2);
+  flex-wrap: wrap;
+}
+.sticker-readout b {
+  color: var(--ink);
+}
+.status-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 0.73rem;
+  font-weight: 750;
+  padding: 2px 9px;
+  border-radius: var(--radius-pill);
+  white-space: nowrap;
+}
+.status-pill.ok {
+  background: var(--ok-soft);
+  color: var(--ok-ink);
+}
+.status-pill.lock {
+  background: var(--accent-soft);
+  color: var(--accent-ink);
+}
+
+/* ---------- Sticky Frosted-Glass Filter Bar ---------- */
+.filter-bar {
+  position: sticky;
+  top: 0;
+  z-index: 30;
+  background: var(--glass);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border-top: 1px solid var(--hairline);
+  border-bottom: 1px solid var(--hairline);
+}
+.filter-in {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding-top: 10px;
+  padding-bottom: 10px;
+  flex-wrap: wrap;
+}
+.tabs-scroll {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  overflow-x: auto;
+  scrollbar-width: none;
+  max-width: 100%;
+  padding: 2px 0;
+}
+.tabs-scroll::-webkit-scrollbar { display: none; }
+.tab-pill {
+  font: inherit;
+  font-size: 0.85rem;
+  font-weight: 700;
+  flex: 0 0 auto;
+  cursor: pointer;
+  border: 1px solid var(--hairline-strong);
+  background: var(--card);
+  color: var(--ink-2);
+  border-radius: var(--radius-pill);
+  padding: 8px 15px;
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  white-space: nowrap;
+  transition: background-color 0.16s ease, color 0.16s ease, border-color 0.16s ease;
+}
+.tab-pill:hover {
+  border-color: var(--accent);
+  color: var(--ink);
+}
+.tab-pill.on {
+  background: var(--tab-on-bg);
+  border-color: var(--tab-on-bg);
+  color: var(--tab-on-ink);
+}
+.tab-pill .cnt {
+  opacity: 0.72;
+  font-size: 0.85em;
+  font-variant-numeric: tabular-nums;
+}
+
+.search-box {
+  flex: 1 1 280px;
+  max-width: 440px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  position: relative;
+}
+.search-icon {
+  position: absolute;
+  left: 14px;
+  color: var(--muted);
+  pointer-events: none;
+  display: grid;
+  place-items: center;
+}
+.search-box input {
+  font: inherit;
+  font-size: 0.92rem;
+  width: 100%;
+  min-height: 44px;
+  padding: 9px 76px 9px 40px;
+  border-radius: 16px;
+  border: 1.5px solid var(--hairline-strong);
+  background: var(--card);
+  color: var(--ink);
+  transition: border-color 0.16s ease, box-shadow 0.16s ease;
+}
+.search-box input::placeholder {
+  color: var(--muted);
+}
+.search-box input:focus {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px var(--accent-soft);
+  outline: none;
+}
+.search-clear {
+  position: absolute;
+  right: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  font: inherit;
+  font-size: 0.78rem;
+  font-weight: 700;
+  border: 0;
+  background: transparent;
+  color: var(--accent);
+  border-radius: var(--radius-pill);
+  min-height: 44px;
+  min-width: 44px;
+  padding: 0 14px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+.search-clear:hover {
+  text-decoration: underline;
+}
+.result-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin: 18px 0 4px;
+  font-size: 0.85rem;
+  color: var(--muted);
+}
+
+/* ---------- Bento Chapter Grid ---------- */
+main {
+  padding: 6px 0 56px;
+}
+.tier-sec {
+  margin-top: 24px;
+}
+.tier-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-bottom: 6px;
+}
+.tier-title {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.tier-title h2 {
+  font-size: 1.4rem;
+  font-weight: 850;
+  letter-spacing: -0.02em;
+}
+.tier-title .zh {
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--muted);
+}
+.tier-badge {
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--muted);
+  background: var(--card);
+  border: 1px solid var(--hairline);
+  padding: 4px 11px;
+  border-radius: var(--radius-pill);
+  font-variant-numeric: tabular-nums;
+}
+.book-div {
+  margin: 18px 0 12px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 0.78rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--muted);
+}
+.book-div::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: var(--hairline);
+}
+
+.ch-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(310px, 1fr));
+  gap: 15px;
+}
+.ch-card {
+  background: var(--card);
+  border: 1px solid var(--hairline);
+  border-radius: var(--radius-tile);
+  box-shadow: var(--shadow-tile), var(--sheen);
+  padding: 16px 17px 15px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  min-width: 0;
+  transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
+}
+.ch-card:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-lift), var(--sheen);
+  border-color: var(--hairline-strong);
+}
+.ch-card.featured {
+  border-color: var(--accent);
+  box-shadow: var(--shadow-tile), 0 0 0 1px var(--accent-soft), var(--sheen);
+}
+.ch-top {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+}
+.story-ring {
+  width: 52px;
+  height: 52px;
+  position: relative;
+  display: grid;
+  place-items: center;
+  flex: 0 0 auto;
+}
+.story-ring svg {
+  width: 52px;
+  height: 52px;
+  display: block;
+}
+.story-core {
+  position: absolute;
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--c1), var(--c2));
+  color: #ffffff;
+  font-size: 0.84rem;
+  font-weight: 850;
+  display: grid;
+  place-items: center;
+  font-variant-numeric: tabular-nums;
+}
+.story-check {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: var(--ok);
+  color: #ffffff;
+  border: 2px solid var(--card);
+  font-size: 0.65rem;
+  font-weight: 900;
+  display: grid;
+  place-items: center;
+}
+.ch-meta {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+.ch-badges {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  flex-wrap: wrap;
+  margin-bottom: 4px;
+}
+.next-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 2px 9px;
+  border-radius: var(--radius-pill);
+  background: var(--accent-soft);
+  color: var(--accent-ink);
+  border: 1px solid var(--hairline);
+  font-size: 0.7rem;
+  font-weight: 800;
+  letter-spacing: 0.01em;
+  white-space: nowrap;
+}
+.stamp-mini {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 2px 8px;
+  border-radius: 10px;
+  background: var(--ok-soft);
+  color: var(--ok-ink);
+  border: 1.5px solid var(--card);
+  box-shadow: 0 2px 8px rgba(15, 23, 42, 0.1);
+  font-size: 0.7rem;
+  font-weight: 800;
+  transform: rotate(-2.5deg);
+  white-space: nowrap;
+}
+.ch-title-link {
+  text-decoration: none;
+  color: var(--ink);
+  display: block;
+}
+.ch-title-link:hover h3 {
+  color: var(--accent);
+}
+.ch-card h3 {
+  font-size: 1.02rem;
+  font-weight: 800;
+  line-height: 1.3;
+}
+.ch-zh {
+  display: block;
+  margin-top: 2px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--muted);
+}
+
+/* Collapsible Section Peek */
+details.sec-peek {
+  background: var(--surface);
+  border: 1px solid var(--hairline);
+  border-radius: 14px;
+  padding: 0 12px;
+}
+details.sec-peek summary {
+  cursor: pointer;
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: var(--ink-2);
+  list-style: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  min-height: 44px;
+}
+details.sec-peek summary::-webkit-details-marker { display: none; }
+details.sec-peek summary::after {
+  content: "+";
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: var(--card);
+  border: 1px solid var(--hairline-strong);
+  display: grid;
+  place-items: center;
+  font-weight: 800;
+  font-size: 0.88rem;
+  color: var(--muted);
+  flex: 0 0 auto;
+}
+details.sec-peek[open] summary::after {
+  content: "\2212";
+  color: var(--accent);
+  border-color: var(--accent);
+}
+@media (prefers-reduced-motion: no-preference) {
+  details.sec-peek::details-content {
+    interpolate-size: allow-keywords;
+    block-size: 0;
+    overflow: clip;
+    transition: block-size 0.22s ease, content-visibility 0.22s allow-discrete;
+  }
+  details.sec-peek[open]::details-content { block-size: auto; }
+}
+.sec-list {
+  list-style: none;
+  margin: 0 0 10px;
+  padding: 6px 0 0;
+  border-top: 1px dashed var(--hairline-strong);
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.sec-list a {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 6px;
+  min-height: 40px;
+  border-radius: 9px;
+  text-decoration: none;
+  color: var(--ink);
+  font-size: 0.84rem;
+  line-height: 1.35;
+}
+.sec-list a:hover {
+  background: var(--card);
+  color: var(--accent);
+}
+.sec-no {
+  color: var(--muted);
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  min-width: 2.3em;
+  flex: 0 0 auto;
+}
+
+/* Card Footer */
+.ch-foot {
+  margin-top: auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding-top: 2px;
+}
+.ch-prog-wrap {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+.ch-prog-text {
+  font-size: 0.77rem;
+  font-weight: 700;
+  color: var(--muted);
+  margin-bottom: 5px;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.ch-prog-bar {
+  height: 6px;
+  border-radius: var(--radius-pill);
+  background: var(--surface);
+  overflow: hidden;
+}
+.ch-prog-fill {
+  height: 100%;
+  border-radius: var(--radius-pill);
+  background: linear-gradient(90deg, var(--c1), var(--c2));
+}
+.ch-card.cleared .ch-prog-fill {
+  background: var(--ok);
+}
+.open-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  padding: 8px 15px;
+  min-height: 44px;
+  border-radius: var(--radius-pill);
+  font-size: 0.84rem;
+  font-weight: 750;
+  text-decoration: none;
+  white-space: nowrap;
+  background: var(--surface);
+  color: var(--ink);
+  border: 1px solid var(--hairline-strong);
+  transition: background-color 0.16s ease, color 0.16s ease, border-color 0.16s ease;
+}
+.open-btn:hover {
+  background: var(--tab-on-bg);
+  color: var(--tab-on-ink);
+  border-color: var(--tab-on-bg);
+}
+.open-btn.glow {
+  background: var(--grad-btn);
+  color: #ffffff;
+  border-color: transparent;
+  box-shadow: var(--shadow-glow);
+}
+.open-btn.glow:hover {
+  filter: brightness(1.07);
+}
+
+.empty-state {
+  background: var(--card);
+  border: 1.5px dashed var(--hairline-strong);
+  border-radius: var(--radius-tile);
+  padding: 28px 20px;
+  text-align: center;
+  color: var(--muted);
+  margin-top: 18px;
+}
+.empty-state p {
+  margin: 0 0 12px;
+}
+
+footer.site-foot {
+  border-top: 1px solid var(--hairline);
+  background: var(--card);
+  padding: 20px 0 28px;
+  font-size: 0.85rem;
+  color: var(--muted);
+}
+.foot-in {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.hidden { display: none !important; }
+
+/* ---------- Responsive Tablet & Phone (390px zero overflow) ---------- */
+@media (max-width: 1023px) {
+  .bento-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .tile-hero { grid-column: span 2; }
+  .tile-streak { grid-column: span 1; }
+  .tile-mastery { grid-column: span 1; }
+  .tile-stickers { grid-column: span 2; }
+}
+
+@media (max-width: 719px) {
+  .wrap { padding: 0 14px; }
+  .bento-sec { padding: 14px 0 12px; }
+  .bento-grid { grid-template-columns: 1fr; gap: 12px; }
+  .tile-hero, .tile-streak, .tile-mastery, .tile-stickers { grid-column: span 1; padding: 16px; }
+  .continue-card { flex-direction: column; align-items: stretch; gap: 12px; }
+  .continue-top-row { display: flex; align-items: center; gap: 12px; flex: 0 0 auto; }
+  .pill-cta { width: 100%; }
+  /* Horizontal swipeable sticker strip with right-edge peeking on 390px */
+  .sticker-strip {
+    display: flex;
+    overflow-x: auto;
+    gap: 10px;
+    padding: 4px 2px 8px;
+    scroll-snap-type: x proximity;
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+  }
+  .sticker-strip::-webkit-scrollbar { display: none; }
+  .sticker-btn {
+    flex: 0 0 112px;
+    scroll-snap-align: start;
+  }
+  .filter-in { gap: 8px; }
+  .search-box { flex: 1 1 100%; max-width: 100%; }
+  .ch-grid { grid-template-columns: 1fr; gap: 12px; }
+  .top-actions { width: 100%; gap: 6px; }
+  .chip-btn, .xp-pill { min-height: 44px; padding: 8px 11px; font-size: 0.79rem; }
+  .tab-pill { min-height: 44px; }
+  .open-btn { min-height: 44px; padding: 10px 16px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    transition-duration: 0.001ms !important;
+    animation-duration: 0.001ms !important;
+  }
+  .ch-card:hover, .chip-btn:hover, .pill-cta:hover, .sticker-btn:hover { transform: none !important; }
+  .sticker-btn:hover .sticker-art { transform: none !important; }
+}
 </style>
 </head>
 <body>
-<a class="skip-link" href="#main">Skip to chapters</a>
+<a class="skip-link" href="#main">Skip to chapters 跳至課題列表</a>
 
-<header class="hero">
-  <div class="wrap">
-    <h1>Junior Secondary Mathematics &middot; Interactive Hub<small>初中數學互動學習總目錄</small></h1>
-    <p>Each chapter follows the teaching schedule section by section. Every section has hands-on explorations you can drag and adjust, hand-picked GeoGebra samples, and quick checks at Level 1 and Level 2. The explorations work offline. GeoGebra applets load only when you click them.</p>
-    <div class="stats" id="stats"></div>
+<header class="topbar">
+  <div class="wrap topbar-in">
+    <div class="brand-group">
+      <a class="brand" href="index.html">
+        <span class="brand-mark" aria-hidden="true">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
+            <path d="M5 17L10.5 7L14.5 14L19 7" stroke="#ffffff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+            <circle cx="19" cy="17" r="2.3" fill="#ffffff"/>
+          </svg>
+        </span>
+        <span class="brand-text">
+          <span>Junior Secondary Maths</span>
+          <span class="zh-brand">初中數學互動學習</span>
+        </span>
+      </a>
+    </div>
+    <div class="top-actions">
+      <span class="xp-pill" id="top-xp-pill" title="Earn +25 XP per solved quick check and +100 XP per cleared chapter">LV. 1 &middot; 0 XP</span>
+      <button class="chip-btn" id="projector-toggle" type="button" aria-pressed="false" title="High-contrast classroom projector mode">Projector 投影</button>
+      <button class="chip-btn" id="hub-theme" type="button" title="Switch theme (Auto / Light / Dark)" aria-label="Switch color theme">Theme: Auto</button>
+      <button class="chip-btn" id="demo-toggle" type="button" aria-pressed="false">Preview Demo 示範: OFF</button>
+    </div>
   </div>
 </header>
 
-<div class="bar">
+<section class="bento-sec" aria-label="Learning dashboard">
   <div class="wrap">
-    <div class="tabs" id="tabs" role="tablist" aria-label="Form levels"></div>
-    <div class="search">
-      <input id="q" type="search" placeholder="Search chapters &amp; sections&hellip; (e.g. sector, SAS, histogram)" aria-label="Search chapters and sections">
-      <button class="theme-btn" id="hub-theme" type="button" title="Switch theme (Auto / Light / Dark)" aria-label="Switch color theme">Theme: Auto</button>
+    <div class="bento-grid">
+
+      <!-- Tile 1: Wide Hero + Smart Continue Learning -->
+      <div class="tile tile-hero">
+        <div>
+          <span class="eyebrow">S1&ndash;S3 HK Junior Secondary &middot; 初中互動數學</span>
+          <h1 class="hero-title">Master Maths. <span class="grad-word">Level Up.</span><span class="hero-zh">互動數學・解鎖成就</span></h1>
+          <p class="hero-sub">Drag visual explorations, test GeoGebra applets, and master Level 1 &amp; 2 quick checks. 離線可用・進度私密儲存於本機瀏覽器・答錯不扣分，放心探索！</p>
+        </div>
+        <div class="continue-card" id="continue-card"></div>
+      </div>
+
+      <!-- Tile 2: Daily Momentum & Streak Shield -->
+      <div class="tile tile-streak">
+        <div class="tile-head">
+          <span class="tile-label">Daily Momentum 學習連勝</span>
+          <span class="micro-pill" id="streak-mode-pill">Live 本機</span>
+        </div>
+        <div class="streak-main">
+          <div class="flame-orb" aria-hidden="true">
+            <svg width="36" height="36" viewBox="0 0 40 40" fill="none">
+              <defs>
+                <linearGradient id="flameG" x1="6" y1="36" x2="34" y2="4" gradientUnits="userSpaceOnUse">
+                  <stop offset="0%" stop-color="#ff6a00"/>
+                  <stop offset="58%" stop-color="#e11d74"/>
+                  <stop offset="100%" stop-color="#7c3aed"/>
+                </linearGradient>
+              </defs>
+              <path d="M21 4C21 4 29 11.5 29 21C29 27.6 24.7 34 19.5 34C13.8 34 10 29 10 23.2C10 18.2 13 14.3 15.2 12C15.2 15.2 16.8 16.9 18 17.5C17.2 12.2 19.1 7.4 21 4Z" fill="url(#flameG)"/>
+              <path d="M20.2 18C20.2 18 24.4 21.8 24.4 26.2C24.4 29.4 22.3 32 19.6 32C16.9 32 15.2 29.7 15.2 26.9C15.2 24.2 17.5 21 20.2 18Z" fill="#fde047"/>
+            </svg>
+          </div>
+          <div>
+            <div class="streak-num" id="streak-count">0</div>
+            <div class="streak-sub" id="streak-caption">Solve a quick check to light up Day 1 完成 1 題即開啟連勝</div>
+          </div>
+        </div>
+        <div class="week-row" id="week-row" aria-label="7-day activity row"></div>
+        <div class="shield-bar">
+          <span class="shield-badge">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path d="M12 3L19 6V11.8C19 16.5 16 20 12 21.4C8 20 5 16.5 5 11.8V6L12 3Z" fill="currentColor" fill-opacity="0.18" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
+              <path d="M9.2 12.2L11.2 14.2L15 10.2" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+            1 Streak Shield 連勝護盾
+          </span>
+          <span class="shield-note">Anti-burnout protection 防斷簽保護</span>
+        </div>
+      </div>
+
+      <!-- Tile 3: Mastery & XP + Tier Bars -->
+      <div class="tile tile-mastery">
+        <div class="tile-head">
+          <span class="tile-label">Mastery &amp; XP 掌握度與經驗值</span>
+          <span class="micro-pill" id="mastery-pct-pill">0%</span>
+        </div>
+        <div class="mastery-top">
+          <div class="mastery-ring" id="mastery-ring"></div>
+          <div class="mastery-stats">
+            <div class="stat-line"><b id="cleared-val">0 / 37</b>chapters cleared 完成課題</div>
+            <div class="stat-line"><b id="checks-val">0</b>quick checks solved 完成測驗題</div>
+          </div>
+        </div>
+        <div class="xp-box">
+          <div class="xp-row">
+            <span class="xp-lvl-tag" id="xp-lvl-tag">LV. 1 &middot; 0 XP</span>
+            <span class="xp-next-note" id="xp-next-note">250 XP to LV. 2</span>
+          </div>
+          <div class="xp-track"><div class="xp-fill" id="xp-fill" style="width:0%"></div></div>
+          <div class="xp-rates">+25 XP / 題 &middot; +100 XP / 課</div>
+        </div>
+        <div class="tier-bars" id="tier-bars"></div>
+      </div>
+
+      <!-- Tile 4: Collectible Sticker Shelf -->
+      <div class="tile tile-stickers">
+        <div class="tile-head">
+          <span class="tile-label">Sticker Shelf 貼紙簿</span>
+          <span class="micro-pill" id="sticker-count-pill">0 / 6 Unlocked</span>
+        </div>
+        <div class="sticker-strip" id="sticker-strip" role="group" aria-label="Collectible achievement stickers"></div>
+        <div class="sticker-readout" id="sticker-readout" aria-live="polite"></div>
+      </div>
+
     </div>
-    <span id="search-status" class="sr-only" aria-live="polite"></span>
+  </div>
+</section>
+
+<div class="filter-bar">
+  <div class="wrap filter-in">
+    <div class="tabs-scroll" id="tabs" role="tablist" aria-label="Form levels"></div>
+    <div class="search-box">
+      <span class="search-icon" aria-hidden="true">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none">
+          <circle cx="11" cy="11" r="7" stroke="currentColor" stroke-width="2.2"/>
+          <path d="M16.5 16.5L21 21" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>
+        </svg>
+      </span>
+      <input id="q" type="search" placeholder="Search chapters &amp; sections 搜尋課題..." aria-label="Search chapters and sections">
+      <button class="search-clear hidden" id="q-clear" type="button">Clear</button>
+    </div>
+  </div>
+</div>
+
+<div class="wrap">
+  <div class="result-bar">
+    <span id="search-status" aria-live="polite">Showing all 37 chapters 顯示全部 37 個課題</span>
+    <span id="data-source-note">Reading local browser progress 本機瀏覽器進度</span>
   </div>
 </div>
 
 <main class="wrap" id="main" tabindex="-1"></main>
 
-<footer>
-  <div class="wrap">
-    Static site with no build step and no external scripts. Maths is typeset in plain HTML, so it renders offline, on GitHub Pages and inside Google Sites. Your quick-check progress is saved in this browser only.
+<footer class="site-foot">
+  <div class="wrap foot-in">
+    <span>Static site with no build step and no external scripts. Maths renders offline, on GitHub Pages and inside Google Sites.</span>
+    <span>Your quick-check progress is saved privately in this browser only. 進度只儲存於本機瀏覽器。</span>
   </div>
 </footer>
 
@@ -135,9 +1639,9 @@ footer{border-top:1px solid var(--line);background:var(--card);padding:18px 0;fo
    Section anchors follow the convention  #s<chapterNo>-<sectionNo>  (e.g. #s4-3).
    ===================================================================== */
 var TIERS = [
-  { id: 's1', name: 'Secondary 1', zh: '中一', books: ['1A', '1B'] },
-  { id: 's2', name: 'Secondary 2', zh: '中二', books: ['2A', '2B'] },
-  { id: 's3', name: 'Secondary 3', zh: '中三', books: ['3A', '3B'] }
+  { id: 's1', name: 'Secondary 1', shortName: 'S1', zh: '中一', books: ['1A', '1B'] },
+  { id: 's2', name: 'Secondary 2', shortName: 'S2', zh: '中二', books: ['2A', '2B'] },
+  { id: 's3', name: 'Secondary 3', shortName: 'S3', zh: '中三', books: ['3A', '3B'] }
 ];
 
 var CHAPTERS = [
@@ -219,55 +1723,506 @@ var CHAPTERS = [
 
 (function(){
 'use strict';
-function el(tag, cls, html){ var e = document.createElement(tag); if (cls) e.className = cls; if (html != null) e.innerHTML = html; return e; }
-var store = null; try { localStorage.setItem('__t', '1'); localStorage.removeItem('__t'); store = localStorage; } catch (e) {}
-function progressOf(slug){
+
+function el(tag, cls, html){
+  var e = document.createElement(tag);
+  if (cls) e.className = cls;
+  if (html != null) e.innerHTML = html;
+  return e;
+}
+
+function stripTags(s){
+  var d = document.createElement('div');
+  d.innerHTML = s;
+  return d.textContent || '';
+}
+
+function pad2(n){
+  return n < 10 ? ('0' + n) : String(n);
+}
+
+function toDateKey(d){
+  return d.getFullYear() + '-' + pad2(d.getMonth() + 1) + '-' + pad2(d.getDate());
+}
+
+function isDateKey(s){
+  if (typeof s !== 'string') return false;
+  var p = s.split('-');
+  if (p.length !== 3) return false;
+  return p[0].length === 4 && p[1].length === 2 && p[2].length === 2 &&
+    !isNaN(parseInt(p[0], 10)) && !isNaN(parseInt(p[1], 10)) && !isNaN(parseInt(p[2], 10));
+}
+
+var store = null;
+try {
+  localStorage.setItem('__hub_t', '1');
+  localStorage.removeItem('__hub_t');
+  store = localStorage;
+} catch (e) {}
+
+/* In-memory realistic Demo preview (NEVER writes to real f2math:* keys) */
+var DEMO_PROGRESS = {
+  's1-ch00-fundamental-arithmetic': { count: 16, total: 16 },
+  's1-ch01-basic-mathematics': { count: 12, total: 12 },
+  's1-ch02-directed-numbers': { count: 16, total: 16 },
+  's1-ch04-linear-equations-one-unknown': { count: 12, total: 12 },
+  's2-ch01-errors-in-measurement': { count: 12, total: 12 },
+  's2-ch02-identities-factorization': { count: 12, total: 12 },
+  's2-ch10-pythagoras-irrational-numbers': { count: 24, total: 24 },
+  's3-ch01-more-factorization': { count: 12, total: 12 },
+  's3-ch02-laws-of-integral-indices': { count: 16, total: 16 },
+  's3-ch03-linear-inequalities': { count: 3, total: 4 },
+  's2-ch12-trigonometric-ratios': { count: 18, total: 27 },
+  's3-ch05-quadrilaterals': { count: 12, total: 20 }
+};
+
+var demoMode = false;
+try {
+  var qs = location.search || '';
+  if (qs.indexOf('?demo=1') === 0 || qs.indexOf('&demo=1') >= 0) {
+    var rest = qs.split('demo=1')[1] || '';
+    if (rest === '' || rest.charAt(0) === '&') demoMode = true;
+  }
+} catch (e) {}
+
+function readRealProgress(slug){
   if (!store) return null;
-  try { var p = JSON.parse(store.getItem('f2math:' + slug) || 'null'); if (p && p.total) return p; } catch (e) {}
+  try {
+    var p = JSON.parse(store.getItem('f2math:' + slug) || 'null');
+    if (p && p.total) return p;
+  } catch (e) {}
   return null;
 }
-function stripTags(s){ var d = document.createElement('div'); d.innerHTML = s; return d.textContent || ''; }
 
-var main = document.getElementById('main');
-var current = 'all';
-try { var h = (location.hash || '').replace('#', ''); if (TIERS.some(function(t){ return t.id === h; })) current = h; } catch (e) {}
+function progressOf(slug){
+  if (demoMode) return DEMO_PROGRESS[slug] || null;
+  return readRealProgress(slug);
+}
 
-/* stats */
-var ready = CHAPTERS.filter(function(c){ return c.status === 'ready'; });
-var nSec = ready.reduce(function(a, c){ return a + c.sections.length; }, 0);
-var doneQ = 0, totalQ = 0;
-ready.forEach(function(c){ var p = progressOf(c.slug); if (p){ doneQ += p.count || 0; totalQ += p.total || 0; } });
-document.getElementById('stats').innerHTML =
-  '<div class="stat"><b>' + ready.length + '</b>chapters ready</div>' +
-  '<div class="stat"><b>' + nSec + '</b>sections</div>' +
-  '<div class="stat"><b>' + (totalQ ? doneQ + '/' + totalQ : '&mdash;') + '</b>quick checks done (visited chapters)</div>';
+function isCleared(p){
+  return !!(p && p.total > 0 && p.count >= p.total);
+}
 
-/* tabs */
-var tabs = document.getElementById('tabs');
+function getStudyDaysSet(){
+  var set = {};
+  if (store) {
+    try {
+      var raw = JSON.parse(store.getItem('f2math:studyDays') || '[]');
+      if (raw && raw.length) {
+        for (var i = 0; i < raw.length; i++) {
+          if (isDateKey(raw[i])) set[raw[i]] = 1;
+        }
+      }
+    } catch (e) {}
+  }
+  CHAPTERS.forEach(function(c){
+    var p = readRealProgress(c.slug);
+    if (p && p.count > 0 && p.updated) {
+      var d = new Date(p.updated);
+      if (!isNaN(d.getTime())) set[toDateKey(d)] = 1;
+    }
+  });
+  return set;
+}
+
+function getStreakCount(){
+  if (demoMode) return 5;
+  var daySet = getStudyDaysSet();
+  var now = new Date();
+  var today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+  var cursor = new Date(today.getTime());
+  if (!daySet[toDateKey(cursor)]) {
+    cursor.setDate(cursor.getDate() - 1);
+    if (!daySet[toDateKey(cursor)]) return 0;
+  }
+  var streak = 0;
+  while (daySet[toDateKey(cursor)]) {
+    streak++;
+    cursor.setDate(cursor.getDate() - 1);
+  }
+  return streak;
+}
+
+function findChapterBySlug(slug){
+  for (var i = 0; i < CHAPTERS.length; i++) {
+    if (CHAPTERS[i].slug === slug) return CHAPTERS[i];
+  }
+  return CHAPTERS[0];
+}
+
+function tierInfo(id){
+  for (var i = 0; i < TIERS.length; i++) {
+    if (TIERS[i].id === id) return TIERS[i];
+  }
+  return TIERS[0];
+}
+
+function pickContinueChapter(){
+  if (demoMode) return findChapterBySlug('s3-ch03-linear-inequalities');
+
+  /* (a) Most recently updated in-progress chapter (0 < count < total) */
+  var bestInProg = null;
+  var bestUpdated = -1;
+  CHAPTERS.forEach(function(c){
+    var p = progressOf(c.slug);
+    if (p && p.count > 0 && p.count < p.total) {
+      var ts = typeof p.updated === 'number' ? p.updated : 0;
+      if (!bestInProg || ts > bestUpdated) {
+        bestInProg = c;
+        bestUpdated = ts;
+      }
+    }
+  });
+  if (bestInProg) return bestInProg;
+
+  /* (b) Next unstarted chapter after cleared ones */
+  var lastClearedIdx = -1;
+  var clearedCount = 0;
+  for (var i = 0; i < CHAPTERS.length; i++) {
+    if (isCleared(progressOf(CHAPTERS[i].slug))) {
+      lastClearedIdx = i;
+      clearedCount++;
+    }
+  }
+  if (clearedCount > 0) {
+    for (var j = lastClearedIdx + 1; j < CHAPTERS.length; j++) {
+      var pj = progressOf(CHAPTERS[j].slug);
+      if (!pj || !pj.count) return CHAPTERS[j];
+    }
+    for (var k = 0; k < lastClearedIdx; k++) {
+      var pk = progressOf(CHAPTERS[k].slug);
+      if (!pk || !pk.count) return CHAPTERS[k];
+    }
+    return CHAPTERS[lastClearedIdx];
+  }
+
+  /* (c) First core chapter of the active tier */
+  if (currentTier === 's2') return findChapterBySlug('s2-ch01-errors-in-measurement');
+  if (currentTier === 's3') return findChapterBySlug('s3-ch01-more-factorization');
+  return findChapterBySlug('s1-ch01-basic-mathematics');
+}
+
+/* Collectible die-cut SVG sticker definitions */
+var STICKERS = [
+  {
+    id: 'number-master',
+    en: 'Number Master',
+    zh: '數感王',
+    tilt: 'neg',
+    rule: 'Clear S1 Ch 0, Ch 1 & Ch 2 完成中一第 0、1、2 課',
+    check: function(){
+      return isCleared(progressOf('s1-ch00-fundamental-arithmetic')) &&
+             isCleared(progressOf('s1-ch01-basic-mathematics')) &&
+             isCleared(progressOf('s1-ch02-directed-numbers'));
+    },
+    svg: '<svg width="54" height="54" viewBox="0 0 64 64" fill="none" aria-hidden="true">' +
+      '<path d="M32 5L39.5 13.8L51 12.2L52.6 23.6L61 31.2L52.6 38.8L51 50.2L39.5 48.6L32 57.5L24.5 48.6L13 50.2L11.4 38.8L3 31.2L11.4 23.6L13 12.2L24.5 13.8L32 5Z" fill="#ffffff"/>' +
+      '<path d="M32 9L38.4 16.5L48.2 15.1L49.5 24.8L56.6 31.2L49.5 37.6L48.2 47.3L38.4 45.9L32 53.5L25.6 45.9L15.8 47.3L14.5 37.6L7.4 31.2L14.5 24.8L15.8 15.1L25.6 16.5L32 9Z" fill="#f59e0b"/>' +
+      '<circle cx="32" cy="31.2" r="14.5" fill="#fef3c7"/>' +
+      '<text x="32" y="37" text-anchor="middle" font-size="18" font-weight="900" fill="#9a3412">123</text>' +
+      '</svg>'
+  },
+  {
+    id: 'algebra-spark',
+    en: 'Algebra Spark',
+    zh: '代數新星',
+    tilt: 'pos',
+    rule: 'Clear S1 Ch 4 & S2 Ch 2 完成一元一次方程與恆等式',
+    check: function(){
+      return isCleared(progressOf('s1-ch04-linear-equations-one-unknown')) &&
+             isCleared(progressOf('s2-ch02-identities-factorization'));
+    },
+    svg: '<svg width="54" height="54" viewBox="0 0 64 64" fill="none" aria-hidden="true">' +
+      '<rect x="7" y="7" width="50" height="50" rx="17" fill="#ffffff"/>' +
+      '<rect x="11" y="11" width="42" height="42" rx="13" fill="#7c3aed"/>' +
+      '<path d="M35 16L21 34H31L28 48L43 29H33L35 16Z" fill="#fde047"/>' +
+      '<text x="45" y="47" font-size="13" font-style="italic" font-weight="900" fill="#ffffff">x</text>' +
+      '</svg>'
+  },
+  {
+    id: 'geometry-ace',
+    en: 'Geometry Ace',
+    zh: '幾何達人',
+    tilt: 'neg',
+    rule: 'Clear S2 Ch 10 Pythagoras 完成畢氏定理',
+    check: function(){
+      return isCleared(progressOf('s2-ch10-pythagoras-irrational-numbers'));
+    },
+    svg: '<svg width="54" height="54" viewBox="0 0 64 64" fill="none" aria-hidden="true">' +
+      '<path d="M12 54C8.5 54 6.5 50.2 8.4 47.2L28.5 11.4C30.2 8.4 34.4 8.4 36.1 11.4L55.6 47.2C57.5 50.2 55.5 54 52 54H12Z" fill="#ffffff"/>' +
+      '<path d="M15 49L32 16L49 49H15Z" fill="#10b981"/>' +
+      '<path d="M23 49V41H31" stroke="#ffffff" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>' +
+      '<circle cx="32" cy="31" r="4" fill="#fef08a"/>' +
+      '</svg>'
+  },
+  {
+    id: 'inequality-ninja',
+    en: 'Inequality Ninja',
+    zh: '不等式忍者',
+    tilt: 'pos',
+    rule: 'Clear S3 Ch 3 (100%) 完成中三一元一次不等式全部測驗',
+    check: function(){
+      return isCleared(progressOf('s3-ch03-linear-inequalities'));
+    },
+    svg: '<svg width="54" height="54" viewBox="0 0 64 64" fill="none" aria-hidden="true">' +
+      '<circle cx="32" cy="32" r="27" fill="#ffffff"/>' +
+      '<circle cx="32" cy="32" r="23" fill="#be185d"/>' +
+      '<rect x="12" y="22" width="40" height="11" rx="5.5" fill="#1e1b4b"/>' +
+      '<circle cx="24" cy="27.5" r="2.8" fill="#fde047"/>' +
+      '<circle cx="40" cy="27.5" r="2.8" fill="#fde047"/>' +
+      '<text x="32" y="47" text-anchor="middle" font-size="14" font-weight="900" fill="#ffffff">&le; &ge;</text>' +
+      '</svg>'
+  },
+  {
+    id: 'trig-navigator',
+    en: 'Trig Navigator',
+    zh: '三角領航',
+    tilt: 'neg',
+    rule: 'Clear S2 Ch 12 Trig Ratios 完成三角比課題',
+    check: function(){
+      return isCleared(progressOf('s2-ch12-trigonometric-ratios'));
+    },
+    svg: '<svg width="54" height="54" viewBox="0 0 64 64" fill="none" aria-hidden="true">' +
+      '<circle cx="32" cy="32" r="27" fill="#ffffff"/>' +
+      '<circle cx="32" cy="32" r="23" fill="#0284c7"/>' +
+      '<polygon points="32,13 38,32 32,51 26,32" fill="#e0f2fe"/>' +
+      '<polygon points="32,13 38,32 26,32" fill="#f97316"/>' +
+      '<circle cx="32" cy="32" r="4" fill="#0f172a"/>' +
+      '</svg>'
+  },
+  {
+    id: 'flame-3day',
+    en: '3-Day Flame',
+    zh: '連勝火苗',
+    tilt: 'pos',
+    rule: 'Reach a 3-day study streak 連續 3 天完成學習',
+    check: function(){
+      return getStreakCount() >= 3;
+    },
+    svg: '<svg width="54" height="54" viewBox="0 0 64 64" fill="none" aria-hidden="true">' +
+      '<rect x="7" y="7" width="50" height="50" rx="25" fill="#ffffff"/>' +
+      '<rect x="11" y="11" width="42" height="42" rx="21" fill="#ff6a00"/>' +
+      '<path d="M33 17C33 17 42 24.5 42 33.2C42 39.6 37.5 45 31.8 45C26.1 45 22 40.3 22 34.4C22 29.8 25.2 26 27.2 24.2C27.2 27 28.8 28.4 30 29C29.4 24.4 31.2 20 33 17Z" fill="#fef08a"/>' +
+      '<circle cx="29" cy="35" r="1.7" fill="#9a3412"/>' +
+      '<circle cx="35" cy="35" r="1.7" fill="#9a3412"/>' +
+      '<path d="M29.5 39C31 40.5 33 40.5 34.5 39" stroke="#9a3412" stroke-width="1.8" stroke-linecap="round"/>' +
+      '</svg>'
+  }
+];
+
+var selectedStickerId = 'inequality-ninja';
+var currentTier = 'all';
+try {
+  var h = (location.hash || '').replace('#', '');
+  if (TIERS.some(function(t){ return t.id === h; })) currentTier = h;
+} catch (e) {}
+
+var mainEl = document.getElementById('main');
+var tabsEl = document.getElementById('tabs');
+var qInput = document.getElementById('q');
+var qClear = document.getElementById('q-clear');
+var qStatus = document.getElementById('search-status');
+var demoBtn = document.getElementById('demo-toggle');
+var dataNote = document.getElementById('data-source-note');
+var topXpPill = document.getElementById('top-xp-pill');
+var spotlightSlug = '';
+
+function ringSvg(size, strokeW, pct, gradId){
+  var r = (size - strokeW) / 2;
+  var cx = size / 2;
+  var c = 2 * Math.PI * r;
+  var dash = (c * (1 - pct / 100)).toFixed(2);
+  return '<svg width="' + size + '" height="' + size + '" viewBox="0 0 ' + size + ' ' + size + '" aria-hidden="true">' +
+    '<defs><linearGradient id="' + gradId + '" x1="0%" y1="0%" x2="100%" y2="100%">' +
+    '<stop offset="0%" stop-color="#ff6a00"/><stop offset="52%" stop-color="#e11d74"/><stop offset="100%" stop-color="#7c3aed"/>' +
+    '</linearGradient></defs>' +
+    '<circle cx="' + cx + '" cy="' + cx + '" r="' + r + '" fill="none" stroke="var(--ring-track)" stroke-width="' + strokeW + '"/>' +
+    (pct > 0 ? '<circle cx="' + cx + '" cy="' + cx + '" r="' + r + '" fill="none" stroke="url(#' + gradId + ')" stroke-width="' + strokeW + '" stroke-linecap="round" stroke-dasharray="' + c.toFixed(2) + '" stroke-dashoffset="' + dash + '" transform="rotate(-90 ' + cx + ' ' + cx + ')"/>' : '') +
+    '</svg>';
+}
+
+function renderDashboard(){
+  /* Tile 1 Smart Continue Learning card */
+  var spot = pickContinueChapter();
+  spotlightSlug = spot.slug;
+  var sp = progressOf(spot.slug);
+  var spPct = sp ? Math.round(100 * sp.count / sp.total) : 0;
+  var spCleared = isCleared(sp);
+  var spTier = tierInfo(spot.tier);
+  var spUrl = 'chapters/' + spot.slug + '/index.html';
+  var spMsg = '';
+  var spCta = 'Start Chapter 開始學習 &rarr;';
+  if (spCleared) {
+    spMsg = sp.count + '/' + sp.total + ' quick checks cleared \u2014 Chapter mastered! 已通關';
+    spCta = 'Review Chapter 重溫課題 &rarr;';
+  } else if (sp && sp.count > 0) {
+    var left = sp.total - sp.count;
+    spMsg = sp.count + '/' + sp.total + ' quick checks done \u2014 ' + left + ' left to clear! 還差 ' + left + ' 題通關';
+    spCta = 'Continue 繼續學習 &rarr;';
+  } else {
+    spMsg = spot.sections.length + ' interactive sections \u2022 Explorations, GeoGebra & Quick Checks ready';
+  }
+
+  document.getElementById('continue-card').innerHTML =
+    '<div class="continue-top-row">' +
+      '<div class="continue-ring">' + ringSvg(56, 4.5, spPct, 'contGrad') +
+        '<span class="continue-ring-num">' + spPct + '%</span></div>' +
+      '<div class="continue-info">' +
+        '<div class="crumb"><span class="live-tag">Up Next 繼續學習</span><span>' + spTier.shortName + ' ' + spTier.zh + '</span><span class="sep">&rsaquo;</span><span>Book ' + spot.book + '</span><span class="sep">&rsaquo;</span><span>Ch ' + spot.no + '</span></div>' +
+        '<div class="continue-title">' + spot.title + '<span>' + spot.zh + '</span></div>' +
+        '<div class="continue-meta">' + spMsg + '</div>' +
+      '</div>' +
+    '</div>' +
+    '<a class="pill-cta" href="' + spUrl + '">' + spCta + '</a>';
+
+  /* Tile 2 Daily Momentum & 7-Day Week Dots */
+  var streak = getStreakCount();
+  var daySet = demoMode ? null : getStudyDaysSet();
+  document.getElementById('streak-count').textContent = String(streak);
+  document.getElementById('streak-mode-pill').textContent = demoMode ? 'Demo 示範' : 'Live 本機';
+  document.getElementById('streak-caption').textContent = streak > 0
+    ? (streak + ' day' + (streak === 1 ? '' : 's') + ' strong \u2022 連勝第 ' + streak + ' 天')
+    : 'Solve a quick check to light up Day 1 完成 1 題即開啟連勝';
+
+  var days = [
+    { en: 'M', zh: '一' }, { en: 'T', zh: '二' }, { en: 'W', zh: '三' },
+    { en: 'T', zh: '四' }, { en: 'F', zh: '五' }, { en: 'S', zh: '六' }, { en: 'S', zh: '日' }
+  ];
+  var now = new Date();
+  var todayIdx = (now.getDay() + 6) % 7;
+  var monday = new Date(now.getFullYear(), now.getMonth(), now.getDate() - todayIdx);
+  var weekHtml = '';
+  days.forEach(function(d, idx){
+    var cls = 'day-dot';
+    var mark = d.en;
+    if (demoMode) {
+      if (idx < 5) { cls += ' lit'; mark = '&#10003;'; }
+      else if (idx === 5) { cls += ' today'; mark = '&bull;'; }
+    } else {
+      var curDay = new Date(monday.getFullYear(), monday.getMonth(), monday.getDate() + idx);
+      var k = toDateKey(curDay);
+      if (daySet[k]) { cls += ' lit'; mark = '&#10003;'; }
+      else if (idx === todayIdx) { cls += ' today'; mark = '&bull;'; }
+    }
+    weekHtml += '<div class="day-col"><span class="' + cls + '">' + mark + '</span><span class="day-lbl">' + d.zh + '</span></div>';
+  });
+  document.getElementById('week-row').innerHTML = weekHtml;
+
+  /* Tile 3 Mastery Ring, XP Level Bar & Tier Bars */
+  var clearedAll = 0;
+  var solvedChecks = 0;
+  var tierStats = { s1: { done: 0, total: 0 }, s2: { done: 0, total: 0 }, s3: { done: 0, total: 0 } };
+  CHAPTERS.forEach(function(c){
+    tierStats[c.tier].total++;
+    var p = progressOf(c.slug);
+    if (p) {
+      solvedChecks += (p.count || 0);
+      if (isCleared(p)) {
+        clearedAll++;
+        tierStats[c.tier].done++;
+      }
+    }
+  });
+  var overallPct = Math.round(100 * clearedAll / CHAPTERS.length);
+  var xp = solvedChecks * 25 + clearedAll * 100;
+  var level = Math.floor(xp / 250) + 1;
+  var xpInLevel = xp % 250;
+  var xpPct = Math.round(100 * xpInLevel / 250);
+  var xpToNext = 250 - xpInLevel;
+
+  topXpPill.innerHTML = 'LV. ' + level + ' &middot; ' + xp + ' XP';
+  document.getElementById('xp-lvl-tag').innerHTML = 'LV. ' + level + ' &middot; ' + xp + ' XP';
+  document.getElementById('xp-next-note').textContent = xpToNext + ' XP to LV. ' + (level + 1);
+  document.getElementById('xp-fill').style.width = xpPct + '%';
+
+  document.getElementById('mastery-pct-pill').textContent = overallPct + '%';
+  document.getElementById('cleared-val').textContent = clearedAll + ' / ' + CHAPTERS.length;
+  document.getElementById('checks-val').textContent = String(solvedChecks);
+  document.getElementById('mastery-ring').innerHTML =
+    ringSvg(84, 7, overallPct, 'masteryGrad') +
+    '<div class="mastery-ring-val"><b>' + clearedAll + '/' + CHAPTERS.length + '</b><span>CLEARED</span></div>';
+
+  var tbHtml = '';
+  TIERS.forEach(function(t){
+    var st = tierStats[t.id];
+    var tp = st.total ? Math.round(100 * st.done / st.total) : 0;
+    tbHtml += '<div class="tbar-row">' +
+      '<span class="tbar-name">' + t.shortName + ' ' + t.zh + '</span>' +
+      '<div class="tbar-track"><div class="tbar-fill" style="width:' + tp + '%"></div></div>' +
+      '<span class="tbar-cnt">' + st.done + '/' + st.total + '</span></div>';
+  });
+  document.getElementById('tier-bars').innerHTML = tbHtml;
+
+  /* Tile 4 Stickers */
+  var strip = document.getElementById('sticker-strip');
+  strip.innerHTML = '';
+  var unlockedCount = 0;
+  STICKERS.forEach(function(st){
+    var ok = st.check();
+    if (ok) unlockedCount++;
+    var btn = el('button', 'sticker-btn' + (ok ? '' : ' locked') + (st.id === selectedStickerId ? ' selected' : ''));
+    btn.type = 'button';
+    btn.setAttribute('data-tilt', st.tilt);
+    btn.setAttribute('aria-pressed', st.id === selectedStickerId ? 'true' : 'false');
+    btn.innerHTML = '<span class="sticker-art">' + st.svg + '</span>' +
+      '<span class="sticker-name">' + st.en + '</span>' +
+      '<span class="sticker-zh">' + st.zh + '</span>';
+    btn.addEventListener('click', function(){
+      selectedStickerId = st.id;
+      renderDashboard();
+    });
+    strip.appendChild(btn);
+  });
+  document.getElementById('sticker-count-pill').textContent = unlockedCount + ' / ' + STICKERS.length + ' Unlocked';
+
+  var activeSticker = STICKERS[0];
+  STICKERS.forEach(function(st){ if (st.id === selectedStickerId) activeSticker = st; });
+  var actOk = activeSticker.check();
+  document.getElementById('sticker-readout').innerHTML =
+    '<span><b>' + activeSticker.en + ' ' + activeSticker.zh + '</b> &mdash; ' + activeSticker.rule + '</span>' +
+    '<span class="status-pill ' + (actOk ? 'ok' : 'lock') + '">' + (actOk ? '&#10004; Unlocked 已解鎖' : 'Locked 未解鎖') + '</span>';
+
+  /* Demo toggle button & source indicator */
+  demoBtn.textContent = 'Preview Demo 示範: ' + (demoMode ? 'ON' : 'OFF');
+  demoBtn.setAttribute('aria-pressed', demoMode ? 'true' : 'false');
+  demoBtn.classList.toggle('demo-on', demoMode);
+  dataNote.textContent = demoMode
+    ? 'Preview Demo ON (in-memory only, localStorage untouched) 示範進度模式'
+    : 'Reading local browser progress 本機瀏覽器進度';
+}
+
+/* Build Filter Tabs */
+var tabDefs = [{ id: 'all', label: 'All 全部', count: CHAPTERS.length }];
+TIERS.forEach(function(t){
+  var n = CHAPTERS.filter(function(c){ return c.tier === t.id; }).length;
+  tabDefs.push({ id: t.id, label: t.shortName + ' ' + t.zh, count: n });
+});
+
 function setTab(id, focusBtn){
-  current = id;
+  currentTier = id;
   try {
     if (id === 'all') history.replaceState(null, '', location.pathname + location.search);
-    else history.replaceState(null, '', '#' + id);
+    else history.replaceState(null, '', location.pathname + location.search + '#' + id);
   } catch (e) {}
-  render();
-  if (focusBtn){
-    var active = tabs.querySelector('[data-tier="' + id + '"]');
+  renderDashboard();
+  renderChapters();
+  if (focusBtn) {
+    var active = tabsEl.querySelector('[data-tier="' + id + '"]');
     if (active) active.focus();
   }
 }
-TIERS.forEach(function(t){
-  var n = CHAPTERS.filter(function(c){ return c.tier === t.id; }).length;
-  var b = el('button', 'tab', t.name + ' ' + t.zh + '<span class="cnt">(' + n + ')</span>');
-  b.type = 'button'; b.setAttribute('data-tier', t.id); b.setAttribute('role', 'tab');
-  b.addEventListener('click', function(){ setTab(t.id, false); });
-  tabs.appendChild(b);
+
+tabDefs.forEach(function(td){
+  var b = el('button', 'tab-pill', td.label + '<span class="cnt">(' + td.count + ')</span>');
+  b.type = 'button';
+  b.setAttribute('role', 'tab');
+  b.setAttribute('data-tier', td.id);
+  b.addEventListener('click', function(){ setTab(td.id, false); });
+  tabsEl.appendChild(b);
 });
-var all = el('button', 'tab', 'All'); all.type = 'button'; all.setAttribute('data-tier', 'all'); all.setAttribute('role', 'tab');
-all.addEventListener('click', function(){ setTab('all', false); });
-tabs.appendChild(all);
-tabs.addEventListener('keydown', function(e){
-  var list = Array.prototype.slice.call(tabs.querySelectorAll('[role="tab"]'));
+
+tabsEl.addEventListener('keydown', function(e){
+  var list = Array.prototype.slice.call(tabsEl.querySelectorAll('[role="tab"]'));
   var idx = list.indexOf(document.activeElement);
   if (idx < 0) return;
   var next = -1;
@@ -275,10 +2230,215 @@ tabs.addEventListener('keydown', function(e){
   else if (e.key === 'ArrowLeft') next = (idx - 1 + list.length) % list.length;
   else if (e.key === 'Home') next = 0;
   else if (e.key === 'End') next = list.length - 1;
-  if (next >= 0){ e.preventDefault(); setTab(list[next].getAttribute('data-tier'), true); }
+  if (next >= 0) {
+    e.preventDefault();
+    setTab(list[next].getAttribute('data-tier'), true);
+  }
 });
 
-/* theme toggle */
+function buildChapterCard(c, idx){
+  var url = 'chapters/' + c.slug + '/index.html';
+  var p = progressOf(c.slug);
+  var pct = p ? Math.round(100 * p.count / p.total) : 0;
+  var cleared = isCleared(p);
+  var isSpot = c.slug === spotlightSlug;
+
+  var card = el('article', 'card ch-card' + (isSpot ? ' featured' : '') + (cleared ? ' cleared' : ''));
+  card.style.setProperty('--c1', c.colors[0]);
+  card.style.setProperty('--c2', c.colors[1]);
+  card.setAttribute('data-search', (stripTags(c.title) + ' ' + c.zh + ' ' + stripTags(c.sections.join(' ')) + ' book ' + c.book + ' ch ' + c.no + ' chapter ' + c.no + ' ' + c.tier).toLowerCase());
+
+  var badgeHtml = '';
+  if (cleared) badgeHtml = '<span class="stamp-mini">&#10004; Cleared 已通關</span>';
+  else if (isSpot) badgeHtml = '<span class="next-pill">Up Next 繼續</span>';
+
+  var ringHtml =
+    '<div class="story-ring">' +
+      ringSvg(52, 3.6, pct, 'rg-' + idx) +
+      '<span class="story-core">' + c.no + '</span>' +
+      (cleared ? '<span class="story-check" aria-label="Cleared">&#10003;</span>' : '') +
+    '</div>';
+
+  var top = el('div', 'ch-top',
+    ringHtml +
+    '<div class="ch-meta">' +
+      '<div class="ch-badges">' +
+        '<span class="crumb"><span>Book ' + c.book + '</span><span class="sep">&rsaquo;</span><span>Ch ' + c.no + '</span></span>' +
+        badgeHtml +
+      '</div>' +
+      '<a class="ch-title-link" href="' + url + '"><h3>' + c.title + '</h3><span class="ch-zh">' + c.zh + '</span></a>' +
+    '</div>'
+  );
+  card.appendChild(top);
+
+  /* Collapsible Section Peek */
+  var det = el('details', 'sec-peek');
+  det.appendChild(el('summary', null, 'Sections 章節 (' + c.sections.length + ')'));
+  var ul = el('ul', 'sec-list');
+  c.sections.forEach(function(s){
+    var m = s.match(/^(\d+)\.(\d+)\s+(.*)/);
+    var li = el('li');
+    var anchor = m ? ('#s' + m[1] + '-' + m[2]) : '';
+    var a = el('a', null, '<span class="sec-no">' + (m ? m[1] + '.' + m[2] : '') + '</span><span>' + (m ? m[3] : s) + '</span>');
+    a.href = url + anchor;
+    li.appendChild(a);
+    ul.appendChild(li);
+  });
+  det.appendChild(ul);
+  card.appendChild(det);
+
+  /* Footer */
+  var progText = cleared
+    ? (p.count + '/' + p.total + ' cleared 滿分')
+    : (p ? (p.count + '/' + p.total + ' done &middot; ' + pct + '%') : 'Not started 尚未開始');
+  var btnLabel = cleared
+    ? 'Review 重溫 &rarr;'
+    : ((p && p.count > 0) ? 'Continue 繼續 &rarr;' : 'Open 開啟 &rarr;');
+
+  var foot = el('div', 'ch-foot',
+    '<div class="ch-prog-wrap">' +
+      '<div class="ch-prog-text">' + progText + '</div>' +
+      '<div class="ch-prog-bar"><div class="ch-prog-fill" style="width:' + pct + '%"></div></div>' +
+    '</div>' +
+    '<a class="open-btn' + (isSpot ? ' glow' : '') + '" href="' + url + '">' + btnLabel + '</a>'
+  );
+  card.appendChild(foot);
+  return card;
+}
+
+function renderChapters(){
+  Array.prototype.forEach.call(tabsEl.children, function(b){
+    var on = b.getAttribute('data-tier') === currentTier;
+    b.classList.toggle('on', on);
+    b.setAttribute('aria-selected', on ? 'true' : 'false');
+    b.setAttribute('tabindex', on ? '0' : '-1');
+  });
+
+  mainEl.innerHTML = '';
+  var idxCounter = 0;
+  TIERS.forEach(function(t){
+    if (currentTier !== 'all' && currentTier !== t.id) return;
+    var list = CHAPTERS.filter(function(c){ return c.tier === t.id; });
+    var clearedInTier = list.filter(function(c){ return isCleared(progressOf(c.slug)); }).length;
+
+    var sec = el('section', 'tier-sec');
+    sec.setAttribute('data-tier-sec', t.id);
+    sec.appendChild(el('div', 'tier-head',
+      '<div class="tier-title"><h2>' + t.name + '</h2><span class="zh">' + t.zh + '</span></div>' +
+      '<span class="tier-badge">' + clearedInTier + ' / ' + list.length + ' cleared</span>'
+    ));
+
+    t.books.forEach(function(bk){
+      var inBook = list.filter(function(c){ return c.book === bk; }).sort(function(a, b){ return a.no - b.no; });
+      if (!inBook.length) return;
+      var bookBlock = el('div', 'book-block');
+      bookBlock.appendChild(el('div', 'book-div', 'Book ' + bk));
+      var g = el('div', 'ch-grid');
+      inBook.forEach(function(c){
+        idxCounter++;
+        g.appendChild(buildChapterCard(c, idxCounter));
+      });
+      bookBlock.appendChild(g);
+      sec.appendChild(bookBlock);
+    });
+    mainEl.appendChild(sec);
+  });
+
+  filterChapters();
+}
+
+function filterChapters(){
+  var q = qInput.value.trim().toLowerCase();
+  qClear.classList.toggle('hidden', !q);
+  var shown = 0;
+  var existingEmpty = mainEl.querySelector('.empty-state');
+  if (existingEmpty) existingEmpty.parentNode.removeChild(existingEmpty);
+
+  Array.prototype.forEach.call(mainEl.querySelectorAll('.tier-sec'), function(sec){
+    var tierShown = 0;
+    Array.prototype.forEach.call(sec.querySelectorAll('.book-block'), function(bk){
+      var bkShown = 0;
+      Array.prototype.forEach.call(bk.querySelectorAll('.ch-card'), function(card){
+        var hide = !!q && card.getAttribute('data-search').indexOf(q) < 0;
+        card.classList.toggle('hidden', hide);
+        if (!hide) { bkShown++; tierShown++; shown++; }
+      });
+      bk.classList.toggle('hidden', bkShown === 0);
+    });
+    sec.classList.toggle('hidden', tierShown === 0);
+  });
+
+  if (q) {
+    qStatus.textContent = shown + ' chapter' + (shown === 1 ? '' : 's') + ' matching "' + qInput.value.trim() + '" (共 ' + shown + ' 個結果)';
+    if (shown === 0) {
+      var emp = el('div', 'empty-state', '<p>No matching chapters found for <b>' + stripTags(qInput.value.trim()) + '</b>. 找不到相關課題。</p>');
+      var rst = el('button', 'chip-btn', 'Clear Search 清除搜尋');
+      rst.type = 'button';
+      rst.addEventListener('click', function(){ qInput.value = ''; filterChapters(); qInput.focus(); });
+      emp.appendChild(rst);
+      mainEl.appendChild(emp);
+    }
+  } else {
+    qStatus.textContent = 'Showing ' + shown + ' chapter' + (shown === 1 ? '' : 's') + ' 顯示 ' + shown + ' 個課題';
+  }
+}
+
+qInput.addEventListener('input', function(){
+  if (qInput.value.trim() && currentTier !== 'all') {
+    currentTier = 'all';
+    renderDashboard();
+    renderChapters();
+  } else {
+    filterChapters();
+  }
+});
+
+qInput.addEventListener('keydown', function(e){
+  if (e.key === 'Enter' && !e.isComposing && e.keyCode !== 229) {
+    e.preventDefault();
+    filterChapters();
+  }
+});
+
+qClear.addEventListener('click', function(){
+  qInput.value = '';
+  filterChapters();
+  qInput.focus();
+});
+
+/* Preview Demo toggle */
+demoBtn.addEventListener('click', function(){
+  demoMode = !demoMode;
+  renderDashboard();
+  renderChapters();
+});
+
+/* Projector High-Contrast toggle (Cherry-Pick #1) */
+(function(){
+  var btn = document.getElementById('projector-toggle');
+  if (!btn) return;
+  var on = document.documentElement.getAttribute('data-projector') === '1';
+  function apply(){
+    if (on) document.documentElement.setAttribute('data-projector', '1');
+    else document.documentElement.removeAttribute('data-projector');
+    btn.setAttribute('aria-pressed', on ? 'true' : 'false');
+    btn.classList.toggle('proj-on', on);
+    btn.textContent = on ? 'Projector 投影: ON' : 'Projector 投影';
+  }
+  apply();
+  btn.addEventListener('click', function(){
+    on = !on;
+    apply();
+    try {
+      if (store) {
+        if (on) store.setItem('f2math:projector', '1');
+        else store.removeItem('f2math:projector');
+      }
+    } catch (e) {}
+  });
+})();
+
+/* Theme toggle (Auto / Light / Dark) */
 (function(){
   var btn = document.getElementById('hub-theme');
   var meta = document.querySelector('meta[name="color-scheme"]');
@@ -287,96 +2447,40 @@ tabs.addEventListener('keydown', function(e){
   var labels = { 'light dark': 'Theme: Auto', 'light': 'Theme: Light', 'dark': 'Theme: Dark' };
   var cur = meta.getAttribute('content') || 'light dark';
   if (modes.indexOf(cur) < 0) cur = 'light dark';
-  function apply(){ meta.setAttribute('content', cur); btn.textContent = labels[cur]; }
+  function apply(){
+    meta.setAttribute('content', cur);
+    if (cur === 'light dark') document.documentElement.removeAttribute('data-theme');
+    else document.documentElement.setAttribute('data-theme', cur);
+    btn.textContent = labels[cur];
+  }
   apply();
   btn.addEventListener('click', function(){
     cur = modes[(modes.indexOf(cur) + 1) % modes.length];
     apply();
-    try { if (store){ if (cur === 'light dark') store.removeItem('f2math:theme'); else store.setItem('f2math:theme', cur); } } catch (e) {}
+    try {
+      if (store) {
+        if (cur === 'light dark') store.removeItem('f2math:theme');
+        else store.setItem('f2math:theme', cur);
+      }
+    } catch (e) {}
   });
 })();
 
-function card(c){
-  var url = 'chapters/' + c.slug + '/index.html';
-  var d = el('article', 'card' + (c.status === 'ready' ? '' : ' planned'));
-  d.style.setProperty('--c1', c.colors[0]); d.style.setProperty('--c2', c.colors[1]);
-  d.setAttribute('data-search', (stripTags(c.title) + ' ' + c.zh + ' ' + stripTags(c.sections.join(' ')) + ' chapter ' + c.no).toLowerCase());
-  var top = el(c.status === 'ready' ? 'a' : 'div', 'card-top', '<div class="no">Book ' + c.book + ' &middot; Chapter ' + c.no + '</div><h3>' + c.title + '<span class="zh">' + c.zh + '</span></h3>');
-  if (c.status === 'ready') top.href = url;
-  d.appendChild(top);
-  var body = el('div', 'card-body');
-  var ul = el('ul', 'secs');
-  c.sections.forEach(function(s){
-    var m = s.match(/^(\d+)\.(\d+)\s+(.*)/);
-    var li = el('li');
-    if (m && c.status === 'ready'){ var a = el('a', null, '<span class="sn">' + m[1] + '.' + m[2] + '</span><span>' + m[3] + '</span>'); a.href = url + '#s' + m[1] + '-' + m[2]; li.appendChild(a); }
-    else li.innerHTML = '<a><span class="sn">' + (m ? m[1] + '.' + m[2] : '') + '</span><span>' + (m ? m[3] : s) + '</span></a>';
-    ul.appendChild(li);
-  });
-  body.appendChild(ul);
-  var foot = el('div', 'card-foot');
-  if (c.status === 'ready'){
-    var p = progressOf(c.slug), pct = p ? Math.round(100 * p.count / p.total) : 0;
-    var label = p ? (p.count + ' of ' + p.total + ' quick checks completed') : 'Not started';
-    foot.innerHTML = '<progress class="prog" max="100" value="' + pct + '" aria-label="' + label + '"></progress><span class="prog-t">' + (p ? p.count + '/' + p.total : 'not started') + '</span>';
-    var go = el('a', 'go', 'Open &rarr;'); go.href = url; foot.appendChild(go);
-  } else foot.innerHTML = '<span class="soon">Coming soon</span>';
-  body.appendChild(foot);
-  d.appendChild(body);
-  return d;
-}
-
-function render(){
-  Array.prototype.forEach.call(tabs.children, function(b){
-    var on = b.getAttribute('data-tier') === current;
-    b.classList.toggle('on', on);
-    b.setAttribute('aria-selected', on ? 'true' : 'false');
-    b.setAttribute('tabindex', on ? '0' : '-1');
-  });
-  main.innerHTML = '';
-  TIERS.forEach(function(t){
-    if (current !== 'all' && current !== t.id) return;
-    var sec = el('section', 'tier');
-    sec.appendChild(el('div', 'tier-head', '<h2>' + t.name + '</h2><span class="zh">' + t.zh + '</span>'));
-    var list = CHAPTERS.filter(function(c){ return c.tier === t.id; });
-    if (!list.length){
-      sec.appendChild(el('div', 'empty', 'No chapters yet. To add one, copy <code>chapters/_template/</code> to <code>chapters/' + t.id + '-ch01-&lt;topic&gt;/</code> and add an entry to the <code>CHAPTERS</code> list in this page. See <code>README.md</code> for details.'));
-    }
-    t.books.forEach(function(bk){
-      var inBook = list.filter(function(c){ return c.book === bk; }).sort(function(a, b){ return a.no - b.no; });
-      if (!inBook.length) return;
-      sec.appendChild(el('div', 'book', 'Book ' + bk));
-      var g = el('div', 'grid');
-      inBook.forEach(function(c){ g.appendChild(card(c)); });
-      sec.appendChild(g);
-    });
-    main.appendChild(sec);
-  });
-  filter();
-}
-
-var qInput = document.getElementById('q');
-var qStatus = document.getElementById('search-status');
-function filter(){
-  var q = qInput.value.trim().toLowerCase();
-  var shown = 0;
-  Array.prototype.forEach.call(main.querySelectorAll('.card'), function(c){
-    var hide = !!q && c.getAttribute('data-search').indexOf(q) < 0;
-    c.classList.toggle('hidden', hide);
-    if (!hide) shown++;
-  });
-  if (qStatus) qStatus.textContent = q ? (shown + ' chapter' + (shown === 1 ? '' : 's') + ' matching ' + qInput.value.trim()) : '';
-}
-qInput.addEventListener('input', function(){ if (qInput.value.trim() && current !== 'all'){ current = 'all'; render(); } else filter(); });
-qInput.addEventListener('keydown', function(e){
-  if (e.key === 'Enter' && !e.isComposing && e.keyCode !== 229){ e.preventDefault(); filter(); }
-});
-render();
 window.addEventListener('hashchange', function(){
   var next = 'all';
-  try { var nh = (location.hash || '').replace('#', ''); if (TIERS.some(function(t){ return t.id === nh; })) next = nh; } catch (e) {}
-  if (next !== current){ current = next; render(); }
+  try {
+    var nh = (location.hash || '').replace('#', '');
+    if (TIERS.some(function(t){ return t.id === nh; })) next = nh;
+  } catch (e) {}
+  if (next !== currentTier) {
+    currentTier = next;
+    renderDashboard();
+    renderChapters();
+  }
 });
+
+renderDashboard();
+renderChapters();
 })();
 </script>
 </body>

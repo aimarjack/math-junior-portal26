@@ -16,135 +16,248 @@
 :root{
   color-scheme:light dark;
   accent-color:var(--explore);
-  --bg:#f5f7fb;--bg:light-dark(#f5f7fb,#0b1120);
-  --card:#ffffff;--card:light-dark(#ffffff,#131c31);
-  --surface:#ffffff;--surface:light-dark(#ffffff,#1a243b);
-  --surface-2:#f8fafc;--surface-2:light-dark(#f8fafc,#162033);
-  --ink:#1e293b;--ink:light-dark(#1e293b,#e2e8f0);
-  --muted:#64748b;--muted:light-dark(#64748b,#94a3b8);
-  --line:#e2e8f0;--line:light-dark(#e2e8f0,#293548);
-  --border-strong:#cbd5e1;--border-strong:light-dark(#cbd5e1,#3b4a64);
-  --nav-bg:rgba(255,255,255,.96);--nav-bg:light-dark(rgba(255,255,255,.96),rgba(19,28,49,.94));
-  --brand:#2563eb;--brand:light-dark(#2563eb,#60a5fa);
-  --brand-ink:#1e40af;--brand-ink:light-dark(#1e40af,#93c5fd);
-  --tint:#eff6ff;--tint:light-dark(#eff6ff,#172554);
+  --bg:#f6f7fb;--bg:light-dark(#f6f7fb,#0c0f16);
+  --card:#ffffff;--card:light-dark(#ffffff,#141824);
+  --surface:#f1f4fa;--surface:light-dark(#f1f4fa,#1b2132);
+  --surface-2:#f8fafc;--surface-2:light-dark(#f8fafc,#171d2c);
+  --ink:#0f172a;--ink:light-dark(#0f172a,#f8fafc);
+  --ink-2:#334155;--ink-2:light-dark(#334155,#dbe3f0);
+  --muted:#526075;--muted:light-dark(#526075,#9aa7bd);
+  --line:rgba(15,23,42,.16);--line:light-dark(rgba(15,23,42,.16),rgba(255,255,255,.14));
+  --border-strong:rgba(15,23,42,.28);--border-strong:light-dark(rgba(15,23,42,.28),rgba(255,255,255,.26));
+  --hairline:var(--line);
+  --hairline-strong:var(--border-strong);
+  --glass:rgba(246,247,251,.86);--glass:light-dark(rgba(246,247,251,.86),rgba(12,15,22,.86));
+  --nav-bg:var(--glass);
+  --brand:#4f46e5;--brand:light-dark(#4f46e5,#a5b4fc);
+  --brand-btn:#4f46e5;--brand-btn:light-dark(#4f46e5,#4338ca);
+  --brand-ink:#3730a3;--brand-ink:light-dark(#3730a3,#c7d2fe);
+  --tint:#eef2ff;--tint:light-dark(#eef2ff,rgba(99,102,241,.16));
+  --accent:#be185d;--accent:light-dark(#be185d,#f472b6);
+  --accent-soft:#fdf2f8;--accent-soft:light-dark(#fdf2f8,rgba(244,63,142,.18));
+  --accent-ink:#9d174d;--accent-ink:light-dark(#9d174d,#fbcfe8);
+  --accent-dark:#9d174d;--accent-dark:light-dark(#9d174d,#f9a8d4);
   --ok:#15803d;--ok:light-dark(#15803d,#4ade80);
-  --ok-bg:#dcfce7;--ok-bg:light-dark(#dcfce7,#14532d);
+  --ok-bg:#dcfce7;--ok-bg:light-dark(#dcfce7,rgba(34,197,94,.2));
+  --ok-ink:#166534;--ok-ink:light-dark(#166534,#bbf7d0);
   --bad:#b91c1c;--bad:light-dark(#b91c1c,#f87171);
-  --bad-bg:#fee2e2;--bad-bg:light-dark(#fee2e2,#450a0a);
+  --bad-bg:#fee2e2;--bad-bg:light-dark(#fee2e2,rgba(239,68,68,.22));
+  --bad-ink:#991b1b;--bad-ink:light-dark(#991b1b,#fecaca);
   --warn:#b45309;--warn:light-dark(#b45309,#fbbf24);
-  --warn-bg:#fef3c7;--warn-bg:light-dark(#fef3c7,#451a03);
-  --explore:#7c3aed;--explore:light-dark(#7c3aed,#a78bfa);
-  --explore-btn:#7c3aed;--explore-btn:light-dark(#7c3aed,#6d28d9);
-  --explore-bg:#f5f3ff;--explore-bg:light-dark(#f5f3ff,#1e1635);
-  --explore-border:#ddd6fe;--explore-border:light-dark(#ddd6fe,#4c1d95);
-  --think-border:#e9d5ff;--think-border:light-dark(#e9d5ff,#5b21b6);
-  --ggb:#0f766e;--ggb:light-dark(#0f766e,#2dd4bf);
-  --ggb-bg:#f0fdfa;--ggb-bg:light-dark(#f0fdfa,#0d2b2a);
-  --ggb-border:#99f6e4;--ggb-border:light-dark(#99f6e4,#115e59);
+  --warn-bg:#fffbeb;--warn-bg:light-dark(#fffbeb,rgba(245,158,11,.16));
+  --warn-ink:#92400e;--warn-ink:light-dark(#92400e,#fde68a);
+  --explore:#6d28d9;--explore:light-dark(#6d28d9,#c4b5fd);
+  --explore-btn:#6d28d9;--explore-btn:light-dark(#6d28d9,#5b21b6);
+  --explore-bg:#f5f3ff;--explore-bg:light-dark(#f5f3ff,#1b1630);
+  --explore-border:#ddd6fe;--explore-border:light-dark(#ddd6fe,rgba(167,139,250,.36));
+  --think-border:#ddd6fe;--think-border:light-dark(#ddd6fe,rgba(167,139,250,.34));
+  --ggb:#0f766e;--ggb:light-dark(#0f766e,#5eead4);
+  --ggb-btn:#0f766e;--ggb-btn:light-dark(#0f766e,#0f766e);
+  --ggb-bg:#f0fdfa;--ggb-bg:light-dark(#f0fdfa,#0e2729);
+  --ggb-border:#99f6e4;--ggb-border:light-dark(#99f6e4,rgba(45,212,191,.32));
   --lv1-bg:#e0f2fe;--lv1-bg:light-dark(#e0f2fe,#0c4a6e);
   --lv1-ink:#075985;--lv1-ink:light-dark(#075985,#bae6fd);
-  --lv2-bg:#fae8ff;--lv2-bg:light-dark(#fae8ff,#581c87);
-  --lv2-ink:#86198f;--lv2-ink:light-dark(#86198f,#f5d0fe);
-  --c1:#2563eb;--c2:#dc2626;--c3:#16a34a;--c4:#d97706;--c5:#7c3aed;--c6:#0891b2;
+  --lv2-bg:#f3e8ff;--lv2-bg:light-dark(#f3e8ff,#4c1d95);
+  --lv2-ink:#6b21a8;--lv2-ink:light-dark(#6b21a8,#e9d5ff);
+  --c1:#2563eb;--c1:light-dark(#2563eb,#60a5fa);
+  --c2:#dc2626;--c2:light-dark(#dc2626,#f87171);
+  --c3:#15803d;--c3:light-dark(#15803d,#4ade80);
+  --c4:#b45309;--c4:light-dark(#b45309,#fbbf24);
+  --c5:#7c3aed;--c5:light-dark(#7c3aed,#c4b5fd);
+  --c6:#0e7490;--c6:light-dark(#0e7490,#22d3ee);
   --ch:#2563eb;--ch2:#7c3aed;
-  --radius:14px;
-  --shadow:0 1px 2px rgba(15,23,42,.06),0 6px 20px rgba(15,23,42,.06);
-  --shadow:light-dark(0 1px 2px rgba(15,23,42,.06),0 6px 20px rgba(15,23,42,.06),0 1px 3px rgba(0,0,0,.45),0 8px 24px rgba(0,0,0,.4));
+  --ch-ink:#1d4ed8;--ch-ink:light-dark(#1d4ed8,#93c5fd);
+  --ch2-ink:#6d28d9;--ch2-ink:light-dark(#6d28d9,#c4b5fd);
+  --ring-track:rgba(15,23,42,.12);--ring-track:light-dark(rgba(15,23,42,.12),rgba(255,255,255,.16));
+  --top-h:58px;
+  --radius:18px;
+  --radius-tile:22px;
+  --radius-pill:9999px;
+  --grad-sig:linear-gradient(135deg,#ff6a00 0%,#e11d74 52%,#7c3aed 100%);
+  --grad-btn:linear-gradient(135deg,#c83e00 0%,#be185d 52%,#6d28d9 100%);
+  --grad-text:linear-gradient(135deg,#d94600 0%,#c81464 52%,#6d28d9 100%);
+  --mesh-bg:radial-gradient(640px 420px at 8% -4%,rgba(255,106,0,.085),transparent 62%),radial-gradient(680px 440px at 94% 2%,rgba(124,58,237,.10),transparent 64%),radial-gradient(560px 380px at 56% 26%,rgba(225,29,116,.055),transparent 65%);
+  --shadow:0 1px 2px rgba(15,23,42,.05),0 10px 28px rgba(15,23,42,.06);
+  --shadow-glow:0 8px 24px rgba(225,29,116,.24);
+  --sheen:inset 0 1px 0 rgba(255,255,255,.92);
+  --sticker-shadow:drop-shadow(0 7px 14px rgba(15,23,42,.16));
 }
-:root:has(> head > meta[name="color-scheme"][content="dark"]){color-scheme:dark}
-:root:has(> head > meta[name="color-scheme"][content="light"]){color-scheme:light}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]):not(:has(> head > meta[name="color-scheme"][content="light"])){
+    --grad-text:linear-gradient(135deg,#ff9248 0%,#fb569f 52%,#b594ff 100%);
+    --mesh-bg:radial-gradient(640px 420px at 8% -4%,rgba(255,106,0,.12),transparent 62%),radial-gradient(720px 460px at 94% 2%,rgba(124,58,237,.16),transparent 64%),radial-gradient(560px 380px at 52% 28%,rgba(225,29,116,.10),transparent 66%);
+    --shadow:0 1px 2px rgba(0,0,0,.45),0 14px 34px rgba(0,0,0,.42);
+    --shadow-glow:0 8px 28px rgba(225,29,116,.36);
+    --sheen:inset 0 1px 0 rgba(255,255,255,.07);
+    --sticker-shadow:drop-shadow(0 8px 18px rgba(0,0,0,.55));
+  }
+}
+:root[data-theme="dark"],:root:has(> head > meta[name="color-scheme"][content="dark"]){
+  color-scheme:dark;
+  --grad-text:linear-gradient(135deg,#ff9248 0%,#fb569f 52%,#b594ff 100%);
+  --mesh-bg:radial-gradient(640px 420px at 8% -4%,rgba(255,106,0,.12),transparent 62%),radial-gradient(720px 460px at 94% 2%,rgba(124,58,237,.16),transparent 64%),radial-gradient(560px 380px at 52% 28%,rgba(225,29,116,.10),transparent 66%);
+  --shadow:0 1px 2px rgba(0,0,0,.45),0 14px 34px rgba(0,0,0,.42);
+  --shadow-glow:0 8px 28px rgba(225,29,116,.36);
+  --sheen:inset 0 1px 0 rgba(255,255,255,.07);
+  --sticker-shadow:drop-shadow(0 8px 18px rgba(0,0,0,.55));
+}
+:root[data-theme="light"],:root:has(> head > meta[name="color-scheme"][content="light"]){color-scheme:light}
+/* ---------- Projector high-contrast mode (Cherry-Pick #1) ---------- */
+:root[data-projector="1"]{
+  --bg:#eef2f9;--bg:light-dark(#eef2f9,#070a10);
+  --card:#ffffff;--card:light-dark(#ffffff,#101622);
+  --surface:#e8eef8;--surface:light-dark(#e8eef8,#161f30);
+  --surface-2:#f1f5fb;--surface-2:light-dark(#f1f5fb,#131b2b);
+  --line:#475569;--line:light-dark(#475569,#94a3b8);
+  --border-strong:#1e293b;--border-strong:light-dark(#1e293b,#cbd5e1);
+  --hairline:var(--line);
+  --hairline-strong:var(--border-strong);
+  --glass:#ffffff;--glass:light-dark(#ffffff,#0c111b);
+  --nav-bg:var(--glass);
+  --muted:#334155;--muted:light-dark(#334155,#cbd5e1);
+  --shadow:0 2px 6px rgba(15,23,42,.12);
+}
+:root[data-projector="1"] body{background-image:none}
+:root[data-projector="1"] .hero-main::before{display:none}
+:root[data-projector="1"] .sec,
+:root[data-projector="1"] .hero-main,
+:root[data-projector="1"] .hero-sticker,
+:root[data-projector="1"] details.obj-drawer,
+:root[data-projector="1"] .example,
+:root[data-projector="1"] .explore,
+:root[data-projector="1"] .ggb-card,
+:root[data-projector="1"] .quiz,
+:root[data-projector="1"] .q-opt,
+:root[data-projector="1"] .readout,
+:root[data-projector="1"] table.data th,
+:root[data-projector="1"] table.data td{border-width:2px;border-color:var(--border-strong)}
+:root[data-projector="1"] .concept{border:2px solid var(--border-strong);border-left:5px solid var(--brand)}
+:root[data-projector="1"] .note{border:2px solid var(--border-strong);border-left:5px solid var(--warn)}
 *{box-sizing:border-box}
-html{scroll-padding-top:70px;font-size:100%}
+html{scroll-padding-top:calc(var(--top-h) + 68px);font-size:100%}
 @media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
-body{margin:0;font-family:"Segoe UI",system-ui,-apple-system,"Noto Sans TC","Microsoft JhengHei",sans-serif;background:var(--bg);color:var(--ink);line-height:1.65}
+body{margin:0;min-height:100vh;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",system-ui,"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;background-color:var(--bg);background-image:var(--mesh-bg);background-repeat:no-repeat;color:var(--ink);line-height:1.64;-webkit-font-smoothing:antialiased}
 a{color:var(--brand)}
-a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible,[tabindex]:focus-visible{outline:2.5px solid var(--brand);outline-offset:2px}
-.skip-link{position:fixed;left:-9999px;top:8px;z-index:100;background:var(--brand);color:#fff;padding:8px 14px;border-radius:10px;text-decoration:none;font-weight:600}
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible,[tabindex]:focus-visible{outline:2.5px solid var(--accent);outline-offset:2px}
+.skip-link{position:fixed;left:-9999px;top:10px;z-index:120;background:var(--ink);color:var(--card);padding:10px 16px;border-radius:var(--radius-pill);text-decoration:none;font-weight:700}
 .skip-link:focus-visible{left:12px}
-.wrap{max-width:1080px;margin:0 auto;padding:0 18px}
-h1,h2,h3,h4{line-height:1.3;margin:0 0 .5em}
+.wrap{max-width:1120px;margin:0 auto;padding:0 18px}
+h1,h2,h3,h4{line-height:1.28;margin:0 0 .5em}
 h1,h2,h3{text-wrap:balance}
 p{margin:.5em 0}
 .hero .lead,.obj,.concept p,.explore .task,.think{text-wrap:pretty}
-/* ---------- top bar & hero ---------- */
-.top{background:#0f172a;color:#e2e8f0;font-size:.85rem}
-.top-in{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:44px;flex-wrap:wrap;padding:6px 0}
-.top a{color:#e2e8f0;text-decoration:none}
-.top a:hover{text-decoration:underline}
+/* ---------- sticky liquid-glass top bar ---------- */
+.top{position:sticky;top:0;z-index:40;background:var(--glass);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--line);color:var(--ink);font-size:.86rem}
+.top-in{display:flex;align-items:center;justify-content:space-between;gap:8px 12px;min-height:54px;flex-wrap:wrap;padding:6px 0}
+.top-in>a{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:7px 14px;border-radius:var(--radius-pill);background:var(--card);border:1px solid var(--border-strong);color:var(--ink);text-decoration:none;font-weight:750;white-space:nowrap;transition:border-color .15s ease,color .15s ease}
+.top-in>a:hover{border-color:var(--accent);color:var(--accent);text-decoration:none}
 .tools{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
-.prog-pill{background:rgba(255,255,255,.12);border-radius:999px;padding:2px 10px;white-space:nowrap}
-.hero{background:linear-gradient(135deg,var(--ch),var(--ch2));color:#fff;padding:34px 0 30px}
-.hero .kicker{opacity:.85;font-size:.85rem;letter-spacing:.04em;text-transform:uppercase;margin:0}
-.hero h1{font-size:2rem;margin:.2em 0 .3em}
-.hero .zh{font-weight:500;opacity:.85;font-size:.75em;margin-left:.4em}
-.hero .lead{max-width:760px;opacity:.95}
-.objectives{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.25);border-radius:var(--radius);padding:12px 18px;margin-top:16px}
-.objectives h3{font-size:1rem;margin:0 0 .3em}
-.objectives ul{margin:0;padding-left:1.2em}
-/* ---------- section nav ---------- */
-.secnav{position:sticky;top:0;z-index:20;background:var(--nav-bg);backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
-.secnav .wrap{display:flex;gap:6px;overflow-x:auto;padding-top:8px;padding-bottom:8px;scrollbar-width:thin}
+.prog-pill{display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:5px 12px;border-radius:var(--radius-pill);background:var(--accent-soft);color:var(--accent-ink);border:1px solid var(--line);font-size:.82rem;font-weight:800;font-variant-numeric:tabular-nums;white-space:nowrap}
+.prog-pill.complete{background:var(--ok-bg);color:var(--ok-ink);border-color:var(--ok)}
+.top .tools .btn{min-height:44px;padding:6px 12px;border-radius:var(--radius-pill);background:var(--card);color:var(--ink);border:1px solid var(--border-strong);font-size:.82rem;font-weight:700}
+.top .tools .btn:hover{border-color:var(--accent);color:var(--accent);filter:none}
+#mx-proj[aria-pressed="true"]{background:var(--ink);color:var(--card);border-color:var(--ink)}
+/* ---------- Bento Glow hero + sticker card + collapsible objectives ---------- */
+.hero{background:transparent;color:var(--ink);padding:20px 0 12px}
+.hero-bento{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:14px}
+.hero-main{grid-column:span 8;position:relative;overflow:hidden;display:flex;flex-direction:column;justify-content:center;background:var(--card);border:1px solid var(--line);border-radius:var(--radius-tile);box-shadow:var(--shadow),var(--sheen);padding:22px 24px;min-width:0}
+.hero-main::before{content:"";position:absolute;inset:-35% -18% auto auto;width:300px;height:300px;border-radius:50%;background:radial-gradient(circle,rgba(225,29,116,.13) 0%,rgba(124,58,237,.08) 46%,transparent 72%);pointer-events:none}
+.hero .kicker{display:inline-flex;align-items:center;gap:6px;align-self:flex-start;background:var(--accent-soft);color:var(--accent-ink);font-size:.78rem;font-weight:800;letter-spacing:.03em;padding:4px 12px;border-radius:var(--radius-pill);margin:0 0 10px}
+.hero h1{font-size:clamp(1.6rem,2.8vw,2.25rem);font-weight:850;letter-spacing:-.025em;line-height:1.2;color:var(--ink);margin:0 0 .25em}
+.hero .zh{display:block;margin-top:4px;font-weight:700;font-size:clamp(1rem,1.6vw,1.22rem);color:var(--muted);margin-left:0}
+.hero .lead{max-width:64ch;font-size:.95rem;color:var(--ink-2);margin:6px 0 0}
+.hero-sticker{grid-column:span 4;display:flex;flex-direction:column;align-items:center;justify-content:space-between;text-align:center;gap:10px;background:var(--card);border:1px solid var(--line);border-radius:var(--radius-tile);box-shadow:var(--shadow),var(--sheen);padding:18px 20px;min-width:0}
+.hero-sticker.unlocked{border-color:var(--accent);box-shadow:var(--shadow),0 0 0 2px var(--accent-soft),var(--sheen)}
+.sticker-stage{position:relative;width:108px;height:108px;display:grid;place-items:center;flex:0 0 auto}
+.sticker-stage .ring-svg{position:absolute;inset:0;width:108px;height:108px}
+.sticker-badge-svg{width:76px;height:76px;filter:var(--sticker-shadow);transform:rotate(-3deg);transition:transform .25s ease,opacity .25s ease,filter .25s ease}
+.hero-sticker:not(.unlocked) .sticker-badge-svg{opacity:.48;filter:grayscale(.7)}
+.hero-sticker.unlocked .sticker-badge-svg{opacity:1;transform:rotate(2deg) scale(1.04);filter:var(--sticker-shadow)}
+.hero-sticker-meta{display:flex;flex-direction:column;align-items:center;gap:5px}
+.sticker-eyebrow{font-size:.74rem;font-weight:800;color:var(--muted);text-transform:uppercase;letter-spacing:.04em}
+.sticker-title{font-size:.96rem;font-weight:800;color:var(--ink);line-height:1.25}
+.sticker-title span{display:block;font-size:.82rem;font-weight:650;color:var(--muted)}
+.sticker-state-pill{display:inline-flex;align-items:center;justify-content:center;font-size:.76rem;font-weight:800;padding:5px 12px;border-radius:var(--radius-pill);background:var(--surface);color:var(--ink-2);border:1px solid var(--line);font-variant-numeric:tabular-nums}
+.hero-sticker.unlocked .sticker-state-pill{background:var(--grad-btn);color:#ffffff;border-color:transparent;box-shadow:var(--shadow-glow)}
+details.obj-drawer{grid-column:span 12;background:var(--card);border:1px solid var(--line);border-radius:var(--radius-tile);box-shadow:var(--shadow),var(--sheen);padding:12px 18px;min-width:0}
+details.obj-drawer summary{min-height:44px;cursor:pointer;list-style:none;display:flex;align-items:center;justify-content:space-between;gap:10px;font-weight:800;font-size:.96rem;color:var(--ink)}
+details.obj-drawer summary::-webkit-details-marker{display:none}
+.obj-toggle{width:30px;height:30px;border-radius:var(--radius-pill);background:var(--accent-soft);color:var(--accent-ink);display:grid;place-items:center;font-size:1.05rem;font-weight:850;flex:0 0 auto}
+.obj-toggle::before{content:"+"}
+details.obj-drawer[open] .obj-toggle::before{content:"\2212"}
+details.obj-drawer .objectives{background:transparent;border:0;border-radius:0;padding:4px 0 4px;margin:0}
+details.obj-drawer .objectives>h3{display:none}
+details.obj-drawer .objectives ul{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;list-style:none;margin:10px 0 0;padding:0;counter-reset:obj}
+details.obj-drawer .objectives li{counter-increment:obj;position:relative;background:var(--surface-2);border:1px solid var(--line);border-radius:14px;padding:11px 14px 11px 48px;font-size:.9rem;color:var(--ink-2);line-height:1.5}
+details.obj-drawer .objectives li::before{content:"0" counter(obj);position:absolute;left:12px;top:11px;width:26px;height:26px;border-radius:9px;background:var(--accent-soft);color:var(--accent-ink);font-size:.74rem;font-weight:850;display:grid;place-items:center;font-variant-numeric:tabular-nums}
+details.obj-drawer .objectives li:nth-child(n+10)::before{content:counter(obj)}
+.objectives{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:14px 18px;margin-top:14px}
+.objectives h3{font-size:1rem;margin:0 0 .4em}
+.objectives ul{margin:0;padding-left:1.25em}
+/* ---------- sticky glass section nav ---------- */
+.secnav{position:sticky;top:var(--top-h);z-index:30;background:var(--glass);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.secnav .wrap{display:flex;gap:7px;overflow-x:auto;padding-top:8px;padding-bottom:8px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.secnav .wrap::-webkit-scrollbar{display:none}
 #secnav-in{scroll-target-group:auto}
-.secnav a{flex:0 0 auto;text-decoration:none;color:var(--muted);font-size:.85rem;padding:5px 12px;border-radius:999px;border:1px solid var(--line);background:var(--surface);white-space:nowrap}
-.secnav a:hover{color:var(--ink);border-color:var(--border-strong)}
-.secnav a:is(:target-current,.on){background:var(--ch);border-color:var(--ch);color:#fff}
-/* ---------- sections ---------- */
-main{padding:22px 0 40px}
-.sec{background:var(--card);border-radius:var(--radius);box-shadow:var(--shadow);padding:24px 26px;margin:0 0 26px}
-main>.sec:not(:first-child){content-visibility:auto;contain-intrinsic-size:auto 48rem}
-.sec-head{display:flex;align-items:center;gap:12px;border-bottom:2px solid var(--line);padding-bottom:10px;margin-bottom:12px}
-.sec-no{background:var(--ch);color:#fff;font-weight:700;border-radius:10px;padding:4px 10px;font-size:1.05rem}
-.sec-head h2{margin:0;font-size:1.45rem}
-.obj{color:var(--muted);font-size:.92rem;margin-top:0}
+.secnav a{flex:0 0 auto;display:inline-flex;align-items:center;min-height:44px;text-decoration:none;color:var(--ink-2);font-size:.86rem;font-weight:700;padding:7px 14px;border-radius:var(--radius-pill);border:1px solid var(--border-strong);background:var(--card);white-space:nowrap;transition:background-color .15s ease,color .15s ease,border-color .15s ease}
+.secnav a:hover{color:var(--ink);border-color:var(--accent)}
+.secnav a:is(:target-current,.on){background:linear-gradient(135deg,var(--ch),var(--ch2));border-color:transparent;color:#ffffff;box-shadow:0 4px 14px rgba(15,23,42,.18)}
+/* ---------- Bento sections ---------- */
+main{padding:20px 0 48px}
+.sec{background:var(--card);border:1px solid var(--line);border-radius:var(--radius-tile);box-shadow:var(--shadow),var(--sheen);padding:22px 24px;margin:0 0 22px}
+.sec-head{display:flex;align-items:center;flex-wrap:wrap;gap:12px;border-bottom:1.5px solid var(--line);padding-bottom:12px;margin-bottom:14px}
+.sec-no{background:linear-gradient(135deg,var(--ch),var(--ch2));color:#ffffff;font-weight:850;border-radius:12px;padding:5px 12px;font-size:1rem;font-variant-numeric:tabular-nums}
+.sec-head h2{margin:0;font-size:1.42rem;font-weight:850;letter-spacing:-.02em}
+.obj{color:var(--muted);font-size:.93rem;margin-top:0}
 .sub{margin-top:22px}
-.sub>h3{font-size:1.15rem;display:flex;align-items:center;gap:8px}
-.tag{display:inline-grid;place-items:center;width:1.7em;height:1.7em;border-radius:8px;background:var(--tint);color:var(--brand-ink);font-size:.85em}
+.sub>h3{font-size:1.15rem;font-weight:800;display:flex;flex-wrap:wrap;align-items:center;gap:9px}
+.tag{display:inline-grid;place-items:center;width:1.85em;height:1.85em;border-radius:10px;background:var(--accent-soft);color:var(--accent-ink);font-size:.85em;font-weight:850;flex:0 0 auto}
 /* ---------- content boxes ---------- */
-.concept{background:var(--tint);border-left:5px solid var(--brand);border-radius:10px;padding:12px 16px;margin:12px 0}
-.concept h4{color:var(--brand-ink);margin:0 0 .3em;font-size:1rem}
+.concept{background:var(--tint);border:1px solid var(--line);border-left:5px solid var(--brand);border-radius:16px;padding:14px 18px;margin:14px 0}
+.concept h4{color:var(--brand-ink);margin:0 0 .35em;font-size:1rem;font-weight:800}
 .concept h4::before{content:"\1F4A1  "}
-.note{background:var(--warn-bg);border-left:5px solid var(--warn);border-radius:10px;padding:10px 16px;margin:12px 0;font-size:.95rem}
-.example{border:1px dashed var(--border-strong);border-radius:10px;padding:12px 16px;margin:12px 0}
-.example h4{margin:0 0 .3em;font-size:1rem}
-.explore{container-type:inline-size;background:var(--explore-bg);border:1px solid var(--explore-border);border-radius:var(--radius);padding:16px 18px;margin:16px 0}
-.explore>h4{color:var(--explore);margin:0 0 .3em;font-size:1.05rem}
+.note{background:var(--warn-bg);border:1px solid var(--line);border-left:5px solid var(--warn);border-radius:16px;padding:12px 16px;margin:14px 0;font-size:.95rem;color:var(--ink)}
+.example{background:var(--surface-2);border:1.5px dashed var(--border-strong);border-radius:16px;padding:14px 18px;margin:14px 0}
+.example h4{margin:0 0 .35em;font-size:1rem;font-weight:800}
+.explore{container-type:inline-size;background:var(--explore-bg);border:1.5px solid var(--explore-border);border-radius:var(--radius-tile);padding:18px 20px;margin:18px 0}
+.explore>h4{color:var(--explore);margin:0 0 .35em;font-size:1.06rem;font-weight:850}
 .explore>h4::before{content:"\1F50D  "}
 .explore .task{margin-top:0}
-.think{background:var(--surface);border-radius:10px;padding:8px 12px;border:1px solid var(--think-border);font-size:.95rem}
-.think::before{content:"\1F914  Think: ";font-weight:600;color:var(--explore)}
+.think{background:var(--card);border-radius:14px;padding:10px 14px;border:1.5px solid var(--think-border);font-size:.95rem;color:var(--ink-2)}
+.think::before{content:"\1F914  Think: ";font-weight:750;color:var(--explore)}
 .stage{margin:12px 0;display:flex;flex-wrap:wrap;gap:14px;align-items:flex-start}
-.stage svg,.stage canvas{width:100%;max-width:640px;height:auto;background:#ffffff;color:#1e293b;border:1px solid var(--line);border-radius:10px;touch-action:none;user-select:none;-webkit-user-select:none}
+.stage svg,.stage canvas{width:100%;max-width:640px;height:auto;background:#ffffff;color:#1e293b;border:1.5px solid var(--border-strong);border-radius:16px;touch-action:none;user-select:none;-webkit-user-select:none;display:block}
 .stage .side{flex:1 1 220px;min-width:200px}
-@container (max-width:560px){.stage{flex-direction:column}.stage .side{width:100%}}
-.controls{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;margin:10px 0}
-.slider{display:flex;align-items:center;gap:8px;font-size:.95rem}
-.sl-lab{white-space:nowrap}
-.slider input[type=range]{width:145px;max-width:100%;accent-color:var(--explore)}
-.sl-val{min-width:3.2em;font-weight:600;font-variant-numeric:tabular-nums;white-space:nowrap}
-.readout{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:10px 14px;font-variant-numeric:tabular-nums;margin:8px 0}
+@container (max-width:560px){.stage{flex-direction:column}.stage .side{width:100%;min-width:0}}
+.controls{display:flex;flex-wrap:wrap;gap:10px 14px;align-items:center;margin:12px 0}
+.slider{display:inline-flex;align-items:center;gap:9px;font-size:.94rem;min-height:44px;padding:4px 12px;border-radius:14px;background:var(--card);border:1px solid var(--border-strong)}
+.sl-lab{white-space:nowrap;font-weight:700;color:var(--ink-2)}
+.slider input[type=range]{width:140px;max-width:100%;height:28px;accent-color:var(--explore);cursor:pointer}
+.sl-val{min-width:3em;font-weight:800;color:var(--explore);font-variant-numeric:tabular-nums;white-space:nowrap}
+.readout{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 15px;font-variant-numeric:tabular-nums;margin:8px 0;max-width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch}
 .readout table{border-collapse:collapse}
-.readout td,.readout th{padding:3px 10px;border-bottom:1px solid var(--line);text-align:left}
-.btn{font:inherit;font-size:.9rem;cursor:pointer;border:1px solid var(--brand);background:var(--brand);color:#fff;border-radius:9px;padding:6px 14px;text-decoration:none;display:inline-flex;align-items:center;gap:6px}
-.btn:hover{filter:brightness(1.08)}
-.btn.ghost{background:var(--surface);color:var(--brand)}
-.btn.sm{padding:2px 9px;font-size:.8rem}
-.top .btn.ghost{background:transparent;color:#e2e8f0;border-color:#475569}
-input[type=number],input[type=text],select{font:inherit;padding:5px 8px;border:1px solid var(--border-strong);border-radius:8px;background:var(--surface);color:var(--ink)}
-input[type=number]{width:7em}
-.ok-text{color:var(--ok);font-weight:600}.bad-text{color:var(--bad);font-weight:600}
-.pill{display:inline-block;padding:1px 9px;border-radius:999px;background:var(--tint);color:var(--brand-ink);font-size:.82rem}
-details.hint{margin:8px 0;background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:6px 12px}
-details.hint summary{cursor:pointer;font-weight:600;color:var(--brand-ink)}
+.readout td,.readout th{padding:4px 10px;border-bottom:1px solid var(--line);text-align:left}
+.btn{font:inherit;font-size:.9rem;font-weight:700;cursor:pointer;border:1.5px solid var(--brand-btn);background:var(--brand-btn);color:#ffffff;border-radius:var(--radius-pill);padding:8px 16px;min-height:44px;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:6px;transition:filter .14s ease,border-color .14s ease}
+.btn:hover{filter:brightness(1.07)}
+.btn.ghost{background:var(--card);color:var(--brand-ink);border-color:var(--border-strong)}
+.btn.ghost:hover{border-color:var(--brand);filter:none}
+.btn.sm{padding:6px 13px;min-height:40px;font-size:.84rem}
+input[type=number],input[type=text],select{font:inherit;min-height:44px;padding:7px 11px;border:1.5px solid var(--border-strong);border-radius:12px;background:var(--card);color:var(--ink)}
+input[type=number]{width:7.5em}
+.ok-text{color:var(--ok);font-weight:700}.bad-text{color:var(--bad);font-weight:700}
+.pill{display:inline-block;padding:2px 10px;border-radius:var(--radius-pill);background:var(--tint);color:var(--brand-ink);font-size:.82rem;font-weight:700}
+details.hint{margin:10px 0;background:var(--card);border:1px solid var(--border-strong);border-radius:14px;padding:8px 14px}
+details.hint summary{cursor:pointer;font-weight:750;color:var(--brand-ink);min-height:44px;display:flex;align-items:center;gap:8px}
 @media (prefers-reduced-motion:no-preference){
   details.hint::details-content{interpolate-size:allow-keywords;block-size:0;overflow:clip;transition:block-size .22s ease,content-visibility .22s allow-discrete}
   details.hint[open]::details-content{block-size:auto}
 }
-table.data{border-collapse:collapse;margin:8px 0;background:var(--surface)}
-table.data th,table.data td{border:1px solid var(--border-strong);padding:4px 10px;text-align:center}
-table.data th{background:var(--surface-2)}
+.table-scroll{width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch;margin:8px 0}
+table.data{border-collapse:collapse;margin:4px 0;background:var(--card);min-width:100%}
+table.data th,table.data td{border:1px solid var(--border-strong);padding:6px 12px;text-align:center}
+table.data th{background:var(--surface-2);font-weight:750}
 /* ---------- SVG drawing conventions ---------- */
-.handle{fill:var(--brand);stroke:#fff;stroke-width:2.5;cursor:grab;filter:drop-shadow(0 1px 2px rgba(0,0,0,.35))}
+.handle{fill:var(--brand);stroke:#ffffff;stroke-width:2.5;cursor:grab;filter:drop-shadow(0 1px 2px rgba(0,0,0,.35))}
 .handle:hover{fill:var(--brand-ink)}
 .handle.dragging{cursor:grabbing}
 .lbl{font:600 15px "Times New Roman",serif;font-style:italic;fill:#1e293b;pointer-events:none}
@@ -154,7 +267,7 @@ table.data th{background:var(--surface-2)}
 /* ---------- PURE HTML MATH TYPOGRAPHY ---------- */
 .math{font-family:"Cambria Math","Cambria","Times New Roman",serif;font-size:1.06em;white-space:nowrap}
 .math i,i.v{font-family:"Times New Roman",serif;font-style:italic}
-.eq{display:block;text-align:center;margin:.7em 0;font-family:"Cambria Math","Cambria","Times New Roman",serif;font-size:1.12em;line-height:2}
+.eq{display:block;text-align:center;margin:.7em 0;font-family:"Cambria Math","Cambria","Times New Roman",serif;font-size:1.12em;line-height:2;max-width:100%;overflow-x:auto}
 .frac{display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;margin:0 .12em;line-height:1.2;font-size:.95em}
 .frac>span{display:block;padding:0 .25em;text-align:center}
 .frac>span:first-child{border-bottom:1.5px solid currentColor}
@@ -163,53 +276,98 @@ table.data th{background:var(--surface-2)}
 .box{display:inline-block;min-width:1.6em;border:1.5px dashed var(--border-strong);border-radius:4px;text-align:center;padding:0 .2em}
 .hl1{color:var(--c1);font-weight:600}.hl2{color:var(--c2);font-weight:600}.hl3{color:var(--c3);font-weight:600}.hl4{color:var(--c4);font-weight:600}
 /* ---------- GeoGebra cards ---------- */
-.ggb-card{background:var(--ggb-bg);border:1px solid var(--ggb-border);border-radius:var(--radius);padding:14px 16px;margin:16px 0}
-.ggb-head{display:flex;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:4px}
-.ggb-badge{background:var(--ggb);color:#fff;font-size:.72rem;font-weight:700;letter-spacing:.04em;border-radius:6px;padding:2px 7px;text-transform:uppercase}
-.ggb-by{color:var(--muted);font-size:.85rem}
-.ggb-task{font-size:.95rem}
-.ggb-actions{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:8px}
-.ggb-card .btn{background:var(--ggb);border-color:var(--ggb);color:#fff}
-.ggb-card .btn.ghost{background:var(--surface);color:var(--ggb)}
-.ggb-note{color:var(--muted);font-size:.8rem}
-.ggb-frame{margin-top:12px;overflow:hidden;background:#ffffff;border:1px solid var(--line);border-radius:10px;position:relative;max-width:100%}
+.ggb-card{background:var(--ggb-bg);border:1.5px solid var(--ggb-border);border-radius:var(--radius-tile);padding:18px 20px;margin:18px 0}
+.ggb-head{display:flex;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:6px}
+.ggb-badge{background:var(--ggb-btn);color:#ffffff;font-size:.72rem;font-weight:800;letter-spacing:.04em;border-radius:var(--radius-pill);padding:3px 10px;text-transform:uppercase}
+.ggb-by{color:var(--muted);font-size:.85rem;font-weight:600}
+.ggb-task{font-size:.95rem;color:var(--ink-2)}
+.ggb-actions{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:10px}
+.ggb-card .btn{background:var(--ggb-btn);border-color:var(--ggb-btn);color:#ffffff;min-height:44px}
+.ggb-card .btn.ghost{background:var(--card);color:var(--ggb);border-color:var(--ggb-border)}
+.ggb-note{color:var(--muted);font-size:.82rem}
+.ggb-frame{margin-top:12px;overflow:hidden;background:#ffffff;border:1px solid var(--border-strong);border-radius:14px;position:relative;max-width:100%}
 .ggb-frame iframe{display:block;border:0;max-width:none;transform-origin:0 0}
 .ggb-scale-note{font-size:.78rem;color:var(--muted);margin-top:6px}
-/* ---------- Quick-check quiz ---------- */
-.quiz{border:1px solid var(--line);border-radius:var(--radius);padding:14px 16px;margin:18px 0;background:var(--surface-2)}
-.quiz-head{font-weight:700;color:var(--ok);margin-bottom:6px}
-.q-item{border-top:1px solid var(--line);padding:12px 0}
-.q-item:first-of-type{border-top:0}
-.q-top{display:flex;gap:8px;align-items:center;margin-bottom:4px}
-.q-no{font-weight:700;color:var(--muted)}
-.lv{font-size:.72rem;font-weight:700;border-radius:6px;padding:1px 7px}
+/* ---------- Quick-check quiz & Tactile Keycaps (Cherry-Pick #2 & #3) ---------- */
+.quiz{border:1px solid var(--line);border-radius:var(--radius-tile);padding:20px 22px;margin:18px 0;background:var(--card);box-shadow:var(--shadow),var(--sheen)}
+.quiz-head{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px 12px;font-weight:850;font-size:1.05rem;color:var(--ok);margin-bottom:10px}
+.quiz-xp-note{font-size:.78rem;font-weight:750;padding:4px 11px;border-radius:var(--radius-pill);background:var(--accent-soft);color:var(--accent-ink)}
+.q-item{border-top:1px solid var(--line);padding:14px 0}
+.q-item:first-of-type{border-top:0;padding-top:4px}
+.q-top{display:flex;gap:8px;align-items:center;margin-bottom:6px}
+.q-no{font-weight:800;color:var(--muted)}
+.lv{font-size:.72rem;font-weight:800;border-radius:var(--radius-pill);padding:2px 9px}
 .lv1{background:var(--lv1-bg);color:var(--lv1-ink)}.lv2{background:var(--lv2-bg);color:var(--lv2-ink)}
 .q-item.done .q-no::after{content:" \2714";color:var(--ok)}
-.q-opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:8px;margin-top:8px}
-.q-opt{font:inherit;text-align:left;display:flex;gap:8px;align-items:center;background:var(--surface);border:1.5px solid var(--border-strong);border-radius:10px;padding:8px 12px;cursor:pointer;color:var(--ink)}
-.q-opt:hover:not(:disabled){border-color:var(--brand)}
+.q-opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:10px;margin-top:10px}
+.q-opt{font:inherit;text-align:left;display:flex;gap:11px;align-items:center;min-height:50px;background:var(--surface-2);border:1.5px solid var(--border-strong);border-radius:14px;padding:9px 14px;cursor:pointer;color:var(--ink);transition:border-color .14s ease,background-color .14s ease,transform .1s ease}
+.q-opt:hover:not(:disabled){border-color:var(--accent);background:var(--card)}
 .q-opt:disabled{cursor:default}
-.q-letter{font-weight:700;color:var(--muted)}
-.q-opt.right{border-color:var(--ok);background:var(--ok-bg)}
-.q-opt.wrong{border-color:var(--bad);background:var(--bad-bg);opacity:.8}
-.q-input{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:8px}
-.q-fb{margin-top:8px;font-weight:600}
+@media (prefers-reduced-motion:no-preference){
+  .q-opt:active:not(:disabled){transform:translateY(1px)}
+}
+.q-letter{width:30px;height:30px;border-radius:9px;background:var(--card);border:1.5px solid var(--border-strong);box-shadow:0 2px 0 var(--border-strong);display:grid;place-items:center;font-size:.82rem;font-weight:850;color:var(--ink-2);flex:0 0 auto}
+.q-opt.right{border-color:var(--ok);background:var(--ok-bg);color:var(--ink)}
+.q-opt.right .q-letter{background:var(--ok);border-color:var(--ok);box-shadow:none;color:#ffffff}
+.q-opt.wrong{border-color:var(--bad);background:var(--bad-bg);opacity:.82}
+.q-input{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:10px}
+.q-fb{margin-top:9px;font-weight:750;font-size:.93rem}
 .q-fb.ok{color:var(--ok)}.q-fb.bad{color:var(--bad)}
-.q-sol{margin-top:8px;background:var(--surface);border-left:4px solid var(--ok);border-radius:8px;padding:8px 12px;font-size:.95rem}
-.q-show{margin-left:4px}
-/* ---------- footer ---------- */
-.foot{border-top:1px solid var(--line);background:var(--card);padding:18px 0;font-size:.9rem}
+.q-sol{margin-top:9px;background:var(--surface);border-left:4px solid var(--ok);border-radius:12px;padding:10px 14px;font-size:.94rem;color:var(--ink-2)}
+.q-show{margin-top:8px}
+/* ---------- Celebratory sticker unlock banner ---------- */
+.unlock-banner{margin:18px 0 6px;padding:18px 22px;border-radius:var(--radius-tile);background:var(--accent-soft);border:2px solid var(--accent);box-shadow:var(--shadow-glow);display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.unlock-banner[hidden]{display:none}
+.unlock-left{display:flex;align-items:center;gap:14px;flex:1 1 260px}
+.unlock-sticker{width:68px;height:68px;flex:0 0 auto;filter:var(--sticker-shadow);transform:rotate(-3deg)}
+.unlock-copy h4{font-size:1.08rem;font-weight:850;color:var(--accent-ink);margin:0 0 4px}
+.unlock-copy p{margin:0;font-size:.91rem;color:var(--ink)}
+.unlock-banner .btn{background:var(--grad-btn);border-color:transparent;color:#ffffff}
+/* ---------- footer & error banner ---------- */
+.foot{border-top:1px solid var(--line);background:var(--card);padding:18px 0 24px;font-size:.9rem;color:var(--muted)}
 .foot .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
-#mx-errors{position:fixed;bottom:10px;left:10px;right:10px;background:var(--bad);color:#fff;padding:8px 12px;border-radius:8px;font:13px monospace;z-index:99}
-@media (max-width:640px){.sec{padding:18px 14px}.hero h1{font-size:1.55rem}.slider input[type=range]{width:130px}}
-@media print{.secnav,.top,.ggb-actions,.foot,.skip-link{display:none}.sec{box-shadow:none;border:1px solid #ccc;break-inside:avoid-page;content-visibility:visible}.hero{color:#000;background:none}}
+#mx-errors{position:fixed;bottom:10px;left:10px;right:10px;background:var(--bad);color:#ffffff;padding:8px 12px;border-radius:10px;font:13px monospace;z-index:99}
+/* ---------- responsive breakpoints ---------- */
+@media (max-width:820px){
+  .hero-main{grid-column:span 12}
+  .hero-sticker{grid-column:span 12;flex-direction:row;text-align:left;justify-content:flex-start;gap:16px}
+  .hero-sticker-meta{align-items:flex-start}
+}
+@media (max-width:719px){
+  .wrap{padding:0 14px}
+  .sec,.hero-main,.hero-sticker,.explore,.ggb-card,.quiz{padding:16px}
+  details.obj-drawer{padding:10px 14px}
+  details.obj-drawer .objectives ul{grid-template-columns:1fr;gap:8px}
+  .btn.sm{min-height:44px}
+  .top-in>a,.top .tools .btn{padding:6px 11px;font-size:.8rem}
+  .prog-pill{font-size:.78rem;padding:4px 10px}
+  .slider{width:100%;max-width:100%;flex-wrap:wrap;justify-content:space-between;padding:6px 10px}
+  .sl-lab,.sl-val{white-space:normal}
+  .slider input[type=range]{flex:1 1 90px;min-width:0;width:100%}
+  .q-opts{grid-template-columns:1fr}
+  .math{white-space:normal;overflow-wrap:break-word}
+  .unlock-banner .btn{width:100%}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{transition-duration:.001ms !important;animation-duration:.001ms !important}
+}
+@media print{
+  .secnav,.top,.ggb-actions,.foot,.skip-link,.unlock-banner,#mx-errors{display:none !important}
+  body{background:#ffffff !important;background-image:none !important;color:#000000 !important}
+  .sec,.hero-main,.hero-sticker,details.obj-drawer,.quiz,.explore,.ggb-card{box-shadow:none !important;border:1px solid #999999 !important;background:#ffffff !important;color:#000000 !important;break-inside:avoid-page}
+  .hero{color:#000000;background:none;padding:0 0 12px}
+  .hero-main::before{display:none}
+  details.obj-drawer .objectives{display:block !important}
+}
 </style>
 <style>
 /* ---- Chapter-specific CSS ---- */
 .mode-bar{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
 .mode-btn{font:inherit;font-size:.84rem;cursor:pointer;padding:4px 11px;border-radius:8px;border:1px solid var(--border-strong);background:var(--surface);color:var(--ink)}
 .mode-btn:hover{border-color:var(--explore)}
-.mode-btn.on{background:var(--explore);border-color:var(--explore);color:#fff;font-weight:600}
+.mode-btn.on{background:var(--explore-btn);border-color:var(--explore-btn);color:#fff;font-weight:600}
+.chk-pill{display:inline-flex;align-items:center;gap:6px;padding:4px 11px;border-radius:8px;border:1px solid var(--border-strong);background:var(--surface);font-size:.86rem;cursor:pointer;user-select:none}
+.chk-pill input{accent-color:var(--explore);cursor:pointer}
 .step-box{background:var(--surface-2);border:1px solid var(--line);border-radius:10px;padding:10px 12px;margin:8px 0;font-size:.94rem}
 .step-num{display:inline-block;background:var(--ch);color:#fff;font-weight:700;border-radius:6px;padding:1px 8px;font-size:.8rem;margin-right:6px}
 .diag-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px;margin:10px 0}
@@ -218,9 +376,12 @@ table.data th{background:var(--surface-2)}
 .badge-ok{display:inline-block;padding:1px 8px;border-radius:999px;background:var(--ok-bg);color:var(--ok);font-size:.82rem;font-weight:600}
 .badge-bad{display:inline-block;padding:1px 8px;border-radius:999px;background:var(--bad-bg);color:var(--bad);font-size:.82rem;font-weight:600}
 .badge-warn{display:inline-block;padding:1px 8px;border-radius:999px;background:var(--warn-bg);color:var(--warn);font-size:.82rem;font-weight:600}
+.readout table{width:100%}
+#app54a-out{overflow-x:auto}
+#app54a-out table{width:100%}
 </style>
 </head>
-<body data-chapter="s1-ch05-introduction-to-geometry" style="--ch:#10b981;--ch2:#047857">
+<body data-chapter="s1-ch05-introduction-to-geometry" style="--ch:#047857;--ch2:#065f46">
 <a class="skip-link" href="#main-content">Skip to main content</a>
 
 <header class="top">
@@ -291,7 +452,7 @@ table.data th{background:var(--surface-2)}
         <p class="think">If points <span class="math"><i>A</i></span> and <span class="math"><i>B</i></span> stay in the same places, is ray <span class="math"><i>AB</i></span> the same figure as ray <span class="math"><i>BA</i></span>? What about line segment <span class="math"><i>AB</i></span> and line segment <span class="math"><i>BA</i></span>?</p>
       </div>
 
-      <div class="ggb-card" data-ggb="ggRt6VGD" data-title="Lines, Rays, and Segments" data-author="M Trivedi, Brian Connor, Mathguru" data-h="500">
+      <div class="ggb-card" data-ggb="ggRt6VGD" data-w="630" data-h="500" data-title="Lines, Rays, and Segments" data-author="M Trivedi, Brian Connor, Mathguru">
         <p>Compare lines, rays and line segments dynamically by moving their defining points.</p>
       </div>
     </div>
@@ -340,22 +501,26 @@ table.data th{background:var(--surface-2)}
       <div class="example">
         <h4>Worked Example 5.1</h4>
         <p>(a) Find the complement of <span class="math">38&deg;</span> and the supplement of <span class="math">115&deg;</span>.</p>
-        <p>(b) If <span class="math">2<i>x</i></span> and <span class="math"><i>x</i> + 30&deg;</span> are supplementary angles, find <span class="math"><i>x</i></span>.</p>
+        <p>(b) If <span class="math">2<i>x</i>&deg;</span> and <span class="math">(<i>x</i> + 30)&deg;</span> are supplementary angles, find <span class="math"><i>x</i></span>.</p>
         <details class="hint">
           <summary>Show solution</summary>
           <p>(a) Complement of <span class="math">38&deg; = 90&deg; &minus; 38&deg; = 52&deg;</span>.</p>
           <p>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Supplement of <span class="math">115&deg; = 180&deg; &minus; 115&deg; = 65&deg;</span>.</p>
           <p>(b) Since the two angles are supplementary, their sum is <span class="math">180&deg;</span>:</p>
-          <p class="eq">2<i>x</i> + (<i>x</i> + 30&deg;) = 180&deg;<br>3<i>x</i> + 30&deg; = 180&deg;<br>3<i>x</i> = 150&deg;<br><i>x</i> = 50&deg;</p>
+          <p class="eq">2<i>x</i>&deg; + (<i>x</i> + 30)&deg; = 180&deg;<br>3<i>x</i> + 30 = 180<br>3<i>x</i> = 150<br><i>x</i> = 50</p>
         </details>
       </div>
 
-      <div class="ggb-card" data-ggb="TzvFCqhT" data-title="Types of angles" data-author="lizaculleney et al." data-h="500">
-        <p>Rotate the ray to observe how acute, right, obtuse, straight, reflex and round angles are formed.</p>
+      <div class="ggb-card" data-ggb="ZXJGwpXC" data-w="960" data-h="660" data-title="Measurement &amp; Classification of Angles 角的量度和分類" data-author="Alex CHIK (gMath)">
+        <p>Measure angles with a virtual protractor and classify acute, right, obtuse, straight, reflex and round angles.</p>
       </div>
 
-      <div class="ggb-card" data-ggb="Yap9j4yH" data-title="Complementary and Supplementary Angles" data-author="GeoGebra Content Team" data-h="500">
-        <p>Adjust the angles in GeoGebra to see how complementary angles always form <span class="math">90&deg;</span> and supplementary angles always form <span class="math">180&deg;</span>.</p>
+      <div class="ggb-card" data-ggb="m8BKY6cF" data-w="960" data-h="660" data-title="Addition of Angles 角的相加" data-author="Alex CHIK (gMath)">
+        <p>Explore adjacent angles and practise adding angle sizes together.</p>
+      </div>
+
+      <div class="ggb-card" data-ggb="Yap9j4yH" data-w="1366" data-h="566" data-title="Complementary and Supplementary Angles" data-author="GeoGebra Content Team">
+        <p>Adjust the angles in GeoGebra to see how complementary angles always form <span class="math">90&deg;</span> and supplementary angles always form <span class="math">180&deg;</span>. <i>(On a tablet or narrow screen, tap &ldquo;Open on geogebra.org&rdquo; for full-width controls.)</i></p>
       </div>
     </div>
 
@@ -440,8 +605,8 @@ table.data th{background:var(--surface-2)}
         <p class="think">As you drag <span class="math"><i>Q</i></span> around the circle, when is the chord <span class="math"><i>PQ</i></span> as long as possible? What is its length compared with the radius <span class="math"><i>r</i></span>?</p>
       </div>
 
-      <div class="ggb-card" data-ggb="tattguuz" data-title="Parts of a Circle" data-author="Simona Riva" data-h="500">
-        <p>Explore centre, radius, diameter, chord and arc in this interactive GeoGebra circle diagram.</p>
+      <div class="ggb-card" data-ggb="tattguuz" data-w="800" data-h="500" data-title="Parts of a Circle" data-author="Simona Riva">
+        <p>Explore centre, radius, diameter, chord and arc in this interactive GeoGebra circle diagram. <i>(3 extra self-check questions are available via &ldquo;Open on geogebra.org&rdquo;.)</i></p>
       </div>
     </div>
 
@@ -495,11 +660,11 @@ table.data th{background:var(--surface-2)}
         </details>
       </div>
 
-      <div class="ggb-card" data-ggb="SEwyFBqx" data-title="Classifying Triangles" data-author="Joseph Rudin III" data-h="500">
-        <p>Move the vertices in GeoGebra and check how the side-based and angle-based names update together.</p>
+      <div class="ggb-card" data-ggb="vtSE5krn" data-w="960" data-h="660" data-title="Classification of Triangles 三角形的分類" data-author="Alex CHIK (gMath)">
+        <p>Explore and classify triangles by their side lengths and interior angle sizes.</p>
       </div>
 
-      <div class="ggb-card" data-ggb="ZeJVsAsT" data-title="The sum of a triangle's angles is 180 degrees" data-author="Quinn Haughey" data-h="500">
+      <div class="ggb-card" data-ggb="ZeJVsAsT" data-w="1414" data-h="677" data-title="The sum of a triangle's angles is 180 degrees" data-author="Quinn Haughey">
         <p>Drag the sliders and vertices to see a geometric proof that the three interior angles form a straight line (<span class="math">180&deg;</span>).</p>
       </div>
     </div>
@@ -527,14 +692,11 @@ table.data th{background:var(--surface-2)}
           <div class="side">
             <div class="mode-bar" id="ex52c-modes"></div>
             <div class="mode-bar" id="ex52c-presets"></div>
+            <div class="controls" id="ex52c-ctl"></div>
             <div class="readout" id="ex52c-out"></div>
           </div>
         </div>
-        <p class="think">Try dragging a vertex inward to make a reflex angle. Is a rhombus always a regular quadrilateral? What about a rectangle?</p>
-      </div>
-
-      <div class="ggb-card" data-ggb="thjqrbhk" data-title="Convex and concave polygons" data-author="Andrea Morgan &amp; Tim Brzezinski" data-h="500">
-        <p>Drag polygon vertices to test when a polygon changes from convex to concave.</p>
+        <p class="think">Try dragging a vertex inward to make a reflex angle, and turn on <b>Show diagonals</b>. Can a diagonal lie outside a concave polygon? Is a rhombus always a regular quadrilateral? What about a rectangle?</p>
       </div>
 
       <div data-quiz="q5-2"></div>
@@ -565,8 +727,18 @@ table.data th{background:var(--surface-2)}
         </ol>
       </div>
 
-      <div class="ggb-card" data-ggb="UFPWSKhg" data-title="Constructing Parallel and Perpendicular Lines" data-author="Chris Hood" data-h="500">
-        <p>Follow the interactive construction steps for parallel and perpendicular lines.</p>
+      <div class="explore" id="app53a">
+        <h4>Virtual Ruler &amp; Set-Square Sliding Lab</h4>
+        <p class="task">Choose <b>Parallel (<span class="math"><i>AB</i> &#8741; <i>CD</i></span>)</b> or <b>Perpendicular (<span class="math"><i>EF</i> &perp; <i>GH</i></span>)</b>, drag target point <span class="math"><i>P</i></span> if you wish, slide the <span class="math">30&deg;&ndash;60&deg;&ndash;90&deg;</span> set square along the locked ruler until its edge aligns with <span class="math"><i>P</i></span>, and click <b>Draw Line</b>.</p>
+        <div class="stage">
+          <svg id="app53a-svg" viewBox="0 0 600 280" aria-label="Virtual ruler and set-square sliding lab"></svg>
+          <div class="side">
+            <div class="mode-bar" id="app53a-modes"></div>
+            <div class="controls" id="app53a-ctl"></div>
+            <div class="readout" id="app53a-out"></div>
+          </div>
+        </div>
+        <p class="think">Why must the ruler stay completely still while you slide the set square? What happens to the angle of the drawn line if the ruler slips?</p>
       </div>
     </div>
 
@@ -594,8 +766,17 @@ table.data th{background:var(--surface-2)}
         </ol>
       </div>
 
-      <div class="ggb-card" data-ggb="gQANEDfV" data-title="Copy a Segment Activity" data-author="GeoGebra" data-h="500">
-        <p>Use the virtual compass and straightedge tools in GeoGebra to copy the given segment.</p>
+      <div class="explore" id="app53c">
+        <h4>Virtual Compass Segment Copier</h4>
+        <p class="task">Copy segment <span class="math"><i>AB</i></span> onto ray <span class="math"><i>CX</i></span> in 3 steps: (1) click <span class="math"><i>A</i></span> then <span class="math"><i>B</i></span> to lock compass radius <span class="math"><i>r</i> = <i>AB</i></span>, (2) click <span class="math"><i>C</i></span> and drag or slide to swing an arc cutting ray <span class="math"><i>CX</i></span> at <span class="math"><i>D</i></span>, then (3) verify <span class="math"><i>CD</i> = <i>AB</i></span>.</p>
+        <div class="stage">
+          <svg id="app53c-svg" viewBox="0 0 600 260" aria-label="Virtual compass segment copier"></svg>
+          <div class="side">
+            <div class="controls" id="app53c-ctl"></div>
+            <div class="readout" id="app53c-out"></div>
+          </div>
+        </div>
+        <p class="think">If the compass opening slips slightly wider while moving from <span class="math"><i>A</i></span> to <span class="math"><i>C</i></span>, how will <span class="math"><i>CD</i></span> compare with <span class="math"><i>AB</i></span>? Why can we not simply use an unmarked straightedge to copy a length?</p>
       </div>
     </div>
 
@@ -640,8 +821,19 @@ table.data th{background:var(--surface-2)}
         </details>
       </div>
 
-      <div class="ggb-card" data-ggb="pW5wuPVN" data-title="Constructing a Triangle" data-author="GeoGebra" data-h="500">
-        <p>Practise constructing a triangle in GeoGebra using the available tools.</p>
+      <div class="explore" id="app53d">
+        <h4>Hands-On SSS / SAS / ASA Triangle Constructor &amp; Inequality Tester</h4>
+        <p class="task">Choose <b>SSS</b>, <b>SAS</b> or <b>ASA</b> and adjust the sides or angles. Watch the live compass arcs and construction rays to see when a unique triangle can be formed.</p>
+        <div class="stage">
+          <svg id="app53d-svg" viewBox="0 0 600 280" aria-label="Interactive SSS, SAS, ASA triangle constructor and triangle inequality tester"></svg>
+          <div class="side">
+            <div class="mode-bar" id="app53d-modes"></div>
+            <div class="mode-bar" id="app53d-presets"></div>
+            <div class="controls" id="app53d-ctl"></div>
+            <div class="readout" id="app53d-out"></div>
+          </div>
+        </div>
+        <p class="think">In SSS mode, set <span class="math"><i>AB</i> = 8 cm</span>, <span class="math"><i>AC</i> = 3 cm</span> and <span class="math"><i>BC</i> = 4 cm</span>, then increase <span class="math"><i>BC</i></span> to <span class="math">5 cm</span> and <span class="math">6 cm</span>. What happens to the two compass arcs in each case? In ASA mode, why must <span class="math">&ang;<i>A</i> + &ang;<i>B</i> &lt; 180&deg;</span>?</p>
       </div>
 
       <div data-quiz="q5-3"></div>
@@ -673,10 +865,27 @@ table.data th{background:var(--surface-2)}
           <tr><td>Circular cone</td><td>No</td><td>1</td><td>1</td><td>1 (curved)</td><td>1 (apex)</td></tr>
           <tr><td>Sphere</td><td>No</td><td>0</td><td>1</td><td>0</td><td>0</td></tr>
         </table>
+        <p class="ggb-note" style="margin-top:4px;font-size:.86rem"><i>Note:</i> In the table above, &ldquo;2 (curved)&rdquo; for a circular cylinder and &ldquo;1 (curved)&rdquo; for a circular cone refer to curved circular boundaries where a flat circular base meets the curved surface, rather than straight polygonal edges.</p>
       </div>
 
-      <div class="ggb-card" data-ggb="n5zfppr8" data-title="P1 P2 立體圖形 / 3D Shapes" data-author="Kong Chan" data-h="500">
-        <p>Rotate and inspect prisms, pyramids, cylinders, cones and spheres in 3-D.</p>
+      <div class="explore" id="app54a">
+        <h4>Interactive 3-D Polyhedra vs Non-Polyhedra Inspector</h4>
+        <p class="task">Select a solid, drag directly on the 3-D view (or use the sliders) to rotate it, highlight its faces, curved surfaces, edges or vertices, and test whether it is a polyhedron.</p>
+        <div class="stage">
+          <svg id="app54a-svg" viewBox="0 0 580 280" aria-label="Interactive 3-D polyhedra and non-polyhedra inspector"></svg>
+          <div class="side">
+            <div class="mode-bar" id="app54a-solids"></div>
+            <div class="mode-bar" id="app54a-hl"></div>
+            <div class="controls" id="app54a-ctl"></div>
+            <div class="readout" id="app54a-out"></div>
+            <div class="step-box" id="app54a-chk"></div>
+          </div>
+        </div>
+        <p class="think">Check <span class="math"><i>V</i> &minus; <i>E</i> + <i>F</i></span> for the cuboid, triangular prism and square pyramid. Why does a circular cylinder fail to be a polyhedron even though it has 2 flat faces?</p>
+      </div>
+
+      <div class="ggb-card" data-ggb="cALCjZPw" data-w="1000" data-h="690" data-title="Platonic Solids 柏拉圖立體" data-author="Alex CHIK (gMath)">
+        <p>Rotate and inspect the five regular polyhedra (Platonic solids) bounded by congruent regular polygonal faces.</p>
       </div>
     </div>
 
@@ -722,8 +931,20 @@ table.data th{background:var(--surface-2)}
         </details>
       </div>
 
-      <div class="ggb-card" data-ggb="mSuj7hqK" data-title="Cross Sections of 3D Figures" data-author="Dr. Anthony Or" data-h="520">
-        <p>Move the slicing plane in 3-D to verify cross-sections of prisms, pyramids, cylinders and cones.</p>
+      <div class="ggb-card" data-ggb="HSgSE469" data-w="924" data-h="637" data-title="Sections of Rectangular Prisms (Cuboids)" data-author="Alex CHIK (gMath)">
+        <p>Move the slicing plane in 3-D to explore the cross-sections of a rectangular prism (cuboid) from different angles.</p>
+      </div>
+
+      <div class="ggb-card" data-ggb="gGb5eNDc" data-w="924" data-h="637" data-title="Sections of Cylinders" data-author="Alex CHIK (gMath)">
+        <p>Slice a circular cylinder parallel, perpendicular and at an angle to its base to compare circles, rectangles and ellipses.</p>
+      </div>
+
+      <div class="ggb-card" data-ggb="NywUsyXp" data-w="924" data-h="637" data-title="Sections of Rectangular Pyramids" data-author="Alex CHIK (gMath)">
+        <p>Explore how parallel and slanted cuts through a rectangular pyramid form similar rectangles, triangles or trapeziums.</p>
+      </div>
+
+      <div class="ggb-card" data-ggb="vwUxZJPR" data-w="924" data-h="637" data-title="Sections of Cones" data-author="Alex CHIK (gMath)">
+        <p>Inspect cross-sections of a circular cone &mdash; shrinking circles, triangles through the apex, and slanted conic curves.</p>
       </div>
     </div>
 
@@ -754,8 +975,8 @@ table.data th{background:var(--surface-2)}
         <p class="think">Look at the front face of a cuboid on the oblique grid versus on the isometric grid. Why are opposite parallel edges on the 3-D solid still parallel in both 2-D sketches?</p>
       </div>
 
-      <div class="ggb-card" data-ggb="sWHx5UEg" data-title="Isometric Grids and Oblique Grids" data-author="GeoGebra" data-h="500">
-        <p>Practise drawing simple solids on isometric and oblique grids in GeoGebra.</p>
+      <div class="ggb-card" data-ggb="Z8Jzrvxw" data-w="1000" data-h="690" data-stb="1" data-title="Isometric Grids and Oblique Grids 等距網格和斜網格" data-author="Alex CHIK (gMath)">
+        <p>Use GeoGebra&rsquo;s Segment and Polygon tools to practise drawing simple solids on isometric and oblique grids.</p>
       </div>
 
       <div data-quiz="q5-4"></div>
@@ -901,6 +1122,108 @@ MX.slider = function(parent, o){
   return inp;
 };
 
+/* ---- 9 strand-matched die-cut collectible SVG stickers ---- */
+var STICKER_BANK = {
+  number: {
+    en: 'Number Master', zh: '數感王',
+    svg: '<path d="M32 5L39.5 13.8L51 12.2L52.6 23.6L61 31.2L52.6 38.8L51 50.2L39.5 48.6L32 57.5L24.5 48.6L13 50.2L11.4 38.8L3 31.2L11.4 23.6L13 12.2L24.5 13.8L32 5Z" fill="#ffffff"/>' +
+      '<path d="M32 9L38.4 16.5L48.2 15.1L49.5 24.8L56.6 31.2L49.5 37.6L48.2 47.3L38.4 45.9L32 53.5L25.6 45.9L15.8 47.3L14.5 37.6L7.4 31.2L14.5 24.8L15.8 15.1L25.6 16.5L32 9Z" fill="#f59e0b"/>' +
+      '<circle cx="32" cy="31.2" r="14.5" fill="#fef3c7"/>' +
+      '<text x="32" y="37" text-anchor="middle" font-size="16" font-weight="900" fill="#9a3412">123</text>'
+  },
+  algebra: {
+    en: 'Algebra Spark', zh: '代數新星',
+    svg: '<rect x="7" y="7" width="50" height="50" rx="17" fill="#ffffff"/>' +
+      '<rect x="11" y="11" width="42" height="42" rx="13" fill="#7c3aed"/>' +
+      '<path d="M35 16L21 34H31L28 48L43 29H33L35 16Z" fill="#fde047"/>' +
+      '<text x="45" y="47" font-size="13" font-style="italic" font-weight="900" fill="#ffffff">x</text>'
+  },
+  inequality: {
+    en: 'Inequality Ninja', zh: '不等式忍者',
+    svg: '<circle cx="32" cy="32" r="27" fill="#ffffff"/>' +
+      '<circle cx="32" cy="32" r="23" fill="#be185d"/>' +
+      '<rect x="12" y="22" width="40" height="11" rx="5.5" fill="#1e1b4b"/>' +
+      '<circle cx="24" cy="27.5" r="2.8" fill="#fde047"/>' +
+      '<circle cx="40" cy="27.5" r="2.8" fill="#fde047"/>' +
+      '<text x="32" y="47" text-anchor="middle" font-size="14" font-weight="900" fill="#ffffff">&le; &ge;</text>'
+  },
+  finance: {
+    en: 'Finance Pro', zh: '理財精算師',
+    svg: '<circle cx="32" cy="32" r="27" fill="#ffffff"/>' +
+      '<circle cx="32" cy="32" r="23" fill="#059669"/>' +
+      '<circle cx="32" cy="32" r="17" fill="#10b981" stroke="#fef08a" stroke-width="2"/>' +
+      '<path d="M21 39L28 31L33 35L43 23" stroke="#fef08a" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>' +
+      '<polygon points="45,21 37,22 43,28" fill="#fef08a"/>' +
+      '<text x="24" y="28" font-size="11" font-weight="900" fill="#ffffff">%</text>'
+  },
+  geometry: {
+    en: 'Geometry Ace', zh: '幾何達人',
+    svg: '<path d="M12 54C8.5 54 6.5 50.2 8.4 47.2L28.5 11.4C30.2 8.4 34.4 8.4 36.1 11.4L55.6 47.2C57.5 50.2 55.5 54 52 54H12Z" fill="#ffffff"/>' +
+      '<path d="M15 49L32 16L49 49H15Z" fill="#10b981"/>' +
+      '<path d="M23 49V41H31" stroke="#ffffff" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>' +
+      '<circle cx="32" cy="31" r="4" fill="#fef08a"/>'
+  },
+  solid3d: {
+    en: '3D Architect', zh: '立體建築師',
+    svg: '<polygon points="32,5 56,18.5 56,45.5 32,59 8,45.5 8,18.5" fill="#ffffff"/>' +
+      '<polygon points="32,10 51,21 51,43 32,54 13,43 13,21" fill="#4f46e5"/>' +
+      '<polygon points="32,15 46,23 32,31 18,23" fill="#c7d2fe"/>' +
+      '<polygon points="18,23 32,31 32,48 18,40" fill="#818cf8"/>' +
+      '<polygon points="46,23 32,31 32,48 46,40" fill="#3730a3"/>'
+  },
+  coord: {
+    en: 'Coordinate Pilot', zh: '坐標領航員',
+    svg: '<rect x="7" y="7" width="50" height="50" rx="16" fill="#ffffff"/>' +
+      '<rect x="11" y="11" width="42" height="42" rx="12" fill="#0e7490"/>' +
+      '<line x1="17" y1="36" x2="47" y2="36" stroke="#bae6fd" stroke-width="2.2" stroke-linecap="round"/>' +
+      '<line x1="26" y1="17" x2="26" y2="47" stroke="#bae6fd" stroke-width="2.2" stroke-linecap="round"/>' +
+      '<line x1="26" y1="36" x2="40" y2="22" stroke="#fde047" stroke-width="2.6" stroke-dasharray="3,2"/>' +
+      '<circle cx="40" cy="22" r="4.5" fill="#fde047" stroke="#ffffff" stroke-width="1.8"/>'
+  },
+  trig: {
+    en: 'Trig Navigator', zh: '三角領航',
+    svg: '<circle cx="32" cy="32" r="27" fill="#ffffff"/>' +
+      '<circle cx="32" cy="32" r="23" fill="#0284c7"/>' +
+      '<polygon points="32,13 38,32 32,51 26,32" fill="#e0f2fe"/>' +
+      '<polygon points="32,13 38,32 26,32" fill="#f97316"/>' +
+      '<circle cx="32" cy="32" r="4" fill="#0f172a"/>'
+  },
+  data: {
+    en: 'Data &amp; Chance Analyst', zh: '數據概率家',
+    svg: '<rect x="7" y="7" width="50" height="50" rx="16" fill="#ffffff"/>' +
+      '<rect x="11" y="11" width="42" height="42" rx="12" fill="#0f766e"/>' +
+      '<rect x="18" y="34" width="7" height="12" rx="2" fill="#5eead4"/>' +
+      '<rect x="28.5" y="25" width="7" height="21" rx="2" fill="#fde047"/>' +
+      '<rect x="39" y="18" width="7" height="28" rx="2" fill="#fb923c"/>' +
+      '<circle cx="22" cy="21" r="3" fill="#ffffff"/>'
+  }
+};
+var STICKER_MAP = {
+  's1-ch00': 'number', 's1-ch01': 'number', 's1-ch02': 'number', 's1-ch08': 'number', 's2-ch01': 'number',
+  's1-ch03': 'algebra', 's1-ch04': 'algebra', 's1-ch10': 'algebra', 's2-ch02': 'algebra', 's2-ch03': 'algebra', 's2-ch09': 'algebra', 's3-ch01': 'algebra', 's3-ch02': 'algebra',
+  's3-ch03': 'inequality',
+  's1-ch07': 'finance', 's2-ch07': 'finance', 's3-ch04': 'finance',
+  '_template': 'geometry', 's1-ch05': 'geometry', 's1-ch11': 'geometry', 's2-ch04': 'geometry', 's2-ch05': 'geometry', 's2-ch08': 'geometry', 's2-ch10': 'geometry', 's3-ch05': 'geometry', 's3-ch06': 'geometry',
+  's1-ch09': 'solid3d', 's2-ch11': 'solid3d', 's3-ch07': 'solid3d',
+  's1-ch12': 'coord', 's3-ch08': 'coord',
+  's2-ch12': 'trig', 's3-ch09': 'trig', 's3-ch10': 'trig',
+  's1-ch06': 'data', 's2-ch06': 'data', 's3-ch11': 'data', 's3-ch12': 'data'
+};
+function getChapterSticker(slug){
+  var s = String(slug || '');
+  var key = STICKER_MAP[s] || STICKER_MAP[s.slice(0, 7)] || 'geometry';
+  return STICKER_BANK[key];
+}
+
+/* ---- sticky header height sync ---- */
+function syncTopHeight(){
+  var hdr = MX.q('header.top');
+  if (hdr){
+    var h = Math.ceil(hdr.getBoundingClientRect().height || hdr.offsetHeight || 56);
+    document.documentElement.style.setProperty('--top-h', h + 'px');
+  }
+}
+
 /* ---- storage & progress ---- */
 var store = (function(){ try { var k = '__mx'; localStorage.setItem(k, k); localStorage.removeItem(k); return localStorage; } catch (e) { return null; } })();
 MX.store = store;
@@ -908,15 +1231,133 @@ MX.chapter = document.body.getAttribute('data-chapter') || 'unknown';
 var KEY = 'f2math:' + MX.chapter;
 var prog = { done: {} };
 try { if (store){ var saved = JSON.parse(store.getItem(KEY) || 'null'); if (saved && saved.done) prog.done = saved.done; } } catch (e) {}
+
+function recordStudyDay(){
+  if (!store) return;
+  try {
+    var d = new Date();
+    var mm = d.getMonth() + 1;
+    var dd = d.getDate();
+    var today = d.getFullYear() + '-' + (mm < 10 ? '0' : '') + mm + '-' + (dd < 10 ? '0' : '') + dd;
+    var arr = JSON.parse(store.getItem('f2math:studyDays') || '[]');
+    if (!Array.isArray(arr)) arr = [];
+    if (arr.indexOf(today) < 0){
+      arr.push(today);
+      arr.sort();
+      if (arr.length > 60) arr = arr.slice(arr.length - 60);
+      store.setItem('f2math:studyDays', JSON.stringify(arr));
+    }
+  } catch (e) {}
+}
+
 function updateProgress(){
   var items = MX.qa('.q-item');
+  var total = items.length;
   var n = 0;
-  items.forEach(function(it){ if (prog.done[it.getAttribute('data-qid')]){ n++; it.classList.add('done'); } });
+  items.forEach(function(it){
+    var ok = !!prog.done[it.getAttribute('data-qid')];
+    it.classList.toggle('done', ok);
+    if (ok) n++;
+  });
+  var cleared = total > 0 && n === total;
+  var xp = n * 25 + (cleared ? 100 : 0);
   var pill = document.getElementById('mx-prog');
-  if (pill) pill.textContent = 'Quick checks: ' + n + '/' + items.length;
-  if (store){ try { store.setItem(KEY, JSON.stringify({ done: prog.done, count: n, total: items.length, updated: Date.now() })); } catch (e) {} }
+  if (pill){
+    pill.textContent = 'Checks: ' + n + '/' + total + (xp ? ' \u00b7 +' + xp + ' XP' : '');
+    pill.classList.toggle('complete', cleared);
+  }
+  var heroCard = document.getElementById('mx-hero-sticker');
+  if (heroCard) heroCard.classList.toggle('unlocked', cleared);
+  var ring = document.getElementById('mx-hero-ring');
+  if (ring){
+    var pct = total > 0 ? (n / total) : 0;
+    var circ = 2 * Math.PI * 48;
+    ring.setAttribute('stroke-dashoffset', (circ * (1 - pct)).toFixed(2));
+  }
+  var stPill = document.getElementById('mx-sticker-pill');
+  if (stPill){
+    stPill.textContent = cleared
+      ? '\u2714 Unlocked +100 XP \u5df2\u89e3\u9396'
+      : (n + ' / ' + total + ' Checks \u00b7 +25 XP/\u984c');
+  }
+  var banner = document.getElementById('mx-unlock-banner');
+  if (cleared){
+    if (!banner){
+      var mainEl = document.getElementById('main-content') || MX.q('main');
+      if (mainEl){
+        var st = getChapterSticker(MX.chapter);
+        var hubLink = MX.q('.top-in > a');
+        var hubHref = (hubLink && hubLink.getAttribute('href')) || '../../index.html';
+        banner = MX.el('div', { 'class': 'unlock-banner', id: 'mx-unlock-banner', role: 'status', 'aria-live': 'polite' },
+          '<div class="unlock-left">' +
+            '<svg class="unlock-sticker" viewBox="0 0 64 64" fill="none" aria-hidden="true">' + st.svg + '</svg>' +
+            '<div class="unlock-copy">' +
+              '<h4>&#10024; Sticker Unlocked! +100 XP \u5df2\u89e3\u9396\u8ab2\u984c\u8cbc\u7d19 &mdash; ' + st.en + ' ' + st.zh + '</h4>' +
+              '<p>Congratulations! You completed all ' + total + ' Quick Checks in this chapter (+' + xp + ' XP total). \u606d\u559c\uff01\u4f60\u5df2\u5b8c\u6210\u672c\u7ae0\u5168\u90e8 ' + total + ' \u984c\u5373\u6642\u6e2c\u9a57\u3002</p>' +
+            '</div>' +
+          '</div>' +
+          '<a class="btn" href="' + hubHref + '">Back to Hub \u8fd4\u56de\u7e3d\u76ee\u9304 &rarr;</a>');
+        mainEl.appendChild(banner);
+      }
+    }
+    if (banner) banner.hidden = false;
+  } else if (banner){
+    banner.hidden = true;
+  }
+  if (store){ try { store.setItem(KEY, JSON.stringify({ done: prog.done, count: n, total: total, updated: Date.now() })); } catch (e) {} }
 }
-MX.markDone = function(qid){ prog.done[qid] = 1; updateProgress(); };
+MX.markDone = function(qid){ prog.done[qid] = 1; recordStudyDay(); updateProgress(); };
+
+/* ---- Bento Glow hero enhancement (zero per-chapter HTML edits) ---- */
+MX.heroInit = function(){
+  var wrap = MX.q('.hero > .wrap');
+  if (!wrap || wrap.getAttribute('data-hero-ready')) return;
+  wrap.setAttribute('data-hero-ready', '1');
+  var bento = MX.el('div', { 'class': 'hero-bento' });
+  var mainCard = MX.el('div', { 'class': 'hero-main' });
+  var obj = MX.q('.objectives', wrap);
+  var kids = Array.prototype.slice.call(wrap.childNodes);
+  kids.forEach(function(n){
+    if (n !== obj) mainCard.appendChild(n);
+  });
+  var st = getChapterSticker(MX.chapter);
+  var circ = (2 * Math.PI * 48).toFixed(2);
+  var stickerCard = MX.el('div', { 'class': 'hero-sticker', id: 'mx-hero-sticker' },
+    '<div class="sticker-stage">' +
+      '<svg class="ring-svg" viewBox="0 0 108 108" aria-hidden="true">' +
+        '<defs><linearGradient id="mx-hero-ring-g" x1="0%" y1="0%" x2="100%" y2="100%">' +
+          '<stop offset="0%" stop-color="#ff6a00"/><stop offset="52%" stop-color="#e11d74"/><stop offset="100%" stop-color="#7c3aed"/>' +
+        '</linearGradient></defs>' +
+        '<circle cx="54" cy="54" r="48" fill="none" stroke="var(--ring-track)" stroke-width="6"/>' +
+        '<circle id="mx-hero-ring" cx="54" cy="54" r="48" fill="none" stroke="url(#mx-hero-ring-g)" stroke-width="6" stroke-linecap="round" stroke-dasharray="' + circ + '" stroke-dashoffset="' + circ + '" transform="rotate(-90 54 54)"/>' +
+      '</svg>' +
+      '<svg class="sticker-badge-svg" viewBox="0 0 64 64" fill="none" aria-hidden="true">' + st.svg + '</svg>' +
+    '</div>' +
+    '<div class="hero-sticker-meta">' +
+      '<div class="sticker-eyebrow">Chapter Sticker \u8ab2\u984c\u8cbc\u7d19</div>' +
+      '<div class="sticker-title">' + st.en + '<span>' + st.zh + '</span></div>' +
+      '<span class="sticker-state-pill" id="mx-sticker-pill">0 / 0 Checks &middot; +25 XP/\u984c</span>' +
+    '</div>');
+  bento.appendChild(mainCard);
+  bento.appendChild(stickerCard);
+  if (obj){
+    var nObj = MX.qa('li', obj).length;
+    var drawer = MX.el('details', { 'class': 'obj-drawer', id: 'mx-obj-drawer' });
+    drawer.open = window.innerWidth >= 720;
+    drawer.appendChild(MX.el('summary', null,
+      '<span>Learning Objectives \u5b78\u7fd2\u76ee\u6a19 (' + nObj + ')</span><span class="obj-toggle" aria-hidden="true"></span>'));
+    drawer.appendChild(obj);
+    bento.appendChild(drawer);
+  }
+  wrap.appendChild(bento);
+  syncTopHeight();
+  var hdr = MX.q('header.top');
+  if (hdr && window.ResizeObserver){
+    var hro = new ResizeObserver(syncTopHeight);
+    hro.observe(hdr);
+  }
+  window.addEventListener('resize', syncTopHeight);
+};
 
 /* ---- quick-check quiz ----
    MX.quiz('q1-2a', [ item, ... ])  renders into <div data-quiz="q1-2a"></div>
@@ -936,18 +1377,20 @@ MX.quiz = function(id, items){
   var box = MX.q('[data-quiz="' + id + '"]');
   if (!box){ showErr('Quiz container missing: ' + id); return; }
   box.classList.add('quiz');
-  box.appendChild(MX.el('div', { 'class': 'quiz-head' }, '&#10003; Quick Check'));
+  box.appendChild(MX.el('div', { 'class': 'quiz-head' },
+    '<span>&#10003; Quick Check \u5373\u6642\u6e2c\u9a57</span>' +
+    '<span class="quiz-xp-note">+25 XP / \u984c &middot; \u7b54\u932f\u4e0d\u6263\u5206\uff0c\u653e\u5fc3\u63a2\u7d22\uff01</span>'));
   items.forEach(function(it, i){
     var qid = id + '-' + (i + 1);
     var card = MX.el('div', { 'class': 'q-item', 'data-qid': qid });
     var lv = it.level ? '<span class="lv lv' + it.level + '">Level ' + it.level + '</span>' : '';
     card.innerHTML = '<div class="q-top"><span class="q-no">Q' + (i + 1) + '</span>' + lv + '</div><div class="q-text">' + it.question_html + '</div>';
     var fb = MX.el('div', { 'class': 'q-fb', 'aria-live': 'polite' }); fb.hidden = true;
-    var sol = MX.el('div', { 'class': 'q-sol' }, '<b>Solution</b><div>' + (it.solution_html || '') + '</div>'); sol.hidden = true;
-    var showBtn = MX.el('button', { 'class': 'btn ghost sm q-show', type: 'button' }, 'Show solution'); showBtn.hidden = true;
+    var sol = MX.el('div', { 'class': 'q-sol' }, '<b>Solution \u984c\u89e3</b><div>' + (it.solution_html || '') + '</div>'); sol.hidden = true;
+    var showBtn = MX.el('button', { 'class': 'btn ghost sm q-show', type: 'button' }, 'Show solution \u986f\u793a\u984c\u89e3'); showBtn.hidden = true;
     showBtn.addEventListener('click', function(){ sol.hidden = false; showBtn.hidden = true; });
-    function win(){ card.classList.add('answered'); fb.hidden = false; fb.className = 'q-fb ok'; fb.innerHTML = '&#10004; Correct!'; sol.hidden = false; showBtn.hidden = true; MX.markDone(qid); }
-    function lose(msg){ fb.hidden = false; fb.className = 'q-fb bad'; fb.innerHTML = msg || '&#10008; Not quite &mdash; try again.'; if (sol.hidden) showBtn.hidden = false; }
+    function win(){ card.classList.add('answered'); fb.hidden = false; fb.className = 'q-fb ok'; fb.innerHTML = '&#10004; Correct! \u7b54\u5c0d\u4e86\uff01 (+25 XP)'; sol.hidden = false; showBtn.hidden = true; MX.markDone(qid); }
+    function lose(msg){ fb.hidden = false; fb.className = 'q-fb bad'; fb.innerHTML = msg || '&#10008; Not quite &mdash; try again. \u518d\u8a66\u4e00\u6b21\uff0c\u7b54\u932f\u4e0d\u6263\u5206\u3002'; if (sol.hidden) showBtn.hidden = false; }
     if (it.options){
       var opts = MX.el('div', { 'class': 'q-opts' });
       it.options.forEach(function(o, j){
@@ -1079,28 +1522,59 @@ MX.navInit = function(){
     ents.forEach(function(en){
       if (en.isIntersecting){
         MX.qa('a', nav).forEach(function(a){ a.classList.remove('on'); });
-        var a = links[en.target.id]; if (a){ a.classList.add('on'); if (a.scrollIntoView && nav.scrollWidth > nav.clientWidth) nav.scrollLeft = a.offsetLeft - 40; }
+        var a = links[en.target.id]; if (a){ a.classList.add('on'); if (a.scrollIntoView && nav.scrollWidth > nav.clientWidth) nav.scrollLeft = Math.max(0, a.offsetLeft - 40); }
       }
     });
   }, { rootMargin: '-30% 0px -60% 0px' });
   secs.forEach(function(s){ io.observe(s); });
 };
 
+/* ---- projector high-contrast mode + font size sync ---- */
+var curFsPct = 100;
+function syncProjector(pct){
+  var pref = null;
+  try { if (store) pref = store.getItem('f2math:projector'); } catch (e) {}
+  var on = (pref === '1') || (pref !== '0' && pct >= 125);
+  if (on) document.documentElement.setAttribute('data-projector', '1');
+  else document.documentElement.removeAttribute('data-projector');
+  var pb = document.getElementById('mx-proj');
+  if (pb) pb.setAttribute('aria-pressed', on ? 'true' : 'false');
+  syncTopHeight();
+}
+function projectorInit(){
+  var tools = MX.q('.top .tools');
+  if (tools && !document.getElementById('mx-proj')){
+    var btn = MX.el('button', { 'class': 'btn ghost sm', type: 'button', id: 'mx-proj', 'aria-pressed': 'false', title: 'High-contrast projector mode' }, 'Projector \u6295\u5f71');
+    var themeBtn = document.getElementById('mx-theme');
+    if (themeBtn && themeBtn.parentNode === tools) tools.insertBefore(btn, themeBtn);
+    else tools.appendChild(btn);
+    btn.addEventListener('click', function(){
+      var next = document.documentElement.getAttribute('data-projector') !== '1';
+      try { if (store) store.setItem('f2math:projector', next ? '1' : '0'); } catch (e) {}
+      syncProjector(curFsPct);
+    });
+  }
+}
+
 /* ---- font size (projector mode, respects OS root font scale via %) ---- */
 function fontInit(){
-  var pct = 100;
-  try { if (store && store.getItem('f2math:fsPct')) pct = parseFloat(store.getItem('f2math:fsPct')) || 100; } catch (e) {}
-  function apply(){ document.documentElement.style.fontSize = pct + '%'; }
+  curFsPct = 100;
+  try { if (store && store.getItem('f2math:fsPct')) curFsPct = MX.clamp(parseFloat(store.getItem('f2math:fsPct')) || 100, 75, 175); } catch (e) {}
+  function apply(){
+    document.documentElement.style.fontSize = curFsPct + '%';
+    syncProjector(curFsPct);
+  }
   apply();
   MX.qa('[data-fs]').forEach(function(b){
     b.addEventListener('click', function(){
-      pct = MX.clamp(pct + 12.5 * parseInt(b.getAttribute('data-fs'), 10), 75, 175); apply();
-      try { if (store) store.setItem('f2math:fsPct', String(pct)); } catch (e) {}
+      curFsPct = MX.clamp(curFsPct + 12.5 * parseInt(b.getAttribute('data-fs'), 10), 75, 175);
+      apply();
+      try { if (store) store.setItem('f2math:fsPct', String(curFsPct)); } catch (e) {}
     });
   });
 }
 
-/* ---- theme toggle (syncs meta[name="color-scheme"] and localStorage) ---- */
+/* ---- theme toggle (syncs meta[name="color-scheme"], data-theme and localStorage) ---- */
 function themeInit(){
   var btn = document.getElementById('mx-theme');
   var meta = MX.q('meta[name="color-scheme"]');
@@ -1111,6 +1585,8 @@ function themeInit(){
   if (modes.indexOf(cur) < 0) cur = 'light dark';
   function apply(){
     meta.setAttribute('content', cur);
+    if (cur === 'light dark') document.documentElement.removeAttribute('data-theme');
+    else document.documentElement.setAttribute('data-theme', cur);
     btn.textContent = labels[cur];
   }
   apply();
@@ -1121,12 +1597,49 @@ function themeInit(){
   });
 }
 
+/* ---- accessible toggle state sync inside .explore ---- */
+function a11yToggleInit(){
+  var sel = '.explore .chip, .explore .op, .explore .int-btn, .explore .ctl-btn, .explore .ctl-ghost, .explore .seg button';
+  function syncAll(){
+    MX.qa(sel).forEach(function(b){
+      var pressed = b.classList.contains('on') || b.classList.contains('active') || b.classList.contains('sel');
+      b.setAttribute('aria-pressed', pressed ? 'true' : 'false');
+    });
+  }
+  syncAll();
+  MX.qa('.explore').forEach(function(ex){
+    ex.addEventListener('click', function(e){
+      var t = e.target;
+      while (t && t !== ex){
+        if (t.tagName === 'BUTTON'){ setTimeout(syncAll, 0); break; }
+        t = t.parentNode;
+      }
+    });
+  });
+}
+
+MX.heroInit();
 MX.navInit();
+projectorInit();
 fontInit();
 themeInit();
 document.addEventListener('DOMContentLoaded', function(){
+  MX.qa('main table').forEach(function(tbl){
+    var p = tbl.parentNode, skip = false;
+    while (p && p.nodeType === 1){
+      if (p.classList && (p.classList.contains('table-scroll') || p.classList.contains('tbl-wrap') || p.classList.contains('readout'))){ skip = true; break; }
+      p = p.parentNode;
+    }
+    if (!skip && tbl.parentNode){
+      var wrap = MX.el('div', { 'class': 'table-scroll' });
+      tbl.parentNode.insertBefore(wrap, tbl);
+      wrap.appendChild(tbl);
+    }
+  });
+  a11yToggleInit();
   MX.ggbInit();
   updateProgress();
+  syncTopHeight();
   document.body.setAttribute('data-mx-ready', '1');
 });
 })();
@@ -1654,14 +2167,47 @@ function ex52c(){
   var nSides = 5;
   var pts = [];
   var cx = 300, cy = 162, rad = 112;
+  var showDiags = false;
 
   var poly = MX.svg('polygon', { fill: '#f5f3ff', 'fill-opacity': 0.75, stroke: '#1e293b', 'stroke-width': 2.2 }, svg);
+  var diagGroup = MX.svg('g', {}, svg);
   var arcGroup = MX.svg('g', {}, svg);
   var lblGroup = MX.svg('g', {}, svg);
   var handleGroup = MX.svg('g', {}, svg);
   var out = document.getElementById('ex52c-out');
 
   var names = { 3: 'Triangle', 4: 'Quadrilateral', 5: 'Pentagon', 6: 'Hexagon', 8: 'Octagon' };
+
+  function pointInPoly(px, py){
+    var inside = false;
+    for (var i = 0, j = pts.length - 1; i < pts.length; j = i++){
+      var xi = pts[i].x, yi = pts[i].y, xj = pts[j].x, yj = pts[j].y;
+      var inter = ((yi > py) !== (yj > py)) && (px < (xj - xi) * (py - yi) / ((yj - yi) || 1e-9) + xi);
+      if (inter) inside = !inside;
+    }
+    return inside;
+  }
+
+  function segProperCross(a, b, c, d){
+    function cross(p, q, r){ return (q.x - p.x) * (r.y - p.y) - (q.y - p.y) * (r.x - p.x); }
+    var d1 = cross(c, d, a), d2 = cross(c, d, b), d3 = cross(a, b, c), d4 = cross(a, b, d);
+    return ((d1 > 1e-4 && d2 < -1e-4) || (d1 < -1e-4 && d2 > 1e-4)) &&
+           ((d3 > 1e-4 && d4 < -1e-4) || (d3 < -1e-4 && d4 > 1e-4));
+  }
+
+  function diagIsInside(i, j){
+    var A = pts[i], B = pts[j], n = pts.length;
+    var ts = [0.2, 0.5, 0.8];
+    for (var m = 0; m < ts.length; m++){
+      if (!pointInPoly(A.x + (B.x - A.x) * ts[m], A.y + (B.y - A.y) * ts[m])) return false;
+    }
+    for (var e = 0; e < n; e++){
+      var e2 = (e + 1) % n;
+      if (e === i || e === j || e2 === i || e2 === j) continue;
+      if (segProperCross(A, B, pts[e], pts[e2])) return false;
+    }
+    return true;
+  }
 
   function setRegular(n){
     nSides = n;
@@ -1765,12 +2311,37 @@ function ex52c(){
     var isEquiang = angs.every(function(a){ return Math.abs(a - targetA) < 2.2; });
     var isReg = isEquilat && isEquiang && !hasReflex;
 
+    MX.clear(diagGroup);
+    var diagTotal = (n * (n - 3)) / 2;
+    var extCount = 0;
+    if (showDiags){
+      for (var d1 = 0; d1 < n; d1++){
+        for (var d2 = d1 + 2; d2 < n; d2++){
+          if (d1 === 0 && d2 === n - 1) continue;
+          var inside = diagIsInside(d1, d2);
+          if (!inside) extCount++;
+          MX.svg('line', {
+            x1: pts[d1].x, y1: pts[d1].y, x2: pts[d2].x, y2: pts[d2].y,
+            stroke: inside ? '#0284c7' : '#dc2626',
+            'stroke-width': inside ? 1.8 : 2.1,
+            'stroke-dasharray': inside ? '5,4' : '4,3',
+            'stroke-opacity': inside ? 0.8 : 0.9
+          }, diagGroup);
+        }
+      }
+    }
+
+    var diagHtml = showDiags
+      ? ('<tr><th>Diagonals</th><td>' + diagTotal + ' total' + (extCount > 0 ? ' (<span class="bad-text">' + extCount + ' outside</span>)' : ' (all inside)') + '</td></tr>')
+      : ('<tr><th>Diagonals</th><td>' + diagTotal + ' (toggle above to view)</td></tr>');
+
     out.innerHTML = '<table>' +
       '<tr><th>Polygon</th><td>' + n + '-sided (<b>' + (names[n] || n + '-gon') + '</b>)</td></tr>' +
       '<tr><th>Shape</th><td>' + (hasReflex ? '<span class="badge-bad">Concave (凹多邊形)</span>' : '<span class="badge-ok">Convex (凸多邊形)</span>') + '</td></tr>' +
       '<tr><th>Equilateral?</th><td>' + (isEquilat ? '<span class="badge-ok">Yes</span>' : 'No') + '</td></tr>' +
       '<tr><th>Equiangular?</th><td>' + (isEquiang ? '<span class="badge-ok">Yes</span>' : 'No') + '</td></tr>' +
       '<tr><th>Regular?</th><td>' + (isReg ? '<span class="badge-ok">Regular polygon</span>' : 'No') + '</td></tr>' +
+      diagHtml +
       '</table>';
   }
 
@@ -1792,6 +2363,14 @@ function ex52c(){
     b.addEventListener('click', function(){ setPreset(it.id); });
     pBar.appendChild(b);
   });
+
+  var ctl52c = document.getElementById('ex52c-ctl');
+  var diagLbl = MX.el('label', { 'class': 'chk-pill' });
+  var diagChk = MX.el('input', { type: 'checkbox', id: 'ex52c-diag' });
+  diagChk.addEventListener('change', function(){ showDiags = diagChk.checked; draw(); });
+  diagLbl.appendChild(diagChk);
+  diagLbl.appendChild(document.createTextNode('Show diagonals'));
+  ctl52c.appendChild(diagLbl);
 
   setRegular(5);
 }
@@ -2311,6 +2890,884 @@ function ex54c(){
   draw();
 }
 
+/* ---------- Custom Applet 5.3A: Virtual Ruler & Set-Square Sliding Lab ---------- */
+function app53a(){
+  var svg = document.getElementById('app53a-svg');
+  var mode = 'para';
+  var P = { x: 350, y: 112 };
+  var slide = 18;
+  var drawn = false;
+  var drawnCoord = 0;
+
+  makeGrid(svg, 600, 280, 40);
+  var gMain = MX.svg('g', {}, svg);
+  var uiLayer = MX.svg('g', {}, svg);
+  var out = document.getElementById('app53a-out');
+  var ctl = document.getElementById('app53a-ctl');
+  var sl = null;
+  var hP = MX.svg('circle', { cx: P.x, cy: P.y, r: 9.5, 'class': 'handle' }, uiLayer);
+  var pTxt = MX.svg('text', { 'class': 'lbl', x: P.x + 13, y: P.y - 6 }, uiLayer);
+  pTxt.textContent = 'P';
+
+  MX.draggable(svg, hP, {
+    constrain: function(x, y){ return { x: MX.clamp(x, 210, 465), y: MX.clamp(y, 99, 195) }; },
+    onMove: function(x, y){ P.x = Math.round(x); P.y = Math.round(y); drawn = false; draw(); }
+  });
+
+  function drawRulerBox(x, y, w, h, vert){
+    MX.svg('rect', { x: x, y: y, width: w, height: h, rx: 3, fill: '#fef3c7', 'fill-opacity': 0.9, stroke: '#b45309', 'stroke-width': 1.6 }, gMain);
+    if (vert){
+      for (var ty = y + 12; ty < y + h - 8; ty += 12){
+        MX.svg('line', { x1: x + w - ((ty - y) % 24 === 12 ? 9 : 5), y1: ty, x2: x + w, y2: ty, stroke: '#92400e', 'stroke-width': 1 }, gMain);
+      }
+    } else {
+      for (var tx = x + 12; tx < x + w - 8; tx += 12){
+        MX.svg('line', { x1: tx, y1: y, x2: tx, y2: y + ((tx - x) % 24 === 12 ? 9 : 5), stroke: '#92400e', 'stroke-width': 1 }, gMain);
+      }
+    }
+  }
+
+  function drawTriangle306090(x1, y1, x2, y2, x3, y3, aligned){
+    var ptsStr = x1 + ',' + y1 + ' ' + x2 + ',' + y2 + ' ' + x3 + ',' + y3;
+    MX.svg('polygon', {
+      points: ptsStr,
+      fill: aligned ? '#a7f3d0' : '#bae6fd',
+      'fill-opacity': 0.52,
+      stroke: aligned ? '#047857' : '#0284c7',
+      'stroke-width': 2
+    }, gMain);
+    var cx = (x1 + x2 + x3) / 3, cy = (y1 + y2 + y3) / 3;
+    var hPts = [x1, y1, x2, y2, x3, y3];
+    var inner = [];
+    for (var i = 0; i < 3; i++){
+      var ix = hPts[2 * i] * 0.56 + cx * 0.44;
+      var iy = hPts[2 * i + 1] * 0.56 + cy * 0.44;
+      inner.push(ix.toFixed(1) + ',' + iy.toFixed(1));
+    }
+    MX.svg('polygon', { points: inner.join(' '), fill: '#ffffff', 'fill-opacity': 0.72, stroke: '#0284c7', 'stroke-width': 1 }, gMain);
+  }
+
+  function buildControls(){
+    MX.clear(ctl);
+    if (mode === 'para'){
+      sl = MX.slider(ctl, {
+        label: 'Slide up:', min: 0, max: 125, step: 1, value: slide,
+        format: function(v){ return v + ' px'; },
+        onInput: function(v){ slide = v; draw(); },
+        silent: true
+      });
+    } else {
+      sl = MX.slider(ctl, {
+        label: 'Slide along EF:', min: 100, max: 480, step: 1, value: slide,
+        format: function(v){ return (v - 100) + ' px'; },
+        onInput: function(v){ slide = v; draw(); },
+        silent: true
+      });
+    }
+    var drawBtn = MX.el('button', { 'class': 'btn sm', type: 'button' }, 'Draw Line');
+    var rstBtn = MX.el('button', { 'class': 'btn ghost sm', type: 'button' }, 'Reset Slide');
+    var newBtn = MX.el('button', { 'class': 'btn ghost sm', type: 'button' }, 'New Target P');
+
+    drawBtn.addEventListener('click', function(){
+      drawn = true;
+      drawnCoord = mode === 'para' ? (224 - slide) : slide;
+      if (mode === 'para' && Math.abs(drawnCoord - P.y) <= 3) drawnCoord = P.y;
+      if (mode === 'perp' && Math.abs(drawnCoord - P.x) <= 3) drawnCoord = P.x;
+      draw();
+    });
+    rstBtn.addEventListener('click', function(){
+      drawn = false;
+      slide = mode === 'para' ? 0 : 140;
+      sl.value = slide; sl.refresh();
+    });
+    newBtn.addEventListener('click', function(){
+      drawn = false;
+      P.x = 215 + Math.round(Math.random() * 235);
+      P.y = 99 + Math.round(Math.random() * 96);
+      draw();
+    });
+
+    ctl.appendChild(drawBtn);
+    ctl.appendChild(rstBtn);
+    ctl.appendChild(newBtn);
+  }
+
+  function draw(){
+    MX.clear(gMain);
+    var baseY = 224;
+    var lbl1 = mode === 'para' ? 'A' : 'E', lbl2 = mode === 'para' ? 'B' : 'F';
+    var lblY = mode === 'para' ? (baseY + 20) : (baseY - 8);
+
+    MX.svg('line', { x1: 60, y1: baseY, x2: 550, y2: baseY, stroke: '#1e293b', 'stroke-width': 2.6 }, gMain);
+    MX.svg('circle', { cx: 105, cy: baseY, r: 3.8, fill: '#1e293b' }, gMain);
+    MX.svg('circle', { cx: 505, cy: baseY, r: 3.8, fill: '#1e293b' }, gMain);
+    var t1 = MX.svg('text', { 'class': 'lbl', x: 96, y: lblY }, gMain); t1.textContent = lbl1;
+    var t2 = MX.svg('text', { 'class': 'lbl', x: 500, y: lblY }, gMain); t2.textContent = lbl2;
+
+    var aligned = false;
+    var errPx = 0;
+
+    if (mode === 'para'){
+      var edgeY = baseY - slide;
+      errPx = Math.abs(edgeY - P.y);
+      aligned = errPx <= 3;
+
+      drawRulerBox(146, 20, 26, 240, true);
+      var rLab = MX.svg('text', { 'class': 'lbl-s', x: 142, y: 274, 'text-anchor': 'end' }, gMain);
+      rLab.textContent = 'Locked ruler';
+
+      drawTriangle306090(172, edgeY, 337, edgeY, 172, edgeY - 95, aligned);
+      MX.svg('line', { x1: 172, y1: edgeY, x2: 337, y2: edgeY, stroke: aligned ? '#047857' : '#0284c7', 'stroke-width': 3 }, gMain);
+
+      if (drawn){
+        var okLine = Math.abs(drawnCoord - P.y) <= 3;
+        MX.svg('line', {
+          x1: 60, y1: drawnCoord, x2: 550, y2: drawnCoord,
+          stroke: okLine ? '#047857' : '#d97706',
+          'stroke-width': 2.6,
+          'stroke-dasharray': okLine ? 'none' : '6,4'
+        }, gMain);
+        if (okLine){
+          MX.svg('polyline', { points: '130,' + (baseY - 6) + ' 140,' + baseY + ' 130,' + (baseY + 6), fill: 'none', stroke: '#047857', 'stroke-width': 2.2 }, gMain);
+          MX.svg('polyline', { points: '130,' + (drawnCoord - 6) + ' 140,' + drawnCoord + ' 130,' + (drawnCoord + 6), fill: 'none', stroke: '#047857', 'stroke-width': 2.2 }, gMain);
+          var tC = MX.svg('text', { 'class': 'lbl', x: 96, y: drawnCoord - 8 }, gMain); tC.textContent = 'C';
+          var tD = MX.svg('text', { 'class': 'lbl', x: 500, y: drawnCoord - 8 }, gMain); tD.textContent = 'D';
+        }
+      }
+    } else {
+      var edgeX = slide;
+      errPx = Math.abs(edgeX - P.x);
+      aligned = errPx <= 3;
+
+      drawRulerBox(75, baseY, 470, 26, false);
+      var rLab2 = MX.svg('text', { 'class': 'lbl-s', x: 75, y: baseY + 42, 'text-anchor': 'start' }, gMain);
+      rLab2.textContent = 'Locked ruler along EF';
+
+      drawTriangle306090(edgeX, baseY, edgeX + 106, baseY, edgeX, baseY - 184, aligned);
+      MX.svg('line', { x1: edgeX, y1: baseY, x2: edgeX, y2: baseY - 184, stroke: aligned ? '#047857' : '#0284c7', 'stroke-width': 3 }, gMain);
+
+      if (drawn){
+        var okPerp = Math.abs(drawnCoord - P.x) <= 3;
+        MX.svg('line', {
+          x1: drawnCoord, y1: 28, x2: drawnCoord, y2: 262,
+          stroke: okPerp ? '#047857' : '#d97706',
+          'stroke-width': 2.6,
+          'stroke-dasharray': okPerp ? 'none' : '6,4'
+        }, gMain);
+        MX.svg('rect', { x: drawnCoord, y: baseY - 13, width: 13, height: 13, fill: 'none', stroke: '#dc2626', 'stroke-width': 2 }, gMain);
+        if (okPerp){
+          var tG = MX.svg('text', { 'class': 'lbl', x: drawnCoord + 8, y: 40 }, gMain); tG.textContent = 'G';
+          var tH = MX.svg('text', { 'class': 'lbl', x: drawnCoord + 8, y: 266 }, gMain); tH.textContent = 'H';
+        }
+      }
+    }
+
+    MX.attr(hP, { cx: P.x, cy: P.y });
+    MX.attr(pTxt, { x: P.x + 13, y: P.y - 6 });
+
+    var statusHtml = '';
+    if (drawn){
+      var hit = mode === 'para' ? (Math.abs(drawnCoord - P.y) <= 3) : (Math.abs(drawnCoord - P.x) <= 3);
+      if (hit){
+        statusHtml = mode === 'para'
+          ? '<span class="badge-ok">Aligned!</span> <span class="math"><i>AB</i> &#8741; <i>CD</i></span> passes through <span class="math"><i>P</i></span> (angle difference: 0&deg;).'
+          : '<span class="badge-ok">Aligned!</span> <span class="math"><i>EF</i> &perp; <i>GH</i></span> (90&deg;) passes through <span class="math"><i>P</i></span>.';
+      } else {
+        var miss = Math.round(mode === 'para' ? Math.abs(drawnCoord - P.y) : Math.abs(drawnCoord - P.x));
+        statusHtml = '<span class="badge-warn">Missed <i>P</i> by ' + miss + ' px</span> &mdash; slide the set square until its edge touches <span class="math"><i>P</i></span>, then click Draw Line.';
+      }
+    } else if (aligned){
+      statusHtml = '<span class="badge-ok">Edge aligned with <i>P</i>!</span> Click <b>Draw Line</b>.';
+    } else {
+      statusHtml = 'Slide until edge reaches <span class="math"><i>P</i></span> (' + Math.round(errPx) + ' px away).';
+    }
+
+    out.innerHTML = '<table>' +
+      '<tr><th>Goal</th><td>' + (mode === 'para' ? 'Construct <span class="math"><i>CD</i> &#8741; <i>AB</i></span> through <span class="math"><i>P</i></span>' : 'Construct <span class="math"><i>GH</i> &perp; <i>EF</i></span> through <span class="math"><i>P</i></span>') + '</td></tr>' +
+      '<tr><th>Status</th><td>' + statusHtml + '</td></tr>' +
+      '</table>';
+  }
+
+  makeModes(document.getElementById('app53a-modes'), [
+    { id: 'para', label: 'Parallel (AB \u2225 CD)' },
+    { id: 'perp', label: 'Perpendicular (EF \u22A5 GH)' }
+  ], 'para', function(m){
+    mode = m;
+    drawn = false;
+    slide = mode === 'para' ? 18 : 140;
+    buildControls();
+    draw();
+  });
+
+  buildControls();
+  draw();
+}
+
+/* ---------- Custom Applet 5.3C: Virtual Compass Segment Copier ---------- */
+function app53c(){
+  var svg = document.getElementById('app53c-svg');
+  var gMain = MX.svg('g', {}, svg);
+  var uiLayer = MX.svg('g', {}, svg);
+  var ctl = document.getElementById('app53c-ctl');
+  var out = document.getElementById('app53c-out');
+
+  var A = { x: 95, y: 68 };
+  var B = { x: 255, y: 58 };
+  var C = { x: 95, y: 175 };
+  var step = 0; // 0: click A, 1: click B to lock r, 2: click C to place compass, 3: swing arc, 4: verified
+  var swingDeg = -28;
+  var arcSwept = false;
+  var verified = false;
+  var PX_PER_CM = 40;
+  var swingSl = null;
+  var dragPen = MX.svg('circle', { cx: 0, cy: 0, r: 10, 'class': 'handle', display: 'none' }, uiLayer);
+
+  MX.draggable(svg, dragPen, {
+    constrain: function(x, y){
+      var rAB = MX.dist(A, B);
+      var ang = MX.clamp(MX.deg(Math.atan2(y - C.y, x - C.x)), -30, 20);
+      return { x: C.x + rAB * Math.cos(MX.rad(ang)), y: C.y + rAB * Math.sin(MX.rad(ang)), _ang: ang };
+    },
+    onMove: function(x, y){
+      swingDeg = Math.round(MX.clamp(MX.deg(Math.atan2(y - C.y, x - C.x)), -30, 20));
+      if (swingDeg >= 0){
+        if (!arcSwept){ arcSwept = true; buildControls(); }
+      }
+      if (swingSl){
+        swingSl.value = swingDeg;
+        var outEl = swingSl.parentNode && swingSl.parentNode.querySelector('.sl-val');
+        if (outEl) outEl.innerHTML = swingDeg + '&deg;';
+      }
+      draw();
+    }
+  });
+
+  function randomizeSegment(){
+    var len = 110 + Math.round(Math.random() * 100);
+    var tilt = (-14 + Math.random() * 28) * Math.PI / 180;
+    A = { x: 85 + Math.round(Math.random() * 35), y: 66 + Math.round(Math.random() * 18) };
+    B = { x: Math.round(A.x + len * Math.cos(tilt)), y: Math.round(A.y + len * Math.sin(tilt)) };
+    step = 0;
+    swingDeg = -28;
+    arcSwept = false;
+    verified = false;
+    buildControls();
+    draw();
+  }
+
+  function drawCompassesShape(nx, ny, px, py, locked){
+    var mx = (nx + px) / 2, my = Math.min(nx === px ? ny : (ny + py) / 2, ny, py) - 54;
+    if (my < 14) my = 14;
+    MX.svg('line', { x1: mx, y1: my, x2: nx, y2: ny, stroke: '#475569', 'stroke-width': 3, 'stroke-linecap': 'round' }, gMain);
+    MX.svg('line', { x1: mx, y1: my, x2: px, y2: py, stroke: locked ? '#047857' : '#2563eb', 'stroke-width': 3, 'stroke-linecap': 'round' }, gMain);
+    MX.svg('circle', { cx: mx, cy: my, r: 5, fill: '#1e293b' }, gMain);
+    MX.svg('circle', { cx: nx, cy: ny, r: 4, fill: '#dc2626' }, gMain);
+    MX.svg('circle', { cx: px, cy: py, r: 4, fill: '#2563eb' }, gMain);
+  }
+
+  function buildControls(){
+    MX.clear(ctl);
+    if (step >= 3){
+      swingSl = MX.slider(ctl, {
+        label: 'Swing arc:', min: -30, max: 20, step: 1, value: swingDeg,
+        format: function(v){ return v + '&deg;'; },
+        onInput: function(v){
+          swingDeg = v;
+          if (v >= 0) arcSwept = true;
+          draw();
+        },
+        silent: true
+      });
+    }
+    if (arcSwept){
+      var chkBtn = MX.el('button', { 'class': 'btn sm', type: 'button' }, 'Verify CD = AB');
+      chkBtn.addEventListener('click', function(){ verified = true; draw(); });
+      ctl.appendChild(chkBtn);
+    }
+    var rstBtn = MX.el('button', { 'class': 'btn ghost sm', type: 'button' }, 'Reset');
+    var rndBtn = MX.el('button', { 'class': 'btn ghost sm', type: 'button' }, 'New Random Segment');
+    rstBtn.addEventListener('click', function(){
+      step = 0; swingDeg = -28; arcSwept = false; verified = false;
+      buildControls(); draw();
+    });
+    rndBtn.addEventListener('click', randomizeSegment);
+    ctl.appendChild(rstBtn);
+    ctl.appendChild(rndBtn);
+  }
+
+  function draw(){
+    MX.clear(gMain);
+    makeGrid(gMain, 600, 260, 40);
+    var rAB = MX.dist(A, B);
+
+    // Given segment AB
+    MX.svg('line', { x1: A.x, y1: A.y, x2: B.x, y2: B.y, stroke: '#1e293b', 'stroke-width': 3, 'stroke-linecap': 'round' }, gMain);
+    var lA = MX.svg('text', { 'class': 'lbl', x: A.x - 18, y: A.y - 12 }, gMain); lA.textContent = 'A';
+    var lB = MX.svg('text', { 'class': 'lbl', x: B.x + 8, y: B.y - 8 }, gMain); lB.textContent = 'B';
+
+    // Ray CX
+    MX.svg('line', { x1: C.x, y1: C.y, x2: 545, y2: C.y, stroke: '#64748b', 'stroke-width': 2.2 }, gMain);
+    MX.svg('polygon', { fill: '#64748b', points: arrowPoints(549, C.y, 0, 10) }, gMain);
+    var lC = MX.svg('text', { 'class': 'lbl', x: C.x - 14, y: C.y + 22 }, gMain); lC.textContent = 'C';
+    var lX = MX.svg('text', { 'class': 'lbl', x: 538, y: C.y + 22 }, gMain); lX.textContent = 'X';
+
+    // Highlight clickable targets per step
+    var dotA = MX.svg('circle', { cx: A.x, cy: A.y, r: step === 0 ? 11 : 5, fill: step === 0 ? '#7c3aed' : '#1e293b', 'fill-opacity': step === 0 ? 0.25 : 1, stroke: step === 0 ? '#7c3aed' : 'none', 'stroke-width': 2, style: step === 0 ? 'cursor:pointer' : '' }, gMain);
+    var dotB = MX.svg('circle', { cx: B.x, cy: B.y, r: step === 1 ? 11 : 5, fill: step === 1 ? '#7c3aed' : '#1e293b', 'fill-opacity': step === 1 ? 0.25 : 1, stroke: step === 1 ? '#7c3aed' : 'none', 'stroke-width': 2, style: step === 1 ? 'cursor:pointer' : '' }, gMain);
+    var dotC = MX.svg('circle', { cx: C.x, cy: C.y, r: step === 2 ? 11 : 5, fill: step === 2 ? '#7c3aed' : '#1e293b', 'fill-opacity': step === 2 ? 0.25 : 1, stroke: step === 2 ? '#7c3aed' : 'none', 'stroke-width': 2, style: step === 2 ? 'cursor:pointer' : '' }, gMain);
+
+    if (step === 0){
+      MX.attr(dragPen, { display: 'none' });
+      MX.svg('circle', { cx: A.x, cy: A.y, r: 4.5, fill: '#7c3aed', 'pointer-events': 'none' }, gMain);
+      var h0 = MX.svg('text', { 'class': 'lbl-s', x: A.x + 14, y: A.y + 18, fill: '#6d28d9', 'font-weight': '700' }, gMain);
+      h0.textContent = '1. Click A';
+      dotA.addEventListener('click', function(){ step = 1; draw(); });
+    } else if (step === 1){
+      MX.attr(dragPen, { display: 'none' });
+      MX.svg('circle', { cx: A.x, cy: A.y, r: 4.5, fill: '#dc2626' }, gMain);
+      MX.svg('circle', { cx: B.x, cy: B.y, r: 4.5, fill: '#7c3aed', 'pointer-events': 'none' }, gMain);
+      var h1 = MX.svg('text', { 'class': 'lbl-s', x: B.x + 14, y: B.y + 18, fill: '#6d28d9', 'font-weight': '700' }, gMain);
+      h1.textContent = 'Click B to lock r = AB';
+      dotB.addEventListener('click', function(){ step = 2; draw(); });
+    } else if (step === 2){
+      MX.attr(dragPen, { display: 'none' });
+      drawCompassesShape(A.x, A.y, B.x, B.y, true);
+      MX.svg('circle', { cx: C.x, cy: C.y, r: 4.5, fill: '#7c3aed', 'pointer-events': 'none' }, gMain);
+      var h2 = MX.svg('text', { 'class': 'lbl-s', x: C.x + 14, y: C.y - 12, fill: '#6d28d9', 'font-weight': '700' }, gMain);
+      h2.textContent = '2. Click C to place needle';
+      dotC.addEventListener('click', function(){ step = 3; buildControls(); draw(); });
+    } else {
+      var aStart = -30 * Math.PI / 180;
+      var aCur = swingDeg * Math.PI / 180;
+      var pS = { x: C.x + rAB * Math.cos(aStart), y: C.y + rAB * Math.sin(aStart) };
+      var pE = { x: C.x + rAB * Math.cos(aCur), y: C.y + rAB * Math.sin(aCur) };
+      if (swingDeg > -30){
+        MX.svg('path', {
+          d: 'M ' + pS.x + ' ' + pS.y + ' A ' + rAB + ' ' + rAB + ' 0 0 1 ' + pE.x + ' ' + pE.y,
+          fill: 'none', stroke: '#7c3aed', 'stroke-width': 2.2, 'stroke-dasharray': '5,4'
+        }, gMain);
+      }
+      if (arcSwept){
+        var Dx = C.x + rAB;
+        MX.svg('line', { x1: C.x, y1: C.y, x2: Dx, y2: C.y, stroke: verified ? '#047857' : '#2563eb', 'stroke-width': 3.5 }, gMain);
+        MX.svg('circle', { cx: Dx, cy: C.y, r: 5, fill: '#dc2626' }, gMain);
+        var lD = MX.svg('text', { 'class': 'lbl', x: Dx - 5, y: C.y + 22 }, gMain); lD.textContent = 'D';
+      }
+      drawCompassesShape(C.x, C.y, pE.x, pE.y, true);
+      MX.attr(dragPen, { cx: pE.x, cy: pE.y, display: 'inline' });
+    }
+
+    var abCm = MX.num(rAB / PX_PER_CM, 2);
+    var stepText = [
+      '<b>Step 1 of 3:</b> Click point <span class="math"><i>A</i></span> on segment <span class="math"><i>AB</i></span>.',
+      '<b>Step 1 of 3:</b> Click point <span class="math"><i>B</i></span> to lock compass radius <span class="math"><i>r</i> = <i>AB</i></span>.',
+      '<b>Step 2 of 3:</b> Radius locked (<span class="math"><i>r</i> = ' + abCm + ' cm</span>). Click point <span class="math"><i>C</i></span> on ray <span class="math"><i>CX</i></span>.',
+      arcSwept ? '<b>Step 3 of 3:</b> Arc cut ray <span class="math"><i>CX</i></span> at <span class="math"><i>D</i></span>! Click <b>Verify CD = AB</b>.' : '<b>Step 2 of 3:</b> Drag the blue pencil handle (or use the slider) downward across ray <span class="math"><i>CX</i></span> to mark <span class="math"><i>D</i></span>.'
+    ][step];
+
+    var verifyRow = '';
+    if (verified){
+      verifyRow = '<tr><th>Verification</th><td><span class="badge-ok">Exact match!</span> <span class="math"><i>AB</i> = ' + abCm + ' cm</span>, <span class="math"><i>CD</i> = ' + abCm + ' cm</span> (difference = 0.00 cm)</td></tr>';
+    }
+
+    out.innerHTML = '<table>' +
+      '<tr><th>Compass radius</th><td>' + (step >= 2 ? '<span class="math"><i>r</i> = <i>AB</i> = ' + abCm + ' cm</span>' : 'Not locked yet (<span class="math"><i>AB</i> = ' + abCm + ' cm</span>)') + '</td></tr>' +
+      '<tr><th>Instruction</th><td>' + stepText + '</td></tr>' +
+      verifyRow +
+      '</table>';
+  }
+
+  buildControls();
+  draw();
+}
+
+/* ---------- Custom Applet 5.3D: SSS / SAS / ASA Triangle Constructor & Inequality Tester ---------- */
+function app53d(){
+  var svg = document.getElementById('app53d-svg');
+  var mode = 'sss';
+  var cLen = 6, bLen = 4.5, aLen = 5;
+  var angA = 55, angB = 65;
+  var gMain = MX.svg('g', {}, svg);
+  var ctl = document.getElementById('app53d-ctl');
+  var pBar = document.getElementById('app53d-presets');
+  var out = document.getElementById('app53d-out');
+  var SCALE = 33;
+
+  function buildControls(){
+    MX.clear(ctl);
+    MX.clear(pBar);
+    if (mode === 'sss'){
+      var slC = MX.slider(ctl, { label: 'Base c (AB):', min: 3, max: 9, step: 0.5, value: cLen, format: function(v){ return v + ' cm'; }, onInput: function(v){ cLen = v; draw(); }, silent: true });
+      var slB = MX.slider(ctl, { label: 'Side b (AC):', min: 1, max: 9, step: 0.5, value: bLen, format: function(v){ return v + ' cm'; }, onInput: function(v){ bLen = v; draw(); }, silent: true });
+      var slA = MX.slider(ctl, { label: 'Side a (BC):', min: 1, max: 9, step: 0.5, value: aLen, format: function(v){ return v + ' cm'; }, onInput: function(v){ aLen = v; draw(); }, silent: true });
+      [
+        { label: 'Valid (5, 6, 7)', a: 5, b: 6, c: 7 },
+        { label: 'Collinear (4, 5, 9)', a: 4, b: 5, c: 9 },
+        { label: 'Misses (3, 4, 8)', a: 3, b: 4, c: 8 }
+      ].forEach(function(pr){
+        var bt = MX.el('button', { 'class': 'mode-btn', type: 'button' }, pr.label);
+        bt.addEventListener('click', function(){
+          aLen = pr.a; bLen = pr.b; cLen = pr.c;
+          slA.value = aLen; slB.value = bLen; slC.value = cLen;
+          slA.refresh(); slB.refresh(); slC.refresh();
+          draw();
+        });
+        pBar.appendChild(bt);
+      });
+    } else if (mode === 'sas'){
+      MX.slider(ctl, { label: 'Base c (AB):', min: 3, max: 9, step: 0.5, value: cLen, format: function(v){ return v + ' cm'; }, onInput: function(v){ cLen = v; draw(); }, silent: true });
+      MX.slider(ctl, { label: 'Angle A:', min: 15, max: 145, step: 5, value: angA, format: function(v){ return v + '&deg;'; }, onInput: function(v){ angA = v; draw(); }, silent: true });
+      MX.slider(ctl, { label: 'Side b (AC):', min: 2, max: 7.5, step: 0.5, value: bLen, format: function(v){ return v + ' cm'; }, onInput: function(v){ bLen = v; draw(); }, silent: true });
+    } else {
+      MX.slider(ctl, { label: 'Side c (AB):', min: 3, max: 9, step: 0.5, value: cLen, format: function(v){ return v + ' cm'; }, onInput: function(v){ cLen = v; draw(); }, silent: true });
+      MX.slider(ctl, { label: 'Angle A:', min: 15, max: 130, step: 5, value: angA, format: function(v){ return v + '&deg;'; }, onInput: function(v){ angA = v; draw(); }, silent: true });
+      MX.slider(ctl, { label: 'Angle B:', min: 15, max: 130, step: 5, value: angB, format: function(v){ return v + '&deg;'; }, onInput: function(v){ angB = v; draw(); }, silent: true });
+    }
+  }
+
+  function drawArcCircle(cx, cy, rPx, stroke){
+    MX.svg('circle', { cx: cx, cy: cy, r: rPx, fill: 'none', stroke: stroke, 'stroke-width': 1.7, 'stroke-dasharray': '5,4', 'stroke-opacity': 0.8 }, gMain);
+  }
+
+  function draw(){
+    MX.clear(gMain);
+    makeGrid(gMain, 600, 280, 33);
+
+    var minX = 0, maxX = cLen, maxY = 0;
+    var eps = 1e-6;
+    var sssValid = false, s1 = 0, s2 = 0, s3 = 0, xOff = 0, yH = 0;
+    var radA = 0, cux = 0, cuy = 0;
+    var rA2 = 0, rB2 = 0, rC3 = 0, bSide = 0, aSide = 0, cux2 = 0, cuy2 = 0;
+
+    if (mode === 'sss'){
+      s1 = aLen + bLen - cLen;
+      s2 = aLen + cLen - bLen;
+      s3 = bLen + cLen - aLen;
+      sssValid = s1 > eps && s2 > eps && s3 > eps;
+      if (sssValid){
+        xOff = (bLen * bLen - aLen * aLen + cLen * cLen) / (2 * cLen);
+        yH = Math.sqrt(Math.max(0, bLen * bLen - xOff * xOff));
+        minX = Math.min(0, xOff);
+        maxX = Math.max(cLen, xOff);
+        maxY = yH;
+      }
+    } else if (mode === 'sas'){
+      radA = MX.rad(angA);
+      cux = bLen * Math.cos(radA);
+      cuy = bLen * Math.sin(radA);
+      minX = Math.min(0, cux);
+      maxX = Math.max(cLen, cux);
+      maxY = cuy;
+    } else {
+      rA2 = MX.rad(angA);
+      rB2 = MX.rad(angB);
+      if (angA + angB < 180){
+        rC3 = MX.rad(180 - angA - angB);
+        bSide = cLen * Math.sin(rB2) / Math.sin(rC3);
+        aSide = cLen * Math.sin(rA2) / Math.sin(rC3);
+        cux2 = bSide * Math.cos(rA2);
+        cuy2 = bSide * Math.sin(rA2);
+        minX = Math.min(0, cux2);
+        maxX = Math.max(cLen, cux2);
+        maxY = cuy2;
+      }
+    }
+
+    var boxW = 564 - 36, boxH = 244 - 28;
+    var scale = Math.min(SCALE, boxW / (maxX - minX || 1), maxY > 0 ? (boxH / maxY) : SCALE);
+    var midX = (minX + maxX) / 2;
+    var Ax = 300 - midX * scale, Bx = Ax + cLen * scale;
+    var baseY = maxY > 0 ? Math.min(244, Math.max(232, 28 + maxY * scale)) : 232;
+    var A = { x: Ax, y: baseY }, B = { x: Bx, y: baseY };
+
+    MX.svg('line', { x1: Ax, y1: baseY, x2: Bx, y2: baseY, stroke: '#1e293b', 'stroke-width': 3 }, gMain);
+    MX.svg('circle', { cx: Ax, cy: baseY, r: 4.5, fill: '#1e293b' }, gMain);
+    MX.svg('circle', { cx: Bx, cy: baseY, r: 4.5, fill: '#1e293b' }, gMain);
+    var lA = MX.svg('text', { 'class': 'lbl', x: Ax - 16, y: baseY + 18 }, gMain); lA.textContent = 'A';
+    var lB = MX.svg('text', { 'class': 'lbl', x: Bx + 6, y: baseY + 18 }, gMain); lB.textContent = 'B';
+    var lSideC = MX.svg('text', { 'class': 'lbl-s', x: (Ax + Bx) / 2, y: baseY + 20, 'text-anchor': 'middle' }, gMain);
+    lSideC.textContent = 'c = ' + cLen + ' cm';
+
+    var statusHtml = '', infoHtml = '';
+
+    if (mode === 'sss'){
+      var rA = bLen * scale, rB = aLen * scale;
+      drawArcCircle(Ax, baseY, rA, '#7c3aed');
+      drawArcCircle(Bx, baseY, rB, '#0f766e');
+
+      if (sssValid){
+        var C = { x: Ax + xOff * scale, y: baseY - yH * scale };
+        MX.svg('polygon', { points: Ax + ',' + baseY + ' ' + Bx + ',' + baseY + ' ' + C.x + ',' + C.y, fill: '#10b981', 'fill-opacity': 0.16, stroke: '#2563eb', 'stroke-width': 2.6 }, gMain);
+        MX.svg('circle', { cx: C.x, cy: C.y, r: 5, fill: '#dc2626' }, gMain);
+        var lC = MX.svg('text', { 'class': 'lbl', x: C.x - 5, y: C.y - 12 }, gMain); lC.textContent = 'C';
+        var Adeg = MX.angle(C, A, B), Bdeg = MX.angle(C, B, A), Cdeg = 180 - Adeg - Bdeg;
+        statusHtml = '<span class="badge-ok">Valid triangle!</span> Arcs intersect at <span class="math"><i>C</i></span>.';
+        infoHtml = '<tr><th>Inequality</th><td><span class="math">' + Math.min(aLen + bLen, aLen + cLen, bLen + cLen) + ' &gt; ' + Math.max(aLen, bLen, cLen) + '</span> (strictly greater)</td></tr>' +
+          '<tr><th>Angles</th><td><span class="math">&ang;<i>A</i> &approx; ' + MX.num(Adeg, 1) + '&deg;</span>, <span class="math">&ang;<i>B</i> &approx; ' + MX.num(Bdeg, 1) + '&deg;</span>, <span class="math">&ang;<i>C</i> &approx; ' + MX.num(Cdeg, 1) + '&deg;</span></td></tr>';
+      } else if (Math.abs(s1) <= eps || Math.abs(s2) <= eps || Math.abs(s3) <= eps){
+        var tx = Math.abs(s1) <= eps ? (Ax + bLen * scale) : (Math.abs(s2) <= eps ? (Ax - bLen * scale) : (Bx + aLen * scale));
+        MX.svg('circle', { cx: tx, cy: baseY, r: 6, fill: '#d97706', stroke: '#fff', 'stroke-width': 2 }, gMain);
+        statusHtml = '<span class="badge-warn">Collinear (cannot form triangle)</span> Arcs touch at 1 point on line <span class="math"><i>AB</i></span>.';
+        var eqTxt = Math.abs(s1) <= eps ? (aLen + ' + ' + bLen + ' = ' + cLen) : (Math.abs(s2) <= eps ? (aLen + ' + ' + cLen + ' = ' + bLen) : (bLen + ' + ' + cLen + ' = ' + aLen));
+        infoHtml = '<tr><th>Inequality</th><td>Sum equals longest side (<span class="math">' + eqTxt + '</span>), so height = 0.</td></tr>';
+      } else {
+        var failTxt = s1 < 0 ? (aLen + ' + ' + bLen + ' = ' + MX.num(aLen + bLen, 1) + ' &lt; ' + cLen)
+          : (s2 < 0 ? (aLen + ' + ' + cLen + ' = ' + MX.num(aLen + cLen, 1) + ' &lt; ' + bLen)
+          : (bLen + ' + ' + cLen + ' = ' + MX.num(bLen + cLen, 1) + ' &lt; ' + aLen));
+        statusHtml = '<span class="badge-bad">No intersection!</span> Arcs do not meet.';
+        infoHtml = '<tr><th>Failed rule</th><td><span class="math">' + failTxt + '</span> &mdash; cannot close a triangle.</td></tr>';
+      }
+    } else if (mode === 'sas'){
+      var rayLen = Math.min(250, Math.max(bLen * scale + 32, 110));
+      MX.svg('line', { x1: Ax, y1: baseY, x2: Ax + rayLen * Math.cos(radA), y2: baseY - rayLen * Math.sin(radA), stroke: '#94a3b8', 'stroke-width': 1.8, 'stroke-dasharray': '5,4' }, gMain);
+      var Csas = { x: Ax + cux * scale, y: baseY - cuy * scale };
+      var arcRsas = Math.min(32, Math.max(12, Math.min(Bx - Ax, bLen * scale) * 0.4));
+      MX.svg('path', { d: MX.arcPath(B, A, Csas, arcRsas), fill: '#7c3aed', 'fill-opacity': 0.22, stroke: '#7c3aed', 'stroke-width': 1.8 }, gMain);
+      MX.svg('polygon', { points: Ax + ',' + baseY + ' ' + Bx + ',' + baseY + ' ' + Csas.x + ',' + Csas.y, fill: '#10b981', 'fill-opacity': 0.16, stroke: '#2563eb', 'stroke-width': 2.6 }, gMain);
+      MX.svg('circle', { cx: Csas.x, cy: Csas.y, r: 5, fill: '#dc2626' }, gMain);
+      var lC2 = MX.svg('text', { 'class': 'lbl', x: Csas.x - 5, y: Csas.y - 12 }, gMain); lC2.textContent = 'C';
+      var sideBC = Math.sqrt(bLen * bLen + cLen * cLen - 2 * bLen * cLen * Math.cos(radA));
+      var angB2 = MX.angle(Csas, B, A), angC2 = 180 - angA - angB2;
+      statusHtml = '<span class="badge-ok">Unique triangle (SAS)</span>';
+      infoHtml = '<tr><th>Computed</th><td><span class="math"><i>BC</i> &approx; ' + MX.num(sideBC, 2) + ' cm</span>, <span class="math">&ang;<i>B</i> &approx; ' + MX.num(angB2, 1) + '&deg;</span>, <span class="math">&ang;<i>C</i> &approx; ' + MX.num(angC2, 1) + '&deg;</span></td></tr>';
+    } else {
+      var dA = { x: Math.cos(rA2), y: -Math.sin(rA2) };
+      var dB = { x: -Math.cos(rB2), y: -Math.sin(rB2) };
+
+      if (angA + angB < 180){
+        var Casa = { x: Ax + cux2 * scale, y: baseY - cuy2 * scale };
+        var rRayA = Math.min(280, Math.max(bSide * scale + 24, 90));
+        var rRayB = Math.min(280, Math.max(aSide * scale + 24, 90));
+        MX.svg('line', { x1: Ax, y1: baseY, x2: Ax + rRayA * dA.x, y2: baseY + rRayA * dA.y, stroke: '#7c3aed', 'stroke-width': 2, 'stroke-dasharray': '5,4' }, gMain);
+        MX.svg('line', { x1: Bx, y1: baseY, x2: Bx + rRayB * dB.x, y2: baseY + rRayB * dB.y, stroke: '#0f766e', 'stroke-width': 2, 'stroke-dasharray': '5,4' }, gMain);
+        var arcRasa = Math.min(28, Math.max(8, (Bx - Ax) * 0.35));
+        MX.svg('path', { d: MX.arcPath(B, A, Casa, arcRasa), fill: '#7c3aed', 'fill-opacity': 0.22, stroke: '#7c3aed', 'stroke-width': 1.6 }, gMain);
+        MX.svg('path', { d: MX.arcPath(Casa, B, A, arcRasa), fill: '#0f766e', 'fill-opacity': 0.22, stroke: '#0f766e', 'stroke-width': 1.6 }, gMain);
+        MX.svg('polygon', { points: Ax + ',' + baseY + ' ' + Bx + ',' + baseY + ' ' + Casa.x + ',' + Casa.y, fill: '#10b981', 'fill-opacity': 0.16, stroke: '#2563eb', 'stroke-width': 2.6 }, gMain);
+        MX.svg('circle', { cx: Casa.x, cy: Casa.y, r: 5, fill: '#dc2626' }, gMain);
+        var lC3 = MX.svg('text', { 'class': 'lbl', x: Casa.x - 5, y: Casa.y - 10 }, gMain); lC3.textContent = 'C';
+        statusHtml = '<span class="badge-ok">Unique triangle (ASA)</span>';
+        infoHtml = '<tr><th>Computed</th><td><span class="math">&ang;<i>C</i> = ' + (180 - angA - angB) + '&deg;</span>, <span class="math"><i>AC</i> &approx; ' + MX.num(bSide, 2) + ' cm</span>, <span class="math"><i>BC</i> &approx; ' + MX.num(aSide, 2) + ' cm</span></td></tr>';
+      } else {
+        MX.svg('line', { x1: Ax, y1: baseY, x2: Ax + 220 * dA.x, y2: baseY + 220 * dA.y, stroke: '#7c3aed', 'stroke-width': 2, 'stroke-dasharray': '5,4' }, gMain);
+        MX.svg('line', { x1: Bx, y1: baseY, x2: Bx + 220 * dB.x, y2: baseY + 220 * dB.y, stroke: '#0f766e', 'stroke-width': 2, 'stroke-dasharray': '5,4' }, gMain);
+        statusHtml = '<span class="badge-bad">Rays do not meet!</span>';
+        infoHtml = '<tr><th>Reason</th><td><span class="math">&ang;<i>A</i> + &ang;<i>B</i> = ' + (angA + angB) + '&deg; &ge; 180&deg;</span>, so the rays are parallel or diverge.</td></tr>';
+      }
+    }
+
+    out.innerHTML = '<table>' +
+      '<tr><th>Result</th><td>' + statusHtml + '</td></tr>' +
+      infoHtml +
+      '</table>';
+  }
+
+  makeModes(document.getElementById('app53d-modes'), [
+    { id: 'sss', label: 'SSS (3 sides)' },
+    { id: 'sas', label: 'SAS (2 sides + inc. \u2220)' },
+    { id: 'asa', label: 'ASA (2 \u2220s + inc. side)' }
+  ], 'sss', function(m){ mode = m; buildControls(); draw(); });
+
+  buildControls();
+  draw();
+}
+
+/* ---------- Custom Applet 5.4A: Interactive 3-D Polyhedra vs Non-Polyhedra Inspector ---------- */
+function app54a(){
+  var svg = document.getElementById('app54a-svg');
+  var solid = 'cuboid';
+  var hl = 'all';
+  var az = 32, el = 24;
+  var quizChoice = null;
+
+  var gMain = MX.svg('g', {}, svg);
+  var ctl = document.getElementById('app54a-ctl');
+  var out = document.getElementById('app54a-out');
+  var chk = document.getElementById('app54a-chk');
+  var slAz = null, slEl = null;
+
+  var INFO = {
+    cuboid:  { name: 'Cuboid (rectangular prism)', poly: true,  flat: 6, curved: 0, edges: '12', verts: 8,  why: 'Bounded entirely by 6 flat rectangular faces.' },
+    prism:   { name: 'Triangular prism',           poly: true,  flat: 5, curved: 0, edges: '9',  verts: 6,  why: 'Bounded entirely by 5 flat polygonal faces (2 triangles + 3 rectangles).' },
+    pyramid: { name: 'Square pyramid',             poly: true,  flat: 5, curved: 0, edges: '8',  verts: 5,  why: 'Bounded entirely by 5 flat polygonal faces (1 square + 4 triangles).' },
+    cyl:     { name: 'Circular cylinder',          poly: false, flat: 2, curved: 1, edges: '2 (curved)', verts: 0, why: 'Has 1 curved lateral surface (and curved circular boundaries), not all flat polygonal faces.' },
+    cone:    { name: 'Circular cone',              poly: false, flat: 1, curved: 1, edges: '1 (curved)', verts: 1, why: 'Has 1 curved lateral surface tapering to an apex.' },
+    sphere:  { name: 'Sphere',                     poly: false, flat: 0, curved: 1, edges: '0', verts: 0,  why: 'Bounded by a single completely curved surface with no flat faces.' }
+  };
+
+  function rotPt(p){
+    var ra = MX.rad(az), re = MX.rad(el);
+    var ca = Math.cos(ra), sa = Math.sin(ra);
+    var ce = Math.cos(re), se = Math.sin(re);
+    var x1 = p[0] * ca + p[2] * sa;
+    var z1 = -p[0] * sa + p[2] * ca;
+    var y1 = p[1];
+    var y2 = y1 * ce - z1 * se;
+    var z2 = y1 * se + z1 * ce;
+    return { x: 290 + x1, y: 142 - y2, z: z2 };
+  }
+
+  function polyData(id){
+    if (id === 'cuboid'){
+      var W = 82, H = 56, D = 54;
+      var V = [[-W,-H,-D],[W,-H,-D],[W,-H,D],[-W,-H,D],[-W,H,-D],[W,H,-D],[W,H,D],[-W,H,D]];
+      var F = [[0,1,2,3],[4,7,6,5],[3,2,6,7],[0,4,5,1],[2,1,5,6],[0,3,7,4]];
+      var E = [[0,1],[1,2],[2,3],[3,0],[4,5],[5,6],[6,7],[7,4],[0,4],[1,5],[2,6],[3,7]];
+      return { V: V, F: F, E: E };
+    }
+    if (id === 'prism'){
+      var r = 74, hp = 68;
+      var Vp = [[0,-hp,-r*0.86],[r*0.95,-hp,r*0.65],[-r*0.95,-hp,r*0.65],[0,hp,-r*0.86],[r*0.95,hp,r*0.65],[-r*0.95,hp,r*0.65]];
+      var Fp = [[0,1,2],[3,5,4],[0,3,4,1],[1,4,5,2],[2,5,3,0]];
+      var Ep = [[0,1],[1,2],[2,0],[3,4],[4,5],[5,3],[0,3],[1,4],[2,5]];
+      return { V: Vp, F: Fp, E: Ep };
+    }
+    var b = 74, hy = 72;
+    var Vs = [[-b,-hy*0.7,-b],[b,-hy*0.7,-b],[b,-hy*0.7,b],[-b,-hy*0.7,b],[0,hy*1.05,0]];
+    var Fs = [[0,1,2,3],[0,4,1],[1,4,2],[2,4,3],[3,4,0]];
+    var Es = [[0,1],[1,2],[2,3],[3,0],[0,4],[1,4],[2,4],[3,4]];
+    return { V: Vs, F: Fs, E: Es };
+  }
+
+  function ptInPoly2D(pt, poly){
+    var inside = false;
+    for (var i = 0, j = poly.length - 1; i < poly.length; j = i++){
+      var xi = poly[i].x, yi = poly[i].y, xj = poly[j].x, yj = poly[j].y;
+      if (((yi > pt.y) !== (yj > pt.y)) && (pt.x < (xj - xi) * (pt.y - yi) / ((yj - yi) || 1e-9) + xi)) inside = !inside;
+    }
+    return inside;
+  }
+
+  function renderCheck(){
+    var d = INFO[solid];
+    var h = '<b>Quick check:</b> Is a <b>' + d.name + '</b> a polyhedron? ';
+    h += '<div class="mode-bar" style="margin:6px 0 2px">';
+    h += '<button type="button" class="mode-btn' + (quizChoice === 'poly' ? ' on' : '') + '" data-ans="poly">Polyhedron</button>';
+    h += '<button type="button" class="mode-btn' + (quizChoice === 'non' ? ' on' : '') + '" data-ans="non">Non-polyhedron</button>';
+    h += '</div>';
+    if (quizChoice !== null){
+      var correct = (quizChoice === 'poly') === d.poly;
+      h += '<div style="margin-top:4px">' + (correct ? '<span class="badge-ok">Correct!</span> ' : '<span class="badge-bad">Not quite.</span> ') + d.why + '</div>';
+    }
+    chk.innerHTML = h;
+    MX.qa('button[data-ans]', chk).forEach(function(b){
+      b.addEventListener('click', function(){ quizChoice = b.getAttribute('data-ans'); renderCheck(); });
+    });
+  }
+
+  function draw(){
+    MX.clear(gMain);
+    var d = INFO[solid];
+    var faceFill = hl === 'flat' ? '#10b981' : (hl === 'curved' ? '#e2e8f0' : '#34d399');
+    var faceOp = hl === 'flat' ? 0.52 : (hl === 'curved' ? 0.25 : 0.36);
+    var curvedFill = hl === 'curved' ? '#7c3aed' : (hl === 'flat' ? '#e2e8f0' : '#38bdf8');
+    var curvedOp = hl === 'curved' ? 0.44 : (hl === 'flat' ? 0.16 : 0.24);
+    var edgeStroke = hl === 'edges' ? '#2563eb' : '#0f172a';
+    var edgeW = hl === 'edges' ? 3.2 : 2;
+
+    if (d.poly){
+      var pd = polyData(solid);
+      var P = pd.V.map(rotPt);
+      var faces = [];
+      for (var i = 0; i < pd.F.length; i++){
+        var f = pd.F[i];
+        var p0 = P[f[0]], p1 = P[f[1]], p2 = P[f[2]];
+        var crossZ = (p1.x - p0.x) * (p2.y - p0.y) - (p1.y - p0.y) * (p2.x - p0.x);
+        var zAvg = 0;
+        for (var k = 0; k < f.length; k++) zAvg += P[f[k]].z;
+        zAvg /= f.length;
+        faces.push({ idx: f, front: crossZ < 0, z: zAvg });
+      }
+      faces.sort(function(a, b){ return a.z - b.z; });
+      faces.forEach(function(fc){
+        if (!fc.front) return;
+        var ptsStr = fc.idx.map(function(v){ return P[v].x.toFixed(1) + ',' + P[v].y.toFixed(1); }).join(' ');
+        MX.svg('polygon', { points: ptsStr, fill: faceFill, 'fill-opacity': faceOp, stroke: 'none' }, gMain);
+      });
+      pd.E.forEach(function(e){
+        var isFront = faces.some(function(fc){ return fc.front && fc.idx.indexOf(e[0]) >= 0 && fc.idx.indexOf(e[1]) >= 0; });
+        MX.svg('line', {
+          x1: P[e[0]].x, y1: P[e[0]].y, x2: P[e[1]].x, y2: P[e[1]].y,
+          stroke: isFront ? edgeStroke : '#94a3b8',
+          'stroke-width': isFront ? edgeW : 1.4,
+          'stroke-dasharray': isFront ? 'none' : '5,4'
+        }, gMain);
+      });
+      if (hl === 'verts'){
+        P.forEach(function(pt){ MX.svg('circle', { cx: pt.x, cy: pt.y, r: 5.5, fill: '#dc2626', stroke: '#fff', 'stroke-width': 1.5 }, gMain); });
+      }
+    } else if (solid === 'cyl'){
+      var R = 64, Hc = 62, N = 40;
+      var topPts = [], botPts = [];
+      for (var i2 = 0; i2 < N; i2++){
+        var th = (2 * Math.PI * i2) / N;
+        topPts.push(rotPt([R * Math.cos(th), Hc, R * Math.sin(th)]));
+        botPts.push(rotPt([R * Math.cos(th), -Hc, R * Math.sin(th)]));
+      }
+      var cTop = rotPt([0, Hc, 0]), cBot = rotPt([0, -Hc, 0]);
+      var ax = cTop.x - cBot.x, ay = cTop.y - cBot.y, aL = Math.hypot(ax, ay) || 1;
+      var nx = -ay / aL, ny = ax / aL;
+      function bestIdx(arr, dir){
+        var bi = 0, bv = -1e9;
+        for (var j = 0; j < arr.length; j++){
+          var v = (arr[j].x - 290) * dir * nx + (arr[j].y - 142) * dir * ny;
+          if (v > bv){ bv = v; bi = j; }
+        }
+        return bi;
+      }
+      var iL = bestIdx(topPts, 1), iR = bestIdx(topPts, -1);
+      var tL = topPts[iL], tR = topPts[iR], bL = botPts[iL], bR = botPts[iR];
+      MX.svg('polygon', { points: tL.x + ',' + tL.y + ' ' + tR.x + ',' + tR.y + ' ' + bR.x + ',' + bR.y + ' ' + bL.x + ',' + bL.y, fill: curvedFill, 'fill-opacity': curvedOp }, gMain);
+      var capOrder = cTop.z >= cBot.z ? [botPts, topPts] : [topPts, botPts];
+      var capColors = [faceFill, faceFill];
+      for (var c = 0; c < 2; c++){
+        var cp = capOrder[c];
+        MX.svg('polygon', {
+          points: cp.map(function(p){ return p.x.toFixed(1) + ',' + p.y.toFixed(1); }).join(' '),
+          fill: capColors[c], 'fill-opacity': faceOp,
+          stroke: edgeStroke, 'stroke-width': c === 1 ? edgeW : 1.5,
+          'stroke-dasharray': c === 0 ? '4,4' : 'none'
+        }, gMain);
+      }
+      MX.svg('line', { x1: tL.x, y1: tL.y, x2: bL.x, y2: bL.y, stroke: '#1e293b', 'stroke-width': 2 }, gMain);
+      MX.svg('line', { x1: tR.x, y1: tR.y, x2: bR.x, y2: bR.y, stroke: '#1e293b', 'stroke-width': 2 }, gMain);
+    } else if (solid === 'cone'){
+      var Rc = 70, Hn = 74, Nc = 44;
+      var basePts = [];
+      for (var ic = 0; ic < Nc; ic++){
+        var thc = (2 * Math.PI * ic) / Nc;
+        basePts.push(rotPt([Rc * Math.cos(thc), -Hn * 0.65, Rc * Math.sin(thc)]));
+      }
+      var apex = rotPt([0, Hn * 1.05, 0]), cBase = rotPt([0, -Hn * 0.65, 0]);
+      var apexInside = ptInPoly2D(apex, basePts);
+      var b1 = 0, b2 = 0, maxA = -1e9, minA = 1e9;
+      if (!apexInside){
+        var refAng = Math.atan2(cBase.y - apex.y, cBase.x - apex.x);
+        for (var jb = 0; jb < Nc; jb++){
+          var da = Math.atan2(basePts[jb].y - apex.y, basePts[jb].x - apex.x) - refAng;
+          while (da <= -Math.PI) da += 2 * Math.PI;
+          while (da > Math.PI) da -= 2 * Math.PI;
+          if (da > maxA){ maxA = da; b1 = jb; }
+          if (da < minA){ minA = da; b2 = jb; }
+        }
+      }
+      var basePolyStr = basePts.map(function(p){ return p.x.toFixed(1) + ',' + p.y.toFixed(1); }).join(' ');
+      if (cBase.z >= apex.z){
+        if (!apexInside){
+          MX.svg('polygon', { points: apex.x + ',' + apex.y + ' ' + basePts[b1].x + ',' + basePts[b1].y + ' ' + basePts[b2].x + ',' + basePts[b2].y, fill: curvedFill, 'fill-opacity': curvedOp }, gMain);
+          MX.svg('line', { x1: apex.x, y1: apex.y, x2: basePts[b1].x, y2: basePts[b1].y, stroke: '#1e293b', 'stroke-width': 2 }, gMain);
+          MX.svg('line', { x1: apex.x, y1: apex.y, x2: basePts[b2].x, y2: basePts[b2].y, stroke: '#1e293b', 'stroke-width': 2 }, gMain);
+        }
+        MX.svg('polygon', { points: basePolyStr, fill: faceFill, 'fill-opacity': faceOp, stroke: edgeStroke, 'stroke-width': edgeW }, gMain);
+      } else {
+        if (apexInside){
+          MX.svg('polygon', { points: basePolyStr, fill: curvedFill, 'fill-opacity': curvedOp, stroke: edgeStroke, 'stroke-width': edgeW }, gMain);
+        } else {
+          MX.svg('polygon', { points: basePolyStr, fill: faceFill, 'fill-opacity': faceOp, stroke: 'none' }, gMain);
+          MX.svg('polygon', { points: apex.x + ',' + apex.y + ' ' + basePts[b1].x + ',' + basePts[b1].y + ' ' + basePts[b2].x + ',' + basePts[b2].y, fill: curvedFill, 'fill-opacity': curvedOp }, gMain);
+          var arcA = [], arcB = [];
+          for (var ia = b1; ; ia = (ia + 1) % Nc){
+            arcA.push(basePts[ia]);
+            if (ia === b2) break;
+          }
+          for (var ib = b2; ; ib = (ib + 1) % Nc){
+            arcB.push(basePts[ib]);
+            if (ib === b1) break;
+          }
+          var pB1 = basePts[b1], pB2 = basePts[b2];
+          var sideSign = function(pt){ return (pB2.x - pB1.x) * (pt.y - pB1.y) - (pB2.y - pB1.y) * (pt.x - pB1.x); };
+          var midA = arcA.length >= 3 ? arcA[Math.floor(arcA.length / 2)] : { x: (pB1.x + pB2.x) / 2, y: (pB1.y + pB2.y) / 2 };
+          var aIsFront = sideSign(midA) * sideSign(apex) < 0;
+          var frontArc = aIsFront ? arcA : arcB;
+          var backArc = aIsFront ? arcB : arcA;
+          var arcPathD = function(pts){
+            return pts.map(function(p, idx){ return (idx === 0 ? 'M' : 'L') + p.x.toFixed(1) + ' ' + p.y.toFixed(1); }).join(' ');
+          };
+          MX.svg('path', { d: arcPathD(backArc), fill: 'none', stroke: edgeStroke, 'stroke-width': 1.5, 'stroke-dasharray': '4,4' }, gMain);
+          MX.svg('path', { d: arcPathD(frontArc), fill: 'none', stroke: edgeStroke, 'stroke-width': edgeW, 'stroke-linecap': 'round', 'stroke-linejoin': 'round' }, gMain);
+          MX.svg('line', { x1: apex.x, y1: apex.y, x2: pB1.x, y2: pB1.y, stroke: '#1e293b', 'stroke-width': 2 }, gMain);
+          MX.svg('line', { x1: apex.x, y1: apex.y, x2: pB2.x, y2: pB2.y, stroke: '#1e293b', 'stroke-width': 2 }, gMain);
+        }
+      }
+      if (hl === 'verts'){
+        MX.svg('circle', { cx: apex.x, cy: apex.y, r: 6, fill: '#dc2626', stroke: '#fff', 'stroke-width': 1.5 }, gMain);
+      }
+    } else {
+      var Rs = 82;
+      MX.svg('circle', { cx: 290, cy: 142, r: Rs, fill: curvedFill, 'fill-opacity': curvedOp, stroke: '#1e293b', 'stroke-width': 2.2 }, gMain);
+      [[1, 0], [0, 1]].forEach(function(axisPair){
+        for (var m = 0; m < 40; m++){
+          var a1 = (2 * Math.PI * m) / 40, a2 = (2 * Math.PI * (m + 1)) / 40;
+          var pA = axisPair[0] ? rotPt([Rs * Math.cos(a1), 0, Rs * Math.sin(a1)]) : rotPt([Rs * Math.cos(a1), Rs * Math.sin(a1), 0]);
+          var pB = axisPair[0] ? rotPt([Rs * Math.cos(a2), 0, Rs * Math.sin(a2)]) : rotPt([Rs * Math.cos(a2), Rs * Math.sin(a2), 0]);
+          var vis = (pA.z + pB.z) >= 0;
+          MX.svg('line', { x1: pA.x, y1: pA.y, x2: pB.x, y2: pB.y, stroke: vis ? '#475569' : '#94a3b8', 'stroke-width': vis ? 1.5 : 1, 'stroke-dasharray': vis ? 'none' : '3,3' }, gMain);
+        }
+      });
+    }
+
+    var noteMsg = '';
+    if (hl === 'flat' && d.flat === 0) noteMsg = ' (0 flat faces!)';
+    if (hl === 'curved' && d.curved === 0) noteMsg = ' (0 curved surfaces!)';
+    if (hl === 'verts' && d.verts === 0) noteMsg = ' (0 vertices!)';
+    var eulerRow = d.poly
+      ? ('<tr><th>Euler check</th><td><span class="math"><i>V</i> &minus; <i>E</i> + <i>F</i></span> <span class="math">= ' + d.verts + ' &minus; ' + d.edges + ' + ' + d.flat + ' = 2</span></td></tr>')
+      : ('<tr><th>Category</th><td><span class="badge-warn">Non-polyhedron</span> (has curved surface)</td></tr>');
+
+    out.innerHTML = '<table>' +
+      '<tr><th>Solid</th><td><b>' + d.name + '</b>' + noteMsg + '</td></tr>' +
+      '<tr><th>Flat / Curved</th><td>' + d.flat + ' flat face(s), ' + d.curved + ' curved surface(s)</td></tr>' +
+      '<tr><th>Edges / Vertices</th><td>' + d.edges + ' edge(s), ' + d.verts + ' vertex/vertices</td></tr>' +
+      eulerRow +
+      '</table>';
+  }
+
+  // Pointer drag rotation directly on SVG
+  var dragging = false, lastX = 0, lastY = 0;
+  svg.style.cursor = 'grab';
+  svg.addEventListener('pointerdown', function(e){
+    dragging = true; lastX = e.clientX; lastY = e.clientY;
+    svg.style.cursor = 'grabbing';
+    try { svg.setPointerCapture(e.pointerId); } catch (err) {}
+    e.preventDefault();
+  });
+  svg.addEventListener('pointermove', function(e){
+    if (!dragging) return;
+    az = MX.clamp(Math.round(az + (e.clientX - lastX) * 0.6), -180, 180);
+    el = MX.clamp(Math.round(el + (e.clientY - lastY) * 0.5), -40, 75);
+    lastX = e.clientX; lastY = e.clientY;
+    if (slAz){ slAz.value = az; var oAz = slAz.parentNode && slAz.parentNode.querySelector('.sl-val'); if (oAz) oAz.innerHTML = az + '&deg;'; }
+    if (slEl){ slEl.value = el; var oEl = slEl.parentNode && slEl.parentNode.querySelector('.sl-val'); if (oEl) oEl.innerHTML = el + '&deg;'; }
+    draw();
+  });
+  function stopDrag(){ dragging = false; svg.style.cursor = 'grab'; }
+  svg.addEventListener('pointerup', stopDrag);
+  svg.addEventListener('pointercancel', stopDrag);
+
+  makeModes(document.getElementById('app54a-solids'), [
+    { id: 'cuboid', label: 'Cuboid' },
+    { id: 'prism', label: 'Tri. Prism' },
+    { id: 'pyramid', label: 'Sq. Pyramid' },
+    { id: 'cyl', label: 'Cylinder' },
+    { id: 'cone', label: 'Cone' },
+    { id: 'sphere', label: 'Sphere' }
+  ], 'cuboid', function(s){ solid = s; quizChoice = null; renderCheck(); draw(); });
+
+  makeModes(document.getElementById('app54a-hl'), [
+    { id: 'all', label: 'All' },
+    { id: 'flat', label: 'Flat Faces' },
+    { id: 'curved', label: 'Curved Surfaces' },
+    { id: 'edges', label: 'Edges' },
+    { id: 'verts', label: 'Vertices' }
+  ], 'all', function(h){ hl = h; draw(); });
+
+  slAz = MX.slider(ctl, { label: 'Rotate:', min: -180, max: 180, step: 2, value: az, format: function(v){ return v + '&deg;'; }, onInput: function(v){ az = v; draw(); }, silent: true });
+  slEl = MX.slider(ctl, { label: 'Tilt:', min: -40, max: 75, step: 2, value: el, format: function(v){ return v + '&deg;'; }, onInput: function(v){ el = v; draw(); }, silent: true });
+
+  renderCheck();
+  draw();
+}
+
 /* ---------- Quick checks ---------- */
 function quizzes(){
   MX.quiz('q5-1', [
@@ -2330,9 +3787,9 @@ function quizzes(){
       answer: 2,
       solution_html: 'Since <span class="math">180&deg; &lt; 215&deg; &lt; 360&deg;</span>, it is a <b>reflex angle</b>.' },
     { level: 2,
-      question_html: 'Two angles <span class="math">3<i>x</i></span> and <span class="math"><i>x</i> + 10&deg;</span> are complementary. Find <span class="math"><i>x</i></span>.',
-      answer: 20, unit_html: '&deg;',
-      solution_html: '<span class="math">3<i>x</i> + (<i>x</i> + 10&deg;) = 90&deg;</span> &rArr; <span class="math">4<i>x</i> = 80&deg;</span> &rArr; <span class="math"><i>x</i> = 20&deg;</span>.' },
+      question_html: 'Two angles <span class="math">3<i>x</i>&deg;</span> and <span class="math">(<i>x</i> + 10)&deg;</span> are complementary. Find <span class="math"><i>x</i></span>.',
+      answer: 20,
+      solution_html: '<span class="math">3<i>x</i>&deg; + (<i>x</i> + 10)&deg; = 90&deg;</span> &rArr; <span class="math">4<i>x</i> + 10 = 90</span> &rArr; <span class="math">4<i>x</i> = 80</span> &rArr; <span class="math"><i>x</i> = 20</span>.' },
     { level: 2,
       question_html: 'If <span class="math"><i>AB</i> &perp; <i>CD</i></span> at point <span class="math"><i>M</i></span>, and ray <span class="math"><i>ME</i></span> divides <span class="math">&ang;<i>AMD</i></span> into <span class="math">34&deg;</span> and <span class="math"><i>y</i></span>, find <span class="math"><i>y</i></span>.',
       answer: 56, unit_html: '&deg;',
@@ -2416,7 +3873,7 @@ function quizzes(){
   ]);
 }
 
-[ex51a, ex51b, ex52a, ex52b, ex52c, ex53, ex54ab, ex54c, quizzes].forEach(function(f){
+[ex51a, ex51b, ex52a, ex52b, ex52c, ex53, ex54ab, ex54c, app53a, app53c, app53d, app54a, quizzes].forEach(function(f){
   try { f(); } catch (e) { MX.reportError(f.name + ': ' + e.message); }
 });
 })();

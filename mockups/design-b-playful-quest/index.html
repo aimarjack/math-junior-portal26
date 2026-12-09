@@ -1,0 +1,1633 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<script>(function(){try{var t=localStorage.getItem('f2math:theme');if(t==='light'||t==='dark'){document.querySelector('meta[name="color-scheme"]').content=t;document.documentElement.setAttribute('data-theme',t);}}catch(e){}})();</script>
+<title>MATH QUEST 數感大冒險 &mdash; Mockup B: Playful Quest Hub</title>
+<meta name="description" content="Gamified Neo-Brutalist Junior Secondary Mathematics Hub prototype featuring Pi-Cat mascot, XP progression, anti-burnout Streak Freeze Shield, trophy badges, Quest Path and Classroom Board views.">
+<style>
+/* =====================================================================
+   DESIGN B: PLAYFUL QUEST — GAMIFIED NEO-BRUTALISM & MATERIAL 3 EXPRESSIVE
+   Valid CSS only. Zero external assets. WCAG AA >= 4.5:1 Light & Dark.
+   ===================================================================== */
+:root{
+  color-scheme:light dark;
+  --bg:#fffdf6;
+  --dot:#d6d0be;
+  --card:#ffffff;
+  --surface-2:#fef9e7;
+  --surface-3:#f5f0df;
+  --nav-bg:rgba(255,253,246,.96);
+  --ink:#18181b;
+  --muted:#475569;
+  --ink-on-yellow:#18181b;
+  --ink-on-mint:#18181b;
+  --border:#18181b;
+  --border-soft:#d4d0c5;
+  --shadow:4px 4px 0 #18181b;
+  --shadow-sm:3px 3px 0 #18181b;
+  --shadow-press:2px 2px 0 #18181b;
+  --yellow:#facc15;
+  --yellow-soft:#fef08a;
+  --coral:#f43f5e;
+  --coral-btn:#e11d48;
+  --coral-text:#be123c;
+  --coral-soft:#ffe4e6;
+  --mint:#10b981;
+  --mint-bright:#34d399;
+  --mint-text:#047857;
+  --mint-soft:#d1fae5;
+  --cobalt:#2563eb;
+  --cobalt-text:#1d4ed8;
+  --cobalt-soft:#dbeafe;
+  --violet:#7c3aed;
+  --violet-text:#6d28d9;
+  --violet-soft:#ede9fe;
+  --track:#d4d0c5;
+  --radius:16px;
+  --radius-sm:12px;
+  --pill:999px;
+}
+
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --bg:#111322;
+    --dot:#262c4a;
+    --card:#1b1f36;
+    --surface-2:#232846;
+    --surface-3:#2b3154;
+    --nav-bg:rgba(17,19,34,.96);
+    --ink:#f8fafc;
+    --muted:#cbd5e1;
+    --border:#cbd5e1;
+    --border-soft:#3d466d;
+    --shadow:4px 4px 0 #05070e;
+    --shadow-sm:3px 3px 0 #05070e;
+    --shadow-press:2px 2px 0 #05070e;
+    --yellow-soft:#3d3210;
+    --coral-btn:#e11d48;
+    --coral-text:#fda4af;
+    --coral-soft:#3c1626;
+    --mint-text:#6ee7b7;
+    --mint-soft:#10352a;
+    --cobalt-text:#93c5fd;
+    --cobalt-soft:#172952;
+    --violet-text:#c4b5fd;
+    --violet-soft:#2b1e54;
+    --track:#3d466d;
+  }
+}
+
+:root[data-theme="dark"]{
+  color-scheme:dark;
+  --bg:#111322;
+  --dot:#262c4a;
+  --card:#1b1f36;
+  --surface-2:#232846;
+  --surface-3:#2b3154;
+  --nav-bg:rgba(17,19,34,.96);
+  --ink:#f8fafc;
+  --muted:#cbd5e1;
+  --border:#cbd5e1;
+  --border-soft:#3d466d;
+  --shadow:4px 4px 0 #05070e;
+  --shadow-sm:3px 3px 0 #05070e;
+  --shadow-press:2px 2px 0 #05070e;
+  --yellow-soft:#3d3210;
+  --coral-btn:#e11d48;
+  --coral-text:#fda4af;
+  --coral-soft:#3c1626;
+  --mint-text:#6ee7b7;
+  --mint-soft:#10352a;
+  --cobalt-text:#93c5fd;
+  --cobalt-soft:#172952;
+  --violet-text:#c4b5fd;
+  --violet-soft:#2b1e54;
+  --track:#3d466d;
+}
+
+:root[data-theme="light"]{
+  color-scheme:light;
+}
+
+*{box-sizing:border-box}
+html{font-size:100%;overflow-x:clip}
+@media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+body{
+  margin:0;
+  font-family:"Segoe UI",system-ui,-apple-system,"Noto Sans TC","Microsoft JhengHei",sans-serif;
+  background-color:var(--bg);
+  background-image:radial-gradient(var(--dot) 1.25px,transparent 1.25px);
+  background-size:20px 20px;
+  color:var(--ink);
+  line-height:1.55;
+  overflow-x:clip;
+}
+
+a{color:var(--cobalt-text)}
+a:focus-visible,button:focus-visible,input:focus-visible,summary:focus-visible,[tabindex]:focus-visible{
+  outline:3px solid var(--cobalt);
+  outline-offset:2px;
+}
+
+.skip-link{
+  position:fixed;left:-9999px;top:10px;z-index:200;
+  background:var(--yellow);color:var(--ink-on-yellow);
+  border:2.5px solid var(--border);box-shadow:var(--shadow-sm);
+  padding:10px 16px;border-radius:var(--radius-sm);font-weight:800;text-decoration:none;
+}
+.skip-link:focus-visible{left:12px}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+.hidden{display:none!important}
+.wrap{max-width:1200px;margin:0 auto;padding:0 16px}
+h1,h2,h3,h4{line-height:1.25;text-wrap:balance}
+
+/* ---- Tactile Neo-Brutalist Interactive Primitives ---- */
+.nb-btn{
+  font:inherit;font-weight:800;font-size:.88rem;
+  display:inline-flex;align-items:center;justify-content:center;gap:6px;
+  min-height:44px;padding:8px 14px;
+  border-radius:var(--radius-sm);
+  border:2.5px solid var(--border);
+  background:var(--card);color:var(--ink);
+  box-shadow:var(--shadow-sm);
+  text-decoration:none;cursor:pointer;
+  transition:transform .12s ease,box-shadow .12s ease,background-color .12s ease;
+  white-space:nowrap;
+}
+.nb-btn:hover{transform:translate(2px,2px);box-shadow:var(--shadow-press)}
+.nb-btn:active{transform:translate(3px,3px);box-shadow:0 0 0 var(--border)}
+.nb-btn.yellow{background:var(--yellow);color:var(--ink-on-yellow)}
+.nb-btn.mint{background:var(--mint-bright);color:var(--ink-on-mint)}
+.nb-btn.coral{background:var(--coral-btn);color:#ffffff}
+.nb-btn.cobalt{background:var(--cobalt);color:#ffffff}
+.nb-btn.violet{background:var(--violet);color:#ffffff}
+.nb-btn.compact{min-height:40px;padding:6px 11px;font-size:.82rem}
+
+@media (prefers-reduced-motion:reduce){
+  .nb-btn,.stage-card,.badge-btn,.tab-btn,.view-btn,.chest-card{transition:none!important}
+  .nb-btn:hover,.nb-btn:active,.stage-card:hover,.badge-btn:hover{transform:none!important}
+}
+
+/* ---- 1. Top Arcade Bar ---- */
+.arcade-bar{
+  position:sticky;top:0;z-index:40;
+  background:var(--nav-bg);
+  border-bottom:2.5px solid var(--border);
+}
+.arcade-in{
+  display:flex;align-items:center;justify-content:space-between;
+  gap:10px;padding:10px 0;flex-wrap:wrap;
+}
+.brand-group{display:flex;align-items:center;gap:8px;flex-wrap:wrap;min-width:0}
+.brand-badge{
+  display:inline-flex;align-items:center;gap:8px;
+  background:var(--yellow);color:var(--ink-on-yellow);
+  border:2.5px solid var(--border);border-radius:var(--radius-sm);
+  box-shadow:var(--shadow-sm);
+  padding:5px 12px;font-weight:900;font-size:.95rem;letter-spacing:.02em;
+  text-decoration:none;
+}
+.brand-badge svg{flex:0 0 auto;display:block}
+.brand-zh{font-weight:800;font-size:.85em;opacity:.92}
+.mockup-tag{
+  display:inline-flex;align-items:center;gap:4px;
+  background:var(--violet-soft);color:var(--violet-text);
+  border:2px solid var(--border);border-radius:var(--pill);
+  padding:3px 10px;font-size:.76rem;font-weight:800;letter-spacing:.02em;
+}
+.top-tools{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.demo-btn.on{background:var(--mint-bright);color:var(--ink-on-mint)}
+
+/* ---- 2. Arcade HUD & Mascot Hero ---- */
+.hud-hero{padding:22px 0 18px}
+.hud-grid{
+  display:grid;
+  grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);
+  gap:16px;align-items:stretch;
+}
+
+/* Pi-Cat Speech Card */
+.mascot-card{
+  background:var(--card);
+  border:2.5px solid var(--border);
+  border-radius:var(--radius);
+  box-shadow:var(--shadow);
+  padding:18px;
+  display:flex;flex-direction:column;gap:14px;
+  position:relative;
+}
+.mascot-row{display:flex;align-items:flex-start;gap:14px}
+.mascot-avatar{
+  flex:0 0 auto;width:86px;height:86px;
+  background:var(--yellow);
+  border:2.5px solid var(--border);
+  border-radius:20px;
+  box-shadow:var(--shadow-sm);
+  display:grid;place-items:center;
+  position:relative;
+}
+.mascot-name-pill{
+  position:absolute;bottom:-10px;left:50%;transform:translateX(-50%);
+  background:var(--cobalt);color:#ffffff;
+  border:2px solid var(--border);border-radius:var(--pill);
+  font-size:.66rem;font-weight:900;padding:1px 7px;white-space:nowrap;
+}
+.speech-bubble{
+  flex:1;min-width:0;
+  background:var(--surface-2);
+  border:2.5px solid var(--border);
+  border-radius:var(--radius-sm);
+  padding:12px 14px;
+  position:relative;
+}
+.speech-bubble::before{
+  content:"";position:absolute;left:-10px;top:22px;
+  width:14px;height:14px;
+  background:var(--surface-2);
+  border-left:2.5px solid var(--border);
+  border-bottom:2.5px solid var(--border);
+  transform:rotate(45deg);
+}
+.speech-kicker{
+  font-size:.74rem;font-weight:900;text-transform:uppercase;letter-spacing:.05em;
+  color:var(--coral-text);margin:0 0 4px;
+}
+.speech-text{margin:0;font-size:.96rem;font-weight:700;color:var(--ink)}
+.speech-zh{margin:4px 0 0;font-size:.86rem;color:var(--muted);font-weight:600}
+.mascot-actions{
+  display:flex;align-items:center;justify-content:space-between;
+  gap:10px;flex-wrap:wrap;padding-top:4px;
+}
+.cta-continue{
+  font-size:.96rem;min-height:48px;padding:10px 18px;
+}
+.demo-pill-hint{
+  font-size:.78rem;font-weight:800;
+  background:var(--coral-soft);color:var(--coral-text);
+  border:2px solid var(--border);border-radius:var(--pill);
+  padding:4px 10px;
+}
+
+/* Player Stats Strip (3 chunky HUD counters) */
+.hud-stats{
+  display:grid;
+  grid-template-columns:1fr;
+  gap:12px;
+}
+.hud-stat{
+  background:var(--card);
+  border:2.5px solid var(--border);
+  border-radius:var(--radius-sm);
+  box-shadow:var(--shadow-sm);
+  padding:12px 14px;
+  display:flex;flex-direction:column;justify-content:center;gap:6px;
+}
+.hud-stat.xp-card{background:var(--violet-soft)}
+.hud-stat.streak-card{background:var(--yellow-soft)}
+.hud-stat.stars-card{background:var(--mint-soft)}
+.stat-top{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.stat-label{font-size:.75rem;font-weight:900;text-transform:uppercase;letter-spacing:.05em;color:var(--muted)}
+.stat-val{font-size:1.18rem;font-weight:900;font-variant-numeric:tabular-nums;color:var(--ink)}
+.stat-sub{font-size:.8rem;font-weight:700;color:var(--muted)}
+
+/* Segmented Arcade XP Bar */
+.seg-bar{
+  display:grid;grid-template-columns:repeat(10,1fr);gap:4px;
+  height:14px;width:100%;
+}
+.seg-cell{
+  border-radius:4px;
+  border:2px solid var(--border);
+  background:var(--card);
+}
+.seg-cell.filled{background:var(--violet)}
+.shield-chip{
+  display:inline-flex;align-items:center;gap:5px;
+  background:var(--card);color:var(--ink);
+  border:2px solid var(--border);border-radius:var(--pill);
+  padding:3px 10px;font-size:.78rem;font-weight:800;
+  width:fit-content;
+}
+.star-gold{color:#ca8a04}
+:root[data-theme="dark"] .star-gold{color:#facc15}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .star-gold{color:#facc15}}
+
+/* ---- Trophy & Badge Shelf ---- */
+.trophy-panel{
+  margin-top:16px;
+  background:var(--card);
+  border:2.5px solid var(--border);
+  border-radius:var(--radius);
+  box-shadow:var(--shadow);
+  padding:16px 18px;
+}
+.trophy-head{
+  display:flex;align-items:center;justify-content:space-between;
+  gap:10px;flex-wrap:wrap;margin-bottom:12px;
+}
+.trophy-head h2{margin:0;font-size:1.05rem;font-weight:900;display:flex;align-items:center;gap:8px}
+.trophy-count{
+  background:var(--yellow);color:var(--ink-on-yellow);
+  border:2px solid var(--border);border-radius:var(--pill);
+  padding:2px 10px;font-size:.78rem;font-weight:900;
+}
+.badge-grid{
+  display:grid;
+  grid-template-columns:repeat(6,minmax(0,1fr));
+  gap:10px;
+}
+.badge-btn{
+  font:inherit;text-align:center;
+  display:flex;flex-direction:column;align-items:center;gap:6px;
+  padding:10px 8px;min-height:44px;
+  background:var(--surface-2);color:var(--ink);
+  border:2.5px solid var(--border);border-radius:var(--radius-sm);
+  box-shadow:var(--shadow-sm);cursor:pointer;
+  transition:transform .12s ease,box-shadow .12s ease;
+}
+.badge-btn:hover{transform:translate(2px,2px);box-shadow:var(--shadow-press)}
+.badge-btn[aria-pressed="true"]{
+  background:var(--yellow-soft);
+  box-shadow:0 0 0 3px var(--cobalt);
+}
+.badge-btn.locked{
+  background:var(--surface-3);
+  border-style:dashed;
+  box-shadow:none;
+}
+.badge-btn.locked .badge-ico{opacity:.48;filter:grayscale(85%)}
+.badge-ico{
+  width:42px;height:42px;border-radius:12px;
+  border:2px solid var(--border);
+  display:grid;place-items:center;
+  background:var(--card);
+}
+.badge-title{font-size:.78rem;font-weight:900;line-height:1.2}
+.badge-zh{font-size:.72rem;font-weight:700;color:var(--muted);line-height:1.15}
+.rarity{
+  font-size:.64rem;font-weight:900;letter-spacing:.04em;
+  border:1.5px solid var(--border);border-radius:var(--pill);
+  padding:1px 7px;white-space:nowrap;
+}
+.rarity.common{background:var(--mint-bright);color:var(--ink-on-mint)}
+.rarity.epic{background:var(--violet);color:#ffffff}
+.rarity.master{background:var(--yellow);color:var(--ink-on-yellow)}
+.badge-speech{
+  margin-top:12px;
+  background:var(--surface-2);
+  border:2px solid var(--border);
+  border-radius:var(--radius-sm);
+  padding:10px 14px;
+  font-size:.88rem;font-weight:700;
+  display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;
+}
+.badge-speech-pill{
+  font-size:.76rem;font-weight:900;
+  padding:3px 10px;border-radius:var(--pill);
+  border:2px solid var(--border);
+  background:var(--card);color:var(--ink);
+  white-space:nowrap;
+}
+.badge-speech-pill.done{background:var(--mint-bright);color:var(--ink-on-mint)}
+
+/* ---- 3. Control Dock (World Tabs, Search, View Switcher) ---- */
+.controls-dock{
+  margin:14px 0 20px;
+  background:var(--card);
+  border:2.5px solid var(--border);
+  border-radius:var(--radius);
+  box-shadow:var(--shadow);
+  padding:14px 16px;
+  display:flex;flex-direction:column;gap:12px;
+}
+.dock-row{
+  display:flex;align-items:center;justify-content:space-between;
+  gap:10px;flex-wrap:wrap;
+}
+.tabs{display:flex;flex-wrap:wrap;gap:8px}
+.tab-btn{
+  font:inherit;font-size:.86rem;font-weight:800;
+  min-height:44px;padding:8px 14px;
+  border-radius:var(--radius-sm);
+  border:2.5px solid var(--border);
+  background:var(--surface-2);color:var(--ink);
+  box-shadow:var(--shadow-sm);cursor:pointer;
+  transition:transform .12s ease,box-shadow .12s ease;
+}
+.tab-btn:hover{transform:translate(1px,1px);box-shadow:var(--shadow-press)}
+.tab-btn.on{background:var(--cobalt);color:#ffffff}
+.tab-btn .cnt{opacity:.88;margin-left:4px;font-weight:700}
+
+.search-view-row{
+  display:flex;align-items:center;justify-content:space-between;
+  gap:10px;flex-wrap:wrap;
+}
+.search-wrap{
+  flex:1 1 260px;min-width:0;
+  display:flex;align-items:center;gap:8px;
+}
+.search-input{
+  font:inherit;font-weight:700;font-size:.9rem;
+  width:100%;min-height:44px;padding:8px 14px;
+  border-radius:var(--radius-sm);
+  border:2.5px solid var(--border);
+  background:var(--surface-2);color:var(--ink);
+  box-shadow:var(--shadow-sm);
+}
+.search-input::placeholder{color:var(--muted);font-weight:600}
+.match-badge{
+  font-size:.78rem;font-weight:900;
+  background:var(--yellow);color:var(--ink-on-yellow);
+  border:2px solid var(--border);border-radius:var(--pill);
+  padding:4px 10px;white-space:nowrap;
+}
+
+.view-switch{
+  display:inline-flex;gap:6px;flex-wrap:wrap;
+  background:var(--surface-3);
+  border:2.5px solid var(--border);
+  border-radius:var(--radius-sm);
+  padding:4px;
+}
+.view-btn{
+  font:inherit;font-size:.82rem;font-weight:800;
+  min-height:40px;padding:6px 12px;
+  border-radius:8px;border:2px solid transparent;
+  background:transparent;color:var(--ink);cursor:pointer;
+  transition:background-color .12s ease;
+}
+.view-btn[aria-pressed="true"]{
+  background:var(--yellow);color:var(--ink-on-yellow);
+  border-color:var(--border);
+  box-shadow:2px 2px 0 var(--border);
+}
+
+/* ---- 4. World & Book Zones ---- */
+main{padding:4px 0 54px}
+.world-sec{margin-bottom:34px}
+.world-head{
+  display:flex;align-items:center;justify-content:space-between;
+  gap:10px;flex-wrap:wrap;
+  background:var(--card);
+  border:2.5px solid var(--border);
+  border-radius:var(--radius);
+  box-shadow:var(--shadow);
+  padding:12px 18px;
+  margin-bottom:18px;
+}
+.world-title-group{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.world-badge{
+  font-size:.78rem;font-weight:900;text-transform:uppercase;letter-spacing:.05em;
+  padding:4px 10px;border-radius:var(--pill);
+  border:2px solid var(--border);
+}
+.world-s1 .world-badge{background:var(--cobalt);color:#ffffff}
+.world-s2 .world-badge{background:var(--violet);color:#ffffff}
+.world-s3 .world-badge{background:var(--coral-btn);color:#ffffff}
+.world-head h2{margin:0;font-size:1.35rem;font-weight:900}
+.world-head .zh{font-weight:800;color:var(--muted);font-size:1rem}
+.world-prog-pill{
+  font-size:.8rem;font-weight:900;
+  background:var(--surface-2);color:var(--ink);
+  border:2px solid var(--border);border-radius:var(--pill);
+  padding:4px 12px;
+}
+
+.zone-wrap{margin-bottom:24px}
+.zone-banner{
+  display:inline-flex;align-items:center;gap:8px;
+  background:var(--yellow);color:var(--ink-on-yellow);
+  border:2.5px solid var(--border);border-radius:var(--pill);
+  box-shadow:var(--shadow-sm);
+  padding:5px 14px;font-size:.82rem;font-weight:900;letter-spacing:.04em;
+  text-transform:uppercase;margin:0 0 14px;
+}
+
+/* ---- VIEW 1: QUEST PATH (Connected Vertical Adventure Trail) ---- */
+.quest-trail{
+  position:relative;
+  display:flex;flex-direction:column;gap:16px;
+  max-width:920px;
+}
+.trail-item{
+  display:grid;
+  grid-template-columns:56px minmax(0,1fr);
+  gap:14px;align-items:stretch;
+  position:relative;
+}
+.trail-rail{
+  display:flex;flex-direction:column;align-items:center;position:relative;
+}
+.trail-line{
+  position:absolute;top:52px;bottom:-20px;left:50%;width:6px;
+  transform:translateX(-50%);
+  background:repeating-linear-gradient(to bottom,var(--track) 0 8px,transparent 8px 14px);
+  z-index:0;
+}
+.trail-item.is-cleared .trail-line{background:var(--mint)}
+.trail-item:last-child .trail-line{bottom:0;height:28px}
+.stage-token{
+  position:relative;z-index:1;
+  width:52px;height:52px;border-radius:16px;
+  border:2.5px solid var(--border);
+  box-shadow:var(--shadow-sm);
+  background:var(--card);color:var(--ink);
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  font-weight:900;font-size:.95rem;font-variant-numeric:tabular-nums;
+  line-height:1.1;margin-top:6px;
+}
+.trail-item.is-cleared .stage-token{background:var(--mint-bright);color:var(--ink-on-mint)}
+.trail-item.is-playing .stage-token{background:var(--yellow);color:var(--ink-on-yellow)}
+.trail-item.is-demo .stage-token{background:var(--coral-btn);color:#ffffff}
+
+/* Stage Card (shared between Quest Path and Classroom Board) */
+.stage-card{
+  background:var(--card);
+  border:2.5px solid var(--border);
+  border-radius:var(--radius);
+  box-shadow:var(--shadow);
+  overflow:hidden;
+  display:flex;flex-direction:column;
+  min-width:0;
+  transition:transform .12s ease,box-shadow .12s ease;
+}
+.stage-card:hover{transform:translate(2px,2px);box-shadow:var(--shadow-press)}
+.stage-card.is-demo{border-color:var(--border);box-shadow:5px 5px 0 var(--coral-btn)}
+
+.stage-ribbon{
+  height:10px;
+  background:linear-gradient(90deg,var(--c1),var(--c2));
+  border-bottom:2.5px solid var(--border);
+}
+.stage-body{padding:14px 16px 16px;display:flex;flex-direction:column;gap:10px;flex:1}
+.stage-meta{
+  display:flex;align-items:center;justify-content:space-between;
+  gap:8px;flex-wrap:wrap;
+}
+.stage-tags{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.code-chip{
+  font-size:.76rem;font-weight:900;font-variant-numeric:tabular-nums;
+  background:var(--surface-2);color:var(--ink);
+  border:2px solid var(--border);border-radius:8px;
+  padding:2px 8px;
+}
+.status-stamp{
+  font-size:.72rem;font-weight:900;letter-spacing:.04em;
+  border:2px solid var(--border);border-radius:var(--pill);
+  padding:2px 9px;text-transform:uppercase;
+}
+.status-stamp.clear{background:var(--mint-bright);color:var(--ink-on-mint)}
+.status-stamp.playing{background:var(--yellow);color:var(--ink-on-yellow)}
+.status-stamp.open{background:var(--surface-2);color:var(--muted)}
+.status-stamp.demo{background:var(--coral-btn);color:#ffffff}
+
+.stars-row{
+  display:inline-flex;align-items:center;gap:2px;
+  font-size:1.05rem;line-height:1;letter-spacing:1px;
+}
+.star-on{color:#d97706}
+:root[data-theme="dark"] .star-on{color:#facc15}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .star-on{color:#facc15}}
+.star-off{color:var(--border-soft)}
+
+.stage-title-link{
+  text-decoration:none;color:var(--ink);display:block;
+}
+.stage-title-link:hover .stage-en{color:var(--cobalt-text);text-decoration:underline}
+.stage-en{margin:0;font-size:1.12rem;font-weight:900;line-height:1.3}
+.stage-zh{display:block;font-size:.88rem;font-weight:700;color:var(--muted);margin-top:2px}
+
+/* Collapsible Sections <details> */
+details.stage-secs{
+  background:var(--surface-2);
+  border:2px solid var(--border);
+  border-radius:var(--radius-sm);
+  padding:0;
+}
+details.stage-secs summary{
+  list-style:none;cursor:pointer;
+  padding:9px 12px;min-height:44px;
+  display:flex;align-items:center;justify-content:space-between;gap:8px;
+  font-size:.84rem;font-weight:800;color:var(--ink);
+}
+details.stage-secs summary::-webkit-details-marker{display:none}
+details.stage-secs summary::after{
+  content:"+";font-size:1.05rem;font-weight:900;
+  width:24px;height:24px;border-radius:6px;
+  border:2px solid var(--border);background:var(--card);
+  display:inline-grid;place-items:center;flex:0 0 auto;
+}
+details.stage-secs[open] summary::after{content:"\2212";background:var(--yellow);color:var(--ink-on-yellow)}
+details.stage-secs ul{
+  list-style:none;margin:0;padding:4px 12px 10px;
+  border-top:2px dashed var(--border-soft);
+}
+details.stage-secs li{border-bottom:1px dashed var(--border-soft)}
+details.stage-secs li:last-child{border-bottom:0}
+details.stage-secs li a{
+  display:flex;gap:8px;padding:7px 2px;
+  text-decoration:none;color:var(--ink);font-size:.85rem;font-weight:600;
+}
+details.stage-secs li a:hover{color:var(--cobalt-text);text-decoration:underline}
+.sec-num{
+  font-weight:900;font-variant-numeric:tabular-nums;
+  color:var(--cobalt-text);min-width:2.5em;flex:0 0 auto;
+}
+
+.stage-foot{
+  margin-top:auto;
+  display:flex;align-items:center;justify-content:space-between;
+  gap:10px;flex-wrap:wrap;padding-top:4px;
+}
+.mini-prog-wrap{flex:1 1 130px;min-width:110px}
+.mini-prog-label{font-size:.76rem;font-weight:800;color:var(--muted);margin-bottom:4px;display:flex;justify-content:space-between}
+.mini-track{
+  height:10px;border-radius:var(--pill);
+  border:2px solid var(--border);background:var(--surface-3);overflow:hidden;
+}
+.mini-fill{height:100%;background:var(--mint);transition:width .2s ease}
+.play-btn{min-height:44px;padding:8px 16px;font-size:.86rem}
+
+/* ---- Book Boss Chest Milestone ---- */
+.chest-card{
+  margin-top:16px;max-width:920px;
+  background:var(--yellow-soft);
+  border:2.5px solid var(--border);
+  border-radius:var(--radius);
+  box-shadow:var(--shadow);
+  padding:14px 18px;
+  display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;
+}
+.chest-card.unlocked{background:var(--mint-soft)}
+.chest-left{display:flex;align-items:center;gap:12px;min-width:0;flex:1 1 240px}
+.chest-ico{
+  width:52px;height:52px;border-radius:14px;flex:0 0 auto;
+  border:2.5px solid var(--border);background:var(--yellow);
+  box-shadow:var(--shadow-sm);display:grid;place-items:center;
+}
+.chest-card.unlocked .chest-ico{background:var(--mint-bright)}
+.chest-title{margin:0;font-size:.98rem;font-weight:900}
+.chest-sub{margin:2px 0 0;font-size:.82rem;font-weight:700;color:var(--muted)}
+.chest-meter{min-width:160px;flex:0 1 240px}
+
+/* ---- VIEW 2: CLASSROOM BOARD (3-Col Projector Grid) ---- */
+.view-board .quest-trail{
+  display:grid;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:16px;
+  max-width:none;
+}
+.view-board .trail-item{display:block}
+.view-board .trail-rail{display:none}
+.view-board .chest-card{max-width:none}
+
+/* Empty search state */
+.empty-box{
+  background:var(--card);
+  border:2.5px dashed var(--border);
+  border-radius:var(--radius);
+  padding:24px;text-align:center;font-weight:700;color:var(--muted);
+}
+
+footer{
+  border-top:2.5px solid var(--border);
+  background:var(--card);
+  padding:20px 0;font-size:.85rem;color:var(--muted);font-weight:600;
+}
+.foot-in{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+
+/* ---- Responsive Breakpoints (390px phone -> 1366px desktop) ---- */
+@media (max-width:980px){
+  .hud-grid{grid-template-columns:1fr}
+  .hud-stats{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .badge-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .view-board .quest-trail{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+
+@media (max-width:680px){
+  .wrap{padding:0 12px}
+  .hud-stats{grid-template-columns:1fr}
+  .badge-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .view-board .quest-trail{grid-template-columns:1fr}
+  .mascot-row{flex-direction:column;align-items:flex-start}
+  .speech-bubble::before{left:24px;top:-10px;border-left:2.5px solid var(--border);border-top:2.5px solid var(--border);border-bottom:0}
+  .trail-item{grid-template-columns:44px minmax(0,1fr);gap:10px}
+  .stage-token{width:42px;height:42px;border-radius:12px;font-size:.82rem}
+  .stage-body{padding:12px}
+  .nb-btn.compact{padding:6px 10px;font-size:.8rem}
+  .brand-badge{font-size:.86rem;padding:5px 10px}
+}
+</style>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to quest map 跳至冒險地圖</a>
+
+<!-- 1. TOP ARCADE BAR -->
+<header class="arcade-bar">
+  <div class="wrap arcade-in">
+    <div class="brand-group">
+      <a class="brand-badge" href="#top" aria-label="Math Quest Home">
+        <svg width="24" height="24" viewBox="0 0 64 64" aria-hidden="true">
+          <polygon points="10,24 14,6 28,16" fill="#fffdf6" stroke="#18181b" stroke-width="4" stroke-linejoin="round"/>
+          <polygon points="54,24 50,6 36,16" fill="#fffdf6" stroke="#18181b" stroke-width="4" stroke-linejoin="round"/>
+          <rect x="8" y="16" width="48" height="40" rx="18" fill="#fffdf6" stroke="#18181b" stroke-width="4"/>
+          <rect x="23" y="19" width="18" height="12" rx="6" fill="#2563eb" stroke="#18181b" stroke-width="2.5"/>
+          <text x="32" y="29" text-anchor="middle" font-size="10" font-weight="900" fill="#ffffff">&pi;</text>
+          <circle cx="22" cy="39" r="3.5" fill="#18181b"/>
+          <circle cx="42" cy="39" r="3.5" fill="#18181b"/>
+          <polygon points="32,42 29,46 35,46" fill="#f43f5e"/>
+        </svg>
+        <span>MATH QUEST <span class="brand-zh">數感大冒險</span></span>
+      </a>
+      <span class="mockup-tag">Mockup B &middot; Playful Quest</span>
+    </div>
+    <div class="top-tools">
+      <a class="nb-btn compact" href="../design-a-bento-glow/index.html">&larr; Compare Design A</a>
+      <a class="nb-btn compact" href="../../index.html">Live Hub &#8617;</a>
+      <button class="nb-btn compact" id="hub-theme" type="button" title="Switch theme (Auto / Light / Dark)" aria-label="Switch color theme">Theme: Auto</button>
+      <button class="nb-btn compact demo-btn" id="demo-toggle" type="button" aria-pressed="false">Demo Progress 示範: OFF</button>
+    </div>
+  </div>
+</header>
+
+<!-- 2. ARCADE HUD & MASCOT BANNER -->
+<section class="hud-hero" id="top" aria-label="Player dashboard and mascot">
+  <div class="wrap">
+    <div class="hud-grid">
+      <!-- Pi-Cat Mascot Speech Card -->
+      <div class="mascot-card">
+        <div class="mascot-row">
+          <div class="mascot-avatar">
+            <svg width="74" height="74" viewBox="0 0 96 96" role="img" aria-label="Pi-Cat math mascot with a pi forehead badge">
+              <!-- Sparkles -->
+              <path d="M12 16 L14 10 L16 16 L22 18 L16 20 L14 26 L12 20 L6 18 Z" fill="#f43f5e" stroke="#18181b" stroke-width="1.5" stroke-linejoin="round"/>
+              <circle cx="84" cy="16" r="4" fill="#10b981" stroke="#18181b" stroke-width="2"/>
+              <!-- Ears -->
+              <polygon points="18,40 22,12 42,26" fill="#fffdf6" stroke="#18181b" stroke-width="3.5" stroke-linejoin="round"/>
+              <polygon points="24,33 26,19 36,27" fill="#fb7185"/>
+              <polygon points="78,40 74,12 54,26" fill="#fffdf6" stroke="#18181b" stroke-width="3.5" stroke-linejoin="round"/>
+              <polygon points="72,33 70,19 60,27" fill="#fb7185"/>
+              <!-- Head -->
+              <rect x="14" y="24" width="68" height="58" rx="26" fill="#fffdf6" stroke="#18181b" stroke-width="3.5"/>
+              <!-- Forehead Pi Badge -->
+              <rect x="36" y="29" width="24" height="16" rx="8" fill="#2563eb" stroke="#18181b" stroke-width="2.5"/>
+              <text x="48" y="41" text-anchor="middle" font-size="13" font-weight="900" fill="#ffffff" font-family="Georgia,serif">&pi;</text>
+              <!-- Eyes -->
+              <circle cx="33" cy="56" r="5.5" fill="#18181b"/>
+              <circle cx="31.5" cy="54" r="2" fill="#ffffff"/>
+              <circle cx="63" cy="56" r="5.5" fill="#18181b"/>
+              <circle cx="61.5" cy="54" r="2" fill="#ffffff"/>
+              <!-- Cheeks -->
+              <ellipse cx="23" cy="63" rx="4.5" ry="2.8" fill="#fda4af"/>
+              <ellipse cx="73" cy="63" rx="4.5" ry="2.8" fill="#fda4af"/>
+              <!-- Nose & Mouth -->
+              <polygon points="48,59 44,64 52,64" fill="#f43f5e" stroke="#18181b" stroke-width="1.5" stroke-linejoin="round"/>
+              <path d="M40 68 Q44 73 48 68 Q52 73 56 68" fill="none" stroke="#18181b" stroke-width="2.5" stroke-linecap="round"/>
+              <!-- Whiskers -->
+              <line x1="8" y1="57" x2="18" y2="59" stroke="#18181b" stroke-width="2.5" stroke-linecap="round"/>
+              <line x1="8" y1="65" x2="18" y2="64" stroke="#18181b" stroke-width="2.5" stroke-linecap="round"/>
+              <line x1="88" y1="57" x2="78" y2="59" stroke="#18181b" stroke-width="2.5" stroke-linecap="round"/>
+              <line x1="88" y1="65" x2="78" y2="64" stroke="#18181b" stroke-width="2.5" stroke-linecap="round"/>
+            </svg>
+            <span class="mascot-name-pill">Pi-Cat 數喵</span>
+          </div>
+          <div class="speech-bubble">
+            <p class="speech-kicker" id="mascot-kicker">Pi-Cat Cheer 數喵打氣站</p>
+            <p class="speech-text" id="mascot-en">Loading quest telemetry&hellip;</p>
+            <p class="speech-zh" id="mascot-zh"></p>
+          </div>
+        </div>
+        <div class="mascot-actions">
+          <a class="nb-btn coral cta-continue" href="./s3-ch03.html">&#9654; Continue Stage 3-3 繼續闖關</a>
+          <span class="demo-pill-hint">S3 Ch 3 &middot; Playable Interactive Slice 互動試玩</span>
+        </div>
+      </div>
+
+      <!-- 3 Chunky HUD Counters -->
+      <div class="hud-stats">
+        <div class="hud-stat xp-card">
+          <div class="stat-top">
+            <span class="stat-label">Level &amp; XP 等級經驗</span>
+            <span class="stat-val" id="hud-xp-val">LV. 1 &middot; 0 XP</span>
+          </div>
+          <div class="seg-bar" id="hud-xp-bar" role="progressbar" aria-label="Level XP progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"></div>
+          <div class="stat-sub" id="hud-xp-sub">+25 XP per Quick Check &middot; 250 XP to next level</div>
+        </div>
+
+        <div class="hud-stat streak-card">
+          <div class="stat-top">
+            <span class="stat-label">Streak &amp; Shield 連勝護盾</span>
+            <span class="stat-val" id="hud-streak-val">&#128293; 0-Day Streak 連勝</span>
+          </div>
+          <span class="shield-chip">&#128737; 1 Freeze Shield 連勝護盾 &middot; Zero-guilt</span>
+        </div>
+
+        <div class="hud-stat stars-card">
+          <div class="stat-top">
+            <span class="stat-label">Stars &amp; Stages 關卡通關</span>
+            <span class="stat-val" id="hud-stages-val"><span class="star-gold">&#9733;</span> 0 / 37 Stages</span>
+          </div>
+          <div class="stat-sub" id="hud-stages-sub">0 / 111 Stars &middot; Ready for your first stage!</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Trophy & Badge Shelf -->
+    <div class="trophy-panel" aria-label="Trophy and Badge Shelf">
+      <div class="trophy-head">
+        <h2>&#127942; Trophy &amp; Badge Shelf 徽章牆</h2>
+        <span class="trophy-count" id="badge-count">0 / 6 Unlocked</span>
+      </div>
+      <div class="badge-grid" id="badge-grid"></div>
+      <div class="badge-speech" id="badge-speech" aria-live="polite">
+        <span id="badge-speech-text">Tap any badge stamp above to inspect its unlock quest! 點擊上方任何徽章查看解鎖進度！</span>
+        <span class="badge-speech-pill" id="badge-speech-pill">Inspect 查看</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 3. WORLD TABS, SEARCH & VIEW SWITCHER -->
+<div class="wrap">
+  <div class="controls-dock">
+    <div class="dock-row">
+      <div class="tabs" id="world-tabs" role="tablist" aria-label="Math Worlds"></div>
+      <div class="view-switch" role="group" aria-label="Map display mode">
+        <button class="view-btn" id="view-path" type="button" aria-pressed="true">&#128506; Quest Path 闖關地圖</button>
+        <button class="view-btn" id="view-board" type="button" aria-pressed="false">&#127899; Classroom Board 課堂格仔</button>
+      </div>
+    </div>
+    <div class="search-view-row">
+      <div class="search-wrap">
+        <input class="search-input" id="q" type="search" placeholder="Search stages &amp; sections 搜尋章節&hellip; (e.g. inequality, 不等式, SAS, trig)" aria-label="Search chapters and sections">
+        <span class="match-badge hidden" id="match-badge"></span>
+      </div>
+      <span class="sr-only" id="search-status" aria-live="polite"></span>
+    </div>
+  </div>
+</div>
+
+<!-- 4. QUEST MAP / CLASSROOM BOARD -->
+<main class="wrap" id="main" tabindex="-1"></main>
+
+<footer>
+  <div class="wrap foot-in">
+    <span>MATH QUEST Mockup B (Playful Quest) &middot; Zero external scripts or CDNs &middot; Offline-ready static HTML.</span>
+    <span>Demo mode runs in memory only and never modifies your real <code>f2math:*</code> browser progress.</span>
+  </div>
+</footer>
+
+<script>
+/* =====================================================================
+   PLAYFUL QUEST HUB SCRIPT (PURE ES5 — ZERO DOLLAR SIGNS, ZERO BACKTICKS)
+   ===================================================================== */
+(function(){
+'use strict';
+
+var TIERS = [
+  { id: 's1', num: 1, world: 'World 1', name: 'Secondary 1', shortName: 'S1', zh: '中一', books: ['1A', '1B'] },
+  { id: 's2', num: 2, world: 'World 2', name: 'Secondary 2', shortName: 'S2', zh: '中二', books: ['2A', '2B'] },
+  { id: 's3', num: 3, world: 'World 3', name: 'Secondary 3', shortName: 'S3', zh: '中三', books: ['3A', '3B'] }
+];
+
+var CHAPTERS = [
+  { tier: 's1', book: '1A', no: 0, slug: 's1-ch00-fundamental-arithmetic', title: 'Revision on Fundamental Arithmetic', zh: '基礎算術溫習', colors: ['#3b82f6', '#1d4ed8'], status: 'ready',
+    sections: ['0.1 Arithmetic Operations', '0.2 L.C.M. and H.C.F.', '0.3 Fractions and Decimals', '0.4 Arithmetic Operations of Fractions and Decimals'] },
+  { tier: 's1', book: '1A', no: 1, slug: 's1-ch01-basic-mathematics', title: 'Basic Mathematics', zh: '基礎數學', colors: ['#0ea5e9', '#0369a1'], status: 'ready',
+    sections: ['1.1 More about H.C.F. and L.C.M.', '1.2 More about Arithmetic Operations', '1.3 Tests of Divisibility'] },
+  { tier: 's1', book: '1A', no: 2, slug: 's1-ch02-directed-numbers', title: 'Directed Numbers and the Number Line', zh: '有向數及數線', colors: ['#8b5cf6', '#6d28d9'], status: 'ready',
+    sections: ['2.1 Concepts of Directed Numbers', '2.2 Addition and Subtraction of Directed Numbers', '2.3 Multiplication and Division of Directed Numbers', '2.4 Mixed Arithmetic Operations of Directed Numbers'] },
+  { tier: 's1', book: '1A', no: 3, slug: 's1-ch03-introduction-to-algebra', title: 'Introduction to Algebra', zh: '代數簡介', colors: ['#ec4899', '#be185d'], status: 'ready',
+    sections: ['3.1 Algebraic Language', '3.2 Formulas and Method of Substitution', '3.3 Sequences'] },
+  { tier: 's1', book: '1A', no: 4, slug: 's1-ch04-linear-equations-one-unknown', title: 'Linear Equations in One Unknown', zh: '一元一次方程', colors: ['#f97316', '#c2410c'], status: 'ready',
+    sections: ['4.1 Linear Equations in One Unknown', '4.2 More about Solving Equations', '4.3 Applications of Linear Equations in One Unknown'] },
+  { tier: 's1', book: '1A', no: 5, slug: 's1-ch05-introduction-to-geometry', title: 'Introduction to Geometry', zh: '幾何簡介', colors: ['#10b981', '#047857'], status: 'ready',
+    sections: ['5.1 Basic Concepts in Geometry', '5.2 Plane Figures', '5.3 Basic Constructions', '5.4 Three-Dimensional Figures'] },
+  { tier: 's1', book: '1A', no: 6, slug: 's1-ch06-introduction-to-statistics', title: 'Introduction to Statistics and Statistical Charts', zh: '統計與統計圖簡介', colors: ['#14b8a6', '#0f766e'], status: 'ready',
+    sections: ['6.1 Introduction to Statistics', '6.2 Simple Statistical Charts', '6.3 Stem-and-Leaf Diagrams'] },
+  { tier: 's1', book: '1B', no: 7, slug: 's1-ch07-percentages-1', title: 'Percentages (I)', zh: '百分法（一）', colors: ['#eab308', '#b45309'], status: 'ready',
+    sections: ['7.1 Simple Problems on Percentages', '7.2 Percentage Change', '7.3 Profit and Loss', '7.4 Discount'] },
+  { tier: 's1', book: '1B', no: 8, slug: 's1-ch08-approximate-values-estimation', title: 'Approximate Values and Numerical Estimation', zh: '近似值與數值估算', colors: ['#22c55e', '#15803d'], status: 'ready',
+    sections: ['8.1 Approximate Values', '8.2 Numerical Estimation'] },
+  { tier: 's1', book: '1B', no: 9, slug: 's1-ch09-areas-volumes-1', title: 'Areas and Volumes (I)', zh: '面積與體積（一）', colors: ['#06b6d4', '#0e7490'], status: 'ready',
+    sections: ['9.1 Revision on Areas of Polygons', '9.2 Volumes and Total Surface Areas of Prisms'] },
+  { tier: 's1', book: '1B', no: 10, slug: 's1-ch10-simple-polynomials', title: 'Manipulation of Simple Polynomials', zh: '簡單多項式的運算', colors: ['#6366f1', '#4338ca'], status: 'ready',
+    sections: ['10.1 Laws of Positive Integral Indices', '10.2 Polynomials', '10.3 Addition and Subtraction of Polynomials', '10.4 Multiplication of Polynomials'] },
+  { tier: 's1', book: '1B', no: 11, slug: 's1-ch11-angles-related-to-lines', title: 'Angles related to Lines', zh: '與直線有關的角', colors: ['#ef4444', '#b91c1c'], status: 'ready',
+    sections: ['11.1 Angles related to Intersecting Lines', '11.2 Angles related to Parallel Lines', '11.3 Identifying Parallel Lines'] },
+  { tier: 's1', book: '1B', no: 12, slug: 's1-ch12-introduction-to-coordinates', title: 'Introduction to Coordinates', zh: '坐標簡介', colors: ['#a855f7', '#7e22ce'], status: 'ready',
+    sections: ['12.1 Rectangular Coordinate System', '12.2 Distance between Two Points', '12.3 Areas of Plane Figures', '12.4 Transformations of Points on the Coordinate Plane'] },
+  { tier: 's2', book: '2A', no: 1, slug: 's2-ch01-errors-in-measurement', title: 'Errors in Measurement', zh: '度量的誤差', colors: ['#0ea5e9', '#2563eb'], status: 'ready',
+    sections: ['1.1 Concept of Errors in Measurement', '1.2 Maximum Absolute Errors', '1.3 Relative Errors and Percentage Errors'] },
+  { tier: 's2', book: '2A', no: 2, slug: 's2-ch02-identities-factorization', title: 'Identities and Factorization', zh: '恆等式與因式分解', colors: ['#8b5cf6', '#6d28d9'], status: 'ready',
+    sections: ['2.1 Meaning of Identities', '2.2 Some Important Algebraic Identities', '2.3 Factorization of Simple Algebraic Expressions'] },
+  { tier: 's2', book: '2A', no: 3, slug: 's2-ch03-algebraic-fractions-formulas', title: 'Algebraic Fractions and Formulas', zh: '代數分式與公式', colors: ['#ec4899', '#be185d'], status: 'ready',
+    sections: ['3.1 Manipulation of Simple Algebraic Fractions', '3.2 Formulas and Substitution', '3.3 Change of Subject'] },
+  { tier: 's2', book: '2A', no: 4, slug: 's2-ch04-angles-rectilinear-figures', title: 'Angles related to Rectilinear Figures', zh: '與直線圖形有關的角', colors: ['#f97316', '#c2410c'], status: 'ready',
+    sections: ['4.1 Angles of a Triangle', '4.2 Isosceles Triangles', '4.3 Angles of a Polygon', '4.4 Tessellation (NF)'] },
+  { tier: 's2', book: '2A', no: 5, slug: 's2-ch05-congruence', title: 'Congruence', zh: '全等', colors: ['#10b981', '#047857'], status: 'ready',
+    sections: ['5.1 Concept of Congruent Triangles', '5.2 Conditions for Congruent Triangles', '5.3 Proofs related to Congruent Triangles', '5.4 Concept of Congruent 2-D Figures (NF)', '5.5 Geometric Construction Using Compasses and a Straight Edge (NF)'] },
+  { tier: 's2', book: '2A', no: 6, slug: 's2-ch06-statistical-charts', title: 'More about Statistical Charts', zh: '統計圖的進一步認識', colors: ['#14b8a6', '#0f766e'], status: 'ready',
+    sections: ['6.1 Histograms', '6.2 Frequency Polygons and Curves', '6.3 Cumulative Frequency Polygons and Curves', '6.4 Choosing an Appropriate Chart to Present Data', '6.5 Uses and Abuses of Statistical Charts'] },
+  { tier: 's2', book: '2B', no: 7, slug: 's2-ch07-rate-ratio-proportion', title: 'Rate, Ratio and Proportion', zh: '率、比及比例', colors: ['#eab308', '#b45309'], status: 'ready',
+    sections: ['7.1 Rates', '7.2 Ratios', '7.3 Proportions', '7.4 Direct and Inverse Proportions'] },
+  { tier: 's2', book: '2B', no: 8, slug: 's2-ch08-similarity', title: 'Similarity', zh: '相似', colors: ['#22c55e', '#15803d'], status: 'ready',
+    sections: ['8.1 Concept of Similar Triangles', '8.2 Conditions for Similar Triangles', '8.3 More Proofs related to Similar Triangles', '8.4 Concept of Similar 2-D Figures'] },
+  { tier: 's2', book: '2B', no: 9, slug: 's2-ch09-linear-equations-two-unknowns', title: 'Linear Equations in Two Unknowns', zh: '二元一次方程', colors: ['#6366f1', '#4338ca'], status: 'ready',
+    sections: ['9.1 Linear Equations in Two Unknowns and their Graphs', '9.2 Solving Simultaneous Linear Equations by the Graphical Method', '9.3 Solving Simultaneous Linear Equations by Algebraic Methods', '9.4 Applications of Simultaneous Linear Equations'] },
+  { tier: 's2', book: '2B', no: 10, slug: 's2-ch10-pythagoras-irrational-numbers', title: 'Pythagoras&rsquo; Theorem and Irrational Numbers', zh: '畢氏定理與無理數', colors: ['#ef4444', '#b91c1c'], status: 'ready',
+    sections: ['10.1 Square Roots and <i>n</i>th Roots', '10.2 Pythagoras&rsquo; Theorem and its Proofs', '10.3 Converse of Pythagoras&rsquo; Theorem', '10.4 Applications of Pythagoras&rsquo; Theorem and its Converse', '10.5 Rational Numbers and Irrational Numbers', '10.6 Manipulations of Quadratic Surds (NF)'] },
+  { tier: 's2', book: '2B', no: 11, slug: 's2-ch11-areas-volumes-2', title: 'Areas and Volumes (II)', zh: '面積與體積（二）', colors: ['#06b6d4', '#0e7490'], status: 'ready',
+    sections: ['11.1 Lengths of Arcs', '11.2 Areas of Sectors', '11.3 Circular Cylinders'] },
+  { tier: 's2', book: '2B', no: 12, slug: 's2-ch12-trigonometric-ratios', title: 'Trigonometric Ratios', zh: '三角比', colors: ['#a855f7', '#7e22ce'], status: 'ready',
+    sections: ['12.1 Introduction to Trigonometric Ratios', '12.2 Sine Ratio', '12.3 Cosine Ratio', '12.4 Tangent Ratio', '12.5 Properties and Applications of Trigonometric Ratios'] },
+  { tier: 's3', book: '3A', no: 1, slug: 's3-ch01-more-factorization', title: 'More about Factorization of Polynomials', zh: '多項式的因式分解續篇', colors: ['#0369a1', '#075985'], status: 'ready',
+    sections: ['1.1 Review on Simple Factorization', '1.2 Factorization by Cross-method', '1.3 Harder Problems on Factorization'] },
+  { tier: 's3', book: '3A', no: 2, slug: 's3-ch02-laws-of-integral-indices', title: 'Laws of Integral Indices', zh: '整數指數律', colors: ['#6d28d9', '#5b21b6'], status: 'ready',
+    sections: ['2.1 Laws of Positive Integral Indices', '2.2 Zero and Negative Integral Indices', '2.3 Scientific Notation', '2.4 Different Numeral Systems (NF)'] },
+  { tier: 's3', book: '3A', no: 3, slug: 's3-ch03-linear-inequalities', title: 'Linear Inequalities in One Unknown', zh: '一元一次不等式', colors: ['#be185d', '#9d174d'], status: 'ready',
+    sections: ['3.1 Concepts of Inequalities', '3.2 Basic Properties of Inequalities', '3.3 Linear Inequalities in One Unknown'] },
+  { tier: 's3', book: '3A', no: 4, slug: 's3-ch04-percentages-2', title: 'Percentages (II)', zh: '百分法（二）', colors: ['#c2410c', '#9a3412'], status: 'ready',
+    sections: ['4.1 More about Percentage Changes', '4.2 Increase or Decrease at a Constant Rate', '4.3 Interest', '4.4 Salaries Tax'] },
+  { tier: 's3', book: '3A', no: 5, slug: 's3-ch05-quadrilaterals', title: 'Quadrilaterals', zh: '四邊形', colors: ['#047857', '#065f46'], status: 'ready',
+    sections: ['5.1 Basic Terms of a Quadrilateral', '5.2 Parallelograms', '5.3 Properties of Some Other Special Quadrilaterals', '5.4 Deductive Proofs about Quadrilaterals (NF)', '5.5 Mid-point Theorem and Intercept Theorem (NF)'] },
+  { tier: 's3', book: '3A', no: 6, slug: 's3-ch06-special-lines-centres-triangle', title: 'Special Lines and Centres in a Triangle', zh: '三角形的特殊線和中心', colors: ['#0f766e', '#115e59'], status: 'ready',
+    sections: ['6.1 Angle Bisectors and Perpendicular Bisectors', '6.2 Incentre and Circumcentre of a Triangle', '6.3 Centroid and Orthocentre of a Triangle'] },
+  { tier: 's3', book: '3B', no: 7, slug: 's3-ch07-areas-volumes-3', title: 'Areas and Volumes (III)', zh: '面積與體積（三）', colors: ['#b45309', '#92400e'], status: 'ready',
+    sections: ['7.1 Pyramids', '7.2 Circular Cones', '7.3 Frustums', '7.4 Spheres', '7.5 Similar Shapes'] },
+  { tier: 's3', book: '3B', no: 8, slug: 's3-ch08-coordinate-geometry-straight-lines', title: 'Coordinate Geometry of Straight Lines', zh: '直線的坐標幾何', colors: ['#15803d', '#166534'], status: 'ready',
+    sections: ['8.1 Distance between Any Two Points on a Plane', '8.2 Slope of a Straight Line', '8.3 Parallel and Perpendicular Lines', '8.4 Point of Division', '8.5 Use Coordinate Geometry to Perform Simple Geometric Proofs'] },
+  { tier: 's3', book: '3B', no: 9, slug: 's3-ch09-trigonometric-relations', title: 'Trigonometric Relations', zh: '三角比的關係', colors: ['#0e7490', '#155e75'], status: 'ready',
+    sections: ['9.1 Trigonometric Ratios of Special Angles', '9.2 Finding Trigonometric Ratios by Constructing Right-Angled Triangles', '9.3 Trigonometric Identities'] },
+  { tier: 's3', book: '3B', no: 10, slug: 's3-ch10-applications-of-trigonometry', title: 'Applications of Trigonometry', zh: '三角學的應用', colors: ['#4338ca', '#3730a3'], status: 'ready',
+    sections: ['10.1 Gradient and Inclination', '10.2 Angles of Elevation and Depression', '10.3 Bearings', '10.4 Applications of Trigonometry to Rectilinear Figures'] },
+  { tier: 's3', book: '3B', no: 11, slug: 's3-ch11-measures-of-central-tendency', title: 'Measures of Central Tendency', zh: '集中趨勢的量度', colors: ['#dc2626', '#b91c1c'], status: 'ready',
+    sections: ['11.1 Introduction to Central Tendency', '11.2 Means', '11.3 Medians', '11.4 Modes and Modal Classes', '11.5 Uses and Abuses of Averages', '11.6 Effects of Data Change on Measures of Central Tendency (NF)', '11.7 Weighted Means'] },
+  { tier: 's3', book: '3B', no: 12, slug: 's3-ch12-introduction-to-probability', title: 'Introduction to Probability', zh: '概率簡介', colors: ['#7e22ce', '#6b21a8'], status: 'ready',
+    sections: ['12.1 Basic Concepts of Probability', '12.2 Further Problems on Probability', '12.3 Expected Value (NF)'] }
+];
+
+/* Realistic in-memory Demo ON dataset: 9 cleared + 3 in-progress = 48 checks (1,200 XP), 5-day streak, 4 badges */
+var DEMO_PROGRESS = {
+  's1-ch00-fundamental-arithmetic': { count: 4, total: 4 },
+  's1-ch01-basic-mathematics': { count: 4, total: 4 },
+  's1-ch02-directed-numbers': { count: 5, total: 5 },
+  's1-ch03-introduction-to-algebra': { count: 4, total: 4 },
+  's1-ch04-linear-equations-one-unknown': { count: 5, total: 5 },
+  's1-ch05-introduction-to-geometry': { count: 5, total: 5 },
+  's2-ch02-identities-factorization': { count: 5, total: 5 },
+  's2-ch04-angles-rectilinear-figures': { count: 4, total: 4 },
+  's3-ch01-more-factorization': { count: 5, total: 5 },
+  's2-ch12-trigonometric-ratios': { count: 3, total: 5 },
+  's3-ch02-laws-of-integral-indices': { count: 2, total: 4 },
+  's3-ch03-linear-inequalities': { count: 2, total: 4 }
+};
+
+var BADGES = [
+  {
+    id: 'arith', name: 'Arithmetic Rookie', zh: '算術新星', rarity: 'common', rarityLabel: 'COMMON 普通',
+    color: '#3b82f6',
+    slugs: ['s1-ch00-fundamental-arithmetic', 's1-ch01-basic-mathematics', 's1-ch02-directed-numbers', 's1-ch07-percentages-1', 's1-ch08-approximate-values-estimation'],
+    need: 2,
+    desc: 'Clear 2 Arithmetic & Number stages in World 1. 完成 2 個數與算術關卡即可解鎖！',
+    icon: '<svg width="26" height="26" viewBox="0 0 32 32" aria-hidden="true"><rect x="4" y="4" width="11" height="11" rx="3" fill="#facc15" stroke="#18181b" stroke-width="2.2"/><path d="M9.5 7 v5 M7 9.5 h5" stroke="#18181b" stroke-width="2" stroke-linecap="round"/><rect x="17" y="17" width="11" height="11" rx="3" fill="#34d399" stroke="#18181b" stroke-width="2.2"/><path d="M20 20 l5 5 M25 20 l-5 5" stroke="#18181b" stroke-width="2" stroke-linecap="round"/><circle cx="22.5" cy="9.5" r="4.5" fill="#60a5fa" stroke="#18181b" stroke-width="2.2"/><circle cx="9.5" cy="22.5" r="4.5" fill="#fb7185" stroke="#18181b" stroke-width="2.2"/></svg>'
+  },
+  {
+    id: 'algebra', name: 'Algebra Breaker', zh: '代數破壁', rarity: 'common', rarityLabel: 'COMMON 普通',
+    color: '#7c3aed',
+    slugs: ['s1-ch03-introduction-to-algebra', 's1-ch04-linear-equations-one-unknown', 's1-ch10-simple-polynomials', 's2-ch02-identities-factorization', 's2-ch03-algebraic-fractions-formulas', 's2-ch09-linear-equations-two-unknowns', 's3-ch01-more-factorization'],
+    need: 2,
+    desc: 'Clear 2 Algebra, Polynomial or Equation stages. 完成 2 個代數或方程關卡即可解鎖！',
+    icon: '<svg width="26" height="26" viewBox="0 0 32 32" aria-hidden="true"><polygon points="16,3 29,10 29,22 16,29 3,22 3,10" fill="#c4b5fd" stroke="#18181b" stroke-width="2.2" stroke-linejoin="round"/><text x="16" y="21" text-anchor="middle" font-size="15" font-weight="900" font-style="italic" font-family="Georgia,serif" fill="#18181b">x</text></svg>'
+  },
+  {
+    id: 'geom', name: 'Geometry Knight', zh: '幾何騎士', rarity: 'epic', rarityLabel: 'EPIC 史詩',
+    color: '#10b981',
+    slugs: ['s1-ch05-introduction-to-geometry', 's1-ch11-angles-related-to-lines', 's2-ch04-angles-rectilinear-figures', 's2-ch05-congruence', 's2-ch08-similarity', 's3-ch05-quadrilaterals', 's3-ch06-special-lines-centres-triangle'],
+    need: 2,
+    desc: 'Clear 2 Geometry, Angle or Proof stages. 完成 2 個幾何與角關卡即可解鎖！',
+    icon: '<svg width="26" height="26" viewBox="0 0 32 32" aria-hidden="true"><polygon points="16,4 28,26 4,26" fill="#34d399" stroke="#18181b" stroke-width="2.3" stroke-linejoin="round"/><rect x="13" y="19" width="6" height="7" fill="#facc15" stroke="#18181b" stroke-width="1.8"/></svg>'
+  },
+  {
+    id: 'ineq', name: 'Inequality Boss', zh: '不等式勇者', rarity: 'epic', rarityLabel: 'EPIC 史詩',
+    color: '#f43f5e',
+    slugs: ['s3-ch03-linear-inequalities'],
+    need: 1,
+    desc: 'Clear Stage 3-3 Linear Inequalities (100% Quick Checks). 全對通關 3-3 一元一次不等式即可解鎖！',
+    icon: '<svg width="26" height="26" viewBox="0 0 32 32" aria-hidden="true"><rect x="3" y="5" width="26" height="22" rx="6" fill="#fb7185" stroke="#18181b" stroke-width="2.2"/><text x="16" y="21" text-anchor="middle" font-size="16" font-weight="900" fill="#18181b">&ge;</text></svg>'
+  },
+  {
+    id: 'trig', name: 'Trig Explorer', zh: '三角探險', rarity: 'master', rarityLabel: 'MASTER 大師',
+    color: '#eab308',
+    slugs: ['s2-ch12-trigonometric-ratios', 's3-ch09-trigonometric-relations', 's3-ch10-applications-of-trigonometry'],
+    need: 2,
+    desc: 'Clear 2 Trigonometry stages across World 2 & World 3. 完成 2 個三角學關卡即可解鎖！',
+    icon: '<svg width="26" height="26" viewBox="0 0 32 32" aria-hidden="true"><polygon points="6,26 27,26 6,6" fill="#facc15" stroke="#18181b" stroke-width="2.3" stroke-linejoin="round"/><rect x="6" y="20" width="6" height="6" fill="#ffffff" stroke="#18181b" stroke-width="2"/><path d="M18 26 A9 9 0 0 1 20 20" fill="none" stroke="#be123c" stroke-width="2.2"/></svg>'
+  },
+  {
+    id: 'shield', name: 'Streak Shield', zh: '連勝護盾', rarity: 'common', rarityLabel: 'COMMON 普通',
+    color: '#0ea5e9',
+    slugs: [],
+    need: 3,
+    isStreak: true,
+    desc: 'Reach a 3-day study streak with your Freeze Shield armed! 達成 3 日連勝（附帶連勝護盾）即可解鎖！',
+    icon: '<svg width="26" height="26" viewBox="0 0 32 32" aria-hidden="true"><path d="M16 3 L27 7 V15 C27 22 22 27 16 29 C10 27 5 22 5 15 V7 Z" fill="#60a5fa" stroke="#18181b" stroke-width="2.3" stroke-linejoin="round"/><path d="M11 16 L15 20 L22 12" fill="none" stroke="#ffffff" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></svg>'
+  }
+];
+
+function el(tag, cls, html){
+  var e = document.createElement(tag);
+  if (cls) e.className = cls;
+  if (html != null) e.innerHTML = html;
+  return e;
+}
+
+function stripTags(s){
+  var d = document.createElement('div');
+  d.innerHTML = s;
+  return d.textContent || '';
+}
+
+var store = null;
+try {
+  localStorage.setItem('__mq_test', '1');
+  localStorage.removeItem('__mq_test');
+  store = localStorage;
+} catch (e) {}
+
+/* State */
+var demoOn = false;
+try {
+  var qs = location.search || '';
+  if (qs.indexOf('demo=1') >= 0) demoOn = true;
+} catch (e) {}
+
+var currentTier = 'all';
+try {
+  var h = (location.hash || '').replace('#', '');
+  for (var ti = 0; ti < TIERS.length; ti++){
+    if (TIERS[ti].id === h) currentTier = h;
+  }
+} catch (e) {}
+
+var viewMode = 'path';
+var selectedBadgeId = null;
+
+function progressOf(slug){
+  if (demoOn){
+    return DEMO_PROGRESS[slug] || null;
+  }
+  if (!store) return null;
+  try {
+    var raw = store.getItem('f2math:' + slug);
+    if (!raw && slug === 's3-ch03-linear-inequalities'){
+      raw = store.getItem('f2math:mockup-b-s3-ch03');
+    }
+    var p = JSON.parse(raw || 'null');
+    if (p && p.total) return p;
+  } catch (e) {}
+  return null;
+}
+
+function starsFor(p){
+  if (!p || !p.total || !p.count) return 0;
+  var ratio = p.count / p.total;
+  if (ratio >= 0.999) return 3;
+  if (ratio >= 0.5) return 2;
+  return 1;
+}
+
+function isCleared(p){
+  return !!(p && p.total && p.count >= p.total);
+}
+
+function formatNum(n){
+  var s = String(n);
+  var out = '';
+  var cnt = 0;
+  for (var i = s.length - 1; i >= 0; i--){
+    if (cnt > 0 && cnt % 3 === 0) out = ',' + out;
+    out = s.charAt(i) + out;
+    cnt++;
+  }
+  return out;
+}
+
+function computeSummary(){
+  var cleared = 0, playing = 0, totalDoneQ = 0, totalStars = 0;
+  for (var i = 0; i < CHAPTERS.length; i++){
+    var p = progressOf(CHAPTERS[i].slug);
+    if (p){
+      totalDoneQ += p.count || 0;
+      totalStars += starsFor(p);
+      if (isCleared(p)) cleared++;
+      else if (p.count > 0) playing++;
+    }
+  }
+  var xp = totalDoneQ * 25;
+  var level = Math.floor(xp / 250) + 1;
+  var intoLevel = xp % 250;
+  var streak = demoOn ? 5 : (totalDoneQ > 0 ? 1 : 0);
+  return {
+    cleared: cleared,
+    playing: playing,
+    totalDoneQ: totalDoneQ,
+    totalStars: totalStars,
+    xp: xp,
+    level: level,
+    intoLevel: intoLevel,
+    streak: streak
+  };
+}
+
+function evalBadge(b, summary){
+  if (b.isStreak){
+    return { cur: summary.streak, need: b.need, unlocked: summary.streak >= b.need };
+  }
+  var clearedCnt = 0;
+  var partialHint = '';
+  for (var i = 0; i < b.slugs.length; i++){
+    var p = progressOf(b.slugs[i]);
+    if (isCleared(p)) clearedCnt++;
+    else if (b.slugs.length === 1 && p && p.count > 0){
+      partialHint = ' (' + p.count + '/' + p.total + ' checks done)';
+    }
+  }
+  return { cur: clearedCnt, need: b.need, unlocked: clearedCnt >= b.need, partialHint: partialHint };
+}
+
+function renderHUD(){
+  var sum = computeSummary();
+
+  /* Mascot dynamic message */
+  var kicker = document.getElementById('mascot-kicker');
+  var mEn = document.getElementById('mascot-en');
+  var mZh = document.getElementById('mascot-zh');
+  if (sum.totalDoneQ === 0){
+    kicker.textContent = 'Pi-Cat Welcome 數喵出發提示';
+    mEn.textContent = 'Meow! Ready for your first math quest? No rush and zero guilt — tap Stage 3-3 or pick any world to collect your first stars!';
+    mZh.textContent = '喵！準備好展開數學大冒險未？零壓力慢慢玩，點擊 3-3 互動試玩或者揀任何關卡拎第一粒星啦！';
+  } else {
+    kicker.textContent = demoOn ? 'Pi-Cat Cheer · Demo Student 示範學生進度' : 'Pi-Cat Cheer 數喵連勝打氣站';
+    mEn.textContent = 'Pawsome progress! You cleared ' + sum.cleared + ' stages (' + formatNum(sum.xp) + ' XP) with your Freeze Shield ready — jump into Stage 3-3 Linear Inequalities!';
+    mZh.textContent = '喵得好！你已經通關 ' + sum.cleared + ' 個關卡（' + formatNum(sum.xp) + ' XP），連勝護盾準備就緒，即刻挑戰 3-3 一元一次不等式！';
+  }
+
+  /* XP Card */
+  document.getElementById('hud-xp-val').textContent = 'LV. ' + sum.level + ' \u00B7 ' + formatNum(sum.xp) + ' XP';
+  var pct = Math.round((sum.intoLevel / 250) * 100);
+  var filledSegs = Math.round((sum.intoLevel / 250) * 10);
+  var xpBar = document.getElementById('hud-xp-bar');
+  xpBar.setAttribute('aria-valuenow', String(pct));
+  xpBar.innerHTML = '';
+  for (var s = 0; s < 10; s++){
+    xpBar.appendChild(el('span', 'seg-cell' + (s < filledSegs ? ' filled' : '')));
+  }
+  document.getElementById('hud-xp-sub').textContent = sum.intoLevel + ' / 250 XP to LV. ' + (sum.level + 1) + ' (+25 XP per Quick Check)';
+
+  /* Streak Card */
+  document.getElementById('hud-streak-val').innerHTML = '&#128293; ' + sum.streak + '-Day Streak 連勝';
+
+  /* Stars & Stages Card */
+  document.getElementById('hud-stages-val').innerHTML = '<span class="star-gold">&#9733;</span> ' + sum.cleared + ' / ' + CHAPTERS.length + ' Stages';
+  document.getElementById('hud-stages-sub').textContent =
+    sum.totalStars + ' / ' + (CHAPTERS.length * 3) + ' Stars \u00B7 ' +
+    (sum.playing ? (sum.playing + ' in progress 進行中') : 'Pick any stage to begin!');
+
+  /* Badges */
+  var grid = document.getElementById('badge-grid');
+  grid.innerHTML = '';
+  var unlockedTotal = 0;
+  for (var bi = 0; bi < BADGES.length; bi++){
+    (function(b){
+      var res = evalBadge(b, sum);
+      if (res.unlocked) unlockedTotal++;
+      var btn = el('button', 'badge-btn' + (res.unlocked ? '' : ' locked'));
+      btn.type = 'button';
+      btn.setAttribute('aria-pressed', selectedBadgeId === b.id ? 'true' : 'false');
+      btn.innerHTML =
+        '<span class="badge-ico">' + b.icon + '</span>' +
+        '<span class="badge-title">' + b.name + '</span>' +
+        '<span class="badge-zh">' + b.zh + '</span>' +
+        '<span class="rarity ' + b.rarity + '">' + b.rarityLabel + '</span>';
+      btn.addEventListener('click', function(){
+        selectedBadgeId = b.id;
+        updateBadgeSelection(sum);
+      });
+      grid.appendChild(btn);
+    })(BADGES[bi]);
+  }
+  document.getElementById('badge-count').textContent = unlockedTotal + ' / ' + BADGES.length + ' Unlocked 已解鎖';
+  updateBadgeSelection(sum);
+}
+
+function updateBadgeSelection(sum){
+  var btns = document.getElementById('badge-grid').querySelectorAll('.badge-btn');
+  var speechText = document.getElementById('badge-speech-text');
+  var speechPill = document.getElementById('badge-speech-pill');
+  var activeBadge = null;
+  for (var i = 0; i < BADGES.length; i++){
+    var on = BADGES[i].id === selectedBadgeId;
+    if (btns[i]) btns[i].setAttribute('aria-pressed', on ? 'true' : 'false');
+    if (on) activeBadge = BADGES[i];
+  }
+  if (!activeBadge){
+    speechText.textContent = 'Tap any badge stamp above to inspect its unlock progress! 點擊上方任何徽章查看解鎖進度！';
+    speechPill.textContent = '6 Badges 徽章';
+    speechPill.className = 'badge-speech-pill';
+    return;
+  }
+  var res = evalBadge(activeBadge, sum);
+  speechText.innerHTML = '<b>' + activeBadge.name + ' ' + activeBadge.zh + '</b> [' + activeBadge.rarityLabel + '] &mdash; ' + activeBadge.desc + (res.partialHint || '');
+  speechPill.textContent = res.unlocked
+    ? ('\u2714 UNLOCKED (' + Math.min(res.cur, res.need) + '/' + res.need + ')')
+    : ('Progress ' + res.cur + ' / ' + res.need);
+  speechPill.className = 'badge-speech-pill' + (res.unlocked ? ' done' : '');
+}
+
+/* ---- Tabs ---- */
+var tabsEl = document.getElementById('world-tabs');
+var mainEl = document.getElementById('main');
+
+function buildTabs(){
+  tabsEl.innerHTML = '';
+  var items = [{ id: 'all', label: 'All Worlds 全部', count: CHAPTERS.length }];
+  for (var i = 0; i < TIERS.length; i++){
+    var t = TIERS[i];
+    var cnt = 0;
+    for (var j = 0; j < CHAPTERS.length; j++){ if (CHAPTERS[j].tier === t.id) cnt++; }
+    items.push({ id: t.id, label: t.world + ' \u00B7 ' + t.shortName + ' ' + t.zh, count: cnt });
+  }
+  for (var k = 0; k < items.length; k++){
+    (function(it){
+      var b = el('button', 'tab-btn', it.label + '<span class="cnt">(' + it.count + ')</span>');
+      b.type = 'button';
+      b.setAttribute('role', 'tab');
+      b.setAttribute('data-tier', it.id);
+      b.addEventListener('click', function(){ setTab(it.id, false); });
+      tabsEl.appendChild(b);
+    })(items[k]);
+  }
+}
+
+function setTab(id, focusBtn){
+  currentTier = id;
+  try {
+    if (id === 'all') history.replaceState(null, '', location.pathname + location.search);
+    else history.replaceState(null, '', '#' + id);
+  } catch (e) {}
+  renderMap();
+  if (focusBtn){
+    var active = tabsEl.querySelector('[data-tier="' + id + '"]');
+    if (active) active.focus();
+  }
+}
+
+tabsEl.addEventListener('keydown', function(e){
+  var list = Array.prototype.slice.call(tabsEl.querySelectorAll('[role="tab"]'));
+  var idx = list.indexOf(document.activeElement);
+  if (idx < 0) return;
+  var next = -1;
+  if (e.key === 'ArrowRight') next = (idx + 1) % list.length;
+  else if (e.key === 'ArrowLeft') next = (idx - 1 + list.length) % list.length;
+  else if (e.key === 'Home') next = 0;
+  else if (e.key === 'End') next = list.length - 1;
+  if (next >= 0){
+    e.preventDefault();
+    setTab(list[next].getAttribute('data-tier'), true);
+  }
+});
+
+/* ---- Stage Card & Chest Builders ---- */
+function chapterUrl(c){
+  if (c.slug === 's3-ch03-linear-inequalities') return './s3-ch03.html';
+  return '../../chapters/' + c.slug + '/index.html';
+}
+
+function buildStarsHtml(stars){
+  var h = '';
+  for (var i = 1; i <= 3; i++){
+    h += '<span class="' + (i <= stars ? 'star-on' : 'star-off') + '" aria-hidden="true">' + (i <= stars ? '&#9733;' : '&#9734;') + '</span>';
+  }
+  return '<span class="stars-row" aria-label="' + stars + ' of 3 stars">' + h + '</span>';
+}
+
+function buildStageItem(c, tierObj){
+  var isDemo = (c.slug === 's3-ch03-linear-inequalities');
+  var url = chapterUrl(c);
+  var p = progressOf(c.slug);
+  var cleared = isCleared(p);
+  var playing = !cleared && !!(p && p.count > 0);
+  var stars = starsFor(p);
+  var pct = p && p.total ? Math.round((p.count / p.total) * 100) : 0;
+  var stageCode = tierObj.num + '-' + c.no;
+
+  var itemCls = 'trail-item';
+  if (cleared) itemCls += ' is-cleared';
+  else if (playing) itemCls += ' is-playing';
+  if (isDemo) itemCls += ' is-demo';
+
+  var wrap = el('div', itemCls);
+  wrap.setAttribute('data-search', (stageCode + ' ' + c.book + ' ' + stripTags(c.title) + ' ' + c.zh + ' ' + stripTags(c.sections.join(' ')) + ' chapter ' + c.no + ' ' + tierObj.shortName + ' ' + tierObj.zh).toLowerCase());
+
+  /* Left Quest Path Rail */
+  var rail = el('div', 'trail-rail');
+  rail.appendChild(el('div', 'stage-token', stageCode));
+  rail.appendChild(el('div', 'trail-line'));
+  wrap.appendChild(rail);
+
+  /* Stage Card */
+  var card = el('article', 'stage-card' + (isDemo ? ' is-demo' : ''));
+  card.style.setProperty('--c1', c.colors[0]);
+  card.style.setProperty('--c2', c.colors[1]);
+  card.appendChild(el('div', 'stage-ribbon'));
+
+  var body = el('div', 'stage-body');
+
+  /* Meta row: stage code + status stamps + 3-star indicator */
+  var stampHtml = '';
+  if (cleared) stampHtml = '<span class="status-stamp clear">CLEAR &#9733;</span>';
+  else if (playing) stampHtml = '<span class="status-stamp playing">PLAYING</span>';
+  else stampHtml = '<span class="status-stamp open">OPEN</span>';
+  if (isDemo) stampHtml += '<span class="status-stamp demo">PLAYABLE DEMO 互動示範</span>';
+
+  body.appendChild(el('div', 'stage-meta',
+    '<div class="stage-tags"><span class="code-chip">STAGE ' + stageCode + '</span>' + stampHtml + '</div>' +
+    buildStarsHtml(stars)
+  ));
+
+  /* Bilingual Title */
+  var titleLink = el('a', 'stage-title-link', '<h3 class="stage-en">' + c.title + '</h3><span class="stage-zh">' + c.zh + '</span>');
+  titleLink.href = url;
+  body.appendChild(titleLink);
+
+  /* Collapsible Sections <details> */
+  var det = el('details', 'stage-secs');
+  det.appendChild(el('summary', null, 'Sections 章節 (' + c.sections.length + ')'));
+  var ul = el('ul');
+  for (var si = 0; si < c.sections.length; si++){
+    var secText = c.sections[si];
+    var m = secText.match(/^(\d+)\.(\d+)\s+(.*)/);
+    var li = el('li');
+    var a = el('a');
+    if (m){
+      a.href = url + '#s' + m[1] + '-' + m[2];
+      a.innerHTML = '<span class="sec-num">' + m[1] + '.' + m[2] + '</span><span>' + m[3] + '</span>';
+    } else {
+      a.href = url;
+      a.innerHTML = '<span>' + secText + '</span>';
+    }
+    li.appendChild(a);
+    ul.appendChild(li);
+  }
+  det.appendChild(ul);
+  body.appendChild(det);
+
+  /* Footer: Progress bar + chunky PLAY STAGE button */
+  var progText = p ? (p.count + '/' + p.total + ' checks') : 'Not started 未開始';
+  var foot = el('div', 'stage-foot');
+  foot.innerHTML =
+    '<div class="mini-prog-wrap">' +
+      '<div class="mini-prog-label"><span>' + progText + '</span><span>' + pct + '%</span></div>' +
+      '<div class="mini-track" role="progressbar" aria-label="Chapter progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="' + pct + '">' +
+        '<div class="mini-fill" style="width:' + pct + '%"></div>' +
+      '</div>' +
+    '</div>';
+  var playBtn = el('a', 'nb-btn play-btn ' + (isDemo ? 'coral' : (cleared ? 'mint' : 'yellow')), isDemo ? 'PLAY DEMO &#9654;' : 'PLAY STAGE &#9654;');
+  playBtn.href = url;
+  foot.appendChild(playBtn);
+  body.appendChild(foot);
+
+  card.appendChild(body);
+  wrap.appendChild(card);
+  return wrap;
+}
+
+function buildChestCard(bookCode, clearedCnt, totalCnt){
+  var unlocked = (totalCnt > 0 && clearedCnt >= totalCnt);
+  var pct = totalCnt ? Math.round((clearedCnt / totalCnt) * 100) : 0;
+  var box = el('div', 'chest-card' + (unlocked ? ' unlocked' : ''));
+  var chestSvg = unlocked
+    ? '<svg width="30" height="30" viewBox="0 0 32 32" aria-hidden="true"><rect x="4" y="13" width="24" height="14" rx="3" fill="#facc15" stroke="#18181b" stroke-width="2.3"/><path d="M4 13 L8 6 H24 L28 13 Z" fill="#fef08a" stroke="#18181b" stroke-width="2.3" stroke-linejoin="round"/><rect x="13" y="14" width="6" height="6" rx="1.5" fill="#10b981" stroke="#18181b" stroke-width="2"/></svg>'
+    : '<svg width="30" height="30" viewBox="0 0 32 32" aria-hidden="true"><rect x="4" y="10" width="24" height="17" rx="3" fill="#f59e0b" stroke="#18181b" stroke-width="2.3"/><line x1="4" y1="16" x2="28" y2="16" stroke="#18181b" stroke-width="2.3"/><rect x="13" y="13" width="6" height="6" rx="1.5" fill="#fffdf6" stroke="#18181b" stroke-width="2"/></svg>';
+  box.innerHTML =
+    '<div class="chest-left">' +
+      '<div class="chest-ico">' + chestSvg + '</div>' +
+      '<div>' +
+        '<h3 class="chest-title">Zone ' + bookCode + ' Boss Chest 寶箱: ' + clearedCnt + '/' + totalCnt + ' Cleared</h3>' +
+        '<p class="chest-sub">' + (unlocked ? 'Treasure Unlocked! All Book ' + bookCode + ' stages cleared! 恭喜開啟全區寶箱！' : 'Clear ' + (totalCnt - clearedCnt) + ' more stage' + (totalCnt - clearedCnt === 1 ? '' : 's') + ' to unlock Book ' + bookCode + ' Boss Chest!') + '</p>' +
+      '</div>' +
+    '</div>' +
+    '<div class="chest-meter">' +
+      '<div class="mini-prog-label"><span>Chest Progress</span><span>' + pct + '%</span></div>' +
+      '<div class="mini-track"><div class="mini-fill" style="width:' + pct + '%"></div></div>' +
+    '</div>';
+  return box;
+}
+
+function renderMap(){
+  /* Update tab states */
+  var tabBtns = tabsEl.querySelectorAll('[role="tab"]');
+  for (var tb = 0; tb < tabBtns.length; tb++){
+    var on = tabBtns[tb].getAttribute('data-tier') === currentTier;
+    tabBtns[tb].classList.toggle('on', on);
+    tabBtns[tb].setAttribute('aria-selected', on ? 'true' : 'false');
+    tabBtns[tb].setAttribute('tabindex', on ? '0' : '-1');
+  }
+
+  mainEl.className = 'wrap' + (viewMode === 'board' ? ' view-board' : '');
+  mainEl.innerHTML = '';
+
+  for (var i = 0; i < TIERS.length; i++){
+    var t = TIERS[i];
+    if (currentTier !== 'all' && currentTier !== t.id) continue;
+
+    var tierChs = [];
+    var tierCleared = 0;
+    for (var cIdx = 0; cIdx < CHAPTERS.length; cIdx++){
+      if (CHAPTERS[cIdx].tier === t.id){
+        tierChs.push(CHAPTERS[cIdx]);
+        if (isCleared(progressOf(CHAPTERS[cIdx].slug))) tierCleared++;
+      }
+    }
+
+    var sec = el('section', 'world-sec world-' + t.id);
+    sec.appendChild(el('div', 'world-head',
+      '<div class="world-title-group">' +
+        '<span class="world-badge">' + t.world + '</span>' +
+        '<h2>' + t.name + ' <span class="zh">' + t.zh + '</span></h2>' +
+      '</div>' +
+      '<span class="world-prog-pill">' + tierCleared + ' / ' + tierChs.length + ' Cleared</span>'
+    ));
+
+    for (var bi = 0; bi < t.books.length; bi++){
+      var bk = t.books[bi];
+      var inBook = [];
+      for (var k = 0; k < tierChs.length; k++){
+        if (tierChs[k].book === bk) inBook.push(tierChs[k]);
+      }
+      inBook.sort(function(a, b){ return a.no - b.no; });
+      if (!inBook.length) continue;
+
+      var zone = el('div', 'zone-wrap');
+      zone.setAttribute('data-zone', bk);
+      zone.appendChild(el('div', 'zone-banner', '&#128216; Zone ' + bk + ' &middot; Book ' + bk + ' (' + inBook.length + ' Stages)'));
+
+      var trail = el('div', 'quest-trail');
+      var bkCleared = 0;
+      for (var m = 0; m < inBook.length; m++){
+        if (isCleared(progressOf(inBook[m].slug))) bkCleared++;
+        trail.appendChild(buildStageItem(inBook[m], t));
+      }
+      zone.appendChild(trail);
+      zone.appendChild(buildChestCard(bk, bkCleared, inBook.length));
+      sec.appendChild(zone);
+    }
+
+    mainEl.appendChild(sec);
+  }
+
+  applyFilter();
+}
+
+/* ---- Search Filter (IME-safe) ---- */
+var qInput = document.getElementById('q');
+var qStatus = document.getElementById('search-status');
+var matchBadge = document.getElementById('match-badge');
+
+function applyFilter(){
+  var q = qInput.value.trim().toLowerCase();
+  var items = mainEl.querySelectorAll('.trail-item');
+  var shown = 0;
+  for (var i = 0; i < items.length; i++){
+    var hide = !!q && items[i].getAttribute('data-search').indexOf(q) < 0;
+    items[i].classList.toggle('hidden', hide);
+    if (!hide) shown++;
+  }
+
+  /* Hide empty zones/worlds while searching */
+  var zones = mainEl.querySelectorAll('.zone-wrap');
+  for (var zi = 0; zi < zones.length; zi++){
+    var visInZone = zones[zi].querySelectorAll('.trail-item:not(.hidden)').length;
+    zones[zi].classList.toggle('hidden', !!q && visInZone === 0);
+  }
+  var worlds = mainEl.querySelectorAll('.world-sec');
+  for (var wi = 0; wi < worlds.length; wi++){
+    var visInWorld = worlds[wi].querySelectorAll('.zone-wrap:not(.hidden)').length;
+    worlds[wi].classList.toggle('hidden', !!q && visInWorld === 0);
+  }
+
+  var existingEmpty = document.getElementById('search-empty');
+  if (existingEmpty) existingEmpty.parentNode.removeChild(existingEmpty);
+  if (q && shown === 0){
+    var empty = el('div', 'empty-box', 'No stages matched &ldquo;' + stripTags(qInput.value.trim()) + '&rdquo;. Try keywords like <b>inequality</b>, <b>不等式</b>, <b>SAS</b>, or <b>factorization</b>.');
+    empty.id = 'search-empty';
+    mainEl.appendChild(empty);
+  }
+
+  if (q){
+    matchBadge.classList.remove('hidden');
+    matchBadge.textContent = shown + ' found';
+    qStatus.textContent = shown + ' stage' + (shown === 1 ? '' : 's') + ' matching ' + qInput.value.trim();
+  } else {
+    matchBadge.classList.add('hidden');
+    qStatus.textContent = '';
+  }
+}
+
+qInput.addEventListener('input', function(){
+  if (qInput.value.trim() && currentTier !== 'all'){
+    currentTier = 'all';
+    renderMap();
+  } else {
+    applyFilter();
+  }
+});
+qInput.addEventListener('keydown', function(e){
+  if (e.key === 'Enter' && !e.isComposing && e.keyCode !== 229){
+    e.preventDefault();
+    applyFilter();
+  }
+});
+
+/* ---- View Switcher ---- */
+var btnPath = document.getElementById('view-path');
+var btnBoard = document.getElementById('view-board');
+function setView(mode){
+  viewMode = mode;
+  btnPath.setAttribute('aria-pressed', mode === 'path' ? 'true' : 'false');
+  btnBoard.setAttribute('aria-pressed', mode === 'board' ? 'true' : 'false');
+  mainEl.className = 'wrap' + (mode === 'board' ? ' view-board' : '');
+}
+btnPath.addEventListener('click', function(){ setView('path'); });
+btnBoard.addEventListener('click', function(){ setView('board'); });
+
+/* ---- Demo Toggle ---- */
+var demoBtn = document.getElementById('demo-toggle');
+function syncDemoButton(){
+  demoBtn.setAttribute('aria-pressed', demoOn ? 'true' : 'false');
+  demoBtn.classList.toggle('on', demoOn);
+  demoBtn.textContent = demoOn ? 'Demo Progress 示範: ON' : 'Demo Progress 示範: OFF';
+}
+demoBtn.addEventListener('click', function(){
+  demoOn = !demoOn;
+  syncDemoButton();
+  renderHUD();
+  renderMap();
+});
+
+/* ---- Theme Toggle (Auto / Light / Dark) ---- */
+(function(){
+  var btn = document.getElementById('hub-theme');
+  var meta = document.querySelector('meta[name="color-scheme"]');
+  if (!btn || !meta) return;
+  var modes = ['light dark', 'light', 'dark'];
+  var labels = { 'light dark': 'Theme: Auto', 'light': 'Theme: Light', 'dark': 'Theme: Dark' };
+  var cur = meta.getAttribute('content') || 'light dark';
+  if (modes.indexOf(cur) < 0) cur = 'light dark';
+  function apply(){
+    meta.setAttribute('content', cur);
+    if (cur === 'light' || cur === 'dark') document.documentElement.setAttribute('data-theme', cur);
+    else document.documentElement.removeAttribute('data-theme');
+    btn.textContent = labels[cur];
+  }
+  apply();
+  btn.addEventListener('click', function(){
+    cur = modes[(modes.indexOf(cur) + 1) % modes.length];
+    apply();
+    try {
+      if (store){
+        if (cur === 'light dark') store.removeItem('f2math:theme');
+        else store.setItem('f2math:theme', cur);
+      }
+    } catch (e) {}
+  });
+})();
+
+/* ---- Hashchange listener ---- */
+window.addEventListener('hashchange', function(){
+  var next = 'all';
+  try {
+    var nh = (location.hash || '').replace('#', '');
+    for (var i = 0; i < TIERS.length; i++){
+      if (TIERS[i].id === nh) next = nh;
+    }
+  } catch (e) {}
+  if (next !== currentTier){
+    currentTier = next;
+    renderMap();
+  }
+});
+
+/* ---- Init ---- */
+syncDemoButton();
+buildTabs();
+renderHUD();
+renderMap();
+})();
+</script>
+</body>
+</html>
